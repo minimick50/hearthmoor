@@ -469,6 +469,7 @@ func open_guide(skill: String, ways := false) -> void:
 	var v := Ui.scroll(win, Rect2(20, 110, 404, 344))
 	v.add_theme_constant_override("separation", 0)
 	Ui.button(win, "What it unlocks" if ways else "Where to train", Rect2(292, 80, 132, 26), func() -> void: open_guide(skill, not ways), 16)
+	if skill == "slayer": Ui.button(win, "Monster book", Rect2(292, 50, 132, 26), func() -> void: open_beasts(), 16)
 	if ways:
 		for q: Array in preload("res://scripts/content/trades/rows.gd").WAYS[skill]:
 			var line := Control.new()
@@ -487,6 +488,58 @@ func open_guide(skill: String, ways := false) -> void:
 		Ui.label(row, str(u[0]), Vector2(8, 7), Color("#005f00") if ok else Color("#7f0000"), 19)
 		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
 		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
+
+# ---------------------------------------------------------------- the monster book
+var _book_top := 0
+func open_beasts(id := "") -> void:
+	var xp := Beasts.settle()
+	open("beasts", "The monster book", Vector2(640, 480), "parchment")
+	var ink := Color("#4a3f2c")
+	var next: Array = Beasts.GIFTS.filter(func(g: Array) -> bool: return Beasts.total() < int(g[0]))
+	Ui.label(win, "Ranks: %d%s%s" % [Beasts.total(), "   Next present at %d" % next[0][0] if not next.is_empty() else "", "   Written up: %s Slayer XP" % Ui.commas(xp) if xp > 0 else ""], Vector2(20, 40), Color.BLACK, 17)
+	var v := Ui.scroll(win, Rect2(14, 66, 236, 400))
+	v.add_theme_constant_override("separation", 0)
+	var l := Beasts.list()
+	var now := Beasts.page(id)
+	if now.is_empty(): now = l[0]
+	for g: Dictionary in l:
+		var r := Beasts.rank(g)
+		var b := Button.new()
+		b.text = "%d  %s" % [g.level, g.name]
+		b.flat = g.name != now.name
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.focus_mode = Control.FOCUS_NONE
+		b.clip_text = true
+		b.custom_minimum_size.y = 24
+		b.add_theme_font_size_override("font_size", 17)
+		b.add_theme_color_override("font_color", [Color("#8a7a5c"), Color.BLACK, Color("#005f00"), Color("#a05a00")][r] if g.name != now.name else Color.WHITE)
+		b.pressed.connect(func() -> void: _book_top = (v.get_parent() as ScrollContainer).scroll_vertical; open_beasts(g.main))
+		v.add_child(b)
+	var bar := v.get_parent() as ScrollContainer
+	var at := l.find(now) * 24
+	(func() -> void: if is_instance_valid(bar): bar.scroll_vertical = _book_top if at >= _book_top and at < _book_top + 380 else maxi(0, at - 100)).call_deferred()
+	var d: Dictionary = DB.NPCS[now.main]
+	var n := Beasts.kills(now)
+	var k := Beasts.rank(now)
+	Ui.label(win, now.name, Vector2(262, 62), Color("#7f0000"), 24, 220)
+	Ui.label(win, "Level %d%s\n%s: %s beaten%s" % [now.level, ", boss" if now.boss else "", Beasts.RANKS[k], Ui.commas(n), "\nNext rank at %d" % Beasts.needs(now)[k] if k < 3 else ""], Vector2(262, 116), Color.BLACK, 17, 210)
+	if DisplayServer.get_name() != "headless": Chathead.whole(win, Vector2(486, 62), Vector2(140, 150), d)
+	if k == 0:
+		Ui.label(win, "%s\n\nBeat %s to fill in this page." % [d.get("examine", ""), "it once" if now.boss else "%d of them" % Beasts.needs(now)[0]], Vector2(262, 222), ink, 17, 360)
+		return
+	var text := "Hitpoints %d, hits up to %d, attacks with %s%s.\nWeak to %s.%s" % [d.hp, d.get("max", 0), {"melee": "claws and blades", "ranged": "missiles", "magic": "magic"}[d.get("style", "melee")], " and magic" if d.get("alt", "") == "magic" else "", Beasts.weakness(d), " Shrugs off %s." % Beasts.strength(d) if Beasts.strength(d) != "" else ""]
+	if d.has("where"): text += "\nLives in %s." % d.where
+	if d.has("slayer"): text += " Needs level %d Slayer." % d.slayer
+	Ui.label(win, text, Vector2(262, 216), ink, 16, 364)
+	var c := Ui.scroll(win, Rect2(260, 300, 368, 166))
+	c.add_theme_constant_override("separation", 0)
+	for q: Array in Beasts.loot(d):
+		var row := Control.new()
+		row.custom_minimum_size.y = 30
+		c.add_child(row)
+		Ui.icon(row, DB.icon(q[0]), Vector2(2, 1), 28)
+		Ui.label(row, q[1], Vector2(38, 5), Color.BLACK, 16)
+		Ui.label(row, q[2] if k >= 2 or q[2] == "always" else "?", Vector2(250, 5), Color("#7f0000") if q[2] != "always" else ink, 16, 90, HORIZONTAL_ALIGNMENT_RIGHT)
 
 # ---------------------------------------------------------------- knacks
 func open_knacks() -> void:

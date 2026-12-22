@@ -306,6 +306,7 @@ func refresh_quests() -> void:
 				var ok: bool = Game.tasks.has(t[0])
 				row.call("%s" % t[1], Color.GREEN if ok else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if ok else ". Reward: 100 coins."]))
 		"log":
+			row.call("The monster book  %d" % Beasts.total(), Color("#ffb0a0"), func() -> void: hud.windows.open_beasts())
 			var all := 0
 			var have := 0
 			for s: String in DB.collection():

@@ -61,7 +61,8 @@ static func arm() -> void:
 	Game.stats_changed.emit()
 
 ## Captain Rhea's helm: better against whatever she has sent you after.
-static func hunting(n: Npc) -> float: return 1.15 if n.id == Game.slayer.npc and int(Game.slayer.left) > 0 and Game.equip.has("head") and Game.equip.head.id == "rhea_helm" else 1.0
+## Somebody who has read up on a creature does a little better as well.
+static func hunting(n: Npc) -> float: return (1.15 if n.id == Game.slayer.npc and int(Game.slayer.left) > 0 and Game.equip.has("head") and Game.equip.head.id == "rhea_helm" else 1.0) * Beasts.edge(n.id)
 
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
@@ -216,7 +217,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			Game.note("rare", d[0])
 			Sfx.jingle("rare_drop")
 	if n.id == Game.slayer.npc and Game.slayer.left > 0:
-		Game.add_xp("slayer", float(n.def.hp))
+		Game.add_xp("slayer", Beasts.slayer_xp(int(n.def.hp)))
 		Game.slayer.left -= 1
 		Game.quests_changed.emit()
 		if Game.slayer.left == 0:

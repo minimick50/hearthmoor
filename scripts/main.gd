@@ -176,6 +176,7 @@ func menu_for(mouse: Vector2) -> Array:
 			# A stronger monster is not attacked by a plain click. The option is still there with a right click.
 			if o == "Attack" and int(e.def.get("level", 0)) > Game.combat_level() and not Settings.read("danger_click"): risky.append(row)
 			else: out.append(row)
+		if e is Npc and e.attackable() and not Beasts.page(e.id).is_empty(): others.append({"verb": "Look-up", "target": nm, "col": col, "fn": func() -> void: hud.windows.open_beasts(e.id)})
 	if r.ground != Vector3.INF:
 		var g: Vector3 = r.ground
 		if hud.sel_item < 0 and spell.is_empty(): 

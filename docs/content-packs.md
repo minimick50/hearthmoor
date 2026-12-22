@@ -27,6 +27,7 @@ A monster row can also have:
 | `acc` | Added to how well it hits. Weak monsters have a minus |
 | `guard` | `{"melee": 1.0, "ranged": 1.4, "magic": 0.6}` makes it harder or easier to hit with each kind of attack |
 | `element` | `air`, `water`, `earth` or `fire`: spells of that kind hit it more often and harder |
+| `where` | A few words for its page in the monster book, for example `the woods and slopes of the Roof` |
 | `called` | True if it only appears when something in the pack brings it, so the tests do not look for it |
 
 An object row can have `if` as well, and `"gate": true` to block the way while it stands there.
@@ -93,6 +94,8 @@ A row in `DIARIES` holds tasks in four tiers. Each task waits for something in t
 godot --headless --path . -- --test packs,reach,rules
 ```
 
+The suite `fuzz` clicks on anything, anywhere, and looks for errors. `FUZZ="7,4"` picks the player and how many lives they get.
+
 A quest can change the light for a while: set `Game.world.mood` to a key of `World.CLIMATES` (`"night"` is there for this), and back to `""` afterwards.
 
 The sea: a `"SEA"` table can add `ZONES`, `PORTS`, `WANTS`, `CHARTS`, `WRECKS`, `RACES` and `SALVAGE` (see `scripts/core/sea.gd` for the shape of each, and `scripts/content/ocean/rows.gd` for an example). `sea_act(entity, option)` is called for anything clicked from a boat.
@@ -107,3 +110,4 @@ The sea: a `"SEA"` table can add `ZONES`, `PORTS`, `WANTS`, `CHARTS`, `WRECKS`, 
 - The world is kept in `data/world.bin` and `data/world_map.bin`. Delete both after changing a map. The next start makes them again.
 - Do not fill a table from inside `build()`: it does not run when the kept world is used.
 - In GDScript, `if a: x(); if b: y()` on one line followed by `else:` belongs to the second `if`. Give it its own lines.
+- What a made thing sells for follows from its materials and the level of its recipe (`DB.worth`). Its `value` is what it costs to buy.

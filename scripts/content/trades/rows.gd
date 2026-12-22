@@ -69,7 +69,7 @@ const WAYS := {
 	"hitpoints": [[1, "Any fighting, and the drill floor", "Trades Cellar"], [30, "The Long Stair", "under Hearthmoor"]],
 	"ranged": [[1, "Darts, made from bars and feathers", "anvil"], [1, "The drill floor", "Trades Cellar"], [20, "Crabs, from a distance", "Pincer Beach"], [70, "The deck gun, at sea", "your own boat"]],
 	"magic": [[1, "Strike spells", "anywhere"], [1, "The drill floor", "Trades Cellar"], [15, "Loafcraft: bones into bread", "anywhere"], [22, "Charms at the rune bench", "Trades Cellar"], [38, "Forge Breath", "with ore in your bag"], [43, "Straighten: logs into planks", "anywhere"], [53, "Greater Gilding", "anywhere"]],
-	"slayer": [[1, "Assignments from Captain Rhea", "Hearthmoor"], [15, "The Unders", "Orla Tench"], [40, "Contracts", "Hearthmoor"]],
+	"slayer": [[1, "Assignments from Captain Rhea", "Hearthmoor"], [1, "The monster book: get to know every creature", "the Log, or this page"], [15, "The Unders", "Orla Tench"], [40, "Contracts", "Hearthmoor"]],
 	"prayer": [[1, "Bury bones", "anywhere"], [1, "Tend the wayside shrines", "eight roads"], [20, "Scatter grave dust", "anywhere"], [40, "Offer bones at your own altar", "your house"], [45, "Old bones", "the Unders, level 45 and up"], [50, "The ash altar and incense", "the Roof"]],
 	"mining": [[1, "Copper, tin and rune essence", "Ironback Mine"], [15, "Iron", "Ironback Mine"], [25, "The pay seam. It gets better as you do", "Ironback and the Slag Heaps"], [20, "Ironback Deep", "the Pithead"], [40, "Fine essence and gems", "Ironback Deep"], [62, "Hoarstone", "the Roof"], [78, "Starstone", "Starfall"], [92, "Gloam ore", "the Laurels"]],
 	"smithing": [[1, "Dart tips, arrowtips and nails", "any anvil"], [1, "Orders", "any orders board"], [30, "Steel, with coal or charcoal", "any furnace"], [40, "The casting shop", "Kettlebeck"], [22, "Wear a ring of the forge", "rune bench"]],
@@ -86,7 +86,7 @@ const WAYS := {
 	"thieving": [[1, "Pockets and stalls", "every town"], [8, "Locked tins", "found while working"], [38, "Nan's vault", "Bandit Hollow"], [50, "Wall safes", "Tallowgate"], [78, "Strongboxes", "the Glassmoor and the Forfeit"], [82, "Retired knights, and Fingers Mabel at 93", "the Laurels"]],
 	"hunter": [[1, "Snares, boxes, deadfalls and nets", "every region"], [6, "Birdhouses", "eight perches"], [17, "Fox trails", "Greyoak"], [52, "Wisps", "the Sallowfen"], [83, "Velvet hares and gentleman badgers", "the Laurels"]],
 	"construction": [[1, "Mend braziers in Old Jack's Yard", "north-east Hearthmoor"], [1, "Repairs for people", "Hob, in the Trades Cellar"], [1, "Rooms and furniture", "your house"], [30, "Better boats", "Saltwhistle Docks"], [50, "The lift", "the Kettle Hills"], [80, "Six statues for the avenue", "the Laurels"]],
-	"sailing": [[1, "Port tasks and charts", "any port"], [15, "Salvage and races", "at sea"], [55, "The Southern Deep", "with a deck gun"]]}
+	"sailing": [[1, "Port tasks and charts", "any port"], [1, "Flotsam, hauled in with a boat hook", "at sea"], [15, "Salvage and races", "at sea"], [20, "Trawl the shoals. It needs level 35 Fishing too", "west of Coconut Key"], [20, "A crew, who all help with something", "the ports"], [55, "The Southern Deep", "with a deck gun"]]}
 
 # ---------------------------------------------------------------- looks and rows
 const LOOKS := {

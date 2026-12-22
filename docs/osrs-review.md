@@ -1,6 +1,6 @@
 # Old School RuneScape: the big topics, and what Hearthmoor does with them
 
-Numbers for Hearthmoor were counted from the game itself at version 1.7. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
+Numbers for Hearthmoor were counted from the game itself at version 1.8. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
 
 | Topic | In Old School RuneScape | In Hearthmoor |
 |---|---|---|
@@ -17,7 +17,7 @@ Numbers for Hearthmoor were counted from the game itself at version 1.7. Those f
 | Economy | Players trade on the Grand Exchange | Shops, and an Exchange with simulated buyers and sellers |
 | Quests | Well over 150, with quest points | 60, worth 133 points, from five minutes long to the end of the main story |
 | Diaries | Area tasks in four tiers | 21 sets of area tasks, most in four tiers |
-| Slayer | Masters assign monsters to kill | Assignments with points, and boss contracts on top |
+| Slayer | Masters assign monsters to kill | Assignments with points, boss contracts, and a monster book with a page for each of over 200 creatures |
 | Treasure trails | Clues in several difficulties | Treasure hunts in four |
 | Farming | Crops grow in real time, even when you log out | The same: vegetables, herbs, fruit trees and timber trees |
 | Construction | A house of your own with rooms and furniture | One house on the map, repairs in the towns, and better boats |

@@ -187,6 +187,13 @@ var NPCS := {
 	"coach": {"name": "Fenn", "examine": "Always stretching.", "model": "human", "look": "coach", "options": ["Talk-to"]}}
 
 ## Colours for people. show: extra model parts to switch on.
+## What some creatures would rather not meet. A spell of that kind hits them more often, and harder. A creature's own "element" comes first.
+const WEAK := {
+	"fire": ["spider", "spiderling", "weaver", "wolf", "frost_wolf", "roof_wolf", "snow_bear", "black_bear", "ibex", "shade", "debt_wraith", "ghoul", "fen_hag", "parade_ant", "reed_stalker", "night_cat", "dl_m15a", "dl_m15b", "dl_b15", "dl_m25a", "dl_m25b", "dl_b25", "dl_drone", "dl_sprout", "dl_m45b", "dl_m60b", "dl_m65a", "dl_m65b", "dl_b65", "dl_m70a", "dl_m70b", "dl_b70", "dl_m80a", "dl_m85b", "dust_sheet"],
+	"water": ["golem", "drake", "la_boss", "la_kin", "pit_mole", "tor_giant", "goblin_shaman", "dl_m35b", "dl_b45", "dl_m75a", "dl_m75b", "dl_b75", "dl_m80b", "dl_m100a", "dl_m100b", "dl_b100", "dust_jackal", "pit_knocker"],
+	"earth": ["skeleton", "bone_hound", "acolyte", "choir_acolyte", "hollow_king", "rafter_bat", "gull", "glass_viper", "glass_mirrorling", "dl_m30a", "dl_m30b", "dl_m55b", "dl_b55", "dl_m85a", "dl_b85", "dl_m95b", "howler"],
+	"air": ["sand_crab", "rock_crab", "crawler", "bog_frog", "ogre", "la_ogre", "geyser_lizard", "nine_arm", "ninefingers", "rat", "sewer_rat", "dl_m20b", "dl_m40a", "dl_m40b", "dl_b40", "dl_m50b", "dl_b50", "dl_m90b", "goblin_brute", "boar"]}
+
 var LOOKS := {
 	"sawyer": {"skin": "#d9a679", "shirt": "#a8562f", "legs": "#4a4a5a", "hair": "#a8622a", "hands": "#5a4028", "feet": "#3a2a1a", "show": ["hair", "beard", "gloveL", "gloveR"], "weapon": "saw", "trim": "#6a4a2a", "parts": ["hair_crop", "beard", "shirt", "apron", "sleeves_short", "forearms", "gauntlets", "trousers", "boots"]}, "trapper": {"skin": "#8a5a3a", "shirt": "#5a5a38", "legs": "#4a3a28", "hair": "#1f1814", "cape": "#6a5238", "feet": "#2a2018", "show": ["hair_long", "cape"], "weapon": "butterfly_net", "head": "#5a5238", "trim": "#3a3020", "parts": ["hood", "jerkin", "sleeves", "trousers", "boots", "cape"]},
 	"shipwright": {"skin": "#b8805a", "shirt": "#2f5f7a", "legs": "#5a4a36", "hair": "#8a3a1f", "feet": "#2a231c", "show": ["hair"], "weapon": "hammer", "trim": "#d8ccb0", "parts": ["hair_side", "moust", "shirt", "vest", "sleeves_short", "forearms", "trousers", "boots"]}, "keeper": {"skin": "#e0b088", "shirt": "#2a3f5a", "legs": "#2a2f3a", "hair": "#d8d4cc", "feet": "#1f1a18", "show": ["hair", "beard"], "trim": "#c9a23a", "parts": ["hair_bald", "beard_long", "tunic", "sleeves", "trousers", "boots"]},
@@ -310,6 +317,7 @@ func _ready() -> void:
 	for lv in range(1, 127):
 		pts += floor(lv + 300.0 * pow(2.0, lv / 7.0))
 		xp_table.append(int(floor(pts / 4.0)))
+	for e: String in WEAK: for i: String in WEAK[e]: if NPCS.has(i) and not NPCS[i].has("element"): NPCS[i]["element"] = e
 	_build_recipes()
 	for p in Packs.all: p.recipes()
 	_price()

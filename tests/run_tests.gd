@@ -1660,7 +1660,7 @@ func test_fuzz() -> void:
 			for i in 3: await get_tree().process_frame
 			# Press a button in whatever window that opened.
 			for k in 2:
-				var bs: Array = Game.hud.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and not b.disabled and not b.text in ["Quit", "New game", "Save and quit"])
+				var bs: Array = Game.hud.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and not b.disabled and not b.text in ["Quit", "New game", "Save and quit to title"])
 				if not bs.is_empty() and randf() < 0.5: var b: Button = bs.pick_random(); did += ", press \"%s\"" % b.text; b.pressed.emit()
 				ticks(1)
 			if randf() < 0.5: Game.hud.close_windows()
@@ -1669,6 +1669,7 @@ func test_fuzz() -> void:
 			if not Game.aboard and not p.dying and w.is_blocked(p.tile):
 				ticks(12)
 				if not Game.aboard and not p.dying and w.is_blocked(p.tile): check(false, "seed %s: inside something at %s after %s" % [env[0], p.tile, did]); p.teleport(Vector2i(63, 65))
+			for i in range(w.npcs.size() - 1, -1, -1): if not is_instance_valid(w.npcs[i]) or w.npcs[i].is_queued_for_deletion(): check(false, "seed %s: somebody is gone but still on the list after %s" % [env[0], did]); w.npcs.remove_at(i)
 			if p.busy > 100: check(false, "seed %s: busy for %d after %s" % [env[0], p.busy, did]); p.busy = 0
 			if Game.aboard and randf() < 0.3: w.boat.moor()
 		ticks(20)
