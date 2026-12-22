@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const S='/tmp/claude-0/s/547750575692/scratchpad/';
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const run=async(w,h,px,py,out)=>{const c=await b.newContext({viewport:{width:w,height:h}});const p=await c.newPage();const logs=[];
+p.on('console',m=>{if(m.type()=='error')logs.push(m.text())});p.on('pageerror',e=>logs.push('PAGEERROR '+e.message));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForFunction(()=>!document.getElementById('load'),null,{timeout:40000});await p.waitForTimeout(3000);
+await p.screenshot({path:S+out+'a.png'});
+await p.mouse.move(px,py);await p.waitForTimeout(500);await p.mouse.click(px,py,{delay:200});await p.waitForTimeout(3500);
+await p.keyboard.press('m',{delay:200});await p.waitForTimeout(1500);await p.screenshot({path:S+out+'b.png'});await p.keyboard.press('Escape',{delay:200});await p.waitForTimeout(1500);await p.screenshot({path:S+out+'c.png'});
+console.log(w,h,'errors',logs.length,logs.join('\n').slice(0,400));await c.close()};
+await run(720,900,360,569,'n');await b.close()})().catch(e=>{console.log('SCRIPT',e);process.exit(1)});

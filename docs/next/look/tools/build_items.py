@@ -1,0 +1,267 @@
+"""Builds a 3D model and an inventory icon for every entry in data/items.json."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blender_lib import *
+import numpy as np
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+WD=dye("#7a5632","grain"); ST=dye("#c3c8cc","metal")
+METALLIC={"sword","dagger","greatsword","battleaxe","axe","pickaxe","hammer","helm","platebody","platelegs","shield","bar","harpoon","spade","chisel","shears","knife","rake"}; WOODEN={"staff","shortbow","longbow","shortbow_u","longbow_u","fishing_rod","fly_rod","plank","logs"}
+from blender_lib import _tex
+F = {}
+def it(*names, view=(62,0,25)):
+    def d(f):
+        for n in names: F[n] = (f, view)
+        return f
+    return d
+LONG=(90,45,0); 
+def blade(m,c,l,w,g=.2,grip=WD):
+    m.cyl((0,0,0),.03,.03,g,grip,5); m.box((0,0,g/2),(w*2.6,.06,.04),"#c9a23a"); m.ball((0,0,-g/2),.04,"#c9a23a"); m.box((0,0,g/2+l/2),(w,.035,l),c,top=.75); m.cyl((0,0,g/2+l),w*.53,0,w*1.4,c,4,base=True,scale=(1,.35,1))
+@it("dagger",view=LONG)
+def f(m,c,d): blade(m,c,.3,.075,.15)
+@it("sword",view=LONG)
+def f(m,c,d): blade(m,c,.62,.085)
+@it("greatsword",view=LONG)
+def f(m,c,d): blade(m,c,.95,.13,.32)
+def haft(m,l,z=-.15): m.cyl((0,0,z),.028,.028,l,WD,5,base=True)
+@it("battleaxe",view=LONG)
+def f(m,c,d): haft(m,.95); [m.poly([(s*.03,.5),(s*.28,.4),(s*.33,.58),(s*.28,.76),(s*.03,.66)][::s],.04,c) for s in(1,-1)]
+@it("axe",view=LONG)
+def f(m,c,d): haft(m,.75); m.poly([(-.05,.42),(.2,.33),(.24,.46),(.2,.6),(-.05,.54)],.05,c)
+@it("pickaxe",view=LONG)
+def f(m,c,d): haft(m,.8); m.poly([(-.38,.42),(-.1,.53),(.1,.53),(.38,.42),(.12,.63),(-.12,.63)],.06,c)
+@it("hammer",view=LONG)
+def f(m,c,d): haft(m,.5); m.box((0,0,.38),(.3,.12,.13),c)
+@it("staff",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.6),.03,.035,1.35,c,6,base=True); m.ball((0,0,.85),.1,d); [m.box((x*.09,0,.8),(.03,.04,.18),c,(0,x*18,0)) for x in(-1,1)]
+@it("harpoon",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.3),.025,.025,1.0,WD,5,base=True); m.cyl((0,0,.7),.05,0,.2,c,4,base=True); m.box((.05,0,.68),(.1,.03,.04),c,(0,40,0))
+@it("rake",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.2),.025,.025,1.0,WD,5,base=True); m.box((0,0,.8),(.4,.04,.04),c); [m.box((-.18+i*.09,-.05,.8),(.025,.12,.025),c) for i in range(5)]
+@it("spade",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.15),.028,.028,.7,WD,5,base=True); m.box((0,0,-.16),(.18,.05,.05),WD); m.poly([(-.12,.85),(-.12,.6),(.12,.6),(.12,.85),(0,.98)][::-1],.03,c)
+@it("seed_dibber",view=LONG)
+def f(m,c,d): m.box((0,0,.2),(.24,.06,.06),WD); m.cyl((0,0,0),.03,.03,.35,WD,5); m.cyl((0,0,-.35),0.001,.04,.2,c,5,base=True)
+@it("knife",view=LONG)
+def f(m,c,d): m.box((0,0,0),(.05,.04,.2),WD); m.poly([(-.04,.1),(.04,.1),(.04,.35),(-.04,.46)],.02,c)
+@it("chisel",view=LONG)
+def f(m,c,d): m.cyl((0,0,0),.04,.045,.2,"#8a3b2e",6); m.box((0,0,.24),(.05,.03,.3),c,top=1.4)
+@it("needle",view=LONG)
+def f(m,c,d): m.cyl((0,0,0),.02,.004,.8,c,5); m.ring((0,0,-.44),.04,.012,c,6,3,(90,0,0))
+@it("shears",view=LONG)
+def f(m,c,d): [m.box((x*.07,0,.18),(.05,.03,.45),c,(0,x*12,0)) for x in(-1,1)]; [m.ring((x*.08,0,-.13),.08,.025,"#8a3b2e",7,4,(90,0,0)) for x in(-1,1)]
+def bow(m,c,h,string):
+    n=8; pts=[]
+    for i in range(n+1): t=-1+2*i/n; pts.append((.22*(1-t*t)*(h/.6),t*h))
+    for a,b in zip(pts,pts[1:]):
+        dx,dz=b[0]-a[0],b[1]-a[1]; m.box(((a[0]+b[0])/2,0,(a[1]+b[1])/2),(.05,.045,math.hypot(dx,dz)*1.08),c,(0,math.degrees(math.atan2(dx,dz)),0))
+    m.box((pts[n//2][0],0,0),(.06,.06,.16),"#3a2a20")
+    if string: m.box((0,0,0),(.012,.012,h*2),"#efe8d0")
+@it("shortbow",view=LONG)
+def f(m,c,d): bow(m,c,.5,True)
+@it("longbow",view=LONG)
+def f(m,c,d): bow(m,c,.75,True)
+@it("shortbow_u",view=LONG)
+def f(m,c,d): bow(m,c,.5,False)
+@it("longbow_u",view=LONG)
+def f(m,c,d): bow(m,c,.75,False)
+def arrow1(m,c,x,tip,fl,z=0):
+    m.cyl((x,0,z),.016,.016,.75,"#b58a55",4)
+    if tip: m.cyl((x,0,z+.36),.05,0,.15,c,4,base=True,scale=(1,.4,1))
+    if fl: m.box((x,0,z-.31),(.1,.015,.15),"#f0eee6"); m.box((x,0,z-.31),(.015,.1,.15),"#d03a3a")
+@it("arrow",view=LONG)
+def f(m,c,d): [arrow1(m,c,x,1,1,z) for x,z in((-.14,0),(0,.06),(.14,0))]
+@it("shaft",view=LONG)
+def f(m,c,d): [arrow1(m,c,x,0,0,z) for x,z in((-.12,0),(0,.06),(.12,0))]
+@it("headless",view=LONG)
+def f(m,c,d): [arrow1(m,c,x,0,1,z) for x,z in((-.14,0),(0,.06),(.14,0))]
+@it("arrowtips")
+def f(m,c,d): [m.cyl((x,y,.04),.08,0,.24,c,4,(90,0,a),scale=(1,.5,1)) for x,y,a in((-.15,.1,20),(.15,.12,-30),(0,-.12,60),(.2,-.1,140))]
+@it("helm",view=(78,0,28))
+def f(m,c,d): m.box((0,0,0),(.4,.42,.46),c,top=.8); m.box((0,-.215,.05),(.32,.04,.05),"#15120f"); m.box((0,-.22,-.1),(.04,.04,.22),shade(c,.8)); m.box((0,0,.28),(.06,.4,.12),"#b03030")
+@it("platebody",view=(82,0,20))
+def f(m,c,d): m.box((0,0,-.14),(.42,.26,.3),c,top=1.15); m.box((0,0,.16),(.56,.32,.32),c,top=.85); m.box((0,-.17,.05),(.05,.05,.5),shade(c,1.2)); [m.ball((x*.33,0,.22),.14,shade(c,.88),(1,1,.8)) for x in(-1,1)]
+@it("platelegs","chaps",view=(82,0,20))
+def f(m,c,d): m.box((0,0,.3),(.42,.26,.16),shade(c,.85)); [(m.box((x*.12,0,.03),(.18,.2,.42),c),m.box((x*.12,0,-.36),(.15,.17,.38),shade(c,.92)),m.box((x*.12,-.08,-.17),(.18,.1,.13),shade(c,1.15))) for x in(-1,1)]
+@it("shield",view=(82,0,20))
+def f(m,c,d): m.poly([(0,-.5),(.3,-.05),(.32,.36),(0,.46),(-.32,.36),(-.3,-.05)],.07,c); m.poly([(0,-.38),(.2,-.03),(.22,.27),(0,.34),(-.22,.27),(-.2,-.03)],.05,shade(c,.72),pos=(0,-.03,0)); m.box((0,-.07,.02),(.07,.04,.6),shade(c,1.2)); m.box((0,-.07,.1),(.4,.04,.07),shade(c,1.2))
+@it("ore")
+def f(m,c,d): m.ball((0,0,0),.3,d,(1.1,1,.8),1,.12); [m.ball((math.cos(a)*.2,math.sin(a)*.2-.06,.14),.11,c,(1,1,.8),1,.15) for a in(0,1.3,2.6,3.9,5.2)]; m.ball((0,-.1,.23),.1,c)
+@it("essence")
+def f(m,c,d): m.ball((0,0,0),.3,c,(1.1,.9,.8),1,.16)
+@it("bar",view=(58,0,40))
+def f(m,c,d): m.box((0,0,0),(.72,.32,.2),c,top=.78)
+@it("logs",view=(60,0,40))
+def f(m,c,d):
+    for x,z in((-.14,0),(.14,0),(0,.24)): m.cyl((0,x,z),.13,.13,.8,c,7,(0,90,0)); m.cyl((.405,x,z),.1,.1,.02,"#d9b780",7,(0,90,0))
+@it("string",view=(50,0,20))
+def f(m,c,d): [m.ring((0,0,i*.05),.2-.015*i,.03,shade(c,1-.06*i),10,4) for i in range(4)]; m.box((.28,.0,.02),(.3,.03,.03),c,(0,0,25))
+@it("flax",view=LONG)
+def f(m,c,d): [(m.box((x*.1,0,-.05),(.025,.025,.6),"#8a9a4a",(0,x*10,0)),m.ball((x*.16,0,.28-.03*abs(x)),.07,c,(1,1,1.3))) for x in(-1.5,-.5,.5,1.5)]; m.box((0,0,-.1),(.2,.08,.05),"#b58a55")
+@it("feather",view=LONG)
+def f(m,c,d): m.poly([(0,-.3),(.09,-.1),(.1,.2),(0,.42),(-.1,.2),(-.09,-.1)],.02,c); m.box((0,0,-.05),(.02,.04,.9),"#c9c2ae")
+@it("fish",view=(75,20,25))
+def f(m,c,d): m.ball((0,0,0),.26,c,(1.5,.45,.75)); m.poly([(.34,0),(.6,.2),(.52,0),(.6,-.2)],.04,shade(c,.8)); m.poly([(-.1,.15),(.15,.15),(.12,.3)],.03,shade(c,.8)); m.ball((-.25,-.09,.04),.035,"#101010"); m.ball((0,0,-.08),.2,shade(c,1.35),(1.4,.55,.6))
+@it("swordfish",view=(75,20,25))
+def f(m,c,d): m.ball((0,0,0),.24,c,(1.6,.45,.7)); m.cyl((-.55,0,.02),.03,.005,.5,shade(c,.8),4,(0,-90,0)); m.poly([(.34,0),(.6,.24),(.52,0),(.6,-.24)],.04,shade(c,.8)); m.poly([(-.12,.13),(.1,.13),(.12,.36)],.03,shade(c,.7)); m.ball((-.27,-.08,.04),.03,"#101010")
+@it("shrimp")
+def f(m,c,d):
+    for x,y in((-.1,.1),(.12,-.1)):
+        for i in range(5): a=i*.6; m.ball((x+math.cos(a)*.17,y+math.sin(a)*.17,0),.085-.01*i,shade(c,1-.05*(i%2)))
+@it("lobster",view=(40,0,30))
+def f(m,c,d): m.ball((0,.05,0),.17,c,(.9,1.5,.6)); [m.box((0,.3+i*.1,0),(.22-.03*i,.09,.1),shade(c,.95-.06*(i%2))) for i in range(3)]; [(m.box((x*.22,-.2,0),(.06,.25,.05),c,(0,0,x*35)),m.ball((x*.28,-.38,0),.1,shade(c,1.15),(.8,1.4,.6))) for x in(-1,1)]
+@it("drumstick",view=(60,0,40))
+def f(m,c,d): m.ball((-.1,0,0),.22,c,(1.3,1,.9)); m.cyl((.27,0,0),.04,.04,.36,"#efe8d8",5,(0,90,0)); m.ball((.45,0,.03),.06,"#efe8d8"); m.ball((.45,0,-.04),.06,"#efe8d8")
+@it("steak",view=(45,0,25))
+def f(m,c,d): m.ball((0,0,0),.33,c,(1.2,.9,.35),1,.08); m.ball((.14,.04,.05),.1,"#efe0d0",(1,1,.8))
+@it("bread")
+def f(m,c,d): m.ball((0,0,0),.28,c,(1.5,.85,.75)); [m.box((x,0,.19),(.04,.26,.04),shade(c,1.25),(0,0,25)) for x in(-.18,0,.18)]
+@it("cake")
+def f(m,c,d): m.cyl((0,0,0),.33,.33,.22,c,10); m.cyl((0,0,.13),.34,.32,.07,"#f6efe4",10); m.ball((0,0,.2),.06,"#d03040")
+@it("pot",view=(60,0,20))
+def f(m,c,d): m.lathe([(.16,-.2),(.27,0),(.2,.2),(.24,.25),(.18,.25),(.17,.17)],"#a8623a",9); m.cyl((0,0,.19),.18,.16,.04,c,9)
+@it("egg",view=(75,0,20))
+def f(m,c,d): m.ball((0,0,0),.22,c,(1,1,1.3),2)
+@it("bucket",view=(58,0,20))
+def f(m,c,d): m.lathe([(.18,-.22),(.26,.2),(.22,.2),(.2,.08)],["#8a6038",WD,WD],9); m.cyl((0,0,.13),.22,.22,.02,c,9); m.ring((0,0,-.05),.235,.02,"#5a5c60",9,4); m.ring((0,0,.18),.25,.018,"#5a5c60",10,4,(90,0,0),.5)
+@it("round")
+def f(m,c,d): m.ball((0,0,0),.27,c,(1,1,.92),1,.05); m.cyl((0,0,.2),.06,.02,.16,"#5f8a3a",5,base=True); m.box((.07,0,.26),(.16,.07,.02),"#6fa040")
+@it("hide",view=(35,0,15))
+def f(m,c,d): m.poly([(-.38,-.3),(-.2,-.24),(.2,-.24),(.38,-.3),(.3,0),(.36,.32),(.12,.26),(0,.4),(-.12,.26),(-.36,.32),(-.3,0)],.05,c,rot=(-90,0,0))
+@it("gloves",view=(60,0,20))
+def f(m,c,d): [(m.box((x*.19,0,-.05),(.2,.17,.32),c,top=.85),m.box((x*.19,0,.16),(.17,.14,.16),shade(c,.85)),m.box((x*.19-x*.12,-.03,.06),(.06,.08,.14),shade(c,.85))) for x in(-1,1)]
+@it("coif",view=(78,0,28))
+def f(m,c,d): m.ball((0,0,.02),.27,c,(1,1.05,1)); m.box((0,-.23,-.1),(.26,.14,.3),"#1a1410"); m.box((0,.1,-.24),(.44,.3,.18),shade(c,.85))
+@it("leatherbody",view=(82,0,20))
+def f(m,c,d): m.box((0,0,-.14),(.4,.24,.32),c,top=1.15); m.box((0,0,.16),(.52,.28,.3),c,top=.85); m.box((0,-.13,-.24),(.44,.04,.08),"#3a2618"); [m.box((0,-.15,-.08+i*.12),(.14,.03,.03),"#e6dcc0",(0,20,0)) for i in range(3)]; [m.box((x*.3,0,.18),(.16,.2,.22),shade(c,.85),(0,-x*25,0)) for x in(-1,1)]
+@it("robetop",view=(82,0,20))
+def f(m,c,d): m.box((0,0,-.05),(.4,.24,.55),c,top=1.1); [m.box((x*.32,0,.05),(.17,.2,.46),shade(c,.88),(0,-x*28,0),top=.7) for x in(-1,1)]; m.box((0,-.13,0),(.07,.03,.55),"#d8b84a"); m.box((0,-.02,.24),(.2,.24,.06),"#d8b84a")
+@it("robeskirt",view=(82,0,20))
+def f(m,c,d): m.lathe([(.36,-.4),(.27,0),(.17,.35),(.12,.35)],[c,shade(c,1.1),c],9,scale=(1,.8,1)); m.lathe([(.37,-.42),(.36,-.34),(.3,-.34)],"#d8b84a",9,scale=(1,.8,1))
+@it("wizhat",view=(75,0,20))
+def f(m,c,d): m.cyl((0,0,-.2),.4,.4,.04,c,10); m.cyl((0,0,-.18),.22,.1,.38,c,8,base=True); m.cyl((0,0,.19),.1,0,.3,shade(c,.88),7,(0,28,0),base=True); m.cyl((0,0,-.13),.225,.205,.07,"#d8b84a",8)
+@it("wool")
+def f(m,c,d): m.ball((0,0,0),.24,c,(1,1,1),1,.08); m.ball((.2,.05,-.03),.17,shade(c,.93),sub=1,rough=.08); m.ball((-.18,.08,-.04),.18,shade(c,.96),sub=1,rough=.08); m.ball((0,-.18,-.05),.16,c,sub=1,rough=.08)
+@it("tinderbox")
+def f(m,c,d): m.box((0,0,0),(.5,.34,.2),c); m.box((0,.14,.2),(.5,.05,.3),shade(c,.85),(-15,0,0)); m.box((0,0,.1),(.42,.26,.02),"#2a2018"); m.box((-.08,0,.14),(.18,.08,.08),"#8d8986",(0,0,20)); m.ball((.13,0,.13),.07,"#4a4a50")
+@it("net",view=(50,0,30))
+def f(m,c,d): m.ring((0,.1,0),.28,.025,WD,10); [m.box((-.2+i*.1,.1,-.02),(.015,.5-.1*abs(i-2),.02),c) for i in range(5)]; [m.box((0,-.1+i*.1,-.02),(.5-.1*abs(i-2),.015,.02),c) for i in range(5)]; m.cyl((0,-.4,0),.03,.03,.45,WD,5,(90,0,0))
+@it("fishing_rod","fly_rod",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.2),.03,.012,1.4,c,5,base=True); m.cyl((.05,0,-.02),.06,.06,.05,"#5a5c60",7,(90,0,0)); m.box((.13,0,.85),(.01,.01,.7),"#efe8d0",(0,-14,0)); m.ball((.23,0,.5),.045,"#d03030")
+@it("lobster_pot")
+def f(m,c,d): m.box((0,0,0),(.6,.42,.05),WD,rot=(0,0,0)); [m.ring((x,0,.02),.2,.025,c,10,4,(90,0,90),.5) for x in(-.27,-.09,.09,.27)]; [m.box((0,math.cos(a)*.2,.02+math.sin(a)*.2),(.58,.02,.02),c) for a in(.5,1.57,2.6)]
+@it("seeds")
+def f(m,c,d): [m.ball((math.cos(i*2.4)*.05*i**.8,math.sin(i*2.4)*.05*i**.8,.02*(i%3)),.075,shade(c,.85+.1*(i%4)),(1,.7,.6),1) for i in range(9)]
+@it("herb",view=(55,0,20))
+def f(m,c,d): [m.poly([(0,0),(.1,.14),(.07,.34),(0,.46),(-.07,.34),(-.1,.14)],.025,shade(c,.85+.09*i),rot=(-50,0,a),pos=(0,0,.02*i)) for i,a in enumerate((-60,-20,20,60,0))]; m.box((0,-.13,0),(.03,.3,.03),shade(c,.7))
+@it("uncut")
+def f(m,c,d): m.ball((0,0,0),.24,shade(c,.75),(1.1,.9,.8),1,.16)
+@it("gem",view=(66,0,20))
+def f(m,c,d): m.lathe([(.02,-.25),(.27,.05),(.17,.18)],[c,shade(c,1.25)],8)
+@it("ring",view=(50,0,20))
+def f(m,c,d): m.ring((0,0,0),.24,.045,c,14,5)
+@it("amulet",view=(35,0,0))
+def f(m,c,d): m.ring((0,.1,0),.26,.022,c,14,4,scale=(.85,1.1,1)); m.ball((0,-.24,.0),.12,d,(1,1.2,.6)); m.ring((0,-.24,0),.12,.03,c,8,4)
+@it("rune",view=(40,0,15))
+def f(m,c,d): m.ball((0,0,0),.33,c,(1.05,1,.42),1,.06); m.ball((0,-.02,.1),.17,d,(1,1,.4),1); m.box((0,-.02,.17),(.04,.24,.02),"#ffffff"); m.box((0,-.02,.17),(.2,.04,.02),"#ffffff",(0,0,30))
+def bone1(m,c,s,z=0,r=0): 
+    M_=(r,); a=math.radians(r); m.cyl((0,0,z),.05*s,.05*s,.6*s,c,6,(90,0,r))
+    for k in(-1,1):
+        x,y=math.sin(-a)*.3*s*k*-1*-1,math.cos(a)*.3*s*k
+        m.ball((x+.05*s,y,z),.075*s,c); m.ball((x-.05*s,y,z),.075*s,c)
+@it("bone",view=(45,0,40))
+def f(m,c,d): bone1(m,c,1)
+@it("bigbone",view=(45,0,20))
+def f(m,c,d): bone1(m,c,1.1,0,30); bone1(m,shade(c,.92),1.1,.1,-40)
+def potion(m,c,lv):
+    prof=[(.17,-.24),(.2,-.1),(.18,.04),(.08,.12),(.08,.24)]; g="#cfe3ea"; m.lathe(prof,[c if lv>=1 else g, c if lv>=2 else g, c if lv>=3 else g, g],8); m.cyl((0,0,.28),.07,.07,.09,"#8a5f35",6)
+for k in(0,1,2,3):
+    F["vial" if k==0 else f"potion{k}"]=((lambda k:lambda m,c,d:potion(m,c,k))(k),(72,0,20))
+@it("fang",view=LONG)
+def f(m,c,d): [m.cyl((x,0,0),.08,0,.5,c,6,(0,a,0)) for x,a in((-.1,-12),(.12,14))]
+@it("mushroom",view=(72,0,20))
+def f(m,c,d): m.cyl((0,0,-.1),.08,.07,.3,"#e8e0d0",7); m.cyl((0,0,.02),.28,.05,.2,c,9,base=True)
+@it("coins")
+def f(m,c,d): [m.cyl((x,y,z),.13,.13,.045,shade(c,.9+.07*(i%3)),9) for i,(x,y,z) in enumerate(((-.14,.05,0),(.14,.08,0),(0,-.14,0),(-.12,.05,.05),(.14,.07,.05),(.01,-.13,.05),(.02,.0,.1),(-.1,.06,.1),(.02,0,.15)))]
+@it("boots",view=(65,0,50))
+def f(m,c,d): [(m.box((x*.15,.08,.08),(.16,.2,.36),c),m.box((x*.15,-.05,-.13),(.17,.42,.13),shade(c,.85),topy=.8),m.box((x*.15,.08,.24),(.19,.23,.07),shade(c,1.2))) for x in(-1,1)]
+@it("cape",view=(80,0,20))
+def f(m,c,d): m.poly([(-.16,.4),(-.34,-.4),(0,-.46),(.34,-.4),(.16,.4)],.06,c); m.box((0,-.05,.38),(.36,.08,.07),"#d8b84a")
+@it("book",view=(50,0,30))
+def f(m,c,d): m.box((0,0,0),(.42,.54,.14),"#efe6cf"); m.box((0,0,.08),(.46,.58,.03),c); m.box((0,0,-.08),(.46,.58,.03),c); m.box((-.23,0,0),(.03,.58,.18),c); m.box((0,0,.1),(.2,.05,.02),"#d8b84a")
+@it("key",view=LONG)
+def f(m,c,d): m.ring((0,0,.28),.12,.035,c,8,4,(90,0,0)); m.box((0,0,-.05),(.05,.05,.46),c); m.box((.08,0,-.2),(.14,.04,.05),c); m.box((.07,0,-.09),(.1,.04,.05),c)
+@it("crown",view=(65,0,15))
+def f(m,c,d): m.lathe([(.26,-.1),(.3,.05),(.27,.05),(.24,-.08)],c,10); [m.cyl((math.cos(i*1.257)*.28,math.sin(i*1.257)*.28,.04),.07,0,.2,c,4,base=True) for i in range(5)]; m.ball((0,-.29,-.02),.05,"#7fe0d8")
+
+@it("plank",view=(52,0,38))
+def f(m,c,d):
+    for i in range(3): m.box((0,-.14+i*.13,-.06+i*.07),(.9,.2,.055),shade(c,.88+.09*i)); m.box((.451,-.14+i*.13,-.06+i*.07),(.01,.2,.05),shade(c,1.2))
+@it("nails")
+def f(m,c,d): [(m.cyl((x,y,.03*i),.028,.004,.34,shade(c,.85+.06*i),4,(90,0,a)),m.cyl((x-math.sin(math.radians(-a))*.0+math.sin(math.radians(a))*-.17,y+math.cos(math.radians(a))*.17,.03*i),.06,.06,.03,c,6,(90,0,a))) for i,(x,y,a) in enumerate(((-.16,.05,20),(.12,.12,-35),(.02,-.12,70),(.2,-.08,5),(-.08,.16,-60)))]
+@it("saw",view=(80,0,20))
+def f(m,c,d): m.poly([(-.42,-.02),(.34,-.12),(.34,.16),(-.42,.09)],.025,c); [m.poly([(-.38+i*.1,-.015-.013*i),(-.33+i*.1,-.09-.013*i),(-.28+i*.1,-.03-.013*i)],.025,shade(c,.9)) for i in range(7)]; m.ring((.45,0,.02),.13,.045,"#8a5a30",8,4,(90,0,0))
+@it("cloth",view=(50,0,32))
+def f(m,c,d): m.cyl((0,0,0),.17,.17,.72,c,9,(0,90,0)); m.cyl((0,0,0),.05,.05,.86,"#8a5a30",6,(0,90,0)); m.box((0,-.22,-.15),(.7,.24,.025),shade(c,1.12)); [m.cyl((x,0,0),.173,.173,.05,shade(c,.7),9,(0,90,0)) for x in(-.24,.24)]
+@it("snare",view=(60,0,30))
+def f(m,c,d): m.box((-.2,.05,.1),(.04,.04,.55),"#8a5a30"); m.box((.0,.05,.36),(.44,.04,.04),"#8a5a30"); m.ring((.16,.05,.05),.17,.02,c,10,4,(90,0,0)); m.box((.16,.05,.28),(.02,.02,.14),c); m.box((-.2,.05,-.15),(.16,.16,.05),"#6a4526")
+@it("boxtrap",view=(55,0,35))
+def f(m,c,d): m.box((0,0,-.05),(.6,.42,.32),c); [m.box((x,0,-.05),(.05,.45,.35),shade(c,.7)) for x in(-.28,.0,.28)]; m.box((.0,-.215,.0),(.5,.02,.2),"#241a12"); m.box((0,-.2,.22),(.6,.05,.3),shade(c,1.15),(-28,0,0))
+@it("bfnet",view=LONG)
+def f(m,c,d): m.cyl((0,0,-.2),.025,.025,.85,WD,5,base=True); m.ring((0,0,.78),.17,.02,"#8d8986",10,4,(90,0,0)); m.cyl((0,.02,.78),.16,.03,.34,c,8,(-70,0,0),base=True)
+@it("jar",view=(74,0,20))
+def f(m,c,d):
+    m.lathe([(.18,-.24),(.2,-.18),(.2,.12),(.13,.2)],[c,"#e2eef2",c],9); m.cyl((0,0,.24),.15,.15,.07,"#8a5f35",9)
+    if d!=c: [m.poly([(0,0),(s*.12,.12),(s*.15,.02),(s*.09,-.1)][::s],.02,d,pos=(0,-.205,-.03)) for s in(1,-1)]; m.box((0,-.215,-.03),(.025,.025,.17),"#201814")
+@it("rope",view=(45,0,20))
+def f(m,c,d): [m.ring((0,0,-.1+i*.07),.25-.012*(i%2),.045,shade(c,.86+.07*i),11,4) for i in range(4)]; m.cyl((.3,-.12,-.08),.035,.03,.3,c,5,(90,0,30))
+@it("newt",view=(35,0,25))
+def f(m,c,d):
+    for i in range(6): m.ball((math.sin(i*.8)*.05,.3-i*.13,0),.05+.035*min(i,3)-(.02 if i==5 else 0),shade(c,.9+.05*(i%2)),(1,1.2,.7))
+    [m.box((s*.14,y,-.03),(.16,.045,.04),shade(c,.8),(0,0,s*a)) for s in(-1,1) for y,a in((.0,-25),(-.24,25))]; [m.ball((s*.05,-.41,.05),.022,"#15110f") for s in(-1,1)]
+@it("critter",view=(70,0,60))
+def f(m,c,d): m.ball((0,.05,0),.15,c,(1,1.9,.9)); m.ball((0,-.27,.1),.11,c); m.cyl((0,-.37,.08),.06,.02,.1,shade(c,.7),6,(90,0,0)); m.cyl((0,.42,.06),.05,.02,.3,shade(c,.75),5,(-70,0,0)); [m.ball((s*.07,-.23,.2),.035,shade(c,.8)) for s in(-1,1)]; [m.box((s*.08,y,-.15),(.05,.06,.12),shade(c,.7)) for s in(-1,1) for y in(-.1,.2)]; m.ball((.07,-.33,.13),.02,"#15110f"); m.ball((-.07,-.33,.13),.02,"#15110f")
+@it("hopper",view=(70,0,50))
+def f(m,c,d): m.ball((0,.04,0),.24,c,(1,1.15,1)); m.ball((0,-.2,.14),.15,c); [m.ball((s*.07,-.12,.33),.05,shade(c,1.15),(1,.6,2.2)) for s in(-1,1)]; [m.ball((s*.09,-.31,.17),.025,"#15110f") for s in(-1,1)]; m.ball((0,-.35,.11),.025,"#d88a80"); m.ball((0,.32,.02),.09,shade(c,1.3)); [m.ball((s*.15,.0,-.18),.09,shade(c,.85),(1,1.5,.6)) for s in(-1,1)]
+@it("salvage",view=(52,0,32))
+def f(m,c,d): m.box((0,0,0),(.62,.44,.36),c); [m.box((x,0,0),(.07,.47,.39),shade(c,.6)) for x in(-.27,.27)]; m.box((.02,-.02,.24),(.6,.42,.05),shade(c,1.2),(9,0,7)); m.ring((-.05,-.235,.0),.08,.02,"#5a5c60",7,3,(90,0,0)); m.ball((.2,-.1,.24),.07,"#4a7a4a"); m.cyl((-.2,.05,.25),.03,.03,.4,"#8a5a30",4,(60,0,30))
+@it("coconut",view=(60,0,20))
+def f(m,c,d): m.ball((0,0,0),.27,c,(1,1,.95),1,.05); [m.ball((x,-.2,y),.035,"#241810") for x,y in((-.06,.14),(.06,.14),(0,.05))]; [m.box((math.cos(a)*.24,math.sin(a)*.24,.05),(.03,.03,.24),shade(c,.75),(0,14*math.cos(a),0)) for a in(0,1.2,2.4,3.6,4.8)]
+
+def render_setup(scene):
+    scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=12; scene.cycles.max_bounces=1; scene.cycles.use_denoising=False
+    scene.render.resolution_x=scene.render.resolution_y=RES; scene.render.film_transparent=True; scene.view_settings.view_transform="Standard"; scene.render.use_persistent_data=False
+    w=bpy.data.worlds.new("w"); scene.world=w; w.color=(.55,.55,.55)
+    if w.node_tree is None: w.use_nodes=True
+    bg=next((n for n in w.node_tree.nodes if n.type=="BACKGROUND"),None)
+    if bg: bg.inputs[0].default_value=(1,1,1,1); bg.inputs[1].default_value=.55
+    s=bpy.data.lights.new("s","SUN"); s.energy=2.6; so=bpy.data.objects.new("s",s); so.rotation_euler=(math.radians(35),math.radians(-30),0); scene.collection.objects.link(so)
+    c=bpy.data.cameras.new("c"); c.type="ORTHO"; co=bpy.data.objects.new("c",c); co.location=(0,0,10); scene.collection.objects.link(co); scene.camera=co; return co
+RES=36
+def outline(path):
+    img=bpy.data.images.load(path,check_existing=False); a=np.array(img.pixels[:]).reshape(RES,RES,4); bpy.data.images.remove(img)
+    s=a[...,3]>.45; o=np.zeros_like(a); o[s]=a[s]; o[s,3]=1; e=np.zeros_like(s)
+    e[1:]|=s[:-1]; e[:-1]|=s[1:]; e[:,1:]|=s[:,:-1]; e[:,:-1]|=s[:,1:]; e&=~s; o[e]=(.03,.02,.01,1)
+    n=bpy.data.images.new("o",RES,RES,alpha=True); n.pixels=o.ravel().tolist(); n.filepath_raw=path; n.file_format="PNG"; n.save(); bpy.data.images.remove(n)
+
+if __name__=="__main__":
+    k,n=(int(x) for x in sys.argv[1].split("/")) if len(sys.argv)>1 else (0,1)
+    items=json.load(open(f"{ROOT}/data/items.json"))
+    if len(sys.argv)>2 and sys.argv[2]=="new": items={i:d for i,d in items.items() if not os.path.exists(f"{ROOT}/assets/icons/{i}.png")}
+    reset(); sc=bpy.context.scene; cam=render_setup(sc)
+    if n>1: sc.render.threads_mode="FIXED"; sc.render.threads=1
+    for i,(id,d) in enumerate(items.items()):
+        if i%n!=k: continue
+        fn,view=F[d["model"]]; m=Mesh(5); m.ground=False; m.ao=.5; m.aod=.15; m.grad=(1,1)
+        for c in (d["col"],d["col2"]):
+            if d["model"] in METALLIC: dye(c,"metal")
+            elif d["model"] in WOODEN: dye(c,"grain")
+        fn(m,d["col"],d["col2"]); o=m.obj(id); export([o],f"{ROOT}/assets/items/{id}.glb")
+        if len(sys.argv)>2 and sys.argv[2]=="models": bpy.data.objects.remove(o); _tex.pop(d["col"],None); _tex.pop(d["col2"],None); continue
+        R=Euler([math.radians(a) for a in ((-90+0,0,0))]).to_matrix()
+        # orient so the camera (looking down -Z) sees the item from its `view` elevation
+        el,roll,yaw=view; R=(Euler((math.radians(-el),0,0)).to_matrix() @ Euler((0,0,math.radians(yaw))).to_matrix())
+        if view is LONG: R=Euler((0,0,math.radians(-40))).to_matrix() @ Euler((math.radians(-90),0,0)).to_matrix() @ Euler((0,0,math.radians(18))).to_matrix()
+        o.rotation_mode="QUATERNION"; o.rotation_quaternion=R.to_quaternion()
+        vs=[R@v.co for v in o.data.vertices]; lo=[min(v[a] for v in vs) for a in(0,1)]; hi=[max(v[a] for v in vs) for a in(0,1)]
+        o.location=(-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,0); cam.data.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1],.42)*1.12
+        p=f"{ROOT}/assets/icons/{id}.png"; sc.render.filepath=p; bpy.ops.render.render(write_still=True); outline(p); bpy.data.objects.remove(o)
+    print("ITEMS done",k)
