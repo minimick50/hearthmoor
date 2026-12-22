@@ -23,18 +23,27 @@ func setup() -> void:
 		add_child(c)
 		tabs[t[0]] = c
 	_inv(); _stats(); _worn(); _prayer(); _magic(); _settings()
-	Game.inv_changed.connect(refresh_inv)
-	Game.inv_changed.connect(refresh_magic)
-	Game.stats_changed.connect(func() -> void: refresh_stats(); refresh_magic(); refresh_worn(); refresh_prayer(); if hud.tab == "combat": refresh_combat())
-	Game.equip_changed.connect(func() -> void: refresh_worn(); refresh_combat())
-	Game.prayers_changed.connect(refresh_prayer)
+	# Only the tab that is open is redrawn. The others catch up when they are opened.
+	Game.inv_changed.connect(func() -> void: _redraw(["inv", "magic"]))
+	Game.stats_changed.connect(func() -> void: _redraw(["stats", "magic", "worn", "prayer", "combat"]))
+	Game.equip_changed.connect(func() -> void: _redraw(["worn", "combat", "magic"]))
+	Game.prayers_changed.connect(func() -> void: _redraw(["prayer"]))
 	Game.quests_changed.connect(refresh_quests)
+
+func _redraw(which: Array) -> void:
+	if not hud.tab in which: return
+	match hud.tab:
+		"inv": refresh_inv()
+		"stats": refresh_stats()
+		"worn": refresh_worn()
+		"prayer": refresh_prayer()
+		"magic": refresh_magic()
+		"combat": refresh_combat()
 
 func show_tab(id: String) -> void:
 	for t: String in tabs: tabs[t].visible = t == id
-	match id:
-		"combat": refresh_combat()
-		"quests": refresh_quests()
+	if id == "quests": refresh_quests()
+	else: _redraw([id])
 
 # ---------------------------------------------------------------- inventory
 func _inv() -> void:
