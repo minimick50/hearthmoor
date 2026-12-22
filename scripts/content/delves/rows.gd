@@ -13,7 +13,7 @@ const ALL: Array[Dictionary] = [
 	{"lv": 20, "name": "The Snib Drains", "where": "Goblin Camp", "at": [30, 29], "mouth": ["manhole", "Goblin manhole"], "plan": [1, false, false], "round": false, "floor": T.MUD, "hall": T.STONE, "wall": "cavewall", "climate": "rootdark", "track": "snib",
 		"props": ["barrel_group", "pipe_riser", "junk_heap"], "small": ["mushrooms", "bone_bits"], "trick": "barrels", "skill": "strength", "item": "dl_manhole", "boss": "dl_b20",
 		"hint": "Goblins have discovered plumbing. The door is held by two plates, and there are two barrels. A goblin worked that out, so you can."},
-	{"lv": 25, "name": "The Honey Vaults", "where": "Greyoak Forest", "at": [27, 63], "mouth": ["dl_burrow", "Humming burrow"], "plan": [2, false, false], "round": true, "floor": T.DIRT, "hall": T.CLAY, "wall": "cavewall", "climate": "dl_honey", "track": "roots",
+	{"lv": 25, "name": "The Honey Vaults", "where": "Greyoak Forest", "at": [35, 70], "mouth": ["dl_burrow", "Humming burrow"], "plan": [2, false, false], "round": true, "floor": T.DIRT, "hall": T.CLAY, "wall": "cavewall", "climate": "dl_honey", "track": "roots",
 		"props": ["beehive", "big_root", "stump_big"], "small": ["mushrooms", "hung_roots"], "trick": "dance", "skill": "farming", "item": "dl_signet", "boss": "dl_b25",
 		"hint": "The bees dance the way across. Watch it, remember it, and put your feet where they put theirs. They sting for spelling mistakes."},
 	{"lv": 30, "name": "The Brothers' Barrow", "where": "The Ogre Hills", "at": [112, 52], "mouth": ["crypt_door", "Barrow door"], "plan": [3, false, false], "round": false, "floor": T.STONE, "hall": T.CAVE, "wall": "cavewall", "climate": "cave", "track": "depths",
@@ -159,7 +159,7 @@ static func npcs(brain: Callable) -> Dictionary:
 			var m: Array = MOBS[lv][k]
 			var l := lv * float(m[3])
 			var row := {"name": m[0], "examine": m[1], "model": m[2], "level": roundi(l), "hp": roundi(l * 1.05 + 3), "atk": roundi(l * 0.8), "def": roundi(l * 0.66), "max": maxi(1, roundi(l * 0.12)), "speed": 4, "acc": mini(0, int(l) - 22), "respawn": 60, "aggro": 3,
-				"always": [["bones", 1, 1]], "drops": [["coins", int(l * 1.5), int(l * 7), 45], ["nothing", 1, 1, 30], [["chaos_rune", "death_rune"][int(lv > 45)], 1, 2 + lv / 12, 12], [food(lv), 1, 1, 13]]}
+				"always": [["tr_old_bones" if lv >= 45 else "bones", 1, 1]], "drops": [["coins", int(l * 1.5), int(l * 7), 45], ["nothing", 1, 1, 30], [["chaos_rune", "death_rune"][int(lv > 45)], 1, 2 + lv / 12, 12], [food(lv), 1, 1, 13]]}
 			row.merge(m[4], true)
 			out[mob_id(lv, k)] = row
 		var b: Array = BOSSES[lv]

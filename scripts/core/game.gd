@@ -150,6 +150,7 @@ func max_hp() -> int: return lvl("hitpoints")
 
 func add_xp(skill: String, amount: float) -> void:
 	if amount <= 0.0: return
+	amount *= Charms.lesson(skill)
 	var before := lvl(skill)
 	var past := Knacks.mastery(skill) if before >= 99 else 99
 	xp[skill] = minf(200000000.0, xp[skill] + amount)
@@ -239,6 +240,10 @@ func add_item(id: String, n := 1) -> int:
 		n -= 1
 	inv_changed.emit()
 	return n
+
+## Something that has just been gathered goes into its carrier if there is one, and otherwise into the bag.
+func gather(id: String) -> void: if not Charms.stow(id): add_item(id)
+func room_for(id: String) -> bool: return can_hold(id) or Charms.room(id)
 
 ## Adds items. Anything that does not fit goes to the bank, so nothing the player has earned is ever lost.
 func give(id: String, n := 1) -> void:

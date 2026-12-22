@@ -78,6 +78,10 @@ The quest tab lists 30 starter tasks that lead you through most of the skills.
 
 ## Getting better
 
+- **Where to train.** Click any skill in the skills tab, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
+- **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
+- **Things to do in the Cellar.** The Rungs train Agility and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The rune bench turns jewellery into charms (Runecraft).
+- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
 - **Mastery.** Past 99, a skill goes on to 120, with more points on the way.
 - **Skill capes.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 99. It makes that skill's knack better while you wear it.

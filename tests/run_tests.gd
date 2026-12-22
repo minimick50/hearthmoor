@@ -372,6 +372,7 @@ func test_make() -> void:
 		var at: WorldObject = null
 		if r.station != "":
 			at = obj("range" if r.station == "cook" else r.station)
+			if at == null: at = w.objects.filter(func(o: WorldObject) -> bool: return o.def.station == r.station)[0]
 			near(at)
 		var tries := 6
 		for t: String in r.tools: Game.add_item(t)

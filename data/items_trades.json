@@ -1,0 +1,950 @@
+{
+ "tr_acorn": {
+  "name": "Acorn",
+  "examine": "Great things, eventually. Plant it in a timber plot.",
+  "value": 40,
+  "model": "seeds",
+  "col": "#8a6a3a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_willow_seed": {
+  "name": "Willow seed",
+  "examine": "It is already drooping. Plant it in a timber plot.",
+  "value": 120,
+  "model": "seeds",
+  "col": "#8aa85a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_maple_seed": {
+  "name": "Maple seed",
+  "examine": "It comes with its own wing. Plant it in a timber plot.",
+  "value": 320,
+  "model": "seeds",
+  "col": "#c8642a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_yew_seed": {
+  "name": "Yew seed",
+  "examine": "Dark, slow and very small. Plant it in a timber plot.",
+  "value": 800,
+  "model": "seeds",
+  "col": "#7a2a2a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_elder_seed": {
+  "name": "Elder seed",
+  "examine": "It is older than you are. Plant it in a timber plot.",
+  "value": 1900,
+  "model": "seeds",
+  "col": "#4a3a6a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_apple_pip": {
+  "name": "Apple pip",
+  "examine": "You ate around it. Plant it in a fruit plot.",
+  "value": 50,
+  "model": "seeds",
+  "col": "#5a3420",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_pear_pip": {
+  "name": "Pear pip",
+  "examine": "Like an apple pip, but with standards. Plant it in a fruit plot.",
+  "value": 140,
+  "model": "seeds",
+  "col": "#3a2a1a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_quince_pip": {
+  "name": "Quince pip",
+  "examine": "Nobody is quite sure what it wants to be. Plant it in a fruit plot.",
+  "value": 360,
+  "model": "seeds",
+  "col": "#c8a02a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_cherry_stone": {
+  "name": "Cherry stone",
+  "examine": "Tinker, tailor, soldier. Plant it in a fruit plot.",
+  "value": 850,
+  "model": "seeds",
+  "col": "#d8b890",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_lemon_pip": {
+  "name": "Lemon pip",
+  "examine": "It has a hard life ahead, and it knows. Plant it in a fruit plot.",
+  "value": 2000,
+  "model": "seeds",
+  "col": "#e8dc9a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "apple": {
+  "name": "Apple",
+  "examine": "One a day, they say, and then do not say what happens.",
+  "value": 20,
+  "model": "tr_fruit",
+  "col": "#c8342a",
+  "col2": "#4a7a2f",
+  "heal": 3
+ },
+ "pear": {
+  "name": "Pear",
+  "examine": "Ripe for about eleven minutes.",
+  "value": 45,
+  "model": "tr_fruit",
+  "col": "#a8b83a",
+  "col2": "#4a7a2f",
+  "heal": 4
+ },
+ "quince": {
+  "name": "Quince",
+  "examine": "Do not eat it like that. You will want to eat it like that.",
+  "value": 90,
+  "model": "tr_fruit",
+  "col": "#e0b830",
+  "col2": "#4a7a2f",
+  "heal": 5
+ },
+ "cherries": {
+  "name": "Cherries",
+  "examine": "They come in twos, and they do not like to be parted.",
+  "value": 160,
+  "model": "tr_fruit",
+  "col": "#9a1a2e",
+  "col2": "#4a7a2f",
+  "heal": 6
+ },
+ "lemon": {
+  "name": "Lemon",
+  "examine": "It looks cheerful. It is not.",
+  "value": 260,
+  "model": "tr_fruit",
+  "col": "#f0dc3a",
+  "col2": "#4a7a2f",
+  "heal": 4
+ },
+ "apple_pie": {
+  "name": "Apple pie",
+  "examine": "It is cooling on somebody's windowsill, and the windowsill is you.",
+  "value": 130,
+  "model": "pie",
+  "col": "#d8a050",
+  "col2": "#c8342a",
+  "heal": 10,
+  "lifts": {
+   "woodcutting": 2,
+   "farming": 2
+  }
+ },
+ "pear_tart": {
+  "name": "Pear tart",
+  "examine": "Light on its feet. So are you, for a bit.",
+  "value": 260,
+  "model": "pie",
+  "col": "#e0c070",
+  "col2": "#a8b83a",
+  "heal": 12,
+  "lifts": {
+   "thieving": 3,
+   "agility": 3
+  }
+ },
+ "quince_jelly": {
+  "name": "Quince jelly",
+  "examine": "It steadies the hand. It wobbles so that you do not have to.",
+  "value": 420,
+  "model": "jar",
+  "col": "#e07a2a",
+  "col2": "#c8a02a",
+  "heal": 13,
+  "lifts": {
+   "crafting": 4,
+   "smithing": 4
+  }
+ },
+ "cherry_cake": {
+  "name": "Cherry cake",
+  "examine": "All the cherries have sunk. It is traditional.",
+  "value": 640,
+  "model": "cake",
+  "col": "#c8705a",
+  "col2": "#9a1a2e",
+  "heal": 17,
+  "lifts": {
+   "fishing": 5,
+   "hunter": 5
+  }
+ },
+ "lemon_posset": {
+  "name": "Lemon posset",
+  "examine": "It clears the head, and then the nose.",
+  "value": 900,
+  "model": "bowl",
+  "col": "#f4ecb0",
+  "col2": "#f0dc3a",
+  "heal": 19,
+  "lifts": {
+   "herblore": 5,
+   "runecraft": 5
+  }
+ },
+ "tr_charcoal": {
+  "name": "Charcoal",
+  "examine": "It was a tree. It has thought about things.",
+  "value": 45,
+  "model": "ore",
+  "col": "#1c1b1f",
+  "col2": "#34323a"
+ },
+ "tr_popper": {
+  "name": "Popper",
+  "examine": "It pops.",
+  "value": 90,
+  "model": "tr_firework",
+  "col": "#c8a030",
+  "col2": "#a83a2a"
+ },
+ "tr_fizzer": {
+  "name": "Fizzer",
+  "examine": "It fizzes, and then it pops.",
+  "value": 260,
+  "model": "tr_firework",
+  "col": "#80b8e0",
+  "col2": "#e8ecf0"
+ },
+ "tr_comet": {
+  "name": "Comet",
+  "examine": "Stand back. No, further.",
+  "value": 700,
+  "model": "tr_firework",
+  "col": "#4a60d8",
+  "col2": "#ff60c0"
+ },
+ "tr_cathedral": {
+  "name": "Cathedral",
+  "examine": "It takes up most of the sky, and all of the conversation.",
+  "value": 1500,
+  "model": "tr_firework",
+  "col": "#a83a2a",
+  "col2": "#ffd040"
+ },
+ "tr_bronze_tips": {
+  "name": "Bronze dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 2,
+  "model": "arrowtips",
+  "col": "#c08a4a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_bronze_dart": {
+  "name": "Bronze dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 5,
+  "model": "thorn_dart",
+  "col": "#c08a4a",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 6,
+    "rstr": 5
+   }
+  }
+ },
+ "tr_iron_tips": {
+  "name": "Iron dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 5,
+  "model": "arrowtips",
+  "col": "#8f8a86",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_iron_dart": {
+  "name": "Iron dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 8,
+  "model": "thorn_dart",
+  "col": "#8f8a86",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 9,
+    "rstr": 8
+   }
+  }
+ },
+ "tr_steel_tips": {
+  "name": "Steel dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 14,
+  "model": "arrowtips",
+  "col": "#c0c4c8",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_steel_dart": {
+  "name": "Steel dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 17,
+  "model": "thorn_dart",
+  "col": "#c0c4c8",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 5
+   },
+   "bonus": {
+    "atk_ranged": 13,
+    "rstr": 13
+   }
+  }
+ },
+ "tr_cobalt_tips": {
+  "name": "Cobalt dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 40,
+  "model": "arrowtips",
+  "col": "#4a6fc8",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_cobalt_dart": {
+  "name": "Cobalt dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 43,
+  "model": "thorn_dart",
+  "col": "#4a6fc8",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "atk_ranged": 19,
+    "rstr": 19
+   }
+  }
+ },
+ "tr_verdite_tips": {
+  "name": "Verdite dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 90,
+  "model": "arrowtips",
+  "col": "#4f9a5a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_verdite_dart": {
+  "name": "Verdite dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 93,
+  "model": "thorn_dart",
+  "col": "#4f9a5a",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "atk_ranged": 27,
+    "rstr": 26
+   }
+  }
+ },
+ "tr_sunsteel_tips": {
+  "name": "Sunsteel dart tips",
+  "examine": "Sharp at one end, which is the point.",
+  "value": 220,
+  "model": "arrowtips",
+  "col": "#e8b04a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "tr_sunsteel_dart": {
+  "name": "Sunsteel dart",
+  "examine": "Throw it. Do not run after it.",
+  "value": 223,
+  "model": "thorn_dart",
+  "col": "#e8b04a",
+  "col2": "#e8e4d8",
+  "stack": true,
+  "thrown": true,
+  "speed": 4,
+  "range": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "atk_ranged": 37,
+    "rstr": 33
+   }
+  }
+ },
+ "tr_house_normal": {
+  "name": "Plain birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 20,
+  "model": "tr_birdhouse",
+  "col": "#a8804e",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_oak": {
+  "name": "Oak birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 50,
+  "model": "tr_birdhouse",
+  "col": "#9a7040",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_willow": {
+  "name": "Willow birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 110,
+  "model": "tr_birdhouse",
+  "col": "#b09a5a",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_maple": {
+  "name": "Maple birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 220,
+  "model": "tr_birdhouse",
+  "col": "#b8683a",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_yew": {
+  "name": "Yew birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 420,
+  "model": "tr_birdhouse",
+  "col": "#7a3f2a",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_elder": {
+  "name": "Elder birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 850,
+  "model": "tr_birdhouse",
+  "col": "#5a4a7a",
+  "col2": "#4a2f1c"
+ },
+ "angler_potion_3": {
+  "name": "Angler's potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 64,
+  "model": "potion3",
+  "col": "#4aa0b8",
+  "col2": "#6b4a2b",
+  "potion": "angler",
+  "dose": 3
+ },
+ "angler_potion_2": {
+  "name": "Angler's potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 44,
+  "model": "potion2",
+  "col": "#4aa0b8",
+  "col2": "#6b4a2b",
+  "potion": "angler",
+  "dose": 2
+ },
+ "angler_potion_1": {
+  "name": "Angler's potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 24,
+  "model": "potion1",
+  "col": "#4aa0b8",
+  "col2": "#6b4a2b",
+  "potion": "angler",
+  "dose": 1
+ },
+ "sneaking_potion_3": {
+  "name": "Sneaking potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 84,
+  "model": "potion3",
+  "col": "#5a5a7a",
+  "col2": "#6b4a2b",
+  "potion": "sneaking",
+  "dose": 3
+ },
+ "sneaking_potion_2": {
+  "name": "Sneaking potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 57,
+  "model": "potion2",
+  "col": "#5a5a7a",
+  "col2": "#6b4a2b",
+  "potion": "sneaking",
+  "dose": 2
+ },
+ "sneaking_potion_1": {
+  "name": "Sneaking potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 30,
+  "model": "potion1",
+  "col": "#5a5a7a",
+  "col2": "#6b4a2b",
+  "potion": "sneaking",
+  "dose": 1
+ },
+ "workshop_potion_3": {
+  "name": "Workshop potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 164,
+  "model": "potion3",
+  "col": "#b87a3a",
+  "col2": "#6b4a2b",
+  "potion": "workshop",
+  "dose": 3
+ },
+ "workshop_potion_2": {
+  "name": "Workshop potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 110,
+  "model": "potion2",
+  "col": "#b87a3a",
+  "col2": "#6b4a2b",
+  "potion": "workshop",
+  "dose": 2
+ },
+ "workshop_potion_1": {
+  "name": "Workshop potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 57,
+  "model": "potion1",
+  "col": "#b87a3a",
+  "col2": "#6b4a2b",
+  "potion": "workshop",
+  "dose": 1
+ },
+ "greater_energy_potion_3": {
+  "name": "Greater energy potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 344,
+  "model": "potion3",
+  "col": "#e8c040",
+  "col2": "#6b4a2b",
+  "potion": "greater_energy",
+  "dose": 3
+ },
+ "greater_energy_potion_2": {
+  "name": "Greater energy potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 230,
+  "model": "potion2",
+  "col": "#e8c040",
+  "col2": "#6b4a2b",
+  "potion": "greater_energy",
+  "dose": 2
+ },
+ "greater_energy_potion_1": {
+  "name": "Greater energy potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 117,
+  "model": "potion1",
+  "col": "#e8c040",
+  "col2": "#6b4a2b",
+  "potion": "greater_energy",
+  "dose": 1
+ },
+ "greater_prayer_potion_3": {
+  "name": "Greater prayer potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 524,
+  "model": "potion3",
+  "col": "#60e0d0",
+  "col2": "#6b4a2b",
+  "potion": "greater_prayer",
+  "dose": 3
+ },
+ "greater_prayer_potion_2": {
+  "name": "Greater prayer potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 350,
+  "model": "potion2",
+  "col": "#60e0d0",
+  "col2": "#6b4a2b",
+  "potion": "greater_prayer",
+  "dose": 2
+ },
+ "greater_prayer_potion_1": {
+  "name": "Greater prayer potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 177,
+  "model": "potion1",
+  "col": "#60e0d0",
+  "col2": "#6b4a2b",
+  "potion": "greater_prayer",
+  "dose": 1
+ },
+ "greater_battle_potion_3": {
+  "name": "Battle potion(3)",
+  "examine": "3 doses. It smells like hard work.",
+  "value": 1404,
+  "model": "potion3",
+  "col": "#c0302a",
+  "col2": "#6b4a2b",
+  "potion": "greater_battle",
+  "dose": 3
+ },
+ "greater_battle_potion_2": {
+  "name": "Battle potion(2)",
+  "examine": "2 doses. It smells like hard work.",
+  "value": 937,
+  "model": "potion2",
+  "col": "#c0302a",
+  "col2": "#6b4a2b",
+  "potion": "greater_battle",
+  "dose": 2
+ },
+ "greater_battle_potion_1": {
+  "name": "Battle potion(1)",
+  "examine": "1 dose. It smells like hard work.",
+  "value": 470,
+  "model": "potion1",
+  "col": "#c0302a",
+  "col2": "#6b4a2b",
+  "potion": "greater_battle",
+  "dose": 1
+ },
+ "tr_mist_rune": {
+  "name": "Mist rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#a8c4d8",
+  "col2": "#3465d6",
+  "stack": true
+ },
+ "tr_dust_rune": {
+  "name": "Dust rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#c8b48a",
+  "col2": "#8a5a2c",
+  "stack": true
+ },
+ "tr_mud_rune": {
+  "name": "Mud rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#6a4a2e",
+  "col2": "#3465d6",
+  "stack": true
+ },
+ "tr_smoke_rune": {
+  "name": "Smoke rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#6a6a72",
+  "col2": "#d8321f",
+  "stack": true
+ },
+ "tr_steam_rune": {
+  "name": "Steam rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#d8dce4",
+  "col2": "#d8321f",
+  "stack": true
+ },
+ "tr_lava_rune": {
+  "name": "Lava rune",
+  "examine": "Two runes that have agreed to share.",
+  "value": 11,
+  "model": "rune",
+  "col": "#8a3018",
+  "col2": "#ff8030",
+  "stack": true
+ },
+ "tr_ring_forge": {
+  "name": "Ring of the forge",
+  "examine": "While you wear it, iron never crumbles, and one bar in ten comes out as two.",
+  "value": 900,
+  "model": "ring",
+  "col": "#e8882a",
+  "col2": "#a8321a",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "def_melee": 1
+   }
+  },
+  "untradeable": true
+ },
+ "tr_ring_guild": {
+  "name": "Guild ring",
+  "examine": "Rub it, and stand in front of any orders board that you have been near.",
+  "value": 1200,
+  "model": "ring",
+  "col": "#4aa9e8",
+  "col2": "#d8b050",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "prayer": 1
+   }
+  },
+  "untradeable": true
+ },
+ "tr_amulet_harvest": {
+  "name": "Amulet of plenty",
+  "examine": "One crop in five comes with a friend.",
+  "value": 1800,
+  "model": "amulet",
+  "col": "#5aa848",
+  "col2": "#d8b050",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 4
+   }
+  },
+  "untradeable": true
+ },
+ "tr_ring_magpie": {
+  "name": "Magpie ring",
+  "examine": "It likes shiny things, and it can smell them through rock.",
+  "value": 2600,
+  "model": "ring",
+  "col": "#e8ecf0",
+  "col2": "#1a1c24",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "str": 1
+   }
+  },
+  "untradeable": true
+ },
+ "tr_amulet_hush": {
+  "name": "Amulet of hush",
+  "examine": "Most people look straight past you. It is not personal.",
+  "value": 4200,
+  "model": "amulet",
+  "col": "#3a3a52",
+  "col2": "#a8a8c8",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 8
+   }
+  },
+  "untradeable": true
+ },
+ "tr_log_carrier": {
+  "name": "Log carrier",
+  "examine": "Logs go into it as you chop. It holds 28, and it tips itself out at a bank.",
+  "value": 0,
+  "model": "tr_basket",
+  "col": "#8a6238",
+  "col2": "#c89a5a",
+  "untradeable": true
+ },
+ "tr_creel": {
+  "name": "Fish creel",
+  "examine": "Fish go into it as you catch them. It holds 28. It will never smell of anything else.",
+  "value": 0,
+  "model": "tr_basket",
+  "col": "#b09a5a",
+  "col2": "#6a8aa0",
+  "untradeable": true
+ },
+ "tr_satchel": {
+  "name": "Herb satchel",
+  "examine": "Grimy herbs go into it as you pick them. It holds 28.",
+  "value": 0,
+  "model": "bag",
+  "col": "#4a6a3a",
+  "col2": "#c8a860",
+  "untradeable": true
+ },
+ "tr_barrow": {
+  "name": "Ore barrow",
+  "examine": "Ore and pay dirt go into it as you dig. It holds 28, and it squeaks. Coal has its own sack.",
+  "value": 0,
+  "model": "tr_basket",
+  "col": "#6a6a72",
+  "col2": "#a8483a",
+  "untradeable": true
+ },
+ "tr_guild_hat": {
+  "name": "Guild hat",
+  "examine": "It has a pencil behind its own ear. Each piece of the guild's clothes helps you learn a little faster, in everything but fighting.",
+  "value": 0,
+  "model": "cap",
+  "col": "#2f5a4a",
+  "col2": "#d8b050",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  },
+  "untradeable": true
+ },
+ "tr_guild_apron": {
+  "name": "Guild apron",
+  "examine": "Nineteen pockets, all full of string. Each piece of the guild's clothes helps you learn a little faster, in everything but fighting.",
+  "value": 0,
+  "model": "leatherbody",
+  "col": "#6a4a2a",
+  "col2": "#2f5a4a",
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": 6
+   }
+  },
+  "untradeable": true
+ },
+ "tr_guild_gloves": {
+  "name": "Guild gloves",
+  "examine": "The thumbs have been replaced. Each piece of the guild's clothes helps you learn a little faster, in everything but fighting.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#8a6238",
+  "col2": "#2f5a4a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  },
+  "untradeable": true
+ },
+ "tr_guild_boots": {
+  "name": "Guild boots",
+  "examine": "Something heavy has been dropped on them, and lost. Each piece of the guild's clothes helps you learn a little faster, in everything but fighting.",
+  "value": 0,
+  "model": "boots",
+  "col": "#4a3424",
+  "col2": "#d8b050",
+  "equip": {
+   "slot": "feet",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 2
+   }
+  },
+  "untradeable": true
+ },
+ "tr_box_0": {
+  "name": "Small locked tin",
+  "examine": "It rattles.",
+  "value": 60,
+  "model": "tr_lockbox",
+  "col": "#8a8f96",
+  "col2": "#c08a4a"
+ },
+ "tr_box_1": {
+  "name": "Locked tin",
+  "examine": "It rattles in a more expensive way.",
+  "value": 300,
+  "model": "tr_lockbox",
+  "col": "#6a7a8a",
+  "col2": "#c0c4c8"
+ },
+ "tr_box_2": {
+  "name": "Battered strongbox",
+  "examine": "Somebody has tried to open it with a horse.",
+  "value": 1400,
+  "model": "tr_lockbox",
+  "col": "#5a4a3a",
+  "col2": "#4a6fc8"
+ },
+ "tr_box_3": {
+  "name": "Banded strongbox",
+  "examine": "It does not rattle. It is too full.",
+  "value": 5200,
+  "model": "tr_lockbox",
+  "col": "#3a3a44",
+  "col2": "#e8b04a"
+ },
+ "paydirt": {
+  "name": "Pay dirt",
+  "examine": "Mud with prospects. Wash it in a trough.",
+  "value": 30,
+  "model": "ore",
+  "col": "#6a5236",
+  "col2": "#c8a040"
+ },
+ "tr_old_bones": {
+  "name": "Old bones",
+  "examine": "They have been down there long enough to have opinions.",
+  "value": 150,
+  "model": "bigbone",
+  "col": "#c8bc98",
+  "col2": "#6b4a2b"
+ }
+}

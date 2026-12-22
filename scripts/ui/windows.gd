@@ -394,11 +394,11 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 ## Things to do that are not in any table: courses, locks, altars and the like.
 const PLACES := {
 	"agility": [[30, "Sledge run, the Roof", "racing_sledge"], [45, "Ice tunnel, Frostholm", "mammoth_cloak"], [52, "Geyser steps, Kettle Hills", "steel_boots"], [52, "The Long Way Round, the Verge", "canopy_boots"]],
-	"thieving": [[38, "Rob Nan's vault, Bandit Hollow", "crypt_key"], [50, "Crack wall safes, Tallowgate", "coins"], [78, "Force the raiders' strongbox, Glassmoor", "shard_sabre"], [85, "Strongboxes in the Forfeit", "gold_bar"]],
-	"hunter": [[17, "Follow fox trails, Greyoak", "scrap_easy"], [52, "Jar wisps, the Sallowfen", "wisp_jar"]],
+	"thieving": [[8, "Pick a small locked tin", "tr_box_0"], [30, "Pick a locked tin", "tr_box_1"], [54, "Pick a battered strongbox", "tr_box_2"], [77, "Pick a banded strongbox", "tr_box_3"], [38, "Rob Nan's vault, Bandit Hollow", "crypt_key"], [50, "Crack wall safes, Tallowgate", "coins"], [78, "Force the raiders' strongbox, Glassmoor", "shard_sabre"], [85, "Strongboxes in the Forfeit", "gold_bar"]],
+	"hunter": [[6, "Birdhouse: plain", "tr_house_normal"], [18, "Birdhouse: oak", "tr_house_oak"], [31, "Birdhouse: willow", "tr_house_willow"], [45, "Birdhouse: maple", "tr_house_maple"], [60, "Birdhouse: yew", "tr_house_yew"], [74, "Birdhouse: elder", "tr_house_elder"], [17, "Follow fox trails, Greyoak", "scrap_easy"], [52, "Jar wisps, the Sallowfen", "wisp_jar"]],
 	"farming": [[20, "Take honey from the hives", "honey"]],
-	"firemaking": [[20, "Light the lamps of Tallowgate", "candle"], [50, "Beacons and the ash altar, the Roof", "larch_logs"]],
-	"prayer": [[50, "Incense and the ash altar, the Roof", "holy_symbol"]]}
+	"firemaking": [[10, "Burn charcoal in a clamp", "tr_charcoal"], [20, "Light the lamps of Tallowgate", "candle"], [50, "Beacons and the ash altar, the Roof", "larch_logs"]],
+	"prayer": [[1, "Tend the wayside shrines", "wax_candle"], [50, "Incense and the ash altar, the Roof", "holy_symbol"]]}
 
 static func unlocks(skill: String) -> Array:
 	var l: Array = []
@@ -417,8 +417,14 @@ static func unlocks(skill: String) -> Array:
 		"mining": for r: String in DB.ROCKS: l.append([DB.ROCKS[r].level, "Mine %s" % r, DB.ROCKS[r].ore if DB.ROCKS[r].ore != "" else "uncut_ruby"])
 		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
 		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + DB.item_name(g).to_lower(), g])
-		"runecraft": for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s runes" % a, a + "_rune"])
-		"farming": for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + DB.item_name(DB.CROPS[c].gives).to_lower().replace("grimy ", ""), c])
+		"runecraft":
+			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s runes" % a, a + "_rune"])
+			for i in Charms.PAIRS.size(): l.append([6 + i * 4, "Combine: " + DB.item_name(Charms.PAIRS.keys()[i]).to_lower(), Charms.PAIRS.keys()[i]])
+		"farming":
+			for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + DB.item_name(DB.CROPS[c].gives).to_lower().replace("grimy ", ""), c])
+			var trees := preload("res://scripts/content/trades/rows.gd")
+			for c: String in trees.TIMBER: l.append([trees.TIMBER[c][1], "Grow your own " + trees.TIMBER[c][0], c])
+			for c: String in trees.FRUIT: l.append([trees.FRUIT[c][1], "Grow a " + trees.FRUIT[c][0], c])
 		"thieving":
 			for p: String in DB.PICKPOCKET: l.append([DB.PICKPOCKET[p].level, "Pickpocket: " + DB.NPCS[p].name, "coins"])
 			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Steal from the %s" % WorldObject.DEFS[s].name.to_lower(), DB.STALLS[s].loot[0][0]])
@@ -456,12 +462,23 @@ const HOW := {"attack": "Fight with the Accurate style.", "strength": "Fight wit
 	"runecraft": "Carry rune essence to a rune altar.", "agility": "Run the course east of the river.", "thieving": "Pickpocket people and steal from stalls.", "herblore": "Clean herbs and mix potions.", "farming": "Rake, plant and harvest patches at Millbrook Farm.", "slayer": "Get assignments from Captain Rhea, north-west of the square.",
 	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Set traps near animals and check them, or net butterflies. Start at the Trapper's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
 
-func open_guide(skill: String) -> void:
+func open_guide(skill: String, ways := false) -> void:
 	open("guide", skill.capitalize(), Vector2(440, 470), "parchment")
 	Ui.label(win, HOW[skill], Vector2(24, 42), Color.BLACK, 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(win, "Level %d%s    XP %s" % [Game.lvl(skill), "    Mastery %d" % Knacks.mastery(skill) if Knacks.mastery(skill) > 99 else "", Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Level %d%s    XP %s" % [Game.lvl(skill), "    Mastery %d" % Knacks.mastery(skill) if Knacks.mastery(skill) > 99 else "", Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 262, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(20, 110, 404, 344))
 	v.add_theme_constant_override("separation", 0)
+	Ui.button(win, "What it unlocks" if ways else "Where to train", Rect2(292, 80, 132, 26), func() -> void: open_guide(skill, not ways), 16)
+	if ways:
+		for q: Array in preload("res://scripts/content/trades/rows.gd").WAYS[skill]:
+			var line := Control.new()
+			line.custom_minimum_size.y = 42
+			v.add_child(line)
+			var can := Game.lvl(skill) >= int(q[0])
+			Ui.label(line, str(q[0]), Vector2(8, 4), Color("#005f00") if can else Color("#7f0000"), 19)
+			Ui.label(line, q[1], Vector2(46, 2), Color.BLACK if can else Color("#6a5a40"), 18)
+			Ui.label(line, q[2], Vector2(46, 20), Color("#4a3f2c"), 15)
+		return
 	for u: Array in unlocks(skill):
 		var row := Control.new()
 		row.custom_minimum_size.y = 34

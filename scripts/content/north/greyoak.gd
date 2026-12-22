@@ -199,6 +199,8 @@ static func nest(slot: int) -> void:
 	Sfx.play("pickup")
 	var r := randf()
 	var got: Array = ["scrap_easy", 1] if r < 0.07 else (["gold_ring", 1] if r < 0.20 else ([["uncut_sapphire", 1], ["uncut_emerald", 1], ["silver_bar", 1], ["coins", randi_range(40, 220)]].pick_random() if r < 0.45 else [["mossleaf_seed", 1], ["strawberry_seed", 3], ["silverthyme_seed", 1], ["emberroot_seed", 1], ["bitterwort_seed", 1]].pick_random()))
+	# Birds are the best gardeners in the forest.
+	if r > 0.45 and randf() < 0.3: got = [["tr_acorn", "tr_acorn", "tr_apple_pip", "tr_willow_seed", "tr_pear_pip"].pick_random(), 1]
 	Game.give(got[0], got[1])
 	Game.say("Under the twigs you find %s." % ("%s coins" % got[1] if got[0] == "coins" else DB.item_name(got[0]).to_lower()))
 

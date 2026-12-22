@@ -34,7 +34,7 @@ func _draw() -> void:
 		"teleport":
 			draw_arc(m, 14, 0, TAU, 20, c, 3); draw_arc(m, 8, 0, TAU, 16, c.lightened(0.3), 2)
 			draw_colored_polygon(PackedVector2Array([m + Vector2(0, -7), m + Vector2(5, 4), m + Vector2(-5, 4)]), c.lightened(0.5))
-		"item": draw_texture_rect(DB.icon({"low_alch": "coins", "high_alch": "gold_bar", "superheat": "iron_bar"}[spell.id]), Rect2(m - Vector2(16, 16), Vector2(32, 32)), false, Color.WHITE if ok else Color(0.35, 0.35, 0.35))
+		"item": draw_texture_rect(DB.icon({"low_alch": "coins", "high_alch": "gold_bar", "superheat": "iron_bar", "loafcraft": "bread", "straighten": "oak_plank"}[spell.id]), Rect2(m - Vector2(16, 16), Vector2(32, 32)), false, Color.WHITE if ok else Color(0.35, 0.35, 0.35))
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:

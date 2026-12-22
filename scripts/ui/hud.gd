@@ -372,7 +372,7 @@ func set_mode(m: String) -> void:
 	mode = m
 	panels.refresh_inv()
 
-func open_bank() -> void: close_windows(); windows.open_bank()
+func open_bank() -> void: close_windows(); Charms.bank_all(); windows.open_bank()
 func open_shop(id: String) -> void: close_windows(); windows.open_shop(id)
 func open_exchange() -> void: close_windows(); windows.open_exchange()
 func open_make(list: Array[Dictionary], at: WorldObject) -> void: close_windows(); windows.open_make(list, at)

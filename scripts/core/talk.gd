@@ -217,7 +217,7 @@ func shipwright() -> void:
 func guide() -> void:
 	await npc("Welcome to Hearthmoor, %s! I'm Tobin. I help new folk find their feet." % Game.player_name)
 	while true:
-		match await ask(["What should I do first?", "Where is everything?", "How do I fight?", "Any quests about?", "Goodbye."]):
+		match await ask(["What should I do first?", "Where is everything?", "How do I fight?", "Any quests about?", "How do I get better at things?", "Goodbye."]):
 			0:
 				await npc("Open the Quests tab and look at the starter tasks. There's one for every skill, and each pays 100 coins.")
 				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some shrimps and cook them!")
@@ -236,6 +236,9 @@ func guide() -> void:
 					await npc("There's one that would suit somebody like you. \"%s\", they're calling it." % DB.QUESTS[q].name)
 					await npc(DB.QUESTS[q].get("start", "Ask around. Somebody will know."))
 				else: await npc("Nothing that you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
+			4:
+				await npc("Go down the steps on the west side of the square. That's the Trades Cellar. Bettany has orders for sixteen trades, and she pays for all of them.")
+				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla by the silk stall knows a dungeon for everybody.")
 			_: return
 
 func trader() -> void:
