@@ -1,0 +1,703 @@
+{
+"drumwood_logs": {
+"name": "Drumwood logs",
+"examine": "Knock on one. Something knocks back.",
+"value": 150,
+"model": "logs",
+"col": "#a08464",
+"col2": "#6b4a2b"
+},
+"heartvine": {
+"name": "Heartvine",
+"examine": "A length of red vine. It is warm.",
+"value": 260,
+"model": "rope",
+"col": "#9a4c3c",
+"col2": "#6b4a2b"
+},
+"raw_whiskerfish": {
+"name": "Raw whiskerfish",
+"examine": "It has a better moustache than most captains.",
+"value": 230,
+"model": "fish",
+"col": "#6a6a58",
+"col2": "#6b4a2b"
+},
+"whiskerfish": {
+"name": "Cooked whiskerfish",
+"examine": "The whiskers are the best bit. Nobody knows why.",
+"value": 300,
+"model": "fish",
+"col": "#a0622e",
+"col2": "#6b4a2b",
+"heal": 17
+},
+"knucklefruit": {
+"name": "Knucklefruit",
+"examine": "It looks like a fist and tastes like a holiday.",
+"value": 45,
+"model": "knuckle",
+"col": "#a04a9a",
+"col2": "#6b4a2b",
+"heal": 9
+},
+"grimy_moonfern": {
+"name": "Grimy moonfern",
+"examine": "It only opens at night. You have a torch.",
+"value": 150,
+"model": "herb",
+"col": "#3f4a4a",
+"col2": "#6b4a2b"
+},
+"moonfern": {
+"name": "Moonfern",
+"examine": "Silver on one side and smug on the other.",
+"value": 160,
+"model": "herb",
+"col": "#a8c8d8",
+"col2": "#6b4a2b"
+},
+"moonfern_seed": {
+"name": "Moonfern spores",
+"examine": "Do not sneeze.",
+"value": 110,
+"model": "seeds",
+"col": "#a8c8d8",
+"col2": "#6b4a2b",
+"stack": true
+},
+"moonfern_unf": {
+"name": "Moonfern potion (unf)",
+"examine": "I need another ingredient.",
+"value": 165,
+"model": "potion3",
+"col": "#a8c8d8",
+"col2": "#6b4a2b"
+},
+"bark_grub": {
+"name": "Bark grub",
+"examine": "It was asleep. It is going to be difficult about this.",
+"value": 130,
+"model": "grub",
+"col": "#d8c890",
+"col2": "#6b4a2b"
+},
+"climbing_potion_3": {
+"name": "Climbing potion(3)",
+"examine": "3 doses. Your hands feel sticky.",
+"value": 300,
+"model": "potion3",
+"col": "#7ac86a",
+"col2": "#6b4a2b",
+"potion": "climbing",
+"dose": 3
+},
+"climbing_potion_2": {
+"name": "Climbing potion(2)",
+"examine": "2 doses. Your hands feel sticky.",
+"value": 200,
+"model": "potion2",
+"col": "#7ac86a",
+"col2": "#6b4a2b",
+"potion": "climbing",
+"dose": 2
+},
+"climbing_potion_1": {
+"name": "Climbing potion(1)",
+"examine": "1 dose. Your hands feel sticky.",
+"value": 100,
+"model": "potion1",
+"col": "#7ac86a",
+"col2": "#6b4a2b",
+"potion": "climbing",
+"dose": 1
+},
+"felling_potion_3": {
+"name": "Felling potion(3)",
+"examine": "3 doses. It tastes of sawdust and ambition.",
+"value": 330,
+"model": "potion3",
+"col": "#c8783a",
+"col2": "#6b4a2b",
+"potion": "felling",
+"dose": 3
+},
+"felling_potion_2": {
+"name": "Felling potion(2)",
+"examine": "2 doses. It tastes of sawdust and ambition.",
+"value": 220,
+"model": "potion2",
+"col": "#c8783a",
+"col2": "#6b4a2b",
+"potion": "felling",
+"dose": 2
+},
+"felling_potion_1": {
+"name": "Felling potion(1)",
+"examine": "1 dose. It tastes of sawdust and ambition.",
+"value": 110,
+"model": "potion1",
+"col": "#c8783a",
+"col2": "#6b4a2b",
+"potion": "felling",
+"dose": 1
+},
+"greater_hunting_potion_3": {
+"name": "Greater hunting potion(3)",
+"examine": "3 doses. You smell of nothing at all.",
+"value": 420,
+"model": "potion3",
+"col": "#c8a83a",
+"col2": "#6b4a2b",
+"potion": "greater_hunting",
+"dose": 3
+},
+"greater_hunting_potion_2": {
+"name": "Greater hunting potion(2)",
+"examine": "2 doses. You smell of nothing at all.",
+"value": 280,
+"model": "potion2",
+"col": "#c8a83a",
+"col2": "#6b4a2b",
+"potion": "greater_hunting",
+"dose": 2
+},
+"greater_hunting_potion_1": {
+"name": "Greater hunting potion(1)",
+"examine": "1 dose. You smell of nothing at all.",
+"value": 140,
+"model": "potion1",
+"col": "#c8a83a",
+"col2": "#6b4a2b",
+"potion": "greater_hunting",
+"dose": 1
+},
+"bright_plume": {
+"name": "Bright plume",
+"examine": "Red, gold and loud, even as a feather.",
+"value": 90,
+"model": "feather",
+"col": "#d8402f",
+"col2": "#6b4a2b",
+"stack": true
+},
+"dapple_fur": {
+"name": "Dapplecat fur",
+"examine": "The spots go all the way down.",
+"value": 340,
+"model": "hide",
+"col": "#d8963a",
+"col2": "#6b4a2b"
+},
+"painted_newt": {
+"name": "Painted newt",
+"examine": "Every colour at once, and very pleased about it.",
+"value": 260,
+"model": "newt",
+"col": "#e05aa0",
+"col2": "#6b4a2b"
+},
+"glider_skin": {
+"name": "Glider silk",
+"examine": "The loose bit from between the arms and the legs. It is shed, not taken.",
+"value": 300,
+"model": "cloth",
+"col": "#b8a890",
+"col2": "#6b4a2b"
+},
+"lantern_wing": {
+"name": "Lanternwing (jar)",
+"examine": "Release it to get your breath back, and a spring in your step.",
+"value": 120,
+"model": "jar",
+"col": "#cfe3ea",
+"col2": "#f0d040"
+},
+"long_thorn": {
+"name": "Long thorn",
+"examine": "As long as your hand, and it means it.",
+"value": 120,
+"model": "long_thorn",
+"col": "#d8c890",
+"col2": "#6b4a2b",
+"stack": true
+},
+"barkshell": {
+"name": "Barkshell",
+"examine": "It has turned a machete. There is a machete in it.",
+"value": 380,
+"model": "plate_shard",
+"col": "#3f6a5a",
+"col2": "#c9a23a"
+},
+"terracotta_shard": {
+"name": "Terracotta shard",
+"examine": "Part of somebody's knee.",
+"value": 70,
+"model": "ore",
+"col": "#b5673f",
+"col2": "#8f4a2c",
+"stack": true
+},
+"spore_dust": {
+"name": "Spore dust",
+"examine": "Hold your breath, then read the label.",
+"value": 160,
+"model": "seeds",
+"col": "#c89ad8",
+"col2": "#6b4a2b",
+"stack": true
+},
+"skulker_hide": {
+"name": "Skulker hide",
+"examine": "Handbags have started for less.",
+"value": 280,
+"model": "hide",
+"col": "#5a6a3a",
+"col2": "#6b4a2b"
+},
+"thorn_dart": {
+"name": "Thorn dart",
+"examine": "Small, quiet and very persuasive.",
+"value": 60,
+"model": "thorn_dart",
+"col": "#d8c890",
+"col2": "#d8402f",
+"stack": true,
+"equip": {
+"slot": "weapon",
+"req": {
+"ranged": 50
+},
+"bonus": {
+"atk_ranged": 40,
+"rstr": 34
+}
+},
+"speed": 4,
+"range": 7,
+"thrown": true
+},
+"drumwood_shortbow_u": {
+"name": "Drumwood shortbow (u)",
+"examine": "An unstrung bow. I need a bowstring for this.",
+"value": 1100,
+"model": "shortbow_u",
+"col": "#a08464",
+"col2": "#6b4a2b"
+},
+"drumwood_shortbow": {
+"name": "Drumwood shortbow",
+"examine": "It goes \"dum\" every time.",
+"value": 2600,
+"model": "shortbow",
+"col": "#a08464",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "weapon",
+"req": {
+"ranged": 50
+},
+"bonus": {
+"atk_ranged": 76,
+"rstr": 2
+}
+},
+"speed": 4,
+"two_handed": true,
+"range": 8
+},
+"briar_blade": {
+"name": "Briar blade",
+"examine": "Somebody looked at a sword and thought: not rude enough.",
+"value": 14000,
+"model": "briar",
+"col": "#7a4a30",
+"col2": "#d8c890",
+"speed": 4,
+"equip": {
+"slot": "weapon",
+"req": {
+"attack": 55
+},
+"bonus": {
+"atk_melee": 64,
+"str": 62
+}
+}
+},
+"barkshell_shield": {
+"name": "Barkshell shield",
+"examine": "It still flinches a little.",
+"value": 22000,
+"model": "shell_shield",
+"col": "#3f6a5a",
+"col2": "#c9a23a",
+"equip": {
+"slot": "shield",
+"req": {
+"defence": 60
+},
+"bonus": {
+"def_melee": 52,
+"def_ranged": 54,
+"def_magic": 10,
+"atk_magic": -6
+}
+}
+},
+"dapplehide_vambraces": {
+"name": "Dapplehide vambraces",
+"examine": "Spotted. You, however, are not.",
+"value": 1400,
+"model": "gloves",
+"col": "#d8963a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "hands",
+"req": {
+"ranged": 50
+},
+"bonus": {
+"atk_ranged": 12,
+"def_melee": 13,
+"def_ranged": 13,
+"def_magic": 13
+}
+}
+},
+"dapplehide_coif": {
+"name": "Dapplehide coif",
+"examine": "It has little ears. They are load-bearing.",
+"value": 1400,
+"model": "coif",
+"col": "#d8963a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "head",
+"req": {
+"ranged": 50,
+"defence": 45
+},
+"bonus": {
+"atk_ranged": 13,
+"def_melee": 19,
+"def_ranged": 19,
+"def_magic": 19
+}
+}
+},
+"dapplehide_chaps": {
+"name": "Dapplehide chaps",
+"examine": "Quiet, soft and slightly magnificent.",
+"value": 2800,
+"model": "chaps",
+"col": "#d8963a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "legs",
+"req": {
+"ranged": 50,
+"defence": 45
+},
+"bonus": {
+"atk_ranged": 18,
+"def_melee": 28,
+"def_ranged": 28,
+"def_magic": 28
+}
+}
+},
+"dapplehide_body": {
+"name": "Dapplehide body",
+"examine": "In dappled shade you are nowhere at all.",
+"value": 4200,
+"model": "leatherbody",
+"col": "#d8963a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "body",
+"req": {
+"ranged": 50,
+"defence": 45
+},
+"bonus": {
+"atk_ranged": 27,
+"def_melee": 38,
+"def_ranged": 38,
+"def_magic": 38
+}
+}
+},
+"plume_hat": {
+"name": "Plumed hat",
+"examine": "The birds think that you are one of them. A big one.",
+"value": 1800,
+"model": "plume_hat",
+"col": "#6a4a2e",
+"col2": "#d8402f",
+"equip": {
+"slot": "head",
+"req": {
+"hunter": 60
+},
+"bonus": {
+"trap": 6,
+"def_melee": 3,
+"def_ranged": 3,
+"def_magic": 3
+}
+}
+},
+"glider_cape": {
+"name": "Glider cape",
+"examine": "Jump, and hope, and it does the rest.",
+"value": 3200,
+"model": "cape",
+"col": "#b8a890",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "cape",
+"req": {
+"agility": 60
+},
+"bonus": {
+"def_melee": 6,
+"def_ranged": 8,
+"def_magic": 6
+}
+}
+},
+"skulker_boots": {
+"name": "Skulker boots",
+"examine": "Waterproof, bite-proof and slightly smug.",
+"value": 2400,
+"model": "boots",
+"col": "#5a6a3a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "feet",
+"req": {
+"defence": 50
+},
+"bonus": {
+"def_melee": 11,
+"def_ranged": 12,
+"def_magic": 2
+}
+}
+},
+"canopy_boots": {
+"name": "Canopy boots",
+"examine": "For people who have stopped looking down.",
+"value": 0,
+"model": "boots",
+"col": "#7a9a3a",
+"col2": "#6b4a2b",
+"untradeable": true,
+"equip": {
+"slot": "feet",
+"req": {
+"agility": 60
+},
+"bonus": {
+"def_melee": 8,
+"def_ranged": 8,
+"def_magic": 4,
+"atk_ranged": 3
+}
+}
+},
+"pitcher_staff": {
+"name": "Pitcher staff",
+"examine": "There is something in the cup. Do not drink it.",
+"value": 26000,
+"model": "pitcher_staff",
+"col": "#6b5236",
+"col2": "#a84a4a",
+"speed": 5,
+"magic_staff": true,
+"infinite": "earth_rune",
+"equip": {
+"slot": "weapon",
+"req": {
+"magic": 65
+},
+"bonus": {
+"atk_magic": 27,
+"atk_melee": 8,
+"str": 10
+}
+}
+},
+"winifreds_thorn": {
+"name": "Winifred's thorn",
+"examine": "It is only one of the small ones.",
+"value": 90000,
+"model": "thorn_spear",
+"col": "#6b5236",
+"col2": "#e0d090",
+"speed": 6,
+"two_handed": true,
+"equip": {
+"slot": "weapon",
+"req": {
+"attack": 70
+},
+"bonus": {
+"atk_melee": 92,
+"str": 112
+}
+}
+},
+"pressed_flower": {
+"name": "Pressed flower",
+"examine": "She sat on it herself.",
+"value": 70000,
+"model": "pressed_flower",
+"col": "#d8486a",
+"col2": "#6b4a2b",
+"equip": {
+"slot": "neck",
+"req": {
+"ranged": 60
+},
+"bonus": {
+"atk_ranged": 11,
+"atk_magic": 7,
+"rstr": 3,
+"prayer": 3
+}
+}
+},
+"winifred_cutting": {
+"name": "Little Winifred",
+"examine": "A cutting in a pot. It has your finger. It is only playing.",
+"value": 0,
+"model": "potted",
+"col": "#5a943a",
+"col2": "#d8486a",
+"untradeable": true
+},
+"society_stamp": {
+"name": "Society stamp",
+"examine": "The Society for Going and Looking thanks you, in perforated form.",
+"value": 0,
+"model": "stamp",
+"col": "#3a6a5a",
+"col2": "#e8d8a0",
+"stack": true,
+"untradeable": true
+},
+"society_hat": {
+"name": "Explorer's hat",
+"examine": "It has a small hole in the front and a larger one in the back.",
+"value": 0,
+"model": "society_hat",
+"col": "#d8c89a",
+"col2": "#8a5a3a",
+"untradeable": true,
+"equip": {
+"slot": "head",
+"req": {
+"hunter": 40,
+"agility": 40
+},
+"bonus": {
+"trap": 4,
+"def_melee": 6,
+"def_ranged": 6,
+"def_magic": 6
+}
+}
+},
+"society_jacket": {
+"name": "Explorer's jacket",
+"examine": "Eleven pockets. One of them has a sandwich in it.",
+"value": 0,
+"model": "leatherbody",
+"col": "#c8b486",
+"col2": "#8a5a3a",
+"untradeable": true,
+"equip": {
+"slot": "body",
+"req": {
+"hunter": 40,
+"agility": 40
+},
+"bonus": {
+"trap": 5,
+"def_melee": 18,
+"def_ranged": 18,
+"def_magic": 12
+}
+}
+},
+"society_shorts": {
+"name": "Explorer's shorts",
+"examine": "They end where the insects begin.",
+"value": 0,
+"model": "chaps",
+"col": "#b8a272",
+"col2": "#8a5a3a",
+"untradeable": true,
+"equip": {
+"slot": "legs",
+"req": {
+"hunter": 40,
+"agility": 40
+},
+"bonus": {
+"trap": 4,
+"def_melee": 12,
+"def_ranged": 12,
+"def_magic": 8
+}
+}
+},
+"trowel": {
+"name": "Expedition trowel",
+"examine": "Property of the Society for Going and Looking. Blunt end up.",
+"value": 0,
+"model": "spade",
+"col": "#8f9a96",
+"col2": "#6b4a2b",
+"untradeable": true
+},
+"pym_map": {
+"name": "Mr. Pym's map",
+"examine": "It has a compass on it. The compass looks worried.",
+"value": 0,
+"model": "letter",
+"col": "#e8d8a8",
+"col2": "#a83a30",
+"untradeable": true
+},
+"label_rubbing": {
+"name": "Rubbing of the label",
+"examine": "Charcoal on paper. It says what it says.",
+"value": 0,
+"model": "letter",
+"col": "#e8e4d8",
+"col2": "#3a3a3a",
+"untradeable": true
+},
+"watering_can": {
+"name": "Small watering can",
+"examine": "It holds eight cups. She would like all of them.",
+"value": 0,
+"model": "wcan",
+"col": "#6f8a86",
+"col2": "#b08a3a",
+"untradeable": true
+},
+"four_cups": {
+"name": "Can with four cups in it",
+"examine": "Exactly four. You have checked twice.",
+"value": 0,
+"model": "wcan",
+"col": "#4f8ab0",
+"col2": "#b08a3a",
+"untradeable": true
+}
+}

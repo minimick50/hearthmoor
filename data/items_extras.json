@@ -124,5 +124,14 @@
   "col": "#e8682a",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_sprig": {
+  "name": "Sprig",
+  "examine": "Somebody said that it would stay about this big.",
+  "value": 0,
+  "model": "herb",
+  "col": "#5a9a3a",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

@@ -71,7 +71,7 @@ func near(e: Entity) -> void:
 	var path := w.path_to_entity(start_for(e.tile), e, int(e.def.get("far", 1)))
 	if e.tile.y >= MapData.SURFACE_H: path = w.path_to_entity(MapData.deep(10, 151), e, int(e.def.get("far", 1)))
 	if e.id == "hollow_king" or e.id == "crypt_door": path = w.path_to_entity(MapData.deep(100, 142), e)
-	if not path.is_empty(): p.teleport(path[-1])
+	if not path.is_empty() and e.dist(path[-1]) <= maxi(1, int(e.def.get("far", 1))): p.teleport(path[-1])
 	elif e.tile.y >= MapData.SURFACE_H and e.beside(MapData.deep(10, 151)): p.teleport(MapData.deep(10, 151))
 	elif e.beside(start_for(e.tile)): p.teleport(start_for(e.tile))
 	else:

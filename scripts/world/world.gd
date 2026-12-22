@@ -307,7 +307,7 @@ func _show_building(node: Node3D, r: Dictionary) -> void:
 		_live[f << 20] = fl
 		for o: WorldObject in _by_chunk.get(f << 20, []): fl.add_child(o); o.wake()
 		floors.append(fl)
-	node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "high": float(plan.height) - 1.7}])
+	node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "open": r.get("open", false), "high": float(plan.height) - 1.7}])
 
 # ---------------------------------------------------------------- soft round shadows
 static var _blob: Mesh
@@ -433,12 +433,30 @@ func update_roofs(cam: Vector3) -> void:
 		for b: Dictionary in node.get_meta("buildings"):
 			var q: Rect2i = b.rect
 			var show := 99
+			if b.open:
+				_show_platforms(b, here.get("kind", "") == "up" and here.base == q, cam, p)
+				continue
 			if q.has_point(player.tile): show = 1
 			elif not here.is_empty() and here.kind == "up" and here.base == q: show = int(here.level) + 1
 			elif b.shut: show = 99    # nobody is meant to see inside
 			elif AABB(Vector3(q.position.x - 0.3, 0.6, q.position.y - 0.3), Vector3(q.size.x + 0.6, b.high + 1.2, q.size.y + 0.6)).intersects_segment(cam, p) != null: show = 1
 			b.roof.visible = b.floors.size() + 1 < show and (b.shut or not Settings.read("hide_roofs"))
 			for i in b.floors.size(): b.floors[i].visible = i + 1 < show
+
+## Platforms in the open are hidden only while a piece of them is over the player, or between the player and the camera.
+func _show_platforms(b: Dictionary, upstairs: bool, cam: Vector3, p: Vector3) -> void:
+	var z: Dictionary = map.zones[int(b.ids[0]) - 1]
+	var clear := true
+	if not upstairs and cam.y > z.off.y:
+		var at := p.lerp(cam, clampf((z.off.y - p.y) / (cam.y - p.y), 0.0, 1.0))
+		for c: Vector3 in [p, at, (p + at) / 2.0]:
+			for j in range(-2, 3): for i in range(-2, 3):
+				var t := Vector2i(floori(c.x - z.off.x) + i, floori(c.z - z.off.z) + j)
+				if z.rect.has_point(t) and map.g(t.x, t.y) != MapData.T.VOID: clear = false
+	var node: Node3D = b.floors[0]
+	if node.visible == clear: return
+	node.visible = clear
+	for n in npcs: if n.awake and z.rect.has_point(n.tile): n.visible = clear
 
 # ---------------------------------------------------------------- objects and people
 func _add_object(d: Dictionary) -> WorldObject:

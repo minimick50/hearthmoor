@@ -83,6 +83,8 @@ static func side(r: Dictionary, s: int, grow := 0.0, y := 0.0) -> Array:
 	return [Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(x0, y, z0)), z1 - z0]
 
 static func build(r: Dictionary) -> Dictionary:
+	# Platforms in the open: only the floors that the pack has made, without walls or a roof.
+	if r.get("open", false): return {"walls": ArrayMesh.new(), "rooms": range(1, int(r.storeys)).map(func(_i: int) -> ArrayMesh: return ArrayMesh.new()), "top": ArrayMesh.new(), "height": 9.0, "sign": {}}
 	var k: Dictionary = LOOKS.get(Vector2i(r.x, r.z), r.get("look", {}))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = r.x * 977 + r.z * 131

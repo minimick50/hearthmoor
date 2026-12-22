@@ -58,6 +58,8 @@ var CROPS := {
 	"emberroot_seed": {"level": 38, "plant": 34.0, "harvest": 38.5, "type": "herb", "gives": "grimy_emberroot", "stage": 60, "n": 1},
 	"dreamcap_seed": {"level": 50, "plant": 54.5, "harvest": 61.5, "type": "herb", "gives": "grimy_dreamcap", "stage": 70, "n": 1},
 	"frostbloom_seed": {"level": 62, "plant": 87.5, "harvest": 98.5, "type": "herb", "gives": "grimy_frostbloom", "stage": 80, "n": 1}}
+## Herbs from packs that can be cleaned, on top of the six that Actions knows: {herb: [level, xp]}.
+var HERBS := {}
 var PICKPOCKET := {"villager": {"level": 1, "xp": 8.0, "loot": [["coins", 3, 3]], "dmg": 1}, "farmer": {"level": 10, "xp": 14.5, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]], "dmg": 1},
 	"guard": {"level": 40, "xp": 46.8, "loot": [["coins", 30, 30]], "dmg": 2}, "bandit": {"level": 55, "xp": 84.3, "loot": [["coins", 50, 70], ["chaos_rune", 2, 2], ["emberroot_seed", 1, 1]], "dmg": 3}}
 var STALLS := {"stall_bakery": {"level": 5, "xp": 16.0, "loot": [["bread", 1, 1], ["bread", 1, 1], ["cake", 1, 1]], "respawn": 5}, "stall_silk": {"level": 20, "xp": 24.0, "loot": [["silk", 1, 1]], "respawn": 9},
