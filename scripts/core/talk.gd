@@ -288,7 +288,7 @@ func slayer(quick: bool) -> void:
 		match await ask(["I need an assignment.", "Slayer rewards", "Goodbye."]):
 			0:
 				assign()
-				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the goblin camp", "goblin_brute": "the goblin camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, "the dungeon under the graveyard")
+				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the goblin camp", "goblin_brute": "the goblin camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
 				await npc("Your assignment is to kill %d x %s. You'll find them in %s." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower(), where])
 				Game.quests_changed.emit()
 			1: await rewards()

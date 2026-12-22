@@ -305,6 +305,13 @@ func _merge(p: Pack) -> void:
 		match k:
 			"OBJECTS": WorldObject.DEFS.merge(t[k])
 			"PREY": Hunter.PREY.merge(t[k])
+			"CLIMATES": World.CLIMATES.merge(t[k])
+			"GLOW": World.GLOW.merge(t[k])
+			"PROP_SHADE": World.PROP_SHADE.merge(t[k])
+			"TREE_SHADE": World.TREE_SHADE.merge(t[k])
+			"TRACKS": (Sfx.get_script() as GDScript).get("TRACKS").merge(t[k])
+			"VOICES": (Sfx.get_script() as GDScript).get("VOICES").merge(t[k])
+			"FIGHT": (Sfx.get_script() as GDScript).get("FIGHT").merge(t[k])
 			"TRAVEL":
 				# Several packs can add stops to the same network.
 				for net: String in t[k]:

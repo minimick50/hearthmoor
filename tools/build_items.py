@@ -253,6 +253,10 @@ def outline(path):
     n=bpy.data.images.new("o",RES,RES,alpha=True); n.pixels=o.ravel().tolist(); n.filepath_raw=path; n.file_format="PNG"; n.save(); bpy.data.images.remove(n)
 
 if __name__=="__main__":
+    import glob, importlib.util
+    for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
+        sp=importlib.util.spec_from_file_location("pack_"+os.path.basename(f_)[:-3],f_); m_=importlib.util.module_from_spec(sp); sp.loader.exec_module(m_)
+        if hasattr(m_,"items"): m_.items(F,globals())
     k,n=(int(x) for x in sys.argv[1].split("/")) if len(sys.argv)>1 else (0,1)
     import glob
     items={}

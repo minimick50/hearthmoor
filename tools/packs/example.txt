@@ -1,0 +1,12 @@
+A pack's own models live in tools/packs/<id>.py. All three functions are optional.
+
+def props(P, g):                         # things in the world. g has WOOD, DWOOD, STONE, IRON, shade, math ... from build_props.py
+    def my_gate(m): m.box((0,0,.5),(1,.2,1),g["STONE"])
+    P["my_gate"] = my_gate
+def items(F, g):                         # new shapes for items, by their "model"
+    def fan(m, c, d): m.box((0,0,0),(.4,.05,.3),c)
+    F["fan"] = (fan, g["LONG"])          # or a view such as (62,0,25)
+def chars(C, g):                         # animals and monsters. Copy a function in build_characters.py. g has empty, M, W, G, eyes, quad ...
+    C["yak"] = lambda: ...
+
+Music: tools/packs/<id>_music.py with PIECES = {"name": dict(bpm=..., meter=..., room=..., seed=..., sections=[...])}, as in tools/audio/tracks.py.

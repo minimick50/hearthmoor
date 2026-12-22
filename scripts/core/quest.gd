@@ -17,6 +17,8 @@ static func needs(id: String) -> Array:
 	var out: Array = []
 	var n: Dictionary = DB.QUESTS[id].get("needs", {})
 	for q: String in n.get("quests", []): out.append(["Finish %s" % DB.QUESTS[q].name, done(q)])
+	# "also": quests from other packs. They only count once they are in the game.
+	for q: String in n.get("also", []): if DB.QUESTS.has(q): out.append(["Finish %s" % DB.QUESTS[q].name, done(q)])
 	for s: String in n.get("skills", {}): out.append(["Level %d %s" % [n.skills[s], s.capitalize()], Game.lvl(s) >= int(n.skills[s])])
 	if n.has("points"): out.append(["%d quest points" % n.points, Game.quest_points() >= int(n.points)])
 	if n.has("combat"): out.append(["Combat level %d" % n.combat, Game.combat_level() >= int(n.combat)])

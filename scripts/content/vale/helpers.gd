@@ -126,6 +126,7 @@ static func _gaffer(t: Talk) -> void:
 	if Quest.at("pike", 1) and not has_bit("lure", 1): await _lure(t, "gaffer"); return
 	var line := "I remember when that was a field. It's still a field. I remember it, though."
 	for l: Array in LINES: if Quest.done(l[0]): line = l[1]
+	for pk in Packs.all: for l: Array in pk.gaffer(): if Quest.done(l[0]): line = l[1]
 	await t.npc(line)
 
 # ---------------------------------------------------------------- the Duke

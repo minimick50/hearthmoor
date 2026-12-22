@@ -47,5 +47,12 @@ func rescued() -> bool: return false
 func started() -> void: pass
 func tick() -> void: pass
 
+## Lines for Gaffer Bly in Hearthmoor, who always talks about the newest thing the player has done: [[quest id, "what he says"], ...].
+func gaffer() -> Array: return []
+
+## Pictures of this pack: godot --path . -- --shots <folder> pack:<id>. t is the node in tests/screenshots.gd:
+## t.go(x, z, yaw, pitch, zoom) looks at a map tile, and await t.snap("name", seconds) takes the picture.
+func shots(_t: Node) -> void: pass
+
 ## Checks for this pack. t is the node in tests/run_tests.gd. Play every quest from start to finish here.
 func test(_t: Node) -> void: pass

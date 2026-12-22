@@ -5,15 +5,15 @@ extends Node
 signal track_unlocked(id: String)
 
 ## Track id: name shown in the music tab, and where it is found.
-const TRACKS := {
+static var TRACKS := {
 	"town": ["Market Morning", "Hearthmoor."], "farm": ["Hens First", "The farm at Millbrook."], "wilds": ["Off the Path", "The open country."], "tallow": ["Never Quite Dark", "A city on the mainland."],
 	"fen": ["The Names in the Bell", "A marsh in the south."], "depths": ["Under the Hill", "Anywhere under the ground."], "sea": ["Fair Wind", "Out at sea."]}
 ## Object id to looping sound: file, and how many tiles away it can be heard.
-const LOOPS := {"campfire": ["loop_fire", 7.0], "fire": ["loop_fire", 7.0], "furnace": ["loop_fire", 6.0], "range": ["loop_fire", 3.5]}
+static var LOOPS := {"campfire": ["loop_fire", 7.0], "fire": ["loop_fire", 7.0], "furnace": ["loop_fire", 6.0], "range": ["loop_fire", 3.5]}
 ## Sounds creatures make by themselves now and then.
-const VOICES := {"cow": ["cow", 14.0], "dairy_cow": ["cow", 14.0], "chicken": ["cluck", 9.0], "sheep": ["baa", 12.0], "goblin": ["goblin_attack", 26.0], "rat": ["squeak", 20.0], "sewer_rat": ["squeak", 16.0], "wolf": ["growl", 22.0], "the_goose": ["honk", 11.0], "heron": ["gull", 40.0]}
+static var VOICES := {"cow": ["cow", 14.0], "dairy_cow": ["cow", 14.0], "chicken": ["cluck", 9.0], "sheep": ["baa", 12.0], "goblin": ["goblin_attack", 26.0], "rat": ["squeak", 20.0], "sewer_rat": ["squeak", 16.0], "wolf": ["growl", 22.0], "the_goose": ["honk", 11.0], "heron": ["gull", 40.0]}
 ## What monsters shout in a fight. Those that are missing say nothing.
-const FIGHT := {"goblin": "goblin", "goblin_brute": "goblin", "paper_imp": "goblin", "rat": "squeak", "sewer_rat": "squeak", "excellency": "squeak", "wolf": "growl", "chicken": "cluck", "cow": "cow"}
+static var FIGHT := {"goblin": "goblin", "goblin_brute": "goblin", "paper_imp": "goblin", "rat": "squeak", "sewer_rat": "squeak", "excellency": "squeak", "wolf": "growl", "chicken": "cluck", "cow": "cow"}
 const STEPS := {MapData.T.GRASS: "grass", MapData.T.DARKGRASS: "grass", MapData.T.MOSS: "grass", MapData.T.DRYGRASS: "grass", MapData.T.HEATH: "grass", MapData.T.JUNGLE: "grass", MapData.T.BOG: "shallows", MapData.T.SAND: "sand", MapData.T.DESERT: "sand", MapData.T.ASH: "sand", MapData.T.SNOW: "snow", MapData.T.ICE: "snow", MapData.T.WOOD: "wood", MapData.T.DARKWOOD: "wood", MapData.T.DOCK: "wood", MapData.T.STONE: "stone", MapData.T.MARBLE: "stone", MapData.T.TILES: "stone", MapData.T.COBBLE: "stone", MapData.T.SLATE: "stone", MapData.T.CAVE: "stone"}
 const HEAR := 16.0
 

@@ -158,6 +158,7 @@ func run() -> void:
 		go(82, 91, 0, 34, 9)
 		Packs.all[0]._knock(); Game.hud.advance(0); await snap("knock1", 0.6); Game.hud.advance(0); await snap("knock2", 1.0)
 		Game.hud.close_windows()
+	for o in only: if o.begins_with("pack:"): for pk in Packs.all: if pk.id == o.substr(5): await pk.shots(self)
 	if want("ui"):
 		for k in Game.xp: Game.xp[k] = float(DB.xp_for(40))
 		for q in ["cake", "ledger", "magpie", "low_road"]: Game.quests[q] = 100

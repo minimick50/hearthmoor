@@ -138,5 +138,9 @@ def make(d):
     return s
 
 if __name__ == "__main__":
-    t0 = time.time(); s = make({"wilds": WILDS, "sea": SEA, "tallow": TALLOW, "farm": FARM, "fen": FEN}[sys.argv[1]]); x = s.master(.6)
+    import glob
+    ALL = {"wilds": WILDS, "sea": SEA, "tallow": TALLOW, "farm": FARM, "fen": FEN}
+    # Packs keep their pieces in tools/packs/<id>_music.py, as PIECES = {"name": dict(...)}.
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "packs", "*_music.py"))): g = {}; exec(open(f).read(), g); ALL.update(g["PIECES"])
+    t0 = time.time(); s = make(ALL[sys.argv[1]]); x = s.master(.6)
     print(sys.argv[1], "parts", s.levels, "notes", len(s.score), "seconds long %.1f" % (s.n / SR), "made in %.0f s" % (time.time() - t0)); print("loudness, peak:", save(sys.argv[2], x, lufs=-19.5, q=1), "bytes", os.path.getsize(sys.argv[2]), "join", round(float(np.abs(x[..., 0] - x[..., -1]).max()), 4))

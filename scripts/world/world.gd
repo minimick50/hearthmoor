@@ -4,7 +4,7 @@ extends Node3D
 ## The map is drawn in chunks of 16 by 16 tiles. Only the chunks close to the player exist at any time.
 
 ## Light, sky and mist for each kind of place: sky top, mist, where the mist starts and ends, shade, strength of shade, sun, strength of sun.
-const CLIMATES := {
+static var CLIMATES := {
 	"mild": ["#5f93bf", "#b7cbd2", 36.0, 62.0, "#bccadb", 0.66, "#fff0d2", 0.92], "wood": ["#6f9aa8", "#a9c0ac", 28.0, 58.0, "#b6c8ba", 0.66, "#fff0c4", 0.84], "ash": ["#77767c", "#a8a099", 20.0, 48.0, "#bdb6b4", 0.62, "#f4e2cc", 0.70],
 	"snow": ["#8fb0cc", "#dbe6ec", 22.0, 52.0, "#c6d6ea", 0.74, "#fff6ea", 0.80], "cinder": ["#5a3a34", "#a5745a", 20.0, 48.0, "#c4a498", 0.60, "#ffd2a4", 0.80], "sea": ["#4f8abc", "#b4ccd6", 34.0, 62.0, "#bccadb", 0.70, "#fff2d8", 0.92],
 	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 22.0, 56.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
@@ -335,8 +335,8 @@ func _on_slope(x: float, z: float, wide: float) -> Transform3D:
 	var side := Vector3.RIGHT.slide(up).normalized()
 	return Transform3D(Basis(side * wide, up, side.cross(up) * wide), map.world_pos(x, z) + up * 0.045)
 
-const TREE_SHADE := {"tree": 1.15, "oak": 1.6, "maple": 1.25, "yew": 1.8, "elder": 1.2, "willow": 1.5, "pine": 1.25, "palm": 1.1, "dead_tree": 0.5}
-const PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "crate": 0.48, "sacks": 0.48, "haybale": 0.48, "tent": 1.5, "lamp_post": 0.48, "signpost": 0.48, "table": 0.48, "bookshelf": 0.48, "counter": 0.48, "standing_stone": 0.48, "tombstone": 0.48, "scarecrow": 0.48, "cart": 1.0, "banner": 0.48,
+static var TREE_SHADE := {"tree": 1.15, "oak": 1.6, "maple": 1.25, "yew": 1.8, "elder": 1.2, "willow": 1.5, "pine": 1.25, "palm": 1.1, "dead_tree": 0.5}
+static var PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "crate": 0.48, "sacks": 0.48, "haybale": 0.48, "tent": 1.5, "lamp_post": 0.48, "signpost": 0.48, "table": 0.48, "bookshelf": 0.48, "counter": 0.48, "standing_stone": 0.48, "tombstone": 0.48, "scarecrow": 0.48, "cart": 1.0, "banner": 0.48,
 	"coffin": 0.95, "torch": 0.48, "stalagmite": 0.48, "bush": 0.48, "bed": 0.8, "chair": 0.48, "lumber_pile": 1.0, "plank_pile": 0.9, "bench": 0.75, "planter": 0.48, "notice_board": 0.6, "woodpile": 0.8, "crate_stack": 0.7, "barrel_group": 0.65, "wheelbarrow": 0.7, "trough": 0.75, "basket": 0.34, "hedge": 0.6, "bollard": 0.26, "candle_stand": 0.3, "cauldron": 0.5}
 
 ## Shadows under everything in a chunk that stands still.
@@ -376,7 +376,7 @@ func _shadows() -> void:
 
 # ---------------------------------------------------------------- firelight
 ## what gives light: height, reach, strength, colour. Only the nearest few are switched on, because every light costs time.
-const GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"], "great_candle": [12.6, 22.0, 1.6, "#ffc060"]}
+static var GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"], "great_candle": [12.6, 22.0, 1.6, "#ffc060"]}
 const LAMPS := 6
 var fires: Array = []
 var lamps: Array[OmniLight3D] = []
