@@ -257,14 +257,17 @@ func show_choices(head: String, options: Array) -> void:
 	talk_options = options
 	_open_over()
 	Ui.label(chat_over, head, Vector2(20, 10), Color("#7f0000"), 20, 500, HORIZONTAL_ALIGNMENT_CENTER)
+	# Six answers fit as well, a little closer together.
+	var gap := mini(28, 124 / maxi(1, options.size()))
 	for i in options.size():
 		var b := Button.new()
 		b.flat = true
 		b.text = options[i]
 		b.add_theme_color_override("font_color", Color.BLACK)
 		b.add_theme_color_override("font_hover_color", Color("#c00000"))
-		b.position = Vector2(30, 34 + i * (24 if options.size() > 4 else 28))
-		b.size = Vector2(480, 24)
+		b.position = Vector2(30, (34 if options.size() < 6 else 30) + i * gap)
+		b.size = Vector2(480, mini(24, gap))
+		if gap < 22: for st: String in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void: advance(i))
 		chat_over.add_child(b)

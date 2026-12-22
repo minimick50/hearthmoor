@@ -195,7 +195,7 @@ func _prayer() -> void:
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
 		tabs["prayer"].add_child(b)
 		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(8, 7), 34)]
-	info = Ui.label(tabs["prayer"], "", Vector2(0, 282), Ui.YELLOW, 20, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	info = Ui.label(tabs["prayer"], "", Vector2(68, 282), Ui.YELLOW, 18, 160, HORIZONTAL_ALIGNMENT_CENTER)
 	refresh_prayer()
 
 func refresh_prayer() -> void:
@@ -204,7 +204,7 @@ func refresh_prayer() -> void:
 		var ok := Game.lvl("prayer") >= int(p.level)
 		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8c078") if on else Color("#4d4335")))
 		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.25, 0.25, 0.25)
-	info.text = "Prayer points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
+	info.text = "Points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 
 # ---------------------------------------------------------------- magic
 func _magic() -> void:

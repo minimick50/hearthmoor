@@ -186,7 +186,7 @@ func open_shop(id: String) -> void:
 	shop_grid.add_theme_constant_override("h_separation", 14)
 	shop_grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(shop_grid)
-	Ui.label(win, "Left-click for the price. Right-click to buy or sell. Any other amount:", Vector2(16, 344), Color("#e0d4b8"), 17)
+	Ui.label(win, "Left-click for the price, right-click to buy or sell. Amount:", Vector2(16, 344), Color("#e0d4b8"), 17)
 	var x := LineEdit.new()
 	x.placeholder_text = "X"
 	x.position = Vector2(410, 338)
