@@ -4,7 +4,9 @@ A single-player, old-school style skilling RPG made in Godot 4.8. The models are
 
 ## Play
 
-Download one, unzip it and run it. You do not need Godot.
+**[Play in your browser](https://minimick50.github.io/hearthmoor/)**. Nothing to download. Best on a computer with a mouse.
+
+Or download one, unzip it and run it. You do not need Godot.
 
 | Computer | Download | Then |
 |---|---|---|
