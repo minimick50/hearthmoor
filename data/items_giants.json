@@ -1,0 +1,148 @@
+{
+ "gi_sack": {
+  "name": "Share of the spoils",
+  "examine": "It is tied up with string, and it is still a bit warm.",
+  "model": "sack",
+  "col": "#a88a5a",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_hat": {
+  "name": "Goose hat",
+  "examine": "It does not look like a goose. It looks like your head has been swallowed by one.",
+  "model": "plume_hat",
+  "col": "#f4f4f0",
+  "col2": "#f0902a",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6,
+    "prayer": 1
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_shell": {
+  "name": "Shellback shield",
+  "examine": "The small tree has been moved to a better place.",
+  "model": "shell_shield",
+  "col": "#c86a3a",
+  "col2": "#7a9a4a",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 30,
+    "def_ranged": 32,
+    "def_magic": 12,
+    "str": 1
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_tusk": {
+  "name": "Barrow tusk",
+  "examine": "It has been a tooth, a landmark and a doorstop.",
+  "model": "s_spear",
+  "col": "#e8dcc0",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60,
+    "strength": 60
+   },
+   "bonus": {
+    "atk_melee": 48,
+    "str": 50
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_gloves": {
+  "name": "Pressure gloves",
+  "examine": "They squeeze. In an emergency, they whistle.",
+  "model": "gloves",
+  "col": "#b86a30",
+  "col2": "#e8c860",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "defence": 70
+   },
+   "bonus": {
+    "atk_melee": 9,
+    "atk_ranged": 9,
+    "atk_magic": 6,
+    "str": 5,
+    "rstr": 3,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 6
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_sting": {
+  "name": "Grandmother's sting",
+  "examine": "Worn round the neck, pointing outwards. Do check.",
+  "model": "amulet",
+  "col": "#d8a030",
+  "col2": "#3a2a1a",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "slayer": 70
+   },
+   "bonus": {
+    "atk_melee": 13,
+    "atk_ranged": 13,
+    "atk_magic": 13,
+    "str": 7,
+    "rstr": 4,
+    "mdmg": 2,
+    "prayer": 2
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "gi_cloak": {
+  "name": "White Weight cloak",
+  "examine": "It is like being hugged by somebody who has not decided about you yet.",
+  "model": "cape",
+  "col": "#f0f4f8",
+  "col2": "#a8c0d8",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16,
+    "def_magic": 16,
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 4,
+    "str": 4,
+    "rstr": 2,
+    "mdmg": 1,
+    "prayer": 2
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ }
+}

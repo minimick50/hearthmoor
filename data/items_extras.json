@@ -196,5 +196,14 @@
   "col": "#d8ecff",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_barnacle": {
+  "name": "Barnacle",
+  "examine": "It is holding on to your finger. It may be shaking hands.",
+  "value": 0,
+  "model": "critter",
+  "col": "#d86a3a",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

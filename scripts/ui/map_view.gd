@@ -21,6 +21,12 @@ static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 		on.draw_circle(p, r - 1.5, Color("#3a78e0"))
 		on.draw_string(Ui.font, p + Vector2(-2.5, 5.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 		return
+	# Somewhere a Big One has turned up. Nobody is supposed to miss this.
+	if kind == "giant":
+		on.draw_circle(p, r + 3.0, Color("#3a0a06"))
+		on.draw_circle(p, r + 1.5, Color("#e03020"))
+		on.draw_string(Ui.font, p + Vector2(-2.5, 5.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#fff0c0"))
+		return
 	if not SYMBOLS.has(kind): return
 	on.draw_circle(p, r, Color("#17130d"))
 	on.draw_circle(p, r - 1.2, Color("#e8dcb8"))
@@ -72,6 +78,7 @@ func _draw() -> void:
 	if _depth(): whole = Rect2(Game.world.map.zone_at(Game.player.tile).get("rect", Rect2i(0, MapData.SURFACE_H, 128, 52)))
 	var part := a.intersection(whole)
 	draw_texture_rect_region(Game.hud.minimap.tex, Rect2(spot(part.position.x, part.position.y), part.size * _k()), Rect2(part.position * 4.0, part.size * 4.0))
+	if not sea and not _depth(): for i: Array in Game.world.map.icons: if i[0] == "giant" and a.has_point(Vector2(i[1], i[2])): symbol(self, "giant", spot(i[1] + 0.5, i[2] + 0.5), 9.0)
 	if sea: _draw_sea()
 	elif not _depth():
 		if zoom >= 2.2:

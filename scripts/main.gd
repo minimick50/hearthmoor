@@ -26,6 +26,7 @@ func _ready() -> void:
 	Game.hud = hud
 	world.build()
 	hud.setup(self)
+	add_child(Fingers.new(self))
 	cam = Camera3D.new()
 	cam.fov = 50
 	cam.near = 0.2

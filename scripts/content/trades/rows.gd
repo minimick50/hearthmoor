@@ -63,11 +63,11 @@ const WEIGHTS := {"raw_shrimp": 4, "raw_anchovies": 3, "raw_sardine": 8, "raw_he
 # ---------------------------------------------------------------- how to train
 ## skill: [[level, what to do, where], ...]. Shown in the skill guide.
 const WAYS := {
-	"attack": [[1, "Hit the training dummies", "Hearthmoor"], [1, "The drill floor", "Trades Cellar"], [15, "The Unders, one every five levels", "Orla Tench"], [20, "Sand crabs and rock crabs", "Pincer Beach"], [35, "The Pit", "Tallowgate"]],
-	"strength": [[1, "Fight with the Aggressive style", "anywhere"], [1, "The drill floor", "Trades Cellar"], [20, "Sand crabs and rock crabs", "Pincer Beach"], [15, "The Unders", "Orla Tench"]],
+	"attack": [[1, "The Big Ones, with a crowd", "Nettie Bellows, Hearthmoor"], [1, "Hit the training dummies", "Hearthmoor"], [1, "The drill floor", "Trades Cellar"], [15, "The Unders, one every five levels", "Orla Tench"], [20, "Sand crabs and rock crabs", "Pincer Beach"], [35, "The Pit", "Tallowgate"]],
+	"strength": [[1, "The Big Ones, with a crowd", "Nettie Bellows, Hearthmoor"], [1, "Fight with the Aggressive style", "anywhere"], [1, "The drill floor", "Trades Cellar"], [20, "Sand crabs and rock crabs", "Pincer Beach"], [15, "The Unders", "Orla Tench"]],
 	"defence": [[1, "Fight with the Defensive style", "anywhere"], [1, "The drill floor", "Trades Cellar"], [20, "Sand crabs and rock crabs", "Pincer Beach"]],
-	"hitpoints": [[1, "Any fighting, and the drill floor", "Trades Cellar"], [30, "The Long Stair", "under Hearthmoor"]],
-	"ranged": [[1, "Darts, made from bars and feathers", "anvil"], [1, "The drill floor", "Trades Cellar"], [20, "Crabs, from a distance", "Pincer Beach"], [70, "The deck gun, at sea", "your own boat"]],
+	"hitpoints": [[1, "The Big Ones, with a crowd", "Nettie Bellows, Hearthmoor"], [1, "Any fighting, and the drill floor", "Trades Cellar"], [30, "The Long Stair", "under Hearthmoor"]],
+	"ranged": [[1, "The Big Ones, with a crowd", "Nettie Bellows, Hearthmoor"], [1, "Darts, made from bars and feathers", "anvil"], [1, "The drill floor", "Trades Cellar"], [20, "Crabs, from a distance", "Pincer Beach"], [70, "The deck gun, at sea", "your own boat"]],
 	"magic": [[1, "Strike spells", "anywhere"], [1, "The drill floor", "Trades Cellar"], [15, "Loafcraft: bones into bread", "anywhere"], [22, "Charms at the rune bench", "Trades Cellar"], [38, "Forge Breath", "with ore in your bag"], [43, "Straighten: logs into planks", "anywhere"], [53, "Greater Gilding", "anywhere"]],
 	"slayer": [[1, "Assignments from Captain Rhea", "Hearthmoor"], [1, "The monster book: get to know every creature", "the Log, or this page"], [15, "The Unders", "Orla Tench"], [40, "Contracts", "Hearthmoor"]],
 	"prayer": [[1, "Bury bones", "anywhere"], [1, "Tend the wayside shrines", "eight roads"], [20, "Scatter grave dust", "anywhere"], [40, "Offer bones at your own altar", "your house"], [45, "Old bones", "the Unders, level 45 and up"], [50, "The ash altar and incense", "the Roof"]],

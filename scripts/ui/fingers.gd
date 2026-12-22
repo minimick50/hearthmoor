@@ -1,0 +1,116 @@
+class_name Fingers
+extends Node
+## Fingers on a phone or tablet, turned into the mouse that the rest of the game knows about.
+## Tap: a click. Press and hold: the right-click menu. Drag on the world: turn the camera. Two fingers: zoom.
+## Drag on a window, a list or an item: the same as dragging it with the mouse.
+
+const HOLD := 420      # thousandths of a second
+## A hold also has to last this many frames. On a slow phone the first movement of a drag can arrive late.
+const FRAMES := 7
+const SLIP := 12.0
+
+var main: Node3D
+var _at: Dictionary = {}
+var _start := Vector2.ZERO
+var _since := 0
+var _frames := 0
+## "" nothing, "down" not decided yet, "turn" the camera, "drag" something on a panel, "done" waiting for the finger to lift.
+var _mode := ""
+var _gap := 0.0
+
+func _init(m: Node3D) -> void: main = m
+func _ready() -> void: Input.emulate_mouse_from_touch = false
+
+func _input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch:
+		get_viewport().set_input_as_handled()
+		if ev.pressed: _down(ev.index, ev.position)
+		else: _up(ev.index, ev.position)
+	elif ev is InputEventScreenDrag:
+		get_viewport().set_input_as_handled()
+		_move(ev.index, ev.position, ev.position - _at.get(ev.index, ev.position))
+
+func _down(i: int, p: Vector2) -> void:
+	_at[i] = p
+	if _at.size() == 1:
+		_start = p
+		_since = Time.get_ticks_msec()
+		_frames = 0
+		_mode = "down"
+		# A tap beside an open menu puts it away, and does nothing else.
+		if Game.hud and Game.hud.menu_open() and not Game.hud.menu.get_global_rect().grow(6).has_point(p): Game.hud.menu.visible = false; _mode = "done"
+		else: _point(p)
+	elif _at.size() == 2:
+		if _mode == "drag": _button(MOUSE_BUTTON_LEFT, false, _start)
+		_mode = "pinch"
+		_gap = _spread()
+
+func _spread() -> float:
+	var l: Array = _at.values()
+	return maxf(20.0, (l[0] as Vector2).distance_to(l[1]))
+
+func _move(i: int, p: Vector2, by: Vector2) -> void:
+	_at[i] = p
+	match _mode:
+		"down":
+			if p.distance_to(_start) < SLIP: return
+			if main.playing and not Scene.playing and not Game.hud.mouse_over_ui(_start) and not Game.hud.menu_open(): _mode = "turn"; return
+			_mode = "drag"
+			_button(MOUSE_BUTTON_LEFT, true, _start)
+			_point(p, p - _start, MOUSE_BUTTON_MASK_LEFT)
+		"turn":
+			main.yaw -= by.x * 0.35
+			main.pitch += by.y * 0.25
+		"drag": _point(p, by, MOUSE_BUTTON_MASK_LEFT)
+		"pinch":
+			if _at.size() < 2: return
+			var g := _spread()
+			if absf(g - _gap) < 2.0: return
+			var mid: Vector2 = ((_at.values()[0] as Vector2) + _at.values()[1]) / 2.0
+			if Game.hud.mouse_over_ui(mid):
+				# Over a map or a list, two fingers are the mouse wheel.
+				if absf(g / _gap - 1.0) < 0.12: return
+				var w := MOUSE_BUTTON_WHEEL_UP if g > _gap else MOUSE_BUTTON_WHEEL_DOWN
+				_button(w, true, mid)
+				_button(w, false, mid)
+			else: main.zoom = clampf(main.zoom * _gap / g, 5.0, 30.0 if Game.aboard else 24.0)
+			_gap = g
+
+func _up(i: int, p: Vector2) -> void:
+	_at.erase(i)
+	match _mode:
+		"down":
+			_button(MOUSE_BUTTON_LEFT, true, p)
+			_button(MOUSE_BUTTON_LEFT, false, p)
+		"drag": if _at.is_empty(): _button(MOUSE_BUTTON_LEFT, false, p)
+	_mode = "" if _at.is_empty() else "done"
+
+func _process(_delta: float) -> void:
+	if _mode != "down": return
+	_frames += 1
+	if _frames < FRAMES or Time.get_ticks_msec() - _since < HOLD: return
+	_mode = "done"
+	_button(MOUSE_BUTTON_RIGHT, true, _start)
+	_button(MOUSE_BUTTON_RIGHT, false, _start)
+	Input.vibrate_handheld(25)
+
+# ---------------------------------------------------------------- the pretend mouse
+## Events go in at the window, before the picture is stretched to fit it.
+func _place(e: InputEventMouse, p: Vector2) -> void:
+	e.position = get_viewport().get_screen_transform() * p
+	e.global_position = e.position
+
+func _point(p: Vector2, by := Vector2.ZERO, mask := 0) -> void:
+	var e := InputEventMouseMotion.new()
+	_place(e, p)
+	e.relative = get_viewport().get_screen_transform().basis_xform(by)
+	e.button_mask = mask
+	Input.parse_input_event(e)
+
+func _button(b: int, on: bool, p: Vector2) -> void:
+	var e := InputEventMouseButton.new()
+	_place(e, p)
+	e.button_index = b as MouseButton
+	e.pressed = on
+	e.button_mask = (MOUSE_BUTTON_MASK_LEFT if b == MOUSE_BUTTON_LEFT else (MOUSE_BUTTON_MASK_RIGHT if b == MOUSE_BUTTON_RIGHT else 0)) if on else 0
+	Input.parse_input_event(e)

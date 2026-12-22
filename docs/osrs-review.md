@@ -1,6 +1,6 @@
 # Old School RuneScape: the big topics, and what Hearthmoor does with them
 
-Numbers for Hearthmoor were counted from the game itself at version 1.8. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
+Numbers for Hearthmoor were counted from the game itself at version 1.9. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
 
 | Topic | In Old School RuneScape | In Hearthmoor |
 |---|---|---|
@@ -9,7 +9,7 @@ Numbers for Hearthmoor were counted from the game itself at version 1.8. Those f
 | Skills | 24 skills, levels 1 to 99 | The same 24, with the same experience table. Past 99 a skill goes on to 120 (Mastery) |
 | Skill perks | Capes, and a few outfits | Capes for all 24, outfits, and Knacks: points to spend at 20, 40, 60, 80 and 99 |
 | Combat | Melee, ranged and magic, with accuracy rolls and a max hit | The same three, with the well-known formulas, special attacks, and bosses that mark the ground before they hit it |
-| Monsters | Many hundreds | 224 kinds that can be fought, 55 of them bosses |
+| Monsters | Many hundreds | 230 kinds that can be fought, 61 of them bosses |
 | Prayer | Points drain while prayers are on | 24 prayers, including wards that block one attack style |
 | Magic | Several spellbooks | One book of 43 spells, with charms made at a rune bench |
 | Items | Tens of thousands | 1,082, each with its own picture and model. 28 slots, a bank with tabs, worn equipment |
@@ -24,7 +24,7 @@ Numbers for Hearthmoor were counted from the game itself at version 1.8. Those f
 | Hunter | Bird snares, box traps, net traps, deadfalls, butterfly nets, tracking | All of those, and birdhouses |
 | Sailing | Port tasks, charting, salvage, trials, boat upgrades, sea fights | All of those: 8 ports, 36 places to chart, and a deck gun |
 | Dungeons | Many | 18 with a puzzle and a boss each, one for every five combat levels from 15 to 100, and a stair with no bottom |
-| Minigames | Dozens | Old Jack's Yard (a group keeps the fires lit), the Trades Cellar, races, the casting shop, the Critic's kitchen |
+| Minigames | Dozens | Old Jack's Yard (a group keeps the fires lit), six roaming giants that draw a crowd, the Trades Cellar, races, the casting shop, the Critic's kitchen |
 | Other players | Thousands | None. Up to a few dozen simulated adventurers train, trade, chat and join fights |
 | Death | You keep your three most valuable items | The same. The rest stays where you died for a while |
 | Interface | Side tabs, minimap, chat box, right-click menu | The same layout, drawn from scratch |
@@ -34,7 +34,6 @@ Numbers for Hearthmoor were counted from the game itself at version 1.8. Those f
 - **Other real players.** No trading, chat, clans or player fighting. Online play needs a server, and is a separate project.
 - **Large raids** for a group, and fights between players.
 - **Moving rooms around** in the house. Its layout is fixed.
-- **Touch controls.** The browser version wants a mouse.
 
 ## If you plan to release it
 

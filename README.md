@@ -41,6 +41,8 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Tabs | F1 to F8 |
 | Close a window | Escape |
 
+On a phone or tablet, turn it sideways. Tap to walk or use something, press and hold for the menu that a right-click gives, drag to turn the camera, and pinch to zoom. Items, lists and the map can be dragged with one finger. If the writing is small, *More settings* makes everything bigger.
+
 The game saves every 30 seconds, when you quit, and when the window loses focus.
 
 ## First ten minutes
@@ -82,6 +84,10 @@ Four quests go with them. Orla has lost her brother down there, and when he is b
 Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcutting, Fletching, Firemaking and Construction. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
+
+### The Big Ones
+
+Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Nettie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.
 
 ## Getting better
 

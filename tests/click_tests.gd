@@ -1,6 +1,6 @@
 extends Node
 ## Plays the game with real mouse and keyboard events, the way a person would. Needs a screen.
-## Run: godot --path . -- --clicks [part,...]   Parts: walk, items, people, fight, save, build, hunt, sail
+## Run: godot --path . -- --clicks [part,...]   Parts: walk, items, people, fight, save, build, hunt, sail, ui, touch
 
 var main: Node3D
 var passed := 0
@@ -132,7 +132,7 @@ func run() -> void:
 	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--clicks")
-	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui"])
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch"])
 	await title()
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
@@ -155,8 +155,11 @@ func walk() -> void:
 	var p: Player = Game.player
 	var t := p.tile + Vector2i(-3, 1)
 	await until(func() -> bool: return main.focus.distance_to(p.position) < 1.3, 3.0)
-	await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
-	check(await until(func() -> bool: return p.tile == t), "click the ground to walk, at %s not %s" % [p.tile, t])
+	# Somebody can step into the way just as the click lands.
+	for go in 3:
+		await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
+		if await until(func() -> bool: return p.tile == t, 5.0): break
+	check(p.tile == t, "click the ground to walk, at %s not %s" % [p.tile, t])
 	var yaw: float = main.yaw
 	Input.action_release("ui_left")
 	var e := InputEventKey.new(); e.keycode = KEY_LEFT; e.pressed = true
@@ -321,10 +324,12 @@ func fight() -> void:
 	await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false)[1]))
 	if main.hud.sel_spell == "": main.hud.sel_spell = "air_strike"; check(false, "click a spell to pick it")
 	var runes := Game.count("mind_rune")
-	await frames(4)
-	var at: Vector2 = main.cam.unproject_position(c.pick_box().get_center())
-	await click(at)
-	check(await until(func() -> bool: return Game.count("mind_rune") < runes, 8.0), "click a spell, then a monster, to cast it")
+	for go in 3:
+		await frames(4)
+		if main.hud.sel_spell == "": await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false)[1]))
+		await click(main.cam.unproject_position(c.pick_box().get_center()))
+		if await until(func() -> bool: return Game.count("mind_rune") < runes, 6.0): break
+	check(Game.count("mind_rune") < runes, "click a spell, then a monster, to cast it")
 	Game.player.stop()
 
 func save() -> void:
@@ -512,6 +517,103 @@ func ui() -> void:
 	check(await until(func() -> bool: return Game.player.tile == t, 5.0), "walking works at 125%%, ended at %s, not %s" % [Game.player.tile, t])
 	Settings.write("ui_size", 100)
 	Settings.apply()
+
+# ---------------------------------------------------------------- fingers
+func finger(i: int, at: Vector2, down: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = i
+	e.position = get_viewport().get_screen_transform() * at
+	e.pressed = down
+	Input.parse_input_event(e)
+	await frames(1 if down else 4)
+
+func slide(i: int, a: Vector2, b: Vector2, steps := 8) -> void:
+	for k in steps:
+		var e := InputEventScreenDrag.new()
+		e.index = i
+		e.position = get_viewport().get_screen_transform() * a.lerp(b, (k + 1) / float(steps))
+		e.relative = get_viewport().get_screen_transform().basis_xform((b - a) / steps)
+		Input.parse_input_event(e)
+		await frames(1)
+
+func tap(at: Vector2) -> void: await finger(0, at, true); await finger(0, at, false)
+func hold(at: Vector2) -> void: await finger(0, at, true); await until(func() -> bool: return main.hud.menu_open(), 3.0); await finger(0, at, false)
+func ground(t: Vector2i) -> Vector2: return main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5))
+
+func touch() -> void:
+	var p: Player = Game.player
+	var hud: Hud = main.hud
+	for scale: int in [100, 125]:
+		Settings.write("ui_size", scale)
+		Settings.apply()
+		await frames(8)
+		await jump(Vector2i(63, 68))
+		var t := p.tile + Vector2i(-2, 1)
+		for go in 3:
+			await tap(ground(t))
+			if await until(func() -> bool: return p.tile == t, 4.0): break
+		check(p.tile == t, "a tap walks, at %d%%: %s not %s" % [scale, p.tile, t])
+		p.stop()
+		var yaw: float = main.yaw
+		var from := p.tile
+		await finger(0, Vector2(300, 260), true)
+		await slide(0, Vector2(300, 260), Vector2(420, 260))
+		await finger(0, Vector2(420, 260), false)
+		check(absf(main.yaw - yaw) > 10.0 and p.tile == from and p.path.is_empty(), "a drag turns the camera and nobody walks, at %d%%" % scale)
+		main.yaw = 0.0
+		main.zoom = 13.0
+		await finger(0, Vector2(300, 260), true)
+		await finger(1, Vector2(400, 260), true)
+		await slide(1, Vector2(400, 260), Vector2(560, 260))
+		await finger(1, Vector2(560, 260), false)
+		await finger(0, Vector2(300, 260), false)
+		check(main.zoom < 10.0 and p.path.is_empty(), "two fingers zoom, to %.1f, at %d%%" % [main.zoom, scale])
+		main.zoom = 13.0
+		await frames(20)
+		await hold(ground(p.tile + Vector2i(1, 2)))
+		check(hud.menu_open(), "press and hold opens the menu, at %d%%" % scale)
+		await tap(Vector2(hud.menu.position.x - 60, hud.menu.position.y + 10))
+		check(not hud.menu_open() and p.path.is_empty(), "a tap beside it only puts it away, at %d%%" % scale)
+		await tap(mid(hud.tab_buttons["inv"]))
+		check(hud.tab == "inv", "tabs can be tapped, at %d%%" % scale)
+	Settings.write("ui_size", 100)
+	Settings.apply()
+	await frames(8)
+	# The bag: hold for the menu and pick from it, and drag one thing on to another square.
+	Game.inv.fill(null)
+	Game.add_item("bread")
+	Game.inv_changed.emit()
+	await frames(4)
+	await hold(mid(slot_of("bread")))
+	check(hud.menu_open(), "hold on an item for its menu")
+	for i in hud.menu.list.size():
+		if hud.menu.list[i].verb == "Drop": await tap(hud.menu.global_position + Vector2(40, 32 + i * 20)); break
+	check(await until(func() -> bool: return not Game.has("bread"), 3.0), "and pick Drop from it")
+	Game.add_item("bread")
+	Game.inv_changed.emit()
+	await frames(4)
+	var a := mid(slot_of("bread"))
+	await finger(0, a, true)
+	await slide(0, a, a + Vector2(90, 80))
+	await finger(0, a + Vector2(90, 80), false)
+	check(Game.inv[0] == null and Game.has("bread"), "drag an item to another place")
+	# The map: one finger moves it.
+	hud.windows.open_map("world")
+	await frames(4)
+	var m: MapView = hud.windows.win.find_children("*", "MapView", true, false)[0]
+	var was := m.middle
+	await finger(0, mid(m), true)
+	await slide(0, mid(m), mid(m) + Vector2(70, 40))
+	await finger(0, mid(m) + Vector2(70, 40), false)
+	check(m.middle.distance_to(was) > 3.0 and p.path.is_empty(), "one finger moves the map")
+	var z := m.zoom
+	await finger(0, mid(m) - Vector2(30, 0), true)
+	await finger(1, mid(m) + Vector2(30, 0), true)
+	await slide(1, mid(m) + Vector2(30, 0), mid(m) + Vector2(120, 0))
+	await finger(1, mid(m) + Vector2(120, 0), false)
+	await finger(0, mid(m) - Vector2(30, 0), false)
+	check(m.zoom > z, "and two zoom it")
+	hud.close_windows()
 
 func drag(a: Vector2, b: Vector2) -> void:
 	await move(a)

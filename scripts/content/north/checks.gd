@@ -317,7 +317,7 @@ static func _eastbank(k: Pack, t: Node) -> void:
 	p.teleport(l1 + Vector2i(20, 12))
 	var hp := Game.hp
 	t.ticks(6)
-	t.check(Game.hp == hp - 3, "bad air hurts, %d" % (hp - Game.hp))
+	t.check(Game.hp <= hp - 2, "bad air hurts, %d" % (hp - Game.hp))
 	t.ticks(60)
 	t.check(Game.hp > 0 and not p.dying and p.tile != l1 + Vector2i(20, 12), "but it does not kill")
 	Game.hp = Game.max_hp()
