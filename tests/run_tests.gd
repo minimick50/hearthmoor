@@ -343,7 +343,7 @@ func test_skills() -> void:
 		Game.patches[pa.data.pid].dies_at = -1
 		check(until(func() -> bool: return Farming.state(Game.patches[pa.data.pid]) == "ready", 800), "grow " + c)
 		p.interact(pa, "Harvest")
-		check(until(func() -> bool: return Farming.state(Game.patches[pa.data.pid]) == "empty", 60) and Game.count(d.gives) >= 5, "harvest " + c)
+		check(until(func() -> bool: Game.hp = 99; return Farming.state(Game.patches[pa.data.pid]) == "empty", 60) and Game.count(d.gives) >= 5, "harvest " + c)
 	fresh()
 	Game.add_item("spade")
 	Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock - 1000, "dies_at": 1}

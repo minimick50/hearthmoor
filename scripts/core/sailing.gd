@@ -8,7 +8,7 @@ const REFRESH := 600.0
 static func fresh() -> Dictionary: return {"hull": 0, "sail": 1, "hook": 0, "port": "saltwhistle", "jobs": [], "chart": [], "offers": {}, "medals": {}}
 static func owned() -> bool: return int(Game.boat.hull) > 0
 static func hull() -> Dictionary: return Sea.HULLS[maxi(1, int(Game.boat.hull))]
-static func speed() -> float: return float(hull().speed) + float(Sea.SAILS[int(Game.boat.sail)].speed)
+static func speed() -> float: return (float(hull().speed) + float(Sea.SAILS[int(Game.boat.sail)].speed)) * Knacks.more("sailing")
 static func land(port: String) -> Vector2i: return Vector2i(Sea.PORTS[port].land[0], Sea.PORTS[port].land[1])
 static func berth(port: String) -> Vector2i: return Vector2i(Sea.PORTS[port].berth[0], Sea.PORTS[port].berth[1])
 
@@ -183,6 +183,13 @@ static func accept(port: String, i: int) -> void:
 	l[i] = _job(port, false)
 	Sfx.play("pickup")
 	Game.say("A crate of %s is loaded for %s." % [j.goods, Sea.PORTS[j.to].name])
+
+## Cargo that is not going anywhere has to be paid for, so nobody can go through the board until every crate is a good one.
+static func drop(j: Dictionary) -> void:
+	var fee := int(int(j.coins) * 0.3)
+	if fee > 0 and not Game.remove_item("coins", fee): Game.say("The harbour wants %d coins to take that crate back." % fee); return
+	Game.boat.jobs.erase(j)
+	Game.say("The harbour takes the crate back, and %d coins for its trouble." % fee)
 
 static func deliver(port: String) -> void:
 	if Game.boat.port != port: Game.say("Your cargo is still on your boat, and your boat isn't here."); return

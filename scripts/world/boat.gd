@@ -192,11 +192,13 @@ func _race() -> void:
 			Game.say("You finish in %.1f seconds. You need %d for a bronze medal." % [secs, r.times[2]], Color("#7f0000"))
 			return
 		Game.note("race", id_)
+		# The full prize once for each medal, and a fifth of it after that.
+		var pay: int = int(r.coins[medal]) if medal < int(Game.boat.medals.get(id_, 9)) else int(r.coins[medal]) / 5
 		Game.boat.medals[id_] = mini(medal, int(Game.boat.medals.get(id_, 9)))
 		Game.add_xp("sailing", r.xp[medal])
-		Game.bank_add("coins", r.coins[medal])
+		Game.bank_add("coins", pay)
 		Sfx.play("quest", 0.6)
-		Game.say("%s medal! You finish in %.1f seconds. %s coins have been put in your bank." % [["Gold", "Silver", "Bronze"][medal], secs, Ui.commas(r.coins[medal])], Color("#7f0000"))
+		Game.say("%s medal! You finish in %.1f seconds. %s coins have been put in your bank." % [["Gold", "Silver", "Bronze"][medal], secs, Ui.commas(pay)], Color("#7f0000"))
 	elif race_time() > float(r.times[2]) * 3.0: end_race("The race is over. You ran out of time.")
 
 func end_race(msg: String) -> void:

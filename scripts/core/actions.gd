@@ -221,9 +221,10 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 	p.start(r.anim, r.ticks, func() -> bool:
 		if here and _gone(at): Game.say("The fire has gone out."); return _end_gather()
 		if not can_make(r): return _end_gather()
-		for i: String in r["in"]: Game.remove_item(i, r["in"][i])
+		if r.skill in ["smithing", "fletching"] and r.out != "nothing" and Knacks.lucky(r.skill): Game.say("%s: you did not need the materials after all." % Knacks.ROWS[r.skill][0])
+		else: for i: String in r["in"]: Game.remove_item(i, r["in"][i])
 		Sfx.play(r.sfx, 0.7)
-		if r.has("burn") and randf() < burn_chance(r) * _care(at) / Combat.prayer_mult("steady"):
+		if r.has("burn") and randf() < burn_chance(r) * _care(at) * Knacks.less("cooking") / Combat.prayer_mult("steady"):
 			Game.give("burnt_food")
 			Game.say("Burnt. The gulls will have it.")
 		elif r.has("fail") and randf() < float(r.fail) / Combat.prayer_mult("steady"):
@@ -406,7 +407,7 @@ static func pickpocket(n: Npc) -> void:
 	p.model.play("use", 0.5)
 	Game.say("You drift a little too close to the %s." % n.def.name.to_lower())
 	p.busy = 2
-	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008, 0.0, 0.96)) / Combat.prayer_mult("steady"):
+	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008 + Knacks.percent("thieving") / 100.0, 0.0, 0.97)) / Combat.prayer_mult("steady"):
 		var l: Array = d.loot.pick_random()
 		Game.give(l[0], randi_range(l[1], l[2]))
 		Game.add_xp("thieving", d.xp)
@@ -467,12 +468,13 @@ static func runecraft(o: WorldObject) -> void:
 	if n == 0: Game.say("You need rune essence. It can be mined at the Ironback Mine."); return
 	var mult := 1 + Game.lvl("runecraft") / int(a[2])
 	Game.remove_item("rune_essence", n)
-	Game.give(r + "_rune", n * mult)
+	var made := int(n * mult * Knacks.more("runecraft"))
+	Game.give(r + "_rune", made)
 	Game.add_xp("runecraft", n * float(a[1]))
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d %s runes settle in your hands, still warm." % [n * mult, r])
+	Game.say("%d %s runes settle in your hands, still warm." % [made, r])
 	Game.event("essence")
-	Game.note("rune", r + "_rune", n * mult)
+	Game.note("rune", r + "_rune", made)
 	Sfx.play("magic")
 	Game.world.burst(o.center() + Vector3(0, 1.3, 0), Color(WorldObject.RUNE_COL[r]))
 
@@ -587,7 +589,7 @@ static func item_action(slot: int, opt: String) -> void:
 			p.attack_cd += 3
 			Game.remove_at(slot)
 			var before := Game.hp
-			Game.heal(it.heal)
+			Game.heal(roundi(int(it.heal) * Knacks.more("hitpoints")))
 			p.model.play("eat", 0.6)
 			Sfx.play("eat")
 			Game.note("eat", id)
@@ -642,7 +644,8 @@ static func clean_herb(slot: int, quiet := false) -> bool:
 
 static func drink(slot: int, it: Dictionary) -> void:
 	var kind: String = it.potion
-	Game.inv[slot] = {"id": "%s_potion_%d" % [kind, it.dose - 1] if it.dose > 1 else "vial", "qty": 1}
+	if Knacks.lucky("herblore"): Game.say("Small Sips: you hardly touched it.")
+	else: Game.inv[slot] = {"id": "%s_potion_%d" % [kind, it.dose - 1] if it.dose > 1 else "vial", "qty": 1}
 	Game.inv_changed.emit()
 	match kind:
 		"prayer": Game.restore_prayer(7 + Game.lvl("prayer") / 4)
@@ -784,6 +787,7 @@ static func can_cast(id: String, quiet := false) -> bool:
 
 static func spend_runes(id: String) -> void:
 	var s := DB.spell(id)
+	if Knacks.lucky("magic"): return
 	for r: String in s.runes: if not rune_free(r): Game.remove_item(r, s.runes[r])
 
 static func cast_self(id: String) -> void:

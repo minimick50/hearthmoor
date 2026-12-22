@@ -79,6 +79,8 @@ var crowd_chat: String:
 ## When the player last beat the boss. The town talks about it when they come home.
 var big_news := -1
 var saved_tile := Vector2i(63, 65)
+## Knack: rank. See knacks.gd.
+var knacks: Dictionary = {}
 ## The layout of the caves when the game was saved. See MapData.layout.
 var saved_layout := 0
 ## Items from a death that were still on the ground when the game was saved: [id, amount, x, z, ticks left].
@@ -127,6 +129,7 @@ func new_game() -> void:
 	clock = 0.0
 	saved_tile = Vector2i(63, 65)
 	remains = []
+	knacks = {}
 	for it: Array in [["bronze_axe", 1], ["tinderbox", 1], ["net", 1], ["bronze_pickaxe", 1], ["hammer", 1], ["knife", 1], ["bread", 3], ["normal_shortbow", 1], ["bronze_arrow", 50], ["air_rune", 40], ["mind_rune", 30], ["coins", 50]]:
 		add_item(it[0], it[1])
 	equip["weapon"] = {"id": "bronze_sword", "qty": 1}
@@ -148,6 +151,7 @@ func max_hp() -> int: return lvl("hitpoints")
 func add_xp(skill: String, amount: float) -> void:
 	if amount <= 0.0: return
 	var before := lvl(skill)
+	var past := Knacks.mastery(skill) if before >= 99 else 99
 	xp[skill] = minf(200000000.0, xp[skill] + amount)
 	var after := lvl(skill)
 	xp_gained.emit(skill, amount)
@@ -157,6 +161,8 @@ func add_xp(skill: String, amount: float) -> void:
 		say("%s is now level %d." % [skill.capitalize(), after], Color("#000080"))
 		leveled.emit(skill, after)
 		note("level", skill, after - before)
+		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. Look in the skills tab."); break
+	if after >= 99: Knacks.went_up(skill, past, Knacks.mastery(skill))
 	stats_changed.emit()
 
 func total_level() -> int:
@@ -407,6 +413,7 @@ func note(kind: String, what := "", n := 1) -> void:
 	if not record.has(kind): record[kind] = {}
 	record[kind][what] = int(record[kind].get(what, 0)) + n
 	Goals.note(kind, what, n)
+	Knacks.noted(kind, what)
 	Packs.noted(kind, what, n)
 
 func set_quest(id: String, stage: int) -> void:
@@ -432,7 +439,7 @@ func total_wealth() -> int:
 	return t + bank_worth()
 
 # ---------------------------------------------------------------- saving
-const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]
+const SAVED := ["player_name", "knacks", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]
 
 ## The caves have moved since this game was saved: somebody underground wakes up in town, and what they had dropped down there is in their bank.
 func caves_moved() -> void:
@@ -496,13 +503,20 @@ func save_game() -> bool:
 	if f == null: return false
 	var ok := f.store_string(JSON.stringify(to_dict()))
 	f.close()
-	return ok and DirAccess.rename_absolute(SAVE_PATH + ".new", SAVE_PATH) == OK
+	if not ok: return false
+	# The save from the start of this visit is kept too, in case something goes wrong with the new one.
+	if not _backed_up and has_save(): _backed_up = DirAccess.copy_absolute(SAVE_PATH, SAVE_PATH + ".old") == OK
+	return DirAccess.rename_absolute(SAVE_PATH + ".new", SAVE_PATH) == OK
+var _backed_up := false
 
 func has_save() -> bool: return FileAccess.file_exists(SAVE_PATH)
 
 func load_game() -> bool:
 	if not has_save(): return false
-	var j := JSON.new()
-	if j.parse(FileAccess.get_file_as_string(SAVE_PATH)) != OK or not j.data is Dictionary: return false
-	from_dict(j.data)
-	return true
+	for path: String in [SAVE_PATH, SAVE_PATH + ".old"]:
+		if not FileAccess.file_exists(path): continue
+		var j := JSON.new()
+		if j.parse(FileAccess.get_file_as_string(path)) != OK or not j.data is Dictionary: continue
+		from_dict(j.data)
+		return true
+	return false

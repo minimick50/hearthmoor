@@ -27,14 +27,14 @@ static func attack_roll(kind: String) -> int:
 	match kind:
 		"ranged": return effective("ranged", 3 if st == 0 else 0) * (Game.bonus("atk_ranged") + 64)
 		"magic": return effective("magic", 0) * (Game.bonus("atk_magic") + 64)
-	return effective("attack", 3 if st == 0 else (1 if st == 3 else 0)) * (Game.bonus("atk_melee") + 64)
+	return int(effective("attack", 3 if st == 0 else (1 if st == 3 else 0)) * (Game.bonus("atk_melee") + 64) * Knacks.more("attack"))
 
 static func max_hit(kind: String, spell := "") -> int:
 	var st := Game.combat_style
 	match kind:
 		"ranged": return int((effective("ranged", 3 if st == 0 else 0) * (Game.bonus("rstr") + 64) + 320) / 640.0)
 		"magic": return int(DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0))
-	return int((effective("strength", 3 if st == 1 else (1 if st == 3 else 0)) * (Game.bonus("str") + 64) + 320) / 640.0)
+	return int((effective("strength", 3 if st == 1 else (1 if st == 3 else 0)) * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength"))
 
 static func defence_roll(kind: String) -> int:
 	var st := Game.combat_style
@@ -85,7 +85,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		if Game.combat_style == 1: speed -= 1
 		var from := "weapon" if thrown else "ammo"
 		var am: Dictionary = Game.equip[from]
-		am.qty = int(am.qty) - 1
+		if not Knacks.lucky("ranged"): am.qty = int(am.qty) - 1
 		out_of = am.qty <= 0
 		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
 	p.attack_cd = speed
@@ -215,7 +215,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 		Game.quests_changed.emit()
 		if Game.slayer.left == 0:
 			Game.slayer.streak += 1
-			var pts: int = 10 + mini(10, int(DB.NPCS[n.id].level) / 5)
+			var pts: int = 10 + mini(10, int(DB.NPCS[n.id].level) / 5) + Knacks.percent("slayer")
 			Game.slayer.points += pts
 			Game.slayer.npc = ""
 			Game.say("That was the last of them. You earn %d Slayer points. Captain Rhea will have another job." % pts, Color("#7f0000"))

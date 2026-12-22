@@ -72,6 +72,13 @@ The journal puts quests in order of difficulty, and Warden Tobin will suggest on
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 
+## Getting better
+
+- **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
+- **Mastery.** Past 99, a skill goes on to 120, with more points on the way.
+- **Skill capes.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 99. It makes that skill's knack better while you wear it.
+- **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
+
 ## Other adventurers
 
 Hearthmoor is a single-player game. The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.

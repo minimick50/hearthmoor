@@ -139,7 +139,7 @@ func _regen() -> void:
 		Game.special_energy = minf(100.0, Game.special_energy + 0.2)
 		if Game.ticks % 10 == 0: Game.stats_changed.emit()
 	if _ran: return
-	Game.energy = minf(100.0, Game.energy + (0.25 + Game.lvl("agility") / 120.0) * (1.25 if Goals.claimed("vale", "easy") else 1.0))
+	Game.energy = minf(100.0, Game.energy + (0.25 + Game.lvl("agility") / 120.0) * (1.25 if Goals.claimed("vale", "easy") else 1.0) * Knacks.more("firemaking"))
 
 func _step() -> void:
 	var steps: Array[Vector2i] = []
@@ -150,7 +150,7 @@ func _step() -> void:
 	travel(steps)
 	_ran = steps.size() == 2
 	if _ran:
-		Game.energy = maxf(0.0, Game.energy - 0.65)
+		Game.energy = maxf(0.0, Game.energy - 0.65 * Knacks.less("agility"))
 		if Game.energy < 1.0: Game.running = false; Game.stats_changed.emit()
 
 func _act() -> void:
@@ -177,6 +177,7 @@ func _act() -> void:
 # ------------------------------------------------------------ damage
 func hurt(n: int, from: Npc = null) -> void:
 	if dying: return
+	if from != null and n > 0 and Knacks.lucky("defence"): n = 0
 	n = mini(n, Game.hp)
 	Game.hp -= n
 	last_hit_tick = Game.ticks

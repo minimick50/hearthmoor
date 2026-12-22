@@ -148,6 +148,8 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	k.act(_obj("kiln"), "Stack")
 	_tend(k)
 	t.check(Game.has("charcoal", 8) and Game.xp.firemaking > x, "and again whenever you like: %d Firemaking XP" % int(Game.xp.firemaking - x))
+	# Away from the forest first: something there may pick a fight in the middle of the smelting.
+	t.p.teleport(Vector2i(63, 65))
 	Game.give("iron_ore")
 	Game.xp["smithing"] = float(DB.xp_for(30))
 	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "steel_bar" and r["in"].has("charcoal"))[0], 1)

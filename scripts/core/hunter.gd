@@ -36,7 +36,7 @@ static func gear() -> int:
 	for s: String in Game.equip: t += int(DB.items[Game.equip[s].id].equip.bonus.get("trap", 0))
 	return t
 
-static func chance(prey: String) -> float: return clampf(0.42 + (Game.cur("hunter") + gear() - int(PREY[prey].level)) * 0.011, 0.25, 0.97)
+static func chance(prey: String) -> float: return clampf(0.42 + (Game.cur("hunter") + gear() - int(PREY[prey].level)) * 0.011 + Knacks.percent("hunter") / 100.0, 0.25, 0.98)
 
 static func kind_of(o: WorldObject) -> String: return o.data.trap if o.id == "trap" else o.id.trim_prefix("trap_")
 

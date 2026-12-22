@@ -118,7 +118,9 @@ static func build(o: WorldObject, t: int) -> void:
 	p.model.hold("hammer", "")
 	p.start("smith", 3, func() -> bool:
 		if not missing(b[2]).is_empty() or tier(o.data.pid) == t: return Actions._end_gather()
-		for i: String in b[2]:
+		var kept := Knacks.lucky("construction")
+		if kept: Game.say("Measure Twice: you find that you already had the pieces.")
+		for i: String in ({} if kept else b[2]):
 			Game.remove_item(i, b[2][i])
 			if i == "bucket_water": Game.give("bucket", b[2][i])
 			if i == "compost": Game.give("bucket")

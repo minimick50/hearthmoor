@@ -206,7 +206,7 @@ func _counts() -> Array:
 	return l
 
 func buy_price(id: String) -> int: return maxi(1, int(DB.items[id].value))
-func sell_price(id: String) -> int: return int(int(DB.items[id].value) * 0.4)
+func sell_price(id: String) -> int: return int(int(DB.items[id].value) * 0.4 * Knacks.more("crafting"))
 
 func _fill_shop() -> void:
 	Ui.clear(shop_grid)
@@ -404,7 +404,7 @@ static func unlocks(skill: String) -> Array:
 				var hit := int(((n + 11) * 64 + 320) / 640.0)
 				if hit > last: l.append([n, "Hit up to %d with bare hands" % hit, "strength_potion_3"])
 				last = hit
-		"woodcutting": for t: String in DB.TREES: l.append([DB.TREES[t].level, "Chop %s" % ("trees" if t == "tree" else t + " trees"), DB.TREES[t].log])
+		"woodcutting": for t: String in DB.TREES: l.append([DB.TREES[t].level, "Chop %s" % ("trees" if t == "tree" else t.trim_suffix("_tree").replace("_", " ") + " trees"), DB.TREES[t].log])
 		"mining": for r: String in DB.ROCKS: l.append([DB.ROCKS[r].level, "Mine %s" % r, DB.ROCKS[r].ore if DB.ROCKS[r].ore != "" else "uncut_ruby"])
 		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
 		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + DB.item_name(g).to_lower(), g])
@@ -449,7 +449,7 @@ const HOW := {"attack": "Fight with the Accurate style.", "strength": "Fight wit
 func open_guide(skill: String) -> void:
 	open("guide", skill.capitalize(), Vector2(440, 470), "parchment")
 	Ui.label(win, HOW[skill], Vector2(24, 42), Color.BLACK, 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(win, "Level %d    XP %s" % [Game.lvl(skill), Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Level %d%s    XP %s" % [Game.lvl(skill), "    Mastery %d" % Knacks.mastery(skill) if Knacks.mastery(skill) > 99 else "", Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(20, 110, 404, 344))
 	v.add_theme_constant_override("separation", 0)
 	for u: Array in unlocks(skill):
@@ -460,6 +460,29 @@ func open_guide(skill: String) -> void:
 		Ui.label(row, str(u[0]), Vector2(8, 7), Color("#005f00") if ok else Color("#7f0000"), 19)
 		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
 		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
+
+# ---------------------------------------------------------------- knacks
+func open_knacks() -> void:
+	hud.close_windows()
+	open("knacks", "Knacks", Vector2(520, 500), "parchment")
+	Ui.label(win, "Points to spend: %d" % Knacks.points(), Vector2(20, 42), Color("#a01818"), 20)
+	Ui.label(win, "One for level 20, 40, 60, 80 and 99 in each skill, and for mastery 105, 110, 115 and 120.", Vector2(20, 64), Color.BLACK, 16)
+	var v := Ui.scroll(win, Rect2(14, 88, 492, 362))
+	v.add_theme_constant_override("separation", 2)
+	for s: String in DB.SKILLS:
+		var r := Knacks.bought(s)
+		var row := Control.new()
+		row.custom_minimum_size.y = 44
+		v.add_child(row)
+		Ui.icon(row, hud.skill_icon(s), Vector2(6, 8), 26)
+		Ui.label(row, "%s  %s" % [Knacks.ROWS[s][0], "I".repeat(r) + (" +%d" % (Knacks.rank(s) - r) if Knacks.rank(s) > r else "")], Vector2(42, 3), Color("#005f00") if r > 0 else Color.BLACK, 19)
+		Ui.label(row, Knacks.text(s, Knacks.rank(s)), Vector2(42, 23), Color("#4a3f2c"), 16)
+		if r >= 3: Ui.label(row, "Learned", Vector2(396, 12), Color("#005f00"), 18); continue
+		var why := Knacks.why_not(s)
+		var b := Ui.button(row, "%s: %d" % ["Learn" if r == 0 else "Improve", Knacks.COST[r]], Rect2(376, 6, 96, 32), func() -> void: if Knacks.buy(s): open_knacks(), 17)
+		b.disabled = why != ""
+		b.tooltip_text = why if why != "" else "Next: " + Knacks.text(s, r + 1)
+	Ui.button(win, "Forget them all (%s coins)" % Ui.commas(Knacks.RESET), Rect2(130, 458, 260, 30), func() -> void: if Knacks.forget(): open_knacks(), 17)
 
 # ---------------------------------------------------------------- rankings
 ## Where the player stands among everybody, overall or in one skill.
@@ -736,7 +759,7 @@ func open_port(port: String) -> void:
 		var at: bool = j.to == port
 		Ui.label(row, "%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name], Vector2(6, 6), Ui.GREEN if at else Color("#e0d4b8"), 18)
 		if at: Ui.button(row, "Deliver", Rect2(382, 1, 90, 29), func() -> void: Sailing.deliver(port); open_port(port))
-		else: Ui.button(row, "Drop task", Rect2(382, 1, 90, 29), func() -> void: Game.boat.jobs.erase(j); open_port(port), 16)
+		else: Ui.button(row, "Drop task", Rect2(382, 1, 90, 29), func() -> void: Sailing.drop(j); open_port(port), 16)
 	Ui.label(win, "On the board", Vector2(18, 182), Ui.YELLOW, 18)
 	var l := Sailing.offers(port)
 	for i in l.size():

@@ -748,7 +748,7 @@ func _player_upkeep() -> void:
 	if not Game.active_prayers.is_empty():
 		var d := 0.0
 		for p: String in Game.active_prayers: d += float(DB.prayer(p).drain)
-		Game.prayer_points = maxf(0.0, Game.prayer_points - d / 100.0 / (1.0 + Game.bonus("prayer") / 30.0))
+		Game.prayer_points = maxf(0.0, Game.prayer_points - d / 100.0 / (1.0 + Game.bonus("prayer") / 30.0) * Knacks.less("prayer"))
 		if Game.prayer_points <= 0.0:
 			Game.active_prayers.clear()
 			Game.say("Your prayers falter. An altar will set you right.")

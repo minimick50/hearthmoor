@@ -7,6 +7,7 @@ var tabs: Dictionary = {}
 var slots: Array[ItemSlot] = []
 var skill_cells: Dictionary = {}
 var total_label: Label
+var knack_button: Button
 var worn_slots: Dictionary = {}
 var worn_label: Label
 var prayer_cells: Dictionary = {}
@@ -99,17 +100,24 @@ func _stats() -> void:
 		Ui.icon(b, hud.skill_icon(s), Vector2(5, 4), 25)
 		var l := Ui.label(b, "", Vector2(30, 6), Ui.YELLOW, 18, 40, HORIZONTAL_ALIGNMENT_CENTER)
 		skill_cells[s] = [b, l]
-	total_label = Ui.label(tabs["stats"], "", Vector2(0, 296), Ui.YELLOW, 19, 140, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.button(tabs["stats"], "Rankings", Rect2(142, 292, 86, 28), func() -> void: hud.windows.open_rankings(""), 17)
+	total_label = Ui.label(tabs["stats"], "", Vector2(4, 296), Ui.YELLOW, 17, 74, HORIZONTAL_ALIGNMENT_CENTER)
+	knack_button = Ui.button(tabs["stats"], "Knacks", Rect2(78, 292, 74, 28), func() -> void: hud.windows.open_knacks(), 17)
+	Ui.button(tabs["stats"], "Rankings", Rect2(155, 292, 76, 28), func() -> void: hud.windows.open_rankings(""), 16)
 	refresh_stats()
 
 func refresh_stats() -> void:
 	for s: String in skill_cells:
 		var lv := Game.lvl(s)
-		skill_cells[s][1].text = "%d/%d" % [Game.cur(s), lv]
-		var next := "Max level" if lv >= 99 else "Next level at: %s\nRemaining: %s" % [Ui.commas(DB.xp_for(lv + 1)), Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s]))]
+		var m := Knacks.mastery(s)
+		skill_cells[s][1].text = "%d/%d" % [Game.cur(s), lv] if m <= 99 else str(m)
+		skill_cells[s][1].add_theme_color_override("font_color", Ui.YELLOW if m <= 99 else Color("#ffb040"))
+		var next := ("Mastered" if m >= Knacks.TOP else "Mastery %d at: %s" % [m + 1, Ui.commas(DB.xp_for(m + 1))]) if lv >= 99 else "Next level at: %s\nRemaining: %s" % [Ui.commas(DB.xp_for(lv + 1)), Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s]))]
 		skill_cells[s][0].tooltip_text = "%s\nXP: %s\n%s\nClick for the skill guide." % [s.capitalize(), Ui.commas(int(Game.xp[s])), next]
-	total_label.text = "Total level: %d" % Game.total_level()
+	total_label.text = "Total: %d" % Game.total_level()
+	var pts := Knacks.points()
+	knack_button.text = "Knacks" if pts <= 0 else "Knacks %d" % pts
+	knack_button.modulate = Color.WHITE if pts <= 0 else Color(1.35, 1.25, 0.8)
+	knack_button.tooltip_text = "Things you have simply got better at. Points to spend: %d" % pts
 
 # ---------------------------------------------------------------- combat
 func refresh_combat() -> void:

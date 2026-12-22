@@ -1,0 +1,98 @@
+{
+ "stair_boots": {
+  "name": "Stairwalker's boots",
+  "examine": "Worn down at the front. Never at the back.",
+  "value": 60000,
+  "model": "boots",
+  "col": "#4a4a5a",
+  "col2": "#c8a040",
+  "untradeable": true,
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "agility": 80,
+    "defence": 70
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16,
+    "def_magic": 6,
+    "str": 5,
+    "rstr": 2
+   }
+  }
+ },
+ "stair_gloves": {
+  "name": "Banister gloves",
+  "examine": "They have held on to a great many banisters.",
+  "value": 60000,
+  "model": "gloves",
+  "col": "#4a4a5a",
+  "col2": "#c8a040",
+  "untradeable": true,
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "defence": 70
+   },
+   "bonus": {
+    "atk_melee": 7,
+    "atk_ranged": 7,
+    "atk_magic": 5,
+    "str": 6,
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": 5
+   }
+  }
+ },
+ "stair_ring": {
+  "name": "Ring of the last step",
+  "examine": "There is always one more than you think.",
+  "value": 110000,
+  "model": "ring",
+  "col": "#c8a040",
+  "col2": "#4a4a5a",
+  "untradeable": true,
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "hitpoints": 80
+   },
+   "bonus": {
+    "str": 5,
+    "rstr": 3,
+    "atk_melee": 5,
+    "atk_ranged": 5,
+    "atk_magic": 5,
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 4,
+    "prayer": 3
+   }
+  }
+ },
+ "stair_newel": {
+  "name": "The newel post",
+  "examine": "It held up nine floors. Now you have it, and they are managing.",
+  "value": 200000,
+  "model": "maul",
+  "col": "#5a3a2a",
+  "col2": "#c8a040",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 90,
+    "strength": 90
+   },
+   "bonus": {
+    "atk_melee": 122,
+    "str": 152
+   }
+  },
+  "speed": 7,
+  "two_handed": true,
+  "special": "reap"
+ }
+}

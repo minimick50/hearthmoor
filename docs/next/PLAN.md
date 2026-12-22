@@ -31,7 +31,7 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [x] **Greyoak and the East Bank** (`north`). (22 December)
 - [x] **Ashfields and Four Seas** (`seas`) and **the southern mountains** (`peaks`). (22 December)
 - [x] **Simulated adventurers.** `scripts/core/crowd.gd`, `scripts/world/adventurer.gd`. Packs add places for them through `SITES` and `RESTS`. Also pets (`scripts/content/extras/`) and special attacks (`DB.SPECIALS`, `"special"` on a weapon). (22 December)
-- [ ] **Left over from the reviews** in `reviews/`: redrawing port tasks for pay, repeated race prizes, crafting that earns too much, more to unlock at high levels, save backups, touch controls.
+- [ ] **Left over from the reviews** in `reviews/`: crafting that earns too much, sorting bought salvage for profit, touch controls. (Port tasks, race prizes, save backups, knacks, mastery, skill capes and the Long Stair were done in 1.1.)
 
 ## Done
 
