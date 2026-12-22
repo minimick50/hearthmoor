@@ -73,7 +73,7 @@ func build_late(m: MapData) -> void:
 	var oak: Vector2i = clear.call(29, 48)
 	m.obj("tall_oak", oak.x, oak.y)
 	m.npc("peck", 102, 46, 3); m.npc("peck_farm", 48, 90, 3)
-	m.obj("fog_edge", 66, 300); m.obj("will_tent", 94, 351); m.npc("will", 94, 353, 1); m.obj("abbey_lamp", 27, 340)
+	m.obj("fog_edge", 66, 300); m.obj("will_tent", 88, 357); m.npc("will", 90, 357, 1); m.obj("abbey_lamp", 27, 340)
 	for a: Array in [[70, 312], [50, 306], [84, 296]]: m.obj("wisp_glow", a[0], a[1])
 
 static func up() -> Vector2i:
@@ -227,7 +227,7 @@ func step(way: int) -> void:
 	Quest.to("wisp", 3)
 	Game.world.refresh_conditions()
 	Game.hud.fade()
-	Game.player.teleport(Vector2i(93, 354))
+	Game.player.teleport(Vector2i(91, 357))
 	Game.say("The fog thins. There is a small tent, and somebody in front of it with a biscuit half way to his mouth.", Color("#7f0000"))
 
 func _lamp() -> void:
@@ -434,7 +434,7 @@ func shots(t: Node) -> void:
 	await t.snap("upstairs", 2.0)
 	t.go(103, 48, 0, 40, 12)
 	await t.snap("peck", 1.5)
-	t.go(94, 355, 0, 40, 10)
+	t.go(89, 359, 0, 40, 10)
 	await t.snap("will", 1.5)
 	t.go(27, 342, 0, 40, 11)
 	await t.snap("lamp", 1.5)
