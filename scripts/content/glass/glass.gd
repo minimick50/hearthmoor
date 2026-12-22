@@ -228,5 +228,5 @@ func _oriel(t: Talk) -> void:
 
 func gaffer() -> Array: return [["water", "I hear that you got the wells going, out on the Glassmoor. Went there once. Had to be turned round and led home."], ["oriel", "A woman at the bottom of a tower, reading the last page. I always read it first. Saves time."], ["other", "There were two of you, last week. I liked the other one. No offence. It said good morning."]]
 
-func shots(t: Node) -> void: await preload("checks.gd").shots(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/glass/checks.gd").shots(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/glass/checks.gd").run(self, t)

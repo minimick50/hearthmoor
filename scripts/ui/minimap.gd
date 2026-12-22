@@ -10,7 +10,7 @@ var img: Image
 var rect: TextureRect
 
 static func paint(map: MapData, px: int) -> Image:
-	var im := Image.create(MapData.W * px, MapData.H * px, false, Image.FORMAT_RGB8)
+	var im := Image.create_empty(MapData.W * px, MapData.H * px, false, Image.FORMAT_RGB8)
 	for z in MapData.H: for x in MapData.W:
 		var c := Color(MapData.COLORS[map.g(x, z)])
 		if map.g(x, z) == MapData.T.DOCK: c = Color("#7d5a35")

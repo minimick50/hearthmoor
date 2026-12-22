@@ -152,6 +152,10 @@ func run() -> void:
 		await snap("f_maud", 0.2)
 		for i in ["tollhammer", "abbess_bead", "heron_bow", "maud_clapper", "bellmetal_bar", "bell_shard", "hag_hair", "leech", "frog_spit", "raw_eel", "pike", "bog_oak_logs", "greater_attack_potion_3"]: Game.give(i)
 		main.hud.windows.open_map("land"); await snap("f_map", 0.4); main.hud.close_windows()
+	if want("worldmap"):
+		main.hud.windows.open_map("land"); await snap("worldmap", 0.5)
+		var mv: MapView = main.hud.windows.win.find_children("*", "MapView", true, false)[0]
+		mv.zoom_by(0.45); await snap("worldmap_far", 0.3); main.hud.close_windows()
 	if want("vale"):
 		go(80, 93, 0, 34, 13); await snap("reeve", 1.0)
 		go(62, 96, 0, 38, 11); await snap("churn", 0.8)

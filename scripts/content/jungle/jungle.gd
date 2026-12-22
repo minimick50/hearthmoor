@@ -368,5 +368,5 @@ func _clear_view() -> void:
 
 func gaffer() -> Array: return [["verge_nearly", "Four years they were looking for them people. And they was upstairs! I lose my glasses the same way. They're upstairs too."], ["verge_feet", "Wipe your feet, it said. I been telling folk that for sixty year, and nobody ever built me a temple."], ["verge_king", "A flowerpot, that big! I had a marrow got out of hand once. I know how they feel."], ["verge_winifred", "Four cups, I heard. I do mine a drop on Sundays. It's never once ate a chair, so I must be doing it right."]]
 
-func shots(t: Node) -> void: await preload("shots.gd").run(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/jungle/shots.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/jungle/checks.gd").run(self, t)

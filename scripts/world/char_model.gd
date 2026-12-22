@@ -76,7 +76,6 @@ func _index(n: Node) -> void:
 		parts[key] = n
 		rest[key] = n.transform
 		if n is MeshInstance3D:
-			n.mesh = Models.display_mesh(n.mesh)
 			for i in n.mesh.get_surface_count():
 				var m: Material = n.mesh.surface_get_material(i)
 				var mn := m.resource_name if m else "vc"

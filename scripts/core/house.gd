@@ -2,7 +2,6 @@ class_name House
 extends RefCounted
 ## Construction: the player's house north of town. Rooms are bought at boarded doorways, furniture is built on marked spots.
 
-const PRICE := 1000
 ## Rooms: level and price. The parlour comes with the house.
 const ROOMS := {"parlour": [1, 1000], "garden": [1, 0], "kitchen": [5, 1000], "workshop": [15, 5000], "bedroom": [20, 7500], "study": [35, 15000], "chapel": [45, 30000]}
 ## Boarded doorways: room, x, z, facing (0 south, 1 east, 3 west).

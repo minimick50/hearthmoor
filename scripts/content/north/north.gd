@@ -310,4 +310,4 @@ func nan_home() -> bool: return not Vault.fighting()
 func nan_brain(n: Npc) -> bool: return Vault.brain(n)
 
 func shots(t: Node) -> void: await preload("pictures.gd").run(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/north/checks.gd").run(self, t)

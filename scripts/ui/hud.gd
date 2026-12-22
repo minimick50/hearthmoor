@@ -394,7 +394,7 @@ func show_title() -> void:
 	box.set_anchors_preset(Control.PRESET_CENTER, true)
 	box.position = Vector2(v.x / 2 - 230, maxf(20, v.y / 2 - 265))
 	Ui.label(box, "HEARTHMOOR", Vector2(0, 16), Color("#ffcf4a"), 72, 460, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(box, "Twenty-four skills. Five islands. Watch the rocks.", Vector2(0, 92), Color("#e0d4b8"), 20, 460, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(box, "Twenty-four skills. Two continents. Watch the rocks.", Vector2(0, 92), Color("#e0d4b8"), 20, 460, HORIZONTAL_ALIGNMENT_CENTER)
 	Ui.label(box, "Name", Vector2(60, 134))
 	var nm := LineEdit.new()
 	nm.position = Vector2(130, 130)

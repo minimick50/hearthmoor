@@ -247,5 +247,5 @@ func _sign(o: WorldObject) -> void:
 
 func talk(t: Talk, who: String, _opt: String) -> bool: return await Folk.talk(t, who, _opt)
 
-func shots(t: Node) -> void: await preload("checks.gd").pictures(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/finale/checks.gd").pictures(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/finale/checks.gd").run(self, t)

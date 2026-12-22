@@ -303,4 +303,4 @@ func _sedge(t: Talk) -> void:
 			Quest.finish("bell")
 		_: await t.npc("I'm still here, dear. I asked around, and it turns out that you're allowed." if flag("maud_hung") == 0 else "She rang nine this morning. Everybody grumbled. It was lovely.")
 
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/fen/checks.gd").run(self, t)

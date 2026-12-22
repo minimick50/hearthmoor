@@ -391,6 +391,15 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, 28], make_qty, func(n: int) -> void: make_qty = n)
 
 # ---------------------------------------------------------------- skill guides
+## Things to do that are not in any table: courses, locks, altars and the like.
+const PLACES := {
+	"agility": [[30, "Sledge run, the Roof", "racing_sledge"], [45, "Ice tunnel, Frostholm", "mammoth_cloak"], [52, "Geyser steps, Kettle Hills", "steel_boots"], [52, "The Long Way Round, the Verge", "canopy_boots"]],
+	"thieving": [[38, "Rob Nan's vault, Bandit Hollow", "crypt_key"], [50, "Crack wall safes, Tallowgate", "coins"], [78, "Force the raiders' strongbox, Glassmoor", "shard_sabre"], [85, "Strongboxes in the Forfeit", "gold_bar"]],
+	"hunter": [[17, "Follow fox trails, Greyoak", "scrap_easy"], [52, "Jar wisps, the Sallowfen", "wisp_jar"]],
+	"farming": [[20, "Take honey from the hives", "honey"]],
+	"firemaking": [[20, "Light the lamps of Tallowgate", "candle"], [50, "Beacons and the ash altar, the Roof", "larch_logs"]],
+	"prayer": [[50, "Incense and the ash altar, the Roof", "holy_symbol"]]}
+
 static func unlocks(skill: String) -> Array:
 	var l: Array = []
 	for id: String in DB.items:
@@ -433,6 +442,7 @@ static func unlocks(skill: String) -> Array:
 		"magic": for s: Dictionary in DB.SPELLS: l.append([s.level, "Cast " + s.name, "staff_fire"])
 		"prayer": for p: Dictionary in DB.PRAYERS: l.append([p.level, p.name, p.icon])
 		"herblore": for h: Array in [["mossleaf", 1], ["bitterwort", 5], ["silverthyme", 20], ["emberroot", 25], ["dreamcap", 40], ["frostbloom", 54]]: l.append([h[1], "Clean " + h[0], h[0]])
+	l.append_array(PLACES.get(skill, []))
 	l.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	return l
 

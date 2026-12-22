@@ -2,8 +2,6 @@ class_name Chathead
 extends SubViewportContainer
 ## The talking head in the chat box. It is the same dressed model as in the world, seen close up, with a moving jaw.
 
-## feeling: how the head is held while it talks. Angles are added to the talking movement.
-const FEELINGS := {"": Vector3.ZERO, "sad": Vector3(16, -8, 4), "angry": Vector3(8, 0, 0), "happy": Vector3(-8, 0, -4), "shocked": Vector3(-14, 0, 0), "quizzical": Vector3(2, 10, 12)}
 var model := CharModel.new()
 
 static func make(parent: Control, at: Vector2, size_: Vector2, right: bool, dress: Callable, feeling := "") -> Chathead:

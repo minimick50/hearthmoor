@@ -181,18 +181,6 @@ static func people(n: int) -> Array:
 	for i in n: l.append(person(names[i], pow(float(i) / maxi(1, n - 1), 1.5)))
 	return l
 
-## The same clothes in other colours, so four villagers are four people. Always the same for the same seed.
-static func vary(look: Dictionary, key: int) -> Dictionary:
-	var r := RandomNumberGenerator.new()
-	r.seed = key
-	var l := look.duplicate(true)
-	l.skin = Hud.LOOK_OPTIONS.skin[r.randi() % Hud.LOOK_OPTIONS.skin.size()]
-	l.hair = HAIR[r.randi() % HAIR.size()]
-	l.shirt = SHIRTS[r.randi() % SHIRTS.size()]
-	l.legs = LEGS[r.randi() % LEGS.size()]
-	l.show = [["hair"], ["hair_long"], ["hair", "beard"], ["hair_long", "skirt"], ["beard"]][r.randi() % 5]
-	return l
-
 ## grade: 0 for somebody who started today, 1 for a veteran.
 static func person(nm: String, grade: float) -> Dictionary:
 	var kind := _weighted(KINDS)

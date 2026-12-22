@@ -8,7 +8,6 @@ var target: Player
 ## The adventurer it is fighting, when it is not fighting the player.
 var foe: Adventurer
 var dead := false
-var timer := 0
 var hidden_ticks := 0
 var shorn := 0
 var temp := false

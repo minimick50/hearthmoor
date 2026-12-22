@@ -910,5 +910,3 @@ func glide(p: Mover, to: Vector2i, ticks: int, anim: String) -> void:
 	tw.tween_method(func(k: float) -> void:
 		p.face(p.position + (end - from))
 		p.position = from.lerp(end, k) + Vector3(0, sin(k * PI) * lift, 0), 0.0, 1.0, ticks * DB.TICK)
-
-func show_marker(p: Vector3) -> void: Game.hud.overlay.click_marker(p)

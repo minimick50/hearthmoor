@@ -420,23 +420,10 @@ func set_quest(id: String, stage: int) -> void:
 	quests[id] = stage
 	quests_changed.emit()
 
-func finish_quest(id: String) -> void:
-	set_quest(id, 100)
-	event("quest")
-	note("quest", id)
-	Sfx.jingle("quest_medium")
-	if hud: hud.show_quest_complete(id)
-
 func bank_worth() -> int:
 	var t := 0
 	for b in bank: t += int(DB.items[b.id].value) * int(b.qty)
 	return t
-
-func total_wealth() -> int:
-	var t := 0
-	for s in inv: if s != null: t += int(DB.items[s.id].value) * int(s.qty)
-	for s: String in equip: t += int(DB.items[equip[s].id].value) * int(equip[s].qty)
-	return t + bank_worth()
 
 # ---------------------------------------------------------------- saving
 const SAVED := ["player_name", "knacks", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]

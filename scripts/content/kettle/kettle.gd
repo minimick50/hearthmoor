@@ -528,6 +528,6 @@ func entered(area: String) -> void: if area == "The Firebox" and Quest.at("kettl
 func noted(kind: String, what: String, n: int) -> void: if kind == "mine" and what == "sunsteel_ore" and Game.world.is_in("The Old Works"): Game.note("mine", "works_sunsteel", n)
 func killed(n: Npc) -> void: Clinker.killed(n)
 
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/kettle/checks.gd").run(self, t)
 
-func shots(t: Node) -> void: await preload("shots.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/kettle/shots.gd").run(self, t)

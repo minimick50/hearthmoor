@@ -137,17 +137,45 @@ func choose(id: String) -> void:
 	_start(id)
 
 func _start(id: String) -> void:
-	var path := "res://assets/audio/music_%s.ogg" % id
-	if not ResourceLoader.exists(path): return
+	var online := OS.has_feature("web")
+	if not online and not ResourceLoader.exists("res://assets/audio/music_%s.ogg" % id): return
 	track = id
 	_rest = 0.0
 	if _silent(): return
+	var st := _tune(id, online)
+	if st == null: return
 	_deck = 1 - _deck
-	var st: AudioStreamOggVorbis = load(path)
 	st.loop = false
 	_decks[_deck].stream = st
 	_decks[_deck].volume_db = -60.0
 	_decks[_deck].play()
+
+# In a browser the music is not part of the first download. Each piece is fetched the first time that it is wanted.
+var _tunes: Dictionary = {}
+var _coming: Dictionary = {}
+func _tune(id: String, online: bool) -> AudioStreamOggVorbis:
+	if not online: return load("res://assets/audio/music_%s.ogg" % id)
+	if _tunes.has(id): return _tunes[id]
+	if music_volume > 0.0 and not _coming.has(id): _fetch(id)
+	return null
+
+func _fetch(id: String) -> void:
+	_coming[id] = true
+	var req := HTTPRequest.new()
+	add_child(req)
+	var here: String = str(JavaScriptBridge.eval("new URL('.', location.href).href"))
+	if req.request("%smusic/%s.ogg" % [here, id]) == OK:
+		var got: Array = await req.request_completed
+		if got[0] == HTTPRequest.RESULT_SUCCESS and got[1] == 200:
+			var st := AudioStreamOggVorbis.load_from_buffer(got[3])
+			if st != null: _tunes[id] = st
+	req.queue_free()
+	if _tunes.has(id):
+		if track == id and not _decks[_deck].playing: _start(id)
+	else:
+		# No luck. Try again in a while.
+		await get_tree().create_timer(60.0).timeout
+	_coming.erase(id)
 
 func _music(delta: float) -> void:
 	_want_for += delta

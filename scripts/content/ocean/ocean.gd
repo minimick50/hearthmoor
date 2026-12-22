@@ -524,5 +524,5 @@ func _end(why: String) -> void:
 
 func gaffer() -> Array: return [["anchors", "Marrable says it was whales. He's never said it was whales in his life. What did you find down there?"]]
 
-func shots(t: Node) -> void: await preload("checks.gd").shots(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/ocean/checks.gd").shots(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/ocean/checks.gd").run(self, t)

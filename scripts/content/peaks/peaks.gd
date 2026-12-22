@@ -719,5 +719,5 @@ func _ashpan(t: Talk) -> void:
 	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Firemaking. Burn it, and your prayers come back while you work.")
 	else: await t.npc("The altar makes blessed ash. I've a use for it, but the Prior says that I'm not to tell anybody until things settle down upstairs.")
 
-func shots(t: Node) -> void: await preload("checks.gd").shots(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").shots(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").run(self, t)

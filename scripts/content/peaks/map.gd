@@ -150,16 +150,6 @@ static func _paint(m: MapData, p: Plot) -> void:
 		var kind: String = "crag_spire" if s > 0.95 and p.rng.randf() < 0.35 else ("crag_tall" if s > 0.7 else "crag_low")
 		p.put(kind, x + 0.5, z + 0.5, p.rng.randf_range(0, 360), p.rng.randf_range(0.8, 1.35), -0.5)
 
-## Puts a line of cable posts, rails or slabs along a road, turned the right way.
-static func _along(p: Plot, model: String, pts: Array, gap: float, y := 0.0, turn := 0.0) -> void:
-	for i in pts.size() - 1:
-		var a := Vector2(pts[i][0], pts[i][1])
-		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
-		var n := int(a.distance_to(b) / gap)
-		for k in n:
-			var c := a.lerp(b, (k + 0.5) / n)
-			p.put(model, c.x, c.y, rad_to_deg(atan2(b.x - a.x, b.y - a.y)) + turn, 1, y)
-
 static func _look(b: Building, sign := "", floors := 1, trim := "#6a4a3a", more := {}) -> Building:
 	var d := {"tint": SNOW_ROOF, "roof": "snow", "floors": floors, "trim": trim}
 	if sign != "": d["sign"] = sign

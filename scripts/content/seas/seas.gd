@@ -224,5 +224,5 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 	if await Isles.talk(t, who): return true
 	return await North.talk(t, who)
 
-func shots(t: Node) -> void: await preload("shots.gd").run(self, t)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/seas/shots.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/seas/checks.gd").run(self, t)

@@ -10,7 +10,6 @@ const COST := [1, 2, 4]
 const NEEDS := [10, 40, 70]
 const TOP := 120
 const RESET := 25000
-const CAPE_PRICE := 99000
 
 ## skill: [name, what it does with %s for the number, how much each rank adds]
 const ROWS := {

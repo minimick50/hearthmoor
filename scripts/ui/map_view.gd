@@ -78,7 +78,18 @@ func _draw() -> void:
 			for i: Array in Game.world.map.icons:
 				if a.has_point(Vector2(i[1], i[2])) and wanted(i) and i[0] != "quest": symbol(self, i[0], spot(i[1] + 0.5, i[2] + 0.5), 8.0 if zoom >= 3.5 else 6.5)
 			for i: Array in Game.world.map.icons: if i[0] == "quest" and a.has_point(Vector2(i[1], i[2])) and wanted(i): symbol(self, "quest", spot(i[1] + 0.5, i[2] - 1.5))
-		for l: Array in Game.world.map.labels: if a.has_point(Vector2(l[1], l[2])): _name(l[0], l[1], l[2], Color("#ffe9a0"), 18 if zoom >= 2.2 else 15)
+		# Names never lie on top of each other. If two are too close, the later one moves down a line, or waits until you zoom in.
+		var sz := 18 if zoom >= 2.2 else 15
+		var used: Array[Rect2] = []
+		for l: Array in Game.world.map.labels:
+			if not a.has_point(Vector2(l[1], l[2])): continue
+			var w := Ui.font.get_string_size(l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
+			for down: float in [0.0, sz * 0.9, -sz * 0.9]:
+				var box := Rect2(spot(l[1], l[2]) + Vector2(-w / 2.0, down - sz * 0.75), Vector2(w, sz * 0.85))
+				if used.any(func(u: Rect2) -> bool: return u.intersects(box)): continue
+				used.append(box)
+				_name(l[0], l[1], l[2] + down / zoom, Color("#ffe9a0"), sz)
+				break
 	if Sailing.owned() and not Game.aboard and not _depth(): draw_texture_rect(DB.icon(Sailing.hull().model), Rect2(spot(Game.world.boat.at.x, Game.world.boat.at.y) - Vector2(11, 11), Vector2(22, 22)), false)
 	var me := spot(Game.player.flat.x, Game.player.flat.y)
 	draw_circle(me, 6, Color.BLACK)

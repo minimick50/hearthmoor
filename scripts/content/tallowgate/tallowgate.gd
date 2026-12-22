@@ -675,7 +675,7 @@ func _holt(t: Talk) -> void:
 			_: return
 
 # ---------------------------------------------------------------- checks
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/tallowgate/checks.gd").run(self, t)
 
 func shots(t: Node) -> void:
 	Game.quests["night"] = 100

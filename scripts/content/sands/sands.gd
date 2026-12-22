@@ -480,6 +480,6 @@ static func top_floor(x: int, z: int) -> Vector2i:
 	return at(66, 60)
 
 func talk(t: Talk, who: String, _opt: String) -> bool: return await Words.talk(self, t, who)
-func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+func test(t: Node) -> void: await load("res://scripts/content/sands/checks.gd").run(self, t)
 
-func shots(t: Node) -> void: await preload("shots.gd").run(self, t)
+func shots(t: Node) -> void: await load("res://scripts/content/sands/shots.gd").run(self, t)

@@ -212,6 +212,8 @@ static func tick() -> void:
 		if n == 4: show_lamps()
 	if n == 0: _run = -1
 	if n != 6 or solved(6) or p.dying: return
+	# Nobody is walked off an invisible floor because something hit them.
+	if p.target is Npc and p.path.size() > 0 and Game.auto_retaliate and p.under_attack_by == p.target: p.stop()
 	var t := p.tile - _dark(8, 8)
 	if t.y < 0: solve(6); return
 	if t.y > 8 or t.x < 0 or t.x > 8: return

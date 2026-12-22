@@ -6,7 +6,6 @@ const TEXTURES := ["flat", "plaster", "planks", "grain", "ashlar", "rubble", "br
 static var _meshes: Dictionary = {}
 static var _scenes: Dictionary = {}
 static var _mats: Dictionary = {}
-static var _keep: Array = []
 static var layers: Texture2DArray
 
 ## All surface textures in one array, so everything in the world can share a material.
@@ -67,7 +66,7 @@ static func mesh(path: String) -> Mesh:
 	if not _meshes.has(path):
 		var n: Node = scene(path).instantiate()
 		var mi := _find(n)
-		var m := display_mesh(mi.mesh)
+		var m := mi.mesh
 		for i in m.get_surface_count():
 			var mn: String = m.surface_get_material(i).resource_name if m.surface_get_material(i) != null else ""
 			if mn == "leaf": m.surface_set_material(i, shaded("leaves"))
@@ -77,6 +76,7 @@ static func mesh(path: String) -> Mesh:
 		n.free()
 	return _meshes[path]
 
+## For people, whose parts are joined while the game runs. Every other model is done when it is imported, by tools/import_model.gd.
 ## glTF stores linear vertex colours, but the Compatibility renderer wants them as sRGB. The texture's layer number, which
 ## Blender wrote in the second UV map, moves into the alpha of the colour.
 static func pack(a: Array) -> Array:
@@ -90,17 +90,6 @@ static func pack(a: Array) -> Array:
 	a[Mesh.ARRAY_TEX_UV2] = null
 	a[Mesh.ARRAY_TANGENT] = null
 	return a
-
-static func display_mesh(src: Mesh) -> ArrayMesh:
-	var key := "conv%d" % src.get_instance_id()
-	if _meshes.has(key): return _meshes[key]
-	var out := ArrayMesh.new()
-	for i in src.get_surface_count():
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pack(src.surface_get_arrays(i)))
-		out.surface_set_material(i, src.surface_get_material(i))
-	_meshes[key] = out
-	_keep.append(src)
-	return out
 
 static func prop(id: String) -> Mesh: return mesh("res://assets/models/%s.glb" % id)
 static func item(id: String) -> Mesh: return mesh("res://assets/items/%s.glb" % id)

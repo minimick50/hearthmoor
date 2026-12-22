@@ -7,7 +7,6 @@ const Panel_ := preload("race_panel.gd")
 ## name, Agility level, XP for a win, and how fast the three rivals are.
 const CUPS := [["The Dust Cup", 30, 240.0, [2.6, 2.8, 3.05]], ["The Brass Cup", 50, 440.0, [2.9, 3.1, 3.3]], ["The Noon Cup", 70, 660.0, [3.05, 3.25, 3.42]]]
 const RIVALS := ["Old Dusty", "The Duke of Elsewhere", "Nana Sool"]
-const TINTS := ["#a87a48", "#e0c090", "#6a4a30"]
 const LAPS := 2
 const FEE := 100
 const SHARE := [1.0, 0.7, 0.5, 0.35]

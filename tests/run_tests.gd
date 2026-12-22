@@ -1064,9 +1064,10 @@ func test_fixes() -> void:
 	fresh(10)
 	Game.auto_retaliate = false
 	var wolf := npc("wolf")
-	wolf.place(wolf.spawn)
-	p.teleport(wolf.tile + Vector2i(0, 2)); ticks(6)
-	for i in 26: Game.hp = 10; p.place(wolf.tile + Vector2i(0, 1)) if not w.is_blocked(wolf.tile + Vector2i(0, 1)) else p.place(p.tile); wolf.target = p; wolf.travel([wolf.tile + Vector2i(0, 1)] as Array[Vector2i]) if w.can_step(wolf.tile, Vector2i(0, 1)) else null; ticks(1)
+	# Put it a good way outside the ground that it keeps to, somewhere that it can walk back from.
+	var out := Vector2i.ZERO
+	for r in range(wolf.wander + 4, wolf.wander + 10): for d: Vector2i in Paths.STEPS: if out == Vector2i.ZERO and not w.is_blocked(wolf.spawn + d * r) and w.paths.same_area(wolf.spawn, wolf.spawn + d * r): out = wolf.spawn + d * r
+	wolf.place(out)
 	p.place(Vector2i(63, 65)); wolf.target = null; wolf.hp = 5
 	var far: int = wolf._away()
 	wolf.awake = true

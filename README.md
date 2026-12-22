@@ -14,7 +14,7 @@ Or download one, unzip it and run it. You do not need Godot.
 | Linux | [hearthmoor-linux.zip](https://github.com/minimick50/hearthmoor/raw/downloads/hearthmoor-linux.zip) | Run `Hearthmoor.x86_64` |
 | Browser | [hearthmoor-web.zip](https://github.com/minimick50/hearthmoor/raw/downloads/hearthmoor-web.zip) | In the unzipped folder run `python -m http.server`, then open `http://localhost:8000` |
 
-To make your own builds, open the project in Godot and choose **Project > Export**. The three presets are already set up.
+To make your own builds, open the project in Godot and choose **Project > Export**. The three presets are already set up. The downloads above use a smaller Godot, without the parts that the game never touches: `tools/engine/build.sh` makes it. For the browser version, also copy each `assets/audio/music_<name>.ogg` to `music/<name>.ogg` next to `index.html`; the game fetches each piece when it is first wanted.
 
 ## Open it in Godot
 

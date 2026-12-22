@@ -259,7 +259,7 @@ func talk(t: Talk, who: String, opt: String) -> bool:
 
 func test(t: Node) -> void:
 	await _test_cake(t)
-	await preload("checks.gd").run(self, t)
+	await load("res://scripts/content/vale/checks.gd").run(self, t)
 
 func _test_cake(t: Node) -> void:
 	var w: World = Game.world

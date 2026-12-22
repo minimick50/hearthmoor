@@ -14,8 +14,6 @@ var SKILL_ICON := {"attack": "steel_sword", "hitpoints": "", "mining": "iron_pic
 	"crafting": "needle", "firemaking": "tinderbox", "magic": "apprentice_hat", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
 const TIERS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"]
 const WOODS := ["normal", "oak", "willow", "maple", "yew", "elder"]
-const SLOTS := ["head", "cape", "neck", "ammo", "weapon", "body", "shield", "legs", "hands", "feet", "ring"]
-const BONUSES := ["atk_melee", "atk_ranged", "atk_magic", "def_melee", "def_ranged", "def_magic", "str", "rstr", "prayer"]
 
 var items: Dictionary = {}
 var icons: Dictionary = {}

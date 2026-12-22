@@ -4,7 +4,6 @@ const T := MapData.T
 const AT := Vector2i(104, 252)
 ## The middle of the pit, and the middle of the camp.
 const PIT := Vector2i(66, 80)
-const CAMP := Vector2i(36, 39)
 ## Where the guide will take people: id, name, tile on the moor.
 const WALKS := [["wells", "Lantern Wells", 37, 45], ["dig", "The dig", 65, 57], ["tower", "The Inverted Tower", 66, 92], ["star", "Starfall", 107, 21], ["altar", "The star altar", 104, 97], ["raiders", "Within sight of the raiders. No closer", 101, 51], ["causeway", "The causeway", 5, 50]]
 ## Places out of the glare.
