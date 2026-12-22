@@ -921,7 +921,7 @@ func test_sailing() -> void:
 	fresh()
 	Game.boat.hull = 4; Game.boat.sail = 3; Game.boat.hook = 3
 	b.rebuild(); b.moor(); Sailing.board("saltwhistle"); w.open_sea()
-	for q: String in ["gull", "coconut", "frost", "cinder", "saltwhistle"]:
+	for q: String in Sea.PORTS.keys().filter(func(k: String) -> bool: return k != "saltwhistle") + ["saltwhistle"]:
 		var m: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "mooring" and o.data.port == q)[0]
 		p.interact(m, "Dock")
 		check(until(func() -> bool: return not Game.aboard, 300) and p.tile == Sailing.land(q), "sail to " + Sea.PORTS[q].name)
