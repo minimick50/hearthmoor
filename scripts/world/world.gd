@@ -32,6 +32,8 @@ var climate := ""
 
 var _live: Dictionary = {}
 var _wanted: Array[int] = []
+## Parts of chunks still to be drawn: [chunk node, function]. They are spread over several frames so walking stays smooth.
+var _todo: Array = []
 var _centre := -1
 var _by_chunk: Dictionary = {}
 var _buildings: Dictionary = {}
@@ -74,7 +76,7 @@ func build() -> void:
 	Game.quests_changed.connect(refresh_conditions)
 	refresh_conditions()
 	region_check(true)
-	stream(true)
+	finish_drawing()
 	_wake()
 
 # ---------------------------------------------------------------- light, fog and water
@@ -170,10 +172,23 @@ func stream(now := false) -> void:
 			if _live.has(key) and not key in _wanted and not _is_floor(key): _drop_chunk(key)
 	if DisplayServer.get_name() == "headless": return
 	var end := Time.get_ticks_usec() + (150000 if now else 3500)
-	for key in _wanted:
-		if _live.has(key): continue
-		_show_chunk(key)
+	while true:
+		# Finish what has been started before starting another chunk.
+		if not _todo.is_empty():
+			var job: Array = _todo.pop_front()
+			if is_instance_valid(job[0]) and not job[0].is_queued_for_deletion(): job[1].call()
+		else:
+			var next := -1
+			for key in _wanted: if not _live.has(key): next = key; break
+			if next < 0: return
+			_show_chunk(next)
 		if Time.get_ticks_usec() > end: return
+
+## Draws everything in view before going on. Only for times when the player is looking at a loading screen.
+func finish_drawing() -> void:
+	for i in 200:
+		stream(true)
+		if DisplayServer.get_name() == "headless" or (_todo.is_empty() and _wanted.all(func(key: int) -> bool: return _live.has(key))): return
 
 func _is_floor(key: int) -> bool: return key >> 20 > 0 and map.zones[(key >> 20) - 1].kind == "up"
 
@@ -183,16 +198,19 @@ func _show_chunk(key: int) -> void:
 	var c := Vector2i(key & 1023, (key >> 10) & 1023)
 	(depths if key >> 20 else surface).add_child(node)
 	var box := Rect2i(c * MapData.CHUNK, Vector2i(MapData.CHUNK, MapData.CHUNK))
-	var land := ground.piece(box, key >> 20)
-	if land:
+	var at := Vector3(box.position.x, 0, box.position.y)
+	_todo.append([node, func() -> void:
+		var land := ground.piece(box, key >> 20)
+		if land == null: return
 		var mi := MeshInstance3D.new()
 		mi.mesh = land
-		mi.position = Vector3(box.position.x, 0, box.position.y)
-		node.add_child(mi)
-	_decor(node, key, Vector3(box.position.x, 0, box.position.y))
-	for o: WorldObject in _by_chunk.get(key, []): node.add_child(o); o.wake()
-	_still_shadows(node, key)
-	for i: int in _buildings.get(key, []): _show_building(node, map.roofs[i])
+		mi.position = at
+		node.add_child(mi)])
+	_todo.append([node, func() -> void: _decor(node, key, at)])
+	_todo.append([node, func() -> void:
+		for o: WorldObject in _by_chunk.get(key, []): if o.get_parent() == null: node.add_child(o); o.wake()])
+	_todo.append([node, func() -> void: _still_shadows(node, key)])
+	for i: int in _buildings.get(key, []): _todo.append([node, func() -> void: _show_building(node, map.roofs[i])])
 
 func _drop_chunk(key: int) -> void:
 	var node: Node3D = _live[key]

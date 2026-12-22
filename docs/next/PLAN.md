@@ -13,7 +13,7 @@ Read this first. Tick things off here as they are finished, so the next work per
 
 ## Order
 
-- [ ] **Look.** Put the prototype in `look/` into the game: shaped people with elbows and knees, armour and robes, keyframed movement, textured walls, roofs, ground and trees, shadows. Check it in a browser.
+- [x] **Look.** Shaped people, armour, robes, keyframed movement, textured houses, ground and trees, shadows, firelight, new water, talking heads. (22 December)
 - [ ] **First town and road.** The common items in `data/items_common.json` with models and icons, combat changes (design.md 7.1), then the Low Road and Tallowgate with their quests.
 - [ ] **The Vale.** The quests and changes in Hearthmoor. Replace the first quest, which is too close to an Old School RuneScape one: butter, sugar and eggs for a cake the Reeve orders once a year without saying why.
 - [ ] **Interface.** Map symbols, zoom, typed amounts, bank tabs, quest journal, area tasks, collection log, settings, talking heads.

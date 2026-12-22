@@ -52,7 +52,7 @@ func run() -> void:
 			main.focus = w.player.position
 			for k in 40:
 				w.stream(true)
-				if w._wanted.all(func(key: int) -> bool: return w._live.has(key)): break
+				if w._todo.is_empty() and w._wanted.all(func(key: int) -> bool: return w._live.has(key)): break
 			Game.auto_retaliate = n.size() > 5
 			await snap(bits[0], n[5] if n.size() > 5 else 0.35)
 	print("LOOK DONE")
@@ -69,6 +69,7 @@ func _air(n: String, r: Rect2i) -> void:
 		var t := Vector2i(clampi(x, 0, MapData.W - 1), clampi(z, 0, MapData.H - 1))
 		var key := w.map.chunk_of(t)
 		if not w._live.has(key): w._show_chunk(key); made.append(key)
+	while not w._todo.is_empty(): w.stream(true)
 	w.env.fog_enabled = false
 	var cam := Camera3D.new()
 	add_child(cam)

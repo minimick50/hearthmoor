@@ -128,13 +128,8 @@ func run() -> void:
 		b.halt(); b.at = Vector2(240, 14); b.tile = Vector2i(240, 14); await snap("frozen", 1.5)
 	if want("islands"):
 		for q: Array in [["gull", 145, 105, 40, 35, 20], ["gull2", 134, 104, -90, 30, 18], ["coconut", 192, 109, 30, 38, 18], ["frost", 221, 42, 0, 38, 20], ["frost2", 213, 34, 30, 42, 14], ["cinder", 164, 32, 0, 38, 20], ["cinder2", 156, 31, 40, 42, 13]]: go(q[1], q[2], q[3], q[4], q[5]); await snap("isle_" + q[0], 0.7)
-	if want("trial"):
-		go(330, 212, 0, 34, 20); await snap("t_out", 1.0); go(314, 200, 0, 45, 14); await snap("t_ground", 0.6)
-		var b = main.world.map.zones.filter(func(z): return z.kind == "up")
-		go(b[0].rect.position.x + 3, b[0].rect.position.y + 5, 0, 45, 14); await snap("t_first", 0.6)
-		go(b[1].rect.position.x + 3, b[1].rect.position.y + 5, 20, 40, 14); await snap("t_second", 0.6)
-		go(320, 200, -40, 30, 18); await snap("t_side", 0.6)
-		var cz = main.world.map.zones.filter(func(z): return z.name == "Trial cave")[0]
-		go(cz.rect.position.x + 15, cz.rect.position.y + 12, 0, 45, 14); await snap("t_cave", 0.6)
+	if want("talk"):
+		go(64, 66, 0, 42, 12); Talk.start(main.world.npcs.filter(func(n): return n.id == "guide")[0], "Talk-to"); await snap("talk", 1.2)
+		Game.hud.close_windows()
 	print("SHOTS DONE fps ", Engine.get_frames_per_second())
 	get_tree().quit()

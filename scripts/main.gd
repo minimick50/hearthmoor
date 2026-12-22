@@ -51,7 +51,7 @@ func begin() -> void:
 	world.player.refresh_gear()
 	world.player.place(Game.saved_tile if not world.is_blocked(Game.saved_tile) else Vector2i(63, 65))
 	world.region_check(true)
-	world.stream(true)
+	world.finish_drawing()
 	focus = world.player.position
 	for o in world.objects:
 		if o.id == "patch": o.refresh_patch()

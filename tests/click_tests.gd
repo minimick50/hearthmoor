@@ -295,8 +295,13 @@ func people() -> void:
 func fight() -> void:
 	var c := closest("chicken")
 	await jump(beside(c))
-	await click_entity(c, "Attack")
-	check(await until(func() -> bool: return Game.player.fighting or c.dead, 8.0), "click a chicken to fight it")
+	# The hen walks about and the camera is still settling, so a click can miss. Try again like a person would.
+	var hit := false
+	for go in 3:
+		await click_entity(c, "Attack")
+		hit = await until(func() -> bool: return Game.player.fighting or c.dead, 4.0)
+		if hit: break
+	check(hit, "click a chicken to fight it")
 	check(await until(func() -> bool:
 		if Game.player.target == null and not c.dead: Game.player.interact(c, "Attack")
 		return c.dead, 60.0), "the chicken loses")

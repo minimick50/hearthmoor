@@ -469,7 +469,7 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 		l["beard"] = l.style == "beard"
 		if l.style == "beard": l.style = "hair"
 		Game.look = l
-		cm.wear({"weapon": {"id": "bronze_sword", "qty": 1}, "shield": {"id": "bronze_shield", "qty": 1}}, l)
+		cm.wear({}, l)
 	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots"}
 	var y := top + 4.0
 	for k: String in LOOK_OPTIONS:
