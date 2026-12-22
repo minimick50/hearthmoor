@@ -120,6 +120,7 @@ static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
 	if kind == "magic" and not hit: Sfx.play("splashspell")
 	else: Sfx.play("hit" if dmg > 0 else "block", 0.7)
 	n.play("block", 0.4)
+	if dmg > 0 and n.hp > 0 and randf() < 0.5: Sfx.shout(n, "hurt")
 	if n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
 	give_xp(dmg, kind)
 	if n.hp <= 0: kill(p, n, kind)
@@ -145,6 +146,7 @@ static func npc_attack(n: Npc, p: Player, kind: String) -> void:
 	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = 0
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
+	if randf() < 0.35: Sfx.shout(n, "attack")
 	if kind == "melee":
 		n.play("slash" if n.def.get("look", "") != "" else "attack", 0.6)
 		p.hurt(dmg, n)
@@ -158,6 +160,8 @@ static func npc_attack(n: Npc, p: Player, kind: String) -> void:
 
 static func kill(p: Player, n: Npc, kind: String) -> void:
 	n.die()
+	Sfx.shout(n, "death")
+	if n.def.get("boss", false): Sfx.jingle("boss_down")
 	if p.target == n: p.stop()
 	if p.under_attack_by == n: p.under_attack_by = null
 	Game.kills[n.id] = int(Game.kills.get(n.id, 0)) + 1
@@ -171,7 +175,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 		if d.size() > 2:
 			Game.say("Something rare: %s. Kills so far: %d." % [DB.item_name(d[0]).to_lower(), int(Game.kills[n.id])], Color("#7f0000"))
 			Game.note("rare", d[0])
-			Sfx.play("task")
+			Sfx.jingle("rare_drop")
 	if n.id == Game.slayer.npc and Game.slayer.left > 0:
 		Game.add_xp("slayer", float(n.def.hp))
 		Game.slayer.left -= 1
@@ -184,6 +188,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			Game.say("That was the last of them. You earn %d Slayer points. Captain Rhea will have another job." % pts, Color("#7f0000"))
 			Game.event("slay")
 			Game.note("slay", n.id)
+			Sfx.jingle("slayer_done")
 	if n.id == "goblin" and Game.quests.ledger == 1 and not Game.has("stolen_ledger"):
 		if int(Game.kills.goblin) % 3 == 0 or randf() < 0.3:
 			Game.world.drop_item("stolen_ledger", 1, n.center_tile())

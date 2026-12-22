@@ -19,7 +19,7 @@ static func note(kind: String, what: String, n: int) -> void:
 				if have < int(c.get("n", 1)): Game.goals[t[0]] = have; continue
 				Game.goals[t[0]] = -1
 				Game.say("Area task complete: %s (%s, %s)" % [t[1], DB.DIARIES[d].name, tier], Color("#7f0000"))
-				Sfx.play("task")
+				Sfx.jingle("task_done")
 				if Game.hud: Game.hud.toast("Task complete", t[1])
 				Game.quests_changed.emit()
 
@@ -47,6 +47,6 @@ static func claim(diary: String, tier: String) -> bool:
 	for i: Array in r.get("items", []): Game.give(i[0], i[1])
 	Game.note("diary", diary + "_" + tier)
 	Game.say("You claim the %s reward for %s." % [tier, DB.DIARIES[diary].name], Color("#7f0000"))
-	Sfx.play("quest")
+	Sfx.jingle("treasure")
 	Game.quests_changed.emit()
 	return true

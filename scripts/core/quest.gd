@@ -30,14 +30,14 @@ static func begin(id: String) -> void:
 	if started(id): return
 	Game.set_quest(id, 1)
 	Game.say("You have started a quest: %s." % DB.QUESTS[id].name, Color("#7f0000"))
-	Sfx.play("quest_start")
+	Sfx.jingle("new_place")
 
 ## Moves the quest on. Never goes backwards, so a step cannot be repeated.
 static func to(id: String, n: int) -> void:
 	if stage(id) >= n or not started(id): return
 	Game.set_quest(id, n)
 	Game.say("Your quest journal has been updated.", Color("#7f0000"))
-	Sfx.play("quest_step")
+	Sfx.jingle("new_tune")
 
 static func finish(id: String) -> void:
 	if done(id): return
@@ -47,7 +47,7 @@ static func finish(id: String) -> void:
 	for i: Array in r.get("items", []): Game.give(i[0], i[1])
 	Game.event("quest")
 	Game.note("quest", id)
-	Sfx.play("quest")
+	Sfx.jingle("quest_grand" if int(DB.QUESTS[id].points) >= 3 else ("quest_medium" if int(DB.QUESTS[id].points) == 2 else "quest_small"))
 	if Game.hud: Game.hud.show_quest_complete(id)
 
 ## What the quest pays, one line for each thing.

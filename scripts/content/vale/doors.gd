@@ -23,7 +23,7 @@ static func rule(from: String) -> void:
 	Game.flags["door_rules"] = Helpers.flag("door_rules") | (1 << bit)
 	Game.say({"small_headstone": "Here lies a very short man. Under his name: ", "museum_painting": "On the back of the painting, in chalk: ", "note": "On the back of the note: ", "frame": "The water runs down the frame and leaves some words behind: "}[from] + "\"%s\"" % RULES[bit], Color("#5a3a1a"))
 	if Helpers.flag("door_rules") == 15: Game.say("That is all four rules. Four knocks, each of them long or short.")
-	Sfx.play("quest_step")
+	Sfx.jingle("new_tune")
 
 static func use_on_door(item: String) -> bool:
 	if not Quest.at("door", 2): return false

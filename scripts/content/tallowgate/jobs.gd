@@ -63,7 +63,7 @@ static func noted(kind: String, what: String, n: int) -> void:
 	j.left = maxi(0, int(j.left) - n)
 	if int(j.left) == 0:
 		Game.say("That is the odd job done. The board in Tallowgate will pay you.", Color("#7f0000"))
-		Sfx.play("task")
+		Sfx.jingle("task_done")
 
 static func pay() -> void:
 	var j := now()

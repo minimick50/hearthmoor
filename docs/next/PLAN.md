@@ -20,7 +20,8 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [ ] **Still to do in the Vale:** Good Bones (needs the house upstairs), Rhea's Last Contract, the inn, hard and elite treasure hunts. Final Demand and A Letter, Late come last, after every other region.
 - [x] **Interface.** One world map with symbols, zoom and dragging; symbols on the minimap; typed amounts; bank tabs; quest journal with needs; area tasks for the Vale and Tallowgate (`DIARIES` in each pack); collection log (`COLLECTION`); item details; more settings; interface size. (22 December)
 - [ ] **Interface, later:** music, emotes and summary tabs, answering with keys 6 to 9, search on the map, more settings from feel.md 5.8.
-- [ ] **Sound.** Longer music, footsteps, animal voices, from `audio/` and feel.md.
+- [x] **Sound.** `tools/audio/`: six long pieces (town, farm, open country, Tallowgate, depths, sea), 60 reward tunes, footsteps on seven kinds of ground, animal and monster voices, fires you can hear. Music fades between places, is unlocked as you go, and has a list. Nobody has listened to it by ear yet. (22 December)
+- [ ] **Sound, later:** the other 30 pieces and about 250 effects listed in feel.md 8 and 9.
 - [ ] **Sallowfen, Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss.
 - [ ] **Greyoak, East Bank, Ashfields, Four Seas** quests and bosses.
 - [ ] **Simulated adventurers** from `adventurers/`.

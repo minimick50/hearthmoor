@@ -196,7 +196,7 @@ func close_over() -> void:
 	cur_talk = null
 
 func _on_level(skill: String, level: int) -> void:
-	Sfx.play("level")
+	Sfx.jingle("level_99" if level >= 99 else "level_%s%s" % [skill, "_new" if not Windows.unlocks_at(skill, level).is_empty() else ""])
 	if Game.world and DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, Game.player.position, Color(DB.SKILL_COL[skill]).lightened(0.3)); Game.world.burst(Game.player.position + Vector3(0, 2.2, 0), Color(DB.SKILL_COL[skill]).lightened(0.3), 40)
 	if Game.player and not main.playing: return
 	if talk_state != "": return

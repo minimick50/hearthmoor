@@ -26,10 +26,14 @@ func world_spot(t: Vector2i) -> Vector3:
 func place(t: Vector2i) -> void:
 	tile = t
 	flat = spot(t)
+	_foot = 0
 	position = Game.world.map.world_pos(flat.x, flat.y)
 	_points = [flat]
 	_p = 1.0
 	glide = false
+
+## How many footsteps of this move have been heard.
+var _foot := 0
 
 ## Called with the tiles walked this tick.
 func travel(steps: Array[Vector2i]) -> void:
@@ -37,6 +41,7 @@ func travel(steps: Array[Vector2i]) -> void:
 	for s in steps: _points.append(spot(s))
 	tile = steps[-1]
 	_p = 0.0
+	_foot = 0
 	if model:
 		model.moving = true
 		model.run = steps.size() > 1
@@ -64,6 +69,10 @@ func _process(delta: float) -> void:
 		var way := _points[i + 1] - _points[i]
 		if way.length() > 0.05: _facing = atan2(way.x, way.y)
 		flat = _points[i].lerp(_points[i + 1], f - i)
+		# One foot for each half tile, which is about the length of a stride.
+		if self == Game.player and not glide and int(f * 2.0) >= _foot and _foot < (_points.size() - 1) * 2:
+			_foot += 1
+			Sfx.step(Game.world.map.g(int(flat.x), int(flat.y)), _points.size() > 2)
 		if not glide: position = Game.world.map.world_pos(flat.x, flat.y)
 	elif model:
 		model.moving = false

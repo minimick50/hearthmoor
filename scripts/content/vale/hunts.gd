@@ -65,7 +65,7 @@ static func shown(e: Entity, item: String) -> void:
 static func _found(tier: String) -> void:
 	var left := int(now(tier).left) - 1
 	Game.note("search", "scrap_" + tier)
-	Sfx.play("task")
+	Sfx.jingle("task_done")
 	if left > 0:
 		_next(tier, left)
 		Game.say("You find another scrap. %s" % ("This is nearly the end of it." if left == 1 else "The hunt goes on."), Color("#7f0000"))
@@ -93,5 +93,5 @@ static func open(item: String) -> void:
 		Game.say("Something rare is folded up at the bottom.", Color("#7f0000"))
 	Game.flags["caskets"] = int(Game.flags.get("caskets", 0)) + 1
 	Game.note("open", "casket_" + tier)
-	Sfx.play("coins")
+	Sfx.jingle("treasure")
 	Game.say("Inside: %s. Caskets opened: %d." % [", ".join(got), int(Game.flags.caskets)], Color("#7f0000"))

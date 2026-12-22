@@ -321,7 +321,7 @@ func _terrain() -> void:
 	areas.append({"rect": Rect2i(0, 0, 128, 128), "name": "Hearthmoor Isle", "track": "wilds", "climate": "mild"})
 	areas.append({"rect": Rect2i(40, 40, 46, 80), "name": "", "track": "town", "climate": "mild"})
 	for a: Array in [["Hearthmoor", 44, 44, 38, 38], ["Greyoak Forest", 8, 32, 34, 58, "wood"], ["Goblin Camp", 14, 12, 22, 22], ["Ironback Mine", 94, 10, 30, 30], ["The Ashfields", 34, 4, 50, 24, "ash"], ["Saltwhistle Docks", 55, 102, 31, 24], ["Millbrook Farm", 36, 82, 43, 22],
-		["Fenn's Course", 96, 52, 22, 20], ["Bandit Hollow", 94, 84, 20, 20], ["Willow Pond", 14, 88, 25, 20], ["Timber Yard", 48, 33, 13, 10], ["Your House", 64, 29, 14, 15], ["Trapper's Camp", 33, 66, 11, 18]]: areas.append({"rect": Rect2i(a[1], a[2], a[3], a[4]), "name": a[0], "track": "", "climate": a[5] if a.size() > 5 else ""})
+		["Fenn's Course", 96, 52, 22, 20], ["Bandit Hollow", 94, 84, 20, 20], ["Willow Pond", 14, 88, 25, 20], ["Timber Yard", 48, 33, 13, 10], ["Your House", 64, 29, 14, 15], ["Trapper's Camp", 33, 66, 11, 18]]: areas.append({"rect": Rect2i(a[1], a[2], a[3], a[4]), "name": a[0], "track": "farm" if a[0] == "Millbrook Farm" else "", "climate": a[5] if a.size() > 5 else ""})
 	for a: Array in [[192, 0, 64, 72, "snow"], [138, 0, 54, 60, "cinder"]]: areas.append({"rect": Rect2i(a[0], a[1], a[2], a[3]), "name": "", "track": "", "climate": a[4]})
 
 func _town() -> void:

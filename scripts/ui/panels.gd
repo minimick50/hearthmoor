@@ -308,5 +308,6 @@ func _settings() -> void:
 	Ui.button(c, "Save and quit to title", Rect2(14, y + 70, 208, 30), func() -> void:
 		if Game.save_game(): get_tree().reload_current_scene()
 		else: Game.say("The game could not be saved, so you have not been logged out."))
-	Ui.button(c, "More settings", Rect2(14, y + 104, 208, 30), func() -> void: hud.windows.open_settings())
+	Ui.button(c, "More settings", Rect2(14, y + 104, 122, 30), func() -> void: hud.windows.open_settings())
+	Ui.button(c, "Music", Rect2(140, y + 104, 82, 30), func() -> void: hud.windows.open_music())
 	Ui.label(c, "Camera: arrow keys or WASD\nMap: M    Run: R    Tabs: F1-F8\nSaves itself every 30 seconds", Vector2(6, y + 140), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)

@@ -76,6 +76,7 @@ func _ready() -> void:
 func new_game() -> void:
 	found = {}
 	bank_tab = 0
+	Sfx.from_dict({})
 	xp.clear(); boosts.clear(); bank.clear(); quests.clear(); tasks.clear(); patches.clear(); active_prayers.clear(); kills.clear(); shop_stock.clear()
 	for s: String in DB.SKILLS:
 		xp[s] = 0.0
@@ -229,6 +230,7 @@ func find(id: String) -> void:
 	say("New in your collection log: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
 	note("log", id)
 	hud.toast("Collection log", DB.item_name(id))
+	Sfx.jingle("log_entry")
 
 ## True if the player has one anywhere: in the bag, worn or in the bank.
 func owns(id: String) -> bool:
@@ -395,7 +397,7 @@ func finish_quest(id: String) -> void:
 	set_quest(id, 100)
 	event("quest")
 	note("quest", id)
-	Sfx.play("quest")
+	Sfx.jingle("quest_medium")
 	if hud: hud.show_quest_complete(id)
 
 func bank_worth() -> int:
@@ -413,7 +415,7 @@ func total_wealth() -> int:
 const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found"]
 
 func to_dict() -> Dictionary:
-	var d := {"version": 1, "time": Time.get_unix_time_from_system()}
+	var d := {"version": 1, "time": Time.get_unix_time_from_system(), "sound": Sfx.to_dict()}
 	for k: String in SAVED: d[k] = get(k)
 	if player != null:
 		# At sea, the save puts you back at the last port.
@@ -442,6 +444,7 @@ func from_dict(d: Dictionary) -> void:
 	# Older saves have no log. Everything the player owns counts.
 	for e in inv + bank + equip.values(): if e != null and DB.is_collected(e.id): found[e.id] = true
 	remains = d.get("remains", [])
+	Sfx.from_dict(d.get("sound", {}))
 	if d.has("tile"): saved_tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
 
 func _ints(v: Variant) -> Variant:

@@ -535,6 +535,27 @@ func open_log(section: String) -> void:
 		s.entries = func() -> Array: return [entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine if Game.found.has(id) else "%s. You have not found one yet." % DB.item_name(id)))]
 		g.add_child(s)
 
+## Every piece of music. Those that have been heard can be played at any time.
+func open_music() -> void:
+	open("music", "Music", Vector2(400, 400))
+	for i in 3:
+		var m: String = ["area", "shuffle", "single"][i]
+		var b := Ui.button(win, ["Follow the place", "Shuffle", "One piece"][i], Rect2(18 + i * 124, 48, 118, 30), func() -> void: Sfx.mode = m; open_music(), 17)
+		if Sfx.mode == m: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	var v := Ui.scroll(win, Rect2(18, 92, 364, 260))
+	for id: String in Sfx.TRACKS:
+		var got: bool = Sfx.unlocked.has(id)
+		var b := Button.new()
+		b.text = "%s   (%s)" % [Sfx.TRACKS[id][0], Sfx.TRACKS[id][1].trim_suffix(".")] if got else "???   (%s)" % Sfx.TRACKS[id][1].trim_suffix(".")
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.focus_mode = Control.FOCUS_NONE
+		b.disabled = not got
+		b.custom_minimum_size.y = 32
+		b.add_theme_color_override("font_color", Color.GREEN if Sfx.track == id else Ui.YELLOW)
+		b.pressed.connect(func() -> void: Sfx.choose(id); open_music())
+		v.add_child(b)
+	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
+
 func open_settings() -> void:
 	open("settings", "Settings", Vector2(400, 410))
 	# A list, because a function made here can only change what is inside something.

@@ -171,7 +171,7 @@ static func _city(m: MapData) -> void:
 	p.label("Tallowgate", 44, 34)
 	p.label("The Pit", 82, 65)
 	p.label("Chandlers' Row", 40, 74)
-	p.area("Tallowgate", 0, 0, 112, 96, "town", "mild")
+	p.area("Tallowgate", 0, 0, 112, 96, "tallow", "mild")
 	# Under the streets
 	var u := m.cave("The Underwick", 58, 40)
 	for r: Array in [[4, 4, 50, 3], [4, 18, 50, 3], [4, 32, 50, 3], [4, 4, 3, 31], [28, 4, 3, 31], [51, 4, 3, 31], [21, 13, 16, 13]]: u.rect(r[0], r[1], r[2], r[3], T.SLATE)

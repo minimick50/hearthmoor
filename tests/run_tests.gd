@@ -86,7 +86,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1194,6 +1194,42 @@ func test_crabs() -> void:
 	print("    sand crabs at level 20 with a steel sword: %d Attack XP an hour" % int((Game.xp.attack - x) * 6))
 
 ## Every pack's own checks, or only those of one pack.
+## Every sound and tune the game asks for has a file, and music follows the place without starting again at every border.
+func test_sound() -> void:
+	var seek := RegEx.create_from_string("Sfx\\.(play|jingle)\\(\"(\\w+)\"\\s*[,)]")
+	var todo: Array = ["res://scripts"]
+	var ids := {}
+	while not todo.is_empty():
+		var d: String = todo.pop_back()
+		for q in DirAccess.get_directories_at(d): todo.append(d + "/" + q)
+		for f in DirAccess.get_files_at(d): if f.ends_with(".gd"): for m in seek.search_all(FileAccess.get_file_as_string(d + "/" + f)): ids[m.get_string(1) + ":" + m.get_string(2)] = f
+	for r in DB.recipes: ids["play:" + r.sfx] = "recipes"
+	for n: String in Sfx.VOICES: ids["play:" + Sfx.VOICES[n][0]] = n; check(DB.NPCS.has(n), "voice for somebody who exists: " + n)
+	for n: String in Sfx.FIGHT: check(DB.NPCS.has(n), "shout for somebody who exists: " + n)
+	for g in ["path", "grass", "sand", "stone", "wood", "snow", "shallows"]: ids["play:step_" + g] = "steps"
+	for g: String in Sfx.STEPS.values(): ids["play:step_" + g] = "steps"
+	for w: String in ["attack", "hurt", "death"]: ids["play:goblin_" + w] = "goblin"
+	for s: String in DB.SKILLS: ids["jingle:level_" + s] = "levels"; ids["jingle:level_" + s + "_new"] = "levels"
+	for q in ["quest_small", "quest_medium", "quest_grand", "level_99"]: ids["jingle:" + q] = "rewards"
+	for id: String in ids:
+		var p := id.split(":")
+		check(not Sfx.takes(p[1]).is_empty() if p[0] == "play" else ResourceLoader.exists("res://assets/audio/jingle_%s.ogg" % p[1]), "there is a file for %s, used in %s" % [id, ids[id]])
+	for t: String in Sfx.TRACKS: check(ResourceLoader.exists("res://assets/audio/music_%s.ogg" % t), "music for " + t)
+	for l: String in Sfx.LOOPS: check(ResourceLoader.exists("res://assets/audio/%s.ogg" % Sfx.LOOPS[l][0]), "loop for " + l)
+	for a in w.map.areas + w.map.zones: check(a.track == "" or Sfx.TRACKS.has(a.track), "%s has music that exists: %s" % [a.name, a.track])
+	fresh()
+	Sfx._want = ""; Sfx.track = ""; Sfx.mode = "area"
+	Sfx.music("town"); Sfx._music(0.1)
+	check(Sfx.track == "town" and Sfx.unlocked.has("town"), "the first place starts its tune at once")
+	Sfx.music("wilds"); Sfx._music(1.0); Sfx.music("town"); Sfx._music(1.0)
+	check(Sfx.track == "town", "stepping over a border and back keeps the tune")
+	Sfx.music("wilds"); Sfx._music(1.5); Sfx._music(1.6); Sfx._music(0.1)
+	check(Sfx.track == "wilds", "staying changes it")
+	Game.from_dict(JSON.parse_string(JSON.stringify(Game.to_dict())))
+	check(Sfx.unlocked.has("wilds"), "music that has been heard is saved")
+	Game.hud.windows.open_music(); check(Game.hud.windows.win_name == "music", "the music list opens"); Game.hud.close_windows()
+	p.teleport(MapData.deep(10, 151)); check(Sfx._want == "depths", "the dungeon asks for its own music"); p.teleport(Vector2i(50, 92)); check(Sfx._want == "farm", "and so does the farm, got " + Sfx._want)
+
 ## Bank tabs, the journal, area tasks, the collection log and item details.
 func test_ui() -> void:
 	fresh(40)
