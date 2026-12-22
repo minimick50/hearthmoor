@@ -4,7 +4,6 @@ extends Pack
 const W := 26
 const H := 20
 const LOOKS := [["The Long Stair: brick", "cave", 0], ["The Long Stair: frost", "cave", 1], ["The Long Stair: embers", "cave", 2]]
-static var _rooms: Array = []
 
 func _init() -> void: id = "stair"
 
@@ -35,7 +34,6 @@ func tables() -> Dictionary: return {
 func gifts() -> Array: return ["stair_boots", "stair_gloves", "stair_ring", "stair_newel", "bread", "trout", "tuna", "swordfish", "shark"]
 
 func build(m: MapData) -> void:
-	_rooms.clear()
 	for i in LOOKS.size():
 		var p := m.cave(LOOKS[i][0], W, H, "depths", LOOKS[i][1])
 		var floor_t: int = [MapData.T.STONE, MapData.T.ICE, MapData.T.ASH][i]
@@ -46,7 +44,6 @@ func build(m: MapData) -> void:
 		p.obj("stair_out", 3, H / 2)
 		p.obj("stair_door", W - 4, H / 2, 1)
 		p.cave_walls()
-		_rooms.append(p.at(0, 0))
 
 func build_late(m: MapData) -> void:
 	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 70, 46)
@@ -55,7 +52,7 @@ func build_late(m: MapData) -> void:
 
 func arrivals() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for r: Vector2i in _rooms: out.append(r + Vector2i(5, H / 2))
+	for r: Vector2i in range(LOOKS.size()).map(_at): out.append(r + Vector2i(5, H / 2))
 	return out
 
 # ---------------------------------------------------------------- a visit
@@ -67,6 +64,11 @@ var _ways: Array = []
 var _slam := 0
 
 func inside() -> bool: return _floor > 0
+
+## The corner of a room. The map knows where it was put, whether it has just been made or was loaded.
+static func _at(i: int) -> Vector2i:
+	for z: Dictionary in Game.world.map.zones: if z.name == LOOKS[i][0]: return z.rect.position
+	return Vector2i.ZERO
 
 func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
@@ -111,7 +113,7 @@ func go(f: int) -> void:
 	_open = false
 	_room = (_room + randi_range(1, 2)) % LOOKS.size()
 	Game.hud.fade()
-	Game.player.teleport(_rooms[_room] + Vector2i(5, H / 2))
+	Game.player.teleport(_at(_room) + Vector2i(5, H / 2))
 	Game.world.region_check(true)
 	_ways = DB.SKILLS.duplicate()
 	_ways.shuffle()
@@ -119,7 +121,7 @@ func go(f: int) -> void:
 	var big := f % 5 == 0
 	var kind := who(f)
 	for i in (1 if big else 2 + (f % 5 + 1) / 2):
-		var t := Vector2i(_rooms[_room].x + randi_range(12, 20), _rooms[_room].y + randi_range(4, H - 5))
+		var t := Vector2i(_at(_room).x + randi_range(12, 20), _at(_room).y + randi_range(4, H - 5))
 		var n := Game.world._add_npc(kind if randf() < 0.7 else who(f), t, 3)
 		var d: Dictionary = n.def.duplicate()
 		var k := over(f) * float(level_of(f)) / maxf(1.0, float(d.level)) if f > 44 else clampf(float(level_of(f)) / maxf(1.0, float(d.level)), 0.8, 1.25)
@@ -141,7 +143,7 @@ func tick() -> void:
 	if _floor == 0: return
 	var p: Player = Game.player
 	if p.dying: return
-	if not Rect2i(_rooms[_room], Vector2i(W, H)).has_point(p.tile): _clear(); _floor = 0; return
+	if not Rect2i(_at(_room), Vector2i(W, H)).has_point(p.tile): _clear(); _floor = 0; return
 	var l := _alive()
 	if l.is_empty():
 		if not _open: _cleared()
@@ -213,7 +215,7 @@ func started() -> void:
 	_floor = 0
 	_foes.clear()
 	# A game saved on the stair starts again at the top of it.
-	if Game.player != null and _rooms.any(func(r: Vector2i) -> bool: return Rect2i(r, Vector2i(W, H)).has_point(Game.player.tile)): Game.player.teleport(_top())
+	if Game.player != null and range(LOOKS.size()).map(_at).any(func(r: Vector2i) -> bool: return Rect2i(r, Vector2i(W, H)).has_point(Game.player.tile)): Game.player.teleport(_top())
 
 ## Nobody dies on the stair. They are carried up it, which is worse.
 func rescued() -> bool:

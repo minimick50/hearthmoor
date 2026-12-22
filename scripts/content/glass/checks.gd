@@ -276,7 +276,9 @@ static func _tower(k: Pack, t: Node) -> void:
 				p.teleport(Tower._dark(8, 16))
 				t.ticks(1)
 				t.check(p.tile == Tower._dark(12, 17), "there was no floor there")
+				Game.auto_retaliate = false
 				for q: Vector2i in way: p.place(q); t.ticks(1); t.check(p.tile == q, "the floor holds at %s" % (q - Tower._dark(8, 8)))
+				Game.auto_retaliate = true
 				p.place(Tower._dark(9, 7)); t.ticks(1)
 			7:
 				Game.flags["glass_clock"] = 2

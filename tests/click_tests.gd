@@ -360,6 +360,9 @@ func save() -> void:
 	# A damaged save must not crash or wipe anything.
 	main.playing = false
 	var f := FileAccess.open(Game.SAVE_PATH, FileAccess.WRITE); f.store_string("{broken"); f.close()
+	# There is a second copy, from the start of the visit. Without that one too, the game has to say no.
+	check(Game.load_game(), "a damaged save is put right from the older copy")
+	DirAccess.remove_absolute(Game.SAVE_PATH + ".old")
 	get_tree().reload_current_scene()
 	await frames(12)
 	main = get_tree().current_scene
