@@ -19,6 +19,9 @@ func build(_m: MapData) -> void: pass
 ## Map tiles the player can get to in a way the map does not show, such as the far end of a ferry run by a person. Used by the tests.
 func arrivals() -> Array[Vector2i]: return []
 
+## Items the player gets from people and quests in this pack, not from a table. Used by the tests.
+func gifts() -> Array: return []
+
 ## A conversation. Return true if this pack handled it. Use await t.npc("..."), await t.me("...") and await t.ask([...]).
 func talk(_t: Talk, _who: String, _opt: String) -> bool: return false
 
@@ -37,6 +40,8 @@ func killed(_n: Npc) -> void: pass
 ## Anything the player does. See Game.note for the kinds.
 func noted(_kind: String, _what: String, _n: int) -> void: pass
 func entered(_area: String) -> void: pass
+## The player has run out of Hitpoints. Return true if this pack picks them up again, so that nothing is lost.
+func rescued() -> bool: return false
 func started() -> void: pass
 func tick() -> void: pass
 

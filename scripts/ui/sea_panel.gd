@@ -17,7 +17,7 @@ func setup(h: Hud) -> void:
 	info = Ui.label(self, "", Vector2(10, 30), Color("#e0d4b8"), 17)
 	trim = Ui.button(self, "Trim sails", Rect2(8, 62, 122, 34), func() -> void: Game.world.boat.trim())
 	stop = Ui.button(self, "Stop", Rect2(136, 62, 54, 34), func() -> void: Game.player.stop(); Game.world.boat.halt())
-	Ui.button(self, "Chart", Rect2(196, 62, 58, 34), func() -> void: hud.windows.open_map(true))
+	Ui.button(self, "Chart", Rect2(196, 62, 58, 34), func() -> void: hud.windows.open_map("sea"))
 	dock = Ui.button(self, "Dock", Rect2(260, 62, 62, 34), func() -> void: _dock())
 	trim.tooltip_text = "Space. Works when a gust is blowing."
 	visible = false

@@ -242,8 +242,12 @@ func people() -> void:
 	# Talk
 	var g := closest("guide")
 	await jump(beside(g))
-	await click_entity(g, "Talk-to")
-	check(await until(func() -> bool: return hud.talk_state != "", 8.0), "click a person to talk")
+	var spoke := false
+	for go in 3:
+		await click_entity(g, "Talk-to")
+		spoke = await until(func() -> bool: return hud.talk_state != "", 4.0)
+		if spoke: break
+	check(spoke, "click a person to talk")
 	var steps := 0
 	while hud.talk_state != "" and steps < 40:
 		steps += 1

@@ -355,7 +355,7 @@ func _shadows() -> void:
 
 # ---------------------------------------------------------------- firelight
 ## what gives light: height, reach, strength, colour. Only the nearest few are switched on, because every light costs time.
-const GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"]}
+const GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"], "great_candle": [12.6, 22.0, 1.6, "#ffc060"]}
 const LAMPS := 6
 var fires: Array = []
 var lamps: Array[OmniLight3D] = []

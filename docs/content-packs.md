@@ -24,6 +24,10 @@ A monster row can also have:
 | `if` | A function. The person is only there while it returns true |
 | `brain` | A function `(n: Npc) -> bool`, asked every tick in a fight. Return true if it did something instead of a normal attack |
 | `boss` | True for bosses: they fight whatever the player's level |
+| `acc` | Added to how well it hits. Weak monsters have a minus |
+| `guard` | `{"melee": 1.0, "ranged": 1.4, "magic": 0.6}` makes it harder or easier to hit with each kind of attack |
+| `element` | `air`, `water`, `earth` or `fire`: spells of that kind hit it more often and harder |
+| `called` | True if it only appears when something in the pack brings it, so the tests do not look for it |
 
 An object row can have `if` as well, and `"gate": true` to block the way while it stands there.
 
@@ -52,6 +56,7 @@ p.link("crypt_stairs", 30, 26, 0, cellar, "ladder_up", 12, 5)
 - `put` places scenery that does nothing. `obj` places something from `OBJECTS`. `npc` places a person or monster and how far it wanders.
 - `building` returns a `Building`. Doors are `[x, z, side]`.
 - Leave a way to walk to everything. The tests check that every object and person can be reached.
+- Things people hand over in conversations go in `gifts()`, so the tests know where they come from.
 - If the player arrives by a ferry or anything else the map does not show, return that tile from `arrivals()`.
 
 ## Conversations

@@ -46,6 +46,12 @@ def f(m,c,d): m.box((0,0,0),(.05,.04,.2),WD); m.poly([(-.04,.1),(.04,.1),(.04,.3
 def f(m,c,d): m.cyl((0,0,0),.04,.045,.2,"#8a3b2e",6); m.box((0,0,.24),(.05,.03,.3),c,top=1.4)
 @it("needle",view=LONG)
 def f(m,c,d): m.cyl((0,0,0),.02,.004,.8,c,5); m.ring((0,0,-.44),.04,.012,c,6,3,(90,0,0))
+@it("candle",view=(62,0,25))
+def f(m,c,d): m.cyl((0,0,0),.13,.12,.62,c,8,base=True); m.cyl((0,0,.62),.012,.01,.08,"#3a2a20",4,base=True); m.ball((0,0,.76),.06,"#ffb040",(1,1,1.8)); m.cyl((0,0,-.03),.24,.26,.05,"#8a7a4a",9,base=True)
+@it("letter",view=(30,0,20))
+def f(m,c,d): m.box((0,0,0),(.62,.44,.03),c); m.box((0,.06,.02),(.5,.02,.012),shade(c,.8)); m.box((0,-.02,.02),(.5,.02,.012),shade(c,.8)); m.cyl((.18,-.13,.02),.07,.07,.02,d,8,base=True)
+@it("tally",view=LONG)
+def f(m,c,d): m.box((0,0,.2),(.09,.05,1.0),c); [m.box((.03,0,z),(.06,.07,w),"#3a2618") for z,w in ((-.18,.09),(-.02,.09),(.14,.09),(.3,.05),(.4,.05),(.5,.03),(.58,.012),(.62,.012),(.66,.012))]
 @it("shears",view=LONG)
 def f(m,c,d): [m.box((x*.07,0,.18),(.05,.03,.45),c,(0,x*12,0)) for x in(-1,1)]; [m.ring((x*.08,0,-.13),.08,.025,"#8a3b2e",7,4,(90,0,0)) for x in(-1,1)]
 def bow(m,c,h,string):
@@ -244,7 +250,9 @@ def outline(path):
 
 if __name__=="__main__":
     k,n=(int(x) for x in sys.argv[1].split("/")) if len(sys.argv)>1 else (0,1)
-    items=json.load(open(f"{ROOT}/data/items.json"))
+    import glob
+    items={}
+    for f in sorted(glob.glob(f"{ROOT}/data/items*.json")): items.update(json.load(open(f)))
     if len(sys.argv)>2 and sys.argv[2]=="new": items={i:d for i,d in items.items() if not os.path.exists(f"{ROOT}/assets/icons/{i}.png")}
     reset(); sc=bpy.context.scene; cam=render_setup(sc)
     if n>1: sc.render.threads_mode="FIXED"; sc.render.threads=1

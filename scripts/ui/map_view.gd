@@ -4,6 +4,8 @@ extends Control
 
 var off := Vector2(4, 4)
 var sea := false
+## The mainland south of the isle.
+var south := false
 
 func _ready() -> void:
 	clip_contents = true
@@ -17,7 +19,7 @@ func _k() -> float: return 2.0 if sea else 4.0
 func _area() -> Rect2:
 	if sea: return Rect2(0, 0, 256, 128)
 	if _depth(): return Rect2(Game.world.map.zone_at(Game.player.tile).get("rect", Rect2i(0, MapData.SURFACE_H, 128, 52)))
-	return Rect2(0, 0, 128, 120)
+	return Rect2(14, 126, 130, 120) if south else Rect2(0, 0, 128, 120)
 func spot(x: float, z: float) -> Vector2: return off + (Vector2(x, z) - _area().position) * _k()
 
 func _name(text: String, x: float, z: float, col := Color("#ffe9a0"), sz := 18) -> void:
@@ -30,9 +32,9 @@ func _draw() -> void:
 	draw_texture_rect_region(Game.hud.minimap.tex, Rect2(off, a.size * _k()), Rect2(a.position * 4.0, a.size * 4.0))
 	if sea: _draw_sea()
 	elif not _depth():
-		for l: Array in Game.world.map.labels: if l[1] < 128: _name(l[0], l[1], l[2])
+		for l: Array in Game.world.map.labels: if a.has_point(Vector2(l[1], l[2])): _name(l[0], l[1], l[2])
 		for o in Game.world.map.objects:
-			if o.x >= 128: continue
+			if not a.has_point(Vector2(o.x, o.z)): continue
 			if o.id == "rune_altar":
 				draw_circle(spot(o.x + 1.5, o.z + 1.5), 6, Color.BLACK)
 				draw_circle(spot(o.x + 1.5, o.z + 1.5), 4, Color(WorldObject.RUNE_COL[o.rune]))

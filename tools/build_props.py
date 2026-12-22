@@ -538,6 +538,19 @@ def stairs_down(m):
     for x in(-.47,.47): m.box((x,0,.45),(.05,1,.06),DWOOD); [m.box((x,y,.22),(.05,.05,.45),DWOOD) for y in(-.45,0,.45)]
     m.box((0,.47,.45),(.95,.05,.06),DWOOD); m.box((0,.47,.22),(.05,.05,.45),DWOOD)
 
+def lamp_unlit(m): m.cyl((0,0,0),.07,.05,2.0,IRON,6,base=True); m.box((0,0,2.12),(.24,.24,.3),"#4a5058"); m.cyl((0,0,2.27),.24,0,.2,IRON,4,base=True)
+def great_candle(m):
+    W="#efe2bc"; m.cyl((0,0,0),2.0,1.9,.35,"#8f8a81",14,base=True); m.cyl((0,0,.35),1.65,1.55,.3,"#a39d92",14,base=True)
+    m.lathe([(1.25,.65),(1.2,3.5),(1.22,7),(1.12,10.4),(1.2,11.2),(.95,11.5),(.5,11.2)],W,14)
+    for i in range(9):
+        a=i*.7+.2; h=1.4+((i*37)%50)/14; m.cyl((1.2*math.cos(a),1.2*math.sin(a),11.1-h),.13,.17,h,shade(W,1.03),6,base=True); m.ball((1.2*math.cos(a),1.2*math.sin(a),11.1-h),.2,W)
+    m.cyl((0,0,11.2),.07,.05,.8,"#2f241c",5,base=True); m.ball((0,0,12.6),.42,"#ffb040",(1,1,2.1),mat="glow"); m.ball((0,0,12.4),.24,"#fff2b0",(1,1,2),mat="glow")
+def gate_bar(m): [m.box((x,0,.55),(.12,.12,1.1),DWOOD) for x in(-1.9,1.9)]; m.box((0,0,.95),(3.8,.1,.13),"#d8d2c4"); [m.box((-1.5+i*.75,0,.95),(.3,.11,.14),"#a83a30") for i in range(5)]; m.box((0,-.08,.62),(.9,.04,.4),WOOD)
+def tide_bell(m): [m.box((x,0,1.05),(.12,.12,2.1),DWOOD) for x in(-.4,.4)]; m.box((0,0,2.1),(1.1,.14,.13),DWOOD); m.lathe([(.03,2.0),(.12,1.95),(.17,1.7),(.27,1.5),(.25,1.47)],"#c9a23a",10); m.ball((0,0,1.5),.06,IRON)
+def manhole(m): m.cyl((0,0,0),.48,.46,.07,"#6a6660",12,base=True); m.cyl((0,0,.07),.36,.36,.03,"#3a3c40",12,base=True); [m.box((-.18+i*.12,0,.105),(.05,.44,.02),"#55585c") for i in range(4)]
+def stall_fruit(m): P["stall_market"](m)
+def drawers(m): m.box((0,0,.75),(1.7,.5,1.5),DWOOD); [(m.box((-.6+.4*i,-.26,.25+.33*j),(.36,.04,.28),WOOD),m.ball((-.6+.4*i,-.3,.25+.33*j),.035,"#c9a23a")) for i in range(4) for j in range(4)]
+for _f in (lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
 import nature, clutter; nature.install(P); clutter.install(P)
 ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
 def icons(names):

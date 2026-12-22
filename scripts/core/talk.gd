@@ -289,6 +289,8 @@ func tanner() -> void:
 func assign() -> void:
 	var ok: Array = []
 	for t: Array in DB.SLAYER_TASKS:
+		# The fourth part of a row is a quest that opens the place where the monster lives.
+		if t.size() > 3 and not Quest.done(t[3]): continue
 		if Game.lvl("slayer") >= t[1] and Game.combat_level() >= t[2] and (t[2] >= Game.combat_level() / 4 or Game.combat_level() < 20): ok.append(t[0])
 	if ok.is_empty(): ok = ["goblin"]
 	Game.slayer.npc = ok.pick_random()

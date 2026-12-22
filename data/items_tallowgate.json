@@ -1,0 +1,317 @@
+{
+ "tallow": {
+  "name": "Tallow",
+  "examine": "Candles, soap, squeaky hinges.",
+  "value": 9,
+  "model": "bar",
+  "col": "#f0e8d0",
+  "col2": "#6b4a2b"
+ },
+ "fat": {
+  "name": "Lump of fat",
+  "examine": "Waste not.",
+  "value": 4,
+  "model": "steak",
+  "col": "#efe6cc",
+  "col2": "#6b4a2b"
+ },
+ "mitts_1": {
+  "name": "Scorched oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#7a5a3a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 2,
+    "atk_ranged": 2,
+    "atk_magic": 2,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2,
+    "str": 1,
+    "rstr": 0
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_2": {
+  "name": "Patched oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#8a6a5a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3,
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3,
+    "str": 2,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_3": {
+  "name": "Quilted oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#a03a3a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 5,
+    "atk_ranged": 5,
+    "atk_magic": 5,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5,
+    "str": 4,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_4": {
+  "name": "Reliable oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#3a6a8a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 7,
+    "atk_ranged": 7,
+    "atk_magic": 7,
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": 7,
+    "str": 6,
+    "rstr": 2
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_5": {
+  "name": "Prized oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#d8b040",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 9,
+    "atk_ranged": 9,
+    "atk_magic": 9,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "str": 8,
+    "rstr": 3
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "tiny_crown": {
+  "name": "Tiny crown",
+  "examine": "It fits a rat, or a finger.",
+  "value": 9000,
+  "model": "ring",
+  "col": "#f2cf3d",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "str": 3,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "wick_hat": {
+  "name": "Wickwright's hat",
+  "examine": "It smells faintly of beeswax.",
+  "value": 9000,
+  "model": "wizhat",
+  "col": "#d8c078",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 60,
+    "defence": 30
+   },
+   "bonus": {
+    "atk_magic": 9,
+    "def_magic": 9,
+    "def_melee": 3,
+    "def_ranged": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "pit_mark": {
+  "name": "Pit mark",
+  "examine": "Slightly bent.",
+  "value": 0,
+  "model": "coins",
+  "col": "#a08040",
+  "stack": true,
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "candle": {
+  "name": "Candle",
+  "examine": "Lights the way, and the next candle.",
+  "value": 14,
+  "model": "candle",
+  "col": "#f0e8d0",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "notched_stick": {
+  "name": "Notched stick",
+  "examine": "Somebody was counting something, and did not want to forget it.",
+  "value": 0,
+  "model": "tally",
+  "col": "#a87a48",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "rat_letter": {
+  "name": "Letter with a letterhead",
+  "examine": "It smells of cheese and confidence.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f0e6cc",
+  "col2": "#7a2230",
+  "untradeable": true
+ },
+ "rat_treaty": {
+  "name": "Treaty",
+  "examine": "Two signatures. One of them is a paw.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8e0c0",
+  "col2": "#2f5a9a",
+  "untradeable": true
+ },
+ "wax_seal": {
+  "name": "Wax seal",
+  "examine": "The city owes you one of something.",
+  "value": 0,
+  "model": "coins",
+  "col": "#a83a30",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "untradeable": true
+ },
+ "bank_scroll": {
+  "name": "Bank scroll",
+  "examine": "Opens your bank, wherever you are. The bank does not like it.",
+  "value": 400,
+  "model": "letter",
+  "col": "#d8e4c8",
+  "col2": "#c9a23a",
+  "stack": true
+ },
+ "advice_1": {
+  "name": "Page of advice",
+  "examine": "Somebody's best advice, and half their shopping list.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e6d6a8",
+  "col2": "#5a7a3a",
+  "stack": true,
+  "untradeable": true
+ },
+ "advice_2": {
+  "name": "Chapter of advice",
+  "examine": "It has footnotes.",
+  "value": 0,
+  "model": "letter",
+  "col": "#d8c890",
+  "col2": "#7a3a8a",
+  "stack": true,
+  "untradeable": true
+ },
+ "pit_wraps": {
+  "name": "Pit wraps",
+  "examine": "They have been washed. Once.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 5,
+    "str": 4,
+    "def_melee": 3
+   }
+  }
+ },
+ "pit_boots": {
+  "name": "Pit boots",
+  "examine": "Sand gets into them, and nothing gets it out.",
+  "value": 0,
+  "model": "boots",
+  "col": "#8a5a34",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "strength": 30
+   },
+   "bonus": {
+    "str": 3,
+    "def_melee": 5,
+    "def_ranged": 5
+   }
+  }
+ },
+ "pit_cape": {
+  "name": "Champion of the Pit",
+  "examine": "Red, so that nothing shows.",
+  "value": 0,
+  "model": "cape",
+  "col": "#8a1f1f",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "atk_melee": 4,
+    "str": 4,
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6
+   }
+  }
+ }
+}

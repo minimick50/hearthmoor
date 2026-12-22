@@ -396,18 +396,23 @@ func quest_complete(q: String) -> void:
 # ---------------------------------------------------------------- world map
 func toggle_map() -> void:
 	if win_name == "map": close_all(); return
-	open_map(Game.aboard or Game.player.tile.x >= 128)
+	var t := Game.player.tile
+	open_map("sea" if Game.aboard or (t.x >= 128 and t.y < 128) else ("south" if t.y >= 128 else "isle"))
 
-func open_map(sea: bool) -> void:
+func open_map(which: String) -> void:
+	var sea := which == "sea"
 	hud.close_windows()
-	open("map", "Sea Chart" if sea else "Hearthmoor Isle", Vector2(560, 384 if sea else 540), "dark")
+	open("map", {"sea": "Sea Chart", "south": "The Mainland", "isle": "Hearthmoor Isle"}[which], Vector2(560, 384 if sea else 540), "dark")
 	win.position.y = 4
 	var m := MapView.new()
 	m.sea = sea
+	m.south = which == "south"
 	m.position = Vector2(20, 44)
 	m.size = Vector2(520, 264 if sea else 480)
 	win.add_child(m)
-	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "Isle map" if sea else "Sea chart", Rect2(8, 8, 90, 28), func() -> void: open_map(not sea), 16)
+	if Game.player.tile.y < MapData.SURFACE_H: 
+		var next: String = {"isle": "sea", "sea": "south", "south": "isle"}[which]
+		Ui.button(win, {"isle": "Isle map", "sea": "Sea chart", "south": "Mainland"}[next], Rect2(8, 8, 90, 28), func() -> void: open_map(next), 16)
 	if sea:
 		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, 318), Color("#e0d4b8"), 16, 528, HORIZONTAL_ALIGNMENT_CENTER)
 		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, 346), Ui.YELLOW, 18, 528, HORIZONTAL_ALIGNMENT_CENTER)

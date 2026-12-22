@@ -42,7 +42,12 @@ static func defence_roll(kind: String) -> int:
 	if kind == "magic": d = int(0.7 * effective("magic", 0) + 0.3 * d)
 	return d * (Game.bonus("def_" + kind) + 64)
 
-static func npc_def_roll(n: Npc) -> int: return (int(n.def.def) + 9) * 64
+## guard in a monster's row makes it harder or easier to hit with one kind of attack: {"melee": 1.0, "ranged": 1.4, "magic": 0.6}.
+static func npc_def_roll(n: Npc, kind := "melee") -> int: return int((int(n.def.def) + 9) * 64 * float(n.def.get("guard", {}).get(kind, 1.0)))
+
+const ELEMENTS := {"air": "#e8eef5", "water": "#3f78e8", "earth": "#8f6a32", "fire": "#f0501e"}
+## True if a monster is weak to this spell. element in its row is air, water, earth or fire.
+static func weak_to(n: Npc, spell: String) -> bool: return spell != "" and n.def.has("element") and DB.spell(spell).get("col", "") == ELEMENTS[n.def.element]
 
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
@@ -74,8 +79,9 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
 	p.attack_cd = speed
 	var dmg := 0
-	var hit := randf() < hit_chance(attack_roll(kind), npc_def_roll(n))
-	var top := max_hit(kind, spell)
+	var weak := weak_to(n, spell)
+	var hit := randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0), npc_def_roll(n, kind))
+	var top := ceili(max_hit(kind, spell) * (1.2 if weak else 1.0))
 	if hit: dmg = randi_range(1 if top > 0 else 0, top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0

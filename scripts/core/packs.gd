@@ -2,7 +2,7 @@ class_name Packs
 extends RefCounted
 ## All content packs, and the places where the rest of the game asks them for something.
 
-const LIST: Array[Script] = []
+const LIST: Array[Script] = [preload("res://scripts/content/tallowgate/tallowgate.gd")]
 
 static var all: Array[Pack] = []
 
@@ -41,6 +41,10 @@ static func talk(t: Talk, who: String, opt: String) -> bool:
 
 static func killed(n: Npc) -> void: for p in all: p.killed(n)
 static func noted(kind: String, what: String, n: int) -> void: for p in all: p.noted(kind, what, n)
+static func rescued() -> bool:
+	for p in all: if p.rescued(): return true
+	return false
+
 static func entered(area: String) -> void: for p in all: p.entered(area)
 static func started() -> void: for p in all: p.started()
 static func tick() -> void: for p in all: p.tick()

@@ -46,6 +46,7 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 3. Net some shrimps at Saltwhistle Docks, south of town, and cook them on the fire.
 4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
 5. Ask Baker Marla about her cake. That is the first quest.
+6. With 2 quest points, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 

@@ -191,7 +191,7 @@ static func use(o: WorldObject, opt: String) -> void:
 			else:
 				var z: Array = Sea.zone(left[0][1], left[0][2])
 				Game.say("You trace a blank patch in the %s. (%d of %d spots charted)" % [z[0], Game.boat.chart.size(), Sea.CHARTS.size()])
-			Game.hud.windows.open_map(true)
+			Game.hud.windows.open_map("sea")
 		"Enter": portal(t)
 		"Light-lamp": Game.say("The lamp burns steadily. Bones offered at your altar now give %s times the XP." % str(altar_power()))
 		"Tend":

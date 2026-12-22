@@ -520,6 +520,7 @@ static func crypt_door(_o: WorldObject) -> void:
 static func player_death() -> void:
 	var p: Player = Game.player
 	if not p.dying: return
+	if Packs.rescued(): return
 	var all: Array = []
 	for i in Game.INV_SIZE: if Game.inv[i] != null: all.append(Game.inv[i]); Game.inv[i] = null
 	for s: String in Game.equip.keys(): all.append(Game.equip[s])
@@ -763,6 +764,9 @@ static func can_cast(id: String, quiet := false) -> bool:
 	var s := DB.spell(id)
 	if Game.cur("magic") < int(s.level):
 		if not quiet: Game.say("That spell is still beyond you.")
+		return false
+	if s.has("quest") and not Quest.done(s.quest):
+		if not quiet: Game.say("You need to finish %s before you can use this spell." % DB.QUESTS[s.quest].name)
 		return false
 	for r: String in s.runes:
 		if not rune_free(r) and not Game.has(r, s.runes[r]):

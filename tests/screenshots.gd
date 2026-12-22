@@ -103,7 +103,7 @@ func run() -> void:
 		Game.hud.open_wardrobe(); await snap("w_wardrobe", 0.3)
 		Sailing.give_raft(); Game.hud.open_shipyard(); await snap("w_shipyard", 0.2)
 		Game.boat.jobs = [Sailing._job("gull", false)]; Game.hud.open_port("saltwhistle"); await snap("w_port", 0.2)
-		Game.hud.close_windows(); Game.hud.windows.open_map(true); await snap("w_sea", 0.2)
+		Game.hud.close_windows(); Game.hud.windows.open_map("sea"); await snap("w_sea", 0.2)
 		for s in ["construction", "hunter", "sailing"]: Game.hud.windows.open_guide(s); await snap("w_guide_" + s, 0.2)
 		Game.hud.windows.open_book("Hoppers: a Warning", "Do not shake the hopper. Do not drop the hopper. Throw the hopper, and run."); await snap("w_book", 0.2)
 		Game.hud.close_windows(); Game.hud.show_tab("stats"); await snap("stats24", 0.2)
@@ -128,6 +128,30 @@ func run() -> void:
 		b.halt(); b.at = Vector2(240, 14); b.tile = Vector2i(240, 14); await snap("frozen", 1.5)
 	if want("islands"):
 		for q: Array in [["gull", 145, 105, 40, 35, 20], ["gull2", 134, 104, -90, 30, 18], ["coconut", 192, 109, 30, 38, 18], ["frost", 221, 42, 0, 38, 20], ["frost2", 213, 34, 30, 42, 14], ["cinder", 164, 32, 0, 38, 20], ["cinder2", 156, 31, 40, 42, 13]]: go(q[1], q[2], q[3], q[4], q[5]); await snap("isle_" + q[0], 0.7)
+	if want("tallow"):
+		var pk: Pack = Packs.all[0]
+		for k in Game.xp: Game.xp[k] = float(DB.xp_for(70))
+		Game.hp = 70
+		Game.quests.cake = 100; Game.quests.ledger = 100; Game.quests.low_road = 2; Game.quests_changed.emit()
+		Game.ticks = 125 * 9 + 70
+		go(35, 138, 160, 28, 18); await snap("tide", 2.5)
+		Talk.start(main.world.npcs.filter(func(n): return n.id == "hale")[0], "Talk-to"); await snap("hale", 1.0)
+		Game.hud.close_windows()
+		Game.quests.low_road = 100; Game.flags["candle_gate"] = true; Game.quests.night = 100; Game.quests_changed.emit()
+		for o in main.world.objects: if o.id == "city_lamp": o.set_model("lamp_post")
+		go(83, 190, 0, 30, 24); await snap("square", 1.5)
+		go(66, 192, -60, 38, 16); await snap("street", 1.0)
+		go(122, 180, -90, 45, 15); await snap("museum", 1.0)
+		Game.hud.windows.open_map("south"); await snap("southmap", 0.3)
+		Game.hud.close_windows()
+		main.world.player.teleport(pk.court().tile + Vector2i(0, 4)); main.focus = main.world.player.position; main.yaw = 0; main.pitch = 40; main.zoom = 13; await snap("court", 1.5)
+		Game.equip = {"weapon": {"id": "cobalt_sword", "qty": 1}, "body": {"id": "cobalt_platebody", "qty": 1}, "legs": {"id": "cobalt_platelegs", "qty": 1}, "hands": {"id": "pit_wraps", "qty": 1}, "cape": {"id": "pit_cape", "qty": 1}}; Game.equip_changed.emit()
+		pk.bout(8); main.focus = main.world.player.position; main.world.player.interact(pk._fight.who, "Attack")
+		for i in 60:
+			Game.hp = 70
+			await get_tree().create_timer(0.3).timeout
+			if not Hazard.live.is_empty(): break
+		await snap("pit", 0.3)
 	if want("talk"):
 		go(64, 66, 0, 42, 12); Talk.start(main.world.npcs.filter(func(n): return n.id == "guide")[0], "Talk-to"); await snap("talk", 1.2)
 		Game.hud.close_windows()
