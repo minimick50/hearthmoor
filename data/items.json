@@ -712,7 +712,8 @@
     "str": 13
    }
   },
-  "speed": 4
+  "speed": 4,
+  "special": "flurry"
  },
  "cobalt_sword": {
   "name": "Cobalt sword",
@@ -944,7 +945,8 @@
     "str": 18
    }
   },
-  "speed": 4
+  "speed": 4,
+  "special": "flurry"
  },
  "verdite_sword": {
   "name": "Verdite sword",
@@ -1002,7 +1004,8 @@
    }
   },
   "speed": 7,
-  "two_handed": true
+  "two_handed": true,
+  "special": "reap"
  },
  "verdite_helm": {
   "name": "Verdite full helm",
@@ -1176,7 +1179,8 @@
     "str": 29
    }
   },
-  "speed": 4
+  "speed": 4,
+  "special": "flurry"
  },
  "sunsteel_sword": {
   "name": "Sunsteel sword",
@@ -1214,7 +1218,8 @@
     "str": 67
    }
   },
-  "speed": 6
+  "speed": 6,
+  "special": "sunburst"
  },
  "sunsteel_greatsword": {
   "name": "Sunsteel greatsword",
@@ -1234,7 +1239,8 @@
    }
   },
   "speed": 7,
-  "two_handed": true
+  "two_handed": true,
+  "special": "reap"
  },
  "sunsteel_helm": {
   "name": "Sunsteel full helm",
@@ -3915,7 +3921,8 @@
    }
   },
   "speed": 4,
-  "untradeable": true
+  "untradeable": true,
+  "special": "hunger"
  },
  "normal_plank": {
   "name": "Plank",

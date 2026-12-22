@@ -57,6 +57,9 @@ var bought: Dictionary = {}
 var combat_style := 0
 var autocast := ""
 var auto_retaliate := true
+## 0 to 100. A special attack spends some, and it comes back by itself.
+var special_energy := 100.0
+var special_on := false
 var active_prayers: Dictionary = {}
 var kills: Dictionary = {}
 var lap_step := 0
@@ -103,6 +106,8 @@ func new_game() -> void:
 	combat_style = 0
 	autocast = ""
 	auto_retaliate = true
+	special_energy = 100.0
+	special_on = false
 	lap_step = 0
 	laps = 0
 	clock = 0.0
@@ -263,6 +268,7 @@ func best_tool(kind: String, skill: String) -> int:
 
 # ---------------------------------------------------------------- equipment
 func equip_slot(i: int) -> void:
+	special_on = false
 	var s = inv[i]
 	if s == null: return
 	var it: Dictionary = DB.items[s.id]
@@ -412,7 +418,7 @@ func total_wealth() -> int:
 	return t + bank_worth()
 
 # ---------------------------------------------------------------- saving
-const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found"]
+const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]
 
 func to_dict() -> Dictionary:
 	var d := {"version": 1, "time": Time.get_unix_time_from_system(), "sound": Sfx.to_dict()}
@@ -429,7 +435,7 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	new_game()
 	for k: String in SAVED:
-		if d.has(k): set(k, _ints(d[k]) if not k in ["xp", "prayer_points", "energy", "clock"] else d[k])
+		if d.has(k): set(k, _ints(d[k]) if not k in ["xp", "prayer_points", "energy", "clock", "special_energy"] else d[k])
 	for s: String in DB.SKILLS:
 		if not xp.has(s): xp[s] = 0.0
 		if not boosts.has(s): boosts[s] = 0

@@ -92,7 +92,8 @@
    }
   },
   "two_handed": true,
-  "col2": "#6b4a2b"
+  "col2": "#6b4a2b",
+  "special": "toll"
  },
  "abbess_bead": {
   "name": "Abbess's beads",
@@ -131,7 +132,8 @@
    }
   },
   "two_handed": true,
-  "col2": "#6b4a2b"
+  "col2": "#6b4a2b",
+  "special": "stoop"
  },
  "bellmetal_bar": {
   "name": "Bellmetal bar",

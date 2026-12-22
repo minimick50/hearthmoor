@@ -49,6 +49,17 @@ const ELEMENTS := {"air": "#e8eef5", "water": "#3f78e8", "earth": "#8f6a32", "fi
 ## True if a monster is weak to this spell. element in its row is air, water, earth or fire.
 static func weak_to(n: Npc, spell: String) -> bool: return spell != "" and n.def.has("element") and DB.spell(spell).get("col", "") == ELEMENTS[n.def.element]
 
+## The special attack of the weapon in hand, or an empty row.
+static func special() -> Dictionary: return DB.SPECIALS.get(Game.weapon().get("special", ""), {})
+
+## Turns the special attack on or off for the next blow.
+static func arm() -> void:
+	var sp := special()
+	if sp.is_empty(): Game.say("There is nothing special about this weapon."); return
+	if not Game.special_on and Game.special_energy < int(sp.cost): Game.say("You need %d%% special energy for %s. You have %d%%." % [sp.cost, sp.name, int(Game.special_energy)]); return
+	Game.special_on = not Game.special_on
+	Game.stats_changed.emit()
+
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	if n.def.has("slayer") and Game.lvl("slayer") < int(n.def.slayer):
@@ -78,10 +89,22 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		out_of = am.qty <= 0
 		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
 	p.attack_cd = speed
+	var sp := {}
+	if Game.special_on and kind != "magic":
+		sp = special()
+		if sp.has("far") and n.dist(p.tile) < int(sp.far): Game.say("Too close for %s." % sp.name); sp = {}
+		if not sp.is_empty():
+			Game.special_energy -= float(sp.cost)
+			Game.say("%s!" % sp.name, Color("#7f0000"))
+			Game.world.burst(p.position + Vector3(0, 1.4, 0), Color("#ffd860"), 14)
+			Sfx.play("smith", 0.5)
+			Game.note("special", Game.weapon().special)
+		Game.special_on = false
+		Game.stats_changed.emit()
 	var dmg := 0
 	var weak := weak_to(n, spell)
-	var hit := randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0), npc_def_roll(n, kind))
-	var top := ceili(max_hit(kind, spell) * (1.2 if weak else 1.0))
+	var hit := randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
+	var top := ceili(max_hit(kind, spell) * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)))
 	if hit: dmg = randi_range(1 if top > 0 else 0, top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0
@@ -107,6 +130,16 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Game.combat_style = 0
 			Game.say("That was your last one.")
 		Game.equip_changed.emit()
+	if not sp.is_empty():
+		if sp.has("heal") and dmg > 0: Game.heal(ceili(dmg * float(sp.heal)))
+		if sp.has("stun"): n.stun = maxi(n.stun, 1 if n.def.get("boss", false) else int(sp.stun))
+		for k in int(sp.get("hits", 1)) - 1:
+			var again := randi_range(1, top) if randf() < hit_chance(attack_roll(kind) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) else 0
+			Game.world.later(1, func() -> void: if is_instance_valid(n): land(p, n, again, kind, again > 0))
+		if sp.has("round"):
+			for o in Game.world.npcs.duplicate():
+				if o == n or o.dead or not o.awake or not o.attackable() or o.max_hp <= 0 or o.dist(p.tile) > int(sp.round) or not Game.world.same_floor(o.tile, p.tile) or o.target != p: continue
+				land(p, o, randi_range(1, top) if randf() < hit_chance(attack_roll(kind), npc_def_roll(o, kind)) else 0, kind, true)
 	if delay == 0: land(p, n, dmg, kind, hit)
 	else: Game.world.later(delay, func() -> void: land(p, n, dmg, kind, hit))
 	return true

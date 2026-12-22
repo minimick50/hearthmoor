@@ -127,8 +127,13 @@ func refresh_combat() -> void:
 			else: hud.show_tab("magic"); Game.say("Right-click a combat spell and choose Autocast."), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 	var kind := Combat.style()
-	Ui.label(c, "Max hit: %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 222), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.button(c, "Auto retaliate: %s" % ("On" if Game.auto_retaliate else "Off"), Rect2(12, 250, 212, 34), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
+	Ui.label(c, "Max hit: %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 218), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	var sp := Combat.special()
+	if not sp.is_empty():
+		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(12, 284, 212, 34), func() -> void: Combat.arm(); refresh_combat())
+		b.tooltip_text = "Special attack. %s\nKey: X" % sp.text
+		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
+	Ui.button(c, "Auto retaliate: %s" % ("On" if Game.auto_retaliate else "Off"), Rect2(12, 246, 212, 32), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
 
 # ---------------------------------------------------------------- worn equipment
 func _worn() -> void:

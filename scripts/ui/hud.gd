@@ -150,6 +150,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_F8: show_tab("settings")
 		KEY_M: windows.toggle_map()
 		KEY_R: toggle_run()
+		KEY_X: Combat.arm()
 		KEY_SPACE:
 			if talk_state == "say": advance(0)
 			elif chat_over.visible and talk_state == "": close_over()

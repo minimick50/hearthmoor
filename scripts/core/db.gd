@@ -245,6 +245,16 @@ var DROP_TABLES := {
 	"seeds": [["potato_seed", 2, 6, 30], ["onion_seed", 2, 5, 22], ["cabbage_seed", 2, 5, 18], ["strawberry_seed", 1, 3, 10], ["mossleaf_seed", 1, 1, 8], ["silverthyme_seed", 1, 1, 5], ["emberroot_seed", 1, 1, 4], ["dreamcap_seed", 1, 1, 2], ["frostbloom_seed", 1, 1, 1]]}
 ## Ferries and the like. See Travel for the shape of a row.
 var TRAVEL := {}
+## Special attacks. A weapon has one if its item has "special": id. cost is out of 100 energy.
+## acc and dmg multiply accuracy and the biggest hit. hits: how many blows. sure: cannot miss. heal: share of the damage that heals you.
+## stun: ticks (bosses get one). far: works from this many tiles away, and is an ordinary shot from closer. round: also hits everything within so many tiles.
+var SPECIALS := {
+	"hunger": {"name": "Hunger", "cost": 50, "acc": 1.25, "dmg": 1.1, "heal": 0.5, "text": "Heals you for half of what it takes."},
+	"toll": {"name": "Toll", "cost": 50, "sure": true, "stun": 3, "text": "Cannot miss, and leaves its target ringing for a moment."},
+	"stoop": {"name": "Stoop", "cost": 55, "acc": 1.2, "dmg": 2.0, "far": 5, "text": "One arrow, twice the damage. Only from five paces or more."},
+	"flurry": {"name": "Flurry", "cost": 25, "acc": 1.15, "hits": 2, "text": "Two stabs before anybody can object."},
+	"reap": {"name": "Reap", "cost": 60, "acc": 1.1, "dmg": 1.1, "round": 1, "text": "One swing at everything next to you."},
+	"sunburst": {"name": "Sunburst", "cost": 60, "dmg": 1.35, "acc": 1.1, "text": "A third more damage, and no apology."}}
 ## Area tasks. See Goals for the shape of a row.
 var DIARIES := {}
 ## The collection log: {section: [items]}. Packs add sections and items. The rest is filled in from the other tables.
