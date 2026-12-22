@@ -540,7 +540,9 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 				0: t.leave(); Orders.open()
 				1: t.leave(); Orders.shop()
 				2: await _advise(t)
-				3: await t.npc("Hob mends things all over the place, and pays people to do it for him. The Serjeant runs the drill floor. The posts on the left are the Rungs: touch the one that lights. The bench is for putting runes into jewellery. The rest is workshop.")
+				3:
+					await t.npc("Hob mends things all over the place, and pays people to do it for him. The Serjeant runs the drill floor.")
+					await t.npc("The posts on the left are the Rungs: touch the one that lights. The bench is for putting runes into jewellery. The rest is workshop.")
 		"tr_hob":
 			await t.npc("Everything's broken, everywhere, all the time. It's wonderful. There's three things wants doing in every town, if you've planks and nails.")
 			if await t.ask(["Give me a job.", "Another time."]) == 0: t.leave(); _job()

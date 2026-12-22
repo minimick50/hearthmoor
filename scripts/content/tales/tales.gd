@@ -185,7 +185,8 @@ func _bettany(t: Talk) -> bool:
 		0:
 			if not Game.flags.has("tr_met"): return false
 			if await t.ask(["Can I join the guild?", "I had a different question."]) != 0: return false
-			await t.npc("You can fill in the form. Four signatures. One from me, for finishing an order. One from the Rungs, for ten posts. One from the Serjeant, for hitting ten things that she tells you to. And one from Hob, for mending something.")
+			await t.npc("You can fill in the form. Four signatures. One from me, for finishing an order.")
+			await t.npc("One from the Rungs, for ten posts. One from the Serjeant, for hitting ten things that she tells you to. And one from Hob, for mending something.")
 			await Quest.offer(t, "ropes", "I'll get them signed.", "I don't like forms.")
 			return true
 		1:
@@ -239,7 +240,8 @@ func _perkin(t: Talk) -> void:
 			await t.npc("They've moved. All of them. I drew that map in the spring, and it was RIGHT.")
 			await Quest.offer(t, "stairs", "What has moved?", "Have a lie down.")
 			if Quest.at("stairs", 1):
-				await t.npc("The Unders! Every one's a bit further along than it was. There are cracks where the floor's stretched. Take this. Hang it over the crack, and see how far it leans. The Mint, the Runaway and the Lens House. Near the rope.")
+				await t.npc("The Unders! Every one's a bit further along than it was. There are cracks where the floor's stretched.")
+				await t.npc("Take this. Hang it over the crack, and see how far it leans. The Mint, the Runaway and the Lens House. Near the rope.")
 				Game.give("tl_plumb")
 		1:
 			if not Game.has("tl_plumb"): Game.give("tl_plumb"); await t.npc("I've another line. I've a lot of string.")

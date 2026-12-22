@@ -87,7 +87,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1688,3 +1688,90 @@ func test_fuzz() -> void:
 	Game.hud.auto_choose = -1
 	fresh()
 	check(clicks > 100, "%d clicks" % clicks)
+
+## Text that does not fit: too wide for its window, lying on other text, or more lines of speech than the box holds.
+func test_text() -> void:
+	var hud: Hud = main.hud
+	var win: Windows = hud.windows
+	fresh(99)
+	var bad := {}
+	var look := func(name: String) -> void:
+		var root: Control = win.win
+		if root == null: return
+		await get_tree().process_frame
+		var all: Array = []
+		for l: Label in root.find_children("*", "Label", true, false):
+			if not l.is_visible_in_tree() or l.text.strip_edges() == "": continue
+			var r := l.get_global_rect()
+			if l.autowrap_mode == TextServer.AUTOWRAP_OFF: r.size.x = l.get_minimum_size().x
+			else:
+				r.size.y = l.get_line_count() * l.get_line_height()
+				if l.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and l.get_line_count() == 1: r.size.x = minf(r.size.x, l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x)
+			all.append([l, r])
+			var box := root.get_global_rect()
+			var up := l.get_parent() as Control
+			while up != root and up != null and not up is ScrollContainer: up = up.get_parent() as Control
+			if up is ScrollContainer: box.position.y = -9999.0; box.size.y = 99999.0; box.size.x = up.get_global_rect().end.x - box.position.x - 6.0
+			# In a list, words that wrap are given the whole width, whether they need it or not.
+			if up is ScrollContainer and l.autowrap_mode != TextServer.AUTOWRAP_OFF and l.get_parent() is Container: continue
+			if r.end.x > box.end.x + 1.0 or r.position.x < box.position.x - 1.0 or r.end.y > box.end.y + 1.0: bad["%s: out of the window: %s" % [name, l.text.left(70)]] = true
+		for i in all.size(): for j in range(i + 1, all.size()):
+			if all[i][0].get_parent() != all[j][0].get_parent() or all[i][0].get_parent() is Container: continue
+			var o: Rect2 = (all[i][1] as Rect2).intersection(all[j][1])
+			if o.size.x > 3.0 and o.size.y > 5.0: bad["%s: on top of each other: %s | %s" % [name, all[i][0].text.left(50), all[j][0].text.left(50)]] = true
+		for b: Button in root.find_children("*", "Button", true, false):
+			if b.is_visible_in_tree() and b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x > b.size.x - 2.0 and not "\n" in b.text: bad["%s: a button cuts off: %s" % [name, b.text]] = true
+	for s: String in DB.SKILLS: win.open_guide(s); await look.call("guide " + s); win.open_guide(s, true); await look.call("ways " + s)
+	for q: String in DB.QUESTS:
+		Game.quests[q] = 0
+		win.open_quest(q); await look.call("quest " + q)
+		Game.quests[q] = 100
+		win.open_quest(q); await look.call("quest done " + q)
+	for d: String in DB.DIARIES: win.open_tasks(d); await look.call("tasks " + d)
+	for s: String in DB.collection(): win.open_log(s); await look.call("log " + s)
+	for g: Dictionary in Beasts.pages().values():
+		for i: String in g.ids: Game.kills[i] = 160
+	for g: Dictionary in Beasts.pages().values(): win.open_beasts(g.main); await look.call("book " + g.name)
+	for s: String in DB.SHOPS: win.open_shop(s); await look.call("shop " + s)
+	win.open_knacks(); await look.call("knacks")
+	for s: String in ["attack", "construction", "sailing"]: win.open_rankings(s); await look.call("rankings " + s)
+	win.open_music(); await look.call("music")
+	win.open_settings(); await look.call("settings")
+	win.open_exchange(); await look.call("exchange")
+	win.open_bank(); await look.call("bank")
+	Sailing.give_raft(); win.open_shipyard(); await look.call("shipyard")
+	for q: String in Sea.PORTS: win.open_port(q); await look.call("port " + q)
+	var by := {}
+	for r in DB.recipes: by[r.station] = by.get(r.station, []) + [r]
+	for st: String in by:
+		if st == "": continue
+		var l: Array[Dictionary] = []
+		l.assign(DB.recipes_for_station("range" if st == "cook" else st))
+		if not l.is_empty(): win.open_make(l, null); await look.call("make " + st)
+	hud.close_windows()
+	# What people say, straight from the scripts.
+	var f: Font = Ui.font
+	var lines := func(t: String, wide: float) -> int: return roundi(f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, wide, 20).y / f.get_height(20))
+	var say := RegEx.create_from_string("\\bt\\.(npc|me|note|other|item)\\((?:\"[a-z0-9_]+\", )?\"((?:[^\"\\\\]|\\\\.)*)\"")
+	var ask := RegEx.create_from_string("\\.ask\\(\\[((?:\"(?:[^\"\\\\]|\\\\.)*\"(?:, )?)+)\\]")
+	var one := RegEx.create_from_string("\"((?:[^\"\\\\]|\\\\.)*)\"")
+	var said := 0
+	var todo: Array = ["res://scripts"]
+	while not todo.is_empty():
+		var dir: String = todo.pop_back()
+		for d in DirAccess.get_directories_at(dir): todo.append(dir + "/" + d)
+		for file in DirAccess.get_files_at(dir):
+			if not file.ends_with(".gd"): continue
+			var text := FileAccess.get_file_as_string(dir + "/" + file)
+			for m in say.search_all(text):
+				var t := m.get_string(2).c_unescape()
+				said += 1
+				var n: int = lines.call(t, {"note": 460.0, "item": 408.0}.get(m.get_string(1), 392.0))
+				if n > 4: bad["%s: %d lines of speech: %s" % [file, n, t.left(80)]] = true
+			for m in ask.search_all(text):
+				for o in one.search_all(m.get_string(1)):
+					said += 1
+					if f.get_string_size(o.get_string(1).c_unescape(), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x > 476.0: bad["%s: an answer is too wide: %s" % [file, o.get_string(1).left(90)]] = true
+	print("    %d spoken lines and answers measured" % said)
+	for b: String in bad: check(false, b)
+	check(said > 2000, "%d lines were found" % said)
