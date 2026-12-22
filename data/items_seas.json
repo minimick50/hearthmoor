@@ -1,0 +1,539 @@
+{
+ "salt": {
+  "name": "Salt",
+  "examine": "Do not put this in a wound.",
+  "value": 14,
+  "model": "seeds",
+  "col": "#f4f4f4",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "kelp": {
+  "name": "Kelp",
+  "examine": "It smells like low tide.",
+  "value": 6,
+  "model": "herb",
+  "col": "#3a5a3a",
+  "col2": "#6b4a2b"
+ },
+ "raw_crab": {
+  "name": "Raw crab",
+  "examine": "Neither of you is happy about this.",
+  "value": 26,
+  "model": "lobster",
+  "col": "#c86a4a",
+  "col2": "#6b4a2b"
+ },
+ "crab": {
+  "name": "Cooked crab",
+  "examine": "You have to work for it.",
+  "value": 34,
+  "model": "lobster",
+  "col": "#94562a",
+  "heal": 9,
+  "col2": "#6b4a2b"
+ },
+ "crab_shell": {
+  "name": "Crab shell",
+  "examine": "Slightly used.",
+  "value": 9,
+  "model": "s_shell",
+  "col": "#d0603a",
+  "col2": "#8a3a22",
+  "stack": true
+ },
+ "rime_dust": {
+  "name": "Rime dust",
+  "examine": "It never melts. It never apologises.",
+  "value": 95,
+  "model": "seeds",
+  "col": "#dff0f8",
+  "col2": "#6b4a2b"
+ },
+ "rime_staff": {
+  "name": "Rime staff",
+  "examine": "Your fingers stick to it.",
+  "value": 22000,
+  "model": "staff",
+  "col": "#6a4a30",
+  "col2": "#cfeaf6",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 50
+   },
+   "bonus": {
+    "atk_magic": 24,
+    "atk_melee": 6,
+    "str": 8
+   }
+  },
+  "infinite": "water_rune"
+ },
+ "beeswax": {
+  "name": "Beeswax",
+  "examine": "It smells like July.",
+  "value": 28,
+  "model": "bar",
+  "col": "#e0b040",
+  "col2": "#6b4a2b"
+ },
+ "sturgeon": {
+  "name": "Cooked sturgeon",
+  "examine": "One fish. Two evenings.",
+  "value": 520,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 18,
+  "col2": "#6b4a2b"
+ },
+ "raw_sturgeon": {
+  "name": "Raw sturgeon",
+  "examine": "It has a face like a disappointed uncle.",
+  "value": 400,
+  "model": "fish",
+  "col": "#5a6070",
+  "col2": "#6b4a2b"
+ },
+ "moonfish": {
+  "name": "Cooked moonfish",
+  "examine": "It has stopped glowing. It has started smelling wonderful.",
+  "value": 1300,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 24,
+  "col2": "#6b4a2b"
+ },
+ "raw_moonfish": {
+  "name": "Raw moonfish",
+  "examine": "It glows. It does not mind you looking.",
+  "value": 1000,
+  "model": "fish",
+  "col": "#e8d8f0",
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_3": {
+  "name": "Cooling draught(3)",
+  "examine": "3 doses.",
+  "value": 280,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_2": {
+  "name": "Cooling draught(2)",
+  "examine": "2 doses.",
+  "value": 186,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_1": {
+  "name": "Cooling draught(1)",
+  "examine": "1 dose.",
+  "value": 93,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "ring_osier": {
+  "name": "Osier ring",
+  "examine": "Woven from one long reed.",
+  "value": 60000,
+  "model": "ring",
+  "col": "#7a8a4a",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "ranged": 60
+   },
+   "bonus": {
+    "atk_ranged": 6,
+    "rstr": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "smoked_salmon": {
+  "name": "Smoked salmon",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 90,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 11,
+  "col2": "#6b4a2b"
+ },
+ "smoked_tuna": {
+  "name": "Smoked tuna",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 170,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 12,
+  "col2": "#6b4a2b"
+ },
+ "smoked_sturgeon": {
+  "name": "Smoked sturgeon",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 660,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 21,
+  "col2": "#6b4a2b"
+ },
+ "long_bones": {
+  "name": "Very long leg bones",
+  "examine": "Whoever this was, they never met a door they could fit under.",
+  "value": 0,
+  "model": "s_longbones",
+  "col": "#d8d0ba",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "many_teeth": {
+  "name": "Full set of teeth",
+  "examine": "All of them. Not a gap.",
+  "value": 0,
+  "model": "s_teeth",
+  "col": "#f0ead8",
+  "col2": "#b88a80",
+  "untradeable": true
+ },
+ "left_hand": {
+  "name": "Worn left hand",
+  "examine": "The right one must have had an easy life.",
+  "value": 0,
+  "model": "s_hand",
+  "col": "#d8d0ba",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "dented_ribs": {
+  "name": "Ribs with a dent",
+  "examine": "The dent is the shape of a hoof.",
+  "value": 0,
+  "model": "s_ribs",
+  "col": "#d8d0ba",
+  "col2": "#8a6a4a",
+  "untradeable": true
+ },
+ "half_tally": {
+  "name": "Half a tally stick",
+  "examine": "Twenty-one years ago. Hearthmoor. The other half is somewhere else.",
+  "value": 0,
+  "model": "tally",
+  "col": "#5a4a3a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "plea_note": {
+  "name": "Crumpled note",
+  "examine": "It is written very small, in case somebody is reading over it.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8e0c8",
+  "col2": "#4a2a5a",
+  "untradeable": true
+ },
+ "woolly_socks": {
+  "name": "Woolly socks",
+  "examine": "Knitted in a hurry. Kind, though.",
+  "value": 12,
+  "model": "s_socks",
+  "col": "#b0563a",
+  "col2": "#e8d8a8"
+ },
+ "borrowed_robe": {
+  "name": "Borrowed robe",
+  "examine": "It smells of candles and second thoughts.",
+  "value": 0,
+  "model": "robetop",
+  "col": "#2e2438",
+  "col2": "#a83a5a",
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_magic": 4,
+    "prayer": 3
+   }
+  },
+  "untradeable": true
+ },
+ "procession_cloak": {
+  "name": "Processional cloak",
+  "examine": "Made for walking very slowly in a straight line.",
+  "value": 42000,
+  "model": "cape",
+  "col": "#3a1a30",
+  "col2": "#c9a23a",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "prayer": 55
+   },
+   "bonus": {
+    "prayer": 9,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 9
+   }
+  }
+ },
+ "mug_tea": {
+  "name": "Mug of tea",
+  "examine": "Mabry's. You could stand the spoon up in it.",
+  "value": 4,
+  "model": "s_mug",
+  "col": "#b8b0a0",
+  "col2": "#7a3a1a"
+ },
+ "kelp_ash": {
+  "name": "Kelp ash",
+  "examine": "It used to be worse.",
+  "value": 4,
+  "model": "seeds",
+  "col": "#8a8a80",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "lantern_glass": {
+  "name": "Lantern glass",
+  "examine": "A bubble with a job.",
+  "value": 60,
+  "model": "jar",
+  "col": "#cfeef4",
+  "col2": "#cfeef4"
+ },
+ "storm_lantern": {
+  "name": "Storm lantern",
+  "examine": "Held in the shield hand. It has never once blown out.",
+  "value": 2600,
+  "model": "s_lamp",
+  "col": "#8a7a4a",
+  "col2": "#cfeef4",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "magic": 45,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_magic": 8,
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 16,
+    "prayer": 3
+   }
+  }
+ },
+ "signal_lamp": {
+  "name": "Signal lamp",
+  "examine": "Shine it at sea, and the big one answers. It knows where you live.",
+  "value": 0,
+  "model": "s_lamp",
+  "col": "#a83a30",
+  "col2": "#ffe8b0",
+  "untradeable": true
+ },
+ "shell_shield": {
+  "name": "Reef shield",
+  "examine": "Six crabs, no hard feelings.",
+  "value": 420,
+  "model": "shield",
+  "col": "#c86a4a",
+  "col2": "#e8c8a8",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 15
+   },
+   "bonus": {
+    "def_melee": 18,
+    "def_ranged": 20,
+    "def_magic": 4
+   }
+  }
+ },
+ "raw_squid": {
+  "name": "Raw squid",
+  "examine": "It is mostly elbows.",
+  "value": 210,
+  "model": "s_squid",
+  "col": "#d8b8c0",
+  "col2": "#b88a98"
+ },
+ "squid": {
+  "name": "Cooked squid",
+  "examine": "It bounces, slightly.",
+  "value": 280,
+  "model": "s_squid",
+  "col": "#c07a3c",
+  "col2": "#94562a",
+  "heal": 15
+ },
+ "spice": {
+  "name": "Pinch of spice",
+  "examine": "It costs more than the soup.",
+  "value": 45,
+  "model": "seeds",
+  "col": "#c8602a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "captains_curry": {
+  "name": "Captain's curry",
+  "examine": "Squid, potato and a great deal of spice. It is looking at you.",
+  "value": 640,
+  "model": "s_bowl",
+  "col": "#7a5230",
+  "col2": "#c8782a",
+  "heal": 19
+ },
+ "bess_boot": {
+  "name": "A left boot",
+  "examine": "Caught 40 fathoms down. Put up quite a fight.",
+  "value": 0,
+  "model": "s_boot",
+  "col": "#3a2820",
+  "col2": "#1f1614",
+  "untradeable": true
+ },
+ "bottle_something": {
+  "name": "Bottle of something",
+  "examine": "The label says SOMETHING. It is the brand.",
+  "value": 900,
+  "model": "s_bottle",
+  "col": "#3a5a3a",
+  "col2": "#6b4a2b"
+ },
+ "knots_book": {
+  "name": "\"Knots and Snares\"",
+  "examine": "By Sable. Four hundred pages. Nobody has finished it awake.",
+  "value": 0,
+  "model": "book",
+  "col": "#5a5a38",
+  "col2": "#e8dcc0",
+  "untradeable": true
+ },
+ "warm_milk": {
+  "name": "Warm milk",
+  "examine": "The skin is the worst part. Or the best part.",
+  "value": 8,
+  "model": "s_mug",
+  "col": "#c8b8a0",
+  "col2": "#f4f0e6",
+  "heal": 3
+ },
+ "mammoth_hide": {
+  "name": "Mammoth hide",
+  "examine": "There is a lot of it. There was a lot of mammoth.",
+  "value": 180,
+  "model": "hide",
+  "col": "#6a4a34",
+  "col2": "#6b4a2b"
+ },
+ "mammoth_tusk": {
+  "name": "Mammoth tusk",
+  "examine": "It curves as if it had changed its mind.",
+  "value": 16000,
+  "model": "s_tusk",
+  "col": "#f0e8d2",
+  "col2": "#c9a23a"
+ },
+ "mammoth_cloak": {
+  "name": "Mammoth cloak",
+  "examine": "Warm, heavy and very hard to argue with.",
+  "value": 4200,
+  "model": "cape",
+  "col": "#6a4a34",
+  "col2": "#efe8d8",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 8,
+    "str": 2
+   }
+  }
+ },
+ "tusk_spear": {
+  "name": "Tusk spear",
+  "examine": "Seven feet of somebody else's bad mood.",
+  "value": 38000,
+  "model": "s_spear",
+  "col": "#f0e8d2",
+  "col2": "#c9a23a",
+  "speed": 4,
+  "special": "skewer",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 55
+   },
+   "bonus": {
+    "atk_melee": 65,
+    "str": 61
+   }
+  }
+ },
+ "smoked_swordfish": {
+  "name": "Smoked swordfish",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 340,
+  "model": "swordfish",
+  "col": "#7a4a2a",
+  "col2": "#6b4a2b",
+  "heal": 17
+ },
+ "smoked_shark": {
+  "name": "Smoked shark",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 1000,
+  "model": "fish",
+  "col": "#6a3f26",
+  "col2": "#6b4a2b",
+  "heal": 23
+ },
+ "jarl_nightcap": {
+  "name": "Jarl's nightcap",
+  "examine": "So soft that you cannot hear yourself complain.",
+  "value": 30000,
+  "model": "s_nightcap",
+  "col": "#2a3f5a",
+  "col2": "#f4f4f4",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 14,
+    "prayer": 6
+   }
+  }
+ },
+ "ember_egg": {
+  "name": "Ember egg",
+  "examine": "Round, warm and speckled. It kicked.",
+  "value": 0,
+  "model": "s_egg",
+  "col": "#7a3a24",
+  "col2": "#ff9a4a",
+  "untradeable": true
+ }
+}

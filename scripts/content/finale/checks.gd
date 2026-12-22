@@ -7,7 +7,7 @@ const Settle := preload("settle.gd")
 const Table := preload("table.gd")
 const Folk := preload("folk.gd")
 
-const BEFORE := ["cake", "ledger", "king", "low_road", "notches", "gap", "bell", "kettle", "pressure", "water", "oriel", "post"]
+const BEFORE := ["cake", "ledger", "king", "low_road", "notches", "gap", "bell", "kettle", "pressure", "water", "oriel", "post", "jarl"]
 const PLATE := {"weapon": "bellmetal_sword", "body": "bellmetal_platebody", "legs": "bellmetal_platelegs", "head": "bellmetal_helm", "shield": "bellmetal_shield", "feet": "bellmetal_boots", "neck": "ruby_amulet", "cape": "champion_cape"}
 
 static func _obj(id: String) -> WorldObject:

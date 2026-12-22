@@ -72,7 +72,7 @@ static func interact(e: Entity, opt: String, slot := -1) -> void:
 	var b: Boat = Game.world.boat
 	Game.player.stop()
 	if slot < 0 and Packs.sea_act(e, opt): return
-	if slot >= 0 or not e is WorldObject or not (e.id in ["mooring", "chart_spot", "race_start"] or e.id.begins_with("wreck_")): Game.say("You can't reach that from the boat."); return
+	if slot >= 0 or not e is WorldObject or not (e.id == "mooring" or e.def.get("sea", false)): Game.say("You can't reach that from the boat."); return
 	if locked(e.tile): return
 	if e.id == "mooring":
 		b.course(berth(e.data.port), 1.5, func() -> void: dock(e.data.port))
@@ -84,7 +84,9 @@ static func _reached(o: WorldObject) -> void:
 	match o.id:
 		"chart_spot": chart(o)
 		"race_start": Game.world.boat.start_race(o.data.race)
-		_: salvage(o)
+		_:
+			if o.id.begins_with("wreck_"): salvage(o)
+			else: Packs.act(o, o.def.options[0])
 
 # ---------------------------------------------------------------- charting and salvage
 static func chart(o: WorldObject) -> void:

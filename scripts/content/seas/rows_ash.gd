@@ -1,0 +1,61 @@
+extends RefCounted
+## People, monsters, things and quests of the Ashfields and the Hollow Depths.
+
+static func look(skin: String, hair: String, shirt: String, legs: String, trim: String, parts: Array, extra := {}) -> Dictionary:
+	var d := {"skin": skin, "hair": hair, "shirt": shirt, "legs": legs, "trim": trim, "feet": "#2a231c", "show": [], "parts": parts}
+	d.merge(extra, true)
+	return d
+
+const WOMAN := {"chest": [0.88, 1, 0.94], "head": [0.96, 0.97, 0.96]}
+const YARD := "the Bone Yard, north-west of the graveyard in the Ashfields"
+const ROAD := "the King's Road, under the Hollow Crypt"
+
+static func tables(_k: Pack) -> Dictionary: return {
+	"NPCS": {
+		"mabry": {"name": "Sexton Mabry", "examine": "He nods to every stone.", "model": "human", "look": "mabry", "options": ["Talk-to"]},
+		"lorn": {"name": "Brother Lorn", "examine": "The robe does not fit. It never did.", "model": "human", "look": "lorn", "options": ["Talk-to"], "if": func() -> bool: return Quest.active("lorn")},
+		"lorn_home": {"name": "Brother Lorn", "examine": "New shirt. Old socks. Your socks.", "model": "human", "look": "lorn_home", "options": ["Talk-to"], "if": func() -> bool: return Quest.done("lorn")},
+		"precentor": {"name": "The Precentor", "examine": "He is waiting for everybody to be quiet. Everybody is quiet.", "model": "human", "look": "precentor", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("lorn") < 3},
+		"singer": {"name": "Singing acolyte", "examine": "He knows the song. There is only the one.", "model": "human", "look": "acolyte", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("lorn") < 3},
+		"ghoul": {"name": "Ghoul", "where": YARD, "examine": "It was peckish when it died.", "model": "human", "look": "ghoul", "level": 29, "hp": 38, "atk": 25, "def": 18, "max": 4, "speed": 4, "respawn": 39, "aggro": 4, "always": [["bones", 1, 1]], "drops": [["grave_dust", 1, 2, 24], ["coins", 12, 70, 40], ["iron_battleaxe", 1, 1, 5], ["grimy_silverthyme", 1, 1, 8], ["fat", 1, 1, 8], ["nothing", 1, 1, 15]], "rare": [["scrap_easy", 80]]},
+		"bone_hound": {"name": "Bone hound", "where": "the east side of the Ashfields, or the King's Road", "examine": "Do not throw a stick. It will bring you one of yours.", "model": "wolf", "tint": {"body": "#d8d2c4"}, "scale": 1.1, "level": 44, "hp": 46, "atk": 38, "def": 30, "max": 6, "speed": 4, "acc": 12, "respawn": 47, "aggro": 4, "always": [["big_bones", 1, 1]], "drops": [["coins", 30, 140, 40], ["grave_dust", 1, 2, 18], ["death_rune", 1, 4, 10], ["steel_platelegs", 1, 1, 3], ["cobalt_arrowtips", 4, 12, 8], ["nothing", 1, 1, 21]], "rare": [["scrap_medium", 90]]},
+		"hollow_guard": {"name": "Hollow guard", "where": ROAD, "examine": "He was told to wait here.", "model": "human", "look": "hollow_guard", "scale": 1.12, "level": 64, "hp": 72, "atk": 54, "def": 50, "max": 9, "speed": 4, "acc": 40, "guard": {"melee": 1.0, "ranged": 1.3, "magic": 0.8}, "respawn": 57, "aggro": 5, "always": [["bones", 1, 1]], "drops": [["coins", 80, 360, 40], ["grave_dust", 2, 4, 16], ["verdite_sword", 1, 1, 3], ["verdite_shield", 1, 1, 2], ["cobalt_platebody", 1, 1, 4], ["death_rune", 4, 12, 12], ["prayer_potion_3", 1, 1, 6], ["nothing", 1, 1, 17]], "rare": [["verdite_platebody", 160], ["scrap_medium", 60]]},
+		"choir_acolyte": {"name": "Choir acolyte", "examine": "He has stopped singing.", "model": "human", "look": "acolyte", "level": 42, "hp": 36, "atk": 34, "def": 24, "max": 6, "speed": 5, "style": "magic", "range": 8, "called": true, "respawn": 4, "aggro": 12, "always": [], "drops": []},
+		"choir_guard": {"name": "Hollow guard", "examine": "Somebody has told him about you.", "model": "human", "look": "hollow_guard", "scale": 1.12, "level": 64, "hp": 72, "atk": 54, "def": 46, "max": 9, "speed": 4, "acc": 34, "called": true, "respawn": 4, "aggro": 12, "always": [], "drops": []}},
+	"LOOKS": {
+		"mabry": look("#d9a679", "#8a8478", "#4a4a42", "#3a3a34", "#8a7a5a", ["strawhat", "under", "beard", "shirt", "vest", "sleeves", "trousers", "boots"], {"head": "#3a3830", "weapon": "spade", "build": {"lean": 8}}),
+		"lorn": look("#b8805a", "#4a3018", "#2e2438", "#2e2438", "#a83a5a", ["hair_curly", "robe", "sleeves_wide", "skirt", "bare_feet"]),
+		"lorn_home": look("#b8805a", "#4a3018", "#7a8a5a", "#5a4a3a", "#d8ccb0", ["hair_curly", "shirt", "vest", "sleeves", "trousers", "shoes"]),
+		"precentor": look("#a8b0a8", "#d8d8dc", "#4a2438", "#3a1c2c", "#c9a23a", ["hair_bald", "beard_long", "robe", "sleeves_wide", "skirt", "shoes", "cape"], {"cape": "#2a1420", "weapon": "staff"}),
+		"ghoul": look("#8a9a7a", "#3a2a1f", "#4a4438", "#3a342c", "#5a5444", ["goblin_face", "jerkin", "forearms", "trousers", "bare_feet"], {"build": {"lean": 22, "handL": [1.4, 1.3, 1.4], "handR": [1.4, 1.3, 1.4], "armL": [0.9, 1.1, 0.9], "armR": [0.9, 1.1, 0.9]}}),
+		"hollow_guard": look("#c8c4b4", "#2a2a2e", "#3a3a44", "#33333c", "#6a5a3a", ["helm_open", "plate", "plate_arms", "gauntlets", "plate_legs", "boots", "cape"], {"plate": "#4a5058", "head": "#4a5058", "hands": "#3f444c", "cape": "#3a1a30", "weapon": "verdite_sword", "shield": "verdite_shield"})},
+	"OBJECTS": {
+		"mabry_kettle": {"name": "Mabry's kettle", "model": "tea_stove", "opt": ["Make-tea"], "ex": "It has been about to boil since breakfast.", "h": 1.2, "station": "fire"},
+		"name_shelf": {"name": "Shelf of name plates", "model": "name_shelf", "opt": ["Look-at"], "ex": "Spares. The most popular is SMITH.", "size": [2, 1], "h": 1.5},
+		"ossuary": {"name": "Ossuary", "model": "ossuary", "opt": ["Lay-bones"], "ex": "Everybody has a shelf. Nobody has a complaint.", "size": [3, 1], "h": 2.4},
+		"votive_rack": {"name": "Votive candles", "model": "votive_rack", "opt": ["Light-candle"], "ex": "One for each person somebody is still thinking about.", "h": 1.0},
+		"open_grave": {"name": "Empty grave", "model": "open_grave", "opt": ["Read", "Lay-to-rest"], "ex": "The stone is right. The hole is wrong.", "size": [1, 2], "h": 0.9},
+		"fifth_coffin": {"name": "Fifth coffin", "model": "coffin", "opt": ["Open-lid"], "ex": "There are four empty graves and five coffins. Mabry has counted twice.", "h": 0.8},
+		"worn_stone": {"name": "Worn headstone", "model": "worn_stone", "opt": ["Brush"], "ex": "The moss has the best view here.", "h": 0.9},
+		"king_stairs": {"name": "Stairs to the lower crypt", "model": "king_stairs", "opt": ["Climb-down"], "ex": "Somebody is singing, a long way down.", "size": [2, 2], "h": 0.9, "icon": "dungeon"},
+		"candle_ring": {"name": "Ring of candles", "model": "candle_ring", "opt": ["Swap-candles"], "ex": "Eight candles. The last two are the important ones.", "size": [3, 3], "h": 0.5},
+		"road_gate": {"name": "Barred arch", "model": "gate_bar", "opt": ["Look-through"], "ex": "Beyond it is a very long carpet.", "size": [3, 1], "h": 1.2, "gate": true, "if": func() -> bool: return not Quest.done("lorn")},
+		"king_tablet": {"name": "Tablet", "model": "small_headstone", "opt": ["Read"], "ex": "Neat letters, cut by somebody who liked him.", "h": 0.8},
+		"toll_chest": {"name": "The King's coffer", "model": "toll_chest", "opt": ["Open-coffer"], "ex": "It takes payment in peace and quiet.", "size": [2, 1], "h": 1.3}},
+	"PRAYERS": [{"id": "steady_hand", "name": "Vow of the Steady Hand", "level": 46, "drain": 8.0, "steady": 2.0, "group": ["hand"], "icon": "left_hand", "quest": "pieces"}, {"id": "second_wind", "name": "Vow of the Second Wind", "level": 52, "drain": 8.0, "group": ["wind"], "icon": "wax_candle", "quest": "lorn"}],
+	"SPELLS": [{"id": "ash_tele", "name": "Ashfields Teleport", "level": 48, "runes": {"law_rune": 1, "earth_rune": 3, "death_rune": 1}, "xp": 66.0, "type": "teleport", "to": [61, 25], "icon": "grave_dust", "col": "#b8a8c8", "desc": "Takes you to Mabry's lodge. Finish Brother Lorn Changes His Mind first.", "quest": "lorn"}],
+	"SLAYER_TASKS": [["ghoul", 1, 30], ["bone_hound", 1, 48], ["hollow_guard", 1, 66, "lorn"]],
+	"SITES": {"ash_ghouls": {"act": "fight", "what": "ghoul", "at": [43, 10], "r": 9, "low": 30, "high": 75, "cap": 2, "bank": "lodge", "quest": "pieces"}, "bank_lodge": {"act": "bank", "at": [64, 24], "r": 2}, "lodge_door": {"act": "rest", "say": "pray", "at": [60, 25], "r": 2, "cap": 3, "w": 2.0}},
+	"RESTS": {"lodge": ["lodge_door"]},
+	"DIARIES": {"ashfields": {"name": "The Ashfields", "tiers": {
+		"easy": {"tasks": [["ash_e1", "Bury 20 bones in the Ashfields", {"do": ["bury", "ash_bones"], "n": 20}], ["ash_e2", "Lay ten skeletons to rest", {"do": ["kill", "skeleton"], "n": 10}], ["ash_e3", "Catch a duskwing", {"do": ["hunt", "duskwing"]}], ["ash_e4", "Light a votive candle", {"do": ["light", "votive"]}], ["ash_e5", "Go down into the Hollow Depths", {"do": ["visit", "The Hollow Depths"]}], ["ash_e6", "Make tea at Mabry's", {"do": ["open", "mabry_kettle"]}]], "rewards": {"items": [["advice_1", 2], ["coins", 1500]], "text": ["Bones you make walk into your bag by themselves"]}},
+		"medium": {"tasks": [["ash_m1", "Give all eight stones their names back", {"do": ["search", "grave_name"], "n": 8}], ["ash_m2", "Craft 100 chaos or death runes", {"do": ["rune", ["chaos_rune", "death_rune"]], "n": 100}], ["ash_m3", "Defeat 40 ghouls", {"do": ["kill", "ghoul"], "n": 40}], ["ash_m4", "Beat the Hollow King", {"do": ["kill", "hollow_king"]}], ["ash_m5", "Pick the lock on the old chest five times", {"do": ["open", "treasure_chest"], "n": 5}]], "rewards": {"items": [["advice_2", 1], ["coins", 8000]], "text": ["The ossuary pays 3.25 times instead of three"]}},
+		"hard": {"tasks": [["ash_h1", "Beat the Hollow King ten times", {"do": ["kill", "hollow_king"], "n": 10}], ["ash_h2", "Bring 50 big bones to the ossuary", {"do": ["open", "ossuary_big"], "n": 50}], ["ash_h3", "Defeat ten drakes", {"do": ["kill", "drake"], "n": 10}], ["ash_h4", "Open the King's coffer five times", {"do": ["open", "kings_road_end"], "n": 5}], ["ash_h5", "Kill a Hollow guard with magic", {"do": ["kill", "hollow_guard_magic"]}]], "rewards": {"items": [["advice_2", 3], ["coins", 25000]], "text": ["Skeletons, ghouls, hounds and Hollow guards no longer attack first"]}}}}},
+	"COLLECTION": {"The Ashfields": ["left_hand", "half_tally", "borrowed_robe", "procession_cloak"]},
+	"QUESTS": {
+		"pieces": {"giver": "mabry", "name": "Rest in Pieces", "points": 2, "region": "The Ashfields", "level": "Medium", "length": "Short", "start": "Talk to Sexton Mabry in his lodge, south of the graveyard in the Ashfields.", "needs": {"skills": {"prayer": 15}, "combat": 20}, "icon": "left_hand",
+			"stages": {1: "The skeletons get up because they are in the wrong graves. Four people are missing from the yard, and bits of them turn up when I beat a skeleton. Each has one odd feature. I should match them to the four empty graves at the south end of the yard, and say a few words.", 2: "All four are where they belong. There is still a fifth coffin, at the south-east corner of the yard. I should look inside.", 3: "The fifth coffin had nobody in it, only half a tally stick, dated twenty-one years ago in Hearthmoor. I should tell Mabry."},
+			"rewards": {"xp": {"prayer": 3000}, "text": ["The ossuary: bones laid there give three times the Prayer XP", "Vow of the Steady Hand, from level 46 Prayer"]}},
+		"lorn": {"giver": "lorn", "name": "Brother Lorn Changes His Mind", "points": 3, "region": "The Hollow Depths", "level": "Hard", "length": "Medium", "start": "Beat Hollow acolytes until one drops a note, and read it. Finish The Hollow King first.", "needs": {"quests": ["king"], "skills": {"prayer": 35}, "combat": 50}, "icon": "plea_note",
+			"stages": {1: "\"HELP. ALSO DO YOU HAVE ANY SOCKS.\" The note is from an acolyte who wants to leave. He hides in the room at the far south-east of the Hollow Depths. Two balls of wool and a needle make a pair of socks.", 2: "I have a borrowed robe. I should wear it, go down the stairs near Brother Lorn, and take my place in the evening service. The Precentor leads it. I can listen first.", 3: "I got every answer right. Now I should swap the last two candles in the ring, and be ready for a fight.", 4: "The choir has stopped. I should go back up and tell Brother Lorn."},
+			"rewards": {"xp": {"prayer": 8000, "herblore": 3000}, "text": ["The King's Road, past the arch in the lower crypt", "Ashfields Teleport", "Vow of the Second Wind, from level 52 Prayer"]}}}}

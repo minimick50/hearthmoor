@@ -223,10 +223,10 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 		if not can_make(r): return _end_gather()
 		for i: String in r["in"]: Game.remove_item(i, r["in"][i])
 		Sfx.play(r.sfx, 0.7)
-		if r.has("burn") and randf() < burn_chance(r) * _care(at):
+		if r.has("burn") and randf() < burn_chance(r) * _care(at) / Combat.prayer_mult("steady"):
 			Game.give("burnt_food")
 			Game.say("Burnt. The gulls will have it.")
-		elif r.has("fail") and randf() < float(r.fail):
+		elif r.has("fail") and randf() < float(r.fail) / Combat.prayer_mult("steady"):
 			Game.say("The iron crumbles. Too much dirt in it.")
 		else:
 			Game.give(r.out, r.qty)
@@ -406,7 +406,7 @@ static func pickpocket(n: Npc) -> void:
 	p.model.play("use", 0.5)
 	Game.say("You drift a little too close to the %s." % n.def.name.to_lower())
 	p.busy = 2
-	if randf() < clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008, 0.0, 0.96):
+	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008, 0.0, 0.96)) / Combat.prayer_mult("steady"):
 		var l: Array = d.loot.pick_random()
 		Game.give(l[0], randi_range(l[1], l[2]))
 		Game.add_xp("thieving", d.xp)
@@ -842,6 +842,7 @@ static func toggle_prayer(id: String) -> void:
 		Sfx.play("prayer_off", 0.6)
 	else:
 		if not need("prayer", d.level, "use %s" % d.name): return
+		if d.has("quest") and not Quest.done(d.quest): Game.say("You need to finish %s before you can use this prayer." % DB.QUESTS[d.quest].name); return
 		if Game.prayer_points <= 0.0: Game.say("Your prayers falter. An altar will set you right."); return
 		for o: String in Game.active_prayers.keys():
 			for g: String in DB.prayer(o).group: if g in d.group: Game.active_prayers.erase(o); break

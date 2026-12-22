@@ -15,6 +15,9 @@ static var PETS := {
 	"pet_sprig": {"npc": {"model": "winifred", "scale": 0.2}, "says": ["Sprig leans towards the light. The light is you.", "Sprig has eaten a fly and is very proud."], "kill": ["winifred", 130]},
 	"pet_tantrum": {"npc": {"model": "sands_temper", "scale": 0.3}, "says": ["FOUR MINUTES.", "Tantrum has not forgiven the stairs."], "kill": ["kings_temper", 150]},
 	"pet_blot": {"npc": {"model": "critter", "tint": {"body": "#15131a", "wing": "#3a3a5c"}, "scale": 0.8}, "says": ["Blot leaves a small dark mark on the floor, and looks at it for a while.", "Blot has crossed something out. You will never know what."], "kill": ["tallyman", 200]},
+	"pet_kid": {"npc": {"model": "goat", "scale": 0.5}, "says": ["Kid has eaten your receipt.", "Kid is standing on something it should not be standing on."], "kill": ["bess_boss", 200]},
+	"pet_wee": {"npc": {"model": "human", "look": "jarl", "scale": 0.42}, "says": ["HA! ...sorry. Ha.", "Shhh. The snow."], "kill": ["jarl", 200]},
+	"pet_cole": {"npc": {"model": "drake", "scale": 0.22}, "says": ["Coal has warmed your boots. From the inside.", "Coal is asleep in the fire, and snoring sparks."], "kill": ["matriarch", 200]},
 	"pet_twig": {"npc": {"model": "critter", "tint": {"body": "#6a4a2a", "wing": "#4a7a2f"}, "scale": 0.9}, "says": ["Twig is watching you hold that axe.", "Twig has buried something. It was yours."], "do": ["chop", 3500]},
 	"pet_pebble": {"npc": {"model": "crab", "tint": {"body": "#8f8a80", "wing": "#6a655c"}, "scale": 0.4}, "says": ["Pebble sits very still until you stop looking.", "Pebble has met your pickaxe, and has notes."], "do": ["mine", 3500]},
 	"pet_nip": {"npc": {"model": "crab", "tint": {"body": "#d86a3a", "wing": "#a8482a"}, "scale": 0.42}, "says": ["Nip offers you a very small claw to shake.", "Nip goes left. Nip always goes left."], "do": ["fish", 3500]},
@@ -32,7 +35,7 @@ func tables() -> Dictionary:
 		npcs[p] = row
 	return {"NPCS": npcs, "COLLECTION": {"Pets": PETS.keys()},
 		"LOOKS": {"pet_ossie": {"skin": "#e4e0d0", "hair": "#e4e0d0", "shirt": "#4a2a5a", "legs": "#4a2a5a", "head": "#e8c040", "trim": "#e8c040", "feet": "#3a2a20", "cape": "#5a2a6a", "show": [], "parts": ["skull_head", "ribs", "limb_bones", "crown", "cape"]}}}
-const DB_NAMES := {"pet_blot": "Blot", "pet_tantrum": "Tantrum", "pet_sprig": "Sprig", "pet_clink": "Clink", "pet_ossie": "Ossie", "pet_cinder": "Cinder", "pet_squeak": "Squeak", "pet_ding": "Ding", "pet_tenth": "Tenth", "pet_twig": "Twig", "pet_pebble": "Pebble", "pet_nip": "Nip", "pet_shiny": "Shiny", "pet_tuft": "Tuft", "pet_hop": "Hop", "pet_skipper": "Skipper", "pet_ember": "Ember"}
+const DB_NAMES := {"pet_cole": "Coal", "pet_wee": "Wee Hroald", "pet_kid": "Kid", "pet_blot": "Blot", "pet_tantrum": "Tantrum", "pet_sprig": "Sprig", "pet_clink": "Clink", "pet_ossie": "Ossie", "pet_cinder": "Cinder", "pet_squeak": "Squeak", "pet_ding": "Ding", "pet_tenth": "Tenth", "pet_twig": "Twig", "pet_pebble": "Pebble", "pet_nip": "Nip", "pet_shiny": "Shiny", "pet_tuft": "Tuft", "pet_hop": "Hop", "pet_skipper": "Skipper", "pet_ember": "Ember"}
 
 func gifts() -> Array: return PETS.keys()
 func item_options(item: String) -> Array: return ["Let-out"] if PETS.has(item) else []
