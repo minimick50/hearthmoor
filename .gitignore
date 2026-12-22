@@ -3,3 +3,4 @@ builds/*/*
 !builds/*/.gdignore
 __pycache__/
 *.blend1
+play/
