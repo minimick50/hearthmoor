@@ -1,0 +1,859 @@
+{
+ "tamarisk_logs": {
+  "name": "Tamarisk logs",
+  "examine": "Pink at the edges, and very hard to impress.",
+  "value": 210,
+  "model": "logs",
+  "col": "#b98a72",
+  "col2": "#6b4a2b"
+ },
+ "desert_salt": {
+  "name": "Block of salt",
+  "examine": "All that is left of a lake that changed its mind.",
+  "value": 70,
+  "model": "cube",
+  "col": "#f0f2f0",
+  "col2": "#6b4a2b"
+ },
+ "turquoise": {
+  "name": "Uncut turquoise",
+  "examine": "A bit of sky that came down for a look.",
+  "value": 260,
+  "model": "uncut",
+  "col": "#37b8ae",
+  "col2": "#6b4a2b"
+ },
+ "cut_turquoise": {
+  "name": "Turquoise",
+  "examine": "The colour of water, which is why everybody here likes it.",
+  "value": 520,
+  "model": "gem",
+  "col": "#3fc4ba",
+  "col2": "#6b4a2b"
+ },
+ "fine_clay": {
+  "name": "Lump of fine clay",
+  "examine": "It is happy to become something.",
+  "value": 45,
+  "model": "essence",
+  "col": "#c98a5e",
+  "col2": "#6b4a2b"
+ },
+ "raw_sand_carp": {
+  "name": "Raw sand carp",
+  "examine": "It has never seen water, and does not believe you.",
+  "value": 130,
+  "model": "fish",
+  "col": "#d8b070",
+  "col2": "#6b4a2b"
+ },
+ "sand_carp": {
+  "name": "Baked sand carp",
+  "examine": "Crunchy. Some of that is the fish.",
+  "value": 170,
+  "model": "fish",
+  "col": "#a8642c",
+  "col2": "#6b4a2b",
+  "heal": 14
+ },
+ "raw_noonfish": {
+  "name": "Raw noonfish",
+  "examine": "It only bites when the sun is straight up.",
+  "value": 300,
+  "model": "fish",
+  "col": "#e8c84a",
+  "col2": "#6b4a2b"
+ },
+ "noonfish": {
+  "name": "Grilled noonfish",
+  "examine": "It tastes like lunch, at any time of day.",
+  "value": 390,
+  "model": "fish",
+  "col": "#b8782c",
+  "col2": "#6b4a2b",
+  "heal": 17
+ },
+ "dates": {
+  "name": "Dates",
+  "examine": "Sticky, brown and better than they sound.",
+  "value": 14,
+  "model": "dates",
+  "col": "#8a4422",
+  "col2": "#6b4a2b",
+  "heal": 5
+ },
+ "melon": {
+  "name": "Desert melon",
+  "examine": "Mostly water, wearing a coat.",
+  "value": 36,
+  "model": "melon",
+  "col": "#7fa848",
+  "col2": "#4f7a32",
+  "heal": 9
+ },
+ "melon_seed": {
+  "name": "Melon seed",
+  "examine": "Spit it out over there and see what happens.",
+  "value": 30,
+  "model": "seeds",
+  "col": "#3a2a20",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "skink_skin": {
+  "name": "Skink skin",
+  "examine": "The skink has another one underneath. It says so.",
+  "value": 120,
+  "model": "hide",
+  "col": "#d0a060",
+  "col2": "#6b4a2b"
+ },
+ "jerboa_tuft": {
+  "name": "Jerboa tuft",
+  "examine": "From the end of a very long tail. It will grow back.",
+  "value": 90,
+  "model": "feather",
+  "col": "#e8d2a8",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "cured_skinkhide": {
+  "name": "Cured skinkhide",
+  "examine": "Salted, dried and no longer in a hurry.",
+  "value": 340,
+  "model": "hide",
+  "col": "#c98a42",
+  "col2": "#6b4a2b"
+ },
+ "waterskin": {
+  "name": "Empty waterskin",
+  "examine": "It is a bag with one job.",
+  "value": 40,
+  "model": "waterskin",
+  "col": "#a8703f",
+  "col2": "#e8d8b0"
+ },
+ "waterskin_full": {
+  "name": "Full waterskin",
+  "examine": "The most popular thing in the desert.",
+  "value": 55,
+  "model": "waterskin",
+  "col": "#8a5a34",
+  "col2": "#5fb0d8"
+ },
+ "unfired_jar": {
+  "name": "Unfired jar",
+  "examine": "Soft. Do not lean on it.",
+  "value": 50,
+  "model": "urn_jar",
+  "col": "#b8a08a",
+  "col2": "#9a8068"
+ },
+ "clay_jar": {
+  "name": "Clay jar",
+  "examine": "It will outlive everybody who ever fills it.",
+  "value": 120,
+  "model": "urn_jar",
+  "col": "#c0703c",
+  "col2": "#3fb8b0"
+ },
+ "unfired_tagine": {
+  "name": "Unfired tagine",
+  "examine": "A hat for a dinner that is not ready yet.",
+  "value": 70,
+  "model": "tagine",
+  "col": "#b8a08a",
+  "col2": "#9a8068"
+ },
+ "tagine_pot": {
+  "name": "Tagine",
+  "examine": "The lid is shaped like that so you can feel clever.",
+  "value": 180,
+  "model": "tagine",
+  "col": "#c0602c",
+  "col2": "#e0a236"
+ },
+ "royal_tagine": {
+  "name": "Royal tagine",
+  "examine": "Fish, onion and salt. The King left instructions.",
+  "value": 640,
+  "model": "tagine",
+  "col": "#b8481f",
+  "col2": "#3fb8b0",
+  "heal": 19
+ },
+ "cardamom_coffee": {
+  "name": "Cardamom coffee",
+  "examine": "You could stand a spoon up in it. It would then leave.",
+  "value": 90,
+  "model": "cup",
+  "col": "#efe4cc",
+  "col2": "#d9a83a"
+ },
+ "cardamom": {
+  "name": "Cardamom",
+  "examine": "Small, green and very sure of itself.",
+  "value": 32,
+  "model": "seeds",
+  "col": "#8fae5a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "duskweave": {
+  "name": "Duskweave",
+  "examine": "The butterfly is fine. It wanted a change of colour.",
+  "value": 520,
+  "model": "cloth",
+  "col": "#6a4a8a",
+  "col2": "#c890e0"
+ },
+ "royal_clay": {
+  "name": "Royal clay",
+  "examine": "It has a small crown stamped on the bottom.",
+  "value": 900,
+  "model": "essence",
+  "col": "#d06a34",
+  "col2": "#d9a83a"
+ },
+ "scorpion_sting": {
+  "name": "Scorpion sting",
+  "examine": "Hold it by the other end.",
+  "value": 160,
+  "model": "stinger",
+  "col": "#c8864a",
+  "col2": "#2a1410"
+ },
+ "gilded_bones": {
+  "name": "Gilded bones",
+  "examine": "Somebody could not take it with them, so they wore it.",
+  "value": 300,
+  "model": "bigbone",
+  "col": "#d9b45a",
+  "col2": "#6b4a2b"
+ },
+ "caravan_sabre": {
+  "name": "Caravan sabre",
+  "examine": "Curved, so that it can argue round corners.",
+  "value": 7200,
+  "model": "sabre",
+  "col": "#c8d0d4",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 35
+   },
+   "bonus": {
+    "atk_melee": 37,
+    "str": 35
+   }
+  }
+ },
+ "captain_khopesh": {
+  "name": "Captain's khopesh",
+  "examine": "Baked with the captain, and just as stubborn.",
+  "value": 38000,
+  "model": "khopesh",
+  "col": "#d08a4a",
+  "col2": "#3fb8b0",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 50
+   },
+   "bonus": {
+    "atk_melee": 57,
+    "str": 55,
+    "prayer": 2
+   }
+  }
+ },
+ "long_hand": {
+  "name": "The long hand",
+  "examine": "It has pointed at a quarter to six for four hundred years.",
+  "value": 78000,
+  "model": "longhand",
+  "col": "#e0b040",
+  "col2": "#7a5a34",
+  "speed": 6,
+  "two_handed": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60,
+    "strength": 60
+   },
+   "bonus": {
+    "atk_melee": 82,
+    "str": 97
+   }
+  }
+ },
+ "tamarisk_shortbow_u": {
+  "name": "Tamarisk shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 440,
+  "model": "shortbow_u",
+  "col": "#b98a72",
+  "col2": "#6b4a2b"
+ },
+ "tamarisk_shortbow": {
+  "name": "Tamarisk shortbow",
+  "examine": "It creaks like a camel getting up.",
+  "value": 9000,
+  "model": "shortbow",
+  "col": "#b98a72",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "range": 7,
+  "two_handed": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 55
+   },
+   "bonus": {
+    "atk_ranged": 78
+   }
+  }
+ },
+ "noon_staff": {
+  "name": "Noon staff",
+  "examine": "It casts no shadow. It is quite proud of that.",
+  "value": 34000,
+  "model": "staff",
+  "col": "#b98a72",
+  "col2": "#ffd84a",
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "fire_rune",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 55
+   },
+   "bonus": {
+    "atk_magic": 22,
+    "atk_melee": 6,
+    "str": 6
+   }
+  }
+ },
+ "sunbaked_helm": {
+  "name": "Sunbaked helm",
+  "examine": "Fired twice, so that it cannot be surprised.",
+  "value": 14000,
+  "model": "helm",
+  "col": "#c8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 33,
+    "def_ranged": 33,
+    "def_magic": 1,
+    "atk_magic": -6,
+    "atk_ranged": -2
+   }
+  }
+ },
+ "sunbaked_platebody": {
+  "name": "Sunbaked platebody",
+  "examine": "Fired twice, so that it cannot be surprised.",
+  "value": 46000,
+  "model": "platebody",
+  "col": "#c8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 88,
+    "def_ranged": 88,
+    "def_magic": 1,
+    "atk_magic": -30,
+    "atk_ranged": -10,
+    "prayer": 1
+   }
+  }
+ },
+ "sunbaked_platelegs": {
+  "name": "Sunbaked platelegs",
+  "examine": "Fired twice, so that it cannot be surprised.",
+  "value": 25000,
+  "model": "platelegs",
+  "col": "#c8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 55,
+    "def_ranged": 55,
+    "def_magic": 1,
+    "atk_magic": -21,
+    "atk_ranged": -7,
+    "prayer": 1
+   }
+  }
+ },
+ "sunbaked_shield": {
+  "name": "Sunbaked kiteshield",
+  "examine": "Fired twice, so that it cannot be surprised.",
+  "value": 22000,
+  "model": "shield",
+  "col": "#c8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 54,
+    "def_ranged": 54,
+    "def_magic": 1,
+    "atk_magic": -8,
+    "atk_ranged": -3
+   }
+  }
+ },
+ "skinkhide_coif": {
+  "name": "Skinkhide coif",
+  "examine": "Light, dry and faster than it looks.",
+  "value": 3600,
+  "model": "coif",
+  "col": "#c98a42",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 50,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 12,
+    "def_melee": 18,
+    "def_ranged": 18,
+    "def_magic": 18
+   }
+  }
+ },
+ "skinkhide_body": {
+  "name": "Skinkhide body",
+  "examine": "Light, dry and faster than it looks.",
+  "value": 10800,
+  "model": "leatherbody",
+  "col": "#c98a42",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 50,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 27,
+    "def_melee": 38,
+    "def_ranged": 38,
+    "def_magic": 38
+   }
+  }
+ },
+ "skinkhide_chaps": {
+  "name": "Skinkhide chaps",
+  "examine": "Light, dry and faster than it looks.",
+  "value": 7200,
+  "model": "chaps",
+  "col": "#c98a42",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 50,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 18,
+    "def_melee": 28,
+    "def_ranged": 28,
+    "def_magic": 28
+   }
+  }
+ },
+ "skinkhide_vambraces": {
+  "name": "Skinkhide vambraces",
+  "examine": "Light, dry and faster than it looks.",
+  "value": 3600,
+  "model": "gloves",
+  "col": "#c98a42",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 50
+   },
+   "bonus": {
+    "atk_ranged": 12,
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 12
+   }
+  }
+ },
+ "duskweave_hood": {
+  "name": "Duskweave turban",
+  "examine": "The colour of the hour when the gate shuts.",
+  "value": 8000,
+  "model": "headwrap",
+  "col": "#5a3f86",
+  "col2": "#e0a236",
+  "wear": "hood",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 50,
+    "defence": 25
+   },
+   "bonus": {
+    "atk_magic": 8,
+    "def_magic": 8,
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  }
+ },
+ "duskweave_top": {
+  "name": "Duskweave robe top",
+  "examine": "The colour of the hour when the gate shuts.",
+  "value": 24000,
+  "model": "robetop",
+  "col": "#5a3f86",
+  "col2": "#e0a236",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 50,
+    "defence": 25
+   },
+   "bonus": {
+    "atk_magic": 23,
+    "def_magic": 23,
+    "def_melee": 5,
+    "def_ranged": 5
+   }
+  }
+ },
+ "duskweave_bottom": {
+  "name": "Duskweave robe bottom",
+  "examine": "The colour of the hour when the gate shuts.",
+  "value": 18000,
+  "model": "robeskirt",
+  "col": "#5a3f86",
+  "col2": "#e0a236",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 50,
+    "defence": 25
+   },
+   "bonus": {
+    "atk_magic": 18,
+    "def_magic": 18,
+    "def_melee": 3,
+    "def_ranged": 3
+   }
+  }
+ },
+ "turquoise_amulet": {
+  "name": "Turquoise amulet",
+  "examine": "Good luck, or at least a good colour.",
+  "value": 4200,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#3fc4ba",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "prayer": 40
+   },
+   "bonus": {
+    "prayer": 7,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "turquoise_ring": {
+  "name": "Turquoise ring",
+  "examine": "It turns your finger green. That is the gold.",
+  "value": 3600,
+  "model": "ring",
+  "col": "#3fc4ba",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "prayer": 2,
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "scarab_ring": {
+  "name": "Scarab ring",
+  "examine": "It walks round your finger when you are not looking.",
+  "value": 26000,
+  "model": "ring",
+  "col": "#2f7a9a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 3,
+    "str": 3
+   }
+  }
+ },
+ "headwrap": {
+  "name": "Desert headwrap",
+  "examine": "Animals think that you are a small tent.",
+  "value": 260,
+  "model": "headwrap",
+  "col": "#f0e4c8",
+  "col2": "#3fb8b0",
+  "wear": "hood",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "hunter": 44
+   },
+   "bonus": {
+    "trap": 6,
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "dial_crown": {
+  "name": "Dial crown",
+  "examine": "You always know what time it is, if you hold very still.",
+  "value": 60000,
+  "model": "dial",
+  "col": "#e0b040",
+  "col2": "#5a3a1a",
+  "wear": "crown",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 60,
+    "prayer": 45
+   },
+   "bonus": {
+    "prayer": 8,
+    "def_melee": 14,
+    "def_ranged": 14,
+    "def_magic": 14
+   }
+  }
+ },
+ "kept_temper": {
+  "name": "Kept temper",
+  "examine": "A small jar. It is warm, and it is muttering.",
+  "value": 40000,
+  "model": "jar",
+  "col": "#d08a4a",
+  "col2": "#ff7a2a",
+  "untradeable": true
+ },
+ "rosette": {
+  "name": "Racing rosette",
+  "examine": "For coming somewhere.",
+  "value": 1,
+  "model": "rosette",
+  "col": "#c8403a",
+  "col2": "#e0a236",
+  "stack": true,
+  "untradeable": true
+ },
+ "racing_cape": {
+  "name": "Racing silks",
+  "examine": "Nobody can see the camel hair unless you stand still.",
+  "value": 4000,
+  "model": "cape",
+  "col": "#c8403a",
+  "col2": "#e0a236",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "agility": 40
+   },
+   "bonus": {
+    "str": 3,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "camel_boots": {
+  "name": "Camel boots",
+  "examine": "Wide, soft and slightly rude.",
+  "value": 6000,
+  "model": "boots",
+  "col": "#c99a62",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 45,
+    "agility": 45
+   },
+   "bonus": {
+    "str": 2,
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 4
+   }
+  }
+ },
+ "camel_treat": {
+  "name": "Camel treat",
+  "examine": "Dates and salt. She will do anything for one, once.",
+  "value": 60,
+  "model": "dates",
+  "col": "#c8a05a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "sherd_a": {
+  "name": "Blue sherd",
+  "examine": "One third of a jar. The other two are somewhere in this desert.",
+  "value": 30,
+  "model": "sherd",
+  "col": "#5a7ab0",
+  "col2": "#f0e4c8",
+  "stack": true
+ },
+ "sherd_b": {
+  "name": "Red sherd",
+  "examine": "One third of a jar. The other two are somewhere in this desert.",
+  "value": 30,
+  "model": "sherd",
+  "col": "#b0553a",
+  "col2": "#f0e4c8",
+  "stack": true
+ },
+ "sherd_c": {
+  "name": "Green sherd",
+  "examine": "One third of a jar. The other two are somewhere in this desert.",
+  "value": 30,
+  "model": "sherd",
+  "col": "#5a9a7a",
+  "col2": "#f0e4c8",
+  "stack": true
+ },
+ "teaspoon": {
+  "name": "Ancient teaspoon",
+  "examine": "Dr. Sprake will need to sit down.",
+  "value": 60,
+  "model": "teaspoon",
+  "col": "#c8b070",
+  "col2": "#3fb8b0",
+  "stack": true
+ },
+ "dig_hat": {
+  "name": "Digging hat",
+  "examine": "It has more desert in it than the desert.",
+  "value": 900,
+  "model": "wide_hat",
+  "col": "#c8a870",
+  "col2": "#6b4a2b",
+  "wear": "strawhat",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "clay_ticket": {
+  "name": "Clay ticket",
+  "examine": "It says: PLEASE WAIT.",
+  "value": 1,
+  "model": "ticket",
+  "col": "#c8875a",
+  "col2": "#5a3a22",
+  "untradeable": true
+ },
+ "stamped_ticket": {
+  "name": "Stamped ticket",
+  "examine": "Three stamps and a thumbprint. It is very nearly your turn.",
+  "value": 1,
+  "model": "ticket",
+  "col": "#e0b080",
+  "col2": "#7a2a22",
+  "untradeable": true
+ },
+ "night_page": {
+  "name": "Copy of the night book",
+  "examine": "One page, in a very neat hand.",
+  "value": 1,
+  "model": "letter",
+  "col": "#f0e6cc",
+  "col2": "#7a5a3a",
+  "untradeable": true
+ },
+ "greater_ranging_potion_3": {
+  "name": "Greater ranging potion(3)",
+  "examine": "3 doses. It points at things.",
+  "value": 420,
+  "model": "potion3",
+  "col": "#e0a04a",
+  "col2": "#6b4a2b",
+  "potion": "greater_ranging",
+  "dose": 3
+ },
+ "greater_ranging_potion_2": {
+  "name": "Greater ranging potion(2)",
+  "examine": "2 doses. It points at things.",
+  "value": 240,
+  "model": "potion2",
+  "col": "#e0a04a",
+  "col2": "#6b4a2b",
+  "potion": "greater_ranging",
+  "dose": 2
+ },
+ "greater_ranging_potion_1": {
+  "name": "Greater ranging potion(1)",
+  "examine": "1 dose. It points at things.",
+  "value": 120,
+  "model": "potion1",
+  "col": "#e0a04a",
+  "col2": "#6b4a2b",
+  "potion": "greater_ranging",
+  "dose": 1
+ }
+}

@@ -133,5 +133,14 @@
   "col": "#5a9a3a",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_tantrum": {
+  "name": "Tantrum",
+  "examine": "A very small amount of somebody else's temper.",
+  "value": 0,
+  "model": "crown",
+  "col": "#d8a040",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

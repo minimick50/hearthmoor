@@ -71,7 +71,7 @@ func near(e: Entity) -> void:
 	var path := w.path_to_entity(start_for(e.tile), e, int(e.def.get("far", 1)))
 	if e.tile.y >= MapData.SURFACE_H: path = w.path_to_entity(MapData.deep(10, 151), e, int(e.def.get("far", 1)))
 	if e.id == "hollow_king" or e.id == "crypt_door": path = w.path_to_entity(MapData.deep(100, 142), e)
-	if not path.is_empty() and e.dist(path[-1]) <= maxi(1, int(e.def.get("far", 1))): p.teleport(path[-1])
+	if not path.is_empty() and e.dist(path[-1]) <= maxi(1, int(e.def.get("far", 1))) and (not e.def.get("free", false) or path[-1] == e.tile): p.teleport(path[-1])
 	elif e.tile.y >= MapData.SURFACE_H and e.beside(MapData.deep(10, 151)): p.teleport(MapData.deep(10, 151))
 	elif e.beside(start_for(e.tile)): p.teleport(start_for(e.tile))
 	else:
@@ -446,6 +446,7 @@ func test_combat() -> void:
 	for s: Dictionary in DB.SPELLS:
 		if s.type != "combat": continue
 		fresh()
+		if s.has("quest"): Game.quests[s.quest] = 100
 		for r: String in s.runes: Game.add_item(r, 50)
 		var n := npc("golem"); near(n); p.interact(n, "Cast", -1, s.id); ticks(4)
 		check(Game.count(s.runes.keys()[0]) < 50, "manual cast " + s.id)
@@ -460,7 +461,8 @@ func test_combat() -> void:
 	check(not hurt, "Ward of Melee blocks melee")
 	fresh(1)
 	Game.hp = 10
-	var cr := npc("crawler"); near(cr); p.interact(cr, "Attack"); ticks(2)
+	var cr := npc("crawler"); near(cr); p.interact(cr, "Attack")
+	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "Slayer level of 10" in l), 8)
 	check(log_lines.any(func(l: String) -> bool: return "Slayer level of 10" in l), "slayer monsters need the level")
 	fresh()
 	Game.slayer = {"npc": "cow", "left": 1, "points": 0, "streak": 0}

@@ -89,8 +89,8 @@ static func build(r: Dictionary) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = r.x * 977 + r.z * 131
 	var style: String = r.get("style", "wall")
-	var o := {"stone": style == "stonewall", "plaster": Color(k.get("plaster", CREAM[rng.randi() % CREAM.size()])), "timber": Color(["#5b3d25", "#4a3322", "#6a4a2e"][rng.randi() % 3]), "trim": Color(k.get("trim", "#6a4a3a")), "floors": 1 if int(r.get("storeys", 1)) > 1 else int(k.get("floors", 1)), "rng": rng,
-		"wall": Color(["#a29c90", "#98938a", "#a8a091"][rng.randi() % 3]), "y": (FLOOR_H if int(r.get("storeys", 1)) == 1 else MapData.STOREY) + float(k.get("tall", 0.0))}
+	var o := {"stone": style == "stonewall", "plaster": Color(k.get("plaster", CREAM[rng.randi() % CREAM.size()])), "timber": Color(k.get("timber", ["#5b3d25", "#4a3322", "#6a4a2e"][rng.randi() % 3])), "trim": Color(k.get("trim", "#6a4a3a")), "floors": 1 if int(r.get("storeys", 1)) > 1 else int(k.get("floors", 1)), "rng": rng,
+		"wall": Color(k.get("stone", ["#a29c90", "#98938a", "#a8a091"][rng.randi() % 3])), "y": (FLOOR_H if int(r.get("storeys", 1)) == 1 else MapData.STOREY) + float(k.get("tall", 0.0))}
 	var low := Pen.new(); low.rng.seed = 5
 	var top := Pen.new(); top.rng.seed = 6
 	low.dark_top = o.y
@@ -123,6 +123,7 @@ static func build(r: Dictionary) -> Dictionary:
 	if r.kind == "flat":
 		top.at = Transform3D.IDENTITY
 		top.box(Vector3(r.x - 0.1, y - 0.06, r.z - 0.1), Vector3(r.x + r.w + 0.1, y + 0.04, r.z + r.h + 0.1), o.wall.darkened(0.12), ASHLAR, "b")
+	elif k.has("roof_by"): (load(k.roof_by) as GDScript).call("roof", top, r, y, grow, k, o)      # a pack that draws its own roofs
 	else: _roof(top, r, y, grow, k, o)
 	return {"walls": low.mesh(), "rooms": rooms, "top": top.mesh(), "height": y + minf(minf(r.w, r.h) * 0.5, 3.0) + 0.6, "sign": _sign_spot(r, k)}
 

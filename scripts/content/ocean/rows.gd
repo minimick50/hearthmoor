@@ -20,8 +20,8 @@ const POOL := Vector2i(210, 405)
 static func tables() -> Dictionary:
 	var npcs := {
 		"marrable": {"name": "Captain Marrable", "examine": "Forty years at sea and one good story, which nobody believes.", "model": "human", "look": "marrable", "options": ["Talk-to"]},
-		"nine_arm": {"name": "Tentacle", "examine": "It is waving. It does not want you to wave back.", "model": "tentacle", "size": 1, "level": 58, "hp": 40, "atk": 50, "def": 30, "max": 14, "speed": 5, "style": "melee", "respawn": 6, "float": false},
-		"ninefingers": {"name": "Old Ninefingers", "examine": "You had been wondering what was on the other end.", "model": "ninefingers", "size": 3, "level": 118, "hp": 260, "atk": 80, "def": 60, "max": 18, "speed": 5, "style": "melee", "boss": true, "respawn": 6, "float": false,
+		"nine_arm": {"name": "Tentacle", "examine": "It is waving. It does not want you to wave back.", "model": "tentacle", "size": 1, "called": true, "level": 58, "hp": 40, "atk": 50, "def": 30, "max": 14, "speed": 5, "style": "melee", "respawn": 6, "float": false},
+		"ninefingers": {"name": "Old Ninefingers", "examine": "You had been wondering what was on the other end.", "model": "ninefingers", "size": 3, "called": true, "level": 118, "hp": 260, "atk": 80, "def": 60, "max": 18, "speed": 5, "style": "melee", "boss": true, "respawn": 6, "float": false,
 			"drops": [["coins", 900, 2600, 1.0], ["cannonball", 20, 60, 0.6], ["raw_sunfish", 3, 8, 0.5], ["raw_shark", 3, 8, 0.4], ["uncut_diamond", 1, 1, 0.12], ["verdite_bar", 1, 3, 0.25], ["death_rune", 20, 60, 0.3], ["elder_plank", 2, 5, 0.2], ["anchor_maul", 1, 1, 0.0125]]}}
 	var spots := {"posy": "gull", "tarry": "saltwhistle", "wren": "coconut", "dunmore": "frost"}
 	for c: String in CREW: npcs["crew_" + c] = {"name": CREW[c].name, "examine": "%s, and between ships." % CREW[c].job, "model": "human", "look": "crew_" + c, "options": ["Talk-to"], "if": func() -> bool: return not c in Game.flags.get("crew", [])}
