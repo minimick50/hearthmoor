@@ -1046,6 +1046,7 @@ func test_fixes() -> void:
 	fresh(10)
 	Game.auto_retaliate = false
 	var wolf := npc("wolf")
+	wolf.place(wolf.spawn)
 	p.teleport(wolf.tile + Vector2i(0, 2)); ticks(6)
 	for i in 26: Game.hp = 10; p.place(wolf.tile + Vector2i(0, 1)) if not w.is_blocked(wolf.tile + Vector2i(0, 1)) else p.place(p.tile); wolf.target = p; wolf.travel([wolf.tile + Vector2i(0, 1)] as Array[Vector2i]) if w.can_step(wolf.tile, Vector2i(0, 1)) else null; ticks(1)
 	p.place(Vector2i(63, 65)); wolf.target = null; wolf.hp = 5
