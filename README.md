@@ -4,11 +4,13 @@ A single-player, old-school style skilling RPG made in Godot 4.8. The models are
 
 ## Play
 
-The ready-made builds are separate downloads. Unzip the one you want.
+Download one, unzip it and run it. You do not need Godot.
 
-- **Windows:** run `Hearthmoor.exe`.
-- **Linux:** run `Hearthmoor.x86_64`.
-- **Browser:** the files need a web server. In the unzipped folder run `python -m http.server`, then open `http://localhost:8000`.
+| Computer | Download | Then |
+|---|---|---|
+| Windows | [hearthmoor-windows.zip](https://github.com/minimick50/hearthmoor/raw/main/play/hearthmoor-windows.zip) | Run `Hearthmoor.exe`. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway** |
+| Linux | [hearthmoor-linux.zip](https://github.com/minimick50/hearthmoor/raw/main/play/hearthmoor-linux.zip) | Run `Hearthmoor.x86_64` |
+| Browser | [hearthmoor-web.zip](https://github.com/minimick50/hearthmoor/raw/main/play/hearthmoor-web.zip) | In the unzipped folder run `python -m http.server`, then open `http://localhost:8000` |
 
 To make your own builds, open the project in Godot and choose **Project > Export**. The three presets are already set up.
 
