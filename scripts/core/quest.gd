@@ -53,6 +53,21 @@ static func finish(id: String) -> void:
 	Sfx.jingle("quest_grand" if int(DB.QUESTS[id].points) >= 3 else ("quest_medium" if int(DB.QUESTS[id].points) == 2 else "quest_small"))
 	if Game.hud: Game.hud.show_quest_complete(id)
 
+const LEVELS := ["Easy", "Medium", "Hard", "Expert"]
+## How hard a quest is, for putting them in order: its label first, then the levels it asks for.
+static func weight(id: String) -> int:
+	var d: Dictionary = DB.QUESTS[id]
+	var n: Dictionary = d.get("needs", {})
+	var most := int(n.get("combat", 0))
+	for s: String in n.get("skills", {}): most = maxi(most, int(n.skills[s]))
+	return maxi(0, LEVELS.find(d.get("level", "Easy"))) * 1000 + most
+
+## A quest worth doing next: the easiest one that is ready to start, or "" if there is none.
+static func suggested() -> String:
+	var l: Array = DB.QUESTS.keys().filter(func(q: String) -> bool: return not started(q) and can_start(q))
+	l.sort_custom(func(a: String, b: String) -> bool: return weight(a) < weight(b))
+	return l[0] if not l.is_empty() else ""
+
 ## What the quest pays, one line for each thing.
 static func reward_lines(id: String) -> Array:
 	var d: Dictionary = DB.QUESTS[id]

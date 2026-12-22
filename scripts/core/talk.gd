@@ -230,7 +230,12 @@ func guide() -> void:
 				await npc("Click a monster to attack it. Your weapon and combat style decide which skill you train. Chickens and rats are a good start.")
 				await npc("Eat food when your Hitpoints run low. If you die, you keep your three most valuable items and must fetch the rest.")
 			3:
-				await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")
+				var q := Quest.suggested()
+				if not Quest.done("cake") and not Quest.done("ledger"): await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")
+				elif q != "":
+					await npc("There's one that would suit somebody like you. \"%s\", they're calling it." % DB.QUESTS[q].name)
+					await npc(DB.QUESTS[q].get("start", "Ask around. Somebody will know."))
+				else: await npc("Nothing that you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
 			_: return
 
 func trader() -> void:

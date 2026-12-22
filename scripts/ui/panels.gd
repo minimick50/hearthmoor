@@ -237,6 +237,7 @@ func refresh_quests() -> void:
 	var head := Ui.label(c, "", Vector2(0, 38), Ui.ORANGE, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(c, Rect2(8, 62, 222, 262))
 	v.add_theme_constant_override("separation", 0)
+	var last := [null]
 	var row := func(t: String, col: Color, fn: Callable) -> void:
 		var b := Button.new()
 		b.text = t
@@ -249,6 +250,7 @@ func refresh_quests() -> void:
 		if fn.is_valid(): b.pressed.connect(fn)
 		else: b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(b)
+		last[0] = b
 	match journal:
 		"quests":
 			var done := 0
@@ -258,12 +260,15 @@ func refresh_quests() -> void:
 				elif Quest.started(q): groups[0].append(q)
 				elif Quest.can_start(q): groups[1].append(q)
 				else: groups[2].append(q)
+			for g: Array in groups: g.sort_custom(func(a: String, b: String) -> bool: return Quest.weight(a) < Quest.weight(b))
 			head.text = "%d of %d done, %d points" % [done, DB.QUESTS.size(), Game.quest_points()]
 			if Game.slayer.left > 0: row.call("Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
 			for k in 4:
 				if groups[k].is_empty(): continue
 				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())
-				for q: String in groups[k]: row.call(DB.QUESTS[q].name, [Color.YELLOW, Color("#ff5040"), Color("#b06a60"), Color.GREEN][k], func() -> void: hud.windows.open_quest(q))
+				for q: String in groups[k]:
+					row.call(DB.QUESTS[q].name, [Color.YELLOW, Color("#ff5040"), Color("#b06a60"), Color.GREEN][k], func() -> void: hud.windows.open_quest(q))
+					(last[0] as Button).tooltip_text = ", ".join(["level", "length", "region"].filter(func(f: String) -> bool: return DB.QUESTS[q].has(f)).map(func(f: String) -> String: return DB.QUESTS[q][f]))
 		"tasks":
 			head.text = "Starter tasks: %d of %d" % [Game.tasks.size(), DB.TASKS.size()]
 			for d: String in DB.DIARIES:

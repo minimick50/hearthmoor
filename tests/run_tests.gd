@@ -1235,6 +1235,12 @@ func test_sound() -> void:
 
 ## Bank tabs, the journal, area tasks, the collection log and item details.
 func test_ui() -> void:
+	fresh(1)
+	var first := Quest.suggested()
+	check(first != "" and DB.QUESTS[first].get("level", "Easy") == "Easy", "a new player is pointed at an easy quest: " + first)
+	fresh(99)
+	for q: String in DB.QUESTS: Game.quests[q] = 100
+	check(Quest.suggested() == "", "nothing to suggest when everything is done")
 	fresh(40)
 	var hud: Hud = Game.hud
 	for i in ["coins", "bronze_sword", "shark", "law_rune"]: Game.add_item(i, 3)
