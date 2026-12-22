@@ -9,10 +9,14 @@ const LIMIT_HOURS := 4.0
 const TAX := 0.02
 
 static func guide_price(id: String) -> int:
-	# Prices drift a little each hour of play.
-	var h := int(Game.clock / 3600.0)
-	var wob := sin(float(hash(id) % 1000) + h * 0.7) * 0.06
-	return maxi(1, int(round(int(DB.items[id].value) * 1.1 * (1.0 + wob))))
+	return maxi(1, int(round(int(DB.items[id].value) * 1.1 * _drift(id))))
+
+## What buyers offer for it. The same as the asking price, except for things that cost much less to make.
+static func sell_price(id: String) -> int:
+	return maxi(1, int(round(DB.worth(id) * 1.1 * _drift(id))))
+
+## Prices move a little each hour of play.
+static func _drift(id: String) -> float: return 1.0 + sin(float(hash(id) % 1000) + int(Game.clock / 3600.0) * 0.7) * 0.06
 
 static func tradeable(id: String) -> bool: return id != "coins" and not DB.items[id].get("untradeable", false)
 
@@ -48,7 +52,7 @@ static func tick() -> void:
 ## One chance for an offer to move on. Big orders take many steps.
 static func _step(o: Dictionary, tell: bool) -> void:
 	if int(o.done) >= int(o.qty): return
-	var g := float(guide_price(o.id))
+	var g := float(guide_price(o.id) if o.buy else sell_price(o.id))
 	var good := (float(o.price) / g) if o.buy else (g / float(o.price))
 	if good < 0.96 or randf() > clampf(0.25 + (good - 1.0) * 5.0, 0.03, 0.9): return
 	var n := mini(int(o.qty) - int(o.done), maxi(1, int(randf_range(0.2, 0.6) * minf(float(o.qty), limit(o.id) / 12.0 + 1.0))))

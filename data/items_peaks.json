@@ -174,7 +174,7 @@
  "goat_horn": {
   "name": "Ibex horn",
   "examine": "It was attached to an opinion.",
-  "value": 90,
+  "value": 380,
   "model": "horn",
   "col": "#a8946e",
   "col2": "#6b4a2b"
@@ -182,7 +182,7 @@
  "ibex_pelt": {
   "name": "Ibex pelt",
   "examine": "Warm, tough, and it smells of cliff.",
-  "value": 130,
+  "value": 450,
   "model": "hide",
   "col": "#b3a487",
   "col2": "#6b4a2b"

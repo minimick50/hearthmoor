@@ -826,7 +826,7 @@ static func cast_item(id: String, slot: int) -> void:
 		spend_runes(id)
 		if Game.inv[slot] == null or Game.inv[slot].id != item: Game.say("The spell fizzles."); return
 		Game.remove_at(slot)
-		Game.give("coins", maxi(1, int(int(DB.items[item].value) * (0.6 if id == "high_alch" else 0.4))))
+		Game.give("coins", maxi(1, int(DB.worth(item) * (0.6 if id == "high_alch" else 0.4))))
 		Game.note("alch", item)
 		Sfx.play("coins")
 	elif id == "superheat":

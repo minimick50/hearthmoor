@@ -427,7 +427,7 @@ func set_quest(id: String, stage: int) -> void:
 
 func bank_worth() -> int:
 	var t := 0
-	for b in bank: t += int(DB.items[b.id].value) * int(b.qty)
+	for b in bank: t += DB.worth(b.id) * int(b.qty)
 	return t
 
 # ---------------------------------------------------------------- saving

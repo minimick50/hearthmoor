@@ -382,6 +382,13 @@ func test_skills() -> void:
 
 func test_make() -> void:
 	seed(5)
+	# Buying materials, making something and selling it pays a wage, not a fortune.
+	for r in DB.recipes:
+		var cost := 0.0
+		for i: String in r["in"]: cost += DB.worth(i) * int(r["in"][i])
+		var got := maxf(DB.worth(r.out) * 1.1 * 0.98, DB.worth(r.out) * 0.6) * int(r.qty)
+		check(got - cost <= cost * 0.75 + 90.0 + 0.05 * int(r.ticks) * int(r.level) * int(r.level), "%s does not pay too well: %d from %d" % [r.out, got, cost])
+	for id: String in DB.items: check(DB.worth(id) <= maxi(1, int(DB.items[id].value)) and Exchange.sell_price(id) <= Exchange.guide_price(id), "nobody pays more for %s than it costs to buy" % id)
 	for r in DB.recipes:
 		fresh()
 		if r.has("quest"): Game.quests[r.quest] = 100

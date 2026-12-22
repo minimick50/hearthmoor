@@ -206,7 +206,7 @@ func _counts() -> Array:
 	return l
 
 func buy_price(id: String) -> int: return maxi(1, int(DB.items[id].value))
-func sell_price(id: String) -> int: return int(int(DB.items[id].value) * 0.4 * Knacks.more("crafting"))
+func sell_price(id: String) -> int: return int(DB.worth(id) * 0.4 * Knacks.more("crafting"))
 
 func _fill_shop() -> void:
 	Ui.clear(shop_grid)
@@ -333,7 +333,7 @@ func offer_sell(id: String) -> void:
 	if not Exchange.tradeable(id): Game.say("You can't sell that here."); return
 	if ge_slot < 0 or Game.offers[ge_slot] != null: ge_slot = Game.offers.find(null)
 	if ge_slot < 0: Game.say("All four offer slots are in use."); return
-	ge = {"buy": false, "id": id, "qty": Game.count(id), "price": Exchange.guide_price(id)}
+	ge = {"buy": false, "id": id, "qty": Game.count(id), "price": Exchange.sell_price(id)}
 	_offer()
 
 func _offer() -> void:
@@ -343,7 +343,7 @@ func _offer() -> void:
 	var lq := Ui.label(win, "", Vector2(0, 100), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
 	var lp := Ui.label(win, "", Vector2(0, 172), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
 	var lt := Ui.label(win, "", Vector2(0, 236), Ui.YELLOW, 18, 420, HORIZONTAL_ALIGNMENT_CENTER)
-	var g := Exchange.guide_price(ge.id)
+	var g := Exchange.guide_price(ge.id) if ge.buy else Exchange.sell_price(ge.id)
 	var up := func() -> void:
 		var top := Game.count(ge.id) if not ge.buy else 100000
 		ge.qty = clampi(ge.qty, 1, maxi(1, top))

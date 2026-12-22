@@ -46,7 +46,7 @@
  "iron_ledger": {
   "name": "Iron ledger",
   "examine": "It weighs exactly what you owe.",
-  "value": 2400,
+  "value": 12000,
   "model": "book",
   "col": "#5a5a62",
   "col2": "#6b4a2b"

@@ -312,6 +312,7 @@ func _ready() -> void:
 		xp_table.append(int(floor(pts / 4.0)))
 	_build_recipes()
 	for p in Packs.all: p.recipes()
+	_price()
 
 ## Adds a pack's rows to the tables. Tables that are not in DB belong to the class named here.
 func _merge(p: Pack) -> void:
@@ -340,6 +341,21 @@ func _merge(p: Pack) -> void:
 				if mine is Dictionary: (mine as Dictionary).merge(t[k])
 				elif mine is Array: (mine as Array).append_array(t[k])
 				else: push_error("%s: DB has no table called %s" % [p.id, k])
+
+## What people pay for something, which can be less than what they ask for it. Nobody gives more for a made thing than its
+## materials cost, half as much again, and a wage that grows with the skill it took.
+var worths: Dictionary = {}
+func worth(id: String) -> int: return worths.get(id, int(items[id].value))
+
+func _price() -> void:
+	worths.clear()
+	# A few passes, because some things are made of made things.
+	for k in 4:
+		for r in recipes:
+			var pay := 60.0 + 0.04 * int(r.ticks) * int(r.level) * int(r.level)
+			for i: String in r["in"]: pay += worth(i) * int(r["in"][i]) * 1.5
+			var each := maxi(1, int(pay / int(r.qty)))
+			if each < worth(r.out): worths[r.out] = each
 
 func icon(id: String) -> Texture2D:
 	if not icons.has(id): icons[id] = load("res://assets/icons/%s.png" % id)

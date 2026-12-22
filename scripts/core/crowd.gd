@@ -804,7 +804,7 @@ static func offer(a: Adventurer) -> Dictionary:
 	var needs: Array = {"fighter": ["bread", "trout", "lobster"], "archer": ["feather", "normal_logs", "iron_arrow"], "mage": ["rune_essence", "mind_rune", "chaos_rune"], "gatherer": ["bread", "shrimp", "rope"], "maker": ["iron_ore", "coal", "oak_logs", "raw_trout"]}[m.kind]
 	for id: String in needs:
 		var n := mini(Game.count(id), mini(28 if not DB.stackable(id) else 100, int(m.coins) / maxi(1, Exchange.guide_price(id))))
-		if n > 0: return {"buy": true, "id": id, "n": n, "price": maxi(1, ceili(Exchange.guide_price(id) * 1.06))}
+		if n > 0: return {"buy": true, "id": id, "n": n, "price": maxi(1, ceili(Exchange.sell_price(id) * 1.06))}
 	if g.id != "" and int(g.n) >= 3: return {"buy": false, "id": g.id, "n": mini(28, int(g.n)), "price": maxi(1, int(Exchange.guide_price(g.id) * 0.94))}
 	return {}
 

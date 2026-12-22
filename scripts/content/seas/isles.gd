@@ -187,7 +187,7 @@ static func fence() -> int:
 	for id: String in FENCE:
 		var n := Game.count(id)
 		if n == 0: continue
-		sum += int(int(DB.items[id].value) * fence_rate()) * n
+		sum += int(DB.worth(id) * fence_rate()) * n
 		Game.remove_item(id, n)
 		Game.note("sell", id, n)
 	if sum > 0: Game.give("coins", sum); Sfx.play("coins")
