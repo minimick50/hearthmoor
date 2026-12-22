@@ -172,13 +172,16 @@ func piece(box: Rect2i, zone := 0) -> ArrayMesh:
 	return m
 
 ## Two small pictures for the water shader: how much land there is close to each point, and further round it.
-func shore() -> Array[ImageTexture]:
+## The same for the caves, which are on the southern half of the map.
+func shore(caves := false) -> Array[ImageTexture]:
 	var bytes := PackedByteArray()
-	bytes.resize(MapData.W * MapData.SURFACE_H)
-	for i in bytes.size(): bytes[i] = 0 if map.ground[i] == T.WATER or map.ground[i] == T.DOCK else 255
-	var im := Image.create_from_data(MapData.W, MapData.SURFACE_H, false, Image.FORMAT_L8, bytes)
+	var tall := MapData.H - MapData.SURFACE_H if caves else MapData.SURFACE_H
+	var from := MapData.W * MapData.SURFACE_H if caves else 0
+	bytes.resize(MapData.W * tall)
+	for i in bytes.size(): bytes[i] = 0 if map.ground[from + i] == T.WATER or map.ground[from + i] == T.DOCK else 255
+	var im := Image.create_from_data(MapData.W, tall, false, Image.FORMAT_L8, bytes)
 	var wide: Image = im.duplicate()
-	wide.resize(MapData.W / 4, MapData.SURFACE_H / 4, Image.INTERPOLATE_BILINEAR)
-	wide.resize(MapData.W, MapData.SURFACE_H, Image.INTERPOLATE_CUBIC)
-	im.resize(MapData.W * 2, MapData.SURFACE_H * 2, Image.INTERPOLATE_CUBIC)
+	wide.resize(MapData.W / 4, tall / 4, Image.INTERPOLATE_BILINEAR)
+	wide.resize(MapData.W, tall, Image.INTERPOLATE_CUBIC)
+	im.resize(MapData.W * 2, tall * 2, Image.INTERPOLATE_CUBIC)
 	return [ImageTexture.create_from_image(im), ImageTexture.create_from_image(wide)]

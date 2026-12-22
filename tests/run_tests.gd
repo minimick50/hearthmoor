@@ -198,6 +198,12 @@ func touch(e: Entity, seen: Dictionary) -> Variant:
 	return null
 
 func test_reach() -> void:
+	for q: Dictionary in w.map.zones:
+		if q.kind != "up": continue
+		var c: Vector2i = q.rect.get_center()
+		var b: Vector2i = q.base.get_center()
+		var up: float = w.map.world_pos(c.x + 0.5, c.y + 0.5).y - w.map.height(b.x + 0.5, b.y + 0.5)
+		check(up > 2.0 and up < 14.0, "upstairs at %s is %.1f above the ground floor" % [b, up])
 	# Wherever a ship, a spell, a ladder or a door puts somebody down, there is room to stand and to step away.
 	var down: Array = []
 	for n: String in DB.TRAVEL: for i: String in DB.TRAVEL[n].stops: down.append([n + " " + i, DB.TRAVEL[n].stops[i].at])

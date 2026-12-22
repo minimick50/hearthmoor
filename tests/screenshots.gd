@@ -38,6 +38,43 @@ func run() -> void:
 	if "cost" in only: await cost(); get_tree().quit(); return
 	Game.world.npcs.map(func(n): n.def = n.def)
 	say_all()
+	# TOUR="0,4" takes every fourth named place on the map, starting with the first.
+	# DIP="0,4" does the same for every cave and upper floor.
+	if "dip" in only:
+		var part := OS.get_environment("DIP").split(",")
+		var k := 0
+		for z: Dictionary in Game.world.map.zones:
+			k += 1
+			if k % int(part[1]) != int(part[0]): continue
+			var c: Vector2i = z.rect.get_center()
+			for r in 20:
+				var ok := false
+				for y in range(-r, r + 1): for x in range(-r, r + 1): if not ok and maxi(absi(x), absi(y)) == r and not Game.world.is_blocked(z.rect.get_center() + Vector2i(x, y)): c = z.rect.get_center() + Vector2i(x, y); ok = true
+				if ok: break
+			go(c.x, c.y, (k * 40) % 360, 46, 20)
+			Game.hp = 9999
+			await snap("z%02d_%s" % [k, String(z.name).to_lower().replace(" ", "_").replace("'", "")], 2.0)
+		get_tree().quit()
+		return
+	if "tour" in only:
+		var part := OS.get_environment("TOUR").split(",")
+		var seen: Array = []
+		for l: Array in Game.world.map.labels:
+			var at := Vector2i(int(l[1]), int(l[2]))
+			if seen.any(func(q: Vector2i) -> bool: return q.distance_to(at) < 14.0): continue
+			seen.append(at)
+			if part.size() > 2 and not str(seen.size()) in part.slice(2): continue
+			if seen.size() % int(part[1]) != int(part[0]): continue
+			var best := at
+			for r in 12:
+				var ok := false
+				for z in range(-r, r + 1): for x in range(-r, r + 1): if not ok and maxi(absi(x), absi(z)) == r and not Game.world.is_blocked(at + Vector2i(x, z)): best = at + Vector2i(x, z); ok = true
+				if ok: break
+			go(best.x, best.y, (seen.size() * 40) % 360, 34, 21)
+			Game.hp = Game.max_hp()
+			await snap("t%02d_%s" % [seen.size(), String(l[0]).to_lower().replace(" ", "_").replace("'", "")], float(OS.get_environment("WAIT")) if OS.has_environment("WAIT") else 1.6)
+		get_tree().quit()
+		return
 	if want("town"): go(63, 65); await snap("town", 1.0)
 	if want("bank"): go(55, 56, -90, 40, 12); await snap("bank_ext"); go(50, 55, -90, 55, 9); await snap("bank_int")
 	if want("bankui"):

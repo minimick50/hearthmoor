@@ -4,6 +4,8 @@ render_mode unshaded, cull_disabled;
 uniform sampler2D shore : filter_linear, repeat_disable;
 uniform sampler2D shore_wide : filter_linear, repeat_disable;
 uniform vec2 map_size = vec2(256.0, 128.0);
+uniform vec2 origin = vec2(0.0);    // where the two pictures start on the map
+uniform float bright = 1.0;
 uniform vec3 deep = vec3(0.110, 0.255, 0.385);
 uniform vec3 shallow = vec3(0.255, 0.500, 0.520);
 uniform vec3 foam = vec3(0.84, 0.92, 0.93);
@@ -23,15 +25,17 @@ float ripple(vec2 p, float t) {
 }
 
 void fragment() {
-	vec2 w = world_pos.xz;
+	vec2 w = world_pos.xz - origin;
 	vec2 s = vec2(texture(shore, w / map_size).r, texture(shore_wide, w / map_size).r);
-	if (w.x < 0.0 || w.y < 0.0 || w.x > map_size.x || w.y > map_size.y) s = vec2(0.0);
+	// Past the edge of the map there is only sea. It gets deep slowly, so that nobody can see where the map stops.
+	float past = length(max(max(-w, w - map_size), vec2(0.0)));
+	s *= vec2(1.0 - smoothstep(0.0, 1.5, past), 1.0 - smoothstep(0.0, 16.0, past));
 	float near = 1.0 - clamp(length(world_pos - CAMERA_POSITION_WORLD) / 55.0, 0.0, 1.0);
 	float depth = smoothstep(0.02, 0.55, s.y);
 	float swell = sin(w.x * 0.33 + TIME * 0.6 + sin(w.y * 0.22) * 1.6) * 0.5 + sin(w.y * 0.42 - TIME * 0.45 + sin(w.x * 0.3)) * 0.5;
 	vec3 c = mix(deep, shallow, depth) * (1.0 + 0.07 * swell);
 	float r = ripple(vec2(w.x * 0.9, w.y * 1.35), TIME);
-	c += vec3(0.13, 0.16, 0.16) * smoothstep(0.86, 0.98, r) * near * (0.45 + 0.55 * depth);
+	c += vec3(0.13, 0.16, 0.16) * bright * smoothstep(0.86, 0.98, r) * near * (0.45 + 0.55 * depth);
 	c -= vec3(0.03, 0.03, 0.02) * smoothstep(0.35, 0.0, r) * near;
 	// foam: a ragged band at the waterline and a thinner one behind it, breathing in and out
 	float rag = (noise(w * 2.6 + TIME * 0.15) - 0.5) * 0.22 + (noise(w * 6.0) - 0.5) * 0.10;

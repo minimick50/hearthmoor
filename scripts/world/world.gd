@@ -149,7 +149,7 @@ func _water() -> void:
 	surface.add_child(water)
 
 # ---------------------------------------------------------------- drawing chunks
-## Water under the ground: still, dark and a little green. It is only drawn where a cave has some.
+## Water under the ground: dark and a little green. It is only drawn where a cave has some, and a little way under its banks.
 func _pools() -> void:
 	if DisplayServer.get_name() == "headless": return
 	var st := SurfaceTool.new()
@@ -158,13 +158,29 @@ func _pools() -> void:
 	for q in map.zones:
 		if q.kind != "cave": continue
 		for z in range(q.rect.position.y, q.rect.end.y): for x in range(q.rect.position.x, q.rect.end.x):
-			if map.ground[map.idx(x, z)] != MapData.T.WATER: continue
+			var t := map.ground[map.idx(x, z)]
+			if t != MapData.T.WATER:
+				if t == MapData.T.VOID or t in MapData.HARD: continue
+				var wet := false
+				for j in range(-2, 3): for i in range(-2, 3): if q.rect.has_point(Vector2i(x + i, z + j)) and map.ground[map.idx(x + i, z + j)] == MapData.T.WATER: wet = true
+				if not wet: continue
 			any = true
 			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]: st.add_vertex(Vector3(x + c[0], -0.22, z + c[1]))
 	if not any: return
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = Models.see_through(Color("#1c4a4c"), 0.82)
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://scripts/world/water.gdshader")
+	var land := ground.shore(true)
+	sm.set_shader_parameter("shore", land[0])
+	sm.set_shader_parameter("shore_wide", land[1])
+	sm.set_shader_parameter("map_size", Vector2(MapData.W, MapData.H - MapData.SURFACE_H))
+	sm.set_shader_parameter("origin", Vector2(0, MapData.SURFACE_H))
+	sm.set_shader_parameter("deep", Vector3(0.045, 0.155, 0.175))
+	sm.set_shader_parameter("shallow", Vector3(0.095, 0.270, 0.275))
+	sm.set_shader_parameter("foam", Vector3(0.30, 0.47, 0.47))
+	sm.set_shader_parameter("bright", 0.45)
+	mi.material_override = sm
 	depths.add_child(mi)
 
 func _layer(z: int) -> Node3D: return depths if z >= MapData.SURFACE_H else surface
@@ -196,7 +212,8 @@ func stream(now := false) -> void:
 			# Upper floors go when their building goes.
 			if _live.has(key) and not key in _wanted and not _is_floor(key): _drop_chunk(key)
 	if DisplayServer.get_name() == "headless": return
-	var end := Time.get_ticks_usec() + (150000 if now else 3500)
+	var began := Time.get_ticks_usec()
+	var end := began + (150000 if now else 3500)
 	while true:
 		# Finish what has been started before starting another chunk.
 		if not _todo.is_empty():
@@ -204,8 +221,13 @@ func stream(now := false) -> void:
 			if is_instance_valid(job[0]) and not job[0].is_queued_for_deletion(): job[1].call()
 		else:
 			var next := -1
-			for key in _wanted: if not _live.has(key): next = key; break
+			var place := 0
+			for key in _wanted:
+				if not _live.has(key): next = key; break
+				place += 1
 			if next < 0: return
+			# Ground close by is wanted at once. The rest can come when there is time.
+			if place < 25: end = maxi(end, began + 12000)
 			_show_chunk(next)
 		if Time.get_ticks_usec() > end: return
 

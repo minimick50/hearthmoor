@@ -749,12 +749,29 @@ func _heights() -> void:
 			all += k
 			if inside(x + i, z + j) and not ground[(z + j) * W + x + i] in [T.WATER, T.DOCK]: land += k
 		if land < all: heights[z * vw + x] = lerpf(-0.95, maxf(heights[z * vw + x], 0.0), smoothstep(0.18, 0.80, land / all))
+	# Pools in caves have the same soft banks, except where somebody has laid a floor right up to the water.
+	var soft := {}
+	for z in range(SURFACE_H + 2, H - 2): for x in range(2, W - 2):
+		if ground[z * W + x] != T.WATER and ground[z * W + x - 1] != T.WATER and ground[(z - 1) * W + x] != T.WATER and ground[(z - 1) * W + x - 1] != T.WATER and ground[(z + 1) * W + x] != T.WATER and ground[(z - 2) * W + x] != T.WATER and ground[z * W + x + 1] != T.WATER and ground[z * W + x - 2] != T.WATER: continue
+		var land := 0.0
+		var all := 0.0
+		var laid := false
+		for j in range(-2, 2): for i in range(-2, 2):
+			var t := ground[(z + j) * W + x + i]
+			if t == T.VOID: continue
+			if t in HARD or t == T.DOCK: laid = true
+			var k := 1.0 if i in [-1, 0] and j in [-1, 0] else 0.45
+			all += k
+			if t != T.WATER: land += k
+		if laid or land >= all: continue
+		soft[z * vw + x] = true
+		heights[z * vw + x] = lerpf(-0.95, maxf(heights[z * vw + x], 0.0), smoothstep(0.18, 0.80, land / maxf(all, 0.1)))
 	for z in H: for x in W:
 		var t := ground[z * W + x]
 		if t == T.LAVA:
 			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.18
 		elif z >= SURFACE_H and t == T.WATER:
-			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.75
+			for c: Array in corners: if not soft.has((z + c[1]) * vw + x + c[0]): heights[(z + c[1]) * vw + x + c[0]] = -0.75
 	# Raise the bank where a bridge or dock meets the land.
 	for z in H: for x in W:
 		if g(x, z) == T.DOCK:
@@ -825,6 +842,11 @@ func _rise() -> PackedFloat32Array:
 
 # ---------------------------------------------------------------- finishing touches worked out once
 func _finish() -> void:
+	# Upper floors go up with the hill that their house stands on.
+	for q in zones:
+		if q.kind != "up": continue
+		var up := height(q.base.get_center().x + 0.5, q.base.get_center().y + 0.5)
+		if up > 0.5: q.off.y += up
 	for o in objects:
 		var f := WorldObject.footprint(o)
 		if f[1]: continue
