@@ -260,7 +260,7 @@ static func _floe(m: MapData, p: Plot) -> void:
 	p.blob(290, 8, 7, 4, T.ROCKY, 0.2, T.SNOW); p.blob(261, 45, 5, 3, T.ROCKY, 0.2, T.SNOW)
 	p.hill(265, 31, 7, 9, 1.4); p.hill(280, 8, 8, 6, 1.2)
 	m.put("mammoth_ice", 259.5, 23.5, -60, 1.1); m.block(256, 20, 7, 7)
-	near(m, "ice_exit", 257, 31)
+	near(m, "ice_exit", 257, 31, 0, {"to": Caves.at(m, "Under the Ice", 41, 9)})
 	near(m, "campfire", 262, 37)
 	water_spot(m, "fish_sturgeon", 265, 11)
 	m.npc("tove", 260, 36, 1)

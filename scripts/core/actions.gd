@@ -135,7 +135,7 @@ static func mine(o: WorldObject) -> void:
 			if ore == "": ore = "uncut_" + String(["sapphire", "sapphire", "sapphire", "emerald", "emerald", "ruby", "diamond"].pick_random())
 			Game.gather(ore)
 			Game.say("Some %s comes loose." % DB.item_name(ore).to_lower())
-			Game.add_xp("mining", r.xp)
+			Game.add_xp("mining", float(r.xp) * (1.0 + maxi(0, Game.lvl("mining") - 40) * float(r.get("grows", 0.0))))
 			Game.event("mine")
 			Game.note("mine", ore)
 			if randf() < 0.004:
@@ -711,8 +711,8 @@ static func use_on(e: Entity, slot: int) -> void:
 		if o.id == "compost_bin": compost(); return
 		if o.id == "altar" and DB.BONES.has(id): Game.say("Father Aldous would rather you buried those."); return
 		if o.id == "rune_altar": runecraft(o); return
-		if o.def.stump != "" and id.ends_with("_axe"): chop(o); return
-		if o.id.begins_with("rock_") and id.ends_with("_pickaxe"): mine(o); return
+		if o.def.stump != "" and id.ends_with("_axe") and DB.TREES.has(o.def.get("as", "")): chop(o); return
+		if o.id.begins_with("rock_") and id.ends_with("_pickaxe") and DB.ROCKS.has(o.id.substr(5)): mine(o); return
 		if o.id.begins_with("fish_"):
 			for f: String in DB.FISHING: if f in o.options() and id in [DB.FISHING[f].tool, DB.FISHING[f].bait]: fish(o, f); return
 		if o.id in ["bank_booth", "bank_chest"]: Game.hud.open_bank(); return

@@ -286,7 +286,7 @@ func end_talk(c: Talk) -> void: if cur_talk == c: close_over()
 func choose(head: String, options: Array, cb: Callable) -> void:
 	close_windows()
 	if auto_choose >= 0:
-		cb.call(mini(auto_choose, options.size() - 1))
+		cb.call(randi() % options.size() if auto_choose == 100 else mini(auto_choose, options.size() - 1))
 		return
 	var c := Talk.new()
 	cur_talk = c

@@ -1605,3 +1605,79 @@ func _crowd_player() -> void:
 	check(then_xp > was + 10000.0 and Game.folk.all(func(m: Dictionary) -> bool: return m.gear.values().all(func(g: String) -> bool: return Crowd._can_wear(m, g))), "people get on with things while the game is closed")
 	check(JSON.stringify(Crowd.pack()).length() < 26000, "saving them stays small: %d bytes" % JSON.stringify(Crowd.pack()).length())
 	Game.hud.auto_talk = Callable()
+
+## Somebody who clicks on anything. FUZZ="seed,lives" changes who, and for how long.
+func test_fuzz() -> void:
+	var env := OS.get_environment("FUZZ").split(",") if OS.has_environment("FUZZ") else PackedStringArray(["1", "2"])
+	seed(int(env[0]))
+	Game.hud.auto_talk = func(opts: Array) -> int: return randi() % opts.size()
+	var ids: Array = DB.items.keys()
+	var clicks := 0
+	for life in int(env[1]):
+		fresh([1, 15, 40, 70, 99].pick_random())
+		for q: String in DB.QUESTS: if randf() < 0.3: Game.quests[q] = 100
+		elif randf() < 0.2: Game.quests[q] = DB.QUESTS[q].stages.keys().pick_random()
+		Game.give("coins", [10, 5000, 5000000].pick_random())
+		w.refresh_conditions()
+		var all: Array = w.objects.duplicate() + w.npcs.duplicate()
+		var did := ""
+		for step in 260:
+			clicks += 1
+			Game.hud.auto_choose = 100
+			if Game.hp < Game.max_hp() / 2: Game.hp = Game.max_hp()
+			if step % 12 == 0:
+				var i: String = ids.pick_random()
+				if Game.free_slots() < 4: Game.inv[randi() % Game.INV_SIZE] = null
+				Game.add_item(i, 1 if not DB.stackable(i) else randi_range(1, 60))
+			var roll := randf()
+			if roll < 0.7:
+				var e = all.pick_random()
+				if not is_instance_valid(e) or e.is_queued_for_deletion() or (e is Npc and (e.dead or not e.present())): continue
+				var o: Array = e.options()
+				if o.is_empty(): continue
+				var opt: String = o.pick_random()
+				did = "%s %s at %s" % [opt, e.id, e.tile]
+				near(e)
+				if randf() < 0.3:
+					var full: Array = range(Game.INV_SIZE).filter(func(i: int) -> bool: return Game.inv[i] != null)
+					if not full.is_empty(): var s: int = full.pick_random(); did = "use %s on %s at %s" % [Game.inv[s].id, e.id, e.tile]; Actions.use_on(e, s)
+				else: p.interact(e, opt)
+			elif roll < 0.9:
+				var full: Array = range(Game.INV_SIZE).filter(func(i: int) -> bool: return Game.inv[i] != null)
+				if full.is_empty(): continue
+				var s: int = full.pick_random()
+				var o: Array = Actions.item_options(Game.inv[s].id)
+				var opt: String = o.pick_random()
+				did = "%s %s" % [opt, Game.inv[s].id]
+				if opt == "Use" and full.size() > 1: var z: int = full.pick_random(); did += " with " + String(Game.inv[z].id); Actions.use_items(s, z)
+				else: Actions.item_action(s, opt)
+			else:
+				var sp: Dictionary = DB.SPELLS.pick_random()
+				did = "wait"
+				if sp.type == "teleport": did = "cast " + String(sp.id); Actions.cast_self(sp.id)
+			if OS.has_environment("LOUD"): print("DID ", did)
+			ticks(randi_range(1, 7))
+			for i in 3: await get_tree().process_frame
+			# Press a button in whatever window that opened.
+			for k in 2:
+				var bs: Array = Game.hud.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and not b.disabled and not b.text in ["Quit", "New game", "Save and quit"])
+				if not bs.is_empty() and randf() < 0.5: var b: Button = bs.pick_random(); did += ", press \"%s\"" % b.text; b.pressed.emit()
+				ticks(1)
+			if randf() < 0.5: Game.hud.close_windows()
+			for i in Game.INV_SIZE: if Game.inv[i] != null and (int(Game.inv[i].qty) <= 0 or not DB.items.has(Game.inv[i].id)): check(false, "seed %s: a bad stack in the bag after %s: %s" % [env[0], did, Game.inv[i]]); Game.inv[i] = null
+			if Game.hp > Game.max_hp() + 40 or Game.count("coins") < 0: check(false, "seed %s: hp %d of %d, coins %d after %s" % [env[0], Game.hp, Game.max_hp(), Game.count("coins"), did]); Game.hp = Game.max_hp()
+			if not Game.aboard and not p.dying and w.is_blocked(p.tile):
+				ticks(12)
+				if not Game.aboard and not p.dying and w.is_blocked(p.tile): check(false, "seed %s: inside something at %s after %s" % [env[0], p.tile, did]); p.teleport(Vector2i(63, 65))
+			if p.busy > 100: check(false, "seed %s: busy for %d after %s" % [env[0], p.busy, did]); p.busy = 0
+			if Game.aboard and randf() < 0.3: w.boat.moor()
+		ticks(20)
+		# What is saved comes back the same.
+		var one: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
+		Game.from_dict(one.duplicate(true))
+		var two: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
+		for q: String in one: if not (q == "hp" and int(one.hp) < 1) and not q in ["time", "clock", "folk", "tile", "remains", "offers", "house", "found"]: check(JSON.stringify(one[q]) == JSON.stringify(two.get(q)), "seed %s: %s comes back from a save the same" % [env[0], q])
+	Game.hud.auto_talk = Callable()
+	Game.hud.auto_choose = -1
+	fresh()
+	check(clicks > 100, "%d clicks" % clicks)

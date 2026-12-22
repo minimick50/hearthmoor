@@ -170,7 +170,10 @@ func act(o: WorldObject, opt: String) -> bool:
 	elif o.id == "dl_chest": _open(o)
 	elif o.id == "dl_cache": _cache()
 	elif o.id == "dl_wick": Bosses.snuff(o)
-	else: return Tricks.act(o, opt)
+	else:
+		# Somebody who has only just arrived: the room has to be laid out first.
+		_arrive()
+		return Tricks.act(o, opt)
 	return true
 
 func enter(lv: int) -> void:

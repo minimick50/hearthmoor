@@ -231,7 +231,7 @@ static func act(o: WorldObject, opt: String) -> bool:
 		"dl_grave": _grave(k, opt)
 		"dl_scales": _coins(opt)
 		"dl_hymn":
-			for i: int in s.tune.size(): Game.world.later(1 + i * 2, func() -> void: _note(s.tune[i]))
+			for i: int in s.tune.size(): Game.world.later(1 + i * 2, func() -> void: if s.has("tune"): _note(s.tune[i]))
 			s.rung = []
 			Game.say("The board hums to itself: %s." % ", ".join(s.tune.map(func(n: int) -> String: return NOTES[n])))
 		"dl_bell":

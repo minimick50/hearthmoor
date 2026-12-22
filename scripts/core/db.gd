@@ -349,6 +349,8 @@ func worth(id: String) -> int: return worths.get(id, int(items[id].value))
 
 func _price() -> void:
 	worths.clear()
+	# Runes are made by the bagful, so what they fetch goes by the level of the altar.
+	for r: String in ALTARS: if items.has(r + "_rune"): worths[r + "_rune"] = mini(int(items[r + "_rune"].value), 4 + int(int(ALTARS[r][0]) * int(ALTARS[r][0]) * 0.008))
 	# A few passes, because some things are made of made things.
 	for k in 4:
 		for r in recipes:

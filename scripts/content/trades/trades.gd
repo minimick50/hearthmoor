@@ -14,7 +14,7 @@ func _init() -> void: id = "trades"
 func tables() -> Dictionary: return {
 	"NPCS": R.NPCS, "LOOKS": R.LOOKS, "OBJECTS": R.OBJECTS, "DIARIES": {"trades": R.DIARY},
 	"TRACKS": {"trades": ["Thursday, They Said", "The Trades Cellar."]},
-	"ROCKS": {"paydirt": {"level": 25, "xp": 29.0, "ore": "paydirt", "hard": 2.2, "respawn": 0}},
+	"ROCKS": {"paydirt": {"level": 25, "xp": 29.0, "ore": "paydirt", "hard": 2.2, "respawn": 0, "grows": 0.022}},
 	"BONES": {"tr_old_bones": 34.0},
 	"POTIONS": {"angler": ["fishing", "cooking"], "sneaking": ["thieving", "agility"], "workshop": ["smithing", "crafting", "fletching", "construction"], "greater_battle": ["attack", "strength", "defence", "ranged"], "greater_prayer": [], "greater_energy": []},
 	"SPELLS": [{"id": "loafcraft", "name": "Loafcraft", "level": 15, "runes": {"nature_rune": 1, "earth_rune": 2, "water_rune": 2}, "xp": 25.0, "type": "item", "col": "#d8a860", "desc": "Turns all the bones in your bag into bread."},
