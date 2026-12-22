@@ -272,7 +272,9 @@ func test_skills() -> void:
 		fresh()
 		Game.add_item(d.tool)
 		if d.bait != "": Game.add_item(d.bait, 100)
-		var ob := obj({"Net": "fish_net", "Bait": "fish_net", "Lure": "fish_river", "Cage": "fish_deep", "Harpoon": "fish_deep"}[f])
+		var ob: WorldObject = null
+		for q in w.objects: if q.id.begins_with("fish_") and f in q.def.options: ob = q; break
+		check(ob != null, "there is somewhere to use " + f)
 		gather(ob, f, d["catch"][0][0], "fishing")
 	# Level and tool checks.
 	fresh(1)
@@ -365,6 +367,7 @@ func test_make() -> void:
 	seed(5)
 	for r in DB.recipes:
 		fresh()
+		if r.has("quest"): Game.quests[r.quest] = 100
 		var at: WorldObject = null
 		if r.station != "":
 			at = obj("range" if r.station == "cook" else r.station)
