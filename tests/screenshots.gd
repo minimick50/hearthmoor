@@ -128,8 +128,15 @@ func run() -> void:
 		b.halt(); b.at = Vector2(240, 14); b.tile = Vector2i(240, 14); await snap("frozen", 1.5)
 	if want("islands"):
 		for q: Array in [["gull", 145, 105, 40, 35, 20], ["gull2", 134, 104, -90, 30, 18], ["coconut", 192, 109, 30, 38, 18], ["frost", 221, 42, 0, 38, 20], ["frost2", 213, 34, 30, 42, 14], ["cinder", 164, 32, 0, 38, 20], ["cinder2", 156, 31, 40, 42, 13]]: go(q[1], q[2], q[3], q[4], q[5]); await snap("isle_" + q[0], 0.7)
+	if want("vale"):
+		go(80, 93, 0, 34, 13); await snap("reeve", 1.0)
+		go(62, 96, 0, 38, 11); await snap("churn", 0.8)
+		Game.quests.cake = 2; Game.give("reeve_cake")
+		go(82, 91, 0, 34, 9)
+		Packs.all[0]._knock(); Game.hud.advance(0); await snap("knock1", 0.6); Game.hud.advance(0); await snap("knock2", 1.0)
+		Game.hud.close_windows()
 	if want("tallow"):
-		var pk: Pack = Packs.all[0]
+		var pk: Pack = Packs.all.filter(func(q: Pack) -> bool: return q.id == "tallowgate")[0]
 		for k in Game.xp: Game.xp[k] = float(DB.xp_for(70))
 		Game.hp = 70
 		Game.quests.cake = 100; Game.quests.ledger = 100; Game.quests.low_road = 2; Game.quests_changed.emit()

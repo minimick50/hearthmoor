@@ -53,7 +53,6 @@ func run(id: String, opt: String) -> void:
 		return
 	match id:
 		"guide": await guide()
-		"baker": await baker()
 		"trader": await trader()
 		"priest": await priest()
 		"wizard": await wizard()
@@ -184,29 +183,6 @@ func guide() -> void:
 			3:
 				await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")
 			_: return
-
-func baker() -> void:
-	match int(Game.quests.cake):
-		0:
-			await npc("Oh, what a disaster! The Reeve orders one cake a year, always today, and never says why. And I've nothing to bake it with!")
-			if await ask(["What do you need? (Start quest)", "Sorry, I'm busy."]) == 0:
-				Quest.begin("cake")
-				await npc("An egg, a bucket of milk and a pot of flour. The farm to the south has everything.")
-				await npc("The dairy cow is in the sheep pen. The brown ones only give you a look. Odile sells buckets and pots.")
-				await npc("Pick some wheat, then grind it at the mill with an empty pot.")
-				await me("I'll be back soon.")
-		1:
-			await npc("Do you have the egg, milk and flour?")
-			if Game.has("egg") and Game.has("bucket_milk") and Game.has("flour"):
-				await me("I have all of them right here.")
-				if Quest.at("cake", 1) and take([["egg", 1], ["bucket_milk", 1], ["flour", 1]]):
-					Quest.finish("cake")
-					await npc("You've saved the day! Use my ranges whenever you like. They hardly ever burn anything, if you know where to stand.")
-			else:
-				var miss: Array = []
-				for i: String in ["egg", "bucket_milk", "flour"]: if not Game.has(i): miss.append(DB.item_name(i).to_lower())
-				await me("I still need: %s." % ", ".join(miss))
-		_: await npc("The Reeve ate the whole cake himself! My ranges are yours to use. You'll burn far less on them than anywhere else.")
 
 func trader() -> void:
 	match int(Game.quests.ledger):

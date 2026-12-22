@@ -550,7 +550,13 @@ def tide_bell(m): [m.box((x,0,1.05),(.12,.12,2.1),DWOOD) for x in(-.4,.4)]; m.bo
 def manhole(m): m.cyl((0,0,0),.48,.46,.07,"#6a6660",12,base=True); m.cyl((0,0,.07),.36,.36,.03,"#3a3c40",12,base=True); [m.box((-.18+i*.12,0,.105),(.05,.44,.02),"#55585c") for i in range(4)]
 def stall_fruit(m): P["stall_market"](m)
 def drawers(m): m.box((0,0,.75),(1.7,.5,1.5),DWOOD); [(m.box((-.6+.4*i,-.26,.25+.33*j),(.36,.04,.28),WOOD),m.ball((-.6+.4*i,-.3,.25+.33*j),.035,"#c9a23a")) for i in range(4) for j in range(4)]
-for _f in (lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
+def churn(m): m.lathe([(.26,0),(.30,.06),(.24,.5),(.19,.82),(.21,.86),(.14,.86)],WOOD,10); m.ring((0,0,.2),.275,.016,IRON,10,4); m.ring((0,0,.62),.225,.016,IRON,10,4); m.cyl((0,0,.8),.022,.022,.55,DWOOD,5,base=True); m.box((0,0,1.33),(.22,.04,.04),DWOOD)
+def beet_plant(m):
+    for x,y in ((-.24,-.2),(.22,-.05),(-.05,.26)):
+        m.ball((x,y,.05),.12,"#d8cdb4",(1,1,.8))
+        for i in range(5): a=i*1.26+x*9; m.box((x+.09*math.cos(a),y+.09*math.sin(a),.24),(.09,.02,.30),"#4f8a3a",(math.degrees(math.sin(a))*.4,-math.degrees(math.cos(a))*.4,math.degrees(a)))
+def shut_door(m): m.box((0,.42,.08),(1.1,.5,.16),STONE); m.box((0,.46,1.0),(.86,.08,1.85),"#33334a"); [m.box((x,.44,1.05),(.12,.12,2.0),DWOOD) for x in(-.5,.5)]; m.box((0,.44,2.05),(1.14,.12,.14),DWOOD); m.ball((.28,.40,1.0),.05,"#c9a23a"); [m.box((0,.41,z),(.8,.03,.06),IRON) for z in(.5,1.5)]
+for _f in (churn,beet_plant,shut_door,lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
 import nature, clutter; nature.install(P); clutter.install(P)
 ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
 def icons(names):

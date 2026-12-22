@@ -341,9 +341,13 @@ func save() -> void:
 	check(main.playing and Game.player_name == "Wanda" and Game.xp.woodcutting == xp and Game.count("bread") == bread, "Continue brings everything back")
 	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
 	await click(mid(slot_of("bread") if slot_of("bread") else main.hud.tab_buttons["inv"]))
-	var t: Vector2i = Game.player.tile + Vector2i(2, 1)
 	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
-	await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
+	# Somebody may be standing on the tile, and then a click would talk to them.
+	var t := Game.player.tile
+	for step: Vector2i in [Vector2i(2, 1), Vector2i(-2, 1), Vector2i(2, -1), Vector2i(-2, -1), Vector2i(0, 2)]:
+		t = Game.player.tile + step
+		var at: Vector2 = main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5))
+		if main.menu_for(at)[0].verb == "Walk here": await click(at); break
 	check(await until(func() -> bool: return Game.player.tile == t, 8.0), "walking still works after loading")
 	await key(KEY_F8)
 	await press_button("Save and quit to title")

@@ -493,8 +493,6 @@ func test_quests() -> void:
 	fresh(70)
 	await talk("priest", {})
 	check(Game.quests.king == 0, "final quest is locked at first")
-	await talk("baker", {"Start quest": 1})
-	check(Game.quests.cake == 1, "cake quest starts")
 	for i in ["bucket", "pot"]: Game.add_item(i)
 	var dc := npc("dairy_cow"); near(dc); p.interact(dc, "Milk"); ticks(4)
 	check(Game.has("bucket_milk"), "milk the cow")
@@ -502,9 +500,7 @@ func test_quests() -> void:
 	check(Game.has("wheat"), "pick wheat")
 	var mill := obj("millstone"); near(mill); Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "flour")[0], 1, mill); ticks(6)
 	check(Game.has("flour"), "grind flour")
-	Game.add_item("egg")
-	await talk("baker", {})
-	check(Game.quests.cake == 100 and not Game.has("egg") and not Game.has("flour"), "cake quest finishes")
+	Game.quests.cake = 100
 	await talk("trader", {"Start quest": 1})
 	check(Game.quests.ledger == 1, "ledger quest starts")
 	Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
@@ -1031,11 +1027,10 @@ func test_fixes() -> void:
 		await leave_after("baker", cut, {"Start quest": 1})
 		var begun: bool = Quest.started("cake")
 		Game.quests.cake = 1
-		for i in ["egg", "bucket_milk", "flour"]: Game.inv.fill(null); 
 		Game.inv.fill(null)
-		for i in ["egg", "bucket_milk", "flour"]: Game.add_item(i)
+		for i in ["egg", "egg", "butter", "sugar"]: Game.add_item(i)
 		await leave_after("baker", cut, {})
-		check((Quest.done("cake") and Game.has("coins", 200)) or (Game.has("egg") and Game.has("flour") and Game.has("bucket_milk")), "leaving Marla after %d lines never eats the ingredients (quest had begun: %s)" % [cut, begun])
+		check((Quest.at("cake", 2) and Game.has("reeve_cake")) or (Game.count("egg") == 2 and Game.has("butter") and Game.has("sugar")), "leaving Marla after %d lines never eats the ingredients (quest had begun: %s)" % [cut, begun])
 	fresh(20)
 	await leave_after("shipwright", 3, {"I'd love a boat": 1})
 	check(Sailing.owned(), "walking off from Merrin still leaves you with a raft")

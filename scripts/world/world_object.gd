@@ -163,7 +163,7 @@ func deplete(ticks: int) -> void:
 	respawn = ticks
 	if def.stump != "": set_model(def.stump)
 	elif id.begins_with("rock_"): set_model("rock_empty")
-	elif id in ["wheat", "flax"]: visible = false
+	elif id in ["wheat", "flax", "beet"]: visible = false
 	elif id == "palm": set_model("palm_bare")
 
 func tick() -> void:

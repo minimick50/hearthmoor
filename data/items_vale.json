@@ -1,0 +1,61 @@
+{
+ "butter": {
+  "name": "Butter",
+  "examine": "It was milk until you lost your temper with it.",
+  "value": 18,
+  "model": "bar",
+  "col": "#f2dc7a",
+  "col2": "#6b4a2b"
+ },
+ "beet": {
+  "name": "Sugar beet",
+  "examine": "An ugly thing with a sweet heart.",
+  "value": 3,
+  "model": "round",
+  "col": "#e6dcc8",
+  "col2": "#6b4a2b"
+ },
+ "sugar": {
+  "name": "Sugar",
+  "examine": "White gold, if you ask a wasp.",
+  "value": 16,
+  "model": "seeds",
+  "col": "#ffffff",
+  "col2": "#6b4a2b"
+ },
+ "shortbread_dough": {
+  "name": "Shortbread dough",
+  "examine": "Raw, but tempting.",
+  "value": 38,
+  "model": "bread",
+  "col": "#efe0b0",
+  "col2": "#6b4a2b"
+ },
+ "shortbread": {
+  "name": "Shortbread",
+  "examine": "It is short because people keep eating it.",
+  "value": 60,
+  "model": "bread",
+  "col": "#e2b866",
+  "col2": "#6b4a2b",
+  "heal": 8
+ },
+ "reeve_cake": {
+  "name": "The Reeve's cake",
+  "examine": "Twenty-one candles. It is still warm.",
+  "value": 0,
+  "model": "cake",
+  "col": "#f2e2c0",
+  "col2": "#a83a5a",
+  "untradeable": true
+ },
+ "recipe_card": {
+  "name": "Recipe card",
+  "examine": "Somebody's gran wrote this, and pressed hard.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f0e4c4",
+  "col2": "#8a5a2a",
+  "untradeable": true
+ }
+}
