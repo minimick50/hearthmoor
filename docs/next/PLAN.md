@@ -19,13 +19,13 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [x] **First town and road.** The Low Road and Tallowgate: `scripts/content/tallowgate/`. Quests: The Low Road, The Night Shift, The Rat Ambassador, An Evening at Crumb's, A Stick with Notches. To repeat: lamp round, Crumb's shifts, the Pit, odd jobs. `guard` and `element` in combat. (22 December)
 - [ ] **Still to do in Tallowgate:** the rooftop course, endless waves in the Pit, special attacks, crossbows. Add the rest of `data/items_common.json` only when something in the game gives or uses the item.
 - [x] **The Vale.** `scripts/content/vale/`. Quests: A Cake for the Reeve (new), Duchess and the Shinies, The Goose Problem, A Door in a Field, Do Not Open the Cupboard, The One That Got Away. Systems: treasure hunts (easy and medium), nine Old Doors, cupboard short cuts, beehives, weights board, Gaffer Bly's lines, a message for rare drops. (22 December)
-- [ ] **Still to do in the Vale:** Good Bones (needs the house upstairs), Rhea's Last Contract, the inn, hard and elite treasure hunts. Final Demand and A Letter, Late come last, after every other region.
+- [ ] **Still to do in the Vale:** the inn. (Good Bones, Rhea's Last Contract, and hard and elite treasure hunts were done in 1.2.) Final Demand and A Letter, Late come last, after every other region.
 - [x] **Interface.** One world map with symbols, zoom and dragging; symbols on the minimap; typed amounts; bank tabs; quest journal with needs; area tasks for the Vale and Tallowgate (`DIARIES` in each pack); collection log (`COLLECTION`); item details; more settings; interface size. (22 December)
 - [ ] **Interface, later:** music, emotes and summary tabs, answering with keys 6 to 9, search on the map, more settings from feel.md 5.8.
 - [x] **Sound.** `tools/audio/`: six long pieces (town, farm, open country, Tallowgate, depths, sea), 60 reward tunes, footsteps on seven kinds of ground, animal and monster voices, fires you can hear. Music fades between places, is unlocked as you go, and has a list. Nobody has listened to it by ear yet. (22 December)
 - [ ] **Sound, later:** the other 30 pieces and about 250 effects listed in feel.md 8 and 9.
 - [x] **Sallowfen.** `scripts/content/fen/`. Quests: Mind the Gap, The Witch Is Not In, Old Maud (first new boss). Bellmetal, greater potions, eels, pike, bog oak, punts, area tasks, its own music. (22 December)
-- [ ] **Still to do in the Sallowfen:** Will and the Wisp (needs Smoke Without Fire in Greyoak), eelskin gear, pets.
+- [ ] **Still to do in the Sallowfen:** eelskin gear. (Will and the Wisp was done in 1.2.)
 - [x] **Kettle Hills** (`kettle`), **Glassmoor** (`glass`), and two new places: **the Long Dry** (`sands`) and **the Verge** (`jungle`). Also **the Far Water** (`ocean`). (22 December)
 - [x] **The Forfeit** and the end of the story (`finale`). (22 December)
 - [x] **Greyoak and the East Bank** (`north`). (22 December)

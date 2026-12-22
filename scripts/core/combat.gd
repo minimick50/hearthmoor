@@ -60,6 +60,9 @@ static func arm() -> void:
 	Game.special_on = not Game.special_on
 	Game.stats_changed.emit()
 
+## Captain Rhea's helm: better against whatever she has sent you after.
+static func hunting(n: Npc) -> float: return 1.15 if n.id == Game.slayer.npc and int(Game.slayer.left) > 0 and Game.equip.has("head") and Game.equip.head.id == "rhea_helm" else 1.0
+
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	if n.def.has("slayer") and Game.lvl("slayer") < int(n.def.slayer):
@@ -103,8 +106,9 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		Game.stats_changed.emit()
 	var dmg := 0
 	var weak := weak_to(n, spell)
-	var hit: bool = randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
-	var top := ceili(max_hit(kind, spell) * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)))
+	var after := hunting(n)
+	var hit: bool = randf() < hit_chance(attack_roll(kind) * after * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
+	var top := ceili(max_hit(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)))
 	if hit: dmg = randi_range(1 if top > 0 else 0, top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0
@@ -114,6 +118,8 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Sfx.play("magic", 0.7)
 			delay = 1 + n.dist(p.tile) / 4
 			Game.world.projectile(p, n, Color(DB.spell(spell).col), delay, true)
+			# Some spells hold on. Bosses shake it off in a moment.
+			if hit and DB.spell(spell).has("hold"): n.stun = maxi(n.stun, 1 if n.def.get("boss", false) else int(DB.spell(spell).hold))
 			Game.add_xp("magic", float(DB.spell(spell).xp))
 			Game.note("cast", spell)
 		"ranged":

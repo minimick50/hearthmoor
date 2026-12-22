@@ -1,0 +1,59 @@
+{
+ "rhea_helm": {
+  "name": "Rhea's helm",
+  "examine": "It has twenty years of looking the wrong way in it.",
+  "value": 60000,
+  "model": "helm",
+  "col": "#4a4a55",
+  "col2": "#7a1f1f",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 40,
+    "slayer": 35
+   },
+   "bonus": {
+    "def_melee": 27,
+    "def_ranged": 27,
+    "def_magic": 4,
+    "atk_melee": 2,
+    "atk_ranged": 2,
+    "atk_magic": 2,
+    "str": 1
+   }
+  }
+ },
+ "wisp_jar": {
+  "name": "Wisp in a jar",
+  "examine": "It is reading the label.",
+  "value": 340,
+  "model": "vial",
+  "col": "#8af0a0",
+  "col2": "#d8ffe0"
+ },
+ "lantern_staff": {
+  "name": "Lantern staff",
+  "examine": "Six of them live in it. They take turns.",
+  "value": 16000,
+  "model": "staff",
+  "col": "#4a3a2a",
+  "col2": "#8af0a0",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 60
+   },
+   "bonus": {
+    "atk_magic": 24,
+    "def_magic": 6,
+    "atk_melee": 5,
+    "str": 5,
+    "prayer": 2
+   }
+  },
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "fire_rune"
+ }
+}

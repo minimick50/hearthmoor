@@ -77,6 +77,8 @@ The quest tab lists 30 starter tasks that lead you through most of the skills.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
 - **Mastery.** Past 99, a skill goes on to 120, with more points on the way.
 - **Skill capes.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 99. It makes that skill's knack better while you wear it.
+- **Contracts.** The board by the bank asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
+- **Treasure hunts.** Scraps of paper lead from one end of the world to the other. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been.
 - **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
 
 ## Other adventurers
