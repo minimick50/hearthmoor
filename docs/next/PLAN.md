@@ -18,7 +18,8 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [ ] **Still to do in Tallowgate:** One Careful Owner (the heist) with the museum cases and night market, area tasks for the city (there is no window for area tasks yet), the rooftop course, endless waves in the Pit, special attacks, crossbows. Add the rest of `data/items_common.json` only when something in the game gives or uses the item.
 - [x] **The Vale.** `scripts/content/vale/`. Quests: A Cake for the Reeve (new), Duchess and the Shinies, The Goose Problem, A Door in a Field, Do Not Open the Cupboard, The One That Got Away. Systems: treasure hunts (easy and medium), nine Old Doors, cupboard short cuts, beehives, weights board, Gaffer Bly's lines, a message for rare drops. (22 December)
 - [ ] **Still to do in the Vale:** Good Bones (needs the house upstairs), Rhea's Last Contract, the inn, hard and elite treasure hunts. Final Demand and A Letter, Late come last, after every other region.
-- [ ] **Interface.** Map symbols, zoom, typed amounts, bank tabs, quest journal, area tasks, collection log, settings, talking heads.
+- [x] **Interface.** One world map with symbols, zoom and dragging; symbols on the minimap; typed amounts; bank tabs; quest journal with needs; area tasks for the Vale and Tallowgate (`DIARIES` in each pack); collection log (`COLLECTION`); item details; more settings; interface size. (22 December)
+- [ ] **Interface, later:** music, emotes and summary tabs, answering with keys 6 to 9, search on the map, more settings from feel.md 5.8.
 - [ ] **Sound.** Longer music, footsteps, animal voices, from `audio/` and feel.md.
 - [ ] **Sallowfen, Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss.
 - [ ] **Greyoak, East Bank, Ashfields, Four Seas** quests and bosses.

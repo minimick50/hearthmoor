@@ -129,7 +129,7 @@ func tick() -> void:
 
 func _regen() -> void:
 	if _ran: return
-	Game.energy = minf(100.0, Game.energy + 0.25 + Game.lvl("agility") / 120.0)
+	Game.energy = minf(100.0, Game.energy + (0.25 + Game.lvl("agility") / 120.0) * (1.25 if Goals.claimed("vale", "easy") else 1.0))
 
 func _step() -> void:
 	var steps: Array[Vector2i] = []

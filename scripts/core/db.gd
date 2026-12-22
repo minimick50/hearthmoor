@@ -247,6 +247,33 @@ var DROP_TABLES := {
 var TRAVEL := {}
 ## Area tasks. See Goals for the shape of a row.
 var DIARIES := {}
+## The collection log: {section: [items]}. Packs add sections and items. The rest is filled in from the other tables.
+var COLLECTION := {}
+var _collected: Dictionary = {}
+
+func collection() -> Dictionary:
+	if not _collected.is_empty(): return COLLECTION
+	var add := func(section: String, id: String) -> void:
+		if not items.has(id) or _collected.has(id): return
+		if not COLLECTION.has(section): COLLECTION[section] = []
+		if not id in COLLECTION[section]: COLLECTION[section].append(id)
+		_collected[id] = true
+	for s: String in COLLECTION: for id: String in COLLECTION[s]: _collected[id] = true
+	for n: String in NPCS: for d: Array in NPCS[n].get("rare", []): add.call("Rare drops", d[0])
+	for id: String in ["hollow_crown", "kingsblade", "champion_cape", "navigator_cape", "mystic_hat", "mystic_robe_top", "mystic_robe_bottom", "drake_scale", "lynx_cloak"]: add.call("Trophies", id)
+	for f: String in FISHING: for c: Array in FISHING[f]["catch"]: add.call("Fish", c[0])
+	for r: String in ROCKS: add.call("Ores and gems", ROCKS[r].ore)
+	for id: String in ["uncut_sapphire", "uncut_emerald", "uncut_ruby", "uncut_diamond"]: add.call("Ores and gems", id)
+	for l: String in LOGS: add.call("Logs", l)
+	for c: String in CROPS: add.call("Crops and herbs", CROPS[c].gives)
+	for p: String in Hunter.PREY: for l: Array in Hunter.PREY[p].loot: if not l[0] in ["bones", "feather", "raw_bird"]: add.call("Hunting", l[0])
+	for k: String in Sea.SALVAGE: add.call("The sea", k + "_salvage")
+	for a: String in ALTARS: add.call("Runes", a + "_rune")
+	return COLLECTION
+
+func is_collected(id: String) -> bool:
+	if _collected.is_empty(): collection()
+	return _collected.has(id)
 var SLAYER_TASKS := [["rat", 1, 1], ["chicken", 1, 1], ["cow", 1, 1], ["goblin", 1, 1], ["spider", 1, 10], ["rock_crab", 1, 10], ["sand_crab", 1, 12], ["goblin_brute", 1, 15], ["skeleton", 1, 20], ["wolf", 1, 20], ["crawler", 10, 15], ["bandit", 1, 30], ["ogre", 1, 35], ["shade", 20, 35], ["golem", 45, 60], ["drake", 1, 75]]
 
 func _ready() -> void:

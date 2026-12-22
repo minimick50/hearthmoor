@@ -102,7 +102,7 @@ static func _use(o: WorldObject) -> void:
 	Game.hud.pick("Where to? (%s)" % ("%d free today" % free if free > 0 else "60 coins"), to.map(func(d: Array) -> String: return d[1]) + ["Nowhere."], func(i: int) -> void: if i < to.size(): go(to[i][0]))
 
 static func go(id: String) -> bool:
-	if used() >= FREE and not Game.remove_item("coins", 60): Game.say("\"Sixty coins,\" says the Doorkeeper. \"It's a very nice hat.\""); return false
+	if used() >= FREE and not Goals.claimed("vale", "medium") and not Game.remove_item("coins", 60): Game.say("\"Sixty coins,\" says the Doorkeeper. \"It's a very nice hat.\""); return false
 	Game.flags["doors_used"] = used() + 1
 	Game.flags["doors_day"] = _today()
 	for o in Game.world.objects:

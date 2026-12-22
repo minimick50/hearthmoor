@@ -30,6 +30,10 @@ var running := true
 var inv: Array = []
 var equip: Dictionary = {}
 var bank: Array = []
+## The bank tab that is open. New kinds of item go there.
+var bank_tab := 0
+## Everything in the collection log that has been found: {item: true}.
+var found: Dictionary = {}
 var quests: Dictionary = {}
 var tasks: Dictionary = {}
 var slayer := {"npc": "", "left": 0, "points": 0, "streak": 0}
@@ -70,6 +74,8 @@ func _ready() -> void:
 	new_game()
 
 func new_game() -> void:
+	found = {}
+	bank_tab = 0
 	xp.clear(); boosts.clear(); bank.clear(); quests.clear(); tasks.clear(); patches.clear(); active_prayers.clear(); kills.clear(); shop_stock.clear()
 	for s: String in DB.SKILLS:
 		xp[s] = 0.0
@@ -188,6 +194,7 @@ func can_hold(id: String, n := 1) -> bool:
 ## Adds items and returns how many did not fit.
 func add_item(id: String, n := 1) -> int:
 	if n <= 0: return 0
+	find(id)
 	if DB.stackable(id):
 		for s in inv:
 			if s != null and s.id == id:
@@ -213,6 +220,15 @@ func give(id: String, n := 1) -> void:
 	if left <= 0: return
 	bank_add(id, left)
 	say("Your bag is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower().trim_prefix("the ")], Color("#7f0000"))
+
+## Writes an item in the collection log the first time the player gets one.
+func find(id: String) -> void:
+	if found.has(id) or not DB.is_collected(id): return
+	found[id] = true
+	if player == null or hud == null or hud.main == null or not hud.main.playing: return
+	say("New in your collection log: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
+	note("log", id)
+	hud.toast("Collection log", DB.item_name(id))
 
 ## True if the player has one anywhere: in the bag, worn or in the bank.
 func owns(id: String) -> bool:
@@ -303,9 +319,10 @@ func bank_index(id: String) -> int:
 	return -1
 
 func bank_add(id: String, n: int) -> void:
+	find(id)
 	var i := bank_index(id)
 	if i >= 0: bank[i].qty = int(bank[i].qty) + n
-	else: bank.append({"id": id, "qty": n})
+	else: bank.append({"id": id, "qty": n, "tab": bank_tab})
 	bank_changed.emit()
 
 func deposit(id: String, n: int) -> void:
@@ -331,7 +348,7 @@ func deposit_all() -> void:
 		if where.has(id): bank[where[id]].qty = int(bank[where[id]].qty) + int(inv[i].qty)
 		else:
 			where[id] = bank.size()
-			bank.append({"id": id, "qty": int(inv[i].qty)})
+			bank.append({"id": id, "qty": int(inv[i].qty), "tab": bank_tab})
 		inv[i] = null
 	inv_changed.emit()
 	bank_changed.emit()
@@ -393,7 +410,7 @@ func total_wealth() -> int:
 	return t + bank_worth()
 
 # ---------------------------------------------------------------- saving
-const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock"]
+const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found"]
 
 func to_dict() -> Dictionary:
 	var d := {"version": 1, "time": Time.get_unix_time_from_system()}
@@ -422,6 +439,8 @@ func from_dict(d: Dictionary) -> void:
 	var away := clampf(Time.get_unix_time_from_system() - float(d.get("time", 0)), 0.0, 86400.0 * 7)
 	clock += away
 	Exchange.catch_up(away)
+	# Older saves have no log. Everything the player owns counts.
+	for e in inv + bank + equip.values(): if e != null and DB.is_collected(e.id): found[e.id] = true
 	remains = d.get("remains", [])
 	if d.has("tile"): saved_tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
 

@@ -217,13 +217,20 @@ func spell_entries(s: Dictionary) -> Array:
 	return e
 
 # ---------------------------------------------------------------- quests and tasks
+## Which list the journal shows: "quests", "tasks" or "log".
+var journal := "quests"
+
 func refresh_quests() -> void:
 	var c: Control = tabs["quests"]
 	if not c.visible: return
 	Ui.clear(c)
-	Ui.label(c, "Quest points: %d" % Game.quest_points(), Vector2(0, 6), Ui.ORANGE, 20, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	var v := Ui.scroll(c, Rect2(8, 32, 222, 290))
-	v.add_theme_constant_override("separation", 1)
+	for i in 3:
+		var id: String = ["quests", "tasks", "log"][i]
+		var b := Ui.button(c, ["Quests", "Tasks", "Log"][i], Rect2(8 + i * 75, 6, 72, 28), func() -> void: journal = id; refresh_quests(), 17)
+		if id == journal: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	var head := Ui.label(c, "", Vector2(0, 38), Ui.ORANGE, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(c, Rect2(8, 62, 222, 262))
+	v.add_theme_constant_override("separation", 0)
 	var row := func(t: String, col: Color, fn: Callable) -> void:
 		var b := Button.new()
 		b.text = t
@@ -231,17 +238,50 @@ func refresh_quests() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.clip_text = true
+		b.custom_minimum_size.y = 24
 		b.add_theme_color_override("font_color", col)
 		if fn.is_valid(): b.pressed.connect(fn)
+		else: b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(b)
-	for q: String in DB.QUESTS:
-		var st: int = Game.quests[q]
-		row.call(DB.QUESTS[q].name, Color("#ff2020") if st == 0 else (Color.GREEN if st >= 100 else Color.YELLOW), func() -> void: hud.windows.open_quest(q))
-	if Game.slayer.left > 0: row.call("Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
-	row.call("- Starter tasks (%d/%d) -" % [Game.tasks.size(), DB.TASKS.size()], Ui.ORANGE, Callable())
-	for t: Array in DB.TASKS:
-		var done: bool = Game.tasks.has(t[0])
-		row.call("%s" % t[1], Color.GREEN if done else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if done else ". Reward: 100 coins."]))
+	match journal:
+		"quests":
+			var done := 0
+			var groups := [[], [], [], []]
+			for q: String in DB.QUESTS:
+				if Quest.done(q): groups[3].append(q); done += 1
+				elif Quest.started(q): groups[0].append(q)
+				elif Quest.can_start(q): groups[1].append(q)
+				else: groups[2].append(q)
+			head.text = "%d of %d done, %d points" % [done, DB.QUESTS.size(), Game.quest_points()]
+			if Game.slayer.left > 0: row.call("Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
+			for k in 4:
+				if groups[k].is_empty(): continue
+				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())
+				for q: String in groups[k]: row.call(DB.QUESTS[q].name, [Color.YELLOW, Color("#ff5040"), Color("#b06a60"), Color.GREEN][k], func() -> void: hud.windows.open_quest(q))
+		"tasks":
+			head.text = "Starter tasks: %d of %d" % [Game.tasks.size(), DB.TASKS.size()]
+			for d: String in DB.DIARIES:
+				row.call("- %s -" % DB.DIARIES[d].name, Ui.ORANGE, func() -> void: hud.windows.open_tasks(d))
+				for tier: String in Goals.TIERS:
+					if not DB.DIARIES[d].tiers.has(tier): continue
+					var list: Array = DB.DIARIES[d].tiers[tier].tasks
+					var n: int = list.filter(func(t: Array) -> bool: return Goals.is_done(t[0])).size()
+					var waiting: bool = n == list.size() and not Goals.claimed(d, tier)
+					row.call("%s  %d/%d%s" % [tier.capitalize(), n, list.size(), "  Claim!" if waiting else ""], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
+			row.call("- Starter tasks -", Ui.ORANGE, Callable())
+			for t: Array in DB.TASKS:
+				var ok: bool = Game.tasks.has(t[0])
+				row.call("%s" % t[1], Color.GREEN if ok else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if ok else ". Reward: 100 coins."]))
+		"log":
+			var all := 0
+			var have := 0
+			for s: String in DB.collection():
+				var list: Array = DB.COLLECTION[s]
+				var n: int = list.filter(func(i: String) -> bool: return Game.found.has(i)).size()
+				all += list.size()
+				have += n
+				row.call("%s  %d/%d" % [s, n, list.size()], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_log(s))
+			head.text = "Found %d of %d" % [have, all]
 
 # ---------------------------------------------------------------- settings
 func _settings() -> void:
@@ -268,4 +308,5 @@ func _settings() -> void:
 	Ui.button(c, "Save and quit to title", Rect2(14, y + 70, 208, 30), func() -> void:
 		if Game.save_game(): get_tree().reload_current_scene()
 		else: Game.say("The game could not be saved, so you have not been logged out."))
-	Ui.label(c, "Camera: arrow keys or WASD\nZoom: mouse wheel\nMap: M     Run: R     Tabs: F1-F8\nSaves itself every 30 seconds", Vector2(6, y + 108), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.button(c, "More settings", Rect2(14, y + 104, 208, 30), func() -> void: hud.windows.open_settings())
+	Ui.label(c, "Camera: arrow keys or WASD\nMap: M    Run: R    Tabs: F1-F8\nSaves itself every 30 seconds", Vector2(6, y + 140), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)

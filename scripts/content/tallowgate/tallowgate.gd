@@ -239,9 +239,10 @@ func _city_lamp(o: WorldObject) -> void:
 	if _lit.size() < Map.LAMPS.size(): Game.say("You light the lamp. %d to go." % (Map.LAMPS.size() - _lit.size())); return
 	_lit.clear()
 	Game.add_xp("firemaking", 600.0)
-	Game.give("coins", 600)
+	var pay := 1200 if Goals.claimed("tallowgate", "medium") else 600
+	Game.give("coins", pay)
 	Game.note("light", "lamp_round")
-	Game.say("That is all twenty-four. Jory's knees thank you, and so does the city: 600 coins.", Color("#7f0000"))
+	Game.say("That is all twenty-four. Jory's knees thank you, and so does the city: %d coins." % pay, Color("#7f0000"))
 	Game.world.later(8, func() -> void: for q in Game.world.objects: if q.id == "city_lamp" and not _lit.has(q.data.lamp): q.set_model("lamp_unlit"))
 
 # ---------------------------------------------------------------- the Pit, and His Excellency
@@ -309,7 +310,7 @@ func killed(n: Npc) -> void:
 		else: Game.say("\"Well fought,\" says His Excellency, from the floor.")
 		return
 	var first := rank > flag("pit_rank")
-	var pay := rank * (4 if first else 1)
+	var pay := rank * (4 if first else 1) * (2 if Goals.claimed("tallowgate", "hard") else 1)
 	Game.give("pit_mark", pay)
 	Game.say("You beat %s. Sergeant Holt nods, about a millimetre. You are paid %d pit mark%s." % [Rows.FIGHTERS[rank - 1][0], pay, "" if pay == 1 else "s"], Color("#7f0000"))
 	if not first: return

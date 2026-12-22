@@ -70,6 +70,7 @@ static func pay() -> void:
 	var r: Array = JOBS[int(j.row)]
 	var seals := randi_range(2, 4) + int(r[3]) / 25
 	if j.big: seals *= 4
+	if Goals.claimed("tallowgate", "easy"): seals += 1
 	Game.flags.erase("job")
 	Game.flags["jobs_done"] = int(Game.flags.get("jobs_done", 0)) + 1
 	Game.add_xp(r[0], float(r[4]) * int(j.n) * 0.4)

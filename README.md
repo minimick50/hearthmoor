@@ -33,7 +33,10 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Run | R, or the boot by the minimap |
 | Steer your boat | Left-click the water, the minimap or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
-| World map | M |
+| World map | M. Drag it to move, use the wheel to zoom |
+| What an item does | Rest the mouse on it |
+| Bank tabs | Drag an item on to a tab, or right-click it |
+| Bigger text and buttons | Settings tab, then More settings |
 | Tabs | F1 to F8 |
 | Close a window | Escape |
 

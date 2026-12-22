@@ -46,8 +46,12 @@ func open(id: String, title: String, s: Vector2, tex := "stone") -> Panel:
 func entry(verb: String, target: String, fn: Callable) -> Dictionary: return {"verb": verb, "target": target, "col": "#ff9040", "fn": fn, "ui": true}
 
 # ---------------------------------------------------------------- bank
+## 0 shows everything.
+var bank_tab := 0
+var _tab_bar: Control
+
 func open_bank() -> void:
-	open("bank", "Bank of Hearthmoor", Vector2(500, 500))
+	open("bank", "Bank of Hearthmoor", Vector2(500, 520))
 	hud.show_tab("inv")
 	hud.set_mode("bank")
 	bank_search = ""
@@ -58,41 +62,111 @@ func open_bank() -> void:
 	s.text_changed.connect(func(t: String) -> void: bank_search = t.to_lower(); _fill_bank())
 	win.add_child(s)
 	bank_info = Ui.label(win, "", Vector2(176, 48), Color("#e0d4b8"), 18)
-	var v := Ui.scroll(win, Rect2(14, 80, 472, 366))
+	_tab_bar = Control.new()
+	_tab_bar.position = Vector2(14, 78)
+	win.add_child(_tab_bar)
+	var v := Ui.scroll(win, Rect2(14, 112, 472, 354))
 	bank_grid = GridContainer.new()
 	bank_grid.columns = 9
 	v.add_child(bank_grid)
-	Ui.label(win, "Amount:", Vector2(14, 460))
-	var btns: Array = []
-	for i in 4:
-		var n: int = [1, 5, 10, 1 << 30][i]
-		btns.append(Ui.button(win, ["1", "5", "10", "All"][i], Rect2(80 + i * 42, 456, 38, 30), func() -> void:
-			hud.panels.bank_mode = n
-			for j in 4: btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if j == i else Color("#5d5040")))
-			hud.panels.refresh_inv()))
-		if hud.panels.bank_mode == n: btns[i].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
-	Ui.button(win, "Deposit bag", Rect2(262, 456, 106, 30), func() -> void: Game.deposit_all())
-	Ui.button(win, "Deposit worn", Rect2(374, 456, 112, 30), func() -> void: Game.deposit_worn())
+	_amounts(win, Vector2(14, 480), [1, 5, 10, 1 << 30], hud.panels.bank_mode, func(n: int) -> void: hud.panels.bank_mode = n; hud.panels.refresh_inv())
+	Ui.button(win, "Bank bag", Rect2(310, 476, 84, 30), func() -> void: Game.deposit_all(), 17)
+	Ui.button(win, "Bank worn", Rect2(399, 476, 87, 30), func() -> void: Game.deposit_worn(), 17)
+	Game.bank_tab = bank_tab
 	_fill_bank()
+
+## Buttons for how many, and a box to type any other number.
+func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable) -> void:
+	Ui.label(parent, "Amount:", at)
+	var btns: Array = []
+	var x := LineEdit.new()
+	var mark := func(n: int) -> void:
+		for j in list.size(): btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if list[j] == n else Color("#5d5040")))
+	for i in list.size():
+		var n: int = list[i]
+		btns.append(Ui.button(parent, "All" if n > 1000 or (i == list.size() - 1 and n == 28) else str(n), Rect2(at.x + 66 + i * 40, at.y - 4, 37, 30), func() -> void: x.text = ""; mark.call(n); cb.call(n)))
+	x.placeholder_text = "X"
+	x.position = Vector2(at.x + 66 + list.size() * 40, at.y - 4)
+	x.size = Vector2(54, 30)
+	x.max_length = 7
+	x.tooltip_text = "Type any other amount"
+	if not now in list: x.text = str(now)
+	x.text_changed.connect(func(t: String) -> void:
+		var n := maxi(1, t.to_int())
+		if t.to_int() > 0: mark.call(n); cb.call(n))
+	x.text_submitted.connect(func(_t: String) -> void: x.release_focus())
+	parent.add_child(x)
+	mark.call(now)
 
 func _fill_bank() -> void:
 	Ui.clear(bank_grid)
-	bank_info.text = "%d items, worth about %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
-	for b: Dictionary in Game.bank:
+	bank_info.text = "%d kinds, worth about %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
+	# The tabs. Drag an item on to one, or right-click it.
+	Ui.clear(_tab_bar)
+	var last := 0
+	for b: Dictionary in Game.bank: last = maxi(last, int(b.get("tab", 0)))
+	for t in mini(last + 2, 10):
+		var b := BankTab.new()
+		b.tab = t
+		b.position = Vector2(t * 47, 0)
+		b.size = Vector2(45, 30)
+		b.focus_mode = Control.FOCUS_NONE
+		b.text = "All" if t == 0 else ("+" if t > last else "")
+		b.tooltip_text = "Everything" if t == 0 else ("Drag an item here to start a new tab" if t > last else "Tab %d. Drag items here" % t)
+		if t == bank_tab: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+		b.pressed.connect(func() -> void:
+			if t > last: Game.say("Drag an item on to the + to start a new tab."); return
+			bank_tab = t
+			Game.bank_tab = t
+			_fill_bank())
+		_tab_bar.add_child(b)
+		if t > 0 and t <= last:
+			for e: Dictionary in Game.bank: if int(e.get("tab", 0)) == t: Ui.icon(b, DB.icon(e.id), Vector2(9, 1), 28); break
+	if bank_tab > last: bank_tab = 0; Game.bank_tab = 0
+	var list: Array = Game.bank.filter(func(b: Dictionary) -> bool: return bank_tab == 0 or bank_search != "" or int(b.get("tab", 0)) == bank_tab)
+	if bank_tab == 0:
+		var order: Array = []
+		for t in range(1, last + 1): order.append_array(list.filter(func(b: Dictionary) -> bool: return int(b.get("tab", 0)) == t))
+		order.append_array(list.filter(func(b: Dictionary) -> bool: return int(b.get("tab", 0)) == 0))
+		list = order
+	for b: Dictionary in list:
 		if bank_search != "" and not DB.item_name(b.id).to_lower().contains(bank_search): continue
 		var id: String = b.id
 		var s := ItemSlot.new()
 		s.custom_minimum_size = Vector2(48, 44)
+		s.bank = id
 		s.put(id, int(b.qty))
 		s.entries = func() -> Array:
 			var l: Array = []
 			var order := [1, 5, 10, 1 << 30]
 			order.erase(hud.panels.bank_mode)
 			order.push_front(hud.panels.bank_mode)
-			for n: int in order: l.append(entry("Withdraw-%s" % ("All" if n > 1000 else str(n)), DB.item_name(id), func() -> void: Game.withdraw(id, n)))
+			for n: int in order: l.append(entry("Withdraw-%s" % ("All" if n >= 1 << 30 else str(n)), DB.item_name(id), func() -> void: Game.withdraw(id, n)))
 			l.append(entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine)))
+			var at := int(b.get("tab", 0))
+			for t in mini(last + 2, 10): if t != at: l.append(entry("Move to %s" % ("no tab" if t == 0 else ("a new tab" if t > last else "tab %d" % t)), DB.item_name(id), func() -> void: bank_move(id, t)))
 			return l
 		bank_grid.add_child(s)
+
+func bank_move(id: String, to: int) -> void:
+	var i := Game.bank_index(id)
+	if i < 0: return
+	Game.bank[i]["tab"] = to
+	# Close the gap when a tab has become empty.
+	for t in range(8, 0, -1):
+		if Game.bank.any(func(b: Dictionary) -> bool: return int(b.get("tab", 0)) == t): continue
+		for b: Dictionary in Game.bank: if int(b.get("tab", 0)) > t: b.tab = int(b.tab) - 1
+	Game.bank_changed.emit()
+
+## Puts one item before another in the bank.
+func bank_sort(id: String, before: String) -> void:
+	var a := Game.bank_index(id)
+	if a < 0 or id == before: return
+	var e: Dictionary = Game.bank.pop_at(a)
+	var b := Game.bank_index(before)
+	e["tab"] = int(Game.bank[b].get("tab", 0))
+	Game.bank.insert(b, e)
+	Game.bank_changed.emit()
 
 # ---------------------------------------------------------------- shops
 func stock(id: String) -> Dictionary:
@@ -112,8 +186,24 @@ func open_shop(id: String) -> void:
 	shop_grid.add_theme_constant_override("h_separation", 14)
 	shop_grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(shop_grid)
-	Ui.label(win, "Left-click an item for its price. Right-click to buy or sell.", Vector2(16, 344), Color("#e0d4b8"), 18, 448, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Left-click for the price. Right-click to buy or sell. Any other amount:", Vector2(16, 344), Color("#e0d4b8"), 17)
+	var x := LineEdit.new()
+	x.placeholder_text = "X"
+	x.position = Vector2(410, 338)
+	x.size = Vector2(54, 30)
+	x.max_length = 6
+	x.text = str(shop_x) if shop_x > 0 else ""
+	x.text_changed.connect(func(t: String) -> void: shop_x = maxi(0, t.to_int()))
+	x.text_submitted.connect(func(_t: String) -> void: x.release_focus())
+	win.add_child(x)
 	_fill_shop()
+
+## An amount typed in the shop, or 0.
+var shop_x := 0
+func _counts() -> Array:
+	var l := [1, 5, 10, 50]
+	if shop_x > 0 and not shop_x in l: l.push_front(shop_x)
+	return l
 
 func buy_price(id: String) -> int: return maxi(1, int(DB.items[id].value))
 func sell_price(id: String) -> int: return int(int(DB.items[id].value) * 0.4)
@@ -128,7 +218,7 @@ func _fill_shop() -> void:
 		s.entries = func() -> Array:
 			var nm := DB.item_name(id)
 			var l: Array = [entry("Value", "%s  (%s coins)" % [nm, Ui.commas(buy_price(id))], func() -> void: Game.say("%s: costs %s coins." % [nm, Ui.commas(buy_price(id))]))]
-			for n: int in [1, 5, 10, 50]: l.append(entry("Buy %d" % n, nm, func() -> void: shop_buy(id, n)))
+			for n: int in _counts(): l.append(entry("Buy %d" % n, nm, func() -> void: shop_buy(id, n)))
 			l.append(entry("Examine", nm, func() -> void: Game.say(DB.items[id].examine)))
 			return l
 		shop_grid.add_child(s)
@@ -298,14 +388,7 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 		if not ok: ic.modulate = Color(0.3, 0.3, 0.3)
 		Ui.label(b, DB.item_name(r.out), Vector2(2, 44), Color.WHITE if ok else Color("#a09080"), 15, 76, HORIZONTAL_ALIGNMENT_CENTER)
 		if r.qty > 1: Ui.label(b, "x%d" % r.qty, Vector2(4, 0), Ui.YELLOW, 15)
-	Ui.label(win, "Amount:", Vector2(24, win.size.y - 44))
-	var btns: Array = []
-	for i in 4:
-		var n: int = [1, 5, 10, 28][i]
-		btns.append(Ui.button(win, ["1", "5", "10", "All"][i], Rect2(100 + i * 52, win.size.y - 48, 46, 32), func() -> void:
-			make_qty = n
-			for j in 4: btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if j == i else Color("#5d5040")))))
-		if make_qty == n: btns[i].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, 28], make_qty, func(n: int) -> void: make_qty = n)
 
 # ---------------------------------------------------------------- skill guides
 static func unlocks(skill: String) -> Array:
@@ -381,11 +464,104 @@ func open_guide(skill: String) -> void:
 # ---------------------------------------------------------------- quests
 func open_quest(q: String) -> void:
 	var d: Dictionary = DB.QUESTS[q]
-	open("quest", d.name, Vector2(440, 330), "parchment")
-	var st: int = Game.quests[q]
-	var t: String = d.start if st == 0 else ("You have finished this quest!" if st >= 100 else d.stages[st])
-	Ui.label(win, t, Vector2(30, 60), Color.BLACK, 19, 380)
-	Ui.label(win, "Reward: " + ", ".join(Quest.reward_lines(q)), Vector2(30, 260), Color("#000080"), 18, 380)
+	open("quest", d.name, Vector2(460, 470), "parchment")
+	var info: Array = []
+	for k: String in ["level", "length", "region"]: if d.has(k): info.append(d[k])
+	info.append("%d quest point%s" % [d.points, "" if int(d.points) == 1 else "s"])
+	Ui.label(win, ",  ".join(info), Vector2(20, 42), Color("#5a4a30"), 17, 420, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(26, 72, 416, 296))
+	v.add_theme_constant_override("separation", 8)
+	var line := func(t: String, col: Color) -> void:
+		var l := Label.new()
+		l.text = t
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 396
+		l.add_theme_color_override("font_color", col)
+		l.add_theme_font_size_override("font_size", 18)
+		v.add_child(l)
+	for e: Array in Quest.journal(q): line.call(e[0], Color("#8a7a5c") if e[1] else Color.BLACK)
+	if Quest.done(q): line.call("Finished!", Color("#7f0000"))
+	elif not Quest.started(q):
+		var n := Quest.needs(q)
+		if not n.is_empty(): line.call("You need:", Color("#7f0000"))
+		for e: Array in n: line.call("%s  %s" % ["Yes" if e[1] else "No ", e[0]], Color("#005f00") if e[1] else Color("#7f0000"))
+	Ui.label(win, "Reward: " + ", ".join(Quest.reward_lines(q)), Vector2(26, 376), Color("#000080"), 17, 410)
+
+## The four stages of area tasks for one part of the world.
+func open_tasks(id: String) -> void:
+	var d: Dictionary = DB.DIARIES[id]
+	open("tasks", "Tasks: " + d.name, Vector2(480, 500), "parchment")
+	var v := Ui.scroll(win, Rect2(22, 46, 442, 438))
+	v.add_theme_constant_override("separation", 3)
+	var line := func(t: String, col: Color, sz := 18) -> void:
+		var l := Label.new()
+		l.text = t
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 420
+		l.add_theme_color_override("font_color", col)
+		l.add_theme_font_size_override("font_size", sz)
+		v.add_child(l)
+	for tier: String in Goals.TIERS:
+		if not d.tiers.has(tier): continue
+		var row: Dictionary = d.tiers[tier]
+		line.call(tier.capitalize(), Color("#7f0000"), 22)
+		for t: Array in row.tasks: line.call("%s %s%s" % ["+" if Goals.is_done(t[0]) else "-", t[1], Goals.progress(t)], Color("#005f00") if Goals.is_done(t[0]) else Color.BLACK)
+		var pay: Array = []
+		for i: Array in row.rewards.get("items", []): pay.append("%s x %s" % [Ui.commas(i[1]), DB.item_name(i[0]).to_lower()] if int(i[1]) > 1 else DB.item_name(i[0]))
+		line.call("Reward: " + ", ".join(pay + row.rewards.get("text", [])), Color("#000080"), 17)
+		if Goals.claimed(id, tier): line.call("Claimed.", Color("#8a7a5c"), 17)
+		elif Goals.tier_done(id, tier):
+			var b := Button.new()
+			b.text = "Claim the %s reward" % tier
+			b.custom_minimum_size.y = 32
+			b.focus_mode = Control.FOCUS_NONE
+			b.pressed.connect(func() -> void: Goals.claim(id, tier); open_tasks(id))
+			v.add_child(b)
+
+## Everything worth finding, dark until it has been found once.
+func open_log(section: String) -> void:
+	var items: Array = DB.collection()[section]
+	var have: int = items.filter(func(i: String) -> bool: return Game.found.has(i)).size()
+	open("log", "%s  %d/%d" % [section, have, items.size()], Vector2(440, 430))
+	var v := Ui.scroll(win, Rect2(18, 50, 408, 364))
+	var g := GridContainer.new()
+	g.columns = 8
+	v.add_child(g)
+	for id: String in items:
+		var s := ItemSlot.new()
+		s.custom_minimum_size = Vector2(48, 44)
+		s.put(id, 1)
+		s.unknown = not Game.found.has(id)
+		s.entries = func() -> Array: return [entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine if Game.found.has(id) else "%s. You have not found one yet." % DB.item_name(id)))]
+		g.add_child(s)
+
+func open_settings() -> void:
+	open("settings", "Settings", Vector2(400, 410))
+	# A list, because a function made here can only change what is inside something.
+	var at := [52.0]
+	var toggle := func(key: String, text: String, note: String) -> void:
+		var b := CheckBox.new()
+		b.text = text
+		b.button_pressed = bool(Settings.read(key))
+		b.position = Vector2(20, at[0])
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_color_override("font_color", Ui.YELLOW)
+		b.toggled.connect(func(on: bool) -> void: Settings.write(key, on); Settings.apply())
+		win.add_child(b)
+		Ui.label(win, note, Vector2(48, at[0] + 26), Color("#e0d4b8"), 15, 330)
+		at[0] += 50
+	toggle.call("hide_roofs", "Always hide roofs", "Roofs are never drawn, so you can see into every house.")
+	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
+	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click an item in your bag.")
+	toggle.call("danger_click", "Left-click attacks stronger monsters", "If off, you must right-click a monster above your level.")
+	toggle.call("far_view", "See further", "Draws more of the world. Turn it off if the game is slow.")
+	var y: float = at[0]
+	Ui.label(win, "Interface size:", Vector2(24, y + 6))
+	var k := 0
+	for n: int in [100, 125, 150]:
+		var b := Ui.button(win, "%d%%" % n, Rect2(140 + k * 72, y + 2, 66, 30), func() -> void: Settings.write("ui_size", n); Settings.apply(); open_settings())
+		if int(Settings.read("ui_size")) == n: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+		k += 1
 
 func quest_complete(q: String) -> void:
 	open("quest_done", "Quest finished", Vector2(420, 260), "parchment")
@@ -397,22 +573,23 @@ func quest_complete(q: String) -> void:
 func toggle_map() -> void:
 	if win_name == "map": close_all(); return
 	var t := Game.player.tile
-	open_map("sea" if Game.aboard or (t.x >= 128 and t.y < 128) else ("south" if t.y >= 128 else "isle"))
+	open_map("sea" if Game.aboard or (t.x >= 128 and t.y < 128) else "land")
 
 func open_map(which: String) -> void:
 	var sea := which == "sea"
 	hud.close_windows()
-	open("map", {"sea": "Sea Chart", "south": "The Mainland", "isle": "Hearthmoor Isle"}[which], Vector2(560, 384 if sea else 540), "dark")
+	open("map", "Sea Chart" if sea else "World Map", Vector2(560, 384 if sea else 540), "dark")
 	win.position.y = 4
 	var m := MapView.new()
 	m.sea = sea
-	m.south = which == "south"
 	m.position = Vector2(20, 44)
 	m.size = Vector2(520, 264 if sea else 480)
 	win.add_child(m)
-	if Game.player.tile.y < MapData.SURFACE_H: 
-		var next: String = {"isle": "sea", "sea": "south", "south": "isle"}[which]
-		Ui.button(win, {"isle": "Isle map", "sea": "Sea chart", "south": "Mainland"}[next], Rect2(8, 8, 90, 28), func() -> void: open_map(next), 16)
+	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "World map" if sea else "Sea chart", Rect2(8, 8, 90, 28), func() -> void: open_map("land" if sea else "sea"), 16)
+	if not sea:
+		Ui.button(win, "+", Rect2(404, 8, 30, 28), func() -> void: m.zoom_by(1.3))
+		Ui.button(win, "-", Rect2(438, 8, 30, 28), func() -> void: m.zoom_by(1.0 / 1.3))
+		Ui.button(win, "Me", Rect2(472, 8, 40, 28), func() -> void: m.middle = Game.player.flat)
 	if sea:
 		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, 318), Color("#e0d4b8"), 16, 528, HORIZONTAL_ALIGNMENT_CENTER)
 		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, 346), Ui.YELLOW, 18, 528, HORIZONTAL_ALIGNMENT_CENTER)

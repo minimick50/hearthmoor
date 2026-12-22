@@ -24,7 +24,7 @@ static func go(network: String, to: String) -> bool:
 	var s: Dictionary = DB.TRAVEL[network].stops[to]
 	var why := can_go(s)
 	if why != "": Game.say("%s." % why); return false
-	var price := int(s.get("price", 0))
+	var price := 0 if Goals.claimed("vale", "medium") else int(s.get("price", 0))
 	if price > 0 and not Game.remove_item("coins", price): Game.say("You need %d coins for that." % price); return false
 	Game.hud.fade()
 	Game.player.teleport(Vector2i(s.at[0], s.at[1]))

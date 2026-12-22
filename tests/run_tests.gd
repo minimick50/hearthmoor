@@ -86,7 +86,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1193,6 +1193,68 @@ func test_crabs() -> void:
 	print("    sand crabs at level 20 with a steel sword: %d Attack XP an hour" % int((Game.xp.attack - x) * 6))
 
 ## Every pack's own checks, or only those of one pack.
+## Bank tabs, the journal, area tasks, the collection log and item details.
+func test_ui() -> void:
+	fresh(40)
+	var hud: Hud = Game.hud
+	for i in ["coins", "bronze_sword", "shark", "law_rune"]: Game.add_item(i, 3)
+	hud.open_bank()
+	Game.deposit_all()
+	check(Game.bank.size() == 4 and Game.free_slots() == 28, "deposit everything")
+	hud.windows.bank_move("shark", 1); hud.windows.bank_move("law_rune", 2); hud.windows.bank_move("coins", 3)
+	hud.windows.bank_tab = 2; Game.bank_tab = 2; hud.windows._fill_bank()
+	check(hud.windows.bank_grid.get_child_count() == 1, "a tab shows only its own items")
+	Game.add_item("trout"); Game.deposit("trout", 1)
+	check(int(Game.bank[Game.bank_index("trout")].tab) == 2, "a new kind of item goes to the open tab")
+	hud.windows.bank_move("shark", 0)
+	check(int(Game.bank[Game.bank_index("law_rune")].tab) == 1 and int(Game.bank[Game.bank_index("coins")].tab) == 2, "an empty tab closes up")
+	hud.windows.bank_sort("trout", "bronze_sword")
+	check(Game.bank_index("trout") < Game.bank_index("bronze_sword"), "items can be put in order")
+	hud.panels.bank_mode = 2
+	Game.withdraw("law_rune", hud.panels.bank_mode)
+	check(Game.count("law_rune") == 2, "any amount can be taken out")
+	hud.panels.bank_mode = 1
+	var saved := JSON.stringify(Game.to_dict())
+	Game.from_dict(JSON.parse_string(saved))
+	check(int(Game.bank[Game.bank_index("coins")].tab) == 2 and Game.found.has("law_rune"), "tabs and the log are saved")
+	var copy: Dictionary = JSON.parse_string(saved)
+	copy.erase("found")
+	for b: Dictionary in copy.bank: b.erase("tab")
+	Game.from_dict(copy)
+	check(Game.found.has("law_rune") and Game.bank.size() == 5, "a save from before the log counts what is owned")
+	hud.close_windows()
+	hud.show_tab("quests")
+	for j in ["quests", "tasks", "log"]: hud.panels.journal = j; hud.panels.refresh_quests(); check(hud.panels.tabs["quests"].find_children("*", "Button", true, false).size() > 8, "the journal lists " + j)
+	for q: String in DB.QUESTS: Game.quests[q] = 0; hud.windows.open_quest(q); check(hud.windows.win_name == "quest", "the page for %s opens" % q)
+	for q: String in DB.QUESTS: Game.quests[q] = 100; hud.windows.open_quest(q)
+	for q: String in DB.QUESTS: check(w.map.icons.any(func(i: Array) -> bool: return i[0] == "quest" and i[3] == q) or q == "door", "%s has a mark on the map" % q)
+	var total := 0
+	for c: String in DB.collection():
+		hud.windows.open_log(c)
+		for id: String in DB.COLLECTION[c]: total += 1; check(DB.items.has(id), "log item exists: " + id)
+	check(total > 100, "the collection log has %d items" % total)
+	for i: Array in w.map.icons: check(i[0] == "quest" or MapView.SYMBOLS.has(i[0]), "the map has a symbol for " + i[0])
+	for k: String in MapView.SYMBOLS: check(ResourceLoader.exists("res://assets/icons/%s.png" % MapView.SYMBOLS[k]), "picture for the map symbol " + k)
+	for id: String in DB.items: ItemSlot.details(id)
+	check(ItemSlot.details("steel_sword").size() > 4, "item details for a sword")
+	# Area tasks: each can be ticked off, and each tier pays once.
+	for d: String in DB.DIARIES:
+		for tier: String in DB.DIARIES[d].tiers:
+			var row: Dictionary = DB.DIARIES[d].tiers[tier]
+			for t: Array in row.tasks:
+				var what: Variant = t[2].do[1]
+				for n in int(t[2].get("n", 1)): Goals.note(t[2].do[0], what[0] if what is Array else what, 1)
+				check(Goals.is_done(t[0]), "area task: " + t[1])
+			for i: Array in row.rewards.items: check(DB.items.has(i[0]), "area reward exists: " + i[0])
+			hud.windows.open_tasks(d)
+			check(Goals.claim(d, tier) and not Goals.claim(d, tier), "%s %s pays once" % [d, tier])
+	hud.windows.open_settings()
+	hud.close_windows()
+	hud.windows.open_map("land"); hud.windows.open_map("sea")
+	hud.close_windows()
+	hud.panels.journal = "quests"
+	hud.show_tab("inv")
+
 func test_packs(only := "") -> void:
 	for pk in Packs.all:
 		if only != "" and pk.id != only: continue

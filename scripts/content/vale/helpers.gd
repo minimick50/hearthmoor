@@ -118,7 +118,6 @@ static func _tansy(t: Talk) -> bool:
 const LINES := [["cake", "The Reeve had his cake, then. Twenty-one candles. I had a coat that age."], ["ledger", "I hear Odile's got her book back. I owe her for a rake. She'll have found that by now."], ["magpie", "There was a magpie in my day too. It took a horse."], ["goose", "That goose nodded at me this morning. I've been promoted, or sacked."], ["low_road", "So the Low Road's open. I walked it once. I came back for my hat."], ["night", "They tell me the lamps in Tallowgate went out. All six. You could hear the moths thinking."], ["rats", "A rat with a chair. My cousin never got a chair, and he was mayor."], ["crumb", "Somebody ate the plate, they say. In my day we licked it and gave it back."], ["notches", "Half a stick with notches in. My father had one of those. He burned it. He was cold for years after."], ["door", "That door used to have a house. Or the house used to have that door. Somebody left."], ["cupboard", "You opened it. Everybody opens it. I opened it in the year of the big wind. I was the big wind."], ["pike", "He talked to her? Forty years, and it took a fish."], ["king", "The Hollow King's down for good, is he? He was a nice enough lad."]]
 
 static func _gaffer(t: Talk) -> void:
-	Game.note("talk", "gaffer")
 	if Quest.at("goose", 2) and not has_bit("goose_facts", 0):
 		await t.me("What do you know about geese?")
 		await t.npc("They follow the biggest goose. Always have. I followed one for a week once. I was younger, and it was very sure of itself.")

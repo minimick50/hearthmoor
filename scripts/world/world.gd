@@ -10,6 +10,8 @@ const CLIMATES := {
 	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 14.0, 40.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
 ## Chunks drawn in each direction around the player's own.
 const VIEW := 4
+## Smaller when the player has turned off "See further".
+var view := VIEW
 
 var map: MapData
 var paths := Paths.new()
@@ -160,7 +162,7 @@ func stream(now := false) -> void:
 		_centre = centre
 		_wanted.clear()
 		var spots: Array = []
-		for j in range(-VIEW, VIEW + 1): for i in range(-VIEW, VIEW + 1):
+		for j in range(-view, view + 1): for i in range(-view, view + 1):
 			var c := Vector2i(cx + i, cz + j)
 			if c.x < 0 or c.y < 0 or c.x >= MapData.W / MapData.CHUNK or c.y >= MapData.H / MapData.CHUNK: continue
 			if (c.y * MapData.CHUNK >= MapData.SURFACE_H) != (realm > 0): continue
@@ -413,7 +415,7 @@ func update_roofs(cam: Vector3) -> void:
 			elif not here.is_empty() and here.kind == "up" and here.base == q: show = int(here.level) + 1
 			elif b.shut: show = 99    # nobody is meant to see inside
 			elif AABB(Vector3(q.position.x - 0.3, 0.6, q.position.y - 0.3), Vector3(q.size.x + 0.6, b.high + 1.2, q.size.y + 0.6)).intersects_segment(cam, p) != null: show = 1
-			b.roof.visible = b.floors.size() + 1 < show
+			b.roof.visible = b.floors.size() + 1 < show and (b.shut or not Settings.read("hide_roofs"))
 			for i in b.floors.size(): b.floors[i].visible = i + 1 < show
 
 # ---------------------------------------------------------------- objects and people

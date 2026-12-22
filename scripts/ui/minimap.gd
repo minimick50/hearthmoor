@@ -66,6 +66,11 @@ func _process(_d: float) -> void:
 func _draw() -> void:
 	if main == null: return
 	var c := Vector2(R, R)
+	if Game.player.tile.y < MapData.SURFACE_H:
+		for i: Array in Game.world.map.icons:
+			if absf(i[1] - Game.player.flat.x) > 20.0 or absf(i[2] - Game.player.flat.y) > 20.0 or not MapView.wanted(i): continue
+			var q := to_screen(Vector2(i[1] + 0.5, i[2] + (-1.0 if i[0] == "quest" else 0.5)))
+			if q.distance_to(c) < R - 9: MapView.symbol(self, i[0], q, 6.5)
 	for g in Game.world.ground_items: _dot(to_screen(Vector2(g.tile) + Vector2(0.5, 0.5)), Color("#ff2020"))
 	for n in Game.world.npcs: if n.awake and n.visible: _dot(to_screen(n.flat), Color.YELLOW)
 	if Game.aboard and Game.world.boat.race != "":

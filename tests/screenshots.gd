@@ -135,6 +135,30 @@ func run() -> void:
 		go(82, 91, 0, 34, 9)
 		Packs.all[0]._knock(); Game.hud.advance(0); await snap("knock1", 0.6); Game.hud.advance(0); await snap("knock2", 1.0)
 		Game.hud.close_windows()
+	if want("ui"):
+		for k in Game.xp: Game.xp[k] = float(DB.xp_for(40))
+		for q in ["cake", "ledger", "magpie", "low_road"]: Game.quests[q] = 100
+		Game.quests.goose = 3; Game.quests.door = 0; Game.quests_changed.emit()
+		go(63, 65, 0, 42, 14)
+		main.hud.show_tab("quests"); await snap("u_quests", 1.0)
+		main.hud.windows.open_quest("goose"); await snap("u_quest", 0.3)
+		main.hud.panels.journal = "tasks"; main.hud.panels.refresh_quests(); main.hud.windows.open_tasks("vale"); await snap("u_tasks", 0.3)
+		for id in DB.items: if hash(id) % 3 == 0: Game.bank_add(id, 1 + hash(id) % 3000)
+		main.hud.panels.journal = "log"; main.hud.panels.refresh_quests(); main.hud.windows.open_log("Fish"); await snap("u_log", 0.3)
+		main.hud.open_bank()
+		for id in DB.items:
+			if Game.bank_index(id) < 0: continue
+			if DB.items[id].has("heal"): main.hud.windows.bank_move(id, 1)
+			elif id.ends_with("_ore") or id.ends_with("_bar"): main.hud.windows.bank_move(id, 2)
+			elif DB.items[id].has("equip"): main.hud.windows.bank_move(id, 3)
+		await snap("u_bank", 0.3)
+		var tip: Control = main.hud.panels.slots[0]._make_custom_tooltip("x")
+		main.hud.windows.open_map("land"); await snap("u_map", 0.4)
+		main.hud.windows.win.get_child(3).zoom_by(0.4); await snap("u_map2", 0.3)
+		main.hud.windows.open_settings(); await snap("u_settings", 0.3)
+		main.hud.close_windows()
+		Game.give("steel_sword"); var holder := Ui.panel(main.hud.root, Rect2(200, 100, 260, 190), "parchment"); var slot := ItemSlot.new(); slot.put("steel_sword", 1); var tp: Control = slot._make_custom_tooltip("x"); tp.position = Vector2(12, 10); holder.add_child(tp); await snap("u_card", 0.3); holder.queue_free()
+		if tip: tip.queue_free()
 	if want("vale2"):
 		var v: Pack = Packs.all[0]
 		for k in Game.xp: Game.xp[k] = float(DB.xp_for(60))
@@ -169,7 +193,7 @@ func run() -> void:
 		go(83, 190, 0, 30, 24); await snap("square", 1.5)
 		go(66, 192, -60, 38, 16); await snap("street", 1.0)
 		go(122, 180, -90, 45, 15); await snap("museum", 1.0)
-		Game.hud.windows.open_map("south"); await snap("southmap", 0.3)
+		Game.hud.windows.open_map("land"); await snap("southmap", 0.3)
 		Game.hud.close_windows()
 		main.world.player.teleport(pk.court().tile + Vector2i(0, 4)); main.focus = main.world.player.position; main.yaw = 0; main.pitch = 40; main.zoom = 13; await snap("court", 1.5)
 		Game.equip = {"weapon": {"id": "cobalt_sword", "qty": 1}, "body": {"id": "cobalt_platebody", "qty": 1}, "legs": {"id": "cobalt_platelegs", "qty": 1}, "hands": {"id": "pit_wraps", "qty": 1}, "cape": {"id": "pit_cape", "qty": 1}}; Game.equip_changed.emit()

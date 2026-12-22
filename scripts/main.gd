@@ -61,6 +61,7 @@ func begin() -> void:
 	world.boat.moor()
 	Hunter.bring_home()
 	Packs.started()
+	Settings.apply()
 	for r: Array in Game.remains: world.drop_item(r[0], int(r[1]), Vector2i(int(r[2]), int(r[3])), int(r[4]), true)
 	Game.remains = []
 	Game.inv_changed.emit(); Game.equip_changed.emit(); Game.stats_changed.emit(); Game.quests_changed.emit(); Game.prayers_changed.emit(); Game.bank_changed.emit()

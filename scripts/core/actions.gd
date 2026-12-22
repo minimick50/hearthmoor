@@ -784,7 +784,7 @@ static func cast_self(id: String) -> void:
 	if p.busy > 0 or p.dying or p.stunned > 0 or not can_cast(id): return
 	p.stop()
 	var to := Vector2i(s.to[0], s.to[1])
-	var wait := 10 if id == "home" else 3
+	var wait := (4 if Goals.claimed("vale", "hard") else 10) if id == "home" else 3
 	if s.get("house", false) and not House.owned("parlour"): Game.say("You don't have a house yet. There is one for sale north of town."); return
 	if id == "home" and p.under_attack_by != null: Game.say("You can't use that while you're in combat."); return
 	spend_runes(id)

@@ -132,7 +132,7 @@ func run() -> void:
 	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--clicks")
-	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail"])
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui"])
 	await title()
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
@@ -463,3 +463,63 @@ func sail() -> void:
 	check(await until(func() -> bool: return Game.aboard, 6.0), "click the boat itself to board")
 
 func p_course(t: Vector2i) -> void: Game.player.walk_to(t)
+
+## Bank tabs by dragging, a typed amount, the map with the wheel, and the game at a bigger interface size.
+func ui() -> void:
+	var hud: Hud = main.hud
+	Game.bank_add("shark", 20)
+	Game.bank_add("coins", 500)
+	var booth := closest("bank_booth")
+	await jump(beside(booth))
+	await click_entity(booth, "Bank")
+	await until(func() -> bool: return hud.windows.win_name == "bank", 6.0)
+	var from := mid(hud.windows.bank_grid.get_child(0))
+	var to: Vector2 = mid(hud.windows._tab_bar.get_child(1))
+	await drag(from, to)
+	check(int(Game.bank[Game.bank_index("shark")].get("tab", 0)) == 1, "drag an item on to a new tab")
+	var x: LineEdit = null
+	for l: LineEdit in hud.windows.win.find_children("*", "LineEdit", true, false): if l.placeholder_text == "X": x = l
+	await click(mid(x))
+	await key(KEY_7, 55)
+	check(hud.panels.bank_mode == 7, "type an amount, got %d" % hud.panels.bank_mode)
+	await click(mid(hud.windows.bank_grid.get_child(0)))
+	check(Game.count("shark") == 7, "take out that many, got %d" % Game.count("shark"))
+	await key(KEY_ESCAPE); await key(KEY_ESCAPE)
+	hud.close_windows()
+	await key(KEY_M)
+	var m: MapView = hud.windows.win.find_children("*", "MapView", true, false)[0]
+	var z := m.zoom
+	await click(mid(m), MOUSE_BUTTON_WHEEL_UP)
+	check(m.zoom > z, "the wheel zooms the map")
+	var was := m.middle
+	await drag(mid(m), mid(m) + Vector2(60, 40))
+	check(m.middle.distance_to(was) > 3.0 and Game.player.path.is_empty(), "dragging moves the map and not the player")
+	await key(KEY_ESCAPE)
+	await click(mid(hud.tab_buttons["quests"]))
+	for t: String in ["Tasks", "Log", "Quests"]: await press_button(t)
+	check(hud.panels.journal == "quests", "the journal's three lists")
+	Settings.write("ui_size", 125)
+	Settings.apply()
+	await frames(6)
+	await click(mid(hud.tab_buttons["inv"]) * 1.25)
+	check(hud.tab == "inv", "tabs work at 125%")
+	await jump(Vector2i(63, 70))
+	var t := Game.player.tile + Vector2i(1, 2)
+	await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)) * 1.25)
+	check(await until(func() -> bool: return Game.player.tile == t, 5.0), "walking works at 125%%, ended at %s, not %s" % [Game.player.tile, t])
+	Settings.write("ui_size", 100)
+	Settings.apply()
+
+func drag(a: Vector2, b: Vector2) -> void:
+	await move(a)
+	await press(a)
+	for i in 8:
+		var e := InputEventMouseMotion.new()
+		e.position = a.lerp(b, (i + 1) / 8.0)
+		e.global_position = e.position
+		e.relative = (b - a) / 8.0
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT
+		Input.parse_input_event(e)
+		await frames(2)
+	await press(b, MOUSE_BUTTON_LEFT, false)
+	await frames(3)
