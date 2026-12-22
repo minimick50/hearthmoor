@@ -46,6 +46,11 @@ it("tr_guild_hat", "Guild hat", "It has a pencil behind its own ear." + g, 0, "c
 it("tr_guild_apron", "Guild apron", "Nineteen pockets, all full of string." + g, 0, "leatherbody", "#6a4a2a", "#2f5a4a", equip=eq("body", {}, def_melee=8, def_ranged=8, def_magic=6), **ch)
 it("tr_guild_gloves", "Guild gloves", "The thumbs have been replaced." + g, 0, "gloves", "#8a6238", "#2f5a4a", equip=eq("hands", {}, def_melee=2, def_ranged=2, def_magic=2), **ch)
 it("tr_guild_boots", "Guild boots", "Something heavy has been dropped on them, and lost." + g, 0, "boots", "#4a3424", "#d8b050", equip=eq("feet", {}, def_melee=3, def_ranged=3, def_magic=2), **ch)
+# ---- for people who have outgrown an apprentice's hat
+for t, n, wood, c, lv, m, d, v in (("sapphire", "Sapphire staff", "#9a7040", "#3f6ae0", 20, 14, 0, 900), ("emerald", "Emerald staff", "#b09a5a", "#3aa85a", 28, 17, 1, 1900), ("ruby", "Ruby staff", "#b8683a", "#d8323a", 36, 20, 2, 4200), ("diamond", "Diamond staff", "#7a3f2a", "#e8f0f4", 44, 23, 3, 8800), ("starstone", "Starstone staff", "#5a4a7a", "#7a8af0", 58, 28, 5, 22000)):
+    it("tr_staff_" + t, n, "The stone does the thinking. The stick does the pointing.", v, "staff", wood, c, speed=5, magic_staff=True, equip=eq("weapon", {"magic": lv}, atk_magic=m, atk_melee=4 + lv // 12, str=5 + lv // 12, **({"mdmg": d} if d else {})))
+it("tr_primer", "Primer of small spells", "Chapter one: doors. Chapter two: getting out from under doors.", 700, "book", "#3c55a8", "#e8dcc0", equip=eq("shield", {"magic": 20}, atk_magic=5, def_magic=7, def_melee=2, def_ranged=2))
+it("tr_grimoire", "Middling grimoire", "It is trying to be ominous. It is doing its best.", 5200, "book", "#5a2a3a", "#c8a040", equip=eq("shield", {"magic": 42}, atk_magic=9, def_magic=12, def_melee=4, def_ranged=4, prayer=1))
 # ---- odds and ends
 for k, n, ex, v, c, c2 in ((0, "Small locked tin", "It rattles.", 60, "#8a8f96", "#c08a4a"), (1, "Locked tin", "It rattles in a more expensive way.", 300, "#6a7a8a", "#c0c4c8"), (2, "Battered strongbox", "Somebody has tried to open it with a horse.", 1400, "#5a4a3a", "#4a6fc8"), (3, "Banded strongbox", "It does not rattle. It is too full.", 5200, "#3a3a44", "#e8b04a")): it("tr_box_%d" % k, n, ex, v, "tr_lockbox", c, c2)
 it("paydirt", "Pay dirt", "Mud with prospects. Wash it in a trough.", 30, "ore", "#6a5236", "#c8a040")

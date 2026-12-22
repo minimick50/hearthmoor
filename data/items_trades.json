@@ -916,6 +916,156 @@
   },
   "untradeable": true
  },
+ "tr_staff_sapphire": {
+  "name": "Sapphire staff",
+  "examine": "The stone does the thinking. The stick does the pointing.",
+  "value": 900,
+  "model": "staff",
+  "col": "#9a7040",
+  "col2": "#3f6ae0",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 20
+   },
+   "bonus": {
+    "atk_magic": 14,
+    "atk_melee": 5,
+    "str": 6
+   }
+  }
+ },
+ "tr_staff_emerald": {
+  "name": "Emerald staff",
+  "examine": "The stone does the thinking. The stick does the pointing.",
+  "value": 1900,
+  "model": "staff",
+  "col": "#b09a5a",
+  "col2": "#3aa85a",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 28
+   },
+   "bonus": {
+    "atk_magic": 17,
+    "atk_melee": 6,
+    "str": 7,
+    "mdmg": 1
+   }
+  }
+ },
+ "tr_staff_ruby": {
+  "name": "Ruby staff",
+  "examine": "The stone does the thinking. The stick does the pointing.",
+  "value": 4200,
+  "model": "staff",
+  "col": "#b8683a",
+  "col2": "#d8323a",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 36
+   },
+   "bonus": {
+    "atk_magic": 20,
+    "atk_melee": 7,
+    "str": 8,
+    "mdmg": 2
+   }
+  }
+ },
+ "tr_staff_diamond": {
+  "name": "Diamond staff",
+  "examine": "The stone does the thinking. The stick does the pointing.",
+  "value": 8800,
+  "model": "staff",
+  "col": "#7a3f2a",
+  "col2": "#e8f0f4",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 44
+   },
+   "bonus": {
+    "atk_magic": 23,
+    "atk_melee": 7,
+    "str": 8,
+    "mdmg": 3
+   }
+  }
+ },
+ "tr_staff_starstone": {
+  "name": "Starstone staff",
+  "examine": "The stone does the thinking. The stick does the pointing.",
+  "value": 22000,
+  "model": "staff",
+  "col": "#5a4a7a",
+  "col2": "#7a8af0",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 58
+   },
+   "bonus": {
+    "atk_magic": 28,
+    "atk_melee": 8,
+    "str": 9,
+    "mdmg": 5
+   }
+  }
+ },
+ "tr_primer": {
+  "name": "Primer of small spells",
+  "examine": "Chapter one: doors. Chapter two: getting out from under doors.",
+  "value": 700,
+  "model": "book",
+  "col": "#3c55a8",
+  "col2": "#e8dcc0",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "magic": 20
+   },
+   "bonus": {
+    "atk_magic": 5,
+    "def_magic": 7,
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  }
+ },
+ "tr_grimoire": {
+  "name": "Middling grimoire",
+  "examine": "It is trying to be ominous. It is doing its best.",
+  "value": 5200,
+  "model": "book",
+  "col": "#5a2a3a",
+  "col2": "#c8a040",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "magic": 42
+   },
+   "bonus": {
+    "atk_magic": 9,
+    "def_magic": 12,
+    "def_melee": 4,
+    "def_ranged": 4,
+    "prayer": 1
+   }
+  }
+ },
  "tr_box_0": {
   "name": "Small locked tin",
   "examine": "It rattles.",

@@ -270,8 +270,9 @@ static func next() -> Dictionary:
 	return {}
 
 func npc_act(n: Npc, opt: String) -> bool:
-	if n.id != "dl_orla" or not opt in ["Trade", "Dungeons"]: return false
+	if n.id != "dl_orla" or not opt in ["Trade", "Dungeons", "Ropes"]: return false
 	if opt == "Trade": _sell()
+	elif opt == "Ropes": _ropes()
 	else: window()
 	return true
 
@@ -290,6 +291,13 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		1: t.leave(); window()
 		2: t.leave(); _sell()
 	return true
+
+## Once the ropes have been joined up, Orla can lower somebody straight into any dungeon that they have beaten.
+func _ropes() -> void:
+	if not Quest.done("stairs"): Game.say("Orla has one rope, and she is using it. Her brother has ideas about more."); return
+	var l: Array = R.ALL.filter(func(d: Dictionary) -> bool: return cleared(d.lv) > 0)
+	if l.is_empty(): Game.say("She will only lower you into places that you have come out of."); return
+	Game.hud.pick("Which one?", l.map(func(d: Dictionary) -> String: return "%d  %s" % [d.lv, d.name]), func(i: int) -> void: enter(l[i].lv))
 
 func _sell() -> void:
 	Game.hud.pick("You have %s marks." % Ui.commas(flag("dl_marks")), R.SHOP.map(func(q: Array) -> String: return "%s: %d marks" % [DB.item_name(q[0]), q[1]]), func(i: int) -> void: buy(i))

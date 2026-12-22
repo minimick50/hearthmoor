@@ -95,7 +95,7 @@ const MOBS := {
 const BOSSES := {
 	15: ["The Big Wick", "Two hundred years of dripping, and a very bright idea.", "slump", {"size": 2, "tint": {"vc": "#fff0c0", "glow": "#ffb040"}, "scale": 1.1}],
 	20: ["Grand Plumber Snotwell", "He has a plunger, and he has a dream.", "human", {"look": "dl_plumber", "scale": 1.3}],
-	25: ["The Regent", "She is only looking after the throne. She has been looking after it for a while.", "beetle", {"size": 2, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
+	25: ["The Regent", "She is only looking after the throne. She has been looking after it for a while.", "beetle", {"size": 2, "hp": 58, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
 	30: ["Aldous the Elder", "The eldest. He will tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
 	35: ["The Mintmaster", "The real one. Probably.", "human", {"look": "dl_mint", "scale": 1.15}],
 	40: ["Dame Oriole", "She holds the top note. She has been holding it since the flood.", "human", {"look": "dl_oriole", "scale": 1.25, "style": "magic", "range": 6}],
@@ -152,7 +152,7 @@ const SHOP := [["advice_1", 12], ["advice_2", 40], ["dl_lamp", 60], ["dl_hat", 8
 static func mob_id(lv: int, k: int) -> String: return "dl_m%d%s" % [lv, "ab"[k]]
 
 static func npcs(brain: Callable) -> Dictionary:
-	var out := {"dl_orla": {"name": "Orla Tench", "examine": "She has a lamp on her hat and mud on everything else.", "model": "human", "look": "dl_orla", "options": ["Talk-to", "Dungeons", "Trade"]}}
+	var out := {"dl_orla": {"name": "Orla Tench", "examine": "She has a lamp on her hat and mud on everything else.", "model": "human", "look": "dl_orla", "options": ["Talk-to", "Dungeons", "Trade", "Ropes"]}}
 	for d in ALL:
 		var lv: int = d.lv
 		for k in 2:

@@ -59,6 +59,7 @@ static func touch(o: WorldObject) -> void:
 		var xp := (2.0 + Game.lvl("agility") * 0.5) * k
 		g.xp += xp
 		Game.add_xp("agility", xp)
+		Game.note("post")
 		Game.energy = maxf(0.0, Game.energy - 0.3)
 		if int(g.streak) in [10, 20, 40, 80]: Game.note("rungs", str(int(g.streak))); Game.say("%d in a row." % g.streak, Color("#7f0000"))
 	else:
