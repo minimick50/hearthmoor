@@ -56,7 +56,7 @@ static var SITES := {
 	"goblins": {"act": "fight", "what": "goblin", "at": [25, 24], "r": 8, "low": 8, "high": 30, "cap": 2, "bank": "forest"},
 	"graves": {"act": "fight", "what": "skeleton", "at": [62, 15], "r": 10, "low": 22, "high": 60, "cap": 3, "bank": "town"},
 	"wolves": {"act": "fight", "what": "wolf", "at": [40, 15], "r": 7, "low": 25, "high": 60, "cap": 2, "bank": "town"},
-	"bandits": {"act": "fight", "what": "bandit", "at": [104, 95], "r": 7, "low": 32, "high": 70, "cap": 2, "bank": "town"},
+	"bandits": {"act": "fight", "what": "bandit", "at": [108, 98], "r": 8, "low": 32, "high": 70, "cap": 2, "bank": "town"},
 	"ogres": {"act": "fight", "what": "ogre", "at": [107, 42], "r": 9, "low": 42, "high": 99, "cap": 2, "bank": "mine"},
 	"shades": {"act": "fight", "what": "shade", "at": [58, 161], "r": 8, "low": 55, "high": 99, "cap": 2, "bank": "town", "deep": true},
 	"golems": {"act": "fight", "what": "golem", "at": [81, 142], "r": 7, "low": 75, "high": 126, "cap": 1, "bank": "town", "deep": true},

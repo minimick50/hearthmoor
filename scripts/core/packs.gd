@@ -2,7 +2,7 @@ class_name Packs
 extends RefCounted
 ## All content packs, and the places where the rest of the game asks them for something.
 
-const LIST: Array[Script] = [preload("res://scripts/content/vale/vale.gd"), preload("res://scripts/content/tallowgate/tallowgate.gd"), preload("res://scripts/content/fen/fen.gd"), preload("res://scripts/content/kettle/kettle.gd"), preload("res://scripts/content/glass/glass.gd"), preload("res://scripts/content/sands/sands.gd"), preload("res://scripts/content/jungle/jungle.gd"), preload("res://scripts/content/ocean/ocean.gd"), preload("res://scripts/content/extras/extras.gd")]
+const LIST: Array[Script] = [preload("res://scripts/content/vale/vale.gd"), preload("res://scripts/content/tallowgate/tallowgate.gd"), preload("res://scripts/content/fen/fen.gd"), preload("res://scripts/content/north/north.gd"), preload("res://scripts/content/kettle/kettle.gd"), preload("res://scripts/content/glass/glass.gd"), preload("res://scripts/content/sands/sands.gd"), preload("res://scripts/content/jungle/jungle.gd"), preload("res://scripts/content/ocean/ocean.gd"), preload("res://scripts/content/extras/extras.gd")]
 
 static var all: Array[Pack] = []
 

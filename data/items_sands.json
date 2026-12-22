@@ -825,35 +825,5 @@
   "col": "#f0e6cc",
   "col2": "#7a5a3a",
   "untradeable": true
- },
- "greater_ranging_potion_3": {
-  "name": "Greater ranging potion(3)",
-  "examine": "3 doses. It points at things.",
-  "value": 420,
-  "model": "potion3",
-  "col": "#e0a04a",
-  "col2": "#6b4a2b",
-  "potion": "greater_ranging",
-  "dose": 3
- },
- "greater_ranging_potion_2": {
-  "name": "Greater ranging potion(2)",
-  "examine": "2 doses. It points at things.",
-  "value": 240,
-  "model": "potion2",
-  "col": "#e0a04a",
-  "col2": "#6b4a2b",
-  "potion": "greater_ranging",
-  "dose": 2
- },
- "greater_ranging_potion_1": {
-  "name": "Greater ranging potion(1)",
-  "examine": "1 dose. It points at things.",
-  "value": 120,
-  "model": "potion1",
-  "col": "#e0a04a",
-  "col2": "#6b4a2b",
-  "potion": "greater_ranging",
-  "dose": 1
  }
 }

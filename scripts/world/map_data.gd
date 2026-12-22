@@ -20,7 +20,7 @@ const KEEP_CLEAR := [T.PATH, T.WATER, T.FARM, T.COBBLE, T.DOCK, T.LAVA, T.MARBLE
 const LEVEL := [T.WATER, T.WOOD, T.STONE, T.CAVE, T.VOID, T.FARM, T.COBBLE, T.MARBLE, T.TILES, T.CARPET, T.BLUECARPET, T.DARKWOOD, T.SLATE, T.LAVA]
 
 const W := 512
-const H := 640
+const H := 896
 ## Rows from here on hold the caves and the upper floors of buildings. The first cave starts where the old map had row 128.
 const SURFACE_H := 448
 const N := 1

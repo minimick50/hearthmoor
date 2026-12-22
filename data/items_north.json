@@ -1,0 +1,777 @@
+{
+ "raw_boar": {
+  "name": "Raw boar",
+  "examine": "More teeth than you expected.",
+  "value": 14,
+  "model": "steak",
+  "col": "#b85a4a",
+  "col2": "#6b4a2b"
+ },
+ "boar": {
+  "name": "Roast boar",
+  "examine": "It lost the argument.",
+  "value": 24,
+  "model": "steak",
+  "col": "#94562a",
+  "col2": "#6b4a2b",
+  "heal": 8
+ },
+ "boar_pie": {
+  "name": "Boar pie",
+  "examine": "It has a crust like a small roof.",
+  "value": 70,
+  "model": "pie",
+  "col": "#c98d48",
+  "col2": "#6b4a2b",
+  "heal": 13
+ },
+ "bear_pelt": {
+  "name": "Bear pelt",
+  "examine": "It still looks annoyed.",
+  "value": 60,
+  "model": "hide",
+  "col": "#3a2a20",
+  "col2": "#6b4a2b"
+ },
+ "bear_cloak": {
+  "name": "Bear cloak",
+  "examine": "You feel larger, and slightly hungry.",
+  "value": 620,
+  "model": "cape",
+  "col": "#3a2c24",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "crafting": 34
+   },
+   "bonus": {
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 2,
+    "str": 1
+   }
+  }
+ },
+ "fox_fur": {
+  "name": "Fox fur",
+  "examine": "Soft, orange and one step ahead.",
+  "value": 70,
+  "model": "hide",
+  "col": "#c8682a",
+  "col2": "#6b4a2b"
+ },
+ "fox_scarf": {
+  "name": "Fox scarf",
+  "examine": "The head is not real. You check now and then.",
+  "value": 420,
+  "model": "scarf",
+  "col": "#c8682a",
+  "col2": "#f0e6d8",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "hunter": 20
+   },
+   "bonus": {
+    "trap": 3,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "spidersilk": {
+  "name": "Spidersilk",
+  "examine": "Stronger than it has any right to be.",
+  "value": 90,
+  "model": "string",
+  "col": "#f0f0f8",
+  "col2": "#6b4a2b"
+ },
+ "silk_string": {
+  "name": "Silk bowstring",
+  "examine": "It has no opinion about the weather.",
+  "value": 130,
+  "model": "string",
+  "col": "#dfe6ff",
+  "col2": "#8a8ab0"
+ },
+ "silkweave_hood": {
+  "name": "Silkweave hood",
+  "examine": "It is so light that you keep checking.",
+  "value": 700,
+  "model": "coif",
+  "col": "#dcdcee",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 25,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_magic": 5,
+    "def_magic": 6,
+    "def_melee": 2,
+    "def_ranged": 3
+   }
+  }
+ },
+ "silkweave_top": {
+  "name": "Silkweave robe top",
+  "examine": "Somebody knitted this in the dark. It shows, but only in the dark.",
+  "value": 2400,
+  "model": "robetop",
+  "col": "#dcdcee",
+  "col2": "#8a8ab0",
+  "trim": "#8a8ab0",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 25,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_magic": 13,
+    "def_magic": 14,
+    "def_melee": 4,
+    "def_ranged": 6
+   }
+  }
+ },
+ "silkweave_skirt": {
+  "name": "Silkweave robe bottom",
+  "examine": "It never creases. It does not know how.",
+  "value": 1800,
+  "model": "robeskirt",
+  "col": "#dcdcee",
+  "col2": "#8a8ab0",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 25,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_magic": 9,
+    "def_magic": 10,
+    "def_melee": 3,
+    "def_ranged": 5
+   }
+  }
+ },
+ "brood_fang": {
+  "name": "Broodmother's fang",
+  "examine": "It is as long as your arm, and better at this.",
+  "value": 9000,
+  "model": "dagger",
+  "col": "#e8e0c8",
+  "col2": "#5a2a2a",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 35
+   },
+   "bonus": {
+    "atk_melee": 38,
+    "str": 34
+   }
+  }
+ },
+ "nest": {
+  "name": "Magpie nest",
+  "examine": "Mostly twigs. Partly somebody's earring.",
+  "value": 60,
+  "model": "nest",
+  "col": "#7a5a38",
+  "col2": "#6b4a2b"
+ },
+ "maple_sap": {
+  "name": "Bucket of maple sap",
+  "examine": "Runny, sweet and in no hurry.",
+  "value": 18,
+  "model": "bucket",
+  "col": "#d8a85a",
+  "col2": "#6b4a2b"
+ },
+ "syrup": {
+  "name": "Jar of maple syrup",
+  "examine": "So that is what the sign meant.",
+  "value": 95,
+  "model": "honeyjar",
+  "col": "#b8641e",
+  "col2": "#6b4a2b"
+ },
+ "flapjack": {
+  "name": "Flapjack",
+  "examine": "It bends once, then never again.",
+  "value": 58,
+  "model": "bread",
+  "col": "#b8703a",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "charcoal": {
+  "name": "Charcoal",
+  "examine": "Wood, but with ambition.",
+  "value": 34,
+  "model": "ore",
+  "col": "#1f1f22",
+  "col2": "#3a3230"
+ },
+ "lantern": {
+  "name": "Lantern",
+  "examine": "Keeps the dark at a polite distance.",
+  "value": 60,
+  "model": "lantern",
+  "col": "#8a7a4a",
+  "col2": "#6b4a2b"
+ },
+ "wisp_lantern": {
+  "name": "Wisp lantern",
+  "examine": "It flickers when you tell a lie.",
+  "value": 0,
+  "model": "lantern",
+  "col": "#5a6a8a",
+  "col2": "#9fd8ff",
+  "untradeable": true,
+  "equip": {
+   "slot": "shield",
+   "req": {},
+   "bonus": {
+    "def_magic": 8,
+    "atk_magic": 4,
+    "def_melee": 4,
+    "def_ranged": 4,
+    "prayer": 1
+   }
+  }
+ },
+ "mail_pike": {
+  "name": "Muddy letter",
+  "examine": "To the man with salt in his beard.",
+  "value": 0,
+  "model": "letter",
+  "col": "#efe6cf",
+  "col2": "#b8352c",
+  "untradeable": true
+ },
+ "mail_marla": {
+  "name": "Muddy letter",
+  "examine": "To her who smells of cinnamon.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e6dcc0",
+  "col2": "#3f6a9a",
+  "untradeable": true
+ },
+ "mail_bram": {
+  "name": "Muddy letter",
+  "examine": "To the one with all ten fingers.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f0ead8",
+  "col2": "#6f9a3c",
+  "untradeable": true
+ },
+ "mail_wren": {
+  "name": "Muddy letter",
+  "examine": "To the lady who never misses.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e0d8c8",
+  "col2": "#d8a020",
+  "untradeable": true
+ },
+ "mail_fenn": {
+  "name": "Muddy letter",
+  "examine": "To the one who is always stretching.",
+  "value": 0,
+  "model": "letter",
+  "col": "#efe2c0",
+  "col2": "#c8682a",
+  "untradeable": true
+ },
+ "mail_rhea": {
+  "name": "Muddy letter",
+  "examine": "To whoever has fought everything twice.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8e0d0",
+  "col2": "#5a2a7a",
+  "untradeable": true
+ },
+ "mail_reeve": {
+  "name": "Letter with a black seal",
+  "examine": "To the Reeve. The handwriting is perfect. The ink is still wet.",
+  "value": 0,
+  "model": "letter",
+  "col": "#fbf8f0",
+  "col2": "#15110f",
+  "untradeable": true
+ },
+ "reply_marla": {
+  "name": "A recipe, for goblins",
+  "examine": "Step one is \"wash your hands\". Step two is \"no, really\".",
+  "value": 0,
+  "model": "letter",
+  "col": "#f4ead0",
+  "col2": "#c8682a",
+  "untradeable": true
+ },
+ "reply_aldous": {
+  "name": "A blessing, for goblins",
+  "examine": "It blesses them at some length, and asks for the hand bell back.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f4f0e0",
+  "col2": "#d8b040",
+  "untradeable": true
+ },
+ "reply_rhea": {
+  "name": "A threat, for goblins",
+  "examine": "It is four words long. One of them is \"or\".",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8e4dc",
+  "col2": "#7a1f1f",
+  "untradeable": true
+ },
+ "mailbag_hat": {
+  "name": "Mailbag hat",
+  "examine": "Fashion is what the biggest goblin is wearing.",
+  "value": 900,
+  "model": "coif",
+  "col": "#a68d5b",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "postal_cap": {
+  "name": "Postmaster's cap",
+  "examine": "It gives you a strong opinion about string.",
+  "value": 1500,
+  "model": "cap",
+  "col": "#2f4a7a",
+  "col2": "#d8b040",
+  "wear": "strawhat",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_magic": 2
+   }
+  }
+ },
+ "one_sock": {
+  "name": "Somebody's sock",
+  "examine": "Just the one.",
+  "value": 3,
+  "model": "sock",
+  "col": "#8a3a5a",
+  "col2": "#e8dcc0"
+ },
+ "pims_boot": {
+  "name": "Pim's boot",
+  "examine": "Left foot. It has been polished recently.",
+  "value": 0,
+  "model": "boots",
+  "col": "#5a3a22",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "policy": {
+  "name": "Insurance policy",
+  "examine": "It covers everything except spiders.",
+  "value": 0,
+  "model": "letter",
+  "col": "#efe6cf",
+  "col2": "#3a5a8a",
+  "untradeable": true
+ },
+ "fine_essence": {
+  "name": "Fine rune essence",
+  "examine": "It is quietly pleased with itself.",
+  "value": 22,
+  "model": "essence",
+  "col": "#dfe8ff",
+  "col2": "#6b4a2b"
+ },
+ "amber": {
+  "name": "Amber",
+  "examine": "There is a very surprised fly in it.",
+  "value": 180,
+  "model": "gem",
+  "col": "#e09a2a",
+  "col2": "#6b4a2b"
+ },
+ "amber_amulet": {
+  "name": "Amber amulet",
+  "examine": "The fly has a better view now.",
+  "value": 2600,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#e09a2a",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 12,
+    "prayer": 2
+   }
+  }
+ },
+ "mole_claw": {
+  "name": "Mole claw",
+  "examine": "Good for digging. Bad for handshakes.",
+  "value": 24,
+  "model": "fang",
+  "col": "#d8c8b0",
+  "col2": "#6b4a2b"
+ },
+ "mining_potion_3": {
+  "name": "Mining potion(3)",
+  "examine": "3 doses of mining potion. It smells of underground.",
+  "value": 90,
+  "model": "potion3",
+  "col": "#8a7a9a",
+  "col2": "#6b4a2b",
+  "potion": "mining",
+  "dose": 3
+ },
+ "mining_potion_2": {
+  "name": "Mining potion(2)",
+  "examine": "2 doses of mining potion. It smells of underground.",
+  "value": 60,
+  "model": "potion2",
+  "col": "#8a7a9a",
+  "col2": "#6b4a2b",
+  "potion": "mining",
+  "dose": 2
+ },
+ "mining_potion_1": {
+  "name": "Mining potion(1)",
+  "examine": "1 dose of mining potion. It smells of underground.",
+  "value": 30,
+  "model": "potion1",
+  "col": "#8a7a9a",
+  "col2": "#6b4a2b",
+  "potion": "mining",
+  "dose": 1
+ },
+ "coal_sack": {
+  "name": "Coal sack",
+  "examine": "Holds 24. Everything else you own goes black.",
+  "value": 900,
+  "model": "sack",
+  "col": "#3a3a40",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "miners_pasty": {
+  "name": "Miner's pasty",
+  "examine": "One end is jam. Nobody says which.",
+  "value": 40,
+  "model": "bread",
+  "col": "#c98a48",
+  "col2": "#6b4a2b",
+  "heal": 9
+ },
+ "pickett_pie": {
+  "name": "Ma Pickett's pie",
+  "examine": "It is a pie. That is as far as anybody has got.",
+  "value": 45,
+  "model": "pie",
+  "col": "#d8a050",
+  "col2": "#6b4a2b",
+  "heal": 10
+ },
+ "tea_tin": {
+  "name": "Tin of real tea",
+  "examine": "Leaves, dried, in a tin. It is not complicated, Tilda.",
+  "value": 0,
+  "model": "tin",
+  "col": "#2f5a3a",
+  "col2": "#efe2bc",
+  "untradeable": true
+ },
+ "canary_cage": {
+  "name": "Canary in a cage",
+  "examine": "She has seen things. She will not be drawn on them.",
+  "value": 0,
+  "model": "cage",
+  "col": "#d8b84a",
+  "col2": "#ffd830",
+  "untradeable": true
+ },
+ "tilda_letter": {
+  "name": "Tilda's letter",
+  "examine": "It begins \"Dear all\" and goes downhill.",
+  "value": 0,
+  "model": "letter",
+  "col": "#efe6cf",
+  "col2": "#c8982a",
+  "untradeable": true
+ },
+ "bandit_coif": {
+  "name": "Bandit's coif",
+  "examine": "It says: I work here.",
+  "value": 45,
+  "model": "coif",
+  "col": "#6a2f2a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 3,
+    "atk_ranged": 2
+   }
+  }
+ },
+ "vault_token": {
+  "name": "Vault token",
+  "examine": "Good for one honest burglary.",
+  "value": 400,
+  "model": "coins",
+  "col": "#8a8a92",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "nans_cutlass": {
+  "name": "Nan's cutlass",
+  "examine": "It has seen a lot of purses.",
+  "value": 18000,
+  "model": "sword",
+  "col": "#b8bec6",
+  "col2": "#8a1f1f",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 42
+   },
+   "bonus": {
+    "atk_melee": 49,
+    "str": 47
+   }
+  }
+ },
+ "burglar_gloves": {
+  "name": "Burglar's gloves",
+  "examine": "They have never been introduced to a doorbell.",
+  "value": 6000,
+  "model": "gloves",
+  "col": "#2a2a33",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "thieving": 38
+   },
+   "bonus": {
+    "atk_melee": 3,
+    "atk_ranged": 4,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 4
+   }
+  }
+ },
+ "receipts": {
+  "name": "Pile of receipts",
+  "examine": "\"Received with thanks.\" The signature is a row of notches.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f4f0e4",
+  "col2": "#3a2618",
+  "untradeable": true
+ },
+ "ribbon": {
+  "name": "Fenn's ribbon",
+  "examine": "For not falling off.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#d0803a",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "untradeable": true
+ },
+ "fenn_cap": {
+  "name": "Runner's cap",
+  "examine": "It makes you look faster from behind.",
+  "value": 0,
+  "model": "coif",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "fenn_vest": {
+  "name": "Runner's vest",
+  "examine": "There is a number on it. The number is 1.",
+  "value": 0,
+  "model": "leatherbody",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "body",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "fenn_shorts": {
+  "name": "Runner's trousers",
+  "examine": "They go past your knees before you do.",
+  "value": 0,
+  "model": "chaps",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "fenn_gloves": {
+  "name": "Runner's gloves",
+  "examine": "For gripping the air.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "fenn_shoes": {
+  "name": "Runner's shoes",
+  "examine": "They squeak when you stop. So do not stop.",
+  "value": 0,
+  "model": "boots",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "fenn_cape": {
+  "name": "Runner's cape",
+  "examine": "It is mostly there for the people behind you.",
+  "value": 0,
+  "model": "cape",
+  "col": "#d0803a",
+  "col2": "#f0e0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "agility": 20
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "tasting_spoon": {
+  "name": "Tasting spoon",
+  "examine": "It holds a pint. It is an ogre's teaspoon.",
+  "value": 4200,
+  "model": "spoon",
+  "col": "#b8bcc4",
+  "col2": "#6b4a2b",
+  "speed": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 25
+   },
+   "bonus": {
+    "atk_melee": 30,
+    "str": 39
+   }
+  }
+ },
+ "star_hat": {
+  "name": "Five-star hat",
+  "examine": "It is taller than some of the people who wear one.",
+  "value": 0,
+  "model": "tallhat",
+  "col": "#fbf6e4",
+  "col2": "#6b4a2b",
+  "wear": "cook_hat",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "cooking": 40
+   },
+   "bonus": {
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5,
+    "prayer": 2
+   }
+  }
+ }
+}
