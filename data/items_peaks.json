@@ -1,0 +1,641 @@
+{
+ "larch_logs": {
+  "name": "Larch logs",
+  "examine": "They smell of a much warmer hillside.",
+  "value": 110,
+  "model": "logs",
+  "col": "#b5793a",
+  "col2": "#6b4a2b"
+ },
+ "larch_plank": {
+  "name": "Larch plank",
+  "examine": "It bends before it breaks. A good example to everybody.",
+  "value": 220,
+  "model": "plank",
+  "col": "#d59a52",
+  "col2": "#6b4a2b"
+ },
+ "hoarstone": {
+  "name": "Hoarstone",
+  "examine": "It is cold in the hand, and gets colder.",
+  "value": 320,
+  "model": "ore",
+  "col": "#cfe6f2",
+  "col2": "#6f7684"
+ },
+ "hoarsteel_bar": {
+  "name": "Hoarsteel bar",
+  "examine": "Do not lick it. Somebody always does.",
+  "value": 620,
+  "model": "bar",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b"
+ },
+ "hoarsteel_sword": {
+  "name": "Hoarsteel sword",
+  "examine": "It leaves a small, very neat cold place in things.",
+  "value": 26000,
+  "model": "sword",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 50
+   },
+   "bonus": {
+    "atk_melee": 56,
+    "str": 54
+   }
+  }
+ },
+ "hoarsteel_battleaxe": {
+  "name": "Hoarsteel battleaxe",
+  "examine": "For chopping, and for chilling drinks.",
+  "value": 34000,
+  "model": "battleaxe",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "speed": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 50
+   },
+   "bonus": {
+    "atk_melee": 61,
+    "str": 80
+   }
+  }
+ },
+ "hoarsteel_helm": {
+  "name": "Hoarsteel full helm",
+  "examine": "Your ears will never be warm again.",
+  "value": 16000,
+  "model": "helm",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 32,
+    "def_ranged": 32,
+    "def_magic": 4,
+    "atk_magic": -6,
+    "atk_ranged": -2
+   }
+  }
+ },
+ "hoarsteel_platebody": {
+  "name": "Hoarsteel platebody",
+  "examine": "You can see your breath on it.",
+  "value": 56000,
+  "model": "platebody",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 87,
+    "def_ranged": 87,
+    "def_magic": 4,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "hoarsteel_platelegs": {
+  "name": "Hoarsteel platelegs",
+  "examine": "Put them on quickly.",
+  "value": 28000,
+  "model": "platelegs",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 55,
+    "def_ranged": 55,
+    "def_magic": 3,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "hoarsteel_shield": {
+  "name": "Hoarsteel kiteshield",
+  "examine": "It frosts over, and then you can write rude words on it.",
+  "value": 24000,
+  "model": "shield",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 53,
+    "def_ranged": 53,
+    "def_magic": 4,
+    "atk_magic": -8,
+    "atk_ranged": -3
+   }
+  }
+ },
+ "hoarsteel_boots": {
+  "name": "Hoarsteel boots",
+  "examine": "They crunch even indoors.",
+  "value": 9000,
+  "model": "boots",
+  "col": "#bcd6e4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 14,
+    "def_ranged": 14
+   }
+  }
+ },
+ "goat_horn": {
+  "name": "Ibex horn",
+  "examine": "It was attached to an opinion.",
+  "value": 90,
+  "model": "horn",
+  "col": "#a8946e",
+  "col2": "#6b4a2b"
+ },
+ "ibex_pelt": {
+  "name": "Ibex pelt",
+  "examine": "Warm, tough, and it smells of cliff.",
+  "value": 130,
+  "model": "hide",
+  "col": "#b3a487",
+  "col2": "#6b4a2b"
+ },
+ "ibex_coif": {
+  "name": "Ibex coif",
+  "examine": "The ears are for show.",
+  "value": 3200,
+  "model": "coif",
+  "col": "#b3a487",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 50,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_ranged": 13,
+    "def_melee": 18,
+    "def_ranged": 18,
+    "def_magic": 18
+   }
+  }
+ },
+ "ibex_coat": {
+  "name": "Ibex coat",
+  "examine": "You will be taken for a goat in poor light.",
+  "value": 9600,
+  "model": "leatherbody",
+  "col": "#b3a487",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 50,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_ranged": 27,
+    "def_melee": 38,
+    "def_ranged": 38,
+    "def_magic": 38
+   }
+  }
+ },
+ "ibex_chaps": {
+  "name": "Ibex chaps",
+  "examine": "Good for kneeling in snow, which happens more than you would think.",
+  "value": 6400,
+  "model": "chaps",
+  "col": "#b3a487",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 50,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_ranged": 18,
+    "def_melee": 28,
+    "def_ranged": 28,
+    "def_magic": 28
+   }
+  }
+ },
+ "ibex_mitts": {
+  "name": "Ibex mitts",
+  "examine": "The fingers are free. The rest of you is not.",
+  "value": 3200,
+  "model": "gloves",
+  "col": "#b3a487",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 50,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_ranged": 12,
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 12
+   }
+  }
+ },
+ "horn_bow": {
+  "name": "Horn bow",
+  "examine": "Two horns and a strong opinion between them.",
+  "value": 14000,
+  "model": "shortbow",
+  "col": "#c9b48a",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "range": 8,
+  "two_handed": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 55
+   },
+   "bonus": {
+    "atk_ranged": 78,
+    "rstr": 5
+   }
+  }
+ },
+ "icicle": {
+  "name": "Icicle",
+  "examine": "Free, sharp, and gone by spring.",
+  "value": 150,
+  "model": "icicles",
+  "col": "#b9def0",
+  "col2": "#6b4a2b",
+  "speed": 4,
+  "range": 7,
+  "stack": true,
+  "thrown": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 50
+   },
+   "bonus": {
+    "atk_ranged": 38,
+    "rstr": 35
+   }
+  }
+ },
+ "snowbear_pelt": {
+  "name": "Snow bear pelt",
+  "examine": "There is a lot of it.",
+  "value": 420,
+  "model": "hide",
+  "col": "#eef2f2",
+  "col2": "#6b4a2b"
+ },
+ "bearskin_cloak": {
+  "name": "Bearskin cloak",
+  "examine": "Like being hugged by somebody who has stopped minding.",
+  "value": 2600,
+  "model": "cape",
+  "col": "#e6ecec",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "defence": 50
+   },
+   "bonus": {
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "woolly_hat": {
+  "name": "Woolly hat",
+  "examine": "The bobble is not negotiable.",
+  "value": 60,
+  "model": "woolly_hat",
+  "col": "#b8423a",
+  "col2": "#f0ece0",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_ranged": 1
+   }
+  }
+ },
+ "woolly_mitts": {
+  "name": "Woolly mittens",
+  "examine": "On a string, so that you cannot lose them or play the lute.",
+  "value": 50,
+  "model": "mitts",
+  "col": "#3a6a9a",
+  "col2": "#f0ece0",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_ranged": 1
+   }
+  }
+ },
+ "woolly_scarf": {
+  "name": "Woolly scarf",
+  "examine": "Four yards long. Gwenda gets carried away.",
+  "value": 70,
+  "model": "scarf",
+  "col": "#c8923a",
+  "col2": "#7a3a34",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_ranged": 1
+   }
+  }
+ },
+ "sliders_hat": {
+  "name": "Slider's hat",
+  "examine": "Two bobbles. It means that you know what you are doing.",
+  "value": 4000,
+  "model": "woolly_hat",
+  "col": "#2f8a8a",
+  "col2": "#ffd24a",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 4
+   }
+  }
+ },
+ "raw_snowfin": {
+  "name": "Raw snowfin",
+  "examine": "It has never been warm, and has no idea what is coming.",
+  "value": 240,
+  "model": "fish",
+  "col": "#a9cbdc",
+  "col2": "#6b4a2b"
+ },
+ "snowfin": {
+  "name": "Cooked snowfin",
+  "examine": "Pink, and surprised.",
+  "value": 330,
+  "model": "fish",
+  "col": "#d88a5a",
+  "col2": "#6b4a2b",
+  "heal": 17
+ },
+ "raw_hare": {
+  "name": "Raw hare",
+  "examine": "It was faster than this yesterday.",
+  "value": 60,
+  "model": "drumstick",
+  "col": "#b8706a",
+  "col2": "#6b4a2b"
+ },
+ "mountain_stew": {
+  "name": "Mountain stew",
+  "examine": "Barnaby says that everything is soup. This nearly is.",
+  "value": 180,
+  "model": "bowl",
+  "col": "#8a6a4a",
+  "col2": "#a8602a",
+  "heal": 13
+ },
+ "roof_pasty": {
+  "name": "Eaveswick pasty",
+  "examine": "A meal with a handle.",
+  "value": 230,
+  "model": "pasty",
+  "col": "#d8a050",
+  "col2": "#6b4a2b",
+  "heal": 15
+ },
+ "goat_cheese": {
+  "name": "Ibex cheese",
+  "examine": "Nobody likes to say how they milk them.",
+  "value": 45,
+  "model": "cheese",
+  "col": "#f0dc9a",
+  "col2": "#a88a5a",
+  "heal": 6
+ },
+ "cheese_pot": {
+  "name": "Pot of melted cheese",
+  "examine": "One pot, several forks, no survivors.",
+  "value": 320,
+  "model": "bowl",
+  "col": "#54575d",
+  "col2": "#f4cf5a",
+  "heal": 16
+ },
+ "hot_cocoa": {
+  "name": "Hot cocoa",
+  "examine": "The skin on top is the best part. Barnaby is wrong about this.",
+  "value": 40,
+  "model": "mug",
+  "col": "#c8d0d8",
+  "col2": "#5a3222",
+  "heal": 4
+ },
+ "blessed_ash": {
+  "name": "Blessed ash",
+  "examine": "It used to be a log and somebody's leg. It is at peace with that.",
+  "value": 140,
+  "model": "ash_heap",
+  "col": "#b8b4ac",
+  "col2": "#ff8a2a",
+  "stack": true
+ },
+ "ash_incense": {
+  "name": "Ash incense",
+  "examine": "Light it and be calm. The calm costs extra.",
+  "value": 420,
+  "model": "incense",
+  "col": "#7a6a5a",
+  "col2": "#a83a34"
+ },
+ "tenancy_agreement": {
+  "name": "Tenancy agreement",
+  "examine": "One room, top floor. For one winter.",
+  "value": 0,
+  "model": "agreement",
+  "col": "#e8dcb8",
+  "col2": "#8a2a2a",
+  "untradeable": true
+ },
+ "summer_lantern": {
+  "name": "Summer lantern",
+  "examine": "Hoarsteel, so that it does not melt. It is empty.",
+  "value": 0,
+  "model": "warm_lantern",
+  "col": "#bcd6e4",
+  "col2": "#3a4a58",
+  "untradeable": true
+ },
+ "summer_lit": {
+  "name": "Lit summer lantern",
+  "examine": "Two weeks of summer. You can hear a bee in it.",
+  "value": 0,
+  "model": "warm_lantern",
+  "col": "#bcd6e4",
+  "col2": "#ffb040",
+  "untradeable": true
+ },
+ "slide_token": {
+  "name": "Slide token",
+  "examine": "Good for one go, or for showing off.",
+  "value": 0,
+  "model": "token",
+  "col": "#d8b050",
+  "col2": "#a87a2a",
+  "stack": true,
+  "untradeable": true
+ },
+ "tea_tray": {
+  "name": "Tea tray",
+  "examine": "It has been down more mountains than you have.",
+  "value": 30,
+  "model": "tray",
+  "col": "#8a8f98",
+  "col2": "#b98a3a"
+ },
+ "larch_sledge": {
+  "name": "Larch sledge",
+  "examine": "Five feet long and in a hurry.",
+  "value": 1800,
+  "model": "sled",
+  "col": "#c98a4a",
+  "col2": "#54575d"
+ },
+ "racing_sledge": {
+  "name": "Racing sledge",
+  "examine": "Hoarsteel runners. The brake is decorative.",
+  "value": 7000,
+  "model": "sled",
+  "col": "#a83a34",
+  "col2": "#bcd6e4"
+ },
+ "top_floor_key": {
+  "name": "Key to the top floor",
+  "examine": "The label says: DO NOT LOSE. It weighs as much as the door.",
+  "value": 95000,
+  "model": "big_key",
+  "col": "#c9a86a",
+  "col2": "#8a7a58",
+  "speed": 4,
+  "special": "lockout",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 70
+   },
+   "bonus": {
+    "atk_melee": 80,
+    "str": 77
+   }
+  }
+ },
+ "lodger_slippers": {
+  "name": "The Lodger's slippers",
+  "examine": "A size that does not have a number.",
+  "value": 60000,
+  "model": "slippers",
+  "col": "#6a3348",
+  "col2": "#eef5fa",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "str": 3,
+    "prayer": 2
+   }
+  }
+ },
+ "lodger_nightcap": {
+  "name": "The Lodger's nightcap",
+  "examine": "It still thinks that it is bedtime.",
+  "value": 40000,
+  "model": "nightcap",
+  "col": "#6a3348",
+  "col2": "#eef5fa",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 60,
+    "defence": 30
+   },
+   "bonus": {
+    "atk_magic": 8,
+    "def_magic": 10,
+    "prayer": 2
+   }
+  }
+ },
+ "long_poker": {
+  "name": "The long poker",
+  "examine": "For fires that are a long way off, and for monks who are asleep.",
+  "value": 60000,
+  "model": "staff",
+  "col": "#54575d",
+  "col2": "#ff8a2a",
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "fire_rune",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 55
+   },
+   "bonus": {
+    "atk_magic": 22,
+    "atk_melee": 20,
+    "str": 18
+   }
+  }
+ }
+}

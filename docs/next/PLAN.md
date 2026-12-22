@@ -27,9 +27,9 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [x] **Sallowfen.** `scripts/content/fen/`. Quests: Mind the Gap, The Witch Is Not In, Old Maud (first new boss). Bellmetal, greater potions, eels, pike, bog oak, punts, area tasks, its own music. (22 December)
 - [ ] **Still to do in the Sallowfen:** Will and the Wisp (needs Smoke Without Fire in Greyoak), eelskin gear, pets.
 - [x] **Kettle Hills** (`kettle`), **Glassmoor** (`glass`), and two new places: **the Long Dry** (`sands`) and **the Verge** (`jungle`). Also **the Far Water** (`ocean`). (22 December)
-- [ ] **The Forfeit** and the end of the story (`finale`): half built, saved on the branch `wip-regions`.
+- [x] **The Forfeit** and the end of the story (`finale`). (22 December)
 - [x] **Greyoak and the East Bank** (`north`). (22 December)
-- [ ] **Ashfields and Four Seas** (`seas`) and **the southern mountains** (`peaks`): half built, saved on the branch `wip-regions`. Each builder's copy started from commit b695c45.
+- [x] **Ashfields and Four Seas** (`seas`) and **the southern mountains** (`peaks`). (22 December)
 - [x] **Simulated adventurers.** `scripts/core/crowd.gd`, `scripts/world/adventurer.gd`. Packs add places for them through `SITES` and `RESTS`. Also pets (`scripts/content/extras/`) and special attacks (`DB.SPECIALS`, `"special"` on a weapon). (22 December)
 - [ ] **Left over from the reviews** in `reviews/`: redrawing port tasks for pay, repeated race prizes, crafting that earns too much, more to unlock at high levels, save backups, touch controls.
 

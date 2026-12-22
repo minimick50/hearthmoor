@@ -64,6 +64,8 @@ After that the world opens up in several directions, and you can take them in an
 | The Long Dry, a desert with the city of Tamarisk | A ship from Saltwhistle Docks | Level 30 |
 | The Verge, a jungle | The same ship, or on foot from the desert | Level 45 |
 | The Glassmoor and the Inverted Tower | South of the Kettle Hills, or a causeway from the Sallowfen | Level 60 |
+| The Roof, snowy mountains | On foot from the south of the jungle, or by ship | Level 40 |
+| The Forfeit, where the story ends | South-east of the Kettle Hills, or Crispin's coach from Tallowgate | Level 80 |
 | The Southern Deep | Your own boat, and a deck gun | Level 55 Sailing |
 
 The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.

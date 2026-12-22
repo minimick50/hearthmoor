@@ -17,6 +17,7 @@ const SLATE := [8, 1.5]
 const THATCH := [9, 1.5]
 const METAL := [12, 1.0]
 const FLAT := [0, 1.0]
+const SNOW := [20, 2.0]
 const CREAM := ["#e2d5b4", "#d9c79e", "#e6dcc6", "#dcc9a8", "#e0cfae"]
 ## Extra details by position on the map: floors, sign (an item icon), trim (shutters and doors), roof material, plaster.
 const LOOKS := {
@@ -246,7 +247,7 @@ static func _upper_wall(p: Pen, length: float, y: float, o: Dictionary) -> void:
 
 static func _roof(p: Pen, r: Dictionary, y: float, grow: float, k: Dictionary, o: Dictionary) -> void:
 	var kind: String = k.get("roof", "tile")
-	var tex: Array = {"tile": TILE, "slate": SLATE, "thatch": THATCH}[kind]
+	var tex: Array = {"tile": TILE, "slate": SLATE, "thatch": THATCH, "snow": SNOW}[kind]
 	var col := Color(k.get("tint", r.color)) if kind != "thatch" else Color("#c9a95f")
 	var thick := 0.26 if kind == "thatch" else 0.13
 	var wide: bool = r.w >= r.h                              # the ridge follows the long side
@@ -258,6 +259,7 @@ static func _roof(p: Pen, r: Dictionary, y: float, grow: float, k: Dictionary, o
 	var eave := 0.42
 	var gab := 0.34
 	var slope := Vector2(b / 2.0, up).normalized()
+	var from := p.n.size()
 	for s: float in [1.0, -1.0]:
 		p.at = frame * Transform3D(Basis(Vector3.UP, 0.0 if s > 0 else PI), Vector3.ZERO)
 		var x0 := -a / 2.0 - gab
@@ -282,6 +284,8 @@ static func _roof(p: Pen, r: Dictionary, y: float, grow: float, k: Dictionary, o
 			var pts := [Vector3(face, out.y - 0.20, out.x), Vector3(face, top.y - 0.22, 0.0), Vector3(face, top.y + 0.02, 0.0), Vector3(face, out.y + 0.02, out.x)]
 			if e > 0: p.quad(pts[0], pts[1], pts[2], pts[3], o.timber.lightened(0.06), GRAIN, true, true)
 			else: p.quad(pts[1], pts[0], pts[3], pts[2], o.timber.lightened(0.06), GRAIN, true, true)
+	# Snow lies soft, and catches the light like the ground does.
+	if kind == "snow": for i in range(from, p.n.size()): if absf(p.n[i].y) > 0.1: p.n[i] = Vector3(p.n[i].x * 0.4, 1.0, p.n[i].z * 0.4).normalized()
 	p.at = frame
 	var rt := up + thick * slope.x + 0.02
 	p.at = frame * Transform3D(Basis(Vector3.RIGHT, PI / 4.0), Vector3(0, rt - 0.06, 0))
