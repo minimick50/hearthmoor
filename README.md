@@ -1,1 +1,109 @@
-# hearthmoor
+# Hearthmoor
+
+A single-player, old-school style skilling RPG made in Godot 4.8. The models are made with Blender scripts. The art, sounds, maps and code were made for this project. The skills, the experience table and some monster ideas, such as crabs that look like rocks, follow Old School RuneScape. It is not connected to Jagex.
+
+## Play
+
+The ready-made builds are separate downloads. Unzip the one you want.
+
+- **Windows:** run `Hearthmoor.exe`.
+- **Linux:** run `Hearthmoor.x86_64`.
+- **Browser:** the files need a web server. In the unzipped folder run `python -m http.server`, then open `http://localhost:8000`.
+
+To make your own builds, open the project in Godot and choose **Project > Export**. The three presets are already set up.
+
+## Open it in Godot
+
+1. Install Godot 4.8 or newer (the standard version, not .NET).
+2. In the Project Manager choose **Import** and pick `project.godot`.
+3. Press **F5** to play.
+
+## Controls
+
+| Action | Control |
+|---|---|
+| Walk, use, attack | Left-click |
+| More options | Right-click |
+| Turn the camera | Arrow keys, WASD, or drag with the middle mouse button |
+| Zoom | Mouse wheel |
+| Run | R, or the boot by the minimap |
+| Steer your boat | Left-click the water, the minimap or the sea chart |
+| Trim the sails in a gust | Space, or the button in the sailing panel |
+| World map | M |
+| Tabs | F1 to F8 |
+| Close a window | Escape |
+
+The game saves every 30 seconds, when you quit, and when the window loses focus.
+
+## First ten minutes
+
+1. Talk to Warden Tobin, just south of where you start.
+2. Chop a tree, then click the tinderbox and the logs to light a fire.
+3. Net some shrimps at Saltwhistle Docks, south of town, and cook them on the fire.
+4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
+5. Ask Baker Marla about her cake. That is the first quest.
+
+The quest tab lists 30 starter tasks that lead you through most of the skills.
+
+## Construction, Hunter and Sailing
+
+**Construction**
+1. Take logs and some coins to the Timber Yard, north of the chapel. Click the sawmill to make planks.
+2. Buy a hammer, a saw and nails from Bram, who stands beside it.
+3. Click the boarded front door of the big house next to the yard. It costs 1,000 coins.
+4. Click a blue building space inside and choose what to build. More rooms open as you level up.
+
+**Hunter**
+1. Talk to Sable at the Trapper's Camp, west of the forge. Ask to be taught and you get a free bird snare.
+2. Lay the snare near the red finches just south of the camp, step back and wait.
+3. Click it to check it when something is caught, or to reset it if it has fallen over.
+
+**Sailing**
+1. Talk to Merrin at Saltwhistle Docks and take the free raft.
+2. Click the mooring at the end of the dock, then click the water to sail. Gull Rock is due east.
+3. Use the task board at each port to carry cargo, and sail up to the green rings to chart them.
+4. Merrin builds bigger boats, faster sails and a salvage hook for wrecks.
+
+## Crabs
+
+- **Sand crabs** live on Pincer Beach, south of Willow Pond. **Rock crabs** live on the shore east of the mine and on Gull Rock.
+- They look like rocks until you stand next to them. Stand in the middle of four and they all attack.
+- They hit softly and have plenty of Hitpoints, so they are good for training. After ten minutes they get used to you. Walk well away and come back to stir them up again.
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `scripts/core/db.gd` | Almost all the numbers: trees, rocks, fish, crops, spells, prayers, monsters, drops, shops, recipes, quests |
+| `scripts/core/house.gd` | Rooms, furniture and what each piece does |
+| `scripts/core/hunter.gd` | Traps, animals and catch chances |
+| `scripts/core/sea.gd` | Ports, sea areas, charting spots, wrecks, races and boat parts |
+| `scripts/core/sailing.gd`, `scripts/world/boat.gd` | Port tasks, salvage, the shipyard, and how the boat moves |
+| `scripts/core/` | Skills, combat, farming, conversations, the exchange, saving |
+| `scripts/world/map_data.gd` | The map: the main island, the four small islands, buildings, trees, monsters |
+| `scripts/world/` | Pathfinding, movement, monsters, the world scene |
+| `scripts/ui/` | Side tabs, minimap, windows, right-click menu |
+| `data/items.json` | Every item. Made by `tools/gen_items.py` |
+| `tools/` | The Blender, item and sound scripts |
+| `assets_src/` | Blender files for the characters and scenery |
+| `docs/` | The Old School RuneScape review and how to add content |
+| `scripts/content/` | Add-on packs for new lands, people and quests. See `docs/content-packs.md` |
+| `tests/` | The automatic tests |
+
+## Tests
+
+```bash
+godot --headless --path . -- --test
+```
+
+```bash
+godot --path . -- --clicks
+```
+
+Add names to run only some parts, such as `--test skills,sailing` or `--clicks build`.
+
+The first plays every skill, recipe, monster, quest and shop without a screen. The second plays with real mouse clicks and needs a screen.
+
+## Licence notes
+
+The two fonts, Jersey 10 and Jersey 15, use the SIL Open Font Licence. The licence files are in `assets/fonts`. The game runs on the Godot Engine, which uses the MIT licence. `LICENCES.txt` has the full texts, and belongs with any copy you share.

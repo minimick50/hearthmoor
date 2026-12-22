@@ -1,0 +1,204 @@
+class_name Combat
+extends RefCounted
+## Old-school combat maths. An attack roll is compared with a defence roll, then damage is random up to a max hit.
+
+const MELEE_STYLES := [["Accurate", "attack"], ["Aggressive", "strength"], ["Defensive", "defence"], ["Controlled", "shared"]]
+const RANGED_STYLES := [["Accurate", "ranged"], ["Rapid", "ranged"], ["Longrange", "shared"]]
+
+static func prayer_mult(stat: String) -> float:
+	var m := 1.0
+	for p: String in Game.active_prayers: m = maxf(m, float(DB.prayer(p).get(stat, 1.0)))
+	return m
+
+static func hit_chance(atk: float, dfn: float) -> float:
+	if atk > dfn: return 1.0 - (dfn + 2.0) / (2.0 * (atk + 1.0))
+	return atk / (2.0 * (dfn + 1.0))
+
+static func style() -> String:
+	if Game.autocast != "": return "magic"
+	return "ranged" if Game.weapon().has("range") else "melee"
+
+static func styles() -> Array: return RANGED_STYLES if Game.weapon().has("range") else MELEE_STYLES
+
+static func effective(stat: String, stance: int) -> int: return int(floorf(Game.cur(stat) * prayer_mult(stat))) + stance + 8
+
+static func attack_roll(kind: String) -> int:
+	var st := Game.combat_style
+	match kind:
+		"ranged": return effective("ranged", 3 if st == 0 else 0) * (Game.bonus("atk_ranged") + 64)
+		"magic": return effective("magic", 0) * (Game.bonus("atk_magic") + 64)
+	return effective("attack", 3 if st == 0 else (1 if st == 3 else 0)) * (Game.bonus("atk_melee") + 64)
+
+static func max_hit(kind: String, spell := "") -> int:
+	var st := Game.combat_style
+	match kind:
+		"ranged": return int((effective("ranged", 3 if st == 0 else 0) * (Game.bonus("rstr") + 64) + 320) / 640.0)
+		"magic": return int(DB.spell(spell).max)
+	return int((effective("strength", 3 if st == 1 else (1 if st == 3 else 0)) * (Game.bonus("str") + 64) + 320) / 640.0)
+
+static func defence_roll(kind: String) -> int:
+	var st := Game.combat_style
+	var d := effective("defence", 3 if st == 2 and style() == "melee" else (1 if st == 3 else 0))
+	if kind == "magic": d = int(0.7 * effective("magic", 0) + 0.3 * d)
+	return d * (Game.bonus("def_" + kind) + 64)
+
+static func npc_def_roll(n: Npc) -> int: return (int(n.def.def) + 9) * 64
+
+## Returns false if the attack could not be made.
+static func player_attack(p: Player, n: Npc, once := "") -> bool:
+	if n.def.has("slayer") and Game.lvl("slayer") < int(n.def.slayer):
+		Game.say("You need a Slayer level of %d to harm this creature." % n.def.slayer)
+		return false
+	if n.id == "hollow_king" and Game.quests.king < 3:
+		Game.say("A cold force holds you back.")
+		return false
+	var spell := once if once != "" else Game.autocast
+	var kind := "magic" if spell != "" else style()
+	var out_of := false
+	var thrown_col := Color(Game.weapon().get("col", "#ffffff"))
+	var is_thrown: bool = kind == "ranged" and Game.weapon().get("thrown", false)
+	var speed: int = 5 if kind == "magic" else Game.weapon().get("speed", 4)
+	if kind == "magic":
+		if not Actions.can_cast(spell): return false
+		Actions.spend_runes(spell)
+	elif kind == "ranged":
+		var thrown: bool = Game.weapon().get("thrown", false)
+		if not thrown and not Game.equip.has("ammo"):
+			Game.say("You reach for an arrow and find none.")
+			return false
+		if Game.combat_style == 1: speed -= 1
+		var from := "weapon" if thrown else "ammo"
+		var am: Dictionary = Game.equip[from]
+		am.qty = int(am.qty) - 1
+		out_of = am.qty <= 0
+		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
+	p.attack_cd = speed
+	var dmg := 0
+	var hit := randf() < hit_chance(attack_roll(kind), npc_def_roll(n))
+	var top := max_hit(kind, spell)
+	if hit: dmg = randi_range(1 if top > 0 else 0, top)
+	dmg = mini(dmg, n.hp)
+	var delay := 0
+	match kind:
+		"magic":
+			p.model.play("cast", 0.8)
+			Sfx.play("magic", 0.7)
+			delay = 1 + n.dist(p.tile) / 4
+			Game.world.projectile(p, n, Color(DB.spell(spell).col), delay, true)
+			Game.add_xp("magic", float(DB.spell(spell).xp))
+			Game.note("cast", spell)
+		"ranged":
+			p.model.play("bow" if not is_thrown else "slash", 0.7)
+			Sfx.play("bow", 0.7)
+			delay = 1 + n.dist(p.tile) / 6
+			Game.world.projectile(p, n, thrown_col if is_thrown else Color("#b58a55"), delay, is_thrown)
+		_:
+			var md: String = Game.weapon().get("model", "")
+			p.model.play("stab" if md in ["dagger", ""] else "slash", 0.6)
+	if out_of:
+		Game.equip.erase("weapon" if is_thrown else "ammo")
+		if is_thrown:
+			Game.combat_style = 0
+			Game.say("That was your last one.")
+		Game.equip_changed.emit()
+	if delay == 0: land(p, n, dmg, kind, hit)
+	else: Game.world.later(delay, func() -> void: land(p, n, dmg, kind, hit))
+	return true
+
+static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
+	if n.dead or not is_instance_valid(n): return
+	dmg = mini(dmg, n.hp)
+	n.hp -= dmg
+	n.last_hit_tick = Game.ticks
+	Game.world.hitsplat(n, dmg)
+	if kind == "magic" and not hit: Sfx.play("splashspell")
+	else: Sfx.play("hit" if dmg > 0 else "block", 0.7)
+	n.play("block", 0.4)
+	if n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
+	give_xp(dmg, kind)
+	if n.hp <= 0: kill(p, n, kind)
+
+static func give_xp(dmg: int, kind: String) -> void:
+	if dmg <= 0: return
+	Game.add_xp("hitpoints", dmg * 1.33)
+	var st := Game.combat_style
+	match kind:
+		"magic": Game.add_xp("magic", dmg * 2.0)
+		"ranged":
+			if st == 2: Game.add_xp("ranged", dmg * 2.0); Game.add_xp("defence", dmg * 2.0)
+			else: Game.add_xp("ranged", dmg * 4.0)
+		_:
+			if st == 3: for s: String in ["attack", "strength", "defence"]: Game.add_xp(s, dmg * 1.33)
+			else: Game.add_xp(MELEE_STYLES[st][1], dmg * 4.0)
+
+static func npc_attack(n: Npc, p: Player, kind: String) -> void:
+	# acc is the monster's accuracy. Weak ones have a large minus, so they mostly miss.
+	var roll := (int(n.def.atk) + 9) * maxi(8, 64 + int(n.def.get("acc", 0)))
+	var hit := randf() < hit_chance(roll, defence_roll(kind))
+	var dmg := randi_range(0, int(n.def.max)) if hit else 0
+	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = 0
+	p.under_attack_by = n
+	n.last_hit_tick = Game.ticks
+	if kind == "melee":
+		n.play("slash" if n.def.get("look", "") != "" else "attack", 0.6)
+		p.hurt(dmg, n)
+		if p.target == null or p.fighting: if p.model.shot == "": p.model.play("block", 0.4)
+	else:
+		n.play("cast" if kind == "magic" else "bow", 0.7)
+		var delay := 1 + n.dist(p.tile) / 5
+		var col := Color("#ff6a28") if n.id == "drake" else (Color("#7fe0d8") if kind == "magic" else Color("#b58a55"))
+		Game.world.projectile(n, p, col, delay, kind == "magic")
+		Game.world.later(delay, func() -> void: if not p.dying: p.hurt(dmg, n))
+
+static func kill(p: Player, n: Npc, kind: String) -> void:
+	n.die()
+	if p.target == n: p.stop()
+	if p.under_attack_by == n: p.under_attack_by = null
+	Game.kills[n.id] = int(Game.kills.get(n.id, 0)) + 1
+	Game.event("kill")
+	Game.note("kill", n.id)
+	Packs.killed(n)
+	if kind == "ranged": Game.event("shoot")
+	if kind == "magic": Game.event("cast")
+	for d: Array in roll_drops(n.def): Game.world.drop_item(d[0], d[1], n.center_tile())
+	if n.id == Game.slayer.npc and Game.slayer.left > 0:
+		Game.add_xp("slayer", float(n.def.hp))
+		Game.slayer.left -= 1
+		Game.quests_changed.emit()
+		if Game.slayer.left == 0:
+			Game.slayer.streak += 1
+			var pts: int = 10 + mini(10, int(DB.NPCS[n.id].level) / 5)
+			Game.slayer.points += pts
+			Game.slayer.npc = ""
+			Game.say("That was the last of them. You earn %d Slayer points. Captain Rhea will have another job." % pts, Color("#7f0000"))
+			Game.event("slay")
+			Game.note("slay", n.id)
+	if n.id == "goblin" and Game.quests.ledger == 1 and not Game.has("stolen_ledger"):
+		if int(Game.kills.goblin) % 3 == 0 or randf() < 0.3:
+			Game.world.drop_item("stolen_ledger", 1, n.center_tile())
+			Game.say("The goblin drops a chewed ledger.", Color("#7f0000"))
+	if n.id == "hollow_king":
+		if Game.quests.king == 3:
+			Game.give("hollow_crown")
+			Game.set_quest("king", 4)
+			Game.say("The Hollow King falls. You take his crown.", Color("#7f0000"))
+
+static func roll_drops(def: Dictionary) -> Array:
+	var out: Array = []
+	for a: Array in def.get("always", []): out.append([a[0], randi_range(a[1], a[2])])
+	_roll(def.get("drops", []), out)
+	# Rare things are rolled on their own: [item, one in this many kills].
+	for d: Array in def.get("rare", []): if randf() * float(d[1]) < 1.0: out.append([d[0], 1])
+	return out
+
+static func _roll(list: Array, out: Array) -> void:
+	var total := 0
+	for d: Array in list: total += int(d[3])
+	if total <= 0: return
+	var r := randi_range(1, total)
+	for d: Array in list:
+		r -= int(d[3])
+		if r > 0: continue
+		if String(d[0]).begins_with("@"): _roll(DB.DROP_TABLES[String(d[0]).substr(1)], out)
+		elif d[0] != "nothing": out.append([d[0], randi_range(d[1], d[2])])
+		return

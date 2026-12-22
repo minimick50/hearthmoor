@@ -1,0 +1,140 @@
+extends Node
+## Takes pictures of the game. Run: godot --path . -- --shots <folder> [name,name...]
+
+var main: Node3D
+var out := ""
+var only: PackedStringArray = []
+
+func _ready() -> void:
+	var a := OS.get_cmdline_user_args()
+	out = a[a.find("--shots") + 1]
+	if a.size() > a.find("--shots") + 2: only = a[a.find("--shots") + 2].split(",")
+	run.call_deferred()
+
+func say_all() -> void:
+	Game.say("Welcome to Hearthmoor, Adventurer.")
+	Game.say("You get some logs.")
+
+func want(n: String) -> bool: return only.is_empty() or n in only
+
+func snap(n: String, wait := 0.5) -> void:
+	await get_tree().create_timer(wait).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, n])
+
+func go(x: int, z: int, yaw := 0.0, pitch := 45.0, zoom := 13.0) -> void:
+	main.world.player.teleport(Vector2i(x, z))
+	main.yaw = yaw; main.pitch = pitch; main.zoom = zoom
+	main.focus = main.world.player.position
+
+func run() -> void:
+	if want("title"):
+		Game.hud.show_title()
+		await snap("title", 1.0)
+		Game.hud.title.queue_free(); Game.hud.title = null
+	Game.new_game()
+	Game.hud.show_game_ui(true)
+	main.begin()
+	Game.world.npcs.map(func(n): n.def = n.def)
+	say_all()
+	if want("town"): go(63, 65); await snap("town", 1.0)
+	if want("bank"): go(55, 56, -90, 40, 12); await snap("bank_ext"); go(50, 55, -90, 55, 9); await snap("bank_int")
+	if want("bankui"):
+		for i in ["iron_ore", "coal", "oak_logs", "shark", "sunsteel_platebody", "law_rune", "cake", "emerald_amulet"]: Game.bank_add(i, randi_range(1, 200000))
+		go(50, 55); Game.hud.open_bank(); await snap("bankui"); Game.hud.close_windows()
+	if want("forest"): go(20, 58, 30, 35, 16); await snap("forest")
+	if want("goblins"): go(25, 27, 0, 40, 13); Game.auto_retaliate = true; await snap("goblins", 2.5)
+	if want("mine"): go(105, 26, 20, 45, 15); await snap("mine")
+	if want("docks"): go(70, 114, 160, 35, 15); await snap("docks")
+	if want("farm"): go(65, 89, -60, 45, 13); await snap("farm")
+	if want("cows"): go(50, 97, -60, 40, 14); await snap("cows")
+	if want("grave"): go(62, 22, 0, 35, 14); await snap("grave")
+	if want("agility"): go(101, 58, 60, 40, 16); await snap("agility")
+	if want("altar"): go(48, 110, 0, 42, 11); await snap("altar")
+	if want("bridge"): go(82, 62, 70, 30, 14); await snap("bridge")
+	Game.hp = 99
+	for s in DB.SKILLS: Game.xp[s] = float(DB.xp_for(70))
+	Game.stats_changed.emit()
+	if want("dungeon"): go(32, 140 + MapData.SURFACE_H - 128, 20, 45, 12); await snap("dungeon")
+	if want("drake"): go(79, 168 + MapData.SURFACE_H - 128, 0, 38, 14); Game.hp = 70; await snap("drake", 1.5)
+	if want("king"):
+		Game.quests.king = 3; go(103, 143 + MapData.SURFACE_H - 128, -80, 38, 12); Game.hp = 70
+		for g in {"head": "sunsteel_helm", "body": "sunsteel_platebody", "legs": "sunsteel_platelegs", "shield": "sunsteel_shield", "weapon": "kingsblade", "cape": "champion_cape"}.values():
+			Game.add_item(g); Game.equip_slot(Game.inv.find_custom(func(i): return i != null and i.id == g))
+		main.world.player.interact(main.world.npcs.filter(func(n): return n.id == "hollow_king")[0], "Attack")
+		await snap("king", 5.0)
+	main.world.player.stop()
+	if want("tabs"):
+		go(63, 65)
+		for t in ["combat", "stats", "quests", "worn", "prayer", "magic", "settings"]:
+			Game.hud.show_tab(t)
+			await get_tree().create_timer(0.2).timeout
+			await RenderingServer.frame_post_draw
+			var im := get_viewport().get_texture().get_image()
+			im.get_region(Rect2i(im.get_width() - 250, im.get_height() - 380, 250, 380)).save_png("%s/tab_%s.png" % [out, t])
+	if want("windows"):
+		go(63, 65)
+		Game.hud.open_shop("smithy"); await snap("w_shop", 0.2)
+		Game.offers[0] = {"buy": true, "id": "yew_logs", "qty": 100, "price": 180, "done": 40, "gold": 0, "items": 40}
+		Game.hud.open_exchange(); await snap("w_exchange", 0.2)
+		Game.hud.windows._search(1); await snap("w_search", 0.2)
+		Game.hud.windows.open_guide("smithing"); await snap("w_guide", 0.2)
+		Game.hud.windows.toggle_map(); await snap("w_map", 0.2); Game.hud.close_windows()
+		Game.give("bronze_bar", 10); Game.give("steel_bar", 8)
+		Actions.station(main.world.objects.filter(func(o): return o.id == "anvil")[0]); await snap("w_make", 0.2)
+		Game.hud.close_windows()
+		var n = main.world.npcs.filter(func(n): return n.id == "guide")[0]
+		Talk.start(n, "Talk-to"); Game.hud.advance(0); await snap("w_talk", 0.2); Game.hud.close_windows()
+		Game.add_xp("woodcutting", 400000); await snap("w_level", 0.3); Game.hud.close_windows()
+		Game.hud.windows.quest_complete("cake"); await snap("w_quest", 0.2); Game.hud.close_windows()
+		Game.hud.open_menu(Vector2(500, 300), main.menu_for(Vector2(520, 330))); Input.warp_mouse(Vector2(500, 330)); await snap("w_menu", 0.1)
+	if want("yard"): go(57, 42, 10, 42, 15); await snap("yard")
+	if want("house"):
+		Game.house.rooms = []; House.refresh(); go(70, 44, 0, 38, 15); await snap("house_front")
+		Game.house.rooms = House.ROOMS.keys(); House.refresh(); go(70, 37, 0, 58, 13); await snap("house_empty")
+		for pid: String in House.SPOTS: Game.house.built[pid] = House.BUILDS[House.SPOTS[pid][0]].size()
+		House.refresh(); await snap("house_full"); go(70, 32, 0, 58, 12); await snap("house_back"); go(70, 42, 180, 40, 12); await snap("house_garden")
+	if want("home"):
+		var sp := func(pid: String) -> WorldObject: return main.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_spot" and o.data.pid == pid)[0]
+		Game.house.rooms = House.ROOMS.keys(); House.refresh(); go(70, 37)
+		for i in ["oak_plank", "normal_plank", "maple_plank", "cloth"]: Game.add_item(i, 3)
+		Game.hud.open_build(sp.call("chair")); await snap("w_build", 0.2)
+		Game.hud.open_build(sp.call("altar")); await snap("w_build2", 0.2)
+		Game.hud.open_wardrobe(); await snap("w_wardrobe", 0.3)
+		Sailing.give_raft(); Game.hud.open_shipyard(); await snap("w_shipyard", 0.2)
+		Game.boat.jobs = [Sailing._job("gull", false)]; Game.hud.open_port("saltwhistle"); await snap("w_port", 0.2)
+		Game.hud.close_windows(); Game.hud.windows.open_map(true); await snap("w_sea", 0.2)
+		for s in ["construction", "hunter", "sailing"]: Game.hud.windows.open_guide(s); await snap("w_guide_" + s, 0.2)
+		Game.hud.windows.open_book("Hoppers: a Warning", "Do not shake the hopper. Do not drop the hopper. Throw the hopper, and run."); await snap("w_book", 0.2)
+		Game.hud.close_windows(); Game.hud.show_tab("stats"); await snap("stats24", 0.2)
+	if want("hunt"):
+		go(40, 75, 20, 40, 14); await snap("camp")
+		for k in [["snare", 38, 77, "full"], ["box", 40, 77, "set"], ["snare", 42, 77, "set"], ["box", 41, 75, "full"]]:
+			var o = main.world._add_object({"id": "trap", "x": k[1], "z": k[2], "rot": 0, "trap": k[0]})
+			Hunter.arm(o)
+			if k[3] == "full": o.trap = "full"; o.prey = "finch"; o.set_model(Hunter.TRAPS[k[0]].models[1])
+		go(40, 75, 0, 40, 8); await snap("traps")
+		go(24, 51, 0, 42, 12); await snap("stoats"); go(21, 105, 0, 42, 12); await snap("newts"); go(98, 48, 0, 40, 10); await snap("butterflies")
+	if want("sea"):
+		Game.boat.hull = 1; go(70, 112, 160, 35, 16); main.world.boat.rebuild(); main.world.boat.moor(); await snap("dock_boat")
+		for h in [[1, 1, 0], [2, 2, 1], [3, 1, 2], [4, 3, 3]]:
+			Game.boat.hull = h[0]; Game.boat.sail = h[1]; Game.boat.hook = h[2]; main.world.boat.rebuild(); main.world.boat.moor(); Sailing.board("saltwhistle")
+			main.yaw = 40; main.pitch = 38; main.zoom = 13; main.world.player.walk_to(Vector2i(140, 116)); await snap("sail_%d" % h[0], 5.0)
+			Sailing.leave()
+	if want("race"):
+		Game.boat.hull = 3; Game.boat.sail = 2; Game.boat.hook = 2; main.world.boat.rebuild(); main.world.boat.moor(); Sailing.board("saltwhistle"); var b: Boat = main.world.boat
+		b.at = Vector2(134, 118); b.tile = Vector2i(134, 118); b.start_race("sound"); b.gust = 9; main.yaw = -90; main.pitch = 32; main.zoom = 16; main.world.player.walk_to(Vector2i(154, 119)); await snap("race", 2.0); b.end_race("")
+		b.at = Vector2(142, 84); b.tile = Vector2i(142, 84); b.halt(); main.zoom = 18; Sailing.interact(main.world.objects.filter(func(o): return o.id == "wreck_small")[0], "Salvage"); await snap("wreck", 2.0)
+		b.halt(); b.at = Vector2(240, 14); b.tile = Vector2i(240, 14); await snap("frozen", 1.5)
+	if want("islands"):
+		for q: Array in [["gull", 145, 105, 40, 35, 20], ["gull2", 134, 104, -90, 30, 18], ["coconut", 192, 109, 30, 38, 18], ["frost", 221, 42, 0, 38, 20], ["frost2", 213, 34, 30, 42, 14], ["cinder", 164, 32, 0, 38, 20], ["cinder2", 156, 31, 40, 42, 13]]: go(q[1], q[2], q[3], q[4], q[5]); await snap("isle_" + q[0], 0.7)
+	if want("trial"):
+		go(330, 212, 0, 34, 20); await snap("t_out", 1.0); go(314, 200, 0, 45, 14); await snap("t_ground", 0.6)
+		var b = main.world.map.zones.filter(func(z): return z.kind == "up")
+		go(b[0].rect.position.x + 3, b[0].rect.position.y + 5, 0, 45, 14); await snap("t_first", 0.6)
+		go(b[1].rect.position.x + 3, b[1].rect.position.y + 5, 20, 40, 14); await snap("t_second", 0.6)
+		go(320, 200, -40, 30, 18); await snap("t_side", 0.6)
+		var cz = main.world.map.zones.filter(func(z): return z.name == "Trial cave")[0]
+		go(cz.rect.position.x + 15, cz.rect.position.y + 12, 0, 45, 14); await snap("t_cave", 0.6)
+	print("SHOTS DONE fps ", Engine.get_frames_per_second())
+	get_tree().quit()

@@ -1,0 +1,393 @@
+extends Node
+## All game content that is not an item: skills, recipes, monsters, spells, prayers, shops and quests.
+## Items live in data/items.json. Content packs in scripts/content add their own rows to every table here.
+
+const TICK := 0.6
+const SKILLS := ["attack", "hitpoints", "mining", "strength", "agility", "smithing", "defence", "herblore", "fishing",
+	"ranged", "thieving", "cooking", "prayer", "crafting", "firemaking", "magic", "fletching", "woodcutting", "runecraft", "slayer", "farming",
+	"construction", "hunter", "sailing"]
+var SKILL_COL := {"attack": "#9b2d1f", "hitpoints": "#c23b2e", "mining": "#6f8a93", "strength": "#2f8a56", "agility": "#3a47a0", "smithing": "#6d6d5a",
+	"defence": "#6a82c4", "herblore": "#2c7a2c", "fishing": "#5a82a8", "ranged": "#4f7a1e", "thieving": "#7a4a78", "cooking": "#6e2f7a", "prayer": "#c9c4a0",
+	"crafting": "#8a6540", "firemaking": "#d0741e", "magic": "#3f4fb8", "fletching": "#1f6a6a", "woodcutting": "#4a7a3a", "runecraft": "#b8aa5a", "slayer": "#4a4444", "farming": "#5a8a3a", "construction": "#a07a4a", "hunter": "#7a6a3a", "sailing": "#2f7fa8"}
+var SKILL_ICON := {"attack": "steel_sword", "hitpoints": "", "mining": "iron_pickaxe", "strength": "steel_battleaxe", "agility": "leather_boots", "smithing": "hammer",
+	"defence": "steel_shield", "herblore": "mossleaf", "fishing": "raw_trout", "ranged": "willow_shortbow", "thieving": "silk", "cooking": "bread", "prayer": "holy_symbol",
+	"crafting": "needle", "firemaking": "tinderbox", "magic": "apprentice_hat", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
+const TIERS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"]
+const WOODS := ["normal", "oak", "willow", "maple", "yew", "elder"]
+const SLOTS := ["head", "cape", "neck", "ammo", "weapon", "body", "shield", "legs", "hands", "feet", "ring"]
+const BONUSES := ["atk_melee", "atk_ranged", "atk_magic", "def_melee", "def_ranged", "def_magic", "str", "rstr", "prayer"]
+
+var items: Dictionary = {}
+var icons: Dictionary = {}
+var xp_table: Array[int] = [0, 0]
+var recipes: Array[Dictionary] = []
+
+var TREES := {
+	"tree": {"level": 1, "xp": 25.0, "log": "normal_logs", "hard": 1.0, "deplete": 1.0, "respawn": 40},
+	"oak": {"level": 15, "xp": 37.5, "log": "oak_logs", "hard": 1.5, "deplete": 0.125, "respawn": 25},
+	"willow": {"level": 30, "xp": 67.5, "log": "willow_logs", "hard": 2.2, "deplete": 0.125, "respawn": 25},
+	"maple": {"level": 45, "xp": 100.0, "log": "maple_logs", "hard": 3.4, "deplete": 0.125, "respawn": 60},
+	"yew": {"level": 60, "xp": 175.0, "log": "yew_logs", "hard": 5.5, "deplete": 0.125, "respawn": 100},
+	"elder": {"level": 75, "xp": 250.0, "log": "elder_logs", "hard": 9.0, "deplete": 0.125, "respawn": 200}}
+var ROCKS := {
+	"copper": {"level": 1, "xp": 17.5, "ore": "copper_ore", "hard": 1.0, "respawn": 4}, "tin": {"level": 1, "xp": 17.5, "ore": "tin_ore", "hard": 1.0, "respawn": 4},
+	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 15, "xp": 35.0, "ore": "iron_ore", "hard": 1.6, "respawn": 9},
+	"silver": {"level": 20, "xp": 40.0, "ore": "silver_ore", "hard": 2.2, "respawn": 100}, "coal": {"level": 30, "xp": 50.0, "ore": "coal", "hard": 2.6, "respawn": 50},
+	"gold": {"level": 40, "xp": 65.0, "ore": "gold_ore", "hard": 3.0, "respawn": 100}, "gem": {"level": 40, "xp": 65.0, "ore": "", "hard": 3.0, "respawn": 99},
+	"cobalt": {"level": 55, "xp": 80.0, "ore": "cobalt_ore", "hard": 4.5, "respawn": 200}, "verdite": {"level": 70, "xp": 95.0, "ore": "verdite_ore", "hard": 7.0, "respawn": 400},
+	"sunsteel": {"level": 85, "xp": 125.0, "ore": "sunsteel_ore", "hard": 11.0, "respawn": 800}}
+## Fishing options: each catch is [item, level, xp]. The best catch you have the level for is rolled first.
+var FISHING := {
+	"Net": {"tool": "net", "bait": "", "catch": [["raw_anchovies", 15, 40.0], ["raw_shrimp", 1, 10.0]]},
+	"Bait": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_herring", 10, 30.0], ["raw_sardine", 5, 20.0]]},
+	"Lure": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_salmon", 30, 70.0], ["raw_trout", 20, 50.0]]},
+	"Cage": {"tool": "lobster_pot", "bait": "", "catch": [["raw_lobster", 40, 90.0]]},
+	"Harpoon": {"tool": "harpoon", "bait": "", "catch": [["raw_shark", 76, 110.0], ["raw_swordfish", 50, 100.0], ["raw_tuna", 35, 80.0]]}}
+var LOGS := {"normal_logs": [1, 40.0], "oak_logs": [15, 60.0], "willow_logs": [30, 90.0], "maple_logs": [45, 135.0], "yew_logs": [60, 202.5], "elder_logs": [75, 303.8]}
+var BONES := {"bones": 4.5, "big_bones": 15.0, "drake_bones": 72.0}
+var ALTARS := {"air": [1, 5.0, 11], "mind": [2, 5.5, 14], "water": [5, 6.0, 19], "earth": [9, 6.5, 26], "fire": [14, 7.0, 35], "chaos": [35, 8.5, 74], "nature": [44, 9.0, 91], "law": [54, 9.5, 95], "death": [65, 10.0, 99]}
+## Farming: level, plant xp, harvest xp, patch type, seconds per growth stage (3 stages)
+var CROPS := {
+	"potato_seed": {"level": 1, "plant": 8.0, "harvest": 9.0, "type": "allotment", "gives": "potato", "stage": 30, "n": 3},
+	"onion_seed": {"level": 5, "plant": 9.5, "harvest": 10.5, "type": "allotment", "gives": "onion", "stage": 35, "n": 3},
+	"cabbage_seed": {"level": 7, "plant": 10.0, "harvest": 11.5, "type": "allotment", "gives": "cabbage", "stage": 40, "n": 3},
+	"strawberry_seed": {"level": 31, "plant": 26.0, "harvest": 29.0, "type": "allotment", "gives": "strawberry", "stage": 60, "n": 3},
+	"mossleaf_seed": {"level": 9, "plant": 11.0, "harvest": 12.5, "type": "herb", "gives": "grimy_mossleaf", "stage": 45, "n": 1},
+	"bitterwort_seed": {"level": 14, "plant": 13.5, "harvest": 15.0, "type": "herb", "gives": "grimy_bitterwort", "stage": 50, "n": 1},
+	"silverthyme_seed": {"level": 26, "plant": 21.5, "harvest": 24.0, "type": "herb", "gives": "grimy_silverthyme", "stage": 55, "n": 1},
+	"emberroot_seed": {"level": 38, "plant": 34.0, "harvest": 38.5, "type": "herb", "gives": "grimy_emberroot", "stage": 60, "n": 1},
+	"dreamcap_seed": {"level": 50, "plant": 54.5, "harvest": 61.5, "type": "herb", "gives": "grimy_dreamcap", "stage": 70, "n": 1},
+	"frostbloom_seed": {"level": 62, "plant": 87.5, "harvest": 98.5, "type": "herb", "gives": "grimy_frostbloom", "stage": 80, "n": 1}}
+var PICKPOCKET := {"villager": {"level": 1, "xp": 8.0, "loot": [["coins", 3, 3]], "dmg": 1}, "farmer": {"level": 10, "xp": 14.5, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]], "dmg": 1},
+	"guard": {"level": 40, "xp": 46.8, "loot": [["coins", 30, 30]], "dmg": 2}, "bandit": {"level": 55, "xp": 84.3, "loot": [["coins", 50, 70], ["chaos_rune", 2, 2], ["emberroot_seed", 1, 1]], "dmg": 3}}
+var STALLS := {"stall_bakery": {"level": 5, "xp": 16.0, "loot": [["bread", 1, 1], ["bread", 1, 1], ["cake", 1, 1]], "respawn": 5}, "stall_silk": {"level": 20, "xp": 24.0, "loot": [["silk", 1, 1]], "respawn": 9},
+	"stall_gem": {"level": 65, "xp": 54.0, "loot": [["uncut_sapphire", 1, 1], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["uncut_ruby", 1, 1]], "respawn": 60}}
+
+## name, level, runes, base xp, max hit or effect
+var SPELLS := [
+	{"id": "home", "name": "Homeward", "level": 1, "runes": {}, "xp": 0.0, "type": "teleport", "to": [63, 65], "icon": "", "col": "#d8c8a0", "desc": "Returns you to Hearthmoor. Free, but takes a while."},
+	{"id": "air_strike", "name": "Puff", "level": 1, "runes": {"mind_rune": 1, "air_rune": 1}, "xp": 5.5, "type": "combat", "max": 2, "col": "#e8eef5"},
+	{"id": "water_strike", "name": "Splash", "level": 4, "runes": {"mind_rune": 1, "water_rune": 1, "air_rune": 1}, "xp": 7.5, "type": "combat", "max": 4, "col": "#3f78e8"},
+	{"id": "earth_strike", "name": "Pebble", "level": 8, "runes": {"mind_rune": 1, "earth_rune": 2, "air_rune": 1}, "xp": 9.5, "type": "combat", "max": 6, "col": "#8f6a32"},
+	{"id": "fire_strike", "name": "Spark", "level": 12, "runes": {"mind_rune": 1, "fire_rune": 3, "air_rune": 2}, "xp": 11.5, "type": "combat", "max": 8, "col": "#f0501e"},
+	{"id": "air_bolt", "name": "Gust", "level": 16, "runes": {"chaos_rune": 1, "air_rune": 2}, "xp": 13.5, "type": "combat", "max": 9, "col": "#e8eef5"},
+	{"id": "low_alch", "name": "Lesser Gilding", "level": 18, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 26.0, "type": "item", "col": "#d0a030", "desc": "Turns an item into coins."},
+	{"id": "water_bolt", "name": "Jet", "level": 22, "runes": {"chaos_rune": 1, "water_rune": 2, "air_rune": 2}, "xp": 16.5, "type": "combat", "max": 10, "col": "#3f78e8"},
+	{"id": "mine_tele", "name": "Mine Teleport", "level": 25, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 35.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Teleports you to the Ironback Mine."},
+	{"id": "earth_bolt", "name": "Cobble", "level": 28, "runes": {"chaos_rune": 1, "earth_rune": 3, "air_rune": 2}, "xp": 19.5, "type": "combat", "max": 11, "col": "#8f6a32"},
+	{"id": "dock_tele", "name": "Dock Teleport", "level": 31, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 41.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Teleports you to Saltwhistle Docks."},
+	{"id": "fire_bolt", "name": "Flare", "level": 34, "runes": {"chaos_rune": 1, "fire_rune": 4, "air_rune": 3}, "xp": 22.5, "type": "combat", "max": 12, "col": "#f0501e"},
+	{"id": "air_blast", "name": "Squall", "level": 40, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 25.5, "type": "combat", "max": 13, "col": "#e8eef5"},
+	{"id": "house_tele", "name": "House Teleport", "level": 40, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 30.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Teleports you to your own front garden."},
+	{"id": "superheat", "name": "Forge Breath", "level": 38, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 46.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
+	{"id": "water_blast", "name": "Breaker", "level": 46, "runes": {"death_rune": 1, "water_rune": 3, "air_rune": 3}, "xp": 28.5, "type": "combat", "max": 14, "col": "#3f78e8"},
+	{"id": "earth_blast", "name": "Boulder", "level": 52, "runes": {"death_rune": 1, "earth_rune": 4, "air_rune": 3}, "xp": 31.5, "type": "combat", "max": 15, "col": "#8f6a32"},
+	{"id": "high_alch", "name": "Greater Gilding", "level": 53, "runes": {"nature_rune": 1, "fire_rune": 4}, "xp": 60.0, "type": "item", "col": "#f2cf3d", "desc": "Turns an item into plenty of coins."},
+	{"id": "fire_blast", "name": "Blaze", "level": 58, "runes": {"death_rune": 1, "fire_rune": 5, "air_rune": 4}, "xp": 34.5, "type": "combat", "max": 16, "col": "#f0501e"}]
+
+## drain = prayer points lost per minute. group: only one prayer per group can be on.
+var PRAYERS := [
+	{"id": "stone_skin", "name": "Vow of Bark", "level": 1, "drain": 5.0, "defence": 1.05, "group": ["def"], "icon": "iron_shield"},
+	{"id": "burst_might", "name": "Vow of the Ox", "level": 3, "drain": 5.0, "strength": 1.05, "group": ["str"], "icon": "iron_battleaxe"},
+	{"id": "clear_mind", "name": "Vow of the Needle", "level": 6, "drain": 5.0, "attack": 1.05, "group": ["atk"], "icon": "iron_sword"},
+	{"id": "keen_eye", "name": "Vow of the Sparrow", "level": 9, "drain": 5.0, "ranged": 1.05, "group": ["atk", "str"], "icon": "normal_shortbow"},
+	{"id": "mystic_will", "name": "Vow of the Ember", "level": 8, "drain": 5.0, "magic": 1.05, "group": ["atk", "str"], "icon": "staff_air"},
+	{"id": "rock_skin", "name": "Vow of Stone", "level": 12, "drain": 10.0, "defence": 1.10, "group": ["def"], "icon": "cobalt_shield"},
+	{"id": "greater_might", "name": "Vow of the Bear", "level": 15, "drain": 10.0, "strength": 1.10, "group": ["str"], "icon": "cobalt_battleaxe"},
+	{"id": "sharp_reflex", "name": "Vow of the Thorn", "level": 17, "drain": 10.0, "attack": 1.10, "group": ["atk"], "icon": "cobalt_sword"},
+	{"id": "rapid_heal", "name": "Mending Vow", "level": 19, "drain": 3.3, "heal": 2.0, "group": ["heal"], "icon": "ruby"},
+	{"id": "protect_item", "name": "Keeper's Vow", "level": 33, "drain": 3.3, "group": ["item"], "icon": "diamond"},
+	{"id": "hawk_eye", "name": "Vow of the Kestrel", "level": 24, "drain": 10.0, "ranged": 1.10, "group": ["atk", "str"], "icon": "willow_shortbow"},
+	{"id": "mystic_lore", "name": "Vow of the Lantern", "level": 29, "drain": 10.0, "magic": 1.10, "group": ["atk", "str"], "icon": "staff_water"},
+	{"id": "steel_skin", "name": "Vow of Iron", "level": 30, "drain": 20.0, "defence": 1.15, "group": ["def"], "icon": "sunsteel_shield"},
+	{"id": "titan_might", "name": "Vow of the Giant", "level": 35, "drain": 20.0, "strength": 1.15, "group": ["str"], "icon": "sunsteel_battleaxe"},
+	{"id": "perfect_reflex", "name": "Vow of the Adder", "level": 36, "drain": 20.0, "attack": 1.15, "group": ["atk"], "icon": "sunsteel_sword"},
+	{"id": "ward_magic", "name": "Ward against Magic", "level": 39, "drain": 20.0, "ward": "magic", "group": ["ward"], "icon": "apprentice_hat"},
+	{"id": "ward_ranged", "name": "Ward against Arrows", "level": 42, "drain": 20.0, "ward": "ranged", "group": ["ward"], "icon": "steel_arrow"},
+	{"id": "ward_melee", "name": "Ward against Blades", "level": 45, "drain": 20.0, "ward": "melee", "group": ["ward"], "icon": "steel_battleaxe"}]
+
+var POTIONS := {"attack": ["attack"], "strength": ["strength"], "defence": ["defence"], "ranging": ["ranged"], "magic": ["magic"], "hunting": ["hunter"], "seafaring": ["sailing"]}
+
+## drops: [item, min, max, weight]. "nothing" is an empty roll. always: dropped every kill.
+var NPCS := {
+	"chicken": {"name": "Chicken", "examine": "It walks as if it owns the yard.", "model": "chicken", "level": 1, "acc": -47, "hp": 3, "atk": 1, "def": 1, "max": 1, "speed": 4, "respawn": 25, "always": [["bones", 1, 1], ["raw_chicken", 1, 1], ["feather", 5, 15]], "drops": [["nothing", 1, 1, 3], ["egg", 1, 1, 1]]},
+	"rat": {"name": "Giant rat", "examine": "The cat resigned.", "model": "rat", "level": 2, "acc": -42, "hp": 5, "atk": 2, "def": 1, "max": 1, "speed": 4, "respawn": 25, "scale": 1.3, "always": [["bones", 1, 1]], "drops": [["nothing", 1, 1, 6], ["coins", 1, 5, 2]]},
+	"cow": {"name": "Cow", "examine": "She has been chewing since Tuesday.", "model": "cow", "level": 2, "acc": -44, "hp": 8, "atk": 1, "def": 1, "max": 1, "speed": 4, "respawn": 30, "always": [["bones", 1, 1], ["raw_beef", 1, 1], ["cowhide", 1, 1]], "drops": []},
+	"sheep": {"name": "Sheep", "examine": "It thinks in wool.", "model": "sheep", "options": ["Shear"]},
+	"dairy_cow": {"name": "Dairy cow", "examine": "The only one in the field with a job.", "model": "cow", "options": ["Milk"]},
+	"goblin": {"name": "Goblin", "examine": "Small, green, and wearing somebody's curtain.", "model": "human", "look": "goblin", "scale": 0.78, "acc": -26, "level": 5, "hp": 8, "atk": 4, "def": 3, "max": 1, "speed": 4, "respawn": 35, "aggro": 3, "always": [["bones", 1, 1]],
+		"drops": [["coins", 5, 24, 40], ["bronze_sword", 1, 1, 6], ["bronze_shield", 1, 1, 4], ["goblin_tooth", 1, 1, 24], ["mind_rune", 3, 8, 10], ["water_rune", 4, 8, 8], ["bronze_arrow", 5, 12, 8], ["grimy_mossleaf", 1, 1, 10], ["potato_seed", 1, 4, 8], ["nothing", 1, 1, 20]]},
+	"goblin_brute": {"name": "Goblin brute", "examine": "Somebody fed this one.", "model": "human", "look": "brute", "scale": 1.0, "level": 13, "hp": 18, "atk": 12, "def": 9, "max": 3, "speed": 5, "respawn": 45, "aggro": 2, "always": [["bones", 1, 1]],
+		"drops": [["coins", 15, 60, 40], ["iron_battleaxe", 1, 1, 5], ["iron_helm", 1, 1, 5], ["goblin_tooth", 1, 2, 24], ["chaos_rune", 1, 3, 8], ["grimy_bitterwort", 1, 1, 10], ["iron_arrow", 5, 15, 8], ["nothing", 1, 1, 15]]},
+	"spider": {"name": "Giant spider", "examine": "Eight legs too many.", "model": "spider", "level": 8, "hp": 12, "atk": 7, "def": 6, "max": 2, "speed": 4, "respawn": 30, "aggro": 4, "scale": 0.9, "always": [], "drops": [["spider_fang", 1, 1, 45], ["coins", 4, 20, 25], ["nothing", 1, 1, 30]]},
+	"wolf": {"name": "Wolf", "examine": "It has been behind you for a while.", "model": "wolf", "tint": {"body": "#7b756e"}, "level": 25, "hp": 34, "atk": 20, "def": 18, "max": 4, "speed": 4, "respawn": 40, "aggro": 5, "always": [["bones", 1, 1], ["wolf_pelt", 1, 1]], "drops": [["wolf_claw", 1, 1, 45], ["nothing", 1, 1, 55]]},
+	"guard": {"name": "Guard", "examine": "Paid by the hour, and it shows.", "model": "human", "look": "guard", "level": 21, "hp": 22, "atk": 19, "def": 14, "max": 4, "speed": 5, "respawn": 60, "options": ["Pickpocket"], "always": [["bones", 1, 1]], "drops": [["coins", 10, 45, 50], ["iron_bar", 1, 1, 8], ["steel_arrow", 2, 8, 12], ["nothing", 1, 1, 30]]},
+	"villager": {"name": "Villager", "examine": "Somebody's neighbour.", "model": "human", "look": "villager", "acc": -42, "level": 2, "hp": 7, "atk": 1, "def": 1, "max": 1, "speed": 4, "respawn": 40, "options": ["Pickpocket", "Talk-to"], "always": [["bones", 1, 1]], "drops": [["coins", 3, 12, 50], ["bronze_arrow", 3, 7, 10], ["grimy_mossleaf", 1, 1, 10], ["nothing", 1, 1, 30]]},
+	"farmer": {"name": "Farmer", "examine": "Boots first, manners later.", "model": "human", "look": "farmer", "acc": -24, "level": 7, "hp": 12, "atk": 3, "def": 8, "max": 1, "speed": 5, "respawn": 40, "options": ["Pickpocket", "Talk-to"], "always": [["bones", 1, 1]], "drops": [["coins", 3, 12, 40], ["potato_seed", 2, 6, 30], ["nothing", 1, 1, 30]]},
+	"skeleton": {"name": "Skeleton", "examine": "Nobody told it to stay down.", "model": "skeleton", "look": "skeleton", "level": 22, "hp": 29, "atk": 18, "def": 17, "max": 3, "speed": 4, "respawn": 40, "aggro": 4, "always": [["bones", 1, 1]],
+		"drops": [["grave_dust", 1, 1, 30], ["coins", 10, 65, 30], ["iron_sword", 1, 1, 5], ["steel_arrow", 3, 10, 10], ["grimy_silverthyme", 1, 1, 10], ["air_rune", 10, 25, 10], ["nothing", 1, 1, 20]]},
+	"bandit": {"name": "Bandit archer", "examine": "He wants your purse.", "model": "human", "look": "bandit", "level": 28, "hp": 30, "atk": 24, "def": 18, "max": 4, "speed": 4, "style": "ranged", "range": 6, "respawn": 50, "aggro": 6, "options": ["Pickpocket"], "always": [["bones", 1, 1]],
+		"drops": [["coins", 20, 90, 40], ["steel_arrow", 5, 15, 20], ["willow_shortbow", 1, 1, 5], ["grimy_emberroot", 1, 1, 8], ["emberroot_seed", 1, 1, 6], ["uncut_sapphire", 1, 1, 5], ["steel_platebody", 1, 1, 2], ["nothing", 1, 1, 15]]},
+	"acolyte": {"name": "Hollow acolyte", "examine": "A servant of the Hollow King.", "model": "human", "look": "acolyte", "level": 33, "hp": 32, "atk": 28, "def": 20, "max": 6, "speed": 5, "style": "magic", "range": 7, "respawn": 50, "aggro": 6, "always": [["bones", 1, 1]],
+		"drops": [["chaos_rune", 4, 10, 20], ["death_rune", 1, 4, 10], ["nature_rune", 1, 4, 10], ["law_rune", 1, 3, 8], ["staff_air", 1, 1, 2], ["staff_fire", 1, 1, 2], ["grimy_dreamcap", 1, 1, 6], ["coins", 20, 120, 30], ["nothing", 1, 1, 15]]},
+	"ogre": {"name": "Hill ogre", "examine": "The hill moved. It was not a hill.", "model": "human", "look": "ogre", "scale": 1.55, "size": 2, "level": 38, "hp": 55, "atk": 30, "def": 26, "max": 6, "speed": 6, "respawn": 50, "aggro": 4, "always": [["big_bones", 1, 1]],
+		"drops": [["coins", 30, 150, 40], ["steel_battleaxe", 1, 1, 5], ["cobalt_helm", 1, 1, 2], ["grimy_emberroot", 1, 1, 10], ["uncut_emerald", 1, 1, 4], ["dreamcap_seed", 1, 1, 5], ["nature_rune", 2, 5, 10], ["nothing", 1, 1, 15]]},
+	"crawler": {"name": "Cave crawler", "examine": "More legs than it has uses for.", "model": "crawler", "level": 23, "hp": 22, "atk": 16, "def": 16, "max": 2, "speed": 4, "respawn": 30, "slayer": 10, "always": [], "drops": [["bitterwort_seed", 1, 2, 20], ["grimy_bitterwort", 1, 1, 20], ["cave_mushroom", 1, 2, 30], ["nature_rune", 1, 3, 10], ["nothing", 1, 1, 20]]},
+	"shade": {"name": "Wailing shade", "examine": "It wants something. It has forgotten what.", "model": "shade", "level": 48, "hp": 44, "atk": 34, "def": 26, "max": 6, "speed": 4, "style": "magic", "range": 1, "respawn": 40, "slayer": 20, "float": true, "always": [], "drops": [["grave_dust", 1, 3, 30], ["death_rune", 2, 6, 14], ["grimy_dreamcap", 1, 1, 14], ["cobalt_sword", 1, 1, 4], ["mystic_hat", 1, 1, 1], ["coins", 50, 200, 25], ["nothing", 1, 1, 10]]},
+	"golem": {"name": "Basalt golem", "examine": "It has a molten heart.", "model": "golem", "size": 2, "level": 76, "hp": 80, "atk": 60, "def": 62, "max": 9, "speed": 6, "respawn": 50, "slayer": 45, "scale": 1.15, "always": [], "drops": [["coal", 3, 8, 25], ["cobalt_ore", 1, 3, 20], ["verdite_ore", 1, 1, 8], ["uncut_ruby", 1, 1, 6], ["uncut_diamond", 1, 1, 3], ["verdite_battleaxe", 1, 1, 3], ["sunsteel_ore", 1, 1, 1], ["coins", 100, 400, 25]]},
+	"drake": {"name": "Ember drake", "examine": "It breathes fire. Mind your eyebrows.", "model": "drake", "size": 3, "level": 95, "hp": 105, "atk": 82, "def": 78, "max": 13, "speed": 5, "style": "melee", "alt": "magic", "range": 6, "respawn": 70, "aggro": 5, "scale": 1.35, "always": [["drake_bones", 1, 1], ["drake_hide_raw", 1, 1]],
+		"drops": [["drake_scale", 1, 3, 30], ["coins", 200, 900, 30], ["verdite_platelegs", 1, 1, 4], ["verdite_helm", 1, 1, 5], ["sunsteel_sword", 1, 1, 1], ["sunsteel_bar", 1, 1, 2], ["frostbloom_seed", 1, 1, 6], ["fire_rune", 40, 120, 12], ["mystic_robe_top", 1, 1, 1]]},
+	"hollow_king": {"name": "The Hollow King", "examine": "He has forgotten everything but hunger.", "model": "skeleton", "look": "king", "size": 2, "level": 86, "hp": 130, "atk": 62, "def": 48, "max": 12, "speed": 5, "style": "melee", "alt": "magic", "range": 8, "respawn": 60, "aggro": 9, "scale": 1.7, "boss": true, "always": [["big_bones", 1, 1]],
+		"drops": [["kingsblade", 1, 1, 3], ["coins", 600, 2500, 30], ["death_rune", 15, 40, 15], ["grave_dust", 4, 9, 12], ["verdite_platebody", 1, 1, 4], ["sunsteel_helm", 1, 1, 2], ["uncut_diamond", 1, 2, 8], ["mystic_robe_bottom", 1, 1, 3], ["prayer_potion_3", 1, 3, 12]]},
+	"sawyer": {"name": "Bram", "examine": "He has all ten fingers, and he is proud of it.", "model": "human", "look": "sawyer", "options": ["Talk-to", "Trade"], "shop": "timber"},
+	"trapper": {"name": "Sable", "examine": "You did not hear them coming.", "model": "human", "look": "trapper", "options": ["Talk-to", "Trade"], "shop": "hunting"},
+	"shipwright": {"name": "Merrin", "examine": "Tar on both hands and a pencil behind each ear.", "model": "human", "look": "shipwright", "options": ["Talk-to", "Shipyard"]},
+	"keeper": {"name": "Brannick", "examine": "The lighthouse is his only neighbour.", "model": "human", "look": "keeper", "options": ["Talk-to", "Trade"], "shop": "chandlery"},
+	"islander": {"name": "Teva", "examine": "She can climb a palm in four seconds.", "model": "human", "look": "islander", "options": ["Talk-to", "Trade"], "shop": "key"},
+	"furrier": {"name": "Sigrun", "examine": "Wrapped in more furs than seems possible.", "model": "human", "look": "furrier", "options": ["Talk-to", "Trade"], "shop": "furs"},
+	"hermit": {"name": "Old Cole", "examine": "He came here for the quiet.", "model": "human", "look": "hermit", "options": ["Talk-to"]},
+	"smuggler": {"name": "Smuggler", "examine": "He says the crates were like that when he found them.", "model": "human", "look": "smuggler", "level": 41, "hp": 44, "atk": 34, "def": 28, "max": 6, "speed": 4, "respawn": 50, "aggro": 4, "always": [["bones", 1, 1]],
+		"drops": [["coins", 30, 180, 40], ["silk", 1, 1, 10], ["rope", 1, 1, 10], ["cloth", 1, 1, 8], ["steel_sword", 1, 1, 5], ["cobalt_dagger", 1, 1, 3], ["grimy_dreamcap", 1, 1, 6], ["death_rune", 1, 4, 8], ["nothing", 1, 1, 15]]},
+	"frost_wolf": {"name": "Frost wolf", "examine": "Its breath freezes as it falls.", "model": "wolf", "tint": {"body": "#dce6ee"}, "scale": 1.15, "level": 52, "hp": 58, "atk": 44, "def": 36, "max": 7, "speed": 4, "respawn": 45, "aggro": 5, "always": [["big_bones", 1, 1], ["wolf_pelt", 1, 2]], "drops": [["wolf_claw", 1, 3, 45], ["uncut_sapphire", 1, 1, 5], ["frostbloom_seed", 1, 1, 3], ["nothing", 1, 1, 47]]},
+	"sand_crab": {"name": "Sand crab", "examine": "It was a rock a moment ago.", "model": "crab", "tint": {"body": "#cfa766"}, "disguise": {"name": "Sandy rocks", "examine": "Some sandy rocks. They look comfortable.", "model": "rocks", "tint": {"body": "#c9ad78"}},
+		"level": 15, "hp": 60, "atk": 1, "def": 1, "max": 1, "speed": 6, "respawn": 45, "pack": true, "always": [], "drops": [["nothing", 1, 1, 60], ["coins", 4, 36, 45], ["fishing_bait", 5, 15, 14], ["raw_shrimp", 1, 2, 10], ["raw_sardine", 1, 1, 8], ["rune_essence", 2, 6, 8], ["nails", 4, 12, 7], ["water_rune", 4, 12, 6], ["iron_arrow", 4, 10, 5], ["@gems", 1, 1, 1]]},
+	"rock_crab": {"name": "Rock crab", "examine": "A very cross piece of coastline.", "model": "crab", "tint": {"body": "#7f858c"}, "disguise": {"name": "Rocks", "examine": "Just some rocks. Probably.", "model": "rocks", "tint": {"body": "#7a7d80"}},
+		"level": 13, "hp": 50, "atk": 1, "def": 1, "max": 1, "speed": 6, "respawn": 45, "pack": true, "always": [], "drops": [["nothing", 1, 1, 60], ["coins", 4, 30, 45], ["iron_ore", 1, 1, 10], ["coal", 1, 1, 7], ["tin_ore", 1, 2, 7], ["copper_ore", 1, 2, 7], ["fishing_bait", 4, 12, 10], ["bronze_arrow", 5, 15, 8], ["mind_rune", 4, 12, 6], ["@gems", 1, 1, 1]]},
+	"finch": {"name": "Red finch", "examine": "Small, round and suspicious of string.", "model": "bird", "tint": {"body": "#b8432f", "wing": "#7a2f22"}, "respawn": 25},
+	"heron": {"name": "Reed heron", "examine": "It stands so still you could miss it.", "model": "heron", "tint": {"body": "#9aa6b0", "wing": "#5a6672"}, "respawn": 25},
+	"wagtail": {"name": "Palm wagtail", "examine": "Bright, noisy and quick.", "model": "bird", "tint": {"body": "#2f9a8a", "wing": "#e0b030"}, "respawn": 25, "scale": 1.1},
+	"emberwing": {"name": "Emberwing", "examine": "A butterfly the colour of hot coals.", "model": "butterfly", "tint": {"body": "#e0602a", "wing": "#ffd070"}, "respawn": 25, "float": true, "options": ["Catch"]},
+	"azurewing": {"name": "Azurewing", "examine": "A butterfly the colour of a summer sky.", "model": "butterfly", "tint": {"body": "#3a7ae0", "wing": "#bfe0ff"}, "respawn": 25, "float": true, "options": ["Catch"]},
+	"frostwing": {"name": "Frostwing", "examine": "A butterfly that never minds the cold.", "model": "butterfly", "tint": {"body": "#cfeaf6", "wing": "#7fb0d0"}, "respawn": 25, "float": true, "options": ["Catch"]},
+	"duskwing": {"name": "Duskwing", "examine": "A butterfly that likes graveyards.", "model": "butterfly", "tint": {"body": "#5a3a7a", "wing": "#c890e0"}, "respawn": 25, "float": true, "options": ["Catch"]},
+	"stoat": {"name": "Stoat", "examine": "Long, thin and up to something.", "model": "critter", "tint": {"body": "#a8703f", "wing": "#c99a6a"}, "respawn": 25, "scale": 0.9},
+	"badger": {"name": "Striped badger", "examine": "It looks like a badger in a hurry.", "model": "critter", "tint": {"body": "#6f6f74", "wing": "#efeadb"}, "respawn": 25, "scale": 1.35},
+	"ferret": {"name": "Ferret", "examine": "It would fit up a trouser leg.", "model": "critter", "tint": {"body": "#c8a878", "wing": "#6a5238"}, "respawn": 25, "scale": 0.85},
+	"lynx": {"name": "Snow lynx", "examine": "It has already seen you.", "model": "lynx", "tint": {"body": "#d8d2c4", "wing": "#6a6458"}, "respawn": 25},
+	"grey_hopper": {"name": "Grey hopper", "examine": "Very fluffy. Slightly explosive.", "model": "hopper", "tint": {"body": "#9a9a9c"}, "respawn": 25},
+	"red_hopper": {"name": "Red hopper", "examine": "Very fluffy. Extremely explosive.", "model": "hopper", "tint": {"body": "#c8402a"}, "respawn": 25},
+	"marsh_newt": {"name": "Marsh newt", "examine": "Mostly slime.", "model": "newt", "tint": {"body": "#5f8a4a", "wing": "#c8d070"}, "respawn": 25, "scale": 1.2},
+	"ember_newt": {"name": "Ember newt", "examine": "It sleeps in lava. Somehow.", "model": "newt", "tint": {"body": "#e05a24", "wing": "#ffd04a"}, "respawn": 25, "scale": 1.3},
+	"guide": {"name": "Warden Tobin", "examine": "He helps newcomers find their feet.", "model": "human", "look": "guide", "options": ["Talk-to"]},
+	"baker": {"name": "Baker Marla", "examine": "She smells faintly of cinnamon.", "model": "human", "look": "baker", "options": ["Talk-to"]},
+	"trader": {"name": "Odile", "examine": "She sells a bit of everything.", "model": "human", "look": "trader", "options": ["Talk-to", "Trade"], "shop": "general"},
+	"smith": {"name": "Garrick", "examine": "The town smith.", "model": "human", "look": "smith", "options": ["Talk-to", "Trade"], "shop": "smithy"},
+	"archer": {"name": "Wren", "examine": "She never misses.", "model": "human", "look": "archer", "options": ["Trade"], "shop": "bows"},
+	"wizard": {"name": "Maelis", "examine": "A student of old magic.", "model": "human", "look": "wizard", "options": ["Talk-to", "Trade"], "shop": "magic"},
+	"priest": {"name": "Father Aldous", "examine": "He tends the chapel.", "model": "human", "look": "priest", "options": ["Talk-to"]},
+	"slayer_master": {"name": "Captain Rhea", "examine": "She has fought everything twice.", "model": "human", "look": "captain", "options": ["Talk-to", "Assignment"]},
+	"tanner": {"name": "Hesk", "examine": "He works with hides.", "model": "human", "look": "tanner", "options": ["Talk-to", "Trade"], "shop": "crafts"},
+	"fisher": {"name": "Old Pike", "examine": "He has salt in his beard.", "model": "human", "look": "fisher", "options": ["Trade"], "shop": "fishing"},
+	"gardener": {"name": "Tansy", "examine": "She has very green fingers.", "model": "human", "look": "gardener", "options": ["Talk-to", "Trade"], "shop": "farming"},
+	"herbalist": {"name": "Yarrow", "examine": "Something is bubbling behind him.", "model": "human", "look": "herbalist", "options": ["Talk-to", "Trade"], "shop": "herbs"},
+	"banker": {"name": "Banker", "examine": "She can look after your things.", "model": "human", "look": "banker", "options": ["Bank"]},
+	"clerk": {"name": "Exchange clerk", "examine": "He matches buyers with sellers.", "model": "human", "look": "clerk", "options": ["Exchange"]},
+	"coach": {"name": "Fenn", "examine": "Always stretching.", "model": "human", "look": "coach", "options": ["Talk-to"]}}
+
+## Colours for people. show: extra model parts to switch on.
+var LOOKS := {
+	"sawyer": {"skin": "#d9a679", "shirt": "#a8562f", "legs": "#4a4a5a", "hair": "#a8622a", "hands": "#5a4028", "feet": "#3a2a1a", "show": ["hair", "beard", "gloveL", "gloveR"], "weapon": "saw"}, "trapper": {"skin": "#8a5a3a", "shirt": "#5a5a38", "legs": "#4a3a28", "hair": "#1f1814", "cape": "#6a5238", "feet": "#2a2018", "show": ["hair_long", "cape"], "weapon": "butterfly_net"},
+	"shipwright": {"skin": "#b8805a", "shirt": "#2f5f7a", "legs": "#5a4a36", "hair": "#8a3a1f", "feet": "#2a231c", "show": ["hair"], "weapon": "hammer"}, "keeper": {"skin": "#e0b088", "shirt": "#2a3f5a", "legs": "#2a2f3a", "hair": "#d8d4cc", "feet": "#1f1a18", "show": ["hair", "beard"]},
+	"islander": {"skin": "#8a5a3a", "shirt": "#e0a03a", "legs": "#c0502a", "hair": "#1a1412", "feet": "#8a5a3a", "show": ["hair_long", "skirt"]}, "furrier": {"skin": "#f0c8a0", "shirt": "#8a7a68", "legs": "#5a5048", "hair": "#e0c070", "head": "#d8d2c4", "cape": "#d8d2c4", "feet": "#4a3a2a", "show": ["hair_long", "cape", "coif"]},
+	"hermit": {"skin": "#c8935f", "shirt": "#4a4448", "legs": "#4a4448", "hair": "#a8a4a0", "feet": "#5a4a3a", "show": ["hair_long", "beard", "skirt"], "weapon": "staff"}, "smuggler": {"skin": "#c8935f", "shirt": "#7a2a2a", "legs": "#2f2a35", "hair": "#2a1f18", "head": "#1f1a18", "feet": "#1f1a18", "show": ["hair", "beard", "coif"], "weapon": "steel_sword"},
+	"goblin": {"skin": "#6f9a3c", "shirt": "#7a5a35", "legs": "#5a4228", "feet": "#3a2a1a", "show": ["ears"], "weapon": "bronze_dagger"}, "brute": {"skin": "#557f33", "shirt": "#4a3a30", "legs": "#3a2c20", "feet": "#2a2018", "plate": "#7a7672", "show": ["ears", "plate", "pauldronL"], "weapon": "iron_battleaxe"},
+	"guard": {"skin": "#d9a679", "shirt": "#a83a30", "legs": "#55504a", "feet": "#3a2f26", "plate": "#9aa0a6", "head": "#9aa0a6", "show": ["helm", "plate", "pauldronL", "pauldronR", "kneeL", "kneeR"], "weapon": "steel_sword", "shield": "steel_shield"},
+	"villager": {"skin": "#d9a679", "shirt": "#5a7a9a", "legs": "#6a5638", "hair": "#4a3018", "feet": "#3a2f26", "show": ["hair"]}, "farmer": {"skin": "#c8935f", "shirt": "#b0563a", "legs": "#4a5a7a", "hair": "#7a5a30", "feet": "#4a3520", "show": ["hair", "beard"], "weapon": "rake"},
+	"skeleton": {"show": [], "weapon": "iron_sword", "shield": "iron_shield"}, "king": {"cape": "#4a1a3a", "show": ["crown", "cape"], "weapon": "kingsblade"},
+	"bandit": {"skin": "#c8935f", "shirt": "#4a4238", "legs": "#3a342c", "head": "#6a2f2a", "feet": "#2a231c", "show": ["coif"], "weapon": "willow_shortbow"},
+	"acolyte": {"skin": "#a8b0a8", "shirt": "#2e2438", "legs": "#2e2438", "head": "#4a2a5a", "feet": "#1a141f", "show": ["coif", "skirt"], "weapon": "staff_fire"},
+	"ogre": {"skin": "#9a8a5a", "shirt": "#6a4a2a", "legs": "#5a4028", "hair": "#2a1f18", "feet": "#8a7a50", "show": ["hair", "beard"], "weapon": "steel_battleaxe"},
+	"guide": {"skin": "#d9a679", "shirt": "#2f6a4a", "legs": "#4a3a2a", "hair": "#d8d4cc", "cape": "#2f6a4a", "feet": "#3a2f26", "show": ["hair", "beard", "cape"], "weapon": "staff"},
+	"baker": {"skin": "#e0b088", "shirt": "#efe8d8", "legs": "#b8a888", "hair": "#a85a2a", "feet": "#5a4028", "show": ["hair_long", "skirt"]}, "trader": {"skin": "#9a6a42", "shirt": "#7a3a7a", "legs": "#4a2a4a", "hair": "#1f1814", "feet": "#3a2f26", "show": ["hair_long", "skirt"]},
+	"smith": {"skin": "#b8805a", "shirt": "#5a4030", "legs": "#3a3530", "hair": "#2a1f18", "hands": "#4a3020", "feet": "#2a2018", "show": ["hair", "beard", "gloveL", "gloveR"], "weapon": "hammer"}, "archer": {"skin": "#d9a679", "shirt": "#4a6a2f", "legs": "#5a4a30", "hair": "#c8963a", "feet": "#4a3520", "cape": "#3a5a2a", "show": ["hair_long", "cape"], "weapon": "maple_longbow"},
+	"wizard": {"skin": "#e0b088", "shirt": "#4a3a8a", "legs": "#4a3a8a", "hair": "#8a8a92", "head": "#4a3a8a", "feet": "#2a2040", "show": ["wizhat", "skirt", "hair_long"], "weapon": "staff_water"}, "priest": {"skin": "#d9a679", "shirt": "#d8d0b8", "legs": "#d8d0b8", "hair": "#8a7a5a", "feet": "#5a4a30", "show": ["hair", "skirt"]},
+	"captain": {"skin": "#8a5a3a", "shirt": "#3a3a42", "legs": "#2a2a30", "hair": "#1a1412", "plate": "#4a4a55", "cape": "#7a1f1f", "feet": "#1f1a18", "show": ["hair", "plate", "cape", "pauldronL", "pauldronR"], "weapon": "cobalt_greatsword"}, "tanner": {"skin": "#c8935f", "shirt": "#8a5a30", "legs": "#5a4028", "hair": "#5a3a1f", "feet": "#3a2a1a", "show": ["hair", "beard"]},
+	"fisher": {"skin": "#c8935f", "shirt": "#3a5a7a", "legs": "#5a5a4a", "hair": "#c8c4bc", "feet": "#3a4a3a", "show": ["hair", "beard"], "weapon": "fishing_rod"}, "gardener": {"skin": "#e0b088", "shirt": "#6a9a4a", "legs": "#7a6a48", "hair": "#8a3a1f", "feet": "#4a3520", "show": ["hair_long"], "weapon": "spade"},
+	"herbalist": {"skin": "#b8805a", "shirt": "#3a6a5a", "legs": "#3a6a5a", "hair": "#3a2a1f", "feet": "#2a231c", "show": ["hair", "beard", "skirt"]}, "banker": {"skin": "#d9a679", "shirt": "#3a3a4a", "legs": "#2a2a35", "hair": "#6a4a2a", "feet": "#1f1a18", "show": ["hair_long"]},
+	"clerk": {"skin": "#e0b088", "shirt": "#7a5a9a", "legs": "#4a3a5a", "hair": "#2a2018", "feet": "#1f1a18", "show": ["hair"]}, "coach": {"skin": "#8a5a3a", "shirt": "#d0803a", "legs": "#3a4a5a", "hair": "#1a1412", "feet": "#5a4028", "show": ["hair"]}}
+
+## stock: [item, amount]
+var SHOPS := {
+	"timber": {"name": "Bram's Timber Yard", "stock": [["saw", 10], ["hammer", 10], ["nails", 1000], ["normal_plank", 40], ["oak_plank", 20], ["stone_brick", 200], ["cloth", 30], ["iron_bar", 10], ["steel_bar", 10], ["gold_bar", 5]]},
+	"hunting": {"name": "Sable's Snares", "stock": [["bird_snare", 10], ["butterfly_net", 5], ["butterfly_jar", 200], ["box_trap", 10], ["rope", 20], ["net", 10], ["knife", 5]]},
+	"chandlery": {"name": "Brannick's Chandlery", "stock": [["rope", 30], ["cloth", 20], ["lobster_pot", 5], ["harpoon", 5], ["lobster", 10], ["bird_snare", 5], ["tinderbox", 5]]},
+	"key": {"name": "Teva's Hut", "stock": [["coconut", 20], ["box_trap", 10], ["rope", 20], ["raw_lobster", 10], ["silk", 10], ["bucket", 10]]},
+	"furs": {"name": "Sigrun's Furs", "stock": [["trapper_cap", 2], ["trapper_trousers", 2], ["trapper_coat", 2], ["stoat_fur", 10], ["badger_fur", 5], ["knife", 5], ["swordfish", 5], ["vial_water", 50]]},
+	"general": {"name": "Odile's General Store", "buys_all": true, "stock": [["bucket", 10], ["pot", 10], ["tinderbox", 5], ["hammer", 5], ["knife", 5], ["chisel", 5], ["shears", 3], ["spade", 3], ["bronze_axe", 5], ["bronze_pickaxe", 5], ["net", 5], ["bread", 10], ["red_cape", 5], ["leather_boots", 5], ["rope", 10], ["butterfly_jar", 20]]},
+	"smithy": {"name": "Garrick's Forge", "stock": [["bronze_pickaxe", 5], ["iron_pickaxe", 3], ["steel_pickaxe", 2], ["cobalt_pickaxe", 1], ["bronze_axe", 5], ["iron_axe", 3], ["steel_axe", 2], ["cobalt_axe", 1], ["bronze_sword", 5], ["iron_sword", 3], ["steel_sword", 2], ["bronze_helm", 3], ["bronze_platebody", 3], ["bronze_platelegs", 3], ["bronze_shield", 3], ["iron_helm", 2], ["iron_platebody", 2], ["iron_platelegs", 2], ["iron_shield", 2], ["hammer", 5]]},
+	"bows": {"name": "Wren's Bows", "stock": [["normal_shortbow", 5], ["normal_longbow", 5], ["oak_shortbow", 3], ["willow_shortbow", 2], ["bronze_arrow", 500], ["iron_arrow", 300], ["steel_arrow", 150], ["bowstring", 50], ["feather", 500], ["bronze_arrowtips", 300], ["knife", 5]]},
+	"magic": {"name": "Maelis' Curios", "stock": [["air_rune", 1000], ["mind_rune", 1000], ["water_rune", 1000], ["earth_rune", 1000], ["fire_rune", 1000], ["chaos_rune", 250], ["nature_rune", 100], ["law_rune", 100], ["death_rune", 100], ["staff", 5], ["staff_air", 1], ["staff_water", 1], ["staff_earth", 1], ["staff_fire", 1], ["apprentice_hat", 3], ["apprentice_robe_top", 3], ["apprentice_robe_bottom", 3]]},
+	"crafts": {"name": "Hesk's Crafts", "stock": [["needle", 10], ["thread", 500], ["chisel", 5], ["shears", 5], ["leather", 5], ["leather_vambraces", 3], ["leather_coif", 3], ["leather_body", 3], ["leather_chaps", 3]]},
+	"fishing": {"name": "Pike's Tackle", "stock": [["net", 5], ["fishing_rod", 5], ["fly_rod", 5], ["lobster_pot", 5], ["harpoon", 5], ["fishing_bait", 500], ["feather", 500], ["raw_shrimp", 5], ["raw_sardine", 5]]},
+	"farming": {"name": "Tansy's Garden", "stock": [["rake", 5], ["spade", 5], ["seed_dibber", 5], ["compost", 50], ["potato_seed", 50], ["onion_seed", 40], ["cabbage_seed", 30], ["strawberry_seed", 10], ["mossleaf_seed", 10], ["bitterwort_seed", 5], ["bucket", 10]]},
+	"herbs": {"name": "Yarrow's Apothecary", "stock": [["vial_water", 200], ["vial", 50], ["spider_fang", 20], ["goblin_tooth", 20], ["grimy_mossleaf", 5], ["energy_potion_3", 3]]}}
+
+var QUESTS := {
+	"cake": {"name": "A Cake for the Reeve", "points": 1, "start": "Talk to Baker Marla in the bakery, east of the town square.", "stages": {1: "Marla needs an egg, a bucket of milk and a pot of flour.\n\n- Eggs: the chicken pen south of town.\n- Milk: use a bucket on the dairy cow in the sheep pen, south of town.\n- Flour: pick wheat, then use it on the millstone with an empty pot."}, "rewards": {"xp": {"cooking": 300}, "items": [["coins", 200]], "text": ["Food burns far less on Marla's ranges"]}, "giver": "baker", "level": "Easy", "length": "Short", "icon": "cake"},
+	"ledger": {"name": "The Lost Ledger", "points": 1, "start": "Talk to Odile in the general store. A combat level of about 10 helps.", "stages": {1: "Goblins stole Odile's ledger. Kill goblins at their camp in the north-west until one drops it. The brutes at the back are much stronger than the rest.", 2: "I have the ledger. I should return it to Odile."}, "rewards": {"xp": {"attack": 250, "strength": 250, "defence": 250}, "items": [["coins", 500]]}, "giver": "trader", "level": "Easy", "length": "Short", "icon": "stolen_ledger"},
+	"king": {"name": "The Hollow King", "points": 3, "start": "Talk to Father Aldous in the chapel. A combat level of about 40 helps.", "stages": {1: "Father Aldous fears the Hollow King has woken. Maelis the wizard may know how to open the crypt.", 2: "Maelis needs 5 grave dust to make a key. Skeletons in the northern graveyard drop it.", 3: "I have the crypt key. The Hollow Crypt is deep in the dungeon under the graveyard. I should bring food and good armour.", 4: "The Hollow King is dead. I should take his crown to Father Aldous."}, "rewards": {"xp": {"hitpoints": 3000, "prayer": 3000}, "items": [["champion_cape", 1], ["coins", 5000]]}, "needs": {"quests": ["cake", "ledger"]}, "giver": "priest", "level": "Medium", "length": "Medium", "icon": "hollow_crown"}}
+
+## Starter tasks teach every skill. Each is completed by an event the game sends.
+var TASKS := [
+	["chop", "Chop down a tree", "Woodcutting"], ["light", "Light a fire", "Firemaking"], ["fish", "Catch a fish", "Fishing"], ["cook", "Cook some food", "Cooking"], ["mine", "Mine some ore", "Mining"], ["smelt", "Smelt a bronze bar", "Smithing"],
+	["smith", "Smith something at an anvil", "Smithing"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Prayer"], ["shoot", "Defeat a monster with a bow", "Ranged"], ["cast", "Defeat a monster with magic", "Magic"], ["tan", "Get a hide tanned by Hesk", "Crafting"],
+	["craft", "Craft a piece of leather armour", "Crafting"], ["fletch", "Fletch some arrow shafts", "Fletching"], ["essence", "Craft some runes at an altar", "Runecraft"], ["lap", "Finish a lap of the agility course", "Agility"], ["steal", "Pickpocket a villager", "Thieving"], ["clean", "Clean a grimy herb", "Herblore"],
+	["brew", "Mix a potion", "Herblore"], ["plant", "Plant a seed", "Farming"], ["harvest", "Harvest a crop", "Farming"], ["slay", "Finish a Slayer assignment", "Slayer"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
+	["saw", "Saw some planks", "Construction"], ["build", "Build furniture in your house", "Construction"], ["trap", "Set a trap", "Hunter"], ["hunt", "Catch an animal", "Hunter"], ["sail", "Sail out to sea", "Sailing"], ["port", "Finish a port task", "Sailing"]]
+
+## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
+var DROP_TABLES := {
+	"gems": [["uncut_sapphire", 1, 1, 60], ["uncut_emerald", 1, 1, 28], ["uncut_ruby", 1, 1, 10], ["uncut_diamond", 1, 1, 2]],
+	"herbs": [["grimy_mossleaf", 1, 1, 32], ["grimy_bitterwort", 1, 1, 26], ["grimy_silverthyme", 1, 1, 18], ["grimy_emberroot", 1, 1, 12], ["grimy_dreamcap", 1, 1, 8], ["grimy_frostbloom", 1, 1, 4]],
+	"seeds": [["potato_seed", 2, 6, 30], ["onion_seed", 2, 5, 22], ["cabbage_seed", 2, 5, 18], ["strawberry_seed", 1, 3, 10], ["mossleaf_seed", 1, 1, 8], ["silverthyme_seed", 1, 1, 5], ["emberroot_seed", 1, 1, 4], ["dreamcap_seed", 1, 1, 2], ["frostbloom_seed", 1, 1, 1]]}
+## Ferries and the like. See Travel for the shape of a row.
+var TRAVEL := {}
+## Area tasks. See Goals for the shape of a row.
+var DIARIES := {}
+var SLAYER_TASKS := [["rat", 1, 1], ["chicken", 1, 1], ["cow", 1, 1], ["goblin", 1, 1], ["spider", 1, 10], ["rock_crab", 1, 10], ["sand_crab", 1, 12], ["goblin_brute", 1, 15], ["skeleton", 1, 20], ["wolf", 1, 20], ["crawler", 10, 15], ["bandit", 1, 30], ["ogre", 1, 35], ["shade", 20, 35], ["golem", 45, 60], ["drake", 1, 75]]
+
+func _ready() -> void:
+	Packs.load_all()
+	items = JSON.parse_string(FileAccess.get_file_as_string("res://data/items.json"))
+	for p in Packs.all:
+		var extra := "res://data/items_%s.json" % p.id
+		if FileAccess.file_exists(extra): items.merge(JSON.parse_string(FileAccess.get_file_as_string(extra)))
+		_merge(p)
+	for id: String in items:
+		var it: Dictionary = items[id]
+		it["id"] = id
+		for k in ["value", "speed", "range", "heal", "dose"]:
+			if it.has(k): it[k] = int(it[k])
+		if it.has("equip"):
+			for b: String in it.equip.bonus: it.equip.bonus[b] = int(it.equip.bonus[b])
+			for r: String in it.equip.req: it.equip.req[r] = int(it.equip.req[r])
+	var pts := 0.0
+	for lv in range(1, 127):
+		pts += floor(lv + 300.0 * pow(2.0, lv / 7.0))
+		xp_table.append(int(floor(pts / 4.0)))
+	_build_recipes()
+	for p in Packs.all: p.recipes()
+
+## Adds a pack's rows to the tables. Tables that are not in DB belong to the class named here.
+func _merge(p: Pack) -> void:
+	var t := p.tables()
+	for k: String in t:
+		match k:
+			"OBJECTS": WorldObject.DEFS.merge(t[k])
+			"PREY": Hunter.PREY.merge(t[k])
+			"TRAVEL":
+				# Several packs can add stops to the same network.
+				for net: String in t[k]:
+					if TRAVEL.has(net): (TRAVEL[net].stops as Dictionary).merge(t[k][net].stops)
+					else: TRAVEL[net] = t[k][net]
+			_:
+				var mine: Variant = get(k)
+				if mine is Dictionary: (mine as Dictionary).merge(t[k])
+				elif mine is Array: (mine as Array).append_array(t[k])
+				else: push_error("%s: DB has no table called %s" % [p.id, k])
+
+func icon(id: String) -> Texture2D:
+	if not icons.has(id): icons[id] = load("res://assets/icons/%s.png" % id)
+	return icons[id]
+
+func item_name(id: String) -> String: return items[id].name
+func stackable(id: String) -> bool: return items[id].get("stack", false)
+func xp_for(level: int) -> int: return xp_table[level]
+func level_for(xp: float) -> int:
+	var lv := 1
+	while lv < 99 and xp >= xp_table[lv + 1]: lv += 1
+	return lv
+func spell(id: String) -> Dictionary:
+	for s in SPELLS: if s.id == id: return s
+	return {}
+func prayer(id: String) -> Dictionary:
+	for p in PRAYERS: if p.id == id: return p
+	return {}
+
+## Adds something the player can make. ins: items used up, station: where, tools: kept, extra: ticks, event, verb, anim, sfx, burn, fail, returns.
+func recipe(skill: String, level: int, xp: float, ins: Dictionary, out: String, qty := 1, station := "", tools: Array = [], extra := {}) -> void: _r(skill, level, xp, ins, out, qty, station, tools, extra)
+
+func _r(skill: String, level: int, xp: float, ins: Dictionary, out: String, qty := 1, station := "", tools: Array = [], extra := {}) -> void:
+	var r := {"skill": skill, "level": level, "xp": xp, "in": ins, "out": out, "qty": qty, "station": station, "tools": tools, "ticks": 3, "event": "", "verb": "make", "anim": "craft", "sfx": "craft"}
+	r.merge(extra, true)
+	recipes.append(r)
+
+func _build_recipes() -> void:
+	# Smelting
+	var smx := {"ticks": 5, "event": "smelt", "verb": "smelt", "anim": "use", "sfx": "fire"}
+	_r("smithing", 1, 6.2, {"copper_ore": 1, "tin_ore": 1}, "bronze_bar", 1, "furnace", [], smx)
+	_r("smithing", 15, 12.5, {"iron_ore": 1}, "iron_bar", 1, "furnace", [], smx.merged({"fail": 0.5}))
+	_r("smithing", 20, 13.7, {"silver_ore": 1}, "silver_bar", 1, "furnace", [], smx)
+	_r("smithing", 30, 17.5, {"iron_ore": 1, "coal": 2}, "steel_bar", 1, "furnace", [], smx)
+	_r("smithing", 40, 22.5, {"gold_ore": 1}, "gold_bar", 1, "furnace", [], smx)
+	_r("smithing", 50, 30.0, {"cobalt_ore": 1, "coal": 4}, "cobalt_bar", 1, "furnace", [], smx)
+	_r("smithing", 70, 37.5, {"verdite_ore": 1, "coal": 6}, "verdite_bar", 1, "furnace", [], smx)
+	_r("smithing", 85, 50.0, {"sunsteel_ore": 1, "coal": 8}, "sunsteel_bar", 1, "furnace", [], smx)
+	# Smithing: item, level offset, bars
+	var forge := [["dagger", 0, 1, 1], ["axe", 1, 1, 1], ["sword", 4, 1, 1], ["pickaxe", 5, 2, 1], ["arrowtips", 5, 1, 15], ["helm", 7, 2, 1], ["battleaxe", 10, 3, 1], ["shield", 12, 3, 1], ["greatsword", 14, 3, 1], ["platelegs", 16, 3, 1], ["platebody", 18, 5, 1]]
+	for i in 6:
+		var base: int = [1, 15, 30, 50, 70, 85][i]
+		for f: Array in forge:
+			_r("smithing", mini(99, base + f[1]), 12.5 * (i + 1) * f[2], {TIERS[i] + "_bar": f[2]}, TIERS[i] + "_" + f[0], f[3], "anvil", ["hammer"], {"ticks": 5, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
+		_r("smithing", mini(99, base + 3), 12.5 * (i + 1), {TIERS[i] + "_bar": 1}, "nails", [5, 10, 15, 25, 35, 50][i], "anvil", ["hammer"], {"ticks": 4, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
+	# Planks: the fee is paid in coins
+	for i in 6:
+		_r("construction", 1, 0.0, {WOODS[i] + "_logs": 1, "coins": [6, 15, 30, 60, 140, 300][i]}, WOODS[i] + "_plank", 1, "sawmill", [], {"ticks": 2, "event": "saw", "verb": "saw", "anim": "use", "sfx": "saw"})
+	_r("crafting", 10, 12.0, {"ball_of_wool": 4}, "cloth", 1, "loom", [], {"verb": "weave", "anim": "use"})
+	# Hunter clothes
+	for f: Array in [["trapper_cap", 22, 30.0, {"stoat_fur": 2}], ["trapper_trousers", 33, 62.0, {"badger_fur": 2}], ["trapper_coat", 36, 90.0, {"badger_fur": 3}], ["lynx_cloak", 51, 130.0, {"lynx_fur": 3}]]:
+		_r("crafting", f[1], f[2], f[3].merged({"thread": 1}), f[0], 1, "", ["needle"], {"verb": "sew", "event": "craft", "ticks": 3})
+	# Jewellery at a furnace
+	_r("crafting", 5, 15.0, {"gold_bar": 1}, "gold_ring", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	_r("crafting", 8, 30.0, {"gold_bar": 1}, "gold_amulet", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	_r("crafting", 16, 50.0, {"silver_bar": 1, "ball_of_wool": 1}, "holy_symbol", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	var gems := [["sapphire", 20, 50.0, 24, 65.0], ["emerald", 27, 67.5, 31, 70.0], ["ruby", 34, 85.0, 50, 85.0], ["diamond", 43, 107.5, 70, 100.0]]
+	for g: Array in gems:
+		_r("crafting", g[1], g[2], {"uncut_" + g[0]: 1}, g[0], 1, "", ["chisel"], {"verb": "cut", "ticks": 2})
+		_r("crafting", g[3], g[4], {"gold_bar": 1, g[0]: 1}, g[0] + "_amulet", 1, "furnace", [], {"verb": "craft", "anim": "use"})
+	# Leather
+	var lt := [["leather", 1, 13.8, "vambraces", 1], ["leather", 7, 16.25, "chaps", 1], ["leather", 9, 18.5, "coif", 1], ["leather", 14, 25.0, "body", 1],
+		["wolfhide", 28, 35.0, "vambraces", 1], ["wolfhide", 33, 35.0, "coif", 1], ["wolfhide", 38, 70.0, "chaps", 2], ["wolfhide", 42, 105.0, "body", 3],
+		["drakehide", 57, 62.0, "vambraces", 1], ["drakehide", 58, 62.0, "coif", 1], ["drakehide", 60, 124.0, "chaps", 2], ["drakehide", 63, 186.0, "body", 3]]
+	for l: Array in lt: _r("crafting", l[1], l[2], {l[0]: l[4], "thread": 1}, l[0] + "_" + l[3], 1, "", ["needle"], {"verb": "sew", "event": "craft", "ticks": 3})
+	_r("crafting", 1, 2.5, {"wool": 1}, "ball_of_wool", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
+	_r("crafting", 10, 15.0, {"flax": 1}, "bowstring", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
+	# Fletching
+	_r("fletching", 1, 5.0, {"normal_logs": 1}, "arrow_shaft", 15, "", ["knife"], {"event": "fletch", "verb": "carve"})
+	_r("fletching", 1, 15.0, {"arrow_shaft": 15, "feather": 15}, "headless_arrow", 15, "", [], {"ticks": 2, "verb": "attach feathers to"})
+	for i in 6:
+		var w: String = WOODS[i]; var sl: int = [5, 20, 35, 50, 65, 80][i]; var xs: float = [5.0, 16.5, 33.3, 50.0, 67.5, 83.3][i]; var xl: float = [10.0, 25.0, 41.5, 58.3, 75.0, 91.5][i]
+		_r("fletching", sl, xs, {w + "_logs": 1}, w + "_shortbow_u", 1, "", ["knife"], {"verb": "carve"})
+		_r("fletching", sl + 5, xl, {w + "_logs": 1}, w + "_longbow_u", 1, "", ["knife"], {"verb": "carve"})
+		_r("fletching", sl, xs, {w + "_shortbow_u": 1, "bowstring": 1}, w + "_shortbow", 1, "", [], {"ticks": 2, "verb": "string"})
+		_r("fletching", sl + 5, xl, {w + "_longbow_u": 1, "bowstring": 1}, w + "_longbow", 1, "", [], {"ticks": 2, "verb": "string"})
+		_r("fletching", [1, 15, 30, 45, 60, 75][i], [19.5, 37.5, 75.0, 112.5, 150.0, 187.5][i], {"headless_arrow": 15, TIERS[i] + "_arrowtips": 15}, TIERS[i] + "_arrow", 15, "", [], {"ticks": 2, "verb": "attach tips to"})
+	# Cooking: raw, level, xp, stop-burn level
+	for c: Array in [["shrimp", 1, 30.0, 34], ["anchovies", 1, 30.0, 34], ["chicken", 1, 30.0, 34], ["beef", 1, 30.0, 34], ["bird", 11, 62.0, 44], ["sardine", 1, 40.0, 38], ["herring", 5, 50.0, 41], ["trout", 15, 70.0, 49], ["salmon", 25, 90.0, 58], ["tuna", 30, 100.0, 63], ["lobster", 40, 120.0, 74], ["swordfish", 45, 140.0, 86], ["shark", 80, 210.0, 99]]:
+		_r("cooking", c[1], c[2], {"raw_" + c[0]: 1}, c[0], 1, "cook", [], {"ticks": 4, "event": "cook", "verb": "cook", "anim": "use", "sfx": "cook", "burn": c[3]})
+	_r("cooking", 7, 15.0, {"potato": 1}, "baked_potato", 1, "cook", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 40})
+	_r("cooking", 1, 40.0, {"bread_dough": 1}, "bread", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 38})
+	_r("cooking", 40, 180.0, {"cake_mix": 1}, "cake", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 74})
+	_r("cooking", 1, 1.0, {"flour": 1, "bucket_water": 1}, "bread_dough", 1, "", [], {"ticks": 1, "returns": ["pot", "bucket"]})
+	_r("cooking", 40, 1.0, {"flour": 1, "egg": 1, "bucket_milk": 1}, "cake_mix", 1, "", [], {"ticks": 1, "returns": ["pot", "bucket"]})
+	_r("cooking", 1, 0.0, {"wheat": 1, "pot": 1}, "flour", 1, "millstone", [], {"ticks": 2, "verb": "grind", "anim": "use"})
+	# Herblore: name, level, xp, herb, secondary
+	for p: Array in [["attack", 3, 25.0, "mossleaf", "spider_fang"], ["strength", 12, 50.0, "bitterwort", "goblin_tooth"], ["energy", 26, 67.5, "silverthyme", "cave_mushroom"], ["defence", 30, 75.0, "bitterwort", "wolf_claw"], ["prayer", 38, 87.5, "silverthyme", "grave_dust"], ["hunting", 42, 95.0, "emberroot", "marsh_newt"], ["ranging", 50, 110.0, "dreamcap", "wolf_claw"], ["seafaring", 54, 118.0, "dreamcap", "coconut"], ["magic", 62, 130.0, "frostbloom", "drake_scale"]]:
+		if p[0] in ["attack", "strength", "energy", "hunting", "ranging", "magic"]:
+			_r("herblore", p[1], 1.0, {p[3]: 1, "vial_water": 1}, p[0] + "_unf", 1, "", [], {"ticks": 1, "verb": "mix", "sfx": "drink"})
+		_r("herblore", p[1], p[2], {{"prayer": "energy", "defence": "strength", "seafaring": "ranging"}.get(p[0], p[0]) + "_unf": 1, p[4]: 1}, p[0] + "_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
+
+	_r("herblore", 62, 130.0, {"magic_unf": 1, "ember_newt": 1}, "magic_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
+
+func recipes_for_items(a: String, b: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for r in recipes:
+		if r.station != "": continue
+		if (r["in"].has(a) or a in r.tools) and (r["in"].has(b) or b in r.tools): out.append(r)
+	return out
+
+func recipes_for_station(st: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for r in recipes:
+		if r.station == st or (r.station == "cook" and st in ["range", "fire"]): out.append(r)
+	return out

@@ -1,0 +1,246 @@
+class_name Npc
+extends Mover
+## Shopkeepers, animals and monsters.
+
+var spawn := Vector2i.ZERO
+var wander := 4
+var target: Player
+var dead := false
+var timer := 0
+var hidden_ticks := 0
+var shorn := 0
+var temp := false
+var stun := 0
+## The trap this animal is walking to.
+var lure: WorldObject
+var lure_left := 0
+## Only people close to the player are drawn. shift is how far their floor is from its place in the world, realm their cave.
+var awake := false
+var shift := Vector2i.ZERO
+var realm := 0
+## Moved by a scene, so it does nothing by itself.
+var scripted := false
+## Crabs look like something harmless until somebody steps next to them. Their row has "disguise": {name, examine, model, tint}.
+var hiding := false
+var _idle := 0
+## Walking home after a chase. It still hits back at anybody next to it.
+var retreat := false
+var _rest := 0
+
+func setup(npc_id: String, t: Vector2i, wander_r: int) -> void:
+	kind = "npc"
+	id = npc_id
+	def = DB.NPCS[id]
+	var s: int = def.get("size", 1)
+	size = Vector2i(s, s)
+	spawn = t
+	wander = wander_r
+	max_hp = def.get("hp", 0)
+	hp = max_hp
+	hiding = def.has("disguise")
+	shift = Game.world.map.below(t) - t
+	realm = Game.world._realm(t)
+	pick_height = {"chicken": 0.7, "rat": 0.6, "sheep": 1.0, "cow": 1.4, "spider": 0.9, "crawler": 0.7, "wolf": 1.0, "drake": 2.2, "bird": 0.7, "heron": 1.4, "butterfly": 1.4, "critter": 0.6, "lynx": 1.0, "hopper": 0.8, "newt": 0.4, "crab": 0.75}.get(def.model, 1.85) * float(def.get("scale", 1.0))
+	place(t)
+	_facing = randf() * TAU
+	if wander == 0: _facing = {"banker": PI / 2, "trader": PI / 2, "clerk": 0.0}.get(id, 0.0)
+
+## Puts the person in the world. Far away, only the rules for them exist.
+func wake(parent: Node3D) -> void:
+	awake = true
+	parent.add_child(self)
+	# Nobody was here to see it walk home and rest.
+	if target == null and not dead and not scripted and max_hp > 0: hp = max_hp; tile = spawn; retreat = false
+	place(tile)
+	_dress()
+
+## Some people are only here at certain times. Their row has "if": a function that returns true.
+func present() -> bool: return not def.has("if") or def["if"].call()
+
+func sleep() -> void:
+	awake = false
+	if model: model.queue_free(); model = null
+	if get_parent(): get_parent().remove_child(self)
+
+func _dress() -> void:
+	model = CharModel.new()
+	add_child(model)
+	var shown: Dictionary = def.disguise if hiding else def
+	model.setup(shown.model if shorn == 0 else "sheep_shorn")
+	model.scale = Vector3.ONE * float(def.get("scale", 1.0))
+	model.floaty = def.get("float", false)
+	for k: String in shown.get("tint", {}): model.tint(k, Color(shown.tint[k]))
+	if def.has("look") and not hiding: model.apply_look(DB.LOOKS[def.look])
+	model.rotation.y = _facing
+
+func pick_box() -> AABB: return AABB(position - Vector3(size.x * 0.45, 0.05, size.y * 0.45), Vector3(size.x * 0.9, pick_height, size.y * 0.9))
+func center() -> Vector3: return position
+func attackable() -> bool: return max_hp > 0 and not hiding
+func examine() -> String: return def.disguise.examine if hiding else def.get("examine", "")
+
+func options() -> Array:
+	var o: Array = []
+	if hiding: return o
+	if attackable(): o.append("Attack")
+	for x: String in def.get("options", []):
+		if x == "Shear" and shorn > 0: continue
+		o.append(x)
+	if id in ["villager", "farmer"]:
+		o.erase("Attack")
+		o.insert(o.size() - 1, "Attack")
+		o.erase("Talk-to")
+		o.insert(0, "Talk-to")
+	return o
+
+func display_name() -> String: return def.disguise.name if hiding else "%s%s" % [def.name, "  (level-%d)" % def.level if attackable() else ""]
+
+func tick() -> void:
+	if attack_cd > 0: attack_cd -= 1
+	if shorn > 0:
+		shorn -= 1
+		if shorn == 0: refresh()
+	if dead:
+		hidden_ticks += 1
+		if hidden_ticks == 3: visible = false
+		if hidden_ticks >= int(def.get("respawn", 50)):
+			if temp: Game.world.remove_npc(self); return
+			_respawn()
+		return
+	if scripted: return
+	if stun > 0: stun -= 1; return
+	if hiding:
+		if dist(Game.player.tile) <= 1 and not Game.player.dying and not Game.aboard and present():
+			if Game.world.settled(): Game.world.shrug()
+			else: reveal()
+		return
+	if def.has("disguise") and target == null:
+		_idle += 1
+		if _idle > 10: hide_again(); return
+	if lure != null or lure_left > 0:
+		_follow_lure()
+		return
+	if target != null:
+		_rest = 0
+		_fight()
+		return
+	face_target = null
+	_recover()
+	if _go_home(): return
+	var p: Player = Game.player
+	if def.has("aggro") and not p.dying and not Game.aboard and dist(p.tile) <= int(def.aggro) and (def.get("boss", false) or (Game.combat_level() <= int(def.level) * 2 and not Game.world.settled())) and Game.world.clear_line(center_tile(), p.tile):
+		if p.under_attack_by == null or p.under_attack_by == self or p.tile.y >= MapData.SURFACE_H or def.get("pack", false):
+			target = p
+			return
+	if wander > 0 and randf() < 0.14:
+		var d := Vector2i(randi_range(-1, 1), randi_range(-1, 1))
+		var n := tile + d
+		if d != Vector2i.ZERO and absi(n.x - spawn.x) <= wander and absi(n.y - spawn.y) <= wander and Game.world.npc_can_step(self, d): travel([n])
+
+## The rock turns out to be a crab, and attacks.
+func reveal() -> void:
+	hiding = false
+	_idle = 0
+	refresh()
+	target = Game.player
+	attack_cd = 2
+	play("attack", 0.5)
+	Sfx.play("rake", 0.5)
+	if awake: Game.world.burst(position + Vector3(0, 0.3, 0), Color(def.disguise.get("tint", {}).get("body", "#b8a888")), 10)
+
+func hide_again() -> void:
+	hiding = true
+	_idle = 0
+	hp = max_hp
+	place(spawn)
+	refresh()
+
+func _follow_lure() -> void:
+	lure_left -= 1
+	if not is_instance_valid(lure) or lure.trap != "set" or lure_left <= 0:
+		lure = null
+		lure_left = 0
+		return
+	if dist(lure.tile) <= (0 if lure.def.free else 1):
+		lure_left = 0
+		Hunter.arrive(self, lure)
+		return
+	var path := Game.world.path_to_entity(tile, lure)
+	if path.is_empty(): lure_left = 1
+	else: travel([path[0]])
+
+func _away() -> int: return maxi(absi(tile.x - spawn.x), absi(tile.y - spawn.y))
+
+## Out of a fight, monsters get their Hitpoints back. Bosses do so quickly, so they cannot be worn down over several visits.
+func _recover() -> void:
+	if hp >= max_hp or max_hp <= 0: return
+	_rest += 1
+	if _rest > 10 and _rest % (2 if def.get("boss", false) else 10) == 0: hp = mini(max_hp, hp + maxi(1, max_hp / (25 if def.get("boss", false) else 60)))
+
+## Walks back after a chase. Returns true while it is still on the way.
+func _go_home() -> bool:
+	if _away() <= wander: retreat = false; return false
+	if not retreat and wander == 0 and max_hp <= 0: return false
+	var p: Player = Game.player
+	if retreat and attack_cd <= 0 and beside(p.tile) and not p.dying and p.target == self:
+		attack_cd = def.get("speed", 4)
+		Combat.npc_attack(self, p, "melee")
+	var way := Game.world.find_path(tile, spawn)
+	if way.is_empty(): place(spawn); return false
+	var d := way[0] - tile
+	if size == Vector2i.ONE or Game.world.npc_can_step(self, d): travel([tile + d])
+	elif Game.ticks % 20 == 0: place(spawn)
+	return true
+
+func center_tile() -> Vector2i: return tile + size / 2
+
+func _fight() -> void:
+	var p := target
+	face_target = p
+	if p.dying or Game.aboard or _away() > wander + 11 or dist(p.tile) > 14:
+		retreat = _away() > wander
+		target = null
+		face_target = null
+		if p.under_attack_by == self: p.under_attack_by = null
+		return
+	# A boss can have a "brain": a function that is asked every tick and returns true if it did something instead of a normal attack.
+	if def.has("brain") and def.brain.call(self): return
+	var style: String = def.get("style", "melee")
+	var melee_ok: bool = beside(p.tile) and Game.world.clear_line(center_tile(), p.tile)
+	var rng_ok: bool = (style != "melee" or def.has("alt")) and dist(p.tile) <= int(def.get("range", 1)) and dist(p.tile) > 0 and Game.world.clear_line(center_tile(), p.tile)
+	if melee_ok or rng_ok:
+		if attack_cd <= 0:
+			var use := style
+			if def.has("alt"): use = def.alt if (not melee_ok or randf() < 0.35) else "melee"
+			attack_cd = def.speed
+			Combat.npc_attack(self, p, use)
+		if melee_ok or style != "melee": return
+	# Walk straight towards the player. Monsters can get stuck behind scenery, just like the old days.
+	var c := tile
+	var goal := p.tile
+	var d := Vector2i(signi(goal.x - c.x) if goal.x < c.x or goal.x > c.x + size.x - 1 else 0, signi(goal.y - c.y) if goal.y < c.y or goal.y > c.y + size.y - 1 else 0)
+	if dist(goal) == 0: d = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)].pick_random()
+	elif dist(goal) == 1 and d.x != 0 and d.y != 0: d.y = 0
+	for o: Vector2i in [d, Vector2i(d.x, 0), Vector2i(0, d.y)]:
+		if o != Vector2i.ZERO and Game.world.npc_can_step(self, o):
+			travel([tile + o])
+			return
+
+## Draws the person again after a change, such as a shorn sheep.
+func refresh() -> void:
+	if not awake: return
+	model.queue_free()
+	_dress()
+
+func die() -> void:
+	dead = true
+	hidden_ticks = 0
+	target = null
+	play("death", 0.9)
+
+func _respawn() -> void:
+	dead = false
+	visible = true
+	hp = max_hp
+	if def.has("disguise"): hiding = true; _idle = 0; refresh()
+	if model: model.shot = ""
+	place(spawn)

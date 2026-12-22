@@ -1,0 +1,200 @@
+class_name WorldObject
+extends Entity
+## Trees, rocks, furnaces, altars and other scenery you can use.
+
+## Every kind of object. Content packs add to this through their OBJECTS table.
+## model, opt: options, ex: examine text, size, h: height for clicking, free: can be walked over, station: what can be made there,
+## stump: model when used up, as: which tree it counts as, far: how close you must be, flicker, sea.
+static var DEFS := {
+	"tree": {"name": "Tree", "model": "tree_normal", "opt": ["Chop down"], "ex": "Someone has carved two initials in it, and crossed one out.", "stump": "stump_small"}, "oak": {"name": "Oak", "model": "tree_oak", "opt": ["Chop down"], "ex": "Older than the chapel, and in better repair.", "stump": "stump_big"},
+	"willow": {"name": "Willow", "model": "tree_willow", "opt": ["Chop down"], "ex": "Its leaves hang like unspooled thread.", "stump": "stump_big"}, "maple": {"name": "Maple tree", "model": "tree_maple", "opt": ["Chop down"], "ex": "Red all year. Nobody can say why.", "stump": "stump_big"},
+	"yew": {"name": "Yew", "model": "tree_yew", "opt": ["Chop down"], "ex": "Dark, slow and very patient.", "stump": "stump_big"}, "elder": {"name": "Elder tree", "model": "tree_elder", "opt": ["Chop down"], "ex": "It shimmers with a strange light.", "stump": "stump_big"},
+	"dead_tree": {"name": "Dead tree", "model": "tree_dead", "opt": ["Chop down"], "ex": "The last storm finished it off.", "stump": "stump_small", "as": "tree"},
+	"fish_net": {"name": "Fishing spot", "model": "", "opt": ["Net", "Bait"], "ex": "Something breaks the surface, then thinks better of it.", "far": 3, "h": 0.6}, "fish_river": {"name": "Fishing spot", "model": "", "opt": ["Lure", "Bait"], "ex": "Something breaks the surface, then thinks better of it.", "far": 3, "h": 0.6}, "fish_deep": {"name": "Fishing spot", "model": "", "opt": ["Cage", "Harpoon"], "ex": "Something large goes by underneath.", "far": 3, "h": 0.6},
+	"bank_booth": {"name": "Bank booth", "model": "bank_booth", "opt": ["Bank"], "ex": "Worn smooth by a thousand elbows.", "h": 1.2}, "bank_chest": {"name": "Bank chest", "model": "bank_chest", "opt": ["Bank"], "ex": "Connected to the bank of Hearthmoor, somehow.", "h": 0.9},
+	"exchange": {"name": "Exchange desk", "model": "exchange_desk", "opt": ["Exchange"], "ex": "Buy and sell almost anything here.", "size": [2, 1], "h": 1.2},
+	"furnace": {"name": "Furnace", "model": "furnace", "opt": ["Smelt"], "ex": "It has not gone out in forty years.", "size": [2, 2], "h": 2.2, "station": "furnace"}, "anvil": {"name": "Anvil", "model": "anvil", "opt": ["Smith"], "ex": "Heavy metal.", "h": 0.8, "station": "anvil"}, "range": {"name": "Cooking range", "model": "range", "opt": ["Cook"], "ex": "Warm, black and always hungry.", "h": 1.3, "station": "range"},
+	"campfire": {"name": "Campfire", "model": "fire", "opt": ["Cook"], "ex": "Hot!", "h": 0.8, "station": "fire", "flicker": true}, "fire": {"name": "Fire", "model": "fire", "opt": ["Cook"], "ex": "Hot!", "h": 0.8, "station": "fire", "flicker": true, "free": true},
+	"spinning_wheel": {"name": "Spinning wheel", "model": "spinning_wheel", "opt": ["Spin"], "ex": "I can spin wool and flax on this.", "h": 1.2, "station": "spinning_wheel"}, "tanning_rack": {"name": "Tanning rack", "model": "tanning_rack", "opt": ["Tan"], "ex": "Hesk tans hides here for a small fee.", "h": 1.3}, "millstone": {"name": "Millstone", "model": "millstone", "opt": ["Grind"], "ex": "Used for grinding wheat into flour.", "h": 0.9, "station": "millstone"},
+	"altar": {"name": "Altar", "model": "altar", "opt": ["Pray-at"], "ex": "A place of quiet prayer.", "size": [2, 1], "h": 1.3}, "well": {"name": "Well", "model": "well", "opt": ["Fill"], "ex": "Looks deep.", "h": 1.8}, "fountain": {"name": "Fountain", "model": "fountain", "opt": ["Fill"], "ex": "Clean, clear water.", "size": [3, 3], "h": 1.6},
+	"wheat": {"name": "Wheat", "model": "wheat_plant", "opt": ["Pick"], "ex": "Wheat, ready to pick.", "h": 0.9, "free": true}, "flax": {"name": "Flax", "model": "flax_plant", "opt": ["Pick"], "ex": "A useful plant for making string.", "h": 0.7, "free": true},
+	"patch": {"name": "Farming patch", "model": "patch_weeds", "opt": ["Rake"], "ex": "A patch for growing things.", "size": [2, 2], "h": 0.7, "scale": 2.0}, "compost_bin": {"name": "Compost bin", "model": "compost_bin", "opt": ["Fill"], "ex": "Good stuff for plants starts here.", "h": 1.0},
+	"stall_bakery": {"name": "Baker's stall", "model": "stall_bakery", "opt": ["Steal-from"], "ex": "Fresh bread and cake.", "size": [2, 1], "h": 2.2}, "stall_silk": {"name": "Silk stall", "model": "stall_silk", "opt": ["Steal-from"], "ex": "Fine silks from over the sea.", "size": [2, 1], "h": 2.2}, "stall_gem": {"name": "Gem stall", "model": "stall_gem", "opt": ["Steal-from"], "ex": "Very shiny. Very guarded.", "size": [2, 1], "h": 2.2},
+	"rune_altar": {"name": "altar", "model": "rune_altar", "opt": ["Craft-rune"], "ex": "The stone hums when you lean on it.", "size": [3, 3], "h": 1.5}, "dummy": {"name": "Training dummy", "model": "dummy", "opt": ["Hit"], "ex": "It looks tired of being hit.", "h": 1.7},
+	"crypt_stairs": {"name": "Crypt stairs", "model": "trapdoor", "opt": ["Climb-down"], "ex": "Cold air rises from below.", "h": 0.4}, "ladder_up": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Back to daylight.", "h": 2.4}, "crypt_door": {"name": "Hollow Crypt", "model": "crypt_door", "opt": ["Open"], "ex": "A skull is carved into the stone.", "size": [1, 2], "h": 2.6}, "treasure_chest": {"name": "Old chest", "model": "bank_chest", "opt": ["Pick-lock"], "ex": "The lock looks tricky.", "h": 0.9},
+	"sawmill": {"name": "Sawmill", "model": "sawmill", "opt": ["Saw"], "ex": "Turns logs into planks, and fingers into stories.", "size": [2, 1], "h": 1.2, "station": "sawmill"}, "loom": {"name": "Loom", "model": "loom", "opt": ["Weave"], "ex": "For weaving wool into cloth.", "h": 1.6, "station": "loom"},
+	"house_door": {"name": "Boarded doorway", "model": "house_board", "opt": ["Open-up"], "ex": "Boarded up. There is a price on the notice.", "h": 2.0}, "house_spot": {"name": "Building space", "model": "spot_1x1", "opt": ["Build"], "ex": "A place to build something.", "h": 1.0},
+	"trap": {"name": "Trap", "model": "trap_snare", "opt": [], "ex": "Now to wait for something to come along.", "h": 0.7, "free": true}, "trap_log": {"name": "Deadfall", "model": "trap_log", "opt": ["Set-trap"], "ex": "A log, a trigger and some patience.", "h": 0.9}, "trap_net": {"name": "Young tree", "model": "trap_net", "opt": ["Set-trap"], "ex": "Springy enough to hold a net trap.", "h": 1.7},
+	"palm": {"name": "Coconut palm", "model": "palm", "opt": ["Pick"], "ex": "Mind your head.", "h": 2.8}, "pine": {"name": "Snow pine", "model": "snow_pine", "opt": ["Chop down"], "ex": "The wood is as hard as maple.", "stump": "stump_big", "as": "maple"},
+	"mooring": {"name": "Mooring", "model": "mooring", "opt": ["Board"], "ex": "Your boat ties up here.", "h": 0.9}, "port_board": {"name": "Port task board", "model": "port_board", "opt": ["Port-tasks"], "ex": "Cargo to carry and goods wanted.", "h": 1.9},
+	"chart_spot": {"name": "Uncharted spot", "model": "chart_new", "opt": ["Chart"], "ex": "Nobody has put this on a map yet.", "h": 0.9, "free": true, "sea": true}, "race_start": {"name": "Starting buoy", "model": "buoy_start", "opt": ["Start-race"], "ex": "Race other sailors' times around the buoys.", "h": 2.8, "sea": true},
+	"wreck_small": {"name": "Small wreck", "model": "wreck_small", "opt": ["Salvage"], "ex": "Somebody had a bad day.", "h": 1.8, "sea": true, "stump": "wreck_gone"}, "wreck_merchant": {"name": "Merchant wreck", "model": "wreck_merchant", "opt": ["Salvage"], "ex": "Her cargo never made it home.", "h": 2.0, "sea": true, "stump": "wreck_gone"}, "wreck_frozen": {"name": "Frozen wreck", "model": "wreck_frozen", "opt": ["Salvage"], "ex": "Held fast by the ice.", "h": 2.0, "sea": true, "stump": "wreck_gone"}, "wreck_royal": {"name": "Royal wreck", "model": "wreck_royal", "opt": ["Salvage"], "ex": "Still burning, after all these years.", "h": 2.2, "sea": true, "stump": "wreck_gone"},
+	"stairs_up": {"name": "Stairs", "model": "stairs", "opt": ["Climb-up"], "ex": "Up you go.", "h": 1.6}, "stairs_down": {"name": "Stairs", "model": "stairs_down", "opt": ["Climb-down"], "ex": "Mind your step.", "h": 0.5},
+	"ladder_up_up": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "A sturdy ladder.", "h": 2.4}, "ladder_up_down": {"name": "Ladder", "model": "trapdoor", "opt": ["Climb-down"], "ex": "A way down.", "h": 0.4},
+	"ag_log": {"name": "Log balance", "model": "stump_big", "opt": ["Walk-across"], "ex": "Don't look down.", "h": 0.6}, "ag_net": {"name": "Climbing net", "model": "climb_net", "opt": ["Climb-over"], "ex": "Up and over.", "h": 2.2}, "ag_hurdle": {"name": "Hurdle", "model": "hurdle", "opt": ["Jump-over"], "ex": "I can jump this.", "h": 0.8}, "ag_rope": {"name": "Rope swing", "model": "rope_swing", "opt": ["Swing-on"], "ex": "Hold on tight!", "h": 3.0}, "ag_pipe": {"name": "Pipe", "model": "pipe", "opt": ["Squeeze-through"], "ex": "It's a tight fit.", "h": 1.0}, "ag_stones": {"name": "Stepping stones", "model": "stepping_stone", "opt": ["Cross"], "ex": "A shortcut across the river.", "h": 0.5}}
+const RUNE_COL := {"air": "#dfe6ee", "mind": "#e8892c", "water": "#3465d6", "earth": "#a8743c", "fire": "#ff4a28", "chaos": "#e0c02a", "nature": "#3aa845", "law": "#4aa9e8", "death": "#f2f2f2"}
+
+var data: Dictionary = {}
+var mi: MeshInstance3D
+var model_id := ""
+## Setting any of these asks the world to tick this object until it is done.
+var depleted := false:
+	set(v):
+		depleted = v
+		if v: _watch()
+var respawn := 0
+var life := -1
+## Hunter traps: "" (not set), "set", "full" or "down".
+var trap := "":
+	set(v):
+		trap = v
+		if v != "": _watch()
+var trap_life := 0
+var prey := ""
+var t := 0.0
+## The chunk it is drawn with.
+var chunk := 0
+var _awake := false
+
+func _watch() -> void: if Game.world: Game.world.watch(self)
+func needs_tick() -> bool: return depleted or life > 0 or id == "patch" or trap != ""
+
+static func row(oid: String) -> Dictionary:
+	if oid.begins_with("rock_"):
+		var r := oid.substr(5)
+		return {"name": {"essence": "Rune essence", "gem": "Gem rocks", "coal": "Coal rocks"}.get(r, r.capitalize() + " rocks"), "model": oid, "opt": ["Mine", "Prospect"], "ex": "A rocky outcrop.", "h": 0.9}
+	return DEFS[oid]
+
+## The tiles an object covers, and whether people can walk over it: [size, free].
+static func footprint(d: Dictionary) -> Array:
+	var o := row(d.id)
+	var sz: Array = o.get("size", [1, 1])
+	if d.id == "house_spot": sz = House.SIZES.get(d.kind, [1, 1])
+	var turned: bool = int(d.rot) % 2 == 1 and sz[0] != sz[1] and d.id != "crypt_door"
+	return [Vector2i(sz[1], sz[0]) if turned else Vector2i(sz[0], sz[1]), o.get("free", false)]
+
+func setup(d: Dictionary) -> void:
+	kind = "object"
+	data = d
+	id = d.id
+	var o := row(id)
+	def = {"name": o.name, "examine": o.ex, "options": o.opt, "station": o.get("station", ""), "far": o.get("far", 1), "stump": o.get("stump", ""), "free": o.get("free", false), "flicker": o.get("flicker", false), "as": o.get("as", id), "sea": o.get("sea", false)}
+	if id == "rune_altar": def.name = String(d.rune).capitalize() + " altar"
+	tile = Vector2i(d.x, d.z)
+	if id == "trap": def.name = Hunter.TRAPS[d.trap].name
+	if d.has("name"): def.name = d.name
+	size = footprint(d)[0]
+	pick_height = o.get("h", 2.6)
+	rotation.y = int(d.rot) * PI / 2.0
+	model_id = o.model
+	set_process(def.flicker or id.begins_with("fish_"))
+
+## Builds or removes what you see. Objects far from the player have no model.
+func wake() -> void:
+	if _awake: return
+	_awake = true
+	mi = MeshInstance3D.new()
+	add_child(mi)
+	mi.scale = Vector3.ONE * float(row(id).get("scale", 1.0))
+	_show()
+	if id.begins_with("fish_"): _ripples()
+
+func sleep() -> void:
+	if not _awake: return
+	_awake = false
+	Ui.clear(self)
+	mi = null
+
+func set_model(m: String) -> void:
+	if m == model_id: return
+	model_id = m
+	if mi: _show()
+
+func _show() -> void:
+	mi.mesh = Models.prop(model_id) if model_id != "" else null
+	if mi.mesh == null: return
+	for i in mi.mesh.get_surface_count():
+		if mi.mesh.surface_get_material(i) != null and mi.mesh.surface_get_material(i).resource_name == "glow":
+			mi.set_surface_override_material(i, Models.tinted(Color(RUNE_COL.get(data.get("rune", ""), "#a8d8e8")), true))
+
+func _ripples() -> void:
+	for i in 3:
+		var r := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.85; tm.outer_radius = 1.0; tm.rings = 10; tm.ring_segments = 3
+		r.mesh = tm
+		r.material_override = Models.tinted(Color("#cfe6f5"), true)
+		add_child(r)
+		r.position.y = 0.42
+
+func options() -> Array:
+	if depleted and id != "patch": return []
+	if id == "house_spot": return House.options(self)
+	if id == "trap" or id in ["trap_log", "trap_net"]: return Hunter.options(self)
+	if id == "mooring": return ["Dock"] if Game.aboard else ["Board"]
+	if id == "chart_spot" and data.chart in Game.boat.chart: return []
+	if id == "patch":
+		var p: Dictionary = Game.patches.get(data.pid, {})
+		var st := Farming.state(p)
+		match st:
+			"weeds": return ["Rake"]
+			"empty": return ["Plant", "Compost"]
+			"growing": return ["Inspect"]
+			"ready": return ["Harvest"]
+			"dead": return ["Clear"]
+	return def.options
+
+func display_name() -> String:
+	if id == "patch":
+		var p: Dictionary = Game.patches.get(data.pid, {})
+		if p.get("seed", "") != "": return DB.item_name(DB.CROPS[p.seed].gives).replace("Grimy ", "").capitalize() + " patch"
+		return ("Herb" if data.kind == "herb" else "Allotment") + " patch"
+	if id == "house_spot": return House.spot_name(self)
+	if id == "chart_spot" and data.chart in Game.boat.chart: return "Charted spot"
+	if id == "mooring": return "%s mooring" % Sea.PORTS[data.port].name
+	return def.name
+
+func active() -> bool: return visible and not (depleted and options().is_empty())
+
+func refresh_chart() -> void: set_model("chart_done" if data.chart in Game.boat.chart else "chart_new")
+
+func deplete(ticks: int) -> void:
+	depleted = true
+	respawn = ticks
+	if def.stump != "": set_model(def.stump)
+	elif id.begins_with("rock_"): set_model("rock_empty")
+	elif id in ["wheat", "flax"]: visible = false
+	elif id == "palm": set_model("palm_bare")
+
+func tick() -> void:
+	if depleted:
+		respawn -= 1
+		if respawn <= 0:
+			depleted = false
+			visible = true
+			set_model(row(id).model)
+	if life > 0:
+		life -= 1
+		if life == 0: Game.world.remove_object(self)
+	if id == "patch": refresh_patch()
+	if trap != "": Hunter.tick(self)
+
+func refresh_patch() -> void:
+	var p: Dictionary = Game.patches.get(data.pid, {})
+	match Farming.state(p):
+		"weeds": set_model("patch_weeds")
+		"empty": set_model("patch")
+		"growing": set_model("crop_%d" % mini(1, Farming.stage(p)))
+		"ready": set_model("crop_2")
+		"dead": set_model("crop_dead")
+
+func _process(delta: float) -> void:
+	if mi == null: return
+	t += delta
+	if def.flicker:
+		mi.scale = Vector3(1.0 + sin(t * 13.0) * 0.05, 1.0 + sin(t * 9.0) * 0.12, 1.0 + cos(t * 11.0) * 0.05)
+	else:
+		for i in range(1, get_child_count()):
+			var k := fposmod(t * 0.5 + i / 3.0, 1.0)
+			(get_child(i) as Node3D).scale = Vector3(0.1 + k * 0.45, 0.02, 0.1 + k * 0.45)
+			(get_child(i) as Node3D).visible = k < 0.85

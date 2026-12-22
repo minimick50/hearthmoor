@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthmoor</title>
+<style>
+html,body{margin:0;height:100%;background:#120e0a;overflow:hidden}
+#canvas{display:block;outline:none;touch-action:none}
+#load{position:absolute;inset:0;background:#120e0a url(index.png) center/cover no-repeat;image-rendering:pixelated;color:#f0e2c0;font:18px/1.4 Verdana,sans-serif}
+@media(max-aspect-ratio:1/1){#load{background-size:contain}}
+#box{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(440px,84vw);text-align:center}
+#bar{height:22px;margin-top:10px;border:2px solid #1d1812;outline:2px solid #6b5d49;background:#2a231b}
+#fill{height:100%;width:0;background:#a8321c}
+#msg{text-shadow:0 2px 3px #000}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<div id="load" role="status"><div id="box"><div id="msg">Loading Hearthmoor</div><div id="bar"><div id="fill"></div></div></div></div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const config = $GODOT_CONFIG;
+const load = document.getElementById('load'), msg = document.getElementById('msg'), fill = document.getElementById('fill'), bar = document.getElementById('bar');
+const fail = e => { console.error(e); bar.remove(); msg.textContent = 'The game could not start: ' + (e && e.message ? e.message : e); };
+const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+if (missing.length) fail('this browser is missing ' + missing.join(', '));
+else new Engine(config).startGame({onProgress(now, total) {
+	if (!total) return;
+	fill.style.width = Math.min(100, now / total * 100) + '%';
+	msg.textContent = now >= total ? 'Building the island' : 'Loading Hearthmoor, ' + (now / 1048576).toFixed(0) + ' of ' + (total / 1048576).toFixed(0) + ' MB';
+}}).then(() => { load.remove(); document.getElementById('canvas').focus(); }, fail);
+document.getElementById('canvas').addEventListener('contextmenu', e => e.preventDefault());
+}
+</script>
+</body>
+</html>

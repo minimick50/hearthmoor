@@ -1,0 +1,1200 @@
+extends Node
+## Plays the game without a screen and checks that it works.
+## Run: godot --headless --path . -- --test [suite,...]   Suites: rules, reach, skills, make, combat, quests, systems, house, hunter, sailing, crabs, fixes, packs (or packs:<id> for one pack)
+
+var main: Node3D
+var w: World
+var p: Player
+var passed := 0
+var failed: Array[String] = []
+var log_lines: Array[String] = []
+
+func _ready() -> void: run.call_deferred()
+
+func check(ok: bool, what: String) -> void:
+	if ok: passed += 1
+	else:
+		failed.append(what)
+		print("  FAIL: ", what, "   | last messages: ", log_lines.slice(-3))
+
+func ticks(n: int) -> void: for i in n: w.tick()
+
+func until(cond: Callable, most := 400) -> bool:
+	for i in most:
+		if cond.call(): return true
+		w.tick()
+	return cond.call()
+
+func fresh(level := 99) -> void:
+	p.stop()
+	p.busy = 0; p.stunned = 0; p.dying = false; p.attack_cd = 0; p.eat_cd = 0; p.under_attack_by = null
+	w.timers.clear()
+	for n in w.npcs:
+		n.target = null
+		if n.dead: n._respawn()
+	Game.new_game()
+	Game.inv.fill(null)
+	Game.equip.clear()
+	for s: String in DB.SKILLS: Game.xp[s] = float(DB.xp_for(level)) if level > 1 else 0.0
+	Game.hp = Game.max_hp()
+	Game.prayer_points = Game.lvl("prayer")
+	Game.hud.close_windows()
+	for o in Hunter.active_traps(): o.trap = ""; o.set_model(Hunter.TRAPS[Hunter.kind_of(o)].models[2]); if o.id == "trap": w.remove_object(o)
+	House.refresh()
+	w.boat.rebuild()
+	w.boat.moor()
+	p.teleport(Vector2i(63, 65))
+
+func obj(id: String) -> WorldObject:
+	var best: WorldObject = null
+	for o in w.objects: if o.id == id and not o.depleted and (best == null or o.dist(p.tile) < best.dist(p.tile)): best = o
+	return best
+func npc(id: String) -> Npc:
+	for n in w.npcs: if n.id == id and not n.dead: return n
+	return null
+func slot(id: String) -> int:
+	for i in Game.INV_SIZE: if Game.inv[i] != null and Game.inv[i].id == id: return i
+	return -1
+## A place on foot to start from: town, the dungeon ladder, or the harbour of the right island.
+func start_for(t: Vector2i) -> Vector2i:
+	if t.y >= MapData.SURFACE_H: return MapData.deep(10, 151)
+	if t.x < 128: return Vector2i(63, 65)
+	var best := Vector2i.ZERO
+	var near_d := INF
+	for q: String in Sea.PORTS:
+		var d := Vector2(Sea.PORTS[q].board[0], Sea.PORTS[q].board[1]).distance_to(t)
+		if d < near_d: near_d = d; best = Sailing.land(q)
+	return best
+
+func near(e: Entity) -> void:
+	var path := w.path_to_entity(start_for(e.tile), e, int(e.def.get("far", 1)))
+	if e.tile.y >= MapData.SURFACE_H: path = w.path_to_entity(MapData.deep(10, 151), e, int(e.def.get("far", 1)))
+	if e.id == "hollow_king" or e.id == "crypt_door": path = w.path_to_entity(MapData.deep(100, 142), e)
+	if not path.is_empty(): p.teleport(path[-1])
+	elif e.tile.y >= MapData.SURFACE_H and e.beside(MapData.deep(10, 151)): p.teleport(MapData.deep(10, 151))
+	elif e.beside(start_for(e.tile)): p.teleport(start_for(e.tile))
+
+func run() -> void:
+	w = main.world
+	p = w.player
+	main.playing = false
+	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--test")
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "sailing", "crabs", "fixes", "packs"])
+	for s in suites:
+		var before := passed
+		var bad := failed.size()
+		if s.begins_with("packs"): await test_packs(s.get_slice(":", 1) if ":" in s else "")
+		else: await call("test_" + s)
+		print("%s: %d passed, %d failed" % [s, passed - before, failed.size() - bad])
+	print("TOTAL %d passed, %d failed" % [passed, failed.size()])
+	get_tree().quit(1 if failed.size() > 0 else 0)
+
+func test_rules() -> void:
+	check(DB.xp_for(2) == 83, "level 2 is 83 xp")
+	check(DB.xp_for(50) == 101333, "level 50 is 101,333 xp")
+	check(DB.xp_for(92) == 6517253, "level 92 is 6,517,253 xp")
+	check(DB.xp_for(99) == 13034431, "level 99 is 13,034,431 xp")
+	check(DB.level_for(82.9) == 1 and DB.level_for(83) == 2, "level boundary")
+	fresh(1)
+	Game.xp["hitpoints"] = float(DB.xp_for(10))
+	check(Game.combat_level() == 3, "new character is combat 3, got %d" % Game.combat_level())
+	fresh(99)
+	check(Game.combat_level() == 126, "max combat is 126, got %d" % Game.combat_level())
+	check(DB.SKILLS.size() == 24, "24 skills")
+	Game.combat_style = 1
+	check(Combat.max_hit("melee") == int(((99 + 3 + 8) * 64 + 320) / 640.0), "max hit formula")
+	check(is_equal_approx(Combat.hit_chance(100, 50), 1.0 - 52.0 / 202.0) and is_equal_approx(Combat.hit_chance(50, 100), 50.0 / 202.0), "hit chance formula")
+	for r in DB.recipes:
+		for id: String in r["in"]: check(DB.items.has(id), "recipe input exists: " + id)
+		for t: String in r.tools: check(DB.items.has(t), "recipe tool exists: " + t)
+		check(DB.items.has(r.out), "recipe output exists: " + r.out)
+	for n: String in DB.NPCS:
+		for d: Array in DB.NPCS[n].get("always", []) + DB.NPCS[n].get("drops", []): check(d[0] == "nothing" or DB.items.has(d[0]) or (String(d[0]).begins_with("@") and DB.DROP_TABLES.has(String(d[0]).substr(1))), "%s drop exists: %s" % [n, d[0]])
+		for d: Array in DB.NPCS[n].get("rare", []): check(DB.items.has(d[0]) and int(d[1]) > 0, "%s rare drop exists: %s" % [n, d[0]])
+		if DB.NPCS[n].has("look"):
+			var l: Dictionary = DB.LOOKS[DB.NPCS[n].look]
+			for k in ["weapon", "shield"]: check(l.get(k, "") == "" or DB.items.has(l[k]), "%s holds a real item" % n)
+	for l: String in DB.DROP_TABLES: for d: Array in DB.DROP_TABLES[l]: check(DB.items.has(d[0]), "shared drop exists: %s" % d[0])
+	for s: String in DB.SHOPS: for i: Array in DB.SHOPS[s].stock: check(DB.items.has(i[0]), "shop item exists: " + i[0])
+	for s: Dictionary in DB.SPELLS: for r: String in s.runes: check(DB.items.has(r), "rune exists: " + r)
+	for s: String in DB.SKILLS: check(not Windows.unlocks(s).is_empty() or s == "hitpoints", "skill guide has entries: " + s)
+	for id: String in DB.items:
+		check(ResourceLoader.exists("res://assets/icons/%s.png" % id) and ResourceLoader.exists("res://assets/items/%s.glb" % id), "item has icon and model: " + id)
+	# Every item can be obtained somewhere.
+	var src := {"coins": 1, "burnt_food": 1, "weeds": 1, "crypt_key": 1, "hollow_crown": 1, "stolen_ledger": 1, "champion_cape": 1, "wheat": 1, "flax": 1, "wool": 1, "bucket_water": 1, "bucket_milk": 1, "leather": 1, "wolfhide": 1, "drakehide": 1}
+	for r in DB.recipes: src[r.out] = 1
+	for s: String in DB.SHOPS: for i: Array in DB.SHOPS[s].stock: src[i[0]] = 1
+	for n: String in DB.NPCS: for d: Array in DB.NPCS[n].get("always", []) + DB.NPCS[n].get("drops", []): src[d[0]] = 1
+	for t: String in DB.TREES: src[DB.TREES[t].log] = 1
+	for r: String in DB.ROCKS: src[DB.ROCKS[r].ore] = 1
+	for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: src[c[0]] = 1
+	for n: String in DB.PICKPOCKET: for d: Array in DB.PICKPOCKET[n].loot: src[d[0]] = 1
+	for st: String in DB.STALLS: for d: Array in DB.STALLS[st].loot: src[d[0]] = 1
+	for c: String in DB.CROPS: src[DB.CROPS[c].gives] = 1; src[DB.CROPS[c].gives.replace("grimy_", "")] = 1
+	for a: String in DB.ALTARS: src[a + "_rune"] = 1
+	for g in ["sapphire", "emerald", "ruby", "diamond"]: src["uncut_" + g] = 1
+	for k in ["attack", "strength", "defence", "energy", "prayer", "ranging", "magic", "hunting", "seafaring"]: for d in 3: src["%s_potion_%d" % [k, d + 1]] = 1
+	for n: String in Hunter.PREY: for l: Array in Hunter.PREY[n].loot: src[l[0]] = 1
+	for k: String in Sea.SALVAGE:
+		src[k + "_salvage"] = 1
+		for l: Array in Sea.SALVAGE[k]:
+			src[l[0]] = 1
+			check(DB.items.has(l[0]), "salvage item exists: " + l[0])
+	src["navigator_cape"] = 1
+	src["coconut"] = 1
+	for k: String in House.BUILDS: for b: Array in House.BUILDS[k]: for i: String in b[2]: check(DB.items.has(i), "%s material exists: %s" % [b[0], i])
+	for q: String in Sea.WANTS: for i: Array in Sea.WANTS[q]: check(DB.items.has(i[0]), "wanted item exists: " + i[0])
+	for l: Array in [Sea.HULLS, Sea.SAILS, Sea.HOOKS]: for u: Dictionary in l: for i: String in u.get("needs", {}): check(DB.items.has(i), "boat part material exists: " + i)
+	var orphan: Array = []
+	for id: String in DB.items: if not src.has(id): orphan.append(id)
+	check(orphan.is_empty(), "items with no way to get them (other than the Exchange): %s" % [orphan])
+
+## Every connected piece of land the player can get to, with one tile in each: on foot, by stairs and caves, by boat, and by a pack's own ways.
+func lands() -> Dictionary:
+	var seen := {}
+	var add := func(t: Vector2i) -> bool:
+		var a := w.paths.area_at(t)
+		if a == 0 or seen.has(a): return false
+		seen[a] = t
+		return true
+	add.call(Vector2i(63, 65))
+	add.call(MapData.deep(100, 142))
+	for q: String in Sea.PORTS: add.call(Sailing.land(q))
+	for pk in Packs.all: for t: Vector2i in pk.arrivals(): add.call(t)
+	var more := true
+	while more:
+		more = false
+		for o in w.objects:
+			if not o.data.has("to") or not touch(o, seen): continue
+			if add.call(Vector2i(o.data.to[0], o.data.to[1])): more = true
+	return seen
+
+## A tile from which something can be used, on land the player can get to.
+func touch(e: Entity, seen: Dictionary) -> Variant:
+	var far: int = maxi(1, e.def.get("far", 1))
+	if e is Npc: far = 2
+	for z in range(e.tile.y - far, e.tile.y + e.size.y + far): for x in range(e.tile.x - far, e.tile.x + e.size.x + far):
+		var t := Vector2i(x, z)
+		if w.is_blocked(t) or not seen.has(w.paths.area_at(t)): continue
+		if e.def.get("free", false) and e.dist(t) == 0: return t
+		if e.dist(t) == 0: continue
+		if far == 1 and (not e.beside(t) or w.wall_between(t, e)): continue
+		return t
+	return null
+
+func test_reach() -> void:
+	fresh()
+	Game.house.rooms = House.ROOMS.keys()
+	House.refresh()
+	var seen := lands()
+	for e: Entity in (w.objects as Array) + (w.npcs as Array):
+		if e.def.get("sea", false): continue
+		if e is Npc: check(not w.is_blocked(e.tile), "%s stands on open ground at %s" % [e.id, e.tile])
+		var t: Variant = touch(e, seen)
+		check(t != null, "can reach %s at %s" % [e.id, e.tile])
+		if t == null: continue
+		var from: Vector2i = seen[w.paths.area_at(t)]
+		p.place(from)
+		p.interact(e, "Attack" if e is Npc and e.attackable() else "x")
+		var ok: bool = not p.path.is_empty() or p.in_reach()
+		if ok and not p.path.is_empty(): p.tile = p.path[-1]; ok = p.in_reach()
+		check(ok, "the way to %s at %s works" % [e.id, e.tile])
+		p.stop()
+	for o in w.objects:
+		if o.data.has("to"): check(not w.is_blocked(Vector2i(o.data.to[0], o.data.to[1])), "%s at %s leads to open ground" % [o.id, o.tile])
+	p.place(Vector2i(63, 65))
+	var crypt := w.find_path(MapData.deep(10, 151), MapData.deep(107, 141))
+	check(crypt.is_empty() or crypt[-1].x < 98, "the crypt is sealed until the door opens")
+	for s: Dictionary in DB.SPELLS: if s.type == "teleport": check(not w.is_blocked(Vector2i(s.to[0], s.to[1])), "teleport lands on open ground: " + s.id)
+	for l: Array in w.map.labels:
+		var spot := false
+		for r in 9: for i in range(-r, r + 1): for j in range(-r, r + 1): if not spot and w.map.inside(l[1] + i, l[2] + j) and seen.has(w.paths.area_at(Vector2i(l[1] + i, l[2] + j))): spot = true
+		check(spot, "can get close to " + l[0])
+	for q: String in Sea.PORTS: check(q == "saltwhistle" or w.find_path(Vector2i(63, 65), Sailing.land(q)).is_empty() or w.find_path(Vector2i(63, 65), Sailing.land(q))[-1] != Sailing.land(q), "%s can only be reached by sea" % q)
+	# Real walk: tick the player all the way to the mine.
+	p.walk_to(Vector2i(100, 28))
+	check(until(func() -> bool: return p.path.is_empty(), 400) and p.tile == Vector2i(100, 28), "walk from town to the mine, ended at %s" % p.tile)
+
+func gather(o: WorldObject, opt: String, item: String, skill: String, most := 600) -> void:
+	near(o)
+	var x: float = Game.xp[skill]
+	p.interact(o, opt)
+	check(until(func() -> bool: return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
+	check(Game.xp[skill] > x or Game.xp[skill] >= 200000000.0, "%s trains %s" % [opt, skill])
+
+func test_skills() -> void:
+	# A brand new character does the basics with starting items only.
+	fresh(1)
+	Game.new_game()
+	gather(obj("tree"), "Chop down", "normal_logs", "woodcutting")
+	p.stop()
+	p.teleport(Vector2i(63, 80))
+	var fires := w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size()
+	Actions.item_action(slot("normal_logs"), "Light")
+	check(until(func() -> bool: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size() > fires, 100), "a new player can light a fire")
+	check(Game.xp.firemaking == 40.0, "normal logs give 40 Firemaking xp")
+	var fire := obj("fire")
+	Game.add_item("raw_shrimp", 5)
+	p.interact(fire, "Cook")
+	check(until(func() -> bool: return Game.hud.windows.win_name == "make", 20), "clicking a fire opens the cooking window")
+	Game.hud.close_windows()
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "shrimp")[0], 28, fire)
+	check(until(func() -> bool: return not Game.has("raw_shrimp"), 60), "shrimps cook on a fire")
+	check(Game.has("shrimp") or Game.has("burnt_food"), "cooking gives food or burnt food")
+	gather(obj("fish_net"), "Net", "raw_shrimp", "fishing")
+	p.stop()
+	gather(obj("rock_copper"), "Mine", "copper_ore", "mining")
+	check(Game.tasks.has("chop") and Game.tasks.has("light") and Game.tasks.has("fish") and Game.tasks.has("mine"), "starter tasks are ticked off")
+	# Every tree, rock and fishing method.
+	for t: String in DB.TREES:
+		fresh()
+		Game.add_item("sunsteel_axe")
+		gather(obj(t), "Chop down", DB.TREES[t].log, "woodcutting")
+	for r: String in DB.ROCKS:
+		fresh()
+		Game.add_item("sunsteel_pickaxe")
+		var o := obj("rock_" + r)
+		near(o)
+		p.interact(o, "Mine")
+		check(until(func() -> bool: return Game.inv.any(func(i: Variant) -> bool: return i != null and (i.id == DB.ROCKS[r].ore or (DB.ROCKS[r].ore == "" and i.id.begins_with("uncut_")))), 600), "mine " + r)
+		if r == "copper": check(o.depleted and until(func() -> bool: return not o.depleted, 30), "rocks run out and come back")
+	for f: String in DB.FISHING:
+		var d: Dictionary = DB.FISHING[f]
+		fresh()
+		Game.add_item(d.tool)
+		if d.bait != "": Game.add_item(d.bait, 100)
+		var ob := obj({"Net": "fish_net", "Bait": "fish_net", "Lure": "fish_river", "Cage": "fish_deep", "Harpoon": "fish_deep"}[f])
+		gather(ob, f, d["catch"][0][0], "fishing")
+	# Level and tool checks.
+	fresh(1)
+	Game.add_item("bronze_axe")
+	near(obj("yew")); p.interact(obj("yew"), "Chop down"); ticks(8)
+	check(not p.activity.is_valid() and "need a Woodcutting level of 60" in log_lines[-1], "low level can't chop yew")
+	fresh()
+	near(obj("tree")); p.interact(obj("tree"), "Chop down"); ticks(5)
+	check("need an axe" in log_lines[-1], "no axe, no chopping")
+	# Runecraft
+	for a: String in DB.ALTARS:
+		fresh()
+		Game.add_item("rune_essence", 20)
+		var al: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "rune_altar" and o.data.rune == a)[0]
+		near(al); p.interact(al, "Craft-rune"); ticks(3)
+		check(Game.count(a + "_rune") >= 20 and not Game.has("rune_essence"), "craft %s runes" % a)
+	# Agility
+	fresh(1)
+	for lap in 2:
+		for id in [0, 1, 2, 3, 4, 5]:
+			var ob: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.data.has("step") and o.data.step == id)[0]
+			p.interact(ob, ob.def.options[0])
+			var goal := Vector2i(ob.data.to[0], ob.data.to[1])
+			check(until(func() -> bool: return p.tile == goal and p.busy == 0, 80), "agility obstacle %d, at %s" % [id, p.tile])
+			ticks(2)
+	check(Game.laps == 2 and Game.xp.agility >= 210.0, "two laps counted, xp %s" % Game.xp.agility)
+	fresh()
+	p.teleport(Vector2i(83, 78)); p.interact(w.objects.filter(func(o: WorldObject) -> bool: return o.id == "ag_stones")[0], "Cross")
+	check(until(func() -> bool: return p.tile.x > 90, 30), "stepping stones shortcut")
+	# Thieving
+	for n: String in DB.PICKPOCKET:
+		fresh()
+		var got := false
+		for i in 25:
+			var t := npc(n)
+			near(t); p.interact(t, "Pickpocket"); ticks(4)
+			Game.hp = 99
+			if Game.free_slots() < 28: got = true; break
+			p.stunned = 0; p.busy = 0
+		check(got, "pickpocket " + n)
+	for st: String in DB.STALLS:
+		fresh()
+		for g in w.npcs: if g.id == "guard": g.place(Vector2i(45, 60))
+		var ob := obj(st)
+		near(ob); p.interact(ob, "Steal-from"); ticks(2)
+		check(Game.free_slots() < 28, "steal from " + st)
+	for g in w.npcs: if g.id == "guard": g.place(g.spawn)
+	fresh()
+	var ch := obj("treasure_chest"); near(ch); p.interact(ch, "Pick-lock"); ticks(2)
+	check(Game.has("coins"), "old chest opens")
+	# Farming: every crop, from weeds to harvest.
+	for c: String in DB.CROPS:
+		var d: Dictionary = DB.CROPS[c]
+		fresh()
+		for i in ["rake", "seed_dibber", "spade", "compost"]: Game.add_item(i)
+		Game.add_item(c, 5)
+		var pa: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch" and o.data.kind == d.type)[0]
+		pa.refresh_patch()
+		near(pa); p.interact(pa, "Rake")
+		check(until(func() -> bool: return Farming.state(Game.patches.get(pa.data.pid, {})) == "empty", 30), "rake for " + c)
+		while Game.has("weeds"): Game.remove_item("weeds")
+		p.interact(pa, "Compost"); ticks(2)
+		Actions.plant(pa, c)
+		check(Farming.state(Game.patches[pa.data.pid]) == "growing", "plant " + c)
+		Game.patches[pa.data.pid].dies_at = -1
+		check(until(func() -> bool: return Farming.state(Game.patches[pa.data.pid]) == "ready", 800), "grow " + c)
+		p.interact(pa, "Harvest")
+		check(until(func() -> bool: return Farming.state(Game.patches[pa.data.pid]) == "empty", 60) and Game.count(d.gives) >= 5, "harvest " + c)
+	fresh()
+	Game.add_item("spade")
+	Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock - 1000, "dies_at": 1}
+	var pat: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch" and o.data.pid == "herb_1")[0]
+	check(pat.options() == ["Clear"], "dead crops can be cleared")
+	near(pat); p.interact(pat, "Clear"); ticks(2)
+	check(Farming.state(Game.patches["herb_1"]) == "empty", "clearing dead crops works")
+	# Herblore cleaning and prayer
+	for h: Array in [["mossleaf", 1], ["bitterwort", 1], ["silverthyme", 1], ["emberroot", 1], ["dreamcap", 1], ["frostbloom", 1]]:
+		fresh(); Game.add_item("grimy_" + h[0]); Actions.item_action(0, "Clean")
+		check(Game.has(h[0]), "clean " + h[0])
+	for b: String in DB.BONES:
+		fresh(); var x: float = Game.xp.prayer; Game.add_item(b); Actions.item_action(0, "Bury")
+		check(is_equal_approx(Game.xp.prayer - x, DB.BONES[b]) and not Game.has(b), "bury " + b)
+	for l: String in DB.LOGS:
+		fresh(); p.teleport(Vector2i(63, 81)); Game.add_item("tinderbox"); Game.add_item(l); var x: float = Game.xp.firemaking
+		Actions.item_action(slot(l), "Light"); ticks(30)
+		check(Game.xp.firemaking > x, "burn " + l)
+		for o in w.objects.duplicate(): if o.id == "fire": w.remove_object(o)
+
+func test_make() -> void:
+	seed(5)
+	for r in DB.recipes:
+		fresh()
+		var at: WorldObject = null
+		if r.station != "":
+			at = obj("range" if r.station == "cook" else r.station)
+			near(at)
+		var tries := 6
+		for t: String in r.tools: Game.add_item(t)
+		while tries > 0 and not Game.has(r.out):
+			tries -= 1
+			for i: String in r["in"]: Game.add_item(i, int(r["in"][i]) - Game.count(i))
+			Actions.produce(r, 1, at)
+			ticks(int(r.ticks) + 4)
+		check(Game.has(r.out, r.qty), "make %s (%s, level %d)" % [r.out, r.skill, r.level])
+		for b: String in r.get("returns", []): check(Game.has(b), "%s gives back %s" % [r.out, b])
+		if r.station == "":
+			var ids: Array = r["in"].keys() + r.tools
+			check(DB.recipes_for_items(ids[0], ids[1]).any(func(q: Dictionary) -> bool: return q.out == r.out), "using %s on %s offers %s" % [ids[0], ids[1], r.out])
+		else: check(DB.recipes_for_station("range" if r.station == "cook" else r.station).has(r), "station offers " + r.out)
+	fresh(1)
+	Game.add_item("iron_bar", 5); Game.add_item("hammer")
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "iron_platebody")[0], 1, null); ticks(8)
+	check(not Game.has("iron_platebody"), "level requirement stops smithing")
+	fresh()
+	Game.add_item("cowhide", 3); Game.add_item("wolf_pelt", 1); Game.add_item("drake_hide_raw"); Game.add_item("coins", 500); Actions.tan_hides()
+	check(Game.count("leather") == 3 and Game.has("wolfhide") and Game.has("drakehide") and Game.count("coins") == 500 + 100 - 3 - 15 - 60, "tanning")
+	fresh()
+	Game.add_item("bronze_bar", 28 - 1); Game.add_item("hammer")
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "bronze_dagger")[0], 28, null); ticks(200)
+	check(Game.count("bronze_dagger") == 27, "make-all keeps going until out of bars, made %d" % Game.count("bronze_dagger"))
+
+func fight(id: String, most := 500) -> bool:
+	var n := npc(id)
+	near(n)
+	p.interact(n, "Attack")
+	return until(func() -> bool:
+		Game.hp = 99
+		if p.target == null and not n.dead: p.interact(n, "Attack")
+		return n.dead, most)
+
+func test_combat() -> void:
+	fresh(1)
+	Game.new_game()
+	var ck := npc("chicken")
+	near(ck); p.interact(ck, "Attack")
+	check(until(func() -> bool:
+		if p.target == null and not ck.dead: p.interact(ck, "Attack")
+		return ck.dead, 300) and not p.dying, "a new player can kill a chicken")
+	check(Game.xp.attack > 0 and Game.xp.hitpoints > DB.xp_for(10), "melee trains Attack and Hitpoints")
+	check(w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "raw_chicken"), "chicken drops meat")
+	var drop: GroundItem = w.ground_items.filter(func(g: GroundItem) -> bool: return g.id == "raw_chicken")[0]
+	p.interact(drop, "Take")
+	check(until(func() -> bool: return Game.has("raw_chicken"), 20), "pick up a drop")
+	for id: String in DB.NPCS:
+		if not DB.NPCS[id].has("hp"): continue
+		fresh()
+		if id == "hollow_king": Game.quests.king = 3
+		Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}, "body": {"id": "sunsteel_platebody", "qty": 1}, "legs": {"id": "sunsteel_platelegs", "qty": 1}, "head": {"id": "sunsteel_helm", "qty": 1}, "shield": {"id": "sunsteel_shield", "qty": 1}}
+		check(fight(id), "kill " + id)
+	# Styles train the right skill.
+	for st: Array in [[0, "attack"], [1, "strength"], [2, "defence"]]:
+		fresh(60); Game.combat_style = st[0]; Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
+		var before: float = Game.xp[st[1]]
+		fight("cow")
+		check(Game.xp[st[1]] > before, "style %d trains %s" % st)
+	fresh(60)
+	Game.equip = {"weapon": {"id": "maple_shortbow", "qty": 1}, "ammo": {"id": "steel_arrow", "qty": 200}}
+	var rx: float = Game.xp.ranged
+	check(fight("cow") and Game.xp.ranged > rx and int(Game.equip.ammo.qty) < 200, "bow kills from range and uses arrows")
+	check(Game.tasks.has("shoot"), "bow kill ticks the Ranged task")
+	fresh(60)
+	Game.equip = {"weapon": {"id": "staff_air", "qty": 1}}
+	Game.autocast = "fire_blast"; Game.add_item("fire_rune", 900); Game.add_item("death_rune", 200)
+	var mx: float = Game.xp.magic
+	check(fight("cow") and Game.xp.magic > mx and Game.count("death_rune") < 200, "autocast kills and spends runes")
+	for s: Dictionary in DB.SPELLS:
+		if s.type != "combat": continue
+		fresh()
+		for r: String in s.runes: Game.add_item(r, 50)
+		var n := npc("golem"); near(n); p.interact(n, "Cast", -1, s.id); ticks(4)
+		check(Game.count(s.runes.keys()[0]) < 50, "manual cast " + s.id)
+	# Wards and slayer locks
+	fresh()
+	Game.active_prayers["ward_melee"] = true
+	var hurt := false
+	for i in 60:
+		Game.hp = 99
+		Combat.npc_attack(npc("golem"), p, "melee")
+		if Game.hp < 99: hurt = true
+	check(not hurt, "Ward of Melee blocks melee")
+	fresh(1)
+	Game.hp = 10
+	var cr := npc("crawler"); near(cr); p.interact(cr, "Attack"); ticks(2)
+	check(log_lines.any(func(l: String) -> bool: return "Slayer level of 10" in l), "slayer monsters need the level")
+	fresh()
+	Game.slayer = {"npc": "cow", "left": 1, "points": 0, "streak": 0}
+	var sx: float = Game.xp.slayer
+	fight("cow")
+	check(Game.slayer.left == 0 and Game.slayer.points > 0 and Game.xp.slayer > sx, "slayer task finishes and pays points")
+	# Auto retaliate and being chased
+	fresh(1)
+	Game.new_game()
+	p.teleport(Vector2i(24, 25)); ticks(12)
+	check(p.under_attack_by != null, "goblins attack low level players")
+	# Death
+	fresh(50)
+	for i in ["sunsteel_sword", "steel_helm", "bread", "bronze_sword", "cobalt_shield"]: Game.add_item(i)
+	Game.add_item("champion_cape"); Game.add_item("coins", 1000)
+	p.teleport(Vector2i(30, 40)); p.hurt(999); ticks(8)
+	check(not p.dying and p.tile == Vector2i(63, 65) and Game.hp == Game.max_hp(), "respawn in town after death")
+	check(Game.has("sunsteel_sword") and Game.has("cobalt_shield") and Game.has("steel_helm") and Game.has("champion_cape") and not Game.has("bread"), "keeps the 3 most valuable items")
+	check(w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "coins" and g.tile == Vector2i(30, 40) and g.qty == 1000), "the rest is left where you died")
+
+func talk(id: String, picks: Dictionary) -> void:
+	var n := npc(id)
+	near(n)
+	Game.hud.auto_talk = func(opts: Array) -> int:
+		for i in opts.size(): for k: String in picks: if k in opts[i] and picks[k] > 0: picks[k] -= 1; return i
+		return opts.size() - 1
+	p.interact(n, "Talk-to")
+	ticks(3)
+	for i in 60: await get_tree().process_frame
+	Game.hud.auto_talk = Callable()
+	check(Game.hud.cur_talk == null, "conversation with %s ends" % id)
+
+func test_quests() -> void:
+	fresh(70)
+	await talk("priest", {})
+	check(Game.quests.king == 0, "final quest is locked at first")
+	await talk("baker", {"Start quest": 1})
+	check(Game.quests.cake == 1, "cake quest starts")
+	for i in ["bucket", "pot"]: Game.add_item(i)
+	var dc := npc("dairy_cow"); near(dc); p.interact(dc, "Milk"); ticks(4)
+	check(Game.has("bucket_milk"), "milk the cow")
+	var wh := obj("wheat"); near(wh); p.interact(wh, "Pick"); ticks(8)
+	check(Game.has("wheat"), "pick wheat")
+	var mill := obj("millstone"); near(mill); Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "flour")[0], 1, mill); ticks(6)
+	check(Game.has("flour"), "grind flour")
+	Game.add_item("egg")
+	await talk("baker", {})
+	check(Game.quests.cake == 100 and not Game.has("egg") and not Game.has("flour"), "cake quest finishes")
+	await talk("trader", {"Start quest": 1})
+	check(Game.quests.ledger == 1, "ledger quest starts")
+	Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
+	var kills := 0
+	while kills < 5 and not w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "stolen_ledger"): fight("goblin"); kills += 1
+	var led := w.ground_items.filter(func(g: GroundItem) -> bool: return g.id == "stolen_ledger")
+	check(not led.is_empty(), "a goblin drops the ledger within 5 kills")
+	if not led.is_empty():
+		p.interact(led[0], "Take")
+		check(until(func() -> bool: Game.hp = 70; return Game.has("stolen_ledger"), 60), "take the ledger")
+	await talk("trader", {})
+	check(Game.quests.ledger == 100, "ledger quest finishes")
+	await talk("priest", {"Start quest": 1})
+	check(Game.quests.king == 1, "king quest starts")
+	var door := obj("crypt_door")
+	p.teleport(MapData.deep(96, 142)); p.interact(door, "Open"); ticks(3)
+	check(p.tile.x < 98, "crypt door is locked")
+	await talk("wizard", {})
+	check(Game.quests.king == 2, "wizard asks for grave dust")
+	Game.add_item("grave_dust", 5)
+	await talk("wizard", {})
+	check(Game.quests.king == 3 and Game.has("crypt_key"), "wizard makes the key")
+	p.teleport(Vector2i(62, 11)); p.interact(obj("crypt_stairs"), "Climb-down"); ticks(4)
+	check(p.tile.y >= MapData.SURFACE_H, "climb down to the dungeon")
+	p.teleport(MapData.deep(96, 142)); p.interact(door, "Open"); ticks(3)
+	check(p.tile.x > 98, "crypt door opens with the key")
+	Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}}
+	Game.hud.close_windows()
+	var hk := npc("hollow_king"); p.interact(hk, "Attack")
+	check(until(func() -> bool:
+		Game.hp = 70
+		if p.target == null and not hk.dead: p.interact(hk, "Attack")
+		return hk.dead, 900), "defeat the Hollow King")
+	check(Game.quests.king == 4 and Game.has("hollow_crown"), "take the crown")
+	p.interact(door, "Open"); check(until(func() -> bool: return p.tile.x < 98, 60), "leave the crypt")
+	var up := obj("ladder_up"); near(up); p.interact(up, "Climb-up"); ticks(3)
+	check(p.tile.y < MapData.SURFACE_H, "climb back up")
+	await talk("priest", {})
+	check(Game.quests.king == 100 and Game.has("champion_cape") and Game.quest_points() == 5, "king quest finishes, %d points" % Game.quest_points())
+	await talk("slayer_master", {"I need an assignment": 1})
+	check(Game.slayer.left > 0 and Game.slayer.npc != "", "slayer master gives a task")
+	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
+
+func test_systems() -> void:
+	var hud := Game.hud
+	fresh()
+	# Inventory and bank
+	check(Game.add_item("normal_logs", 30) == 2 and Game.free_slots() == 0, "inventory holds 28")
+	check(Game.add_item("coins", 5) == 5, "full inventory refuses a new stack")
+	Game.deposit("normal_logs", 1 << 30)
+	check(Game.free_slots() == 28 and Game.bank[0].qty == 28, "bank deposit all")
+	Game.withdraw("normal_logs", 5)
+	check(Game.count("normal_logs") == 5 and Game.bank[0].qty == 23, "bank withdraw 5")
+	near(obj("bank_booth")); p.interact(obj("bank_booth"), "Bank"); ticks(3)
+	check(hud.windows.win_name == "bank" and hud.mode == "bank", "bank booth opens the bank")
+	hud.panels.inv_entries(slot("normal_logs"))[0].fn.call()
+	check(Game.count("normal_logs") == 4, "clicking an item deposits it")
+	hud.close_windows()
+	# Equipment
+	fresh(1)
+	Game.add_item("steel_sword"); Actions.item_action(0, "Wield")
+	check(not Game.equip.has("weapon"), "steel needs level 5 Attack")
+	fresh()
+	for i in ["steel_sword", "steel_shield", "maple_longbow"]: Game.add_item(i)
+	Actions.item_action(0, "Wield"); Actions.item_action(1, "Wield"); Actions.item_action(2, "Wield")
+	check(Game.equip.weapon.id == "maple_longbow" and not Game.equip.has("shield") and Game.has("steel_sword") and Game.has("steel_shield"), "two-handed bow swaps out sword and shield")
+	Game.unequip("weapon")
+	check(Game.has("maple_longbow") and Game.equip.is_empty(), "unequip")
+	for id: String in DB.items:
+		if DB.items[id].has("equip"):
+			fresh(); Game.add_item(id); Game.equip_slot(0)
+			check(Game.equip.has(DB.items[id].equip.slot), "equip " + id)
+	# Food and potions
+	fresh(); Game.hp = 50; Game.add_item("shark"); Actions.item_action(0, "Eat")
+	check(Game.hp == 70 and Game.free_slots() == 28, "shark heals 20")
+	fresh(50); Game.add_item("strength_potion_3"); Actions.item_action(0, "Drink")
+	check(Game.cur("strength") == 58 and Game.has("strength_potion_2"), "strength potion boosts and loses a dose")
+	fresh(50); Game.prayer_points = 1; Game.add_item("prayer_potion_1"); Actions.item_action(0, "Drink")
+	check(Game.prayer_points > 15 and Game.has("vial"), "prayer potion restores")
+	# Prayer
+	Actions.toggle_prayer("stone_skin"); Actions.toggle_prayer("steel_skin")
+	check(Game.active_prayers.size() == 1 and Game.active_prayers.has("steel_skin"), "stronger skin prayer replaces the weaker one")
+	Actions.toggle_prayer("titan_might"); Game.prayer_points = 0.5; ticks(10)
+	check(Game.active_prayers.is_empty(), "prayers stop when points run out")
+	near(obj("altar")); p.interact(obj("altar"), "Pray-at"); ticks(2)
+	check(int(Game.prayer_points) == 50, "altar restores prayer")
+	# Magic
+	fresh(); Game.add_item("nature_rune", 10); Game.add_item("fire_rune", 50); Game.add_item("sunsteel_sword")
+	Actions.cast_item("high_alch", slot("sunsteel_sword"))
+	check(Game.count("coins") == int(5200 * 0.6) and not Game.has("sunsteel_sword"), "high alchemy, got %d" % Game.count("coins"))
+	p.busy = 0; Game.add_item("iron_ore"); Game.add_item("coal", 2); Actions.cast_item("superheat", slot("iron_ore"))
+	check(Game.has("steel_bar"), "superheat makes steel when there is coal")
+	for s: Dictionary in DB.SPELLS:
+		if s.type != "teleport": continue
+		fresh(); p.teleport(Vector2i(50, 90)); Game.house.rooms = ["parlour"]; House.refresh()
+		for r: String in s.runes: Game.add_item(r, 5)
+		Actions.cast_self(s.id); ticks(13)
+		check(p.tile == Vector2i(s.to[0], s.to[1]), "cast " + s.name)
+	# Shops
+	for sid: String in DB.SHOPS:
+		fresh(); Game.add_item("coins", 100000); hud.open_shop(sid)
+		var it: String = DB.SHOPS[sid].stock[0][0]
+		hud.windows.shop_buy(it, 1)
+		check(Game.has(it) and Game.count("coins") == 100000 - hud.windows.buy_price(it), "buy from " + sid)
+		hud.windows.shop_sell(it, 1)
+		check(not Game.has(it), "sell to " + sid)
+		check(hud.windows.sell_price(it) < hud.windows.buy_price(it), "no profit loop at " + sid)
+	hud.close_windows()
+	# Exchange
+	fresh(); Game.add_item("coins", 100000)
+	check(Exchange.place(0, true, "yew_logs", 50, Exchange.guide_price("yew_logs")), "place a buy offer")
+	check(until(func() -> bool: return Game.offers[0].done == 50, 300), "buy offer fills")
+	Exchange.collect(0)
+	check(Game.count("yew_logs") + (int(Game.bank[Game.bank_index("yew_logs")].qty) if Game.bank_index("yew_logs") >= 0 else 0) == 50 and Game.offers[0] == null, "collect bought items")
+	var c0 := Game.count("coins")
+	Game.add_item("shark", 5); Exchange.place(1, false, "shark", 5, Exchange.guide_price("shark"))
+	check(until(func() -> bool: return Game.offers[1].done == 5, 300), "sell offer fills")
+	Exchange.collect(1); check(Game.count("coins") > c0, "collect coins")
+	c0 = Game.count("coins"); Exchange.place(2, true, "coal", 100, 1); ticks(30); Exchange.cancel(2)
+	check(Game.count("coins") == c0, "cancelling refunds the coins")
+	# Item on item, ground, wool, water
+	fresh(); Game.add_item("shears")
+	var sh := npc("sheep"); near(sh); p.interact(sh, "Shear"); ticks(5)
+	check(Game.has("wool"), "shear a sheep"); check(sh.model.parts.has("body"), "shorn sheep still has a body")
+	Game.add_item("bucket", 2); Game.add_item("vial", 2); near(obj("well")); p.interact(obj("well"), "Fill"); ticks(3)
+	check(Game.count("bucket_water") == 2 and Game.count("vial_water") == 2, "fill at the well")
+	fresh(); Game.add_item("knife"); Game.add_item("normal_logs"); Actions.use_items(0, 1)
+	check(hud.windows.win_name == "make", "knife on logs opens the fletching window"); hud.close_windows()
+	Game.add_item("weeds", 3); Game.add_item("bucket"); near(obj("compost_bin")); p.interact(obj("compost_bin"), "Fill"); ticks(3)
+	check(Game.has("compost"), "compost bin")
+	# Run energy
+	fresh(1); Game.running = true; p.walk_to(Vector2i(63, 100)); ticks(10)
+	check(Game.energy < 100.0 and p.tile.y >= 80, "running covers 2 tiles a tick and uses energy, at %s" % p.tile)
+	p.stop(); var e := Game.energy; ticks(10); check(Game.energy > e, "energy comes back")
+	# Skill guides, tabs and windows all open
+	for s: String in DB.SKILLS: hud.windows.open_guide(s)
+	for t: Array in Hud.TABS: hud.show_tab(t[0])
+	for q: String in DB.QUESTS: hud.windows.open_quest(q)
+	hud.close_windows(); hud.windows.toggle_map(); check(hud.windows.win_name == "map", "world map opens"); hud.close_windows()
+	# Save and load
+	fresh(40); Game.player_name = "Testy"
+	Game.add_item("shark", 3); Game.add_item("coins", 12345); Game.bank_add("yew_logs", 77); Game.equip["weapon"] = {"id": "steel_sword", "qty": 1}
+	Game.quests.cake = 1; Game.tasks["chop"] = true; Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock, "dies_at": -1}
+	Exchange.place(0, false, "shark", 1, 700); p.teleport(Vector2i(70, 107))
+	var before := JSON.stringify(Game.to_dict()["xp"]); check(Game.save_game(), "save")
+	Game.new_game(); check(Game.load_game(), "load")
+	check(JSON.stringify(Game.to_dict()["xp"]) == before and Game.player_name == "Testy" and Game.count("shark") == 2 and Game.count("coins") == 12345 and Game.bank[0].qty == 77 and Game.equip.weapon.id == "steel_sword", "items and skills survive a save")
+	check(Game.quests.cake == 1 and Game.tasks.has("chop") and Game.patches.herb_1.seed == "mossleaf_seed" and Game.offers[0].id == "shark" and Game.saved_tile == Vector2i(70, 107), "quests, crops, offers and position survive a save")
+	check(Game.bank[0].qty is int and Game.quests.cake is int, "numbers load as whole numbers")
+	ticks(20)
+	# Long soak: 3,000 ticks (30 minutes of play) with the world running.
+	fresh(1); Game.new_game(); ticks(3000)
+	check(w.npcs.size() == w.map.npcs.size(), "no monsters lost after 30 minutes")
+
+func spot(pid: String) -> WorldObject: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_spot" and o.data.pid == pid)[0]
+func door(room: String) -> WorldObject: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_door" and o.data.room == room)[0]
+
+func test_house() -> void:
+	Game.hud.auto_choose = 0
+	# From a pile of logs to a first chair, as a new player.
+	fresh(1)
+	Game.new_game()
+	Game.inv.fill(null)
+	Game.add_item("normal_logs", 6); Game.add_item("coins", 1100); Game.add_item("hammer"); Game.add_item("saw"); Game.add_item("nails", 20)
+	var mill := obj("sawmill")
+	near(mill); p.interact(mill, "Saw"); ticks(2)
+	check(Game.hud.windows.win_name == "make", "the sawmill opens the making window")
+	Game.hud.close_windows()
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "normal_plank")[0], 6, mill); ticks(30)
+	check(Game.count("normal_plank") == 6 and Game.count("coins") == 1200 - 36, "6 planks for 36 coins, have %d and %d" % [Game.count("normal_plank"), Game.count("coins")])
+	check(w.is_blocked(door("parlour").tile), "the house is boarded up at first")
+	p.teleport(Vector2i(70, 41)); p.interact(door("parlour"), "Open-up"); ticks(3)
+	check(House.owned("parlour") and House.owned("garden") and Game.count("coins") == 164, "buy the house for 1,000 coins")
+	check(not w.is_blocked(Vector2i(70, 39)) and not door("parlour").visible, "the front door opens")
+	p.walk_to(Vector2i(70, 37)); check(until(func() -> bool: return p.tile == Vector2i(70, 37), 20), "walk into the parlour")
+	var ch := spot("chair")
+	check(ch.options() == ["Build"] and ch.visible and not spot("stove").visible, "only the rooms you own have building spaces")
+	p.interact(ch, "Build"); check(until(func() -> bool: return Game.hud.windows.win_name == "build", 20), "clicking a space opens the build window")
+	Game.hud.close_windows()
+	var x: float = Game.xp.construction
+	House.build(ch, 1); ticks(6)
+	check(House.tier("chair") == 1 and Game.count("normal_plank") == 4 and Game.count("nails") == 18 and is_equal_approx(Game.xp.construction - x, 58.0), "build a chair for 58 xp")
+	check(Game.tasks.has("saw") and Game.tasks.has("build"), "starter tasks for Construction")
+	House.build(ch, 2); ticks(6)
+	check(House.tier("chair") == 1, "better chairs need a higher level")
+	# Every room and every piece of furniture.
+	fresh()
+	Game.house.rooms = []
+	House.refresh()
+	Game.add_item("coins", 1000000)
+	for room: String in House.ROOMS:
+		if room == "garden": continue
+		near(door(room)); p.interact(door(room), "Open-up"); ticks(3)
+		check(House.owned(room), "buy the " + room)
+	for pid: String in House.SPOTS:
+		var o := spot(pid)
+		var k: String = o.data.kind
+		var want := maxi(1, House.BUILDS[k].size())
+		for t in range(1, want + 1):
+			Game.inv.fill(null)
+			Game.add_item("hammer"); Game.add_item("saw")
+			for i: String in House.BUILDS[k][t - 1][2]: Game.add_item(i, House.BUILDS[k][t - 1][2][i])
+			check(House.missing(House.BUILDS[k][t - 1][2]).is_empty(), "%s fits in one inventory" % House.BUILDS[k][t - 1][0])
+			near(o); ticks(1)
+			p.interact(o, "x"); check(p.in_reach(), "can stand at " + pid)
+			House.build(o, t); ticks(6)
+			check(House.tier(pid) == t and o.model_id == House.model(k, t), "build " + House.BUILDS[k][t - 1][0])
+			check(ResourceLoader.exists("res://assets/icons/%s.png" % House.model(k, t)), "furniture has an icon: " + House.model(k, t))
+			Game.inv.fill(null)
+			for opt: String in o.options():
+				if opt in ["Upgrade", "Remove"]: continue
+				near(o)
+				Game.clock += 1000.0
+				p.interact(o, opt); ticks(5)
+				p.busy = 0
+				Game.hud.close_windows()
+				p.stop()
+	check(House.altar_power() == 3.5, "two golden lamps and the gilded altar give 3.5 times the xp, got %s" % House.altar_power())
+	# What the furniture does.
+	Game.inv.fill(null)
+	var al := spot("altar")
+	Game.add_item("big_bones", 4); near(al); x = Game.xp.prayer
+	p.interact(al, "Use", slot("big_bones")); ticks(30)
+	check(not Game.has("big_bones") and is_equal_approx(Game.xp.prayer - x, DB.BONES.big_bones * 3.5 * 4), "offer bones at the altar, got %s" % (Game.xp.prayer - x))
+	Game.clock += 1000.0
+	near(spot("larder")); p.interact(spot("larder"), "Take-food"); ticks(3)
+	check(Game.count("flour") == 2 and Game.count("egg") == 2, "the oak larder gives two of each")
+	Game.inv.fill(null)
+	p.interact(spot("larder"), "Take-food"); ticks(3)
+	check(not Game.has("flour"), "the larder needs time to fill up")
+	Game.add_item("grimy_mossleaf", 3); near(spot("sink")); p.interact(spot("sink"), "Wash-herbs"); ticks(3)
+	check(Game.count("mossleaf") == 3, "wash herbs at the sink")
+	Game.inv.fill(null); Game.add_item("raw_shrimp", 5); near(spot("stove")); p.interact(spot("stove"), "Cook"); ticks(3)
+	check(Game.hud.windows.win_name == "make", "cook at home"); Game.hud.close_windows()
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "shrimp")[0], 5, spot("stove")); ticks(30)
+	check(Game.count("shrimp") == 5, "a master cook burns nothing at home")
+	Game.inv.fill(null); near(spot("anvil")); Game.add_item("hammer"); Game.add_item("bronze_bar", 2)
+	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "nails")[0], 1, spot("anvil")); ticks(8)
+	check(Game.count("nails") == 5, "smith nails at home")
+	near(spot("strongbox")); p.interact(spot("strongbox"), "Bank"); ticks(3)
+	check(Game.hud.windows.win_name == "bank", "bank at home"); Game.hud.close_windows()
+	Game.hp = 5; Game.prayer_points = 1; near(spot("bed")); p.interact(spot("bed"), "Sleep-in"); ticks(5)
+	check(Game.hp >= 99 and Game.prayer_points >= 99, "sleep restores everything")
+	Game.energy = 10.0; near(spot("chair")); p.interact(spot("chair"), "Sit-in"); ticks(4)
+	check(Game.energy >= 90.0, "the throne rests your legs")
+	# Save and load, then remove.
+	Game.save_game(); Game.new_game(); House.refresh()
+	check(House.tier("altar") == 0 and w.is_blocked(Vector2i(70, 39)), "a new game has no house")
+	Game.load_game(); House.refresh()
+	check(House.tier("altar") == 3 and House.owned("chapel") and not w.is_blocked(Vector2i(70, 39)) and spot("altar").model_id == "f_altar_3", "the house survives a save")
+	House.remove(spot("altar"))
+	check(House.tier("altar") == 0 and spot("altar").options() == ["Build"], "remove furniture")
+	Game.hud.auto_choose = -1
+	await talk("sawyer", {"How do I build things?": 1, "What should I build next?": 1})
+
+func test_hunter() -> void:
+	# A new player's first bird.
+	fresh(1)
+	Game.new_game()
+	Game.inv.fill(null)
+	await talk("trapper", {"teach": 1, "Where are the animals": 1})
+	check(Game.has("bird_snare"), "Sable gives you a snare")
+	Game.add_item("bird_snare")
+	p.teleport(Vector2i(39, 77))
+	Actions.item_action(slot("bird_snare"), "Lay"); ticks(6)
+	var tr := Hunter.active_traps()
+	check(tr.size() == 1 and Game.count("bird_snare") == 1 and Game.tasks.has("trap"), "lay a bird snare")
+	p.teleport(Vector2i(42, 74))
+	Actions.item_action(slot("bird_snare"), "Lay"); ticks(6)
+	check(Hunter.active_traps().size() == 1 and Game.count("bird_snare") == 1, "only one trap at level 1")
+	var caught := false
+	for i in 12:
+		if tr.is_empty() or not is_instance_valid(tr[0]) or tr[0].trap == "": break
+		until(func() -> bool: return not is_instance_valid(tr[0]) or tr[0].trap != "set", 250)
+		if not is_instance_valid(tr[0]): break
+		if tr[0].trap == "full": caught = true; break
+		p.interact(tr[0], "Reset"); ticks(12)
+	check(caught, "a red finch walks into the snare")
+	if caught:
+		p.interact(tr[0], "Check"); check(until(func() -> bool: return Game.has("raw_bird"), 25), "check the snare")
+		check(Game.xp.hunter >= 34.0 and Game.has("feather") and Game.count("bird_snare") == 2 and Hunter.active_traps().is_empty() and Game.tasks.has("hunt"), "a bird gives xp, feathers and the snare back")
+	# Every animal.
+	for id: String in Hunter.PREY:
+		fresh()
+		var q: Dictionary = Hunter.PREY[id]
+		var n := npc(id)
+		for i in ["rope", "net", "knife", "normal_logs", "bird_snare", "box_trap", "butterfly_net"]: Game.add_item(i)
+		Game.add_item("butterfly_jar", 20)
+		if q.trap == "":
+			check(n.options() == ["Catch"], id + " can be caught by hand")
+			var ok := until(func() -> bool:
+				if p.busy == 0 and p.target == null and not Game.has(q.loot[0][0]):
+					var b := npc(id)
+					if b != null: near(b); p.interact(b, "Catch")
+				return Game.has(q.loot[0][0]), 80)
+			check(ok, "net a " + id)
+			Game.hp = 40
+			Actions.item_action(slot(q.loot[0][0]), "Release")
+			check(not Game.has(q.loot[0][0]) and (Game.hp > 40 or Game.boosts.values().any(func(v: Variant) -> bool: return int(v) > 0)), "releasing a %s helps you" % id)
+			continue
+		var o: WorldObject = null
+		if q.trap in ["snare", "box"]:
+			near(n)
+			for r in 5:
+				var ids: String = Hunter.TRAPS[q.trap].lay
+				Actions.item_action(slot(ids), "Lay"); ticks(6)
+				if not Hunter.active_traps().is_empty(): break
+				p.teleport(w.find_path(p.tile, n.spawn + Vector2i(r - 2, 1))[-1] if not w.find_path(p.tile, n.spawn + Vector2i(r - 2, 1)).is_empty() else p.tile)
+		else:
+			for s in w.objects: if s.id == "trap_" + q.trap and (o == null or s.dist(n.spawn) < o.dist(n.spawn)): o = s
+			near(o); p.interact(o, "Set-trap"); ticks(6)
+		var l := Hunter.active_traps()
+		check(l.size() == 1, "set a %s for %s" % [q.trap, id])
+		if l.is_empty(): continue
+		o = l[0]
+		var got := until(func() -> bool:
+			# Another bird may wander into the same snare, so set it again and keep waiting.
+			if o.trap == "down" or (o.trap == "full" and o.prey != id): Hunter.arm(o)
+			return o.trap == "full", 1500)
+		check(got and o.prey == id, "catch a %s, got '%s'" % [id, o.prey])
+		if not got: Hunter.clear(o, true); continue
+		near(o); p.interact(o, "Check"); ticks(3)
+		check(Game.has(q.loot[0][0]), "%s gives %s" % [id, q.loot[0][0]])
+		check(Hunter.active_traps().is_empty(), "the trap is packed up after " + id)
+	# Limits, dismantling, expiry and saves.
+	for l: Array in [[1, 1], [19, 1], [20, 2], [40, 3], [60, 4], [80, 5]]:
+		fresh(l[0]); check(Hunter.limit() == l[1], "%d traps at level %d" % [l[1], l[0]])
+	fresh()
+	for n in w.npcs: if Hunter.PREY.has(n.id): n.lure = null
+	Game.add_item("box_trap", 5)
+	for i in 5: p.teleport(Vector2i(50 + i * 2, 30)); Actions.item_action(slot("box_trap"), "Lay"); ticks(5)
+	check(Hunter.active_traps().size() == 5 and not Game.has("box_trap"), "five traps at level 99")
+	var one := Hunter.active_traps()[0]
+	near(one); p.interact(one, "Dismantle"); ticks(4)
+	check(Game.has("box_trap"), "take a trap back")
+	Game.save_game(); Game.load_game()
+	check(Game.traps.size() == 4, "traps are remembered in the save")
+	for o in Hunter.active_traps(): o.trap = ""; w.remove_object(o)
+	Hunter.bring_home()
+	check(int(Game.bank[Game.bank_index("box_trap")].qty) == 4 and Game.traps.is_empty(), "traps left out go to the bank")
+	Game.inv.fill(null); Game.add_item("bird_snare"); p.teleport(Vector2i(41, 77)); Actions.item_action(0, "Lay"); ticks(5)
+	var s1 := Hunter.active_traps()
+	check(s1.size() == 1, "a snare can be laid in the open")
+	# A bird that walks in restarts the clock, so wait for the trap to end and look straight away.
+	until(func() -> bool: return Hunter.active_traps().is_empty(), 700)
+	check(Hunter.active_traps().is_empty() and w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "bird_snare"), "an old trap falls over and stays on the ground")
+	fresh(); Game.add_item("bird_snare"); p.teleport(Vector2i(63, 65)); Actions.item_action(0, "Lay"); ticks(5)
+	check(Game.has("bird_snare"), "no traps in the town square")
+	# Clicks that arrive too late do nothing.
+	fresh()
+	for k in ["trap_net", "trap_log"]:
+		var site := obj(k)
+		var empty := func() -> bool: return not (Game.has("rope") or Game.has("net") or Game.has("normal_logs"))
+		near(site)
+		for opt in ["Check", "Dismantle", "Reset"]: p.interact(site, opt); ticks(5)
+		check(empty.call() and site.trap == "", "an empty %s gives nothing" % k)
+		Hunter.arm(site); p.interact(site, "Check"); ticks(3)
+		check(empty.call() and site.trap != "", "a %s with no catch gives nothing" % k)
+	# Hoppers are thrown, and trophies and clothes help.
+	fresh(70); Game.add_item("red_hopper", 40); Actions.item_action(0, "Wield")
+	check(Game.equip.weapon.id == "red_hopper" and Game.equip.weapon.qty == 40, "wield a stack of hoppers")
+	Game.add_item("red_hopper", 5); Actions.item_action(0, "Wield")
+	check(Game.equip.weapon.qty == 45, "more hoppers join the stack")
+	var rx: float = Game.xp.ranged
+	check(fight("cow") and Game.xp.ranged > rx and int(Game.equip.weapon.qty) < 45, "hoppers are thrown and used up")
+	fresh(70); Game.equip = {"weapon": {"id": "grey_hopper", "qty": 1}}
+	var g := npc("golem"); near(g); p.interact(g, "Attack"); ticks(8)
+	check(not Game.equip.has("weapon"), "the last hopper leaves an empty hand")
+	fresh(); var c0 := Hunter.chance("red_hopper")
+	for i in ["trapper_cap", "trapper_coat", "trapper_trousers", "lynx_cloak"]: Game.add_item(i); Game.equip_slot(slot(i))
+	check(Hunter.chance("red_hopper") > c0, "trapper clothes improve your chances")
+
+func sail(to: Vector2i, most := 400) -> bool:
+	p.walk_to(to)
+	return until(func() -> bool: return w.boat.way.is_empty(), most)
+
+func test_sailing() -> void:
+	Game.hud.auto_choose = 0
+	var b := w.boat
+	# A new player's first voyage.
+	fresh(1)
+	Game.new_game()
+	b.rebuild(); b.moor()
+	check(not b.visible and not Sailing.owned(), "no boat to begin with")
+	var mo: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "mooring" and o.data.port == "saltwhistle")[0]
+	near(mo); p.interact(mo, "Board"); ticks(3)
+	check(not Game.aboard, "you need a boat to board")
+	await talk("shipwright", {"I'd love a boat": 1})
+	check(Sailing.owned() and b.visible, "Merrin gives you a raft")
+	near(mo); p.interact(mo, "Board"); ticks(3)
+	check(Game.aboard and p.tile == Sailing.berth("saltwhistle"), "board the raft")
+	w.open_sea()
+	check(sail(Vector2i(100, 122)) and b.tile.distance_to(Vector2i(100, 122)) < 2.0, "sail down the channel, at %s" % b.tile)
+	check(Game.tasks.has("sail"), "first voyage ticks the task")
+	var gm: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "mooring" and o.data.port == "gull")[0]
+	p.interact(gm, "Dock")
+	check(until(func() -> bool: return not Game.aboard, 200) and p.tile == Sailing.land("gull") and Game.boat.port == "gull", "dock at Gull Rock, at %s" % p.tile)
+	check(w.boat.tile == Sailing.berth("gull"), "the boat waits at the berth")
+	# Seas above your level are closed.
+	Sailing.board("gull"); w.open_sea()
+	p.walk_to(Vector2i(200, 124)); ticks(120)
+	check(int(Sea.zone(b.tile.x, b.tile.y)[1]) == 1 and log_lines.any(func(l: String) -> bool: return "Sailing level of 15" in l), "the Palm Strait is closed at level 1, at %s" % b.tile)
+	b.halt(); p.interact(npc("wagtail"), "x"); check(p.target == null, "no walking off the boat")
+	# Dropping things, teleporting and saving at sea.
+	Game.add_item("shark"); Actions.item_action(slot("shark"), "Drop"); check(Game.has("shark"), "nothing goes overboard")
+	check(Game.to_dict().tile == [Sailing.land("gull").x, Sailing.land("gull").y], "a save at sea puts you back at the last port")
+	p.teleport(Vector2i(63, 65)); check(not Game.aboard and b.tile == Sailing.berth("gull"), "teleporting leaves the boat at the last port")
+	near(mo); Game.add_item("coins", 300); p.interact(mo, "Board"); ticks(4)
+	check(Game.boat.port == "saltwhistle" and not Game.aboard, "pay to have the boat brought round")
+	# Every port, chart, wreck and race can be reached from every hull.
+	fresh()
+	Game.boat.hull = 4; Game.boat.sail = 3; Game.boat.hook = 3
+	b.rebuild(); b.moor(); Sailing.board("saltwhistle"); w.open_sea()
+	for q: String in ["gull", "coconut", "frost", "cinder", "saltwhistle"]:
+		var m: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "mooring" and o.data.port == q)[0]
+		p.interact(m, "Dock")
+		check(until(func() -> bool: return not Game.aboard, 300) and p.tile == Sailing.land(q), "sail to " + Sea.PORTS[q].name)
+		check(not w.is_blocked(p.tile), "step off onto the dock at " + q)
+		near(m); p.interact(m, "Board"); ticks(3); check(Game.aboard, "board at " + q)
+	for o in w.objects:
+		if not o.def.sea: continue
+		var path := w.sea_path(Sailing.berth("saltwhistle"), o.tile)
+		check(not path.is_empty() and Vector2(path[-1]).distance_to(Vector2(o.tile)) <= (5.0 if o.id.begins_with("wreck_") else 3.5), "a boat can reach %s at %s, gets to %s" % [o.id, o.tile, path[-1] if not path.is_empty() else null])
+	var bad := 0
+	for i in 60:
+		sail(Vector2i(randi_range(0, 255), randi_range(0, 127)), 300)
+		if not w.sea_open(b.tile): bad += 1
+	check(bad == 0, "the boat never runs aground, %d times" % bad)
+	# Charting
+	for c: Array in Sea.CHARTS:
+		var o: WorldObject = w.objects.filter(func(q: WorldObject) -> bool: return q.id == "chart_spot" and q.data.chart == c[0])[0]
+		var x: float = Game.xp.sailing
+		p.interact(o, "Chart")
+		check(until(func() -> bool: return c[0] in Game.boat.chart, 300) and Game.xp.sailing > x, "chart " + c[0])
+	check(Game.has("navigator_cape") and obj("chart_spot").options().is_empty(), "charting everything earns the cape")
+	# Salvage
+	for k: String in Sea.WRECKS:
+		Game.inv.fill(null)
+		var o := obj("wreck_" + k)
+		p.interact(o, "Salvage")
+		check(until(func() -> bool:
+			if o.depleted: o = obj("wreck_" + k)
+			if not p.activity.is_valid() and b.way.is_empty() and Game.count(k + "_salvage") < 3: p.interact(o, "Salvage")
+			return Game.count(k + "_salvage") >= 3, 900), "salvage a %s wreck" % k)
+		p.stop()
+		var free := Game.free_slots()
+		while Game.has(k + "_salvage"): Actions.item_action(slot(k + "_salvage"), "Sort")
+		check(Game.inv.any(func(i: Variant) -> bool: return i != null), "sort %s salvage" % k)
+	# Trimming
+	Game.inv.fill(null)
+	b.gust = 0; var tx: float = Game.xp.sailing; b.trim(); check(Game.xp.sailing == tx, "no xp for trimming without wind")
+	p.walk_to(Vector2i(20, 122) if b.tile.x > 128 else Vector2i(240, 100))
+	check(until(func() -> bool: return b.gust > 0, 40), "gusts blow while sailing")
+	var v := b.speed(); b.trim(); check(Game.xp.sailing > tx and b.speed() > v, "trimming gives xp and speed")
+	# Races, in the best boat and in the raft.
+	for r: String in Sea.RACES: for h in [4, 1]:
+		Game.boat.hull = h; Game.boat.sail = 3 if h == 4 else 1; b.rebuild(); Game.boat.medals = {}
+		var o: WorldObject = w.objects.filter(func(q: WorldObject) -> bool: return q.id == "race_start" and q.data.race == r)[0]
+		p.interact(o, "Start-race")
+		check(until(func() -> bool: return b.race == r, 300), "start " + Sea.RACES[r].name)
+		var secs := [0.0]
+		until(func() -> bool:
+			if b.race == "": return true
+			secs[0] = b.race_time()
+			if b.gust > 0: b.trim()
+			if b.way.is_empty(): p.walk_to(Vector2i(Sea.RACES[r].buoys[b.race_next][0], Sea.RACES[r].buoys[b.race_next][1]))
+			return false, 500)
+		print("    %s in a %s: %.1f s, medal %s" % [Sea.RACES[r].name, Sailing.hull().name, secs[0], Game.boat.medals.get(r, "none")])
+		check(b.race == "" and (h == 1 or Game.boat.medals.has(r)), "finish %s" % Sea.RACES[r].name)
+	# Port tasks
+	fresh()
+	Game.boat.hull = 4; Game.boat.sail = 3; b.rebuild(); b.moor()
+	p.teleport(Sailing.land("saltwhistle"))
+	var board: WorldObject = w.objects.filter(func(q: WorldObject) -> bool: return q.id == "port_board" and q.data.port == "saltwhistle")[0]
+	near(board); p.interact(board, "Port-tasks"); ticks(3)
+	check(Game.hud.windows.win_name == "port", "the task board opens"); Game.hud.close_windows()
+	for i in 7: Sailing.accept("saltwhistle", 0)
+	check(Game.boat.jobs.size() == 5, "a brig carries 5 cargo")
+	var to: String = Game.boat.jobs[0].to
+	Sailing.deliver("saltwhistle"); check(Game.boat.jobs.size() == 5, "cargo must reach its port")
+	Sailing.board("saltwhistle")
+	p.interact(w.objects.filter(func(o: WorldObject) -> bool: return o.id == "mooring" and o.data.port == to)[0], "Dock")
+	until(func() -> bool: return not Game.aboard, 300)
+	var sx: float = Game.xp.sailing; Sailing.deliver(to)
+	check(Game.boat.jobs.size() < 5 and Game.xp.sailing > sx and Game.has("coins") and Game.tasks.has("port"), "delivering cargo pays")
+	for q: String in Sea.PORTS:
+		var j: Dictionary = Sailing.offers(q)[2]
+		Game.inv.fill(null); Sailing.accept(q, 2); check(not Sailing.offers(q)[2].is_empty(), "supplies are checked at " + q)
+		Game.add_item(j.item, j.n); sx = Game.xp.sailing; Sailing.accept(q, 2)
+		check(Game.xp.sailing > sx and not Game.has(j.item) and Sailing.offers(q)[2].is_empty(), "hand in supplies at " + q)
+	# Shipyard: build every part.
+	fresh(); Sailing.give_raft()
+	for k: String in ["hull", "sail", "hook"]:
+		var l := Sailing.parts(k)
+		for i in range(int(Game.boat[k]) + 1, l.size()):
+			Game.inv.fill(null)
+			Sailing.upgrade(k); check(int(Game.boat[k]) == i - 1, "parts are not free: " + l[i].name)
+			for it: String in l[i].needs: check(Game.add_item(it, l[i].needs[it]) == 0, "%s for a %s fits in one inventory" % [it, l[i].name])
+			check(Game.add_item("coins", maxi(1, l[i].coins)) == 0, "coins fit too")
+			Sailing.upgrade(k)
+			check(int(Game.boat[k]) == i, "build " + l[i].name)
+	Game.hud.open_shipyard(); check(Game.hud.windows.win_name == "shipyard", "the shipyard opens when everything is built"); Game.hud.close_windows()
+	Game.save_game(); Game.new_game(); check(not Sailing.owned(), "a new game has no boat"); Game.load_game()
+	check(Game.boat.hull == 4 and Game.boat.hull is int and Game.boat.sail == 3 and Game.boat.hook == 3, "the boat survives a save")
+	# An old save without the new skills still loads.
+	var d := Game.to_dict()
+	for k in ["house", "boat", "traps"]: d.erase(k)
+	for k in ["construction", "hunter", "sailing"]: d.xp.erase(k)
+	Game.from_dict(d)
+	check(Game.lvl("sailing") == 1 and Game.boat.hull == 0 and Game.house.rooms.is_empty(), "saves from before this version load")
+	# Death at sea
+	fresh(); Sailing.give_raft(); Sailing.board("saltwhistle"); p.hurt(999); ticks(8)
+	check(not Game.aboard and p.tile == Vector2i(63, 65), "dying at sea puts you back in town")
+	Game.hud.auto_choose = -1
+	await talk("shipwright", {"How do I train": 1})
+	await talk("shipwright", {"Show me the shipyard": 1})
+
+## Things that were once wrong. Each check keeps one of them right.
+func test_fixes() -> void:
+	# Quests move on before the last words, so walking off loses nothing.
+	for cut in [1, 2, 3, 4, 5, 6]:
+		fresh(20)
+		await leave_after("baker", cut, {"Start quest": 1})
+		var begun: bool = Quest.started("cake")
+		Game.quests.cake = 1
+		for i in ["egg", "bucket_milk", "flour"]: Game.inv.fill(null); 
+		Game.inv.fill(null)
+		for i in ["egg", "bucket_milk", "flour"]: Game.add_item(i)
+		await leave_after("baker", cut, {})
+		check((Quest.done("cake") and Game.has("coins", 200)) or (Game.has("egg") and Game.has("flour") and Game.has("bucket_milk")), "leaving Marla after %d lines never eats the ingredients (quest had begun: %s)" % [cut, begun])
+	fresh(20)
+	await leave_after("shipwright", 3, {"I'd love a boat": 1})
+	check(Sailing.owned(), "walking off from Merrin still leaves you with a raft")
+	# A full bag never loses a reward.
+	fresh(50)
+	Game.add_item("bread", 28)
+	Game.give("champion_cape"); Game.give("coins", 5000)
+	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to your bank" in log_lines[-1], "what does not fit goes to the bank, with a message")
+	fresh(70); Game.quests.king = 100
+	await talk("priest", {})
+	check(Game.has("champion_cape"), "Father Aldous replaces a lost cape")
+	# Monsters go home after a chase, hit back on the way, and heal.
+	fresh(10)
+	Game.auto_retaliate = false
+	var wolf := npc("wolf")
+	p.teleport(wolf.tile + Vector2i(0, 2)); ticks(6)
+	for i in 26: Game.hp = 10; p.place(wolf.tile + Vector2i(0, 1)) if not w.is_blocked(wolf.tile + Vector2i(0, 1)) else p.place(p.tile); wolf.target = p; wolf.travel([wolf.tile + Vector2i(0, 1)] as Array[Vector2i]) if w.can_step(wolf.tile, Vector2i(0, 1)) else null; ticks(1)
+	p.place(Vector2i(63, 65)); wolf.target = null; wolf.hp = 5
+	var far: int = wolf._away()
+	wolf.awake = true
+	for i in 200: wolf.tick()
+	check(far > wolf.wander and wolf._away() <= wolf.wander, "a wolf led %d tiles away walks home again, now %d" % [far, wolf._away()])
+	check(wolf.hp > 5, "it gets Hitpoints back, %d" % wolf.hp)
+	# Things left at death are saved, and quitting does not undo a death.
+	fresh(50)
+	for i in ["sunsteel_sword", "steel_helm", "bread", "bronze_sword", "cobalt_shield"]: Game.add_item(i)
+	p.teleport(Vector2i(30, 40)); p.hurt(999); ticks(8)
+	var left := w.ground_items.filter(func(g: GroundItem) -> bool: return g.mine).size()
+	Game.save_game()
+	for g in w.ground_items.duplicate(): w.remove_ground(g)
+	Game.load_game()
+	for q: Array in Game.remains: w.drop_item(q[0], int(q[1]), Vector2i(int(q[2]), int(q[3])), int(q[4]), true)
+	check(left >= 2 and w.ground_items.filter(func(g: GroundItem) -> bool: return g.mine).size() == left, "%d items left at death come back after loading" % left)
+	for g in w.ground_items.duplicate(): w.remove_ground(g)
+	fresh(50); Game.add_item("coins", 1000); Game.add_item("shark", 5); p.teleport(Vector2i(30, 40)); p.hurt(999); Game.save_game()
+	check(not p.dying and p.tile == Vector2i(63, 65) and Game.count("shark") < 5, "closing the game while dying does not save you")
+	ticks(8)
+	# Protect Item
+	for on in [false, true]:
+		fresh(60)
+		for i in ["sunsteel_sword", "cobalt_shield", "steel_helm", "iron_helm", "bread"]: Game.add_item(i)
+		if on: Actions.toggle_prayer("protect_item")
+		p.hurt(999); ticks(8)
+		check(28 - Game.free_slots() == (4 if on else 3), "you keep %d items with Protect Item %s" % [28 - Game.free_slots(), "on" if on else "off"])
+	for g in w.ground_items.duplicate(): w.remove_ground(g)
+	# The Exchange: no endless money, offers go on while away.
+	fresh(50); Game.add_item("coins", 100000)
+	seed(9)
+	for lap in 60:
+		var g := Exchange.guide_price("death_rune")
+		var n := mini(5000, Game.count("coins") / maxi(1, int(g * 0.96)))
+		if n > 0: Exchange.place(0, true, "death_rune", n, int(ceilf(g * 0.96)))
+		ticks(100); Exchange.cancel(0)
+		if Game.has("death_rune"): Exchange.place(1, false, "death_rune", Game.count("death_rune"), int(g * 1.03))
+		ticks(100); Exchange.cancel(1)
+	var worth := Game.count("coins") + Game.count("death_rune") * Exchange.guide_price("death_rune") + (int(Game.bank[Game.bank_index("coins")].qty) if Game.bank_index("coins") >= 0 else 0)
+	check(worth < 200000, "two hours of buying low and selling high turns 100,000 into %d" % worth)
+	fresh(50); Game.add_item("coins", 100000); Exchange.place(0, true, "coal", 200, int(Exchange.guide_price("coal") * 1.3)); Exchange.catch_up(3600.0)
+	check(int(Game.offers[0].done) == 200, "offers fill while the game is closed")
+	# Fires, logs, shears, compost, arrows, styles.
+	fresh(1); p.teleport(Vector2i(63, 80)); Game.add_item("tinderbox"); Game.add_item("normal_logs"); Actions.item_action(slot("normal_logs"), "Light"); ticks(1); p.stop()
+	check(Game.has("normal_logs"), "stopping before the fire catches keeps the log")
+	fresh(); p.teleport(Vector2i(63, 80)); w.spawn_fire(Vector2i(63, 81), 12); ticks(1); Game.add_item("raw_shrimp", 20)
+	var fire: WorldObject = w.object_at(Vector2i(63, 81))
+	Actions.produce(DB.recipes.filter(func(q: Dictionary) -> bool: return q.out == "shrimp")[0], 28, fire); ticks(100)
+	check(Game.count("raw_shrimp") > 14, "cooking stops when the fire goes out, %d left raw" % Game.count("raw_shrimp"))
+	fresh(); Game.add_item("shears"); var sh := npc("sheep"); near(sh); Actions.shear(sh); Actions.shear(sh); Actions.shear(sh)
+	check(Game.count("wool") == 1, "a shorn sheep gives no more wool")
+	fresh(); Game.add_item("compost"); var pa: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch")[0]; near(pa); p.interact(pa, "Use", slot("compost")); ticks(3)
+	check(Game.has("compost") and Farming.state(Game.patches.get(pa.data.pid, {})) == "weeds", "compost is not wasted on weeds")
+	fresh(); Game.equip["ammo"] = {"id": "bronze_arrow", "qty": 10}; Game.add_item("bronze_arrow", 5); Game.add_item("iron_arrow", 20); Actions.item_action(slot("iron_arrow"), "Wield")
+	check(Game.inv.filter(func(i: Variant) -> bool: return i != null and i.id == "bronze_arrow").size() == 1 and Game.count("bronze_arrow") == 15, "arrows taken off join the stack in the bag")
+	fresh(); Game.add_item("iron_sword"); Game.equip_slot(0); Game.combat_style = 1; Game.add_item("steel_sword"); Game.equip_slot(slot("steel_sword"))
+	check(Game.combat_style == 1, "changing swords keeps the combat style")
+	Game.add_item("maple_shortbow"); Game.equip_slot(slot("maple_shortbow")); check(Game.combat_style == 0, "a bow starts on its first style")
+	fresh(); Game.equip = {"weapon": {"id": "staff_air", "qty": 1}}; Game.autocast = "air_strike"; p.hurt(999); ticks(8); check(Game.autocast == "", "autocast ends with a death")
+	# Windows close when you leave.
+	fresh(); near(obj("bank_booth")); Game.hud.open_bank(); p.teleport(Vector2i(100, 28)); check(not Game.hud.windows.any_open() and Game.hud.mode == "", "the bank closes when you teleport")
+	Game.hud.open_bank(); Game.hud.windows.open_guide("mining"); check(Game.hud.mode == "", "a skill guide over the bank puts the bag back to normal"); Game.hud.close_windows()
+	# The ledger's second page, tools used on the right things, words.
+	fresh(30); Game.quests.ledger = 1; w.drop_item("stolen_ledger", 1, p.tile + Vector2i(1, 0)); p.interact(w.ground_items[-1], "Take"); ticks(4); check(Quest.stage("ledger") == 2, "picking up the ledger turns the page")
+	fresh(); Game.add_item("net"); var sp := obj("fish_net"); near(sp); p.interact(sp, "Use", slot("net")); ticks(3); check(p.activity.is_valid(), "a net used on a fishing spot fishes")
+	fresh(); Game.add_item("sunsteel_pickaxe"); var rk := obj("rock_copper"); near(rk); p.interact(rk, "Use", 0); ticks(3); check(p.activity.is_valid(), "a pickaxe used on a rock mines it")
+	check(Ui.an("Attack") == "an Attack" and Ui.an("Mining") == "a Mining", "a and an")
+	# A careful beginner can keep fighting chickens.
+	fresh(1); Game.new_game(); seed(4)
+	var dead := false
+	var ck := npc("chicken"); near(ck)
+	for i in 1500:
+		if p.target == null and p.path.is_empty():
+			var best: Npc = null
+			for n in w.npcs: if n.id == "chicken" and not n.dead and (best == null or n.dist(p.tile) < best.dist(p.tile)): best = n
+			if best != null: p.interact(best, "Attack")
+		if Game.hp <= 3 and Game.has("bread"): Actions.item_action(slot("bread"), "Eat")
+		w.tick()
+		if p.dying: dead = true; break
+	check(not dead, "a new character with three loaves fights chickens for 15 minutes and lives, %d killed" % Game.kills.get("chicken", 0))
+
+## Talks to somebody and walks away after so many lines.
+func leave_after(id: String, lines: int, picks: Dictionary) -> void:
+	var n := npc(id)
+	near(n)
+	var seen := [0]
+	Game.hud.auto_talk = func(opts: Array) -> int:
+		for i in opts.size(): for k: String in picks: if k in opts[i] and picks[k] > 0: picks[k] -= 1; return i
+		return opts.size() - 1
+	p.interact(n, "Talk-to")
+	ticks(2)
+	for i in lines: await get_tree().process_frame
+	Game.hud.auto_talk = Callable()
+	Game.hud.close_windows()
+	for i in 3: await get_tree().process_frame
+
+## Crabs that look like rocks: they wake beside you, attack together, forget you after ten minutes, and go back to sleep.
+func test_crabs() -> void:
+	for id in ["sand_crab", "rock_crab"]:
+		fresh(99)
+		var all := w.npcs.filter(func(n: Npc) -> bool: return n.id == id)
+		check(all.size() >= 12, "%s: there are %d" % [id, all.size()])
+		var rings := all.size() / 4
+		for r in rings:
+			var mine: Array = all.slice(r * 4, r * 4 + 4)
+			var mid: Vector2i = mine[0].spawn - Vector2i(1, 0)
+			check(not w.is_blocked(mid) and mine.all(func(n: Npc) -> bool: return n.spawn != mid and maxi(absi(n.spawn.x - mid.x), absi(n.spawn.y - mid.y)) == 1), "%s ring %d stands round an open tile, %s" % [id, r, mid])
+		var four: Array = all.slice(0, 4)
+		var mid: Vector2i = four[0].spawn - Vector2i(1, 0)
+		p.teleport(mid + Vector2i(0, 6)); ticks(3)
+		check(four.all(func(n: Npc) -> bool: return n.hiding and n.options().is_empty() and "rocks" in n.display_name().to_lower()), id + " looks like rocks from a distance")
+		p.teleport(mid); ticks(2)
+		check(four.all(func(n: Npc) -> bool: return not n.hiding and n.target == p and "Attack" in n.options()), "all four %ss wake up and attack, even at level 126" % id)
+		for s in ["defence", "hitpoints"]: Game.xp[s] = float(DB.xp_for(20))
+		Game.hp = 20
+		Game.auto_retaliate = false
+		p.stop()
+		ticks(60)
+		check(Game.hp < 20 and Game.hp > 2, "%ss hit softly but often, hitpoints now %d" % [id, Game.hp])
+		p.teleport(mid + Vector2i(0, 25) if id == "rock_crab" and not w.is_blocked(mid + Vector2i(0, 25)) else Vector2i(63, 65)); ticks(30)
+		check(four.all(func(n: Npc) -> bool: return n.hiding and n.tile == n.spawn), id + " turns back into rocks when you leave")
+		fresh(99)
+		# Ten minutes in one place: they stop attacking first. Leaving and coming back wakes them.
+		Game.auto_retaliate = true
+		Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}}
+		p.teleport(mid)
+		var before: int = Game.kills.get(id, 0)
+		for i in 1000: Game.hp = 99; w.tick()
+		var got: int = Game.kills.get(id, 0) - before
+		check(got >= 25, "standing still for ten minutes kills plenty: %d %ss" % [got, id])
+		for i in 400: Game.hp = 99; w.tick()
+		check(four.all(func(n: Npc) -> bool: return n.hiding or n.dead) and log_lines.any(func(l: String) -> bool: return "got used to you" in l), id + " gets used to you after ten minutes")
+		p.teleport(Vector2i(100, 62)); ticks(3); p.teleport(Vector2i(63, 90)); ticks(3); p.teleport(mid); ticks(30)
+		check(four.any(func(n: Npc) -> bool: return n.target == p), id + " wakes again when you come back")
+	# What a beginner gets out of it.
+	fresh(1); Game.new_game()
+	Game.xp["attack"] = float(DB.xp_for(20)); Game.xp["strength"] = float(DB.xp_for(20)); Game.xp["defence"] = float(DB.xp_for(20)); Game.xp["hitpoints"] = float(DB.xp_for(25))
+	Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
+	var c: Npc = w.npcs.filter(func(n: Npc) -> bool: return n.id == "sand_crab")[0]
+	p.teleport(c.spawn - Vector2i(1, 0))
+	var x: float = Game.xp.attack
+	for i in 1000: Game.hp = 25; w.tick()
+	print("    sand crabs at level 20 with a steel sword: %d Attack XP an hour" % int((Game.xp.attack - x) * 6))
+
+## Every pack's own checks, or only those of one pack.
+func test_packs(only := "") -> void:
+	for pk in Packs.all:
+		if only != "" and pk.id != only: continue
+		var before := passed
+		fresh(1)
+		Game.new_game()
+		await pk.test(self)
+		Hazard.clear()
+		print("    pack %s: %d checks" % [pk.id, passed - before])

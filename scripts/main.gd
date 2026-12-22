@@ -1,0 +1,223 @@
+extends Node3D
+## Starts the game, runs the camera, and turns clicks into actions.
+
+var world: World
+var hud: Hud
+var cam: Camera3D
+var yaw := 0.0
+var pitch := 48.0
+var zoom := 13.0
+var focus := Vector3(63.5, 1, 65.5)
+var acc := 0.0
+var playing := false
+var dragging := false
+var hover: Array = []
+var title_spin := true
+## Where the camera looks during a scene: {at, yaw, pitch, zoom}. Empty the rest of the time.
+var scene_view: Dictionary = {}
+const TESTS := {"--test": "res://tests/run_tests.gd", "--shots": "res://tests/screenshots.gd", "--clicks": "res://tests/click_tests.gd", "--probe": "res://tests/probe.gd", "--look": "res://tests/look.gd"}
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	world = World.new()
+	add_child(world)
+	hud = Hud.new()
+	add_child(hud)
+	Game.hud = hud
+	world.build()
+	hud.setup(self)
+	cam = Camera3D.new()
+	cam.fov = 50
+	cam.near = 0.2
+	cam.far = 90
+	add_child(cam)
+	_update_camera(1.0)
+	get_tree().auto_accept_quit = false
+	if Settings.read("fullscreen") and DisplayServer.get_name() != "headless": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	for flag: String in TESTS:
+		if flag in args and ResourceLoader.exists(TESTS[flag]) and not get_tree().root.has_node("Tests"):
+			var t: Node = load(TESTS[flag]).new()
+			t.name = "Tests"
+			t.main = self
+			get_tree().root.add_child.call_deferred(t)
+			if flag != "--clicks": return
+	hud.show_title()
+
+func begin() -> void:
+	playing = true
+	title_spin = false
+	yaw = 0.0
+	world.player.def.name = Game.player_name
+	world.player.refresh_gear()
+	world.player.place(Game.saved_tile if not world.is_blocked(Game.saved_tile) else Vector2i(63, 65))
+	world.region_check(true)
+	world.stream(true)
+	focus = world.player.position
+	for o in world.objects:
+		if o.id == "patch": o.refresh_patch()
+		elif o.id == "chart_spot": o.refresh_chart()
+	House.refresh()
+	world.boat.rebuild()
+	world.boat.moor()
+	Hunter.bring_home()
+	Packs.started()
+	for r: Array in Game.remains: world.drop_item(r[0], int(r[1]), Vector2i(int(r[2]), int(r[3])), int(r[4]), true)
+	Game.remains = []
+	Game.inv_changed.emit(); Game.equip_changed.emit(); Game.stats_changed.emit(); Game.quests_changed.emit(); Game.prayers_changed.emit(); Game.bank_changed.emit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if playing: Game.save_game()
+		get_tree().quit()
+	elif what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and playing and not "--test" in OS.get_cmdline_user_args(): Game.save_game()
+
+func _process(delta: float) -> void:
+	if playing:
+		acc += delta
+		# Slow frames are caught up a few ticks at a time.
+		var n := 0
+		while acc >= DB.TICK and n < 3:
+			acc -= DB.TICK
+			n += 1
+			world.tick()
+		if acc > DB.TICK: acc = 0.0
+	_update_camera(delta)
+	if playing: _hover()
+
+func _update_camera(delta: float) -> void:
+	if not scene_view.is_empty():
+		_aim(scene_view.at, scene_view.yaw, scene_view.pitch, scene_view.zoom)
+		return
+	if title_spin: yaw += delta * 4.0
+	elif not hud.typing():
+		var k := delta * 110.0
+		if Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A): yaw -= k
+		if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D): yaw += k
+		if Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W): pitch += k * 0.6
+		if Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S): pitch -= k * 0.6
+	pitch = clampf(pitch, 20.0, 82.0)
+	if not Game.aboard: zoom = minf(zoom, 24.0)
+	var target := world.player.position + Vector3(0, 1.0, 0)
+	focus = focus.lerp(target, minf(1.0, delta * 9.0)) if focus.distance_to(target) < 12.0 else target
+	_aim(focus, yaw, pitch, zoom)
+
+func _aim(at: Vector3, turn: float, tilt: float, far: float) -> void:
+	var y := deg_to_rad(turn)
+	var p := deg_to_rad(tilt)
+	cam.position = at + Vector3(sin(y) * cos(p), sin(p), cos(y) * cos(p)) * far
+	cam.position.y = maxf(cam.position.y, world.map.height(cam.position.x, cam.position.z) + 0.4)
+	cam.look_at(at)
+	world.update_roofs(cam.position)
+
+# ---------------------------------------------------------------- picking
+func _ground_hit(from: Vector3, dir: Vector3) -> Vector3:
+	# Upstairs, the ray is moved to where that floor really is on the map.
+	var up := world.map.lift(world.player.tile)
+	from -= up
+	var t := 0.0
+	while t < 90.0:
+		var p := from + dir * t
+		var h := world.map.height(p.x, p.z)
+		if p.y <= maxf(h, -0.32): return p + up
+		t += maxf(0.08, (p.y - h) * 0.4)
+	return Vector3.INF
+
+## Everything under the mouse, nearest first.
+func pick(mouse: Vector2) -> Dictionary:
+	var from := cam.project_ray_origin(mouse)
+	var dir := cam.project_ray_normal(mouse)
+	var g := _ground_hit(from, dir)
+	var limit := from.distance_to(g) + 1.2 if g != Vector3.INF else 90.0
+	var hits: Array = []
+	var test := func(e: Entity) -> void:
+		if not e.active() or e.position.distance_squared_to(world.player.position) > 1100.0: return
+		var h = e.pick_box().intersects_ray(from, dir)
+		if h != null and from.distance_to(h) <= limit:
+			var pr := {"npc": 0.0, "item": 0.3, "object": 0.8, "boat": 1.0}.get(e.kind, 1.0) as float
+			hits.append([from.distance_to(h) + pr, e])
+	var here := world.player.tile
+	for n in world.npcs: if n.awake and not n.dead and world.same_floor(n.tile, here): test.call(n)
+	for i in world.ground_items: if world.same_floor(i.tile, here): test.call(i)
+	for o in world.near_objects(): test.call(o)
+	test.call(world.boat)
+	hits.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var ents: Array = []
+	for h: Array in hits: if ents.size() < 8: ents.append(h[1])
+	return {"ents": ents, "ground": g}
+
+func menu_for(mouse: Vector2) -> Array:
+	var r := pick(mouse)
+	var out: Array = []
+	var p := world.player
+	var spell := DB.spell(hud.sel_spell) if hud.sel_spell != "" else {}
+	var risky: Array = []
+	for e: Entity in r.ents:
+		var col := "#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")
+		var nm := e.display_name()
+		if e is GroundItem and e.qty > 1: nm += " (%d)" % e.qty
+		if hud.sel_item >= 0:
+			var s: int = hud.sel_item
+			if Game.inv[s] != null and not e is GroundItem: out.append({"verb": "Use %s ->" % DB.item_name(Game.inv[s].id), "target": nm, "col": col, "fn": func() -> void: p.interact(e, "Use", s)})
+			continue
+		if not spell.is_empty():
+			if e is Npc and e.attackable() and spell.type == "combat": out.append({"verb": "Cast %s ->" % spell.name, "target": nm, "col": col, "fn": func() -> void: p.interact(e, "Cast", -1, spell.id)})
+			continue
+		for o: String in e.options():
+			var row := {"verb": o, "target": nm, "col": col, "fn": func() -> void: p.interact(e, o)}
+			# A stronger monster is not attacked by a plain click. The option is still there with a right click.
+			if o == "Attack" and int(e.def.get("level", 0)) > Game.combat_level() and not Settings.read("danger_click"): risky.append(row)
+			else: out.append(row)
+	if r.ground != Vector3.INF:
+		var g: Vector3 = r.ground
+		if hud.sel_item < 0 and spell.is_empty(): 
+			var walk := {"verb": "Sail here" if Game.aboard else "Walk here", "target": "", "col": "#ffffff", "fn": func() -> void: p.walk_to(tile_at(g)), "walk": g}
+			out.append(walk)
+	out.append_array(risky)
+	for e: Entity in r.ents:
+		var ex := e.examine()
+		if ex != "": out.append({"verb": "Examine", "target": e.display_name(), "col": "#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff"), "fn": func() -> void: Game.say(ex)})
+	return out
+
+## Turns the camera north the short way round.
+func face_north() -> void:
+	yaw = wrapf(yaw, -180.0, 180.0)
+	create_tween().tween_property(self, "yaw", 0.0, 0.35).set_trans(Tween.TRANS_SINE)
+
+## The map tile under a point in the 3D world, on the floor the player is on.
+func tile_at(p: Vector3) -> Vector2i:
+	var up := world.map.lift(world.player.tile)
+	return Vector2i(floori(p.x - up.x), floori(p.z - up.z))
+
+func _hover() -> void:
+	var m := get_viewport().get_mouse_position()
+	if hud.mouse_over_ui(m) or hud.menu_open() or Scene.playing:
+		hover = []
+		if not hud.menu_open(): hud.set_action_text([])
+		return
+	hover = menu_for(m)
+	hud.set_action_text(hover)
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if not playing or Scene.playing: return
+	if ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_MIDDLE: dragging = ev.pressed
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP and ev.pressed: zoom = maxf(5.0, zoom - 1.0)
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN and ev.pressed: zoom = minf(30.0 if Game.aboard else 24.0, zoom + 1.0)
+		elif ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			var list := menu_for(ev.position)
+			if not list.is_empty():
+				hud.close_windows()
+				list[0].fn.call()
+				if list[0].has("walk"): hud.overlay.click_marker(list[0].walk, Color.YELLOW)
+				elif list[0].verb != "Examine": hud.overlay.click_marker(_ground_or(ev.position), Color.RED)
+			hud.clear_selection()
+		elif ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
+			hud.open_menu(ev.position, menu_for(ev.position))
+	elif ev is InputEventMouseMotion and dragging:
+		yaw -= ev.relative.x * 0.4
+		pitch += ev.relative.y * 0.3
+	elif ev is InputEventMagnifyGesture: zoom = clampf(zoom / ev.factor, 5.0, 24.0)
+
+func _ground_or(m: Vector2) -> Vector3:
+	var g := _ground_hit(cam.project_ray_origin(m), cam.project_ray_normal(m))
+	return g if g != Vector3.INF else world.player.position

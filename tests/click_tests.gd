@@ -1,0 +1,452 @@
+extends Node
+## Plays the game with real mouse and keyboard events, the way a person would. Needs a screen.
+## Run: godot --path . -- --clicks [part,...]   Parts: walk, items, people, fight, save, build, hunt, sail
+
+var main: Node3D
+var passed := 0
+var failed := 0
+var said: Array[String] = []
+
+func _ready() -> void: run.call_deferred()
+
+func check(ok: bool, what: String) -> void:
+	if ok: passed += 1
+	else:
+		failed += 1
+		print("  FAIL: ", what, "   | last messages: ", said.slice(-3))
+
+func frames(n := 2) -> void: for i in n: await get_tree().process_frame
+
+func until(cond: Callable, secs := 20.0) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000)
+	while Time.get_ticks_msec() < end:
+		if cond.call(): return true
+		await get_tree().process_frame
+	return cond.call()
+
+func move(at: Vector2) -> void:
+	var m := InputEventMouseMotion.new()
+	m.position = at
+	m.global_position = at
+	Input.warp_mouse(at)
+	Input.parse_input_event(m)
+	await frames(3)
+
+func press(at: Vector2, button := MOUSE_BUTTON_LEFT, down := true) -> void:
+	var e := InputEventMouseButton.new()
+	e.position = at
+	e.global_position = at
+	e.button_index = button
+	e.pressed = down
+	e.button_mask = (1 << (button - 1)) if down else 0
+	Input.parse_input_event(e)
+	await frames(2)
+
+func click(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	await move(at)
+	await press(at, button)
+	await press(at, button, false)
+
+func key(code: Key, ch := 0) -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = code
+		e.physical_keycode = code
+		e.unicode = ch if down else 0
+		e.pressed = down
+		Input.parse_input_event(e)
+		await frames(2)
+
+func mid(c: Control) -> Vector2: return c.get_global_rect().get_center()
+
+func button(text: String) -> Button:
+	for b: Button in main.hud.find_children("*", "Button", true, false):
+		if b.is_visible_in_tree() and b.text == text and not b.is_queued_for_deletion(): return b
+	return null
+
+func press_button(text: String) -> bool:
+	var b := button(text)
+	check(b != null, "button is on screen: " + text)
+	if b == null: return false
+	await click(mid(b))
+	return true
+
+func slot_of(id: String, root: Node = null) -> ItemSlot:
+	for s in (main.hud.panels.slots if root == null else root.find_children("*", "ItemSlot", true, false)):
+		if s.item == id and s.is_visible_in_tree(): return s
+	return null
+
+func menu_pick(verb: String) -> bool:
+	var m: ContextMenu = main.hud.menu
+	for i in m.list.size():
+		if m.visible and String(m.list[i].verb) == verb:
+			await click(m.global_position + Vector2(20, 32 + i * ContextMenu.ROW))
+			return true
+	check(false, "right-click menu has '%s', it has %s" % [verb, m.list.map(func(e: Dictionary) -> String: return e.verb)])
+	m.visible = false
+	return false
+
+## Finds a point on screen where a left click would do `verb` to `e`.
+func aim(e: Entity, verb: String) -> Vector2:
+	var c: Vector2 = main.cam.unproject_position(e.pick_box().get_center())
+	for r in range(0, 60, 5): for a in range(0, 360, 45):
+		var at := c + Vector2.from_angle(deg_to_rad(a)) * r
+		if main.hud.mouse_over_ui(at): continue
+		var l: Array = main.menu_for(at)
+		if not l.is_empty() and l[0].verb == verb and l[0].target.begins_with(e.display_name().get_slice(" (", 0)): return at
+	return Vector2.INF
+
+func click_entity(e: Entity, verb: String, button_index := MOUSE_BUTTON_LEFT) -> bool:
+	await frames(4)
+	var at := aim(e, verb)
+	check(at != Vector2.INF, "%s can be clicked on %s" % [verb, e.id])
+	if at == Vector2.INF: return false
+	await click(at, button_index)
+	return true
+
+func jump(t: Vector2i) -> void:
+	Game.player.teleport(t)
+	Game.player.busy = 0
+	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
+
+func closest(id: String) -> Entity:
+	var best: Entity = null
+	for e: Entity in main.world.objects + main.world.npcs:
+		if e.id == id and e.active() and (best == null or e.dist(Game.player.tile) < best.dist(Game.player.tile)): best = e
+	return best
+
+func beside(e: Entity) -> Vector2i:
+	var p: Array[Vector2i] = main.world.path_to_entity(Vector2i(63, 65), e, int(e.def.get("far", 1)))
+	return p[-1] if not p.is_empty() else Vector2i(63, 65)
+
+func run() -> void:
+	Game.message.connect(func(t: String, _c: Color) -> void: said.append(t))
+	get_tree().create_timer(150.0, true, false, true).timeout.connect(func() -> void: print("TOTAL %d passed, %d failed, TIMED OUT" % [passed, failed]); get_tree().quit(2))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Game.SAVE_PATH))
+	get_tree().reload_current_scene()
+	await frames(10)
+	main = get_tree().current_scene
+	Engine.time_scale = 2.0
+	# The 3D picture is not checked here, so it is drawn small to keep the test quick.
+	get_tree().root.scaling_3d_scale = 0.25
+	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--clicks")
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail"])
+	await title()
+	for part in parts: await call(part)
+	print("TOTAL %d passed, %d failed" % [passed, failed])
+	get_tree().quit(1 if failed > 0 else 0)
+
+func title() -> void:
+	check(button("Continue") == null, "no Continue button without a save")
+	var name_box: LineEdit = main.hud.title.find_children("*", "LineEdit", true, false)[0]
+	await click(mid(name_box))
+	for i in 14: await key(KEY_BACKSPACE)
+	for i in 14: await key(KEY_DELETE)
+	for ch in "Wanda": await key(OS.find_keycode_from_string(ch.to_upper()), ch.unicode_at(0))
+	var skin: String = Game.look.skin
+	await press_button(">")
+	check(Game.look.skin != skin, "the look buttons change the character")
+	await press_button("Play")
+	check(main.playing and Game.player_name == "Wanda", "Play starts the game with the typed name, got '%s'" % Game.player_name)
+
+func walk() -> void:
+	var p: Player = Game.player
+	var t := p.tile + Vector2i(-3, 1)
+	await until(func() -> bool: return main.focus.distance_to(p.position) < 1.3, 3.0)
+	await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
+	check(await until(func() -> bool: return p.tile == t), "click the ground to walk, at %s not %s" % [p.tile, t])
+	var yaw: float = main.yaw
+	Input.action_release("ui_left")
+	var e := InputEventKey.new(); e.keycode = KEY_LEFT; e.pressed = true
+	Input.parse_input_event(e); await frames(12)
+	e = e.duplicate(); e.pressed = false; Input.parse_input_event(e); await frames(2)
+	check(main.yaw != yaw, "arrow keys turn the camera")
+	var z: float = main.zoom
+	await press(Vector2(400, 300), MOUSE_BUTTON_WHEEL_UP)
+	check(main.zoom < z, "mouse wheel zooms")
+	await press(Vector2(400, 300), MOUSE_BUTTON_MIDDLE)
+	var m := InputEventMouseMotion.new(); m.position = Vector2(440, 300); m.relative = Vector2(40, 0); yaw = main.yaw
+	Input.parse_input_event(m); await frames(3)
+	await press(Vector2(440, 300), MOUSE_BUTTON_MIDDLE, false)
+	check(main.yaw != yaw and not main.dragging, "middle mouse drags the camera")
+	main.yaw = 0.0; main.zoom = 13.0
+	var from := p.tile
+	await click(mid(main.hud.minimap) + Vector2(18, 6))
+	check(await until(func() -> bool: return p.tile != from, 5.0), "click the minimap to walk")
+	p.stop()
+	var was: bool = Game.running
+	await click(mid(main.hud.orbs.run))
+	check(Game.running != was, "click the run orb")
+	await key(KEY_R)
+	check(Game.running == was, "R toggles run")
+
+func items() -> void:
+	var tree := closest("tree")
+	await jump(beside(tree))
+	await click_entity(tree, "Chop down")
+	check(await until(func() -> bool: return Game.has("normal_logs"), 40.0), "click a tree to chop it")
+	Game.player.stop()
+	await until(func() -> bool: return tree.active(), 30.0)
+	if await click_entity(tree, "Chop down", MOUSE_BUTTON_RIGHT):
+		check(main.hud.menu.visible, "right-click opens a menu")
+		await menu_pick("Examine")
+		check(said[-1] == tree.examine(), "Examine describes the tree")
+	await jump(Vector2i(63, 80))
+	await click(mid(slot_of("tinderbox")))
+	check(main.hud.sel_item >= 0, "click an item to select it")
+	await click(mid(slot_of("normal_logs")))
+	check(await until(func() -> bool: return closest("fire") != null and closest("fire").dist(Game.player.tile) < 3, 30.0), "tinderbox on logs lights a fire")
+	Game.player.stop()
+	# Drag, drop and pick up.
+	var a: ItemSlot = main.hud.panels.slots[0]
+	var b: ItemSlot = main.hud.panels.slots[27]
+	var id := a.item
+	await move(mid(a)); await press(mid(a))
+	for i in 8:
+		var m := InputEventMouseMotion.new()
+		m.position = mid(a).lerp(mid(b), (i + 1) / 8.0); m.global_position = m.position
+		m.relative = (mid(b) - mid(a)) / 8.0; m.button_mask = MOUSE_BUTTON_MASK_LEFT
+		Input.warp_mouse(m.position); Input.parse_input_event(m); await frames(2)
+	await press(mid(b), MOUSE_BUTTON_LEFT, false)
+	check(b.item == id and a.item == "", "drag an item to another slot")
+	await jump(Vector2i(63, 84))
+	await click(mid(b), MOUSE_BUTTON_RIGHT)
+	await menu_pick("Drop")
+	check(await until(func() -> bool: return main.world.ground_items.any(func(g: GroundItem) -> bool: return g.id == id), 3.0) and not Game.has(id), "drop an item")
+	Game.player.walk_to(Vector2i(65, 84))
+	await until(func() -> bool: return Game.player.tile == Vector2i(65, 84) and main.focus.distance_to(Game.player.position) < 1.3, 6.0)
+	await click_entity(main.world.ground_items.filter(func(g: GroundItem) -> bool: return g.id == id)[0], "Take")
+	check(await until(func() -> bool: return Game.has(id), 8.0), "click a dropped item to take it")
+	Game.hp = 3
+	await click(mid(slot_of("bread")))
+	check(await until(func() -> bool: return Game.hp > 3, 3.0), "click bread to eat it")
+	Game.hp = Game.max_hp()
+
+func people() -> void:
+	var hud: Hud = main.hud
+	for i in Hud.TABS.size():
+		await click(mid(hud.tab_buttons[Hud.TABS[i][0]]))
+		check(hud.tab == Hud.TABS[i][0], "tab button " + Hud.TABS[i][0])
+	await key(KEY_F2)
+	check(hud.tab == "stats", "F2 opens skills")
+	await click(mid(hud.panels.tabs["stats"].get_child(5)))
+	check(hud.windows.win_name == "guide", "click a skill for its guide")
+	await press_button("X")
+	check(not hud.windows.any_open(), "X closes a window")
+	await key(KEY_M)
+	check(hud.windows.win_name == "map", "M opens the map")
+	await key(KEY_ESCAPE)
+	check(not hud.windows.any_open(), "Escape closes it")
+	# Talk
+	var g := closest("guide")
+	await jump(beside(g))
+	await click_entity(g, "Talk-to")
+	check(await until(func() -> bool: return hud.talk_state != "", 8.0), "click a person to talk")
+	var steps := 0
+	while hud.talk_state != "" and steps < 40:
+		steps += 1
+		if hud.talk_state == "say": await press_button("Go on")
+		else: await click(mid(button(hud.talk_options[-1])))
+		await frames(4)
+	check(steps > 1 and steps < 40 and not hud.chat_over.visible, "click through a whole conversation, %d steps" % steps)
+	# Bank
+	var booth := closest("bank_booth")
+	await jump(beside(booth))
+	await click_entity(booth, "Bank")
+	check(await until(func() -> bool: return hud.windows.win_name == "bank", 6.0), "click a bank booth")
+	var n := Game.count("bread")
+	await click(mid(slot_of("bread")))
+	check(Game.count("bread") < n and Game.bank_index("bread") >= 0, "click to deposit")
+	n = Game.count("bread")
+	await frames(3)
+	await click(mid(slot_of("bread", hud.windows.win)), MOUSE_BUTTON_RIGHT)
+	await menu_pick("Withdraw-1")
+	check(Game.count("bread") == n + 1 and hud.windows.win_name == "bank", "right-click to withdraw one, and the bank stays open")
+	await press_button("X")
+	# Shop
+	var tr := closest("trader")
+	await jump(beside(tr))
+	if await click_entity(tr, "Talk-to", MOUSE_BUTTON_RIGHT):
+		await menu_pick("Trade")
+		check(await until(func() -> bool: return hud.windows.win_name == "shop", 6.0), "right-click a trader to trade")
+		Game.add_item("coins", 500)
+		await frames(3)
+		var it: ItemSlot = hud.windows.win.find_children("*", "ItemSlot", true, false)[0]
+		var bought := it.item
+		n = Game.count(bought)
+		await click(mid(it), MOUSE_BUTTON_RIGHT)
+		await menu_pick("Buy 1")
+		check(Game.count(bought) == n + 1, "buy one from the shop")
+		await press_button("X")
+	# Smithing window
+	Game.add_item("bronze_bar", 3)
+	var an := closest("anvil")
+	await jump(beside(an))
+	await click_entity(an, "Smith")
+	check(await until(func() -> bool: return hud.windows.win_name == "make", 6.0), "click an anvil")
+	if hud.windows.win_name == "make":
+		await press_button("1")
+		var first: Button = hud.windows.win.find_children("*", "GridContainer", true, false)[0].get_child(0)
+		await click(mid(first))
+		check(await until(func() -> bool: return Game.has("bronze_dagger"), 10.0), "click an item to smith it")
+
+func fight() -> void:
+	var c := closest("chicken")
+	await jump(beside(c))
+	await click_entity(c, "Attack")
+	check(await until(func() -> bool: return Game.player.fighting or c.dead, 8.0), "click a chicken to fight it")
+	check(await until(func() -> bool:
+		if Game.player.target == null and not c.dead: Game.player.interact(c, "Attack")
+		return c.dead, 60.0), "the chicken loses")
+	await key(KEY_F1)
+	var style := Game.combat_style
+	for b: Button in main.hud.panels.tabs["combat"].find_children("*", "Button", true, false):
+		if b.text.begins_with("Aggressive"): await click(mid(b)); break
+	check(Game.combat_style == 1 and style == 0, "click a combat style")
+	await key(KEY_F7)
+	Game.add_item("air_rune", 20); Game.add_item("mind_rune", 20)
+	c = closest("cow")
+	await jump(beside(c) + Vector2i(0, 0))
+	await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false)[1]))
+	if main.hud.sel_spell == "": main.hud.sel_spell = "air_strike"; check(false, "click a spell to pick it")
+	var runes := Game.count("mind_rune")
+	await frames(4)
+	var at: Vector2 = main.cam.unproject_position(c.pick_box().get_center())
+	await click(at)
+	check(await until(func() -> bool: return Game.count("mind_rune") < runes, 8.0), "click a spell, then a monster, to cast it")
+	Game.player.stop()
+
+func save() -> void:
+	await jump(Vector2i(63, 65))
+	Game.hud.close_windows()
+	var xp: float = Game.xp.woodcutting
+	var bread := Game.count("bread")
+	await key(KEY_F8)
+	await press_button("Save and quit to title")
+	await frames(12)
+	main = get_tree().current_scene
+	check(main.hud.title != null and not main.playing, "quit to the title screen")
+	await press_button("Continue")
+	check(main.playing and Game.player_name == "Wanda" and Game.xp.woodcutting == xp and Game.count("bread") == bread, "Continue brings everything back")
+	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
+	await click(mid(slot_of("bread") if slot_of("bread") else main.hud.tab_buttons["inv"]))
+	var t: Vector2i = Game.player.tile + Vector2i(2, 1)
+	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
+	await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
+	check(await until(func() -> bool: return Game.player.tile == t, 8.0), "walking still works after loading")
+	await key(KEY_F8)
+	await press_button("Save and quit to title")
+	await frames(12)
+	main = get_tree().current_scene
+	await press_button("New game")
+	check(not main.playing, "New game asks first when there is a save")
+	await press_button("Click again to replace your saved game")
+	check(main.playing and Game.xp.woodcutting == 0.0, "New game starts over")
+	# A damaged save must not crash or wipe anything.
+	main.playing = false
+	var f := FileAccess.open(Game.SAVE_PATH, FileAccess.WRITE); f.store_string("{broken"); f.close()
+	get_tree().reload_current_scene()
+	await frames(12)
+	main = get_tree().current_scene
+	await press_button("Continue")
+	check(not main.playing and main.hud.title != null, "a damaged save is refused with a message")
+
+func spot(pid: String) -> WorldObject: return main.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_spot" and o.data.pid == pid)[0]
+
+## Buys the house, builds a chair and sits in it, using only the mouse.
+func build() -> void:
+	var hud: Hud = main.hud
+	Game.inv.fill(null)
+	for i: Array in [["coins", 1200], ["hammer", 1], ["saw", 1], ["nails", 10], ["normal_logs", 3]]: Game.add_item(i[0], i[1])
+	var mill := closest("sawmill")
+	await jump(beside(mill))
+	await click_entity(mill, "Saw")
+	check(await until(func() -> bool: return hud.windows.win_name == "make", 6.0), "click the sawmill")
+	if hud.windows.win_name == "make":
+		await click(mid(hud.windows.win.find_children("*", "GridContainer", true, false)[0].get_child(0)))
+		check(await until(func() -> bool: return Game.has("normal_plank"), 10.0), "saw a plank")
+	Game.player.stop()
+	hud.close_windows()
+	Game.add_item("normal_plank", 3)
+	await jump(Vector2i(70, 42))
+	await click_entity(closest("house_door"), "Open-up")
+	check(await until(func() -> bool: return hud.talk_state == "choose", 6.0), "the notice asks if you want to buy")
+	await press_button("Yes.")
+	check(House.owned("parlour"), "buy the house with a click")
+	await jump(Vector2i(70, 37))
+	await click_entity(spot("chair"), "Build")
+	check(await until(func() -> bool: return hud.windows.win_name == "build", 6.0), "click a building space")
+	await press_button("Build")
+	check(await until(func() -> bool: return House.tier("chair") == 1, 8.0), "press Build to make a chair")
+	Game.energy = 20.0
+	await click_entity(spot("chair"), "Sit-in")
+	check(await until(func() -> bool: return Game.energy > 26.0, 8.0), "click the chair to sit in it")
+	Game.player.stop()
+	if await click_entity(spot("chair"), "Sit-in", MOUSE_BUTTON_RIGHT): await menu_pick("Upgrade")
+	check(await until(func() -> bool: return hud.windows.win_name == "build", 6.0), "right-click to upgrade")
+	hud.close_windows()
+
+## Lays a snare from the bag, then checks it, and nets a butterfly.
+func hunt() -> void:
+	Game.inv.fill(null)
+	Game.add_item("bird_snare"); Game.add_item("butterfly_net"); Game.add_item("butterfly_jar", 9)
+	Game.xp.hunter = float(DB.xp_for(60))
+	await key(KEY_F4)
+	await jump(Vector2i(39, 78))
+	await click(mid(slot_of("bird_snare")))
+	check(await until(func() -> bool: return Hunter.active_traps().size() == 1, 8.0), "click a snare in the bag to lay it")
+	if Hunter.active_traps().is_empty(): return
+	var o := Hunter.active_traps()[0]
+	check(await until(func() -> bool:
+		if o.trap == "down": Hunter.arm(o)
+		return o.trap == "full", 45.0), "something is caught")
+	Game.player.stop()
+	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
+	await click_entity(o, "Check")
+	check(await until(func() -> bool: return Game.has("raw_bird"), 8.0), "click the full snare to check it")
+	var b := closest("emberwing")
+	for i in 12:
+		if Game.has("ember_wing"): break
+		b = closest("emberwing")
+		await jump(b.tile + Vector2i(0, 1) if not main.world.is_blocked(b.tile + Vector2i(0, 1)) else b.tile)
+		await click(main.cam.unproject_position(b.pick_box().get_center()))
+		await until(func() -> bool: return Game.has("ember_wing"), 2.5)
+	check(Game.has("ember_wing"), "click a butterfly to catch it")
+
+## Boards the raft, steers it with clicks, and docks again.
+func sail() -> void:
+	var hud: Hud = main.hud
+	var b: Boat = main.world.boat
+	Sailing.give_raft()
+	await jump(Vector2i(70, 115))
+	main.yaw = 0.0; main.zoom = 14.0
+	await click_entity(closest("mooring"), "Board")
+	check(await until(func() -> bool: return Game.aboard, 8.0), "click the mooring to board")
+	check(hud.sea_panel.visible, "the sailing panel appears")
+	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.5, 3.0)
+	var from := b.at
+	await click(main.cam.unproject_position(Vector3(b.at.x + 5, -0.3, b.at.y + 4)))
+	check(await until(func() -> bool: return b.at.distance_to(from) > 4.0, 10.0), "click the water to sail, at %s from %s" % [b.at, from])
+	await press_button("Stop")
+	check(b.way.is_empty(), "the Stop button works")
+	await press_button("Chart")
+	check(hud.windows.win_name == "map", "the Chart button opens the sea chart")
+	var mv: MapView = hud.windows.win.find_children("*", "MapView", true, false)[0]
+	await click(mv.global_position + mv.spot(110, 122))
+	check(not b.way.is_empty() and b.way[-1].distance_to(Vector2(110, 122)) < 4.0, "click the chart to set a course")
+	await press_button("X")
+	check(await until(func() -> bool: return b.gust > 0, 25.0), "a gust blows")
+	var xp: float = Game.xp.sailing
+	await press_button("Trim sails!")
+	check(Game.xp.sailing > xp and b.boost > 0, "press Trim sails to catch the wind")
+	p_course(Sailing.berth("gull"))
+	check(await until(func() -> bool: return Sailing.near_port() == "gull", 40.0), "reach Gull Rock")
+	await press_button("Dock")
+	check(await until(func() -> bool: return not Game.aboard, 8.0) and Game.player.tile == Sailing.land("gull") and not hud.sea_panel.visible, "press Dock to go ashore")
+	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.5, 3.0)
+	await click_entity(b, "Board")
+	check(await until(func() -> bool: return Game.aboard, 6.0), "click the boat itself to board")
+
+func p_course(t: Vector2i) -> void: Game.player.walk_to(t)

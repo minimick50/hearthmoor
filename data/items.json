@@ -1,0 +1,4311 @@
+{
+ "bronze_dagger": {
+  "name": "Bronze dagger",
+  "examine": "For arguments at close range.",
+  "value": 10,
+  "model": "dagger",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 4,
+    "str": 4
+   }
+  },
+  "speed": 4
+ },
+ "bronze_sword": {
+  "name": "Bronze sword",
+  "examine": "Pointed end first.",
+  "value": 26,
+  "model": "sword",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 7,
+    "str": 6
+   }
+  },
+  "speed": 4
+ },
+ "bronze_battleaxe": {
+  "name": "Bronze battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 52,
+  "model": "battleaxe",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 8,
+    "str": 10
+   }
+  },
+  "speed": 6
+ },
+ "bronze_greatsword": {
+  "name": "Bronze greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 80,
+  "model": "greatsword",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 10,
+    "str": 10
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "bronze_helm": {
+  "name": "Bronze full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 44,
+  "model": "helm",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "bronze_platebody": {
+  "name": "Bronze platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 160,
+  "model": "platebody",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 15,
+    "def_ranged": 15,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "bronze_platelegs": {
+  "name": "Bronze platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 80,
+  "model": "platelegs",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "bronze_shield": {
+  "name": "Bronze kiteshield",
+  "examine": "Stand behind it.",
+  "value": 68,
+  "model": "shield",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "bronze_axe": {
+  "name": "Bronze axe",
+  "examine": "A woodcutter's axe.",
+  "value": 16,
+  "model": "axe",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 4,
+    "str": 4
+   }
+  },
+  "speed": 5
+ },
+ "bronze_pickaxe": {
+  "name": "Bronze pickaxe",
+  "examine": "Used for mining.",
+  "value": 20,
+  "model": "pickaxe",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 3,
+    "str": 4
+   }
+  },
+  "speed": 5
+ },
+ "bronze_arrowtips": {
+  "name": "Bronze arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 2,
+  "model": "arrowtips",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "bronze_arrow": {
+  "name": "Bronze arrow",
+  "examine": "Arrows with bronze heads.",
+  "value": 3,
+  "model": "arrow",
+  "col": "#a8703a",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "rstr": 7
+   }
+  }
+ },
+ "bronze_bar": {
+  "name": "Bronze bar",
+  "examine": "It's a bar of bronze.",
+  "value": 12,
+  "model": "bar",
+  "col": "#a8703a",
+  "col2": "#6b4a2b"
+ },
+ "iron_dagger": {
+  "name": "Iron dagger",
+  "examine": "For arguments at close range.",
+  "value": 30,
+  "model": "dagger",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 7,
+    "str": 6
+   }
+  },
+  "speed": 4
+ },
+ "iron_sword": {
+  "name": "Iron sword",
+  "examine": "Pointed end first.",
+  "value": 78,
+  "model": "sword",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 10,
+    "str": 9
+   }
+  },
+  "speed": 4
+ },
+ "iron_battleaxe": {
+  "name": "Iron battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 156,
+  "model": "battleaxe",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 11,
+    "str": 15
+   }
+  },
+  "speed": 6
+ },
+ "iron_greatsword": {
+  "name": "Iron greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 240,
+  "model": "greatsword",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 14,
+    "str": 15
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "iron_helm": {
+  "name": "Iron full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 132,
+  "model": "helm",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "iron_platebody": {
+  "name": "Iron platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 480,
+  "model": "platebody",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 21,
+    "def_ranged": 21,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "iron_platelegs": {
+  "name": "Iron platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 240,
+  "model": "platelegs",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 11,
+    "def_ranged": 11,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "iron_shield": {
+  "name": "Iron kiteshield",
+  "examine": "Stand behind it.",
+  "value": 204,
+  "model": "shield",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "iron_axe": {
+  "name": "Iron axe",
+  "examine": "A woodcutter's axe.",
+  "value": 48,
+  "model": "axe",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 6,
+    "str": 7
+   }
+  },
+  "speed": 5
+ },
+ "iron_pickaxe": {
+  "name": "Iron pickaxe",
+  "examine": "Used for mining.",
+  "value": 60,
+  "model": "pickaxe",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 5,
+    "str": 6
+   }
+  },
+  "speed": 5
+ },
+ "iron_arrowtips": {
+  "name": "Iron arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 4,
+  "model": "arrowtips",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "iron_arrow": {
+  "name": "Iron arrow",
+  "examine": "Arrows with iron heads.",
+  "value": 5,
+  "model": "arrow",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "rstr": 10
+   }
+  }
+ },
+ "iron_bar": {
+  "name": "Iron bar",
+  "examine": "It's a bar of iron.",
+  "value": 36,
+  "model": "bar",
+  "col": "#8d8986",
+  "col2": "#6b4a2b"
+ },
+ "steel_dagger": {
+  "name": "Steel dagger",
+  "examine": "For arguments at close range.",
+  "value": 80,
+  "model": "dagger",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 10,
+    "str": 9
+   }
+  },
+  "speed": 4
+ },
+ "steel_sword": {
+  "name": "Steel sword",
+  "examine": "Pointed end first.",
+  "value": 208,
+  "model": "sword",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 15,
+    "str": 14
+   }
+  },
+  "speed": 4
+ },
+ "steel_battleaxe": {
+  "name": "Steel battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 416,
+  "model": "battleaxe",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 17,
+    "str": 22
+   }
+  },
+  "speed": 6
+ },
+ "steel_greatsword": {
+  "name": "Steel greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 640,
+  "model": "greatsword",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 21,
+    "str": 23
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "steel_helm": {
+  "name": "Steel full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 352,
+  "model": "helm",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "steel_platebody": {
+  "name": "Steel platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 1280,
+  "model": "platebody",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 32,
+    "def_ranged": 32,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "steel_platelegs": {
+  "name": "Steel platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 640,
+  "model": "platelegs",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 17,
+    "def_ranged": 17,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "steel_shield": {
+  "name": "Steel kiteshield",
+  "examine": "Stand behind it.",
+  "value": 544,
+  "model": "shield",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 15,
+    "def_ranged": 15,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "steel_axe": {
+  "name": "Steel axe",
+  "examine": "A woodcutter's axe.",
+  "value": 128,
+  "model": "axe",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 9,
+    "str": 10
+   }
+  },
+  "speed": 5
+ },
+ "steel_pickaxe": {
+  "name": "Steel pickaxe",
+  "examine": "Used for mining.",
+  "value": 160,
+  "model": "pickaxe",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 5
+   },
+   "bonus": {
+    "atk_melee": 8,
+    "str": 9
+   }
+  },
+  "speed": 5
+ },
+ "steel_arrowtips": {
+  "name": "Steel arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 9,
+  "model": "arrowtips",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "steel_arrow": {
+  "name": "Steel arrow",
+  "examine": "Arrows with steel heads.",
+  "value": 10,
+  "model": "arrow",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 5
+   },
+   "bonus": {
+    "rstr": 16
+   }
+  }
+ },
+ "steel_bar": {
+  "name": "Steel bar",
+  "examine": "It's a bar of steel.",
+  "value": 96,
+  "model": "bar",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b"
+ },
+ "cobalt_dagger": {
+  "name": "Cobalt dagger",
+  "examine": "For arguments at close range.",
+  "value": 220,
+  "model": "dagger",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 14,
+    "str": 13
+   }
+  },
+  "speed": 4
+ },
+ "cobalt_sword": {
+  "name": "Cobalt sword",
+  "examine": "Pointed end first.",
+  "value": 572,
+  "model": "sword",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 21,
+    "str": 20
+   }
+  },
+  "speed": 4
+ },
+ "cobalt_battleaxe": {
+  "name": "Cobalt battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 1144,
+  "model": "battleaxe",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 24,
+    "str": 31
+   }
+  },
+  "speed": 6
+ },
+ "cobalt_greatsword": {
+  "name": "Cobalt greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 1760,
+  "model": "greatsword",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 30,
+    "str": 32
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "cobalt_helm": {
+  "name": "Cobalt full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 968,
+  "model": "helm",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 13,
+    "def_ranged": 13,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "cobalt_platebody": {
+  "name": "Cobalt platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 3520,
+  "model": "platebody",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 46,
+    "def_ranged": 46,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "cobalt_platelegs": {
+  "name": "Cobalt platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 1760,
+  "model": "platelegs",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 24,
+    "def_ranged": 24,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "cobalt_shield": {
+  "name": "Cobalt kiteshield",
+  "examine": "Stand behind it.",
+  "value": 1496,
+  "model": "shield",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 22,
+    "def_ranged": 22,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "cobalt_axe": {
+  "name": "Cobalt axe",
+  "examine": "A woodcutter's axe.",
+  "value": 352,
+  "model": "axe",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 12,
+    "str": 14
+   }
+  },
+  "speed": 5
+ },
+ "cobalt_pickaxe": {
+  "name": "Cobalt pickaxe",
+  "examine": "Used for mining.",
+  "value": 440,
+  "model": "pickaxe",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 20
+   },
+   "bonus": {
+    "atk_melee": 11,
+    "str": 12
+   }
+  },
+  "speed": 5
+ },
+ "cobalt_arrowtips": {
+  "name": "Cobalt arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 23,
+  "model": "arrowtips",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "cobalt_arrow": {
+  "name": "Cobalt arrow",
+  "examine": "Arrows with cobalt heads.",
+  "value": 24,
+  "model": "arrow",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "rstr": 22
+   }
+  }
+ },
+ "cobalt_bar": {
+  "name": "Cobalt bar",
+  "examine": "It's a bar of cobalt.",
+  "value": 264,
+  "model": "bar",
+  "col": "#4a62c4",
+  "col2": "#6b4a2b"
+ },
+ "verdite_dagger": {
+  "name": "Verdite dagger",
+  "examine": "For arguments at close range.",
+  "value": 600,
+  "model": "dagger",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 20,
+    "str": 18
+   }
+  },
+  "speed": 4
+ },
+ "verdite_sword": {
+  "name": "Verdite sword",
+  "examine": "Pointed end first.",
+  "value": 1560,
+  "model": "sword",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 29,
+    "str": 28
+   }
+  },
+  "speed": 4
+ },
+ "verdite_battleaxe": {
+  "name": "Verdite battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 3120,
+  "model": "battleaxe",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 33,
+    "str": 43
+   }
+  },
+  "speed": 6
+ },
+ "verdite_greatsword": {
+  "name": "Verdite greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 4800,
+  "model": "greatsword",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 42,
+    "str": 44
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "verdite_helm": {
+  "name": "Verdite full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 2640,
+  "model": "helm",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 18,
+    "def_ranged": 18,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "verdite_platebody": {
+  "name": "Verdite platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 9600,
+  "model": "platebody",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 65,
+    "def_ranged": 65,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "verdite_platelegs": {
+  "name": "Verdite platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 4800,
+  "model": "platelegs",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 33,
+    "def_ranged": 33,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "verdite_shield": {
+  "name": "Verdite kiteshield",
+  "examine": "Stand behind it.",
+  "value": 4080,
+  "model": "shield",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 31,
+    "def_ranged": 31,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "verdite_axe": {
+  "name": "Verdite axe",
+  "examine": "A woodcutter's axe.",
+  "value": 960,
+  "model": "axe",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 17,
+    "str": 20
+   }
+  },
+  "speed": 5
+ },
+ "verdite_pickaxe": {
+  "name": "Verdite pickaxe",
+  "examine": "Used for mining.",
+  "value": 1200,
+  "model": "pickaxe",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 30
+   },
+   "bonus": {
+    "atk_melee": 15,
+    "str": 17
+   }
+  },
+  "speed": 5
+ },
+ "verdite_arrowtips": {
+  "name": "Verdite arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 61,
+  "model": "arrowtips",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "verdite_arrow": {
+  "name": "Verdite arrow",
+  "examine": "Arrows with verdite heads.",
+  "value": 62,
+  "model": "arrow",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "rstr": 31
+   }
+  }
+ },
+ "verdite_bar": {
+  "name": "Verdite bar",
+  "examine": "It's a bar of verdite.",
+  "value": 720,
+  "model": "bar",
+  "col": "#4f9a5c",
+  "col2": "#6b4a2b"
+ },
+ "sunsteel_dagger": {
+  "name": "Sunsteel dagger",
+  "examine": "For arguments at close range.",
+  "value": 2000,
+  "model": "dagger",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 31,
+    "str": 29
+   }
+  },
+  "speed": 4
+ },
+ "sunsteel_sword": {
+  "name": "Sunsteel sword",
+  "examine": "Pointed end first.",
+  "value": 5200,
+  "model": "sword",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 45,
+    "str": 44
+   }
+  },
+  "speed": 4
+ },
+ "sunsteel_battleaxe": {
+  "name": "Sunsteel battleaxe",
+  "examine": "It was never meant for trees.",
+  "value": 10400,
+  "model": "battleaxe",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 51,
+    "str": 67
+   }
+  },
+  "speed": 6
+ },
+ "sunsteel_greatsword": {
+  "name": "Sunsteel greatsword",
+  "examine": "It needs both hands and some room.",
+  "value": 16000,
+  "model": "greatsword",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 65,
+    "str": 69
+   }
+  },
+  "speed": 7,
+  "two_handed": true
+ },
+ "sunsteel_helm": {
+  "name": "Sunsteel full helm",
+  "examine": "Good against swords, bad for conversation.",
+  "value": 8800,
+  "model": "helm",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 30,
+    "def_ranged": 30,
+    "def_magic": -1,
+    "atk_magic": -6
+   }
+  }
+ },
+ "sunsteel_platebody": {
+  "name": "Sunsteel platebody",
+  "examine": "It turns a blade and holds a dent.",
+  "value": 32000,
+  "model": "platebody",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 82,
+    "def_ranged": 82,
+    "def_magic": -6,
+    "atk_magic": -30,
+    "atk_ranged": -10
+   }
+  }
+ },
+ "sunsteel_platelegs": {
+  "name": "Sunsteel platelegs",
+  "examine": "You will hear yourself coming.",
+  "value": 16000,
+  "model": "platelegs",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 51,
+    "def_ranged": 51,
+    "def_magic": -4,
+    "atk_magic": -21,
+    "atk_ranged": -7
+   }
+  }
+ },
+ "sunsteel_shield": {
+  "name": "Sunsteel kiteshield",
+  "examine": "Stand behind it.",
+  "value": 13600,
+  "model": "shield",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 50,
+    "def_ranged": 50,
+    "def_magic": -1,
+    "atk_magic": -8
+   }
+  }
+ },
+ "sunsteel_axe": {
+  "name": "Sunsteel axe",
+  "examine": "A woodcutter's axe.",
+  "value": 3200,
+  "model": "axe",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 27,
+    "str": 31
+   }
+  },
+  "speed": 5
+ },
+ "sunsteel_pickaxe": {
+  "name": "Sunsteel pickaxe",
+  "examine": "Used for mining.",
+  "value": 4000,
+  "model": "pickaxe",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40
+   },
+   "bonus": {
+    "atk_melee": 24,
+    "str": 27
+   }
+  },
+  "speed": 5
+ },
+ "sunsteel_arrowtips": {
+  "name": "Sunsteel arrowtips",
+  "examine": "I can make some arrows with these.",
+  "value": 201,
+  "model": "arrowtips",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "sunsteel_arrow": {
+  "name": "Sunsteel arrow",
+  "examine": "Arrows with sunsteel heads.",
+  "value": 202,
+  "model": "arrow",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "rstr": 49
+   }
+  }
+ },
+ "sunsteel_bar": {
+  "name": "Sunsteel bar",
+  "examine": "It's a bar of sunsteel.",
+  "value": 2400,
+  "model": "bar",
+  "col": "#e8a33a",
+  "col2": "#6b4a2b"
+ },
+ "silver_bar": {
+  "name": "Silver bar",
+  "examine": "It's a bar of silver.",
+  "value": 100,
+  "model": "bar",
+  "col": "#dfe3ea",
+  "col2": "#6b4a2b"
+ },
+ "gold_bar": {
+  "name": "Gold bar",
+  "examine": "It's a bar of gold.",
+  "value": 200,
+  "model": "bar",
+  "col": "#f2cf3d",
+  "col2": "#6b4a2b"
+ },
+ "copper_ore": {
+  "name": "Copper ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 3,
+  "model": "ore",
+  "col": "#b8683a",
+  "col2": "#6d665e"
+ },
+ "tin_ore": {
+  "name": "Tin ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 3,
+  "model": "ore",
+  "col": "#a9a7a4",
+  "col2": "#6d665e"
+ },
+ "iron_ore": {
+  "name": "Iron ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 17,
+  "model": "ore",
+  "col": "#7a3b2a",
+  "col2": "#6d665e"
+ },
+ "silver_ore": {
+  "name": "Silver ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 50,
+  "model": "ore",
+  "col": "#d9dde6",
+  "col2": "#6d665e"
+ },
+ "coal": {
+  "name": "Coal",
+  "examine": "There is metal in there somewhere.",
+  "value": 40,
+  "model": "ore",
+  "col": "#26262b",
+  "col2": "#6d665e"
+ },
+ "gold_ore": {
+  "name": "Gold ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 110,
+  "model": "ore",
+  "col": "#e8c22e",
+  "col2": "#6d665e"
+ },
+ "cobalt_ore": {
+  "name": "Cobalt ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 162,
+  "model": "ore",
+  "col": "#3d56b8",
+  "col2": "#6d665e"
+ },
+ "verdite_ore": {
+  "name": "Verdite ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 400,
+  "model": "ore",
+  "col": "#458a52",
+  "col2": "#6d665e"
+ },
+ "sunsteel_ore": {
+  "name": "Sunsteel ore",
+  "examine": "There is metal in there somewhere.",
+  "value": 2200,
+  "model": "ore",
+  "col": "#e79a2d",
+  "col2": "#6d665e"
+ },
+ "rune_essence": {
+  "name": "Rune essence",
+  "examine": "Uncharged stone for making runes.",
+  "value": 4,
+  "model": "essence",
+  "col": "#c9ccd6",
+  "col2": "#6b4a2b"
+ },
+ "normal_logs": {
+  "name": "Logs",
+  "examine": "Logs cut from a tree.",
+  "value": 4,
+  "model": "logs",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b"
+ },
+ "normal_shortbow_u": {
+  "name": "Shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 12,
+  "model": "shortbow_u",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b"
+ },
+ "normal_shortbow": {
+  "name": "Shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 36,
+  "model": "shortbow",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 8
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "normal_longbow_u": {
+  "name": "Longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 12,
+  "model": "longbow_u",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b"
+ },
+ "normal_longbow": {
+  "name": "Longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 36,
+  "model": "longbow",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 10
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "oak_logs": {
+  "name": "Oak logs",
+  "examine": "Logs cut from a tree.",
+  "value": 15,
+  "model": "logs",
+  "col": "#a87a45",
+  "col2": "#6b4a2b"
+ },
+ "oak_shortbow_u": {
+  "name": "Oak shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 34,
+  "model": "shortbow_u",
+  "col": "#a87a45",
+  "col2": "#6b4a2b"
+ },
+ "oak_shortbow": {
+  "name": "Oak shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 80,
+  "model": "shortbow",
+  "col": "#a87a45",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 14
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "oak_longbow_u": {
+  "name": "Oak longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 34,
+  "model": "longbow_u",
+  "col": "#a87a45",
+  "col2": "#6b4a2b"
+ },
+ "oak_longbow": {
+  "name": "Oak longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 80,
+  "model": "longbow",
+  "col": "#a87a45",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 18
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "willow_logs": {
+  "name": "Willow logs",
+  "examine": "Logs cut from a tree.",
+  "value": 30,
+  "model": "logs",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b"
+ },
+ "willow_shortbow_u": {
+  "name": "Willow shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 64,
+  "model": "shortbow_u",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b"
+ },
+ "willow_shortbow": {
+  "name": "Willow shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 140,
+  "model": "shortbow",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 5
+   },
+   "bonus": {
+    "atk_ranged": 20
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "willow_longbow_u": {
+  "name": "Willow longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 64,
+  "model": "longbow_u",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b"
+ },
+ "willow_longbow": {
+  "name": "Willow longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 140,
+  "model": "longbow",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 5
+   },
+   "bonus": {
+    "atk_ranged": 26
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "maple_logs": {
+  "name": "Maple logs",
+  "examine": "Logs cut from a tree.",
+  "value": 60,
+  "model": "logs",
+  "col": "#a5522e",
+  "col2": "#6b4a2b"
+ },
+ "maple_shortbow_u": {
+  "name": "Maple shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 124,
+  "model": "shortbow_u",
+  "col": "#a5522e",
+  "col2": "#6b4a2b"
+ },
+ "maple_shortbow": {
+  "name": "Maple shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 260,
+  "model": "shortbow",
+  "col": "#a5522e",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "atk_ranged": 29
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "maple_longbow_u": {
+  "name": "Maple longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 124,
+  "model": "longbow_u",
+  "col": "#a5522e",
+  "col2": "#6b4a2b"
+ },
+ "maple_longbow": {
+  "name": "Maple longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 260,
+  "model": "longbow",
+  "col": "#a5522e",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "atk_ranged": 37
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "yew_logs": {
+  "name": "Yew logs",
+  "examine": "Logs cut from a tree.",
+  "value": 160,
+  "model": "logs",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b"
+ },
+ "yew_shortbow_u": {
+  "name": "Yew shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 324,
+  "model": "shortbow_u",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b"
+ },
+ "yew_shortbow": {
+  "name": "Yew shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 660,
+  "model": "shortbow",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "atk_ranged": 47
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "yew_longbow_u": {
+  "name": "Yew longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 324,
+  "model": "longbow_u",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b"
+ },
+ "yew_longbow": {
+  "name": "Yew longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 660,
+  "model": "longbow",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "atk_ranged": 61
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "elder_logs": {
+  "name": "Elder logs",
+  "examine": "Logs cut from a tree.",
+  "value": 500,
+  "model": "logs",
+  "col": "#4c6f86",
+  "col2": "#6b4a2b"
+ },
+ "elder_shortbow_u": {
+  "name": "Elder shortbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 1004,
+  "model": "shortbow_u",
+  "col": "#4c6f86",
+  "col2": "#6b4a2b"
+ },
+ "elder_shortbow": {
+  "name": "Elder shortbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 2020,
+  "model": "shortbow",
+  "col": "#4c6f86",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "atk_ranged": 69
+   }
+  },
+  "speed": 4,
+  "two_handed": true,
+  "range": 7
+ },
+ "elder_longbow_u": {
+  "name": "Elder longbow (u)",
+  "examine": "An unstrung bow. I need a bowstring for this.",
+  "value": 1004,
+  "model": "longbow_u",
+  "col": "#4c6f86",
+  "col2": "#6b4a2b"
+ },
+ "elder_longbow": {
+  "name": "Elder longbow",
+  "examine": "A bow made for shooting arrows.",
+  "value": 2020,
+  "model": "longbow",
+  "col": "#4c6f86",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "atk_ranged": 89
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "range": 10
+ },
+ "arrow_shaft": {
+  "name": "Arrow shaft",
+  "examine": "A wooden arrow shaft.",
+  "value": 1,
+  "model": "shaft",
+  "col": "#b58a55",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "headless_arrow": {
+  "name": "Headless arrow",
+  "examine": "A wooden arrow shaft with flights attached.",
+  "value": 2,
+  "model": "headless",
+  "col": "#b58a55",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "bowstring": {
+  "name": "Bowstring",
+  "examine": "I need a bow stave to attach this to.",
+  "value": 60,
+  "model": "string",
+  "col": "#e6dcc0",
+  "col2": "#6b4a2b"
+ },
+ "flax": {
+  "name": "Flax",
+  "examine": "I should use this with a spinning wheel.",
+  "value": 6,
+  "model": "flax",
+  "col": "#7d9ad6",
+  "col2": "#6b4a2b"
+ },
+ "feather": {
+  "name": "Feather",
+  "examine": "Used for fly-fishing and making arrows.",
+  "value": 2,
+  "model": "feather",
+  "col": "#f0eee6",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "raw_shrimp": {
+  "name": "Raw shrimps",
+  "examine": "It is still looking at you.",
+  "value": 5,
+  "model": "shrimp",
+  "col": "#e38d74",
+  "col2": "#6b4a2b"
+ },
+ "shrimp": {
+  "name": "Shrimps",
+  "examine": "Done just right, for once.",
+  "value": 7,
+  "model": "shrimp",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 3
+ },
+ "raw_anchovies": {
+  "name": "Raw anchovies",
+  "examine": "It is still looking at you.",
+  "value": 12,
+  "model": "fish",
+  "col": "#8ea6bf",
+  "col2": "#6b4a2b"
+ },
+ "anchovies": {
+  "name": "Anchovies",
+  "examine": "Done just right, for once.",
+  "value": 16,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 2
+ },
+ "raw_sardine": {
+  "name": "Raw sardine",
+  "examine": "It is still looking at you.",
+  "value": 10,
+  "model": "fish",
+  "col": "#93a9b5",
+  "col2": "#6b4a2b"
+ },
+ "sardine": {
+  "name": "Sardine",
+  "examine": "Done just right, for once.",
+  "value": 14,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 4
+ },
+ "raw_herring": {
+  "name": "Raw herring",
+  "examine": "It is still looking at you.",
+  "value": 15,
+  "model": "fish",
+  "col": "#6d8fb0",
+  "col2": "#6b4a2b"
+ },
+ "herring": {
+  "name": "Herring",
+  "examine": "Done just right, for once.",
+  "value": 20,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 5
+ },
+ "raw_trout": {
+  "name": "Raw trout",
+  "examine": "It is still looking at you.",
+  "value": 25,
+  "model": "fish",
+  "col": "#9a9563",
+  "col2": "#6b4a2b"
+ },
+ "trout": {
+  "name": "Trout",
+  "examine": "Done just right, for once.",
+  "value": 33,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 7
+ },
+ "raw_salmon": {
+  "name": "Raw salmon",
+  "examine": "It is still looking at you.",
+  "value": 50,
+  "model": "fish",
+  "col": "#d9836a",
+  "col2": "#6b4a2b"
+ },
+ "salmon": {
+  "name": "Salmon",
+  "examine": "Done just right, for once.",
+  "value": 66,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 9
+ },
+ "raw_tuna": {
+  "name": "Raw tuna",
+  "examine": "It is still looking at you.",
+  "value": 100,
+  "model": "fish",
+  "col": "#50698f",
+  "col2": "#6b4a2b"
+ },
+ "tuna": {
+  "name": "Tuna",
+  "examine": "Done just right, for once.",
+  "value": 131,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 10
+ },
+ "raw_lobster": {
+  "name": "Raw lobster",
+  "examine": "It is still looking at you.",
+  "value": 150,
+  "model": "lobster",
+  "col": "#b5423a",
+  "col2": "#6b4a2b"
+ },
+ "lobster": {
+  "name": "Lobster",
+  "examine": "Done just right, for once.",
+  "value": 196,
+  "model": "lobster",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 12
+ },
+ "raw_swordfish": {
+  "name": "Raw swordfish",
+  "examine": "It is still looking at you.",
+  "value": 220,
+  "model": "swordfish",
+  "col": "#6a62a0",
+  "col2": "#6b4a2b"
+ },
+ "swordfish": {
+  "name": "Swordfish",
+  "examine": "Done just right, for once.",
+  "value": 287,
+  "model": "swordfish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 14
+ },
+ "raw_shark": {
+  "name": "Raw shark",
+  "examine": "It is still looking at you.",
+  "value": 700,
+  "model": "fish",
+  "col": "#7c8794",
+  "col2": "#6b4a2b"
+ },
+ "shark": {
+  "name": "Shark",
+  "examine": "Done just right, for once.",
+  "value": 911,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 20
+ },
+ "raw_chicken": {
+  "name": "Raw chicken",
+  "examine": "Not like that, you won't.",
+  "value": 3,
+  "model": "drumstick",
+  "col": "#e9b7a2",
+  "col2": "#6b4a2b"
+ },
+ "chicken": {
+  "name": "Cooked chicken",
+  "examine": "Smells better than it looks.",
+  "value": 6,
+  "model": "drumstick",
+  "col": "#94562a",
+  "col2": "#6b4a2b",
+  "heal": 3
+ },
+ "raw_beef": {
+  "name": "Raw beef",
+  "examine": "Not like that, you won't.",
+  "value": 4,
+  "model": "steak",
+  "col": "#b9483f",
+  "col2": "#6b4a2b"
+ },
+ "beef": {
+  "name": "Cooked beef",
+  "examine": "Smells better than it looks.",
+  "value": 7,
+  "model": "steak",
+  "col": "#94562a",
+  "col2": "#6b4a2b",
+  "heal": 4
+ },
+ "raw_bird": {
+  "name": "Raw bird",
+  "examine": "Not like that, you won't.",
+  "value": 14,
+  "model": "drumstick",
+  "col": "#d9a58a",
+  "col2": "#6b4a2b"
+ },
+ "bird": {
+  "name": "Cooked bird",
+  "examine": "Smells better than it looks.",
+  "value": 17,
+  "model": "drumstick",
+  "col": "#94562a",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "burnt_food": {
+  "name": "Burnt food",
+  "examine": "Nobody has to know.",
+  "value": 1,
+  "model": "steak",
+  "col": "#1d1a18",
+  "col2": "#6b4a2b"
+ },
+ "bread": {
+  "name": "Bread",
+  "examine": "The crust fights back.",
+  "value": 14,
+  "model": "bread",
+  "col": "#c98d48",
+  "col2": "#6b4a2b",
+  "heal": 5
+ },
+ "bread_dough": {
+  "name": "Bread dough",
+  "examine": "Some uncooked dough.",
+  "value": 4,
+  "model": "bread",
+  "col": "#e9dcb8",
+  "col2": "#6b4a2b"
+ },
+ "cake": {
+  "name": "Cake",
+  "examine": "A plain cake.",
+  "value": 50,
+  "model": "cake",
+  "col": "#d9a55c",
+  "col2": "#6b4a2b",
+  "heal": 12
+ },
+ "cake_mix": {
+  "name": "Uncooked cake",
+  "examine": "Now all I need to do is cook it.",
+  "value": 20,
+  "model": "cake",
+  "col": "#efe3c0",
+  "col2": "#6b4a2b"
+ },
+ "wheat": {
+  "name": "Wheat",
+  "examine": "Some wheat heads.",
+  "value": 3,
+  "model": "flax",
+  "col": "#d9b84a",
+  "col2": "#6b4a2b"
+ },
+ "flour": {
+  "name": "Pot of flour",
+  "examine": "There is flour in this pot.",
+  "value": 10,
+  "model": "pot",
+  "col": "#f3efe2",
+  "col2": "#6b4a2b"
+ },
+ "pot": {
+  "name": "Pot",
+  "examine": "This pot is empty.",
+  "value": 2,
+  "model": "pot",
+  "col": "#4a3326",
+  "col2": "#6b4a2b"
+ },
+ "egg": {
+  "name": "Egg",
+  "examine": "A nice fresh egg.",
+  "value": 4,
+  "model": "egg",
+  "col": "#efe2cc",
+  "col2": "#6b4a2b"
+ },
+ "bucket": {
+  "name": "Bucket",
+  "examine": "It's a wooden bucket.",
+  "value": 2,
+  "model": "bucket",
+  "col": "#5a4631",
+  "col2": "#6b4a2b"
+ },
+ "bucket_water": {
+  "name": "Bucket of water",
+  "examine": "It's a bucket of water.",
+  "value": 6,
+  "model": "bucket",
+  "col": "#4f86c9",
+  "col2": "#6b4a2b"
+ },
+ "bucket_milk": {
+  "name": "Bucket of milk",
+  "examine": "It's a bucket of milk.",
+  "value": 6,
+  "model": "bucket",
+  "col": "#f7f7f2",
+  "col2": "#6b4a2b"
+ },
+ "potato": {
+  "name": "Potato",
+  "examine": "This would taste better cooked.",
+  "value": 4,
+  "model": "round",
+  "col": "#b08a50",
+  "col2": "#6b4a2b",
+  "heal": 1
+ },
+ "baked_potato": {
+  "name": "Baked potato",
+  "examine": "A hot, fluffy potato.",
+  "value": 12,
+  "model": "round",
+  "col": "#8a5c2a",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "onion": {
+  "name": "Onion",
+  "examine": "A strong smelling onion.",
+  "value": 5,
+  "model": "round",
+  "col": "#d7b36a",
+  "col2": "#6b4a2b",
+  "heal": 1
+ },
+ "cabbage": {
+  "name": "Cabbage",
+  "examine": "It has an opinion about being eaten.",
+  "value": 6,
+  "model": "round",
+  "col": "#6fae4b",
+  "col2": "#6b4a2b",
+  "heal": 2
+ },
+ "strawberry": {
+  "name": "Strawberry",
+  "examine": "A freshly picked strawberry.",
+  "value": 24,
+  "model": "round",
+  "col": "#cf3040",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "leather": {
+  "name": "Leather",
+  "examine": "A piece of prepared hide.",
+  "value": 10,
+  "model": "hide",
+  "col": "#a87540",
+  "col2": "#6b4a2b"
+ },
+ "leather_vambraces": {
+  "name": "Leather vambraces",
+  "examine": "It creaks when you bend.",
+  "value": 20,
+  "model": "gloves",
+  "col": "#a87540",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 2,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "leather_coif": {
+  "name": "Leather coif",
+  "examine": "Keeps the rain off, and most arrows.",
+  "value": 20,
+  "model": "coif",
+  "col": "#a87540",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 2,
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 4
+   }
+  }
+ },
+ "leather_body": {
+  "name": "Leather body",
+  "examine": "It creaks when you bend.",
+  "value": 50,
+  "model": "leatherbody",
+  "col": "#a87540",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 6,
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": 8
+   }
+  }
+ },
+ "leather_chaps": {
+  "name": "Leather chaps",
+  "examine": "It creaks when you bend.",
+  "value": 40,
+  "model": "chaps",
+  "col": "#a87540",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 1
+   },
+   "bonus": {
+    "atk_ranged": 4,
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6
+   }
+  }
+ },
+ "wolfhide": {
+  "name": "Tanned wolfhide",
+  "examine": "A piece of prepared hide.",
+  "value": 60,
+  "model": "hide",
+  "col": "#77716b",
+  "col2": "#6b4a2b"
+ },
+ "wolfhide_vambraces": {
+  "name": "Wolfhide vambraces",
+  "examine": "It creaks when you bend.",
+  "value": 120,
+  "model": "gloves",
+  "col": "#77716b",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "atk_ranged": 8,
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": 8
+   }
+  }
+ },
+ "wolfhide_coif": {
+  "name": "Wolfhide coif",
+  "examine": "Keeps the rain off, and most arrows.",
+  "value": 120,
+  "model": "coif",
+  "col": "#77716b",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 20,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_ranged": 8,
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 10
+   }
+  }
+ },
+ "wolfhide_body": {
+  "name": "Wolfhide body",
+  "examine": "It creaks when you bend.",
+  "value": 300,
+  "model": "leatherbody",
+  "col": "#77716b",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 20,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_ranged": 14,
+    "def_melee": 20,
+    "def_ranged": 20,
+    "def_magic": 20
+   }
+  }
+ },
+ "wolfhide_chaps": {
+  "name": "Wolfhide chaps",
+  "examine": "It creaks when you bend.",
+  "value": 240,
+  "model": "chaps",
+  "col": "#77716b",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 20,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_ranged": 10,
+    "def_melee": 14,
+    "def_ranged": 14,
+    "def_magic": 14
+   }
+  }
+ },
+ "drakehide": {
+  "name": "Tanned drakehide",
+  "examine": "A piece of prepared hide.",
+  "value": 260,
+  "model": "hide",
+  "col": "#a03a34",
+  "col2": "#6b4a2b"
+ },
+ "drakehide_vambraces": {
+  "name": "Drakehide vambraces",
+  "examine": "It creaks when you bend.",
+  "value": 520,
+  "model": "gloves",
+  "col": "#a03a34",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "atk_ranged": 11,
+    "def_melee": 11,
+    "def_ranged": 11,
+    "def_magic": 11
+   }
+  }
+ },
+ "drakehide_coif": {
+  "name": "Drakehide coif",
+  "examine": "Keeps the rain off, and most arrows.",
+  "value": 520,
+  "model": "coif",
+  "col": "#a03a34",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 40,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 11,
+    "def_melee": 16,
+    "def_ranged": 16,
+    "def_magic": 16
+   }
+  }
+ },
+ "drakehide_body": {
+  "name": "Drakehide body",
+  "examine": "It creaks when you bend.",
+  "value": 1300,
+  "model": "leatherbody",
+  "col": "#a03a34",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 40,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 24,
+    "def_melee": 33,
+    "def_ranged": 33,
+    "def_magic": 33
+   }
+  }
+ },
+ "drakehide_chaps": {
+  "name": "Drakehide chaps",
+  "examine": "It creaks when you bend.",
+  "value": 1040,
+  "model": "chaps",
+  "col": "#a03a34",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 40,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 16,
+    "def_melee": 24,
+    "def_ranged": 24,
+    "def_magic": 24
+   }
+  }
+ },
+ "cowhide": {
+  "name": "Cowhide",
+  "examine": "I should take this to the tannery.",
+  "value": 6,
+  "model": "hide",
+  "col": "#d8cfc2",
+  "col2": "#6b4a2b"
+ },
+ "wolf_pelt": {
+  "name": "Wolf pelt",
+  "examine": "I should take this to the tannery.",
+  "value": 35,
+  "model": "hide",
+  "col": "#5f5a56",
+  "col2": "#6b4a2b"
+ },
+ "drake_hide_raw": {
+  "name": "Raw drake hide",
+  "examine": "The scaly rough hide of a drake.",
+  "value": 180,
+  "model": "hide",
+  "col": "#7c2420",
+  "col2": "#6b4a2b"
+ },
+ "wool": {
+  "name": "Wool",
+  "examine": "A sheep is colder because of you.",
+  "value": 3,
+  "model": "wool",
+  "col": "#ece8df",
+  "col2": "#6b4a2b"
+ },
+ "ball_of_wool": {
+  "name": "Ball of wool",
+  "examine": "Spun from sheep's wool.",
+  "value": 5,
+  "model": "wool",
+  "col": "#d8cfae",
+  "col2": "#6b4a2b"
+ },
+ "thread": {
+  "name": "Thread",
+  "examine": "Use with a needle to craft hides.",
+  "value": 1,
+  "model": "string",
+  "col": "#eee8d5",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "needle": {
+  "name": "Needle",
+  "examine": "Used with thread to make clothes.",
+  "value": 2,
+  "model": "needle",
+  "col": "#d5d8dc",
+  "col2": "#6b4a2b"
+ },
+ "knife": {
+  "name": "Knife",
+  "examine": "Somebody has kept it sharp.",
+  "value": 6,
+  "model": "knife",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b"
+ },
+ "hammer": {
+  "name": "Hammer",
+  "examine": "Every problem looks smaller with one of these.",
+  "value": 2,
+  "model": "hammer",
+  "col": "#8d8986",
+  "col2": "#6b4a2b"
+ },
+ "tinderbox": {
+  "name": "Tinderbox",
+  "examine": "Flint, steel and patience.",
+  "value": 2,
+  "model": "tinderbox",
+  "col": "#9b6b3a",
+  "col2": "#6b4a2b"
+ },
+ "chisel": {
+  "name": "Chisel",
+  "examine": "Good for detailed crafting.",
+  "value": 2,
+  "model": "chisel",
+  "col": "#b9bec4",
+  "col2": "#6b4a2b"
+ },
+ "net": {
+  "name": "Small fishing net",
+  "examine": "Useful for catching small fish.",
+  "value": 5,
+  "model": "net",
+  "col": "#cbbf98",
+  "col2": "#6b4a2b"
+ },
+ "fishing_rod": {
+  "name": "Fishing rod",
+  "examine": "Useful for catching sardine or herring.",
+  "value": 5,
+  "model": "fishing_rod",
+  "col": "#8a5f35",
+  "col2": "#6b4a2b"
+ },
+ "fly_rod": {
+  "name": "Fly fishing rod",
+  "examine": "Useful for catching salmon or trout.",
+  "value": 5,
+  "model": "fly_rod",
+  "col": "#5f7a3c",
+  "col2": "#6b4a2b"
+ },
+ "lobster_pot": {
+  "name": "Lobster pot",
+  "examine": "Useful for catching lobsters.",
+  "value": 20,
+  "model": "lobster_pot",
+  "col": "#9c7b4a",
+  "col2": "#6b4a2b"
+ },
+ "harpoon": {
+  "name": "Harpoon",
+  "examine": "Useful for catching really big fish.",
+  "value": 25,
+  "model": "harpoon",
+  "col": "#aab0b6",
+  "col2": "#6b4a2b"
+ },
+ "rake": {
+  "name": "Rake",
+  "examine": "Use this to clear weeds.",
+  "value": 6,
+  "model": "rake",
+  "col": "#8d8986",
+  "col2": "#6b4a2b"
+ },
+ "spade": {
+  "name": "Spade",
+  "examine": "A slightly muddy spade.",
+  "value": 3,
+  "model": "spade",
+  "col": "#8d8986",
+  "col2": "#6b4a2b"
+ },
+ "seed_dibber": {
+  "name": "Seed dibber",
+  "examine": "Use this to plant seeds with.",
+  "value": 6,
+  "model": "seed_dibber",
+  "col": "#a8703a",
+  "col2": "#6b4a2b"
+ },
+ "shears": {
+  "name": "Shears",
+  "examine": "For shearing sheep.",
+  "value": 2,
+  "model": "shears",
+  "col": "#b9bec4",
+  "col2": "#6b4a2b"
+ },
+ "fishing_bait": {
+  "name": "Fishing bait",
+  "examine": "For use with a fishing rod.",
+  "value": 3,
+  "model": "seeds",
+  "col": "#a86a5a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "compost": {
+  "name": "Compost",
+  "examine": "Good for plants, helps them grow.",
+  "value": 20,
+  "model": "bucket",
+  "col": "#3b2a1a",
+  "col2": "#6b4a2b"
+ },
+ "weeds": {
+  "name": "Weeds",
+  "examine": "A handful of weeds.",
+  "value": 1,
+  "model": "herb",
+  "col": "#7a8a3a",
+  "col2": "#6b4a2b"
+ },
+ "uncut_sapphire": {
+  "name": "Uncut sapphire",
+  "examine": "An uncut gem.",
+  "value": 125,
+  "model": "uncut",
+  "col": "#2f57d6",
+  "col2": "#6b4a2b"
+ },
+ "sapphire": {
+  "name": "Sapphire",
+  "examine": "This looks valuable.",
+  "value": 250,
+  "model": "gem",
+  "col": "#2f57d6",
+  "col2": "#6b4a2b"
+ },
+ "sapphire_amulet": {
+  "name": "Sapphire amulet",
+  "examine": "It hums with a faint power.",
+  "value": 400,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#2f57d6",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "atk_magic": 10,
+    "def_magic": 6
+   }
+  }
+ },
+ "uncut_emerald": {
+  "name": "Uncut emerald",
+  "examine": "An uncut gem.",
+  "value": 250,
+  "model": "uncut",
+  "col": "#24a34b",
+  "col2": "#6b4a2b"
+ },
+ "emerald": {
+  "name": "Emerald",
+  "examine": "This looks valuable.",
+  "value": 500,
+  "model": "gem",
+  "col": "#24a34b",
+  "col2": "#6b4a2b"
+ },
+ "emerald_amulet": {
+  "name": "Emerald amulet",
+  "examine": "It hums with a faint power.",
+  "value": 800,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#24a34b",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": 7
+   }
+  }
+ },
+ "uncut_ruby": {
+  "name": "Uncut ruby",
+  "examine": "An uncut gem.",
+  "value": 500,
+  "model": "uncut",
+  "col": "#d0233a",
+  "col2": "#6b4a2b"
+ },
+ "ruby": {
+  "name": "Ruby",
+  "examine": "This looks valuable.",
+  "value": 1000,
+  "model": "gem",
+  "col": "#d0233a",
+  "col2": "#6b4a2b"
+ },
+ "ruby_amulet": {
+  "name": "Ruby amulet",
+  "examine": "It hums with a faint power.",
+  "value": 1600,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#d0233a",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "str": 10,
+    "atk_melee": 3
+   }
+  }
+ },
+ "uncut_diamond": {
+  "name": "Uncut diamond",
+  "examine": "An uncut gem.",
+  "value": 1000,
+  "model": "uncut",
+  "col": "#e2f2fb",
+  "col2": "#6b4a2b"
+ },
+ "diamond": {
+  "name": "Diamond",
+  "examine": "This looks valuable.",
+  "value": 2000,
+  "model": "gem",
+  "col": "#e2f2fb",
+  "col2": "#6b4a2b"
+ },
+ "diamond_amulet": {
+  "name": "Diamond amulet",
+  "examine": "It hums with a faint power.",
+  "value": 3200,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#e2f2fb",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "atk_melee": 10,
+    "atk_ranged": 10,
+    "atk_magic": 10,
+    "str": 6,
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6
+   }
+  }
+ },
+ "gold_ring": {
+  "name": "Gold ring",
+  "examine": "A valuable ring.",
+  "value": 350,
+  "model": "ring",
+  "col": "#f2cf3d",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  }
+ },
+ "gold_amulet": {
+  "name": "Gold amulet",
+  "examine": "A plain gold amulet.",
+  "value": 350,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "col2": "#d9b32c",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {}
+  }
+ },
+ "holy_symbol": {
+  "name": "Holy symbol",
+  "examine": "A blessed silver symbol.",
+  "value": 300,
+  "model": "amulet",
+  "col": "#dfe3ea",
+  "col2": "#ffffff",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "prayer": 8,
+    "def_magic": 2
+   }
+  }
+ },
+ "air_rune": {
+  "name": "Air rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 4,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#dfe6ee",
+  "stack": true
+ },
+ "mind_rune": {
+  "name": "Mind rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 4,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#e8892c",
+  "stack": true
+ },
+ "water_rune": {
+  "name": "Water rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 5,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#3465d6",
+  "stack": true
+ },
+ "earth_rune": {
+  "name": "Earth rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 5,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#8a5a2c",
+  "stack": true
+ },
+ "fire_rune": {
+  "name": "Fire rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 5,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#d8321f",
+  "stack": true
+ },
+ "chaos_rune": {
+  "name": "Chaos rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 70,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#e0c02a",
+  "stack": true
+ },
+ "nature_rune": {
+  "name": "Nature rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 120,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#3aa845",
+  "stack": true
+ },
+ "law_rune": {
+  "name": "Law rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 160,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#4aa9e8",
+  "stack": true
+ },
+ "death_rune": {
+  "name": "Death rune",
+  "examine": "It buzzes faintly in your palm.",
+  "value": 190,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#e9e9e9",
+  "stack": true
+ },
+ "staff": {
+  "name": "Staff",
+  "examine": "A stick with ambitions.",
+  "value": 15,
+  "model": "staff",
+  "col": "#7a5230",
+  "col2": "#b7b2a6",
+  "equip": {
+   "slot": "weapon",
+   "req": {},
+   "bonus": {
+    "atk_magic": 4,
+    "atk_melee": 2,
+    "str": 3
+   }
+  },
+  "speed": 5,
+  "magic_staff": true
+ },
+ "staff_air": {
+  "name": "Staff of air",
+  "examine": "Supplies endless air runes.",
+  "value": 1500,
+  "model": "staff",
+  "col": "#7a5230",
+  "col2": "#dfe6ee",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 10
+   },
+   "bonus": {
+    "atk_magic": 10,
+    "atk_melee": 4,
+    "str": 5
+   }
+  },
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "air_rune"
+ },
+ "staff_water": {
+  "name": "Staff of water",
+  "examine": "Supplies endless water runes.",
+  "value": 1500,
+  "model": "staff",
+  "col": "#7a5230",
+  "col2": "#3465d6",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 10
+   },
+   "bonus": {
+    "atk_magic": 10,
+    "atk_melee": 4,
+    "str": 5
+   }
+  },
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "water_rune"
+ },
+ "staff_earth": {
+  "name": "Staff of earth",
+  "examine": "Supplies endless earth runes.",
+  "value": 1500,
+  "model": "staff",
+  "col": "#7a5230",
+  "col2": "#8a5a2c",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 10
+   },
+   "bonus": {
+    "atk_magic": 10,
+    "atk_melee": 4,
+    "str": 5
+   }
+  },
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "earth_rune"
+ },
+ "staff_fire": {
+  "name": "Staff of fire",
+  "examine": "Supplies endless fire runes.",
+  "value": 1500,
+  "model": "staff",
+  "col": "#7a5230",
+  "col2": "#e0402a",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 10
+   },
+   "bonus": {
+    "atk_magic": 10,
+    "atk_melee": 4,
+    "str": 5
+   }
+  },
+  "speed": 5,
+  "magic_staff": true,
+  "infinite": "fire_rune"
+ },
+ "apprentice_hat": {
+  "name": "Apprentice hat",
+  "examine": "The point is the point.",
+  "value": 15,
+  "model": "wizhat",
+  "col": "#3c55a8",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 1
+   },
+   "bonus": {
+    "atk_magic": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "apprentice_robe_top": {
+  "name": "Apprentice robe top",
+  "examine": "The sleeves are full of static.",
+  "value": 60,
+  "model": "robetop",
+  "col": "#3c55a8",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 1
+   },
+   "bonus": {
+    "atk_magic": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "apprentice_robe_bottom": {
+  "name": "Apprentice robe bottom",
+  "examine": "The sleeves are full of static.",
+  "value": 45,
+  "model": "robeskirt",
+  "col": "#3c55a8",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 1
+   },
+   "bonus": {
+    "atk_magic": 4,
+    "def_magic": 4
+   }
+  }
+ },
+ "mystic_hat": {
+  "name": "Mystic hat",
+  "examine": "The point is the point.",
+  "value": 3000,
+  "model": "wizhat",
+  "col": "#5a3a86",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 40,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_magic": 6,
+    "def_magic": 6
+   }
+  }
+ },
+ "mystic_robe_top": {
+  "name": "Mystic robe top",
+  "examine": "The sleeves are full of static.",
+  "value": 12000,
+  "model": "robetop",
+  "col": "#5a3a86",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 40,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_magic": 20,
+    "def_magic": 20
+   }
+  }
+ },
+ "mystic_robe_bottom": {
+  "name": "Mystic robe bottom",
+  "examine": "The sleeves are full of static.",
+  "value": 9000,
+  "model": "robeskirt",
+  "col": "#5a3a86",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 40,
+    "defence": 20
+   },
+   "bonus": {
+    "atk_magic": 15,
+    "def_magic": 15
+   }
+  }
+ },
+ "bones": {
+  "name": "Bones",
+  "examine": "They should be put back in the ground.",
+  "value": 1,
+  "model": "bone",
+  "col": "#e6e0cf",
+  "col2": "#6b4a2b"
+ },
+ "big_bones": {
+  "name": "Big bones",
+  "examine": "Whoever owned these was no dancer.",
+  "value": 60,
+  "model": "bigbone",
+  "col": "#e6e0cf",
+  "col2": "#6b4a2b"
+ },
+ "drake_bones": {
+  "name": "Drake bones",
+  "examine": "Still warm in the middle.",
+  "value": 1200,
+  "model": "bigbone",
+  "col": "#c9a08a",
+  "col2": "#6b4a2b"
+ },
+ "grimy_mossleaf": {
+  "name": "Grimy mossleaf",
+  "examine": "Mostly mud, so far.",
+  "value": 10,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "mossleaf": {
+  "name": "Mossleaf",
+  "examine": "A useful herb.",
+  "value": 14,
+  "model": "herb",
+  "col": "#5f8a3a",
+  "col2": "#6b4a2b"
+ },
+ "mossleaf_seed": {
+  "name": "Mossleaf seed",
+  "examine": "Plant in a herb patch.",
+  "value": 7,
+  "model": "seeds",
+  "col": "#5f8a3a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_bitterwort": {
+  "name": "Grimy bitterwort",
+  "examine": "Mostly mud, so far.",
+  "value": 14,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "bitterwort": {
+  "name": "Bitterwort",
+  "examine": "A useful herb.",
+  "value": 18,
+  "model": "herb",
+  "col": "#7c9a2e",
+  "col2": "#6b4a2b"
+ },
+ "bitterwort_seed": {
+  "name": "Bitterwort seed",
+  "examine": "Plant in a herb patch.",
+  "value": 9,
+  "model": "seeds",
+  "col": "#7c9a2e",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_silverthyme": {
+  "name": "Grimy silverthyme",
+  "examine": "Mostly mud, so far.",
+  "value": 30,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "silverthyme": {
+  "name": "Silverthyme",
+  "examine": "A useful herb.",
+  "value": 34,
+  "model": "herb",
+  "col": "#8fb0a0",
+  "col2": "#6b4a2b"
+ },
+ "silverthyme_seed": {
+  "name": "Silverthyme seed",
+  "examine": "Plant in a herb patch.",
+  "value": 17,
+  "model": "seeds",
+  "col": "#8fb0a0",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_emberroot": {
+  "name": "Grimy emberroot",
+  "examine": "Mostly mud, so far.",
+  "value": 50,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "emberroot": {
+  "name": "Emberroot",
+  "examine": "A useful herb.",
+  "value": 54,
+  "model": "herb",
+  "col": "#b5633a",
+  "col2": "#6b4a2b"
+ },
+ "emberroot_seed": {
+  "name": "Emberroot seed",
+  "examine": "Plant in a herb patch.",
+  "value": 27,
+  "model": "seeds",
+  "col": "#b5633a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_dreamcap": {
+  "name": "Grimy dreamcap",
+  "examine": "Mostly mud, so far.",
+  "value": 90,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "dreamcap": {
+  "name": "Dreamcap",
+  "examine": "A useful herb.",
+  "value": 94,
+  "model": "herb",
+  "col": "#8a6ab0",
+  "col2": "#6b4a2b"
+ },
+ "dreamcap_seed": {
+  "name": "Dreamcap seed",
+  "examine": "Plant in a herb patch.",
+  "value": 47,
+  "model": "seeds",
+  "col": "#8a6ab0",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_frostbloom": {
+  "name": "Grimy frostbloom",
+  "examine": "Mostly mud, so far.",
+  "value": 160,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "frostbloom": {
+  "name": "Frostbloom",
+  "examine": "A useful herb.",
+  "value": 164,
+  "model": "herb",
+  "col": "#7ab8d8",
+  "col2": "#6b4a2b"
+ },
+ "frostbloom_seed": {
+  "name": "Frostbloom seed",
+  "examine": "Plant in a herb patch.",
+  "value": 82,
+  "model": "seeds",
+  "col": "#7ab8d8",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "potato_seed": {
+  "name": "Potato seed",
+  "examine": "Plant in an allotment patch.",
+  "value": 1,
+  "model": "seeds",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "onion_seed": {
+  "name": "Onion seed",
+  "examine": "Plant in an allotment patch.",
+  "value": 2,
+  "model": "seeds",
+  "col": "#3a3230",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "cabbage_seed": {
+  "name": "Cabbage seed",
+  "examine": "Plant in an allotment patch.",
+  "value": 3,
+  "model": "seeds",
+  "col": "#5f8a3a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "strawberry_seed": {
+  "name": "Strawberry seed",
+  "examine": "Plant in an allotment patch.",
+  "value": 15,
+  "model": "seeds",
+  "col": "#cf6070",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "vial": {
+  "name": "Vial",
+  "examine": "An empty glass vial.",
+  "value": 2,
+  "model": "vial",
+  "col": "#cfe3ea",
+  "col2": "#6b4a2b"
+ },
+ "vial_water": {
+  "name": "Vial of water",
+  "examine": "A glass vial containing water.",
+  "value": 3,
+  "model": "potion3",
+  "col": "#7fb4e0",
+  "col2": "#6b4a2b"
+ },
+ "spider_fang": {
+  "name": "Spider fang",
+  "examine": "An ingredient for potions.",
+  "value": 5,
+  "model": "fang",
+  "col": "#d9d4c0",
+  "col2": "#6b4a2b"
+ },
+ "goblin_tooth": {
+  "name": "Goblin tooth",
+  "examine": "An ingredient for potions.",
+  "value": 8,
+  "model": "fang",
+  "col": "#d9c98a",
+  "col2": "#6b4a2b"
+ },
+ "wolf_claw": {
+  "name": "Wolf claw",
+  "examine": "An ingredient for potions.",
+  "value": 20,
+  "model": "fang",
+  "col": "#4a4540",
+  "col2": "#6b4a2b"
+ },
+ "cave_mushroom": {
+  "name": "Cave mushroom",
+  "examine": "An ingredient for potions.",
+  "value": 30,
+  "model": "mushroom",
+  "col": "#9a7ac0",
+  "col2": "#6b4a2b"
+ },
+ "grave_dust": {
+  "name": "Grave dust",
+  "examine": "An ingredient for potions.",
+  "value": 60,
+  "model": "seeds",
+  "col": "#a8a89a",
+  "col2": "#6b4a2b"
+ },
+ "drake_scale": {
+  "name": "Drake scale",
+  "examine": "An ingredient for potions.",
+  "value": 150,
+  "model": "fang",
+  "col": "#b0403a",
+  "col2": "#6b4a2b"
+ },
+ "attack_unf": {
+  "name": "Attack potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 13,
+  "model": "potion3",
+  "col": "#38b8c8",
+  "col2": "#6b4a2b"
+ },
+ "attack_potion_3": {
+  "name": "Attack potion(3)",
+  "examine": "3 doses of attack potion.",
+  "value": 40,
+  "model": "potion3",
+  "col": "#38b8c8",
+  "col2": "#6b4a2b",
+  "potion": "attack",
+  "dose": 3
+ },
+ "attack_potion_2": {
+  "name": "Attack potion(2)",
+  "examine": "2 doses of attack potion.",
+  "value": 26,
+  "model": "potion2",
+  "col": "#38b8c8",
+  "col2": "#6b4a2b",
+  "potion": "attack",
+  "dose": 2
+ },
+ "attack_potion_1": {
+  "name": "Attack potion(1)",
+  "examine": "1 dose of attack potion.",
+  "value": 13,
+  "model": "potion1",
+  "col": "#38b8c8",
+  "col2": "#6b4a2b",
+  "potion": "attack",
+  "dose": 1
+ },
+ "strength_unf": {
+  "name": "Strength potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 20,
+  "model": "potion3",
+  "col": "#d8c23a",
+  "col2": "#6b4a2b"
+ },
+ "strength_potion_3": {
+  "name": "Strength potion(3)",
+  "examine": "3 doses of strength potion.",
+  "value": 60,
+  "model": "potion3",
+  "col": "#d8c23a",
+  "col2": "#6b4a2b",
+  "potion": "strength",
+  "dose": 3
+ },
+ "strength_potion_2": {
+  "name": "Strength potion(2)",
+  "examine": "2 doses of strength potion.",
+  "value": 40,
+  "model": "potion2",
+  "col": "#d8c23a",
+  "col2": "#6b4a2b",
+  "potion": "strength",
+  "dose": 2
+ },
+ "strength_potion_1": {
+  "name": "Strength potion(1)",
+  "examine": "1 dose of strength potion.",
+  "value": 20,
+  "model": "potion1",
+  "col": "#d8c23a",
+  "col2": "#6b4a2b",
+  "potion": "strength",
+  "dose": 1
+ },
+ "defence_potion_3": {
+  "name": "Defence potion(3)",
+  "examine": "3 doses of defence potion.",
+  "value": 90,
+  "model": "potion3",
+  "col": "#48a84a",
+  "col2": "#6b4a2b",
+  "potion": "defence",
+  "dose": 3
+ },
+ "defence_potion_2": {
+  "name": "Defence potion(2)",
+  "examine": "2 doses of defence potion.",
+  "value": 60,
+  "model": "potion2",
+  "col": "#48a84a",
+  "col2": "#6b4a2b",
+  "potion": "defence",
+  "dose": 2
+ },
+ "defence_potion_1": {
+  "name": "Defence potion(1)",
+  "examine": "1 dose of defence potion.",
+  "value": 30,
+  "model": "potion1",
+  "col": "#48a84a",
+  "col2": "#6b4a2b",
+  "potion": "defence",
+  "dose": 1
+ },
+ "energy_unf": {
+  "name": "Energy potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 30,
+  "model": "potion3",
+  "col": "#c86ab8",
+  "col2": "#6b4a2b"
+ },
+ "energy_potion_3": {
+  "name": "Energy potion(3)",
+  "examine": "3 doses of energy potion.",
+  "value": 90,
+  "model": "potion3",
+  "col": "#c86ab8",
+  "col2": "#6b4a2b",
+  "potion": "energy",
+  "dose": 3
+ },
+ "energy_potion_2": {
+  "name": "Energy potion(2)",
+  "examine": "2 doses of energy potion.",
+  "value": 60,
+  "model": "potion2",
+  "col": "#c86ab8",
+  "col2": "#6b4a2b",
+  "potion": "energy",
+  "dose": 2
+ },
+ "energy_potion_1": {
+  "name": "Energy potion(1)",
+  "examine": "1 dose of energy potion.",
+  "value": 30,
+  "model": "potion1",
+  "col": "#c86ab8",
+  "col2": "#6b4a2b",
+  "potion": "energy",
+  "dose": 1
+ },
+ "prayer_potion_3": {
+  "name": "Prayer potion(3)",
+  "examine": "3 doses of prayer potion.",
+  "value": 250,
+  "model": "potion3",
+  "col": "#3ac8a0",
+  "col2": "#6b4a2b",
+  "potion": "prayer",
+  "dose": 3
+ },
+ "prayer_potion_2": {
+  "name": "Prayer potion(2)",
+  "examine": "2 doses of prayer potion.",
+  "value": 166,
+  "model": "potion2",
+  "col": "#3ac8a0",
+  "col2": "#6b4a2b",
+  "potion": "prayer",
+  "dose": 2
+ },
+ "prayer_potion_1": {
+  "name": "Prayer potion(1)",
+  "examine": "1 dose of prayer potion.",
+  "value": 83,
+  "model": "potion1",
+  "col": "#3ac8a0",
+  "col2": "#6b4a2b",
+  "potion": "prayer",
+  "dose": 1
+ },
+ "hunting_unf": {
+  "name": "Hunting potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 36,
+  "model": "potion3",
+  "col": "#b8783a",
+  "col2": "#6b4a2b"
+ },
+ "hunting_potion_3": {
+  "name": "Hunting potion(3)",
+  "examine": "3 doses of hunting potion.",
+  "value": 110,
+  "model": "potion3",
+  "col": "#b8783a",
+  "col2": "#6b4a2b",
+  "potion": "hunting",
+  "dose": 3
+ },
+ "hunting_potion_2": {
+  "name": "Hunting potion(2)",
+  "examine": "2 doses of hunting potion.",
+  "value": 73,
+  "model": "potion2",
+  "col": "#b8783a",
+  "col2": "#6b4a2b",
+  "potion": "hunting",
+  "dose": 2
+ },
+ "hunting_potion_1": {
+  "name": "Hunting potion(1)",
+  "examine": "1 dose of hunting potion.",
+  "value": 36,
+  "model": "potion1",
+  "col": "#b8783a",
+  "col2": "#6b4a2b",
+  "potion": "hunting",
+  "dose": 1
+ },
+ "seafaring_potion_3": {
+  "name": "Seafaring potion(3)",
+  "examine": "3 doses of seafaring potion.",
+  "value": 220,
+  "model": "potion3",
+  "col": "#3a78c8",
+  "col2": "#6b4a2b",
+  "potion": "seafaring",
+  "dose": 3
+ },
+ "seafaring_potion_2": {
+  "name": "Seafaring potion(2)",
+  "examine": "2 doses of seafaring potion.",
+  "value": 146,
+  "model": "potion2",
+  "col": "#3a78c8",
+  "col2": "#6b4a2b",
+  "potion": "seafaring",
+  "dose": 2
+ },
+ "seafaring_potion_1": {
+  "name": "Seafaring potion(1)",
+  "examine": "1 dose of seafaring potion.",
+  "value": 73,
+  "model": "potion1",
+  "col": "#3a78c8",
+  "col2": "#6b4a2b",
+  "potion": "seafaring",
+  "dose": 1
+ },
+ "ranging_unf": {
+  "name": "Ranging potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 100,
+  "model": "potion3",
+  "col": "#58a0e8",
+  "col2": "#6b4a2b"
+ },
+ "ranging_potion_3": {
+  "name": "Ranging potion(3)",
+  "examine": "3 doses of ranging potion.",
+  "value": 300,
+  "model": "potion3",
+  "col": "#58a0e8",
+  "col2": "#6b4a2b",
+  "potion": "ranging",
+  "dose": 3
+ },
+ "ranging_potion_2": {
+  "name": "Ranging potion(2)",
+  "examine": "2 doses of ranging potion.",
+  "value": 200,
+  "model": "potion2",
+  "col": "#58a0e8",
+  "col2": "#6b4a2b",
+  "potion": "ranging",
+  "dose": 2
+ },
+ "ranging_potion_1": {
+  "name": "Ranging potion(1)",
+  "examine": "1 dose of ranging potion.",
+  "value": 100,
+  "model": "potion1",
+  "col": "#58a0e8",
+  "col2": "#6b4a2b",
+  "potion": "ranging",
+  "dose": 1
+ },
+ "magic_unf": {
+  "name": "Magic potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 106,
+  "model": "potion3",
+  "col": "#e8b0a0",
+  "col2": "#6b4a2b"
+ },
+ "magic_potion_3": {
+  "name": "Magic potion(3)",
+  "examine": "3 doses of magic potion.",
+  "value": 320,
+  "model": "potion3",
+  "col": "#e8b0a0",
+  "col2": "#6b4a2b",
+  "potion": "magic",
+  "dose": 3
+ },
+ "magic_potion_2": {
+  "name": "Magic potion(2)",
+  "examine": "2 doses of magic potion.",
+  "value": 213,
+  "model": "potion2",
+  "col": "#e8b0a0",
+  "col2": "#6b4a2b",
+  "potion": "magic",
+  "dose": 2
+ },
+ "magic_potion_1": {
+  "name": "Magic potion(1)",
+  "examine": "1 dose of magic potion.",
+  "value": 106,
+  "model": "potion1",
+  "col": "#e8b0a0",
+  "col2": "#6b4a2b",
+  "potion": "magic",
+  "dose": 1
+ },
+ "coins": {
+  "name": "Coins",
+  "examine": "They go further than you think, then they are gone.",
+  "value": 1,
+  "model": "coins",
+  "col": "#f2cf3d",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "leather_boots": {
+  "name": "Leather boots",
+  "examine": "Comfortable leather boots.",
+  "value": 12,
+  "model": "boots",
+  "col": "#6b4526",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "feet",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_ranged": 1
+   }
+  }
+ },
+ "red_cape": {
+  "name": "Red cape",
+  "examine": "A bright red cape.",
+  "value": 20,
+  "model": "cape",
+  "col": "#b52a2a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_ranged": 1
+   }
+  }
+ },
+ "champion_cape": {
+  "name": "Champion's cape",
+  "examine": "Worn by the hero of Hearthmoor.",
+  "value": 5000,
+  "model": "cape",
+  "col": "#5a2a8a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6,
+    "str": 2,
+    "prayer": 2
+   }
+  },
+  "untradeable": true
+ },
+ "silk": {
+  "name": "Silk",
+  "examine": "It's a sheet of silk.",
+  "value": 30,
+  "model": "hide",
+  "col": "#c84aa8",
+  "col2": "#6b4a2b"
+ },
+ "stolen_ledger": {
+  "name": "Stolen ledger",
+  "examine": "The merchant's accounts, a little chewed.",
+  "value": 0,
+  "model": "book",
+  "col": "#7a2a2a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "crypt_key": {
+  "name": "Crypt key",
+  "examine": "A cold iron key. It opens the Hollow Crypt.",
+  "value": 0,
+  "model": "key",
+  "col": "#7a7f86",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "hollow_crown": {
+  "name": "Hollow crown",
+  "examine": "The crown of the Hollow King.",
+  "value": 0,
+  "model": "crown",
+  "col": "#b8a24a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "kingsblade": {
+  "name": "Kingsblade",
+  "examine": "The Hollow King's blade, its curse lifted.",
+  "value": 120000,
+  "model": "sword",
+  "col": "#7fe0d8",
+  "col2": "#3a2a4a",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 50
+   },
+   "bonus": {
+    "atk_melee": 60,
+    "str": 58
+   }
+  },
+  "speed": 4,
+  "untradeable": true
+ },
+ "normal_plank": {
+  "name": "Plank",
+  "examine": "Sawn and ready for building.",
+  "value": 10,
+  "model": "plank",
+  "col": "#b98d58",
+  "col2": "#6b4a2b"
+ },
+ "oak_plank": {
+  "name": "Oak plank",
+  "examine": "Sawn and ready for building.",
+  "value": 30,
+  "model": "plank",
+  "col": "#c99a5a",
+  "col2": "#6b4a2b"
+ },
+ "willow_plank": {
+  "name": "Willow plank",
+  "examine": "Sawn and ready for building.",
+  "value": 60,
+  "model": "plank",
+  "col": "#a9a266",
+  "col2": "#6b4a2b"
+ },
+ "maple_plank": {
+  "name": "Maple plank",
+  "examine": "Sawn and ready for building.",
+  "value": 120,
+  "model": "plank",
+  "col": "#c4703f",
+  "col2": "#6b4a2b"
+ },
+ "yew_plank": {
+  "name": "Yew plank",
+  "examine": "Sawn and ready for building.",
+  "value": 300,
+  "model": "plank",
+  "col": "#8f4f33",
+  "col2": "#6b4a2b"
+ },
+ "elder_plank": {
+  "name": "Elder plank",
+  "examine": "Sawn and ready for building.",
+  "value": 800,
+  "model": "plank",
+  "col": "#6f93ab",
+  "col2": "#6b4a2b"
+ },
+ "nails": {
+  "name": "Nails",
+  "examine": "Good for holding planks together.",
+  "value": 2,
+  "model": "nails",
+  "col": "#b9bec4",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "saw": {
+  "name": "Saw",
+  "examine": "Good for cutting wood.",
+  "value": 10,
+  "model": "saw",
+  "col": "#c3c8cc",
+  "col2": "#6b4a2b"
+ },
+ "cloth": {
+  "name": "Bolt of cloth",
+  "examine": "Enough for a cushion, a curtain or a sail.",
+  "value": 40,
+  "model": "cloth",
+  "col": "#c9b98a",
+  "col2": "#6b4a2b"
+ },
+ "stone_brick": {
+  "name": "Stone brick",
+  "examine": "A well-cut block of stone.",
+  "value": 20,
+  "model": "bar",
+  "col": "#a5a199",
+  "col2": "#6b4a2b"
+ },
+ "bird_snare": {
+  "name": "Bird snare",
+  "examine": "Lay this on the ground to catch birds.",
+  "value": 8,
+  "model": "snare",
+  "col": "#cbbf98",
+  "col2": "#6b4a2b"
+ },
+ "box_trap": {
+  "name": "Box trap",
+  "examine": "Lay this on the ground to catch small animals.",
+  "value": 40,
+  "model": "boxtrap",
+  "col": "#8a6038",
+  "col2": "#6b4a2b"
+ },
+ "butterfly_net": {
+  "name": "Butterfly net",
+  "examine": "Good for catching butterflies.",
+  "value": 24,
+  "model": "bfnet",
+  "col": "#efe8d0",
+  "col2": "#6b4a2b"
+ },
+ "butterfly_jar": {
+  "name": "Butterfly jar",
+  "examine": "It has little holes in the lid.",
+  "value": 2,
+  "model": "jar",
+  "col": "#cfe3ea",
+  "col2": "#cfe3ea",
+  "stack": true
+ },
+ "rope": {
+  "name": "Rope",
+  "examine": "A coil of rope.",
+  "value": 18,
+  "model": "rope",
+  "col": "#c8b484",
+  "col2": "#6b4a2b"
+ },
+ "ember_wing": {
+  "name": "Emberwing (jar)",
+  "examine": "Release it to lift your Attack and Strength.",
+  "value": 40,
+  "model": "jar",
+  "col": "#cfe3ea",
+  "col2": "#e0602a"
+ },
+ "azure_wing": {
+  "name": "Azurewing (jar)",
+  "examine": "Release it to lift your Defence.",
+  "value": 80,
+  "model": "jar",
+  "col": "#cfe3ea",
+  "col2": "#3a7ae0"
+ },
+ "frost_wing": {
+  "name": "Frostwing (jar)",
+  "examine": "Release it to lift your Magic.",
+  "value": 140,
+  "model": "jar",
+  "col": "#cfe3ea",
+  "col2": "#d8f0fa"
+ },
+ "dusk_wing": {
+  "name": "Duskwing (jar)",
+  "examine": "Release it to heal your wounds.",
+  "value": 220,
+  "model": "jar",
+  "col": "#cfe3ea",
+  "col2": "#5a3a7a"
+ },
+ "stoat_fur": {
+  "name": "Stoat fur",
+  "examine": "A small, soft fur.",
+  "value": 25,
+  "model": "hide",
+  "col": "#a8703f",
+  "col2": "#6b4a2b"
+ },
+ "badger_fur": {
+  "name": "Badger fur",
+  "examine": "Thick, striped fur.",
+  "value": 70,
+  "model": "hide",
+  "col": "#6f6f74",
+  "col2": "#6b4a2b"
+ },
+ "lynx_fur": {
+  "name": "Lynx fur",
+  "examine": "A fine spotted winter coat.",
+  "value": 160,
+  "model": "hide",
+  "col": "#d8d2c4",
+  "col2": "#6b4a2b"
+ },
+ "trapper_cap": {
+  "name": "Trapper's cap",
+  "examine": "Animals pay you less attention in this.",
+  "value": 80,
+  "model": "coif",
+  "col": "#a8703f",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "hunter": 22
+   },
+   "bonus": {
+    "trap": 4,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "trapper_coat": {
+  "name": "Trapper's coat",
+  "examine": "Animals pay you less attention in this.",
+  "value": 260,
+  "model": "leatherbody",
+  "col": "#6f6f74",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "hunter": 36
+   },
+   "bonus": {
+    "trap": 5,
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": 5
+   }
+  }
+ },
+ "trapper_trousers": {
+  "name": "Trapper's trousers",
+  "examine": "Animals pay you less attention in these.",
+  "value": 190,
+  "model": "chaps",
+  "col": "#6f6f74",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "hunter": 33
+   },
+   "bonus": {
+    "trap": 4,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 3
+   }
+  }
+ },
+ "lynx_cloak": {
+  "name": "Lynx cloak",
+  "examine": "You are nearly invisible in the snow.",
+  "value": 560,
+  "model": "cape",
+  "col": "#d8d2c4",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "hunter": 51
+   },
+   "bonus": {
+    "trap": 6,
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  }
+ },
+ "marsh_newt": {
+  "name": "Marsh newt",
+  "examine": "Slippery, and useful in potions.",
+  "value": 45,
+  "model": "newt",
+  "col": "#5f8a4a",
+  "col2": "#6b4a2b"
+ },
+ "ember_newt": {
+  "name": "Ember newt",
+  "examine": "Warm to the touch.",
+  "value": 160,
+  "model": "newt",
+  "col": "#e05a24",
+  "col2": "#6b4a2b"
+ },
+ "ferret": {
+  "name": "Ferret",
+  "examine": "Bitey, but worth a few coins.",
+  "value": 90,
+  "model": "critter",
+  "col": "#b08a5a",
+  "col2": "#6b4a2b"
+ },
+ "grey_hopper": {
+  "name": "Grey hopper",
+  "examine": "It goes off with a bang if you throw it.",
+  "value": 130,
+  "model": "hopper",
+  "col": "#9a9a9c",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 45
+   },
+   "bonus": {
+    "atk_ranged": 30,
+    "rstr": 28
+   }
+  },
+  "speed": 4,
+  "range": 7,
+  "thrown": true
+ },
+ "red_hopper": {
+  "name": "Red hopper",
+  "examine": "It goes off with a very big bang if you throw it.",
+  "value": 280,
+  "model": "hopper",
+  "col": "#c8402a",
+  "col2": "#6b4a2b",
+  "stack": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 55
+   },
+   "bonus": {
+    "atk_ranged": 48,
+    "rstr": 42
+   }
+  },
+  "speed": 4,
+  "range": 8,
+  "thrown": true
+ },
+ "small_salvage": {
+  "name": "Small salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 30,
+  "model": "salvage",
+  "col": "#8a6a45",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "merchant_salvage": {
+  "name": "Merchant salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 90,
+  "model": "salvage",
+  "col": "#9a5a30",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "frozen_salvage": {
+  "name": "Frozen salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 220,
+  "model": "salvage",
+  "col": "#8fc0d8",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "royal_salvage": {
+  "name": "Royal salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 480,
+  "model": "salvage",
+  "col": "#c9a23a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "coconut": {
+  "name": "Coconut",
+  "examine": "It takes a knock on a rock to open.",
+  "value": 18,
+  "model": "coconut",
+  "col": "#6a4526",
+  "col2": "#6b4a2b",
+  "heal": 7
+ },
+ "navigator_cape": {
+  "name": "Navigator's cape",
+  "examine": "Worn by those who have charted every sea.",
+  "value": 5000,
+  "model": "cape",
+  "col": "#1f5a8a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6,
+    "rstr": 2,
+    "prayer": 2
+   }
+  },
+  "untradeable": true
+ }
+}

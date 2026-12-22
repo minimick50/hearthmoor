@@ -1,0 +1,72 @@
+class_name Scene
+extends RefCounted
+## Short scenes for quests: the camera moves, people walk and speak, and the player only watches.
+## Always call begin() first and finish() at the end. In tests there is no waiting.
+
+static var playing := false
+
+static func _quick() -> bool: return DisplayServer.get_name() == "headless" or Game.hud.auto_talk.is_valid()
+static func _frame() -> void: await Game.hud.get_tree().process_frame
+
+static func begin() -> void:
+	playing = true
+	Game.player.stop()
+	Game.hud.scene_mode(true)
+
+static func finish() -> void:
+	Game.hud.main.scene_view = {}
+	Game.hud.scene_mode(false)
+	playing = false
+
+static func wait(secs: float) -> void:
+	if _quick(): await _frame(); return
+	await Game.hud.get_tree().create_timer(secs).timeout
+
+static func fade_out(secs := 0.5) -> void:
+	if _quick(): await _frame(); return
+	var tw := Game.hud.create_tween()
+	tw.tween_property(Game.hud.fader, "color:a", 1.0, secs)
+	await tw.finished
+
+static func fade_in(secs := 0.7) -> void:
+	if _quick(): Game.hud.fader.color.a = 0.0; await _frame(); return
+	var tw := Game.hud.create_tween()
+	tw.tween_property(Game.hud.fader, "color:a", 0.0, secs)
+	await tw.finished
+
+## Moves the camera to look at a map tile. yaw 0 looks north, pitch is how high the camera is, zoom how far away.
+static func look(t: Vector2i, yaw := 0.0, pitch := 40.0, zoom := 11.0, secs := 1.5) -> void:
+	var m: Node3D = Game.hud.main
+	var to := {"at": Game.world.map.world_pos(t.x + 0.5, t.y + 0.5) + Vector3(0, 1, 0), "yaw": yaw, "pitch": pitch, "zoom": zoom}
+	var from: Dictionary = m.scene_view if not m.scene_view.is_empty() else {"at": m.focus, "yaw": m.yaw, "pitch": m.pitch, "zoom": m.zoom}
+	if _quick() or secs <= 0.0: m.scene_view = to; await _frame(); return
+	var tw := Game.hud.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_method(func(k: float) -> void: m.scene_view = {"at": from.at.lerp(to.at, k), "yaw": lerpf(from.yaw, to.yaw, k), "pitch": lerpf(from.pitch, to.pitch, k), "zoom": lerpf(from.zoom, to.zoom, k)}, 0.0, 1.0, secs)
+	await tw.finished
+
+## Somebody who is only here for the scene, or until gone() is called.
+static func actor(id: String, t: Vector2i) -> Npc:
+	var n := Game.world._add_npc(id, t, 0)
+	n.temp = true
+	n.scripted = true
+	Game.world._wake()
+	return n
+
+static func gone(n: Npc) -> void: if is_instance_valid(n): Game.world.remove_npc(n)
+
+## Walks somebody to a tile and waits until they are there.
+static func walk(n: Mover, to: Vector2i, run := false) -> void:
+	if _quick(): n.place(to); await _frame(); return
+	var way := Game.world.find_path(n.tile, to)
+	while not way.is_empty():
+		var step: Array[Vector2i] = [way.pop_front()]
+		if run and not way.is_empty(): step.append(way.pop_front())
+		n.travel(step)
+		await Game.hud.get_tree().create_timer(DB.TICK).timeout
+
+## Words over somebody's head.
+static func say(n: Mover, text: String, secs := 2.6) -> void:
+	n.say(text, secs)
+	await wait(secs)
+
+static func face(n: Mover, to: Entity) -> void: n.face_target = to

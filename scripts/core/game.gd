@@ -1,0 +1,453 @@
+extends Node
+## The player's saved state (skills, items, quests) and the rules for changing it.
+
+signal inv_changed
+signal equip_changed
+signal bank_changed
+signal stats_changed
+signal quests_changed
+signal message(text: String, color: Color)
+signal xp_gained(skill: String, amount: float)
+signal leveled(skill: String, level: int)
+signal prayers_changed
+signal offers_changed
+
+const SAVE_PATH := "user://hearthmoor_save.json"
+const INV_SIZE := 28
+
+var world: World
+var hud: Hud
+var player: Player
+
+var player_name := "Adventurer"
+var look := {"skin": "#d9a679", "hair": "#5a3a1f", "shirt": "#3f6a8a", "legs": "#5a4a36", "feet": "#4a3520", "style": "hair"}
+var xp: Dictionary = {}
+var boosts: Dictionary = {}
+var hp := 10
+var prayer_points := 1.0
+var energy := 100.0
+var running := true
+var inv: Array = []
+var equip: Dictionary = {}
+var bank: Array = []
+var quests: Dictionary = {}
+var tasks: Dictionary = {}
+var slayer := {"npc": "", "left": 0, "points": 0, "streak": 0}
+var patches: Dictionary = {}
+## The player's house: rooms bought, furniture built and when things were last used.
+var house: Dictionary = {}
+## The player's boat: parts, port, cargo, charted spots and medals.
+var boat: Dictionary = {}
+## Hunter traps left out, so they can be returned after a restart.
+var traps: Array = []
+var aboard := false
+## Anything a content pack wants to remember. Saved with the game.
+var flags: Dictionary = {}
+## Progress on area tasks: a count, or -1 when done. Reward claims are kept here too.
+var goals: Dictionary = {}
+## Everything the player has ever done, for the records: {kind: {what: how many}}.
+var record: Dictionary = {}
+var offers: Array = []
+## What was bought on the Exchange lately, for its limits: {item: [how many, when the first was bought]}.
+var bought: Dictionary = {}
+var combat_style := 0
+var autocast := ""
+var auto_retaliate := true
+var active_prayers: Dictionary = {}
+var kills: Dictionary = {}
+var lap_step := 0
+var laps := 0
+var ticks := 0
+var clock := 0.0
+var shop_stock: Dictionary = {}
+var saved_tile := Vector2i(63, 65)
+## Items from a death that were still on the ground when the game was saved: [id, amount, x, z, ticks left].
+var remains: Array = []
+var rng := RandomNumberGenerator.new()
+
+func _ready() -> void:
+	rng.randomize()
+	new_game()
+
+func new_game() -> void:
+	xp.clear(); boosts.clear(); bank.clear(); quests.clear(); tasks.clear(); patches.clear(); active_prayers.clear(); kills.clear(); shop_stock.clear()
+	for s: String in DB.SKILLS:
+		xp[s] = 0.0
+		boosts[s] = 0
+	xp["hitpoints"] = float(DB.xp_for(10))
+	hp = 10
+	prayer_points = 1.0
+	energy = 100.0
+	running = true
+	inv = []
+	inv.resize(INV_SIZE)
+	equip = {}
+	offers = [null, null, null, null]
+	bought = {}
+	house = House.fresh()
+	boat = Sailing.fresh()
+	traps = []
+	aboard = false
+	flags = {}
+	goals = {}
+	record = {}
+	slayer = {"npc": "", "left": 0, "points": 0, "streak": 0}
+	for q: String in DB.QUESTS: quests[q] = 0
+	combat_style = 0
+	autocast = ""
+	auto_retaliate = true
+	lap_step = 0
+	laps = 0
+	clock = 0.0
+	saved_tile = Vector2i(63, 65)
+	remains = []
+	for it: Array in [["bronze_axe", 1], ["tinderbox", 1], ["net", 1], ["bronze_pickaxe", 1], ["hammer", 1], ["knife", 1], ["bread", 3], ["normal_shortbow", 1], ["bronze_arrow", 50], ["air_rune", 40], ["mind_rune", 30], ["coins", 50]]:
+		add_item(it[0], it[1])
+	equip["weapon"] = {"id": "bronze_sword", "qty": 1}
+	equip["shield"] = {"id": "bronze_shield", "qty": 1}
+
+# ---------------------------------------------------------------- messages
+func say(text: String, color := Color.BLACK) -> void: message.emit(text, color)
+
+# ---------------------------------------------------------------- skills
+func lvl(skill: String) -> int: return DB.level_for(xp[skill])
+
+func cur(skill: String) -> int:
+	if skill == "hitpoints": return hp
+	if skill == "prayer": return ceili(prayer_points)
+	return maxi(0, lvl(skill) + int(boosts[skill]))
+
+func max_hp() -> int: return lvl("hitpoints")
+
+func add_xp(skill: String, amount: float) -> void:
+	if amount <= 0.0: return
+	var before := lvl(skill)
+	xp[skill] = minf(200000000.0, xp[skill] + amount)
+	var after := lvl(skill)
+	xp_gained.emit(skill, amount)
+	if after > before:
+		if skill == "hitpoints": hp += after - before
+		if skill == "prayer": prayer_points += after - before
+		say("%s is now level %d." % [skill.capitalize(), after], Color("#000080"))
+		leveled.emit(skill, after)
+		note("level", skill, after - before)
+	stats_changed.emit()
+
+func total_level() -> int:
+	var t := 0
+	for s: String in DB.SKILLS: t += lvl(s)
+	return t
+
+func combat_level() -> int:
+	var base := 0.25 * (lvl("defence") + lvl("hitpoints") + floorf(lvl("prayer") / 2.0))
+	var melee := 0.325 * (lvl("attack") + lvl("strength"))
+	var rng_l := 0.325 * floorf(lvl("ranged") * 1.5)
+	var mag := 0.325 * floorf(lvl("magic") * 1.5)
+	return int(floorf(base + maxf(melee, maxf(rng_l, mag))))
+
+func boost(skill: String, amount: int) -> void:
+	boosts[skill] = maxi(int(boosts[skill]), amount) if amount > 0 else int(boosts[skill]) + amount
+	stats_changed.emit()
+
+func heal(n: int) -> void:
+	hp = mini(maxi(hp, max_hp()), hp + n)
+	stats_changed.emit()
+
+func restore_prayer(n: float) -> void:
+	prayer_points = minf(lvl("prayer"), prayer_points + n)
+	stats_changed.emit()
+
+func bonus(id: String) -> int:
+	var t := 0
+	for s: String in equip: t += int(DB.items[equip[s].id].equip.bonus.get(id, 0))
+	return t
+
+func quest_points() -> int:
+	var t := 0
+	for q: String in quests: if quests[q] >= 100: t += int(DB.QUESTS[q].points)
+	return t
+
+# ---------------------------------------------------------------- inventory
+func count(id: String) -> int:
+	var t := 0
+	for s in inv: if s != null and s.id == id: t += int(s.qty)
+	return t
+
+func has(id: String, n := 1) -> bool: return count(id) >= n
+func has_tool(id: String) -> bool: return count(id) > 0 or (equip.has("weapon") and equip.weapon.id == id)
+
+func free_slots() -> int:
+	var t := 0
+	for s in inv: if s == null: t += 1
+	return t
+
+func can_hold(id: String, n := 1) -> bool:
+	if DB.stackable(id): return count(id) > 0 or free_slots() > 0
+	return free_slots() >= n
+
+## Adds items and returns how many did not fit.
+func add_item(id: String, n := 1) -> int:
+	if n <= 0: return 0
+	if DB.stackable(id):
+		for s in inv:
+			if s != null and s.id == id:
+				s.qty = int(s.qty) + n
+				inv_changed.emit()
+				return 0
+		var f := inv.find(null)
+		if f < 0: return n
+		inv[f] = {"id": id, "qty": n}
+		inv_changed.emit()
+		return 0
+	while n > 0:
+		var f := inv.find(null)
+		if f < 0: break
+		inv[f] = {"id": id, "qty": 1}
+		n -= 1
+	inv_changed.emit()
+	return n
+
+## Adds items. Anything that does not fit goes to the bank, so nothing the player has earned is ever lost.
+func give(id: String, n := 1) -> void:
+	var left := add_item(id, n)
+	if left <= 0: return
+	bank_add(id, left)
+	say("Your bag is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower()], Color("#7f0000"))
+
+## True if the player has one anywhere: in the bag, worn or in the bank.
+func owns(id: String) -> bool:
+	for s: String in equip: if equip[s].id == id: return true
+	return has(id) or bank_index(id) >= 0
+
+func remove_item(id: String, n := 1) -> bool:
+	if count(id) < n: return false
+	for i in range(INV_SIZE):
+		if n <= 0: break
+		if inv[i] != null and inv[i].id == id:
+			var k := mini(n, int(inv[i].qty))
+			inv[i].qty = int(inv[i].qty) - k
+			n -= k
+			if inv[i].qty <= 0: inv[i] = null
+	inv_changed.emit()
+	return true
+
+func remove_at(slot: int, n := 1) -> void:
+	if inv[slot] == null: return
+	inv[slot].qty = int(inv[slot].qty) - n
+	if inv[slot].qty <= 0: inv[slot] = null
+	inv_changed.emit()
+
+func best_tool(kind: String, skill: String) -> int:
+	for i in range(5, -1, -1):
+		var id: String = DB.TIERS[i] + "_" + kind
+		if has_tool(id) and lvl(skill) >= [1, 1, 6, 21, 31, 41][i]: return i
+	return -1
+
+# ---------------------------------------------------------------- equipment
+func equip_slot(i: int) -> void:
+	var s = inv[i]
+	if s == null: return
+	var it: Dictionary = DB.items[s.id]
+	if not it.has("equip"): return
+	for r: String in it.equip.req:
+		if lvl(r) < int(it.equip.req[r]):
+			say("You need %s level of %d to wear or wield that." % [Ui.an(r.capitalize()), it.equip.req[r]])
+			return
+	var slot: String = it.equip.slot
+	var off: Array = []
+	var same: bool = equip.has(slot) and equip[slot].id == s.id and it.get("stack", false)
+	if equip.has(slot) and not same: off.append(slot)
+	if it.get("two_handed", false) and equip.has("shield"): off.append("shield")
+	if slot == "shield" and equip.has("weapon") and DB.items[equip.weapon.id].get("two_handed", false): off.append("weapon")
+	if off.size() > free_slots() + 1:
+		say("There's no room in your bag for that.")
+		return
+	var ranged_before: bool = weapon().has("range")
+	inv[i] = null
+	if same:
+		equip[slot].qty = int(equip[slot].qty) + int(s.qty)
+	else:
+		for o: String in off:
+			var e: Dictionary = equip[o]
+			equip.erase(o)
+			if inv[i] == null and not (DB.stackable(e.id) and has(e.id)): inv[i] = e
+			else: add_item(e.id, e.qty)
+		equip[slot] = s
+	if slot == "weapon":
+		# The style is kept if the new weapon has the same ones.
+		if it.has("range") != ranged_before: combat_style = 0
+		if not it.get("magic_staff", false): autocast = ""
+	Sfx.play("click")
+	note("equip", s.id)
+	inv_changed.emit()
+	equip_changed.emit()
+	stats_changed.emit()
+
+func unequip(slot: String) -> void:
+	if not equip.has(slot): return
+	var e: Dictionary = equip[slot]
+	if not can_hold(e.id, 1):
+		say("There's no room in your bag for that.")
+		return
+	equip.erase(slot)
+	add_item(e.id, e.qty)
+	if slot == "weapon": autocast = ""; combat_style = 0
+	equip_changed.emit()
+	stats_changed.emit()
+
+func weapon() -> Dictionary: return DB.items[equip.weapon.id] if equip.has("weapon") else {}
+
+# ---------------------------------------------------------------- bank
+func bank_index(id: String) -> int:
+	for i in bank.size(): if bank[i].id == id: return i
+	return -1
+
+func bank_add(id: String, n: int) -> void:
+	var i := bank_index(id)
+	if i >= 0: bank[i].qty = int(bank[i].qty) + n
+	else: bank.append({"id": id, "qty": n})
+	bank_changed.emit()
+
+func deposit(id: String, n: int) -> void:
+	n = mini(n, count(id))
+	if n > 0 and remove_item(id, n): bank_add(id, n)
+
+func withdraw(id: String, n: int) -> void:
+	var i := bank_index(id)
+	if i < 0: return
+	n = mini(n, int(bank[i].qty))
+	var left := add_item(id, n)
+	if left > 0: say("Your bag is full.")
+	bank[i].qty = int(bank[i].qty) - (n - left)
+	if bank[i].qty <= 0: bank.remove_at(i)
+	bank_changed.emit()
+
+func deposit_all() -> void:
+	var where := {}
+	for i in bank.size(): where[bank[i].id] = i
+	for i in INV_SIZE:
+		if inv[i] == null: continue
+		var id: String = inv[i].id
+		if where.has(id): bank[where[id]].qty = int(bank[where[id]].qty) + int(inv[i].qty)
+		else:
+			where[id] = bank.size()
+			bank.append({"id": id, "qty": int(inv[i].qty)})
+		inv[i] = null
+	inv_changed.emit()
+	bank_changed.emit()
+
+func deposit_worn() -> void:
+	for s: String in equip.keys():
+		bank_add(equip[s].id, int(equip[s].qty))
+	equip.clear()
+	autocast = ""
+	equip_changed.emit()
+	stats_changed.emit()
+
+# ---------------------------------------------------------------- progress
+## Marks a starter task as done. Called with short names such as "chop" or "smelt".
+func event(id: String) -> void:
+	if tasks.has(id): return
+	for t: Array in DB.TASKS:
+		if t[0] == id:
+			tasks[id] = true
+			give("coins", 100)
+			say("Starter task complete: %s. Reward: 100 coins. (%d/%d)" % [t[1], tasks.size(), DB.TASKS.size()], Color("#7f0000"))
+			Sfx.play("coins")
+			if tasks.size() == DB.TASKS.size():
+				give("coins", 5000)
+				say("You have finished every starter task! Bonus reward: 5,000 coins.", Color("#7f0000"))
+			quests_changed.emit()
+
+## Tells the rest of the game that the player did something. kind and what:
+## kill (monster), chop (log), mine (ore), fish (raw fish), cook (food), smelt (bar), smith, craft, fletch, brew, saw, weave (item made),
+## light (log), bury (bones), plant (seed), harvest (crop), steal (person or stall), rune (rune), lap (course), build (furniture), room,
+## trap (kind), hunt (animal), sail, chart (spot), salvage, race, port (task), cast (spell), teleport (spell), alch (item), eat, drink,
+## equip, buy, sell, talk (person), visit (place), quest, level (skill), dig, search, open, emote, diary, slay (assignment).
+func note(kind: String, what := "", n := 1) -> void:
+	if not record.has(kind): record[kind] = {}
+	record[kind][what] = int(record[kind].get(what, 0)) + n
+	Goals.note(kind, what, n)
+	Packs.noted(kind, what, n)
+
+func set_quest(id: String, stage: int) -> void:
+	quests[id] = stage
+	quests_changed.emit()
+
+func finish_quest(id: String) -> void:
+	set_quest(id, 100)
+	event("quest")
+	note("quest", id)
+	Sfx.play("quest")
+	if hud: hud.show_quest_complete(id)
+
+func bank_worth() -> int:
+	var t := 0
+	for b in bank: t += int(DB.items[b.id].value) * int(b.qty)
+	return t
+
+func total_wealth() -> int:
+	var t := 0
+	for s in inv: if s != null: t += int(DB.items[s.id].value) * int(s.qty)
+	for s: String in equip: t += int(DB.items[equip[s].id].value) * int(equip[s].qty)
+	return t + bank_worth()
+
+# ---------------------------------------------------------------- saving
+const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock"]
+
+func to_dict() -> Dictionary:
+	var d := {"version": 1, "time": Time.get_unix_time_from_system()}
+	for k: String in SAVED: d[k] = get(k)
+	if player != null:
+		# At sea, the save puts you back at the last port.
+		var at := Sailing.land(boat.port) if aboard else player.tile
+		d["tile"] = [at.x, at.y]
+	# Things lying where the player died, with the time they have left.
+	d["remains"] = []
+	if world != null: for g in world.ground_items: if g.mine: d.remains.append([g.id, g.qty, g.tile.x, g.tile.y, g.life])
+	return d
+
+func from_dict(d: Dictionary) -> void:
+	new_game()
+	for k: String in SAVED:
+		if d.has(k): set(k, _ints(d[k]) if not k in ["xp", "prayer_points", "energy", "clock"] else d[k])
+	for s: String in DB.SKILLS:
+		if not xp.has(s): xp[s] = 0.0
+		if not boosts.has(s): boosts[s] = 0
+	for q: String in DB.QUESTS: if not quests.has(q): quests[q] = 0
+	house.merge(House.fresh())
+	boat.merge(Sailing.fresh())
+	hp = maxi(1, int(hp))
+	# Crops keep growing while the game is closed.
+	var away := clampf(Time.get_unix_time_from_system() - float(d.get("time", 0)), 0.0, 86400.0 * 7)
+	clock += away
+	Exchange.catch_up(away)
+	remains = d.get("remains", [])
+	if d.has("tile"): saved_tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
+
+func _ints(v: Variant) -> Variant:
+	if v is float and v == floorf(v): return int(v)
+	if v is Array:
+		for i in v.size(): v[i] = _ints(v[i])
+	elif v is Dictionary:
+		for k in v: v[k] = _ints(v[k])
+	return v
+
+func save_game() -> bool:
+	# Closing the game does not undo a death.
+	if player != null and player.dying: Actions.player_death()
+	# Written to a second file first, so a crash half way never spoils the last good save.
+	var f := FileAccess.open(SAVE_PATH + ".new", FileAccess.WRITE)
+	if f == null: return false
+	var ok := f.store_string(JSON.stringify(to_dict()))
+	f.close()
+	return ok and DirAccess.rename_absolute(SAVE_PATH + ".new", SAVE_PATH) == OK
+
+func has_save() -> bool: return FileAccess.file_exists(SAVE_PATH)
+
+func load_game() -> bool:
+	if not has_save(): return false
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(SAVE_PATH)) != OK or not j.data is Dictionary: return false
+	from_dict(j.data)
+	return true

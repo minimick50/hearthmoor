@@ -1,0 +1,89 @@
+# Content packs: adding land, people, monsters and quests
+
+A content pack is one folder in `scripts/content` that plugs into the game by itself. A pack can add ground, towns, caves, people, monsters, items, shops, recipes, quests, area tasks and music. Packs never edit the core files, so several can be made at the same time.
+
+```
+scripts/content/<id>/<id>.gd        the pack itself, "extends Pack"
+scripts/content/<id>/*.gd           more scripts, if it gets long (map, talk, bosses)
+data/items_<id>.json                its items (made by tools/packs/items_<id>.py)
+tools/packs/props_<id>.py           its models, made in Blender
+```
+
+Add the pack to `LIST` in `scripts/core/packs.gd`. Every function a pack can have is described in `scripts/core/pack.gd`.
+
+## The tables
+
+`tables()` returns rows to add to the tables in `DB`: `NPCS`, `LOOKS`, `SHOPS`, `QUESTS`, `DIARIES`, `TREES`, `ROCKS`, `FISHING`, `CROPS`, `PICKPOCKET`, `STALLS`, `SPELLS`, `BONES`, `LOGS`, `ALTARS`, `DROP_TABLES`, `SLAYER_TASKS`, and `OBJECTS` (things in the world, see `WorldObject.DEFS`) and `PREY` (animals to hunt). Look at a row in `db.gd` and copy its shape. Ids must be new, so start them with something of your own.
+
+A monster row can also have:
+
+| Key | Meaning |
+|---|---|
+| `drops` | `[item, min, max, weight]`. One is rolled each kill. `"@gems"`, `"@herbs"` and `"@seeds"` roll on a shared list |
+| `rare` | `[item, n]`. A one in n chance on every kill, on top of the normal drop |
+| `if` | A function. The person is only there while it returns true |
+| `brain` | A function `(n: Npc) -> bool`, asked every tick in a fight. Return true if it did something instead of a normal attack |
+| `boss` | True for bosses: they fight whatever the player's level |
+
+An object row can have `if` as well, and `"gate": true` to block the way while it stands there.
+
+## The map
+
+`build(m)` gets the map. Take a plot and work in its own coordinates, where (0, 0) is the north-west corner, x grows east and z grows south. Your ground can never spill over the edge of the plot.
+
+```gdscript
+var p := m.plot("Millford", 200, 180, 90, 80)
+p.fill(MapData.T.GRASS)
+p.hill(60, 20, 18, 14, 7.0)                          # centre, radius, height
+p.path([[0, 40], [45, 40], [89, 52]], 3, MapData.T.COBBLE)
+var inn := p.building(20, 24, 10, 8, [[24, 31, MapData.S]], "wall", MapData.T.DARKWOOD, "#7a3a2a")
+var rooms := inn.up()                                 # another storey, also a plot
+inn.stairs(1, 2)                                      # joins storey 0 and 1, after up()
+rooms.put("bed", 2.5, 1.5); rooms.npc("millford_guest", 5, 4, 2)
+p.npc("millford_innkeeper", 25, 27, 1)
+p.obj("oak", 50, 50); p.scatter("tree", 55, 45, 30, 30, 25)
+p.area("Millford", 0, 0, 90, 80, "millford", "mild")  # name, box, music, climate
+p.label("Millford", 45, 40)
+var cellar := m.cave("Inn cellar", 24, 18)            # its own place under the ground
+cellar.blob(12, 9, 9, 6, MapData.T.CAVE)
+p.link("crypt_stairs", 30, 26, 0, cellar, "ladder_up", 12, 5)
+```
+
+- `put` places scenery that does nothing. `obj` places something from `OBJECTS`. `npc` places a person or monster and how far it wanders.
+- `building` returns a `Building`. Doors are `[x, z, side]`.
+- Leave a way to walk to everything. The tests check that every object and person can be reached.
+- If the player arrives by a ferry or anything else the map does not show, return that tile from `arrivals()`.
+
+## Conversations
+
+`talk(t, who, opt)` is asked first when the player talks to anybody. Return true if the pack handled it.
+
+```gdscript
+func talk(t: Talk, who: String, _opt: String) -> bool:
+	if who != "millford_innkeeper": return false
+	await t.npc("Mind the third step. Everyone finds it eventually.")
+	match await t.ask(["Got any work?", "What do you sell?", "Goodbye."]):
+		0: await Quest.offer(t, "third_step")
+		1: t.leave(); Game.hud.open_shop("millford_inn")
+	return true
+```
+
+Also: `t.me(text)`, `t.other(npc_id, text)`, `t.note(text)`, `t.item(item_id, text)` and `t.take([[item, n], ...])`, which returns false if the player does not have everything.
+
+## Quests
+
+A quest is a row in `QUESTS` plus the places that move it on. See the top of `scripts/core/quest.gd` for the row. Use `Quest.stage`, `at`, `done`, `offer`, `begin`, `to` and `finish`. Move a quest on from `talk`, `act` (an option on an object), `use_on` (an item used on something), `killed`, `noted` or `entered`. `Quest.finish` pays the rewards from the row.
+
+Use `Scene` for short scenes and `Hazard` for boss attacks that mark the ground first. `Game.flags` is a dictionary a pack may use to remember anything. It is saved with the game.
+
+## Area tasks
+
+A row in `DIARIES` holds tasks in four tiers. Each task waits for something in the list above `Game.note`, for example `{"do": ["kill", "millford_rat"], "n": 10, "in": "Millford"}`.
+
+## Checks
+
+`test(t)` in the pack plays every quest from start to finish without a screen. `t` is the node in `tests/run_tests.gd`, with helpers such as `t.fresh(level)`, `await t.talk(npc_id, {"part of an option": times})`, `t.near(entity)`, `t.fight(npc_id)`, `t.ticks(n)`, `t.until(function, ticks)` and `t.check(ok, text)`.
+
+```bash
+godot --headless --path . -- --test packs,reach,rules
+```

@@ -1,0 +1,3484 @@
+{
+ "nans_cutlass": {
+  "name": "Nan's cutlass",
+  "examine": "It has seen a lot of purses.",
+  "value": 18000,
+  "model": "sword",
+  "col": "#b8bec6",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 45
+   },
+   "bonus": {
+    "atk_melee": 51,
+    "str": 49
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_sword": {
+  "name": "Bellmetal sword",
+  "examine": "It hums when you swing it.",
+  "value": 42000,
+  "model": "sword",
+  "col": "#c9a86a",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 69,
+    "str": 67
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_axe": {
+  "name": "Bellmetal axe",
+  "examine": "Trees hear it coming.",
+  "value": 30000,
+  "model": "axe",
+  "col": "#c9a86a",
+  "speed": 5,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 41,
+    "str": 46
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_pickaxe": {
+  "name": "Bellmetal pickaxe",
+  "examine": "Every swing is a small announcement.",
+  "value": 34000,
+  "model": "pickaxe",
+  "col": "#c9a86a",
+  "speed": 5,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 37,
+    "str": 40
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "tollhammer": {
+  "name": "Tollhammer",
+  "examine": "The clapper of a very large bell.",
+  "value": 80000,
+  "model": "maul",
+  "col": "#8a7a58",
+  "speed": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 84,
+    "str": 100,
+    "prayer": 3
+   }
+  },
+  "two_handed": true,
+  "special": "toll",
+  "col2": "#6b4a2b"
+ },
+ "shard_sabre": {
+  "name": "Shard sabre",
+  "examine": "Do not run with it.",
+  "value": 110000,
+  "model": "sabre",
+  "col": "#a8e0e0",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 75
+   },
+   "bonus": {
+    "atk_melee": 88,
+    "str": 84
+   }
+  },
+  "special": "splinter",
+  "col2": "#6b4a2b"
+ },
+ "clinker_maul": {
+  "name": "Clinker maul",
+  "examine": "Still warm.",
+  "value": 120000,
+  "model": "maul",
+  "col": "#5a4a48",
+  "speed": 7,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 75
+   },
+   "bonus": {
+    "atk_melee": 104,
+    "str": 138
+   }
+  },
+  "two_handed": true,
+  "special": "quench",
+  "col2": "#6b4a2b"
+ },
+ "final_notice": {
+  "name": "Final Notice",
+  "examine": "There will be no further letters.",
+  "value": 320000,
+  "model": "sword",
+  "col": "#2a2a33",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 85
+   },
+   "bonus": {
+    "atk_melee": 107,
+    "str": 105
+   }
+  },
+  "special": "served",
+  "col2": "#6b4a2b"
+ },
+ "yew_crossbow": {
+  "name": "Yew crossbow",
+  "examine": "Heavy, slow and very sure of itself.",
+  "value": 2400,
+  "model": "crossbow",
+  "col": "#6e3a26",
+  "speed": 5,
+  "range": 8,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "atk_ranged": 62
+   }
+  },
+  "bolts": true,
+  "col2": "#6b4a2b"
+ },
+ "bogoak_crossbow": {
+  "name": "Bog oak crossbow",
+  "examine": "Four hundred years in a marsh did it no harm.",
+  "value": 36000,
+  "model": "crossbow",
+  "col": "#2f2a26",
+  "speed": 5,
+  "range": 8,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 60
+   },
+   "bonus": {
+    "atk_ranged": 88
+   }
+  },
+  "bolts": true,
+  "col2": "#6b4a2b"
+ },
+ "heron_bow": {
+  "name": "Heron bow",
+  "examine": "It waits. Then it does not.",
+  "value": 90000,
+  "model": "longbow",
+  "col": "#9aa6b0",
+  "speed": 5,
+  "range": 10,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 65
+   },
+   "bonus": {
+    "atk_ranged": 94,
+    "rstr": 14
+   }
+  },
+  "two_handed": true,
+  "special": "stoop",
+  "col2": "#6b4a2b"
+ },
+ "glass_bow": {
+  "name": "Glass bow",
+  "examine": "It should not bend. It does.",
+  "value": 110000,
+  "model": "shortbow",
+  "col": "#a8e0e0",
+  "speed": 4,
+  "range": 8,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 75
+   },
+   "bonus": {
+    "atk_ranged": 106,
+    "rstr": 16
+   }
+  },
+  "two_handed": true,
+  "special": "refract",
+  "col2": "#6b4a2b"
+ },
+ "last_word": {
+  "name": "The Last Word",
+  "examine": "Everybody wants it.",
+  "value": 320000,
+  "model": "crossbow",
+  "col": "#2a2a33",
+  "speed": 5,
+  "range": 9,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 85
+   },
+   "bonus": {
+    "atk_ranged": 124,
+    "rstr": 8
+   }
+  },
+  "bolts": true,
+  "special": "last_word",
+  "col2": "#6b4a2b"
+ },
+ "steel_bolt": {
+  "name": "Steel bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 14,
+  "model": "bolt",
+  "col": "#c3c8cc",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 20
+   },
+   "bonus": {
+    "rstr": 30
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "cobalt_bolt": {
+  "name": "Cobalt bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 30,
+  "model": "bolt",
+  "col": "#4a62c4",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "rstr": 42
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "verdite_bolt": {
+  "name": "Verdite bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 74,
+  "model": "bolt",
+  "col": "#4f9a5c",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 40
+   },
+   "bonus": {
+    "rstr": 56
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "sunsteel_bolt": {
+  "name": "Sunsteel bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 230,
+  "model": "bolt",
+  "col": "#e8a33a",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 50
+   },
+   "bonus": {
+    "rstr": 74
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_bolt": {
+  "name": "Bellmetal bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 320,
+  "model": "bolt",
+  "col": "#c9a86a",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 60
+   },
+   "bonus": {
+    "rstr": 92
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "shard_bolt": {
+  "name": "Shard bolt",
+  "examine": "For a crossbow. Point it away from yourself.",
+  "value": 620,
+  "model": "bolt",
+  "col": "#a8e0e0",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 75
+   },
+   "bonus": {
+    "rstr": 116
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_arrow": {
+  "name": "Bellmetal arrow",
+  "examine": "It whistles a perfect fifth.",
+  "value": 290,
+  "model": "arrow",
+  "col": "#c9a86a",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 60
+   },
+   "bonus": {
+    "rstr": 60
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "shard_arrow": {
+  "name": "Shard arrow",
+  "examine": "Mind the pointy end. It is all pointy end.",
+  "value": 560,
+  "model": "arrow",
+  "col": "#a8e0e0",
+  "stack": true,
+  "equip": {
+   "slot": "ammo",
+   "req": {
+    "ranged": 75
+   },
+   "bonus": {
+    "rstr": 74
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "rime_staff": {
+  "name": "Rime staff",
+  "examine": "Your fingers stick to it.",
+  "value": 22000,
+  "model": "staff",
+  "col": "#6a4a30",
+  "col2": "#cfeaf6",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 50
+   },
+   "bonus": {
+    "atk_magic": 20,
+    "atk_melee": 6,
+    "str": 8,
+    "mdmg": 3
+   }
+  },
+  "infinite": "water_rune"
+ },
+ "lantern_staff": {
+  "name": "Lantern staff",
+  "examine": "Somebody lives in the lantern.",
+  "value": 70000,
+  "model": "staff",
+  "col": "#6a4a30",
+  "col2": "#ffcf6a",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 60
+   },
+   "bonus": {
+    "atk_magic": 26,
+    "atk_melee": 6,
+    "str": 8,
+    "mdmg": 6
+   }
+  },
+  "infinite": "fire_rune"
+ },
+ "lens_staff": {
+  "name": "Lens staff",
+  "examine": "It is looking at something behind you.",
+  "value": 110000,
+  "model": "staff",
+  "col": "#6a4a30",
+  "col2": "#a8e0e0",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 75
+   },
+   "bonus": {
+    "atk_magic": 34,
+    "atk_melee": 6,
+    "str": 8,
+    "mdmg": 11
+   }
+  },
+  "infinite": "air_rune"
+ },
+ "quill": {
+  "name": "The Quill",
+  "examine": "Mightier than most swords. Not all.",
+  "value": 320000,
+  "model": "staff",
+  "col": "#6a4a30",
+  "col2": "#f0eee6",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 85
+   },
+   "bonus": {
+    "atk_magic": 42,
+    "atk_melee": 6,
+    "str": 8,
+    "mdmg": 16
+   }
+  }
+ },
+ "bellmetal_helm": {
+  "name": "Bellmetal full helm",
+  "examine": "It rings if you fall over.",
+  "value": 26000,
+  "model": "helm",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 36,
+    "def_ranged": 36,
+    "def_magic": 2,
+    "atk_magic": -6,
+    "atk_ranged": -2,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "clinker_helm": {
+  "name": "Clinker full helm",
+  "examine": "Cracked, black and still a little warm.",
+  "value": 36000,
+  "model": "helm",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 44,
+    "def_ranged": 44,
+    "def_magic": 0,
+    "atk_magic": -6,
+    "atk_ranged": -2,
+    "str": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_platebody": {
+  "name": "Bellmetal platebody",
+  "examine": "It rings if you fall over.",
+  "value": 93600,
+  "model": "platebody",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 94,
+    "def_ranged": 94,
+    "def_magic": 2,
+    "atk_magic": -30,
+    "atk_ranged": -10,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "clinker_platebody": {
+  "name": "Clinker platebody",
+  "examine": "Cracked, black and still a little warm.",
+  "value": 129600,
+  "model": "platebody",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 110,
+    "def_ranged": 110,
+    "def_magic": 0,
+    "atk_magic": -30,
+    "atk_ranged": -10,
+    "str": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_platelegs": {
+  "name": "Bellmetal platelegs",
+  "examine": "It rings if you fall over.",
+  "value": 46800,
+  "model": "platelegs",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 60,
+    "def_ranged": 60,
+    "def_magic": 2,
+    "atk_magic": -21,
+    "atk_ranged": -7,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "clinker_platelegs": {
+  "name": "Clinker platelegs",
+  "examine": "Cracked, black and still a little warm.",
+  "value": 64800,
+  "model": "platelegs",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 71,
+    "def_ranged": 71,
+    "def_magic": 0,
+    "atk_magic": -21,
+    "atk_ranged": -7,
+    "str": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_shield": {
+  "name": "Bellmetal kiteshield",
+  "examine": "It rings if you fall over.",
+  "value": 41600,
+  "model": "shield",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 58,
+    "def_ranged": 58,
+    "def_magic": 2,
+    "atk_magic": -8,
+    "atk_ranged": -3,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "clinker_shield": {
+  "name": "Clinker kiteshield",
+  "examine": "Cracked, black and still a little warm.",
+  "value": 57600,
+  "model": "shield",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 70,
+    "def_ranged": 70,
+    "def_magic": 0,
+    "atk_magic": -8,
+    "atk_ranged": -3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "eelskin_coif": {
+  "name": "Eelskin coif",
+  "examine": "Slippery, inside and out.",
+  "value": 9000,
+  "model": "coif",
+  "col": "#3a4a44",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 60,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 14,
+    "def_melee": 21,
+    "def_ranged": 21,
+    "def_magic": 21
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "glasswing_coif": {
+  "name": "Glasswing coif",
+  "examine": "Plates from a very offended beetle.",
+  "value": 18000,
+  "model": "coif",
+  "col": "#a8e0d0",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 75,
+    "defence": 60
+   },
+   "bonus": {
+    "atk_ranged": 17,
+    "def_melee": 27,
+    "def_ranged": 27,
+    "def_magic": 27,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "eelskin_body": {
+  "name": "Eelskin body",
+  "examine": "Slippery, inside and out.",
+  "value": 27000,
+  "model": "leatherbody",
+  "col": "#3a4a44",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 60,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 30,
+    "def_melee": 44,
+    "def_ranged": 44,
+    "def_magic": 44
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "glasswing_body": {
+  "name": "Glasswing body",
+  "examine": "Plates from a very offended beetle.",
+  "value": 54000,
+  "model": "leatherbody",
+  "col": "#a8e0d0",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 75,
+    "defence": 60
+   },
+   "bonus": {
+    "atk_ranged": 37,
+    "def_melee": 57,
+    "def_ranged": 57,
+    "def_magic": 57,
+    "rstr": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "eelskin_chaps": {
+  "name": "Eelskin chaps",
+  "examine": "Slippery, inside and out.",
+  "value": 18000,
+  "model": "chaps",
+  "col": "#3a4a44",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 60,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 21,
+    "def_melee": 32,
+    "def_ranged": 32,
+    "def_magic": 32
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "glasswing_chaps": {
+  "name": "Glasswing chaps",
+  "examine": "Plates from a very offended beetle.",
+  "value": 36000,
+  "model": "chaps",
+  "col": "#a8e0d0",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 75,
+    "defence": 60
+   },
+   "bonus": {
+    "atk_ranged": 26,
+    "def_melee": 41,
+    "def_ranged": 41,
+    "def_magic": 41,
+    "rstr": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "eelskin_vambraces": {
+  "name": "Eelskin vambraces",
+  "examine": "Slippery, inside and out.",
+  "value": 9000,
+  "model": "gloves",
+  "col": "#3a4a44",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 60,
+    "defence": 40
+   },
+   "bonus": {
+    "atk_ranged": 14,
+    "def_melee": 14,
+    "def_ranged": 14,
+    "def_magic": 14
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "glasswing_vambraces": {
+  "name": "Glasswing vambraces",
+  "examine": "Plates from a very offended beetle.",
+  "value": 18000,
+  "model": "gloves",
+  "col": "#a8e0d0",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 75,
+    "defence": 60
+   },
+   "bonus": {
+    "atk_ranged": 17,
+    "def_melee": 19,
+    "def_ranged": 19,
+    "def_magic": 19,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "wick_hat": {
+  "name": "Wickwright's hat",
+  "examine": "It smells faintly of beeswax.",
+  "value": 9000,
+  "model": "wizhat",
+  "col": "#d8c078",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 60,
+    "defence": 30
+   },
+   "bonus": {
+    "atk_magic": 9,
+    "def_magic": 9,
+    "def_melee": 3,
+    "def_ranged": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "stargazer_hat": {
+  "name": "Stargazer's hat",
+  "examine": "The stars on it are not in the right places. Yet.",
+  "value": 18000,
+  "model": "wizhat",
+  "col": "#26305a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 75,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_magic": 12,
+    "def_magic": 12,
+    "def_melee": 4,
+    "def_ranged": 4,
+    "mdmg": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "wick_robe_top": {
+  "name": "Wickwright's robe top",
+  "examine": "It smells faintly of beeswax.",
+  "value": 36000,
+  "model": "robetop",
+  "col": "#d8c078",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 60,
+    "defence": 30
+   },
+   "bonus": {
+    "atk_magic": 28,
+    "def_magic": 28,
+    "def_melee": 9,
+    "def_ranged": 9
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "stargazer_robe_top": {
+  "name": "Stargazer's robe top",
+  "examine": "The stars on it are not in the right places. Yet.",
+  "value": 72000,
+  "model": "robetop",
+  "col": "#26305a",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "magic": 75,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_magic": 36,
+    "def_magic": 36,
+    "def_melee": 12,
+    "def_ranged": 12,
+    "mdmg": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "wick_robe_bottom": {
+  "name": "Wickwright's robe bottom",
+  "examine": "It smells faintly of beeswax.",
+  "value": 27000,
+  "model": "robeskirt",
+  "col": "#d8c078",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 60,
+    "defence": 30
+   },
+   "bonus": {
+    "atk_magic": 21,
+    "def_magic": 21,
+    "def_melee": 7,
+    "def_ranged": 7
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "stargazer_robe_bottom": {
+  "name": "Stargazer's robe bottom",
+  "examine": "The stars on it are not in the right places. Yet.",
+  "value": 54000,
+  "model": "robeskirt",
+  "col": "#26305a",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "magic": 75,
+    "defence": 45
+   },
+   "bonus": {
+    "atk_magic": 28,
+    "def_magic": 28,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "mdmg": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "iron_boots": {
+  "name": "Iron boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 90,
+  "model": "boots",
+  "col": "#8d8986",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 1
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "steel_boots": {
+  "name": "Steel boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 240,
+  "model": "boots",
+  "col": "#c3c8cc",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "cobalt_boots": {
+  "name": "Cobalt boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 660,
+  "model": "boots",
+  "col": "#4a62c4",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "verdite_boots": {
+  "name": "Verdite boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 1800,
+  "model": "boots",
+  "col": "#4f9a5c",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "sunsteel_boots": {
+  "name": "Sunsteel boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 6000,
+  "model": "boots",
+  "col": "#e8a33a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 13,
+    "def_ranged": 13
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_boots": {
+  "name": "Bellmetal boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 16000,
+  "model": "boots",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "hound_treads": {
+  "name": "Hound treads",
+  "examine": "Made from something that never stopped running.",
+  "value": 60000,
+  "model": "boots",
+  "col": "#3a2f2a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60,
+    "strength": 60
+   },
+   "bonus": {
+    "def_melee": 14,
+    "def_ranged": 14,
+    "str": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "mitts_1": {
+  "name": "Scorched oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#7a5a3a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 2,
+    "atk_ranged": 2,
+    "atk_magic": 2,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2,
+    "str": 1,
+    "rstr": 0
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_2": {
+  "name": "Patched oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#8a6a5a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3,
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3,
+    "str": 2,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_3": {
+  "name": "Quilted oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#a03a3a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 5,
+    "atk_ranged": 5,
+    "atk_magic": 5,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5,
+    "str": 4,
+    "rstr": 1
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_4": {
+  "name": "Reliable oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#3a6a8a",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 7,
+    "atk_ranged": 7,
+    "atk_magic": 7,
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": 7,
+    "str": 6,
+    "rstr": 2
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mitts_5": {
+  "name": "Prized oven mitts",
+  "examine": "Property of Crumb's. Please do not fight in them.",
+  "value": 0,
+  "model": "gloves",
+  "col": "#d8b040",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "atk_melee": 9,
+    "atk_ranged": 9,
+    "atk_magic": 9,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "str": 8,
+    "rstr": 3
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "tiny_crown": {
+  "name": "Tiny crown",
+  "examine": "It fits a rat, or a finger.",
+  "value": 9000,
+  "model": "ring",
+  "col": "#f2cf3d",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "str": 3,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_osier": {
+  "name": "Osier ring",
+  "examine": "Woven from one long reed.",
+  "value": 60000,
+  "model": "ring",
+  "col": "#7a8a4a",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "ranged": 60
+   },
+   "bonus": {
+    "atk_ranged": 6,
+    "rstr": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_lens": {
+  "name": "Lens ring",
+  "examine": "It shows you your own finger, slightly larger.",
+  "value": 70000,
+  "model": "ring",
+  "col": "#a8e0e0",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "magic": 70
+   },
+   "bonus": {
+    "atk_magic": 8,
+    "mdmg": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_slag": {
+  "name": "Slag ring",
+  "examine": "It leaves a mark.",
+  "value": 70000,
+  "model": "ring",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "strength": 70
+   },
+   "bonus": {
+    "str": 7,
+    "atk_melee": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "abbess_bead": {
+  "name": "Abbess's beads",
+  "examine": "Worn smooth by worry.",
+  "value": 80000,
+  "model": "amulet",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "prayer": 50
+   },
+   "bonus": {
+    "prayer": 14,
+    "def_magic": 6
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "starstone_amulet": {
+  "name": "Starstone amulet",
+  "examine": "It is warmer at night.",
+  "value": 26000,
+  "model": "amulet",
+  "col": "#f2cf3d",
+  "equip": {
+   "slot": "neck",
+   "req": {},
+   "bonus": {
+    "atk_melee": 14,
+    "atk_ranged": 14,
+    "atk_magic": 14,
+    "str": 9,
+    "rstr": 3,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "neighbour_cape": {
+  "name": "Neighbour's cape",
+  "examine": "Everyone waves when you wear it.",
+  "value": 0,
+  "model": "cape",
+  "col": "#5a8a3a",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "str": 3,
+    "rstr": 1,
+    "prayer": 3
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "hearth_cape": {
+  "name": "Hearth cape",
+  "examine": "Finished. More or less.",
+  "value": 0,
+  "model": "cape",
+  "col": "#c23b2e",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 12,
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 4,
+    "str": 4,
+    "rstr": 2,
+    "mdmg": 2,
+    "prayer": 4
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "sapphire_ring": {
+  "name": "Sapphire ring",
+  "examine": "Pretty. Pointless, until somebody enchants it.",
+  "value": 420,
+  "model": "ring",
+  "col": "#2f57d6",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  },
+  "col2": "#6b4a2b"
+ },
+ "emerald_ring": {
+  "name": "Emerald ring",
+  "examine": "Pretty. Pointless, until somebody enchants it.",
+  "value": 840,
+  "model": "ring",
+  "col": "#24a34b",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  },
+  "col2": "#6b4a2b"
+ },
+ "ruby_ring": {
+  "name": "Ruby ring",
+  "examine": "Pretty. Pointless, until somebody enchants it.",
+  "value": 1680,
+  "model": "ring",
+  "col": "#d0233a",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  },
+  "col2": "#6b4a2b"
+ },
+ "diamond_ring": {
+  "name": "Diamond ring",
+  "examine": "Pretty. Pointless, until somebody enchants it.",
+  "value": 3360,
+  "model": "ring",
+  "col": "#e2f2fb",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  },
+  "col2": "#6b4a2b"
+ },
+ "starstone_ring": {
+  "name": "Starstone ring",
+  "examine": "Pretty. Pointless, until somebody enchants it.",
+  "value": 7200,
+  "model": "ring",
+  "col": "#7a8af0",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {}
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_recall": {
+  "name": "Ring of recall",
+  "examine": "Takes you to any bank you have used. Eight times.",
+  "value": 600,
+  "model": "ring",
+  "col": "#2f57d6",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "def_magic": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_thrift": {
+  "name": "Ring of thrift",
+  "examine": "One time in ten, it did not use anything up.",
+  "value": 1100,
+  "model": "ring",
+  "col": "#24a34b",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_thorns": {
+  "name": "Ring of thorns",
+  "examine": "Whatever hits you regrets a tenth of it.",
+  "value": 2100,
+  "model": "ring",
+  "col": "#d0233a",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "str": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_last_chance": {
+  "name": "Ring of last chances",
+  "examine": "Takes you home when you are nearly gone. Once.",
+  "value": 4100,
+  "model": "ring",
+  "col": "#e2f2fb",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_fortune": {
+  "name": "Ring of fortune",
+  "examine": "Rare things are a tenth less rare.",
+  "value": 9000,
+  "model": "ring",
+  "col": "#7a8af0",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "prayer": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "runner_cap": {
+  "name": "Runner's cap",
+  "examine": "Six pieces: cap, top, trousers, gloves, boots, cape. Each cuts run cost by 5%.",
+  "value": 0,
+  "model": "coif",
+  "col": "#d0803a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "agility": 25
+   },
+   "bonus": {}
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "quiet_hood": {
+  "name": "Quiet hood",
+  "examine": "Five pieces. Each adds 3% to pickpocket success.",
+  "value": 0,
+  "model": "coif",
+  "col": "#2a2a33",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "thieving": 45
+   },
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "rhea_helm": {
+  "name": "Rhea's helm",
+  "examine": "It has seen everything twice.",
+  "value": 0,
+  "model": "helm",
+  "col": "#7a1f1f",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 20,
+    "slayer": 35
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16,
+    "def_magic": 6,
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3
+   }
+  },
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "mirror_shield": {
+  "name": "Mirror shield",
+  "examine": "It hits you back.",
+  "value": 120000,
+  "model": "shield",
+  "col": "#d8f4f4",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 70
+   },
+   "bonus": {
+    "def_melee": 52,
+    "def_ranged": 52,
+    "def_magic": 40,
+    "atk_magic": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "clay": {
+  "name": "Clay",
+  "examine": "Squishy.",
+  "value": 2,
+  "model": "ore",
+  "col": "#a8684a",
+  "col2": "#6b4a2b"
+ },
+ "limestone": {
+  "name": "Limestone",
+  "examine": "Older than it looks.",
+  "value": 9,
+  "model": "ore",
+  "col": "#c9c4b4",
+  "col2": "#6b4a2b"
+ },
+ "salt": {
+  "name": "Salt",
+  "examine": "Do not put this in a wound.",
+  "value": 14,
+  "model": "seeds",
+  "col": "#f4f4f4",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "sand": {
+  "name": "Bucket of sand",
+  "examine": "It gets everywhere.",
+  "value": 4,
+  "model": "bucket",
+  "col": "#d8c48a",
+  "col2": "#6b4a2b"
+ },
+ "kelp": {
+  "name": "Kelp",
+  "examine": "It smells like low tide.",
+  "value": 6,
+  "model": "herb",
+  "col": "#3a5a3a",
+  "col2": "#6b4a2b"
+ },
+ "fine_essence": {
+  "name": "Fine rune essence",
+  "examine": "It is quietly pleased with itself.",
+  "value": 22,
+  "model": "essence",
+  "col": "#dfe2f0",
+  "col2": "#6b4a2b"
+ },
+ "amber": {
+  "name": "Amber",
+  "examine": "There is a very surprised fly in it.",
+  "value": 180,
+  "model": "gem",
+  "col": "#e09a2a",
+  "col2": "#6b4a2b"
+ },
+ "uncut_starstone": {
+  "name": "Uncut starstone",
+  "examine": "It is warm on one side.",
+  "value": 2200,
+  "model": "uncut",
+  "col": "#5a6ad8",
+  "col2": "#6b4a2b"
+ },
+ "starstone": {
+  "name": "Starstone",
+  "examine": "It twinkles when nobody is looking.",
+  "value": 4400,
+  "model": "gem",
+  "col": "#7a8af0",
+  "col2": "#6b4a2b"
+ },
+ "bell_shard": {
+  "name": "Bell shard",
+  "examine": "It hums if you hold it to your ear.",
+  "value": 420,
+  "model": "ore",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b"
+ },
+ "star_dust": {
+  "name": "Star dust",
+  "examine": "Do not sneeze.",
+  "value": 40,
+  "model": "seeds",
+  "col": "#cfd8ff",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "maple_sap": {
+  "name": "Bucket of maple sap",
+  "examine": "Runny, sweet and in no hurry.",
+  "value": 18,
+  "model": "bucket",
+  "col": "#d8a85a",
+  "col2": "#6b4a2b"
+ },
+ "nest": {
+  "name": "Magpie nest",
+  "examine": "Mostly twigs. Partly somebody's earring.",
+  "value": 60,
+  "model": "wool",
+  "col": "#7a5a38",
+  "col2": "#6b4a2b"
+ },
+ "bog_oak_logs": {
+  "name": "Bog oak logs",
+  "examine": "Black, heavy and four hundred years old.",
+  "value": 340,
+  "model": "logs",
+  "col": "#2f2a26",
+  "col2": "#6b4a2b"
+ },
+ "petrified_logs": {
+  "name": "Petrified logs",
+  "examine": "Is it a log or a rock? Yes.",
+  "value": 780,
+  "model": "logs",
+  "col": "#b8c4c0",
+  "col2": "#6b4a2b"
+ },
+ "bog_oak_plank": {
+  "name": "Bog oak plank",
+  "examine": "It will outlast the house.",
+  "value": 560,
+  "model": "plank",
+  "col": "#3a342e",
+  "col2": "#6b4a2b"
+ },
+ "peat": {
+  "name": "Peat",
+  "examine": "Burns slowly and smells of history.",
+  "value": 12,
+  "model": "ore",
+  "col": "#3b2a1a",
+  "col2": "#6b4a2b"
+ },
+ "reeds": {
+  "name": "Reeds",
+  "examine": "For thatch, baskets and hiding in.",
+  "value": 3,
+  "model": "flax",
+  "col": "#9aa85a",
+  "col2": "#6b4a2b"
+ },
+ "fat": {
+  "name": "Lump of fat",
+  "examine": "Waste not.",
+  "value": 4,
+  "model": "steak",
+  "col": "#efe6cc",
+  "col2": "#6b4a2b"
+ },
+ "raw_crab": {
+  "name": "Raw crab",
+  "examine": "It is not happy either.",
+  "value": 26,
+  "model": "lobster",
+  "col": "#c86a4a",
+  "col2": "#6b4a2b"
+ },
+ "crab_shell": {
+  "name": "Crab shell",
+  "examine": "Slightly used.",
+  "value": 9,
+  "model": "ore",
+  "col": "#d89a7a",
+  "col2": "#6b4a2b"
+ },
+ "raw_boar": {
+  "name": "Raw boar",
+  "examine": "More teeth than you expected.",
+  "value": 22,
+  "model": "steak",
+  "col": "#b85a4a",
+  "col2": "#6b4a2b"
+ },
+ "bear_pelt": {
+  "name": "Bear pelt",
+  "examine": "It still looks annoyed.",
+  "value": 60,
+  "model": "hide",
+  "col": "#3a2a20",
+  "col2": "#6b4a2b"
+ },
+ "mole_claw": {
+  "name": "Mole claw",
+  "examine": "Good for digging. Bad for handshakes.",
+  "value": 24,
+  "model": "fang",
+  "col": "#d8c8b0",
+  "col2": "#6b4a2b"
+ },
+ "spidersilk": {
+  "name": "Spidersilk",
+  "examine": "Stronger than it has any right to be.",
+  "value": 90,
+  "model": "string",
+  "col": "#f0f0f8",
+  "col2": "#6b4a2b"
+ },
+ "frog_spit": {
+  "name": "Frog spit",
+  "examine": "You asked for it.",
+  "value": 20,
+  "model": "vial",
+  "col": "#a8d86a",
+  "col2": "#6b4a2b"
+ },
+ "leech": {
+  "name": "Leech",
+  "examine": "It has taken a liking to you.",
+  "value": 26,
+  "model": "newt",
+  "col": "#3a2a30",
+  "col2": "#6b4a2b"
+ },
+ "eel_skin": {
+  "name": "Eelskin",
+  "examine": "It keeps trying to leave.",
+  "value": 140,
+  "model": "hide",
+  "col": "#3a4a44",
+  "col2": "#6b4a2b"
+ },
+ "stalker_quill": {
+  "name": "Stalker quill",
+  "examine": "As long as your arm and twice as sharp.",
+  "value": 900,
+  "model": "feather",
+  "col": "#9aa6b0",
+  "col2": "#6b4a2b"
+ },
+ "hag_hair": {
+  "name": "Hag hair",
+  "examine": "It is still growing.",
+  "value": 110,
+  "model": "string",
+  "col": "#6a7a5a",
+  "col2": "#6b4a2b"
+ },
+ "rime_dust": {
+  "name": "Rime dust",
+  "examine": "It never melts. It never apologises.",
+  "value": 95,
+  "model": "seeds",
+  "col": "#dff0f8",
+  "col2": "#6b4a2b"
+ },
+ "slag_salt": {
+  "name": "Slag salt",
+  "examine": "Sharp, grey and faintly fizzy.",
+  "value": 130,
+  "model": "seeds",
+  "col": "#8a7a70",
+  "col2": "#6b4a2b"
+ },
+ "beetle_ichor": {
+  "name": "Beetle ichor",
+  "examine": "Green. Of course it is green.",
+  "value": 150,
+  "model": "vial",
+  "col": "#6ad88a",
+  "col2": "#6b4a2b"
+ },
+ "beetle_plate": {
+  "name": "Glass beetle plate",
+  "examine": "You can see your face in it, forty times.",
+  "value": 680,
+  "model": "ore",
+  "col": "#a8e0d0",
+  "col2": "#6b4a2b"
+ },
+ "viper_venom": {
+  "name": "Viper venom",
+  "examine": "Clear, cold and in a hurry.",
+  "value": 260,
+  "model": "vial",
+  "col": "#d8f0a0",
+  "col2": "#6b4a2b"
+ },
+ "bell_dust": {
+  "name": "Bell dust",
+  "examine": "It rings if you shake it.",
+  "value": 160,
+  "model": "seeds",
+  "col": "#e0c88a",
+  "col2": "#6b4a2b"
+ },
+ "wraith_wick": {
+  "name": "Wraith wick",
+  "examine": "It burns backwards.",
+  "value": 60,
+  "model": "string",
+  "col": "#efe8ff",
+  "col2": "#6b4a2b"
+ },
+ "wisp_jar": {
+  "name": "Wisp in a jar",
+  "examine": "It would like you to follow it.",
+  "value": 240,
+  "model": "jar",
+  "col": "#bff0e0",
+  "col2": "#6b4a2b"
+ },
+ "sprocket": {
+  "name": "Sprocket",
+  "examine": "Round, toothed, important to somebody.",
+  "value": 150,
+  "model": "ring",
+  "col": "#b87a3a",
+  "col2": "#6b4a2b"
+ },
+ "mirror_shard": {
+  "name": "Mirror shard",
+  "examine": "It is a second behind.",
+  "value": 9000,
+  "model": "gem",
+  "col": "#d8f4f4",
+  "col2": "#6b4a2b"
+ },
+ "clinker_core": {
+  "name": "Clinker core",
+  "examine": "It has not finished cooling.",
+  "value": 18000,
+  "model": "ore",
+  "col": "#d8501e",
+  "col2": "#6b4a2b"
+ },
+ "iron_ledger": {
+  "name": "Iron ledger",
+  "examine": "It weighs exactly what you owe.",
+  "value": 2400,
+  "model": "book",
+  "col": "#5a5a62",
+  "col2": "#6b4a2b"
+ },
+ "tallow": {
+  "name": "Tallow",
+  "examine": "Candles, soap, squeaky hinges.",
+  "value": 9,
+  "model": "bar",
+  "col": "#f0e8d0",
+  "col2": "#6b4a2b"
+ },
+ "beeswax": {
+  "name": "Beeswax",
+  "examine": "It smells like July.",
+  "value": 28,
+  "model": "bar",
+  "col": "#e0b040",
+  "col2": "#6b4a2b"
+ },
+ "candle": {
+  "name": "Candle",
+  "examine": "Lights the way, and the next candle.",
+  "value": 14,
+  "model": "potion1",
+  "col": "#f0e8d0",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "wax_candle": {
+  "name": "Beeswax candle",
+  "examine": "For best.",
+  "value": 44,
+  "model": "potion1",
+  "col": "#e8c860",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "grave_candle": {
+  "name": "Grave candle",
+  "examine": "It gives off a little dark.",
+  "value": 120,
+  "model": "potion1",
+  "col": "#cfc0ff",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "lantern": {
+  "name": "Lantern",
+  "examine": "Keeps the dark at a polite distance.",
+  "value": 60,
+  "model": "lantern",
+  "col": "#8a7a4a",
+  "col2": "#6b4a2b"
+ },
+ "charcoal": {
+  "name": "Charcoal",
+  "examine": "Wood, but with ambition.",
+  "value": 34,
+  "model": "ore",
+  "col": "#1f1f22",
+  "col2": "#6b4a2b"
+ },
+ "molten_glass": {
+  "name": "Molten glass",
+  "examine": "Do not lick it.",
+  "value": 14,
+  "model": "potion2",
+  "col": "#f0a050",
+  "col2": "#6b4a2b"
+ },
+ "water_flask": {
+  "name": "Water flask",
+  "examine": "Four sips of common sense.",
+  "value": 90,
+  "model": "vial",
+  "col": "#8ac8e8",
+  "col2": "#6b4a2b"
+ },
+ "lens": {
+  "name": "Lens",
+  "examine": "Makes small things large and large things nervous.",
+  "value": 220,
+  "model": "gem",
+  "col": "#cfeef4",
+  "col2": "#6b4a2b"
+ },
+ "orb": {
+  "name": "Glass orb",
+  "examine": "Empty. For now.",
+  "value": 300,
+  "model": "gem",
+  "col": "#e0f4ff",
+  "col2": "#6b4a2b"
+ },
+ "paper": {
+  "name": "Paper",
+  "examine": "Blank. Full of promise.",
+  "value": 8,
+  "model": "cloth",
+  "col": "#f4eeda",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "ink": {
+  "name": "Bottle of ink",
+  "examine": "It was a squid's idea.",
+  "value": 36,
+  "model": "vial",
+  "col": "#1a1a3a",
+  "col2": "#6b4a2b"
+ },
+ "pie_dish": {
+  "name": "Pie dish",
+  "examine": "A bowl with a plan.",
+  "value": 6,
+  "model": "pot",
+  "col": "#b8774a",
+  "col2": "#6b4a2b"
+ },
+ "coal_sack": {
+  "name": "Coal sack",
+  "examine": "Holds 24. Everything else you own goes black.",
+  "value": 900,
+  "model": "sack",
+  "col": "#2a2a2e",
+  "col2": "#6b4a2b"
+ },
+ "honey": {
+  "name": "Pot of honey",
+  "examine": "The bees want it back.",
+  "value": 45,
+  "model": "pot",
+  "col": "#e8a020",
+  "col2": "#6b4a2b"
+ },
+ "syrup": {
+  "name": "Jar of maple syrup",
+  "examine": "So that is what the sign meant.",
+  "value": 95,
+  "model": "jar",
+  "col": "#b8641e",
+  "col2": "#6b4a2b"
+ },
+ "rich_compost": {
+  "name": "Rich compost",
+  "examine": "Even the weeds are impressed.",
+  "value": 60,
+  "model": "bucket",
+  "col": "#2a1c10",
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_bar": {
+  "name": "Bellmetal bar",
+  "examine": "Tap it. Go on.",
+  "value": 900,
+  "model": "bar",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b"
+ },
+ "star_rune": {
+  "name": "Star rune",
+  "examine": "Used for casting spells.",
+  "value": 260,
+  "model": "rune",
+  "col": "#7a8af0",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "bond_rune": {
+  "name": "Bond rune",
+  "examine": "Read it before you use it.",
+  "value": 420,
+  "model": "rune",
+  "col": "#2a2a33",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "fog_rune": {
+  "name": "Fog rune",
+  "examine": "Air and water, not speaking.",
+  "value": 12,
+  "model": "rune",
+  "col": "#c8d8e8",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "ember_rune": {
+  "name": "Ember rune",
+  "examine": "Earth and fire, getting on too well.",
+  "value": 14,
+  "model": "rune",
+  "col": "#d86a2a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "blackberry": {
+  "name": "Blackberries",
+  "examine": "Fresh this morning.",
+  "value": 14,
+  "model": "round",
+  "col": "#3a1a4a",
+  "heal": 3,
+  "col2": "#6b4a2b"
+ },
+ "apple": {
+  "name": "Apple",
+  "examine": "Fresh this morning.",
+  "value": 20,
+  "model": "round",
+  "col": "#c8322a",
+  "heal": 4,
+  "col2": "#6b4a2b"
+ },
+ "cranberry": {
+  "name": "Cranberries",
+  "examine": "Fresh this morning.",
+  "value": 34,
+  "model": "round",
+  "col": "#b8203a",
+  "heal": 3,
+  "col2": "#6b4a2b"
+ },
+ "plum": {
+  "name": "Plum",
+  "examine": "Fresh this morning.",
+  "value": 48,
+  "model": "round",
+  "col": "#6a2a6a",
+  "heal": 6,
+  "col2": "#6b4a2b"
+ },
+ "juniper": {
+  "name": "Juniper berries",
+  "examine": "Fresh this morning.",
+  "value": 52,
+  "model": "round",
+  "col": "#3a4a7a",
+  "heal": 3,
+  "col2": "#6b4a2b"
+ },
+ "quince": {
+  "name": "Quince",
+  "examine": "Fresh this morning.",
+  "value": 80,
+  "model": "round",
+  "col": "#d8c040",
+  "heal": 7,
+  "col2": "#6b4a2b"
+ },
+ "barley": {
+  "name": "Barley",
+  "examine": "It has plans to be beer.",
+  "value": 5,
+  "model": "flax",
+  "col": "#d8c070",
+  "col2": "#6b4a2b"
+ },
+ "hops": {
+  "name": "Hops",
+  "examine": "Bitter about something.",
+  "value": 16,
+  "model": "herb",
+  "col": "#8ab84a",
+  "col2": "#6b4a2b"
+ },
+ "grimy_ghostfern": {
+  "name": "Grimy ghostfern",
+  "examine": "I need to clean this herb to use it.",
+  "value": 260,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "ghostfern": {
+  "name": "Ghostfern",
+  "examine": "A useful herb.",
+  "value": 264,
+  "model": "herb",
+  "col": "#cfe0d8",
+  "col2": "#6b4a2b"
+ },
+ "ghostfern_seed": {
+  "name": "Ghostfern seed",
+  "examine": "Plant in a herb patch.",
+  "value": 130,
+  "model": "seeds",
+  "col": "#cfe0d8",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "grimy_starwort": {
+  "name": "Grimy starwort",
+  "examine": "I need to clean this herb to use it.",
+  "value": 420,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "starwort": {
+  "name": "Starwort",
+  "examine": "A useful herb.",
+  "value": 424,
+  "model": "herb",
+  "col": "#8a9af0",
+  "col2": "#6b4a2b"
+ },
+ "starwort_seed": {
+  "name": "Starwort seed",
+  "examine": "Plant in a herb patch.",
+  "value": 210,
+  "model": "seeds",
+  "col": "#8a9af0",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "crab": {
+  "name": "Cooked crab",
+  "examine": "Mmm, this looks tasty.",
+  "value": 34,
+  "model": "lobster",
+  "col": "#94562a",
+  "heal": 8,
+  "col2": "#6b4a2b"
+ },
+ "boar": {
+  "name": "Roast boar",
+  "examine": "Mmm, this looks tasty.",
+  "value": 30,
+  "model": "steak",
+  "col": "#94562a",
+  "heal": 9,
+  "col2": "#6b4a2b"
+ },
+ "rabbit": {
+  "name": "Roast rabbit",
+  "examine": "Mmm, this looks tasty.",
+  "value": 24,
+  "model": "steak",
+  "col": "#94562a",
+  "heal": 7,
+  "col2": "#6b4a2b"
+ },
+ "eel": {
+  "name": "Cooked eel",
+  "examine": "Mmm, this looks tasty.",
+  "value": 150,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 13,
+  "col2": "#6b4a2b"
+ },
+ "pike": {
+  "name": "Cooked pike",
+  "examine": "Mmm, this looks tasty.",
+  "value": 270,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 16,
+  "col2": "#6b4a2b"
+ },
+ "sturgeon": {
+  "name": "Cooked sturgeon",
+  "examine": "Mmm, this looks tasty.",
+  "value": 520,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 18,
+  "col2": "#6b4a2b"
+ },
+ "moonfish": {
+  "name": "Cooked moonfish",
+  "examine": "Mmm, this looks tasty.",
+  "value": 1300,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 24,
+  "col2": "#6b4a2b"
+ },
+ "raw_rabbit": {
+  "name": "Raw rabbit",
+  "examine": "I should try cooking this.",
+  "value": 12,
+  "model": "drumstick",
+  "col": "#c89a8a",
+  "col2": "#6b4a2b"
+ },
+ "raw_eel": {
+  "name": "Raw eel",
+  "examine": "I should try cooking this.",
+  "value": 115,
+  "model": "fish",
+  "col": "#3a4a44",
+  "col2": "#6b4a2b"
+ },
+ "raw_pike": {
+  "name": "Raw pike",
+  "examine": "I should try cooking this.",
+  "value": 205,
+  "model": "fish",
+  "col": "#6a7a4a",
+  "col2": "#6b4a2b"
+ },
+ "raw_sturgeon": {
+  "name": "Raw sturgeon",
+  "examine": "I should try cooking this.",
+  "value": 400,
+  "model": "fish",
+  "col": "#5a6070",
+  "col2": "#6b4a2b"
+ },
+ "raw_moonfish": {
+  "name": "Raw moonfish",
+  "examine": "I should try cooking this.",
+  "value": 1000,
+  "model": "fish",
+  "col": "#e8d8f0",
+  "col2": "#6b4a2b"
+ },
+ "miners_pasty": {
+  "name": "Miner's pasty",
+  "examine": "Somebody cared about this.",
+  "value": 40,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 9,
+  "col2": "#6b4a2b"
+ },
+ "trappers_stew": {
+  "name": "Trapper's stew",
+  "examine": "Somebody cared about this.",
+  "value": 48,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 9,
+  "col2": "#6b4a2b"
+ },
+ "gardeners_pie": {
+  "name": "Gardener's pie",
+  "examine": "Somebody cared about this.",
+  "value": 55,
+  "model": "cake",
+  "col": "#b8703a",
+  "heal": 10,
+  "col2": "#6b4a2b"
+ },
+ "builders_breakfast": {
+  "name": "Builder's breakfast",
+  "examine": "Somebody cared about this.",
+  "value": 64,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 11,
+  "col2": "#6b4a2b"
+ },
+ "flapjack": {
+  "name": "Flapjack",
+  "examine": "Somebody cared about this.",
+  "value": 58,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 6,
+  "col2": "#6b4a2b"
+ },
+ "chowder": {
+  "name": "Sailor's chowder",
+  "examine": "Somebody cared about this.",
+  "value": 90,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 12,
+  "col2": "#6b4a2b"
+ },
+ "blackberry_tart": {
+  "name": "Blackberry tart",
+  "examine": "Somebody cared about this.",
+  "value": 98,
+  "model": "cake",
+  "col": "#b8703a",
+  "heal": 10,
+  "col2": "#6b4a2b"
+ },
+ "thinking_cake": {
+  "name": "Thinking cake",
+  "examine": "Somebody cared about this.",
+  "value": 180,
+  "model": "cake",
+  "col": "#b8703a",
+  "heal": 11,
+  "col2": "#6b4a2b"
+ },
+ "hearth_feast": {
+  "name": "Hearth feast (4)",
+  "examine": "Somebody cared about this.",
+  "value": 2600,
+  "model": "bread",
+  "col": "#b8703a",
+  "heal": 22,
+  "col2": "#6b4a2b"
+ },
+ "ale": {
+  "name": "Ale",
+  "examine": "One is plenty.",
+  "value": 12,
+  "model": "potion3",
+  "col": "#b87a2a",
+  "col2": "#6b4a2b"
+ },
+ "cider": {
+  "name": "Cider",
+  "examine": "One is plenty.",
+  "value": 26,
+  "model": "potion3",
+  "col": "#b87a2a",
+  "col2": "#6b4a2b"
+ },
+ "stout": {
+  "name": "Smith's stout",
+  "examine": "One is plenty.",
+  "value": 70,
+  "model": "potion3",
+  "col": "#b87a2a",
+  "col2": "#6b4a2b"
+ },
+ "mining_potion_3": {
+  "name": "Miner's draught(3)",
+  "examine": "3 doses.",
+  "value": 70,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "mining",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "mining_potion_2": {
+  "name": "Miner's draught(2)",
+  "examine": "2 doses.",
+  "value": 46,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "mining",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "mining_potion_1": {
+  "name": "Miner's draught(1)",
+  "examine": "1 dose.",
+  "value": 23,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "mining",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "stinkbait_potion_3": {
+  "name": "Stinkbait(3)",
+  "examine": "3 doses.",
+  "value": 60,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "stinkbait",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "stinkbait_potion_2": {
+  "name": "Stinkbait(2)",
+  "examine": "2 doses.",
+  "value": 40,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "stinkbait",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "stinkbait_potion_1": {
+  "name": "Stinkbait(1)",
+  "examine": "1 dose.",
+  "value": 20,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "stinkbait",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "tonic_potion_3": {
+  "name": "Plant tonic(3)",
+  "examine": "3 doses.",
+  "value": 85,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "tonic",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "tonic_potion_2": {
+  "name": "Plant tonic(2)",
+  "examine": "2 doses.",
+  "value": 56,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "tonic",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "tonic_potion_1": {
+  "name": "Plant tonic(1)",
+  "examine": "1 dose.",
+  "value": 28,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "tonic",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "antidote_potion_3": {
+  "name": "Antidote(3)",
+  "examine": "3 doses.",
+  "value": 95,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "antidote",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "antidote_potion_2": {
+  "name": "Antidote(2)",
+  "examine": "2 doses.",
+  "value": 63,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "antidote",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "antidote_potion_1": {
+  "name": "Antidote(1)",
+  "examine": "1 dose.",
+  "value": 31,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "antidote",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_3": {
+  "name": "Cooling draught(3)",
+  "examine": "3 doses.",
+  "value": 280,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_2": {
+  "name": "Cooling draught(2)",
+  "examine": "2 doses.",
+  "value": 186,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "cooling_potion_1": {
+  "name": "Cooling draught(1)",
+  "examine": "1 dose.",
+  "value": 93,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "cooling",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "greater_attack_potion_3": {
+  "name": "Greater attack potion(3)",
+  "examine": "3 doses.",
+  "value": 330,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "greater_attack",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "greater_attack_potion_2": {
+  "name": "Greater attack potion(2)",
+  "examine": "2 doses.",
+  "value": 220,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "greater_attack",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "greater_attack_potion_1": {
+  "name": "Greater attack potion(1)",
+  "examine": "1 dose.",
+  "value": 110,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "greater_attack",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "greater_strength_potion_3": {
+  "name": "Greater strength potion(3)",
+  "examine": "3 doses.",
+  "value": 420,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "greater_strength",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "greater_strength_potion_2": {
+  "name": "Greater strength potion(2)",
+  "examine": "2 doses.",
+  "value": 280,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "greater_strength",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "greater_strength_potion_1": {
+  "name": "Greater strength potion(1)",
+  "examine": "1 dose.",
+  "value": 140,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "greater_strength",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "greater_defence_potion_3": {
+  "name": "Greater defence potion(3)",
+  "examine": "3 doses.",
+  "value": 460,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "greater_defence",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "greater_defence_potion_2": {
+  "name": "Greater defence potion(2)",
+  "examine": "2 doses.",
+  "value": 306,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "greater_defence",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "greater_defence_potion_1": {
+  "name": "Greater defence potion(1)",
+  "examine": "1 dose.",
+  "value": 153,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "greater_defence",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "bell_tonic_potion_3": {
+  "name": "Bell tonic(3)",
+  "examine": "3 doses.",
+  "value": 620,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "bell_tonic",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "bell_tonic_potion_2": {
+  "name": "Bell tonic(2)",
+  "examine": "2 doses.",
+  "value": 413,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "bell_tonic",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "bell_tonic_potion_1": {
+  "name": "Bell tonic(1)",
+  "examine": "1 dose.",
+  "value": 206,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "bell_tonic",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "night_eye_potion_3": {
+  "name": "Night eye(3)",
+  "examine": "3 doses.",
+  "value": 900,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "potion": "night_eye",
+  "dose": 3,
+  "col2": "#6b4a2b"
+ },
+ "night_eye_potion_2": {
+  "name": "Night eye(2)",
+  "examine": "2 doses.",
+  "value": 600,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "potion": "night_eye",
+  "dose": 2,
+  "col2": "#6b4a2b"
+ },
+ "night_eye_potion_1": {
+  "name": "Night eye(1)",
+  "examine": "1 dose.",
+  "value": 300,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "potion": "night_eye",
+  "dose": 1,
+  "col2": "#6b4a2b"
+ },
+ "scrap_easy": {
+  "name": "Shiny scrap",
+  "examine": "Torn from a book by something with a beak.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f0e0a0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "scrap_medium": {
+  "name": "Shinier scrap",
+  "examine": "Torn from a book by something with a beak.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f0e0a0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "scrap_hard": {
+  "name": "Shiniest scrap",
+  "examine": "Torn from a book by something with a beak.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f0e0a0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "scrap_elite": {
+  "name": "Unreasonably shiny scrap",
+  "examine": "Torn from a book by something with a beak.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f0e0a0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "ribbon": {
+  "name": "Fenn's ribbon",
+  "examine": "For not falling off.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#d0803a",
+  "stack": true,
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "pit_mark": {
+  "name": "Pit mark",
+  "examine": "Slightly bent.",
+  "value": 0,
+  "model": "coins",
+  "col": "#a08040",
+  "stack": true,
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "job_seal": {
+  "name": "Wax seal",
+  "examine": "Provost Crisp approves.",
+  "value": 0,
+  "model": "coins",
+  "col": "#a02020",
+  "stack": true,
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "vault_token": {
+  "name": "Vault token",
+  "examine": "Good for one honest burglary.",
+  "value": 400,
+  "model": "coins",
+  "col": "#8a8a92",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "handbell": {
+  "name": "Handbell",
+  "examine": "Do not.",
+  "value": 600,
+  "model": "snare",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_arrowtips": {
+  "name": "Bellmetal arrowtips",
+  "examine": "They ring when they land.",
+  "value": 280,
+  "model": "arrowtips",
+  "col": "#c9a86a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "shard_arrowtips": {
+  "name": "Shard arrowtips",
+  "examine": "Forty small mirrors.",
+  "value": 540,
+  "model": "arrowtips",
+  "col": "#a8e0e0",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "silk_string": {
+  "name": "Silk bowstring",
+  "examine": "It has no opinion about the weather.",
+  "value": 160,
+  "model": "string",
+  "col": "#f0f0f8",
+  "col2": "#6b4a2b"
+ },
+ "carved_staff": {
+  "name": "Carved staff",
+  "examine": "Waiting for something to go on top.",
+  "value": 700,
+  "model": "staff",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b"
+ },
+ "float": {
+  "name": "Fishing float",
+  "examine": "It bobs. You watch.",
+  "value": 6,
+  "model": "round",
+  "col": "#c8322a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "trap_trigger": {
+  "name": "Trap trigger",
+  "examine": "Touchy.",
+  "value": 18,
+  "model": "shaft",
+  "col": "#8a6a3a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "garden_stake": {
+  "name": "Garden stake",
+  "examine": "For beans, and for pointing.",
+  "value": 9,
+  "model": "shaft",
+  "col": "#8a8a4a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "willow_handle": {
+  "name": "Willow handle",
+  "examine": "Fits an axe or a pickaxe.",
+  "value": 160,
+  "model": "shaft",
+  "col": "#7d7a48",
+  "col2": "#6b4a2b"
+ },
+ "yew_handle": {
+  "name": "Yew handle",
+  "examine": "Fits an axe or a pickaxe, and your hand.",
+  "value": 620,
+  "model": "shaft",
+  "col": "#6e3a26",
+  "col2": "#6b4a2b"
+ },
+ "deck_crossbow": {
+  "name": "Deck crossbow",
+  "examine": "Bolts to the boat. Bolts at the sea.",
+  "value": 9000,
+  "model": "crossbow",
+  "col": "#5a4a38",
+  "col2": "#6b4a2b"
+ },
+ "smoked_salmon": {
+  "name": "Smoked salmon",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 90,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 11,
+  "col2": "#6b4a2b"
+ },
+ "smoked_tuna": {
+  "name": "Smoked tuna",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 170,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 12,
+  "col2": "#6b4a2b"
+ },
+ "smoked_eel": {
+  "name": "Smoked eel",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 200,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 15,
+  "col2": "#6b4a2b"
+ },
+ "smoked_pike": {
+  "name": "Smoked pike",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 350,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 18,
+  "col2": "#6b4a2b"
+ },
+ "smoked_sturgeon": {
+  "name": "Smoked sturgeon",
+  "examine": "Keeps for ever. You will not let it.",
+  "value": 660,
+  "model": "fish",
+  "col": "#7a4a2a",
+  "heal": 20,
+  "col2": "#6b4a2b"
+ },
+ "ghostfern_unf": {
+  "name": "Ghostfern potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 90,
+  "model": "potion3",
+  "col": "#cfe0d8",
+  "col2": "#6b4a2b"
+ },
+ "starwort_unf": {
+  "name": "Starwort potion (unf)",
+  "examine": "I need another ingredient.",
+  "value": 150,
+  "model": "potion3",
+  "col": "#8a9af0",
+  "col2": "#6b4a2b"
+ },
+ "advice_1": {
+  "name": "Good advice",
+  "examine": "Read it to gain 1,000 XP in a skill you choose.",
+  "value": 0,
+  "model": "book",
+  "col": "#8a6a3a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "advice_2": {
+  "name": "Sound advice",
+  "examine": "Read it to gain 5,000 XP in a skill you choose.",
+  "value": 0,
+  "model": "book",
+  "col": "#3a6a8a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "advice_3": {
+  "name": "Excellent advice",
+  "examine": "Read it to gain 15,000 XP in a skill you choose.",
+  "value": 0,
+  "model": "book",
+  "col": "#8a3a6a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "advice_4": {
+  "name": "Advice you will actually take",
+  "examine": "Read it to gain 50,000 XP in a skill you choose.",
+  "value": 0,
+  "model": "book",
+  "col": "#d8b040",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "barley_seed": {
+  "name": "Barley seed",
+  "examine": "Plant it and wait.",
+  "value": 3,
+  "model": "seeds",
+  "col": "#d8c070",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "hops_seed": {
+  "name": "Hops cutting",
+  "examine": "Plant it and wait.",
+  "value": 8,
+  "model": "seeds",
+  "col": "#8ab84a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "blackberry_seed": {
+  "name": "Blackberry seed",
+  "examine": "Plant it and wait.",
+  "value": 7,
+  "model": "seeds",
+  "col": "#3a1a4a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "cranberry_seed": {
+  "name": "Cranberry seed",
+  "examine": "Plant it and wait.",
+  "value": 30,
+  "model": "seeds",
+  "col": "#b8203a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "juniper_seed": {
+  "name": "Juniper seed",
+  "examine": "Plant it and wait.",
+  "value": 60,
+  "model": "seeds",
+  "col": "#3a4a7a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "apple_seed": {
+  "name": "Apple pip",
+  "examine": "Plant it and wait.",
+  "value": 90,
+  "model": "seeds",
+  "col": "#c8322a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "plum_seed": {
+  "name": "Plum stone",
+  "examine": "Plant it and wait.",
+  "value": 220,
+  "model": "seeds",
+  "col": "#6a2a6a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "quince_seed": {
+  "name": "Quince pip",
+  "examine": "Plant it and wait.",
+  "value": 480,
+  "model": "seeds",
+  "col": "#d8c040",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "acorn": {
+  "name": "Acorn",
+  "examine": "Plant it and wait.",
+  "value": 60,
+  "model": "seeds",
+  "col": "#8a6a3a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "willow_seed": {
+  "name": "Willow cutting",
+  "examine": "Plant it and wait.",
+  "value": 160,
+  "model": "seeds",
+  "col": "#8a9a5a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "maple_seed": {
+  "name": "Maple key",
+  "examine": "Plant it and wait.",
+  "value": 420,
+  "model": "seeds",
+  "col": "#c86a3a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "yew_seed": {
+  "name": "Yew berry",
+  "examine": "Plant it and wait.",
+  "value": 1400,
+  "model": "seeds",
+  "col": "#a8283a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "elder_seed": {
+  "name": "Elder seed",
+  "examine": "Plant it and wait.",
+  "value": 4200,
+  "model": "seeds",
+  "col": "#5a8aa0",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "recipe_card": {
+  "name": "Recipe card",
+  "examine": "Marla's gran's cake. The handwriting is older than that.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f4eeda",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "notched_stick": {
+  "name": "Notched stick",
+  "examine": "Half of something.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#8a6a3a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "goose_costume": {
+  "name": "Goose costume",
+  "examine": "From a distance, in poor light.",
+  "value": 0,
+  "model": "robetop",
+  "col": "#f4f4f0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "page_seven": {
+  "name": "Page seven",
+  "examine": "Twelve sums. Somebody was in a hurry, or was not.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#f0e8d0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "old_letter": {
+  "name": "A very old letter",
+  "examine": "It has a last line now.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#e8d8b0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_osmund": {
+  "name": "Tally half (Osmund)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#5a4a3a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_ysolde": {
+  "name": "Tally half (Ysolde)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#3a5a5a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_brenna": {
+  "name": "Tally half (Brenna)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#8a3a1a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_hroald": {
+  "name": "Tally half (Hroald)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#8aa8b8",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_oriel": {
+  "name": "Tally half (Oriel)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#3a4a8a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "tally_reeve": {
+  "name": "Tally half (the Reeve)",
+  "examine": "It is waiting for the other half.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#6a5a2a",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "pet_dot": {
+  "name": "Dot",
+  "examine": "Your pet: a very small Broodmother.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_magpie_two": {
+  "name": "Baron",
+  "examine": "Your pet: a magpie who works for Nan.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_ozzy": {
+  "name": "Ozzy",
+  "examine": "Your pet: a small hollow king with a paper crown.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_boot": {
+  "name": "Left",
+  "examine": "Your pet: a boot. It follows you.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_yawn": {
+  "name": "Little Yawn",
+  "examine": "Your pet: a sleepy snowman.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_cinder": {
+  "name": "Cinder",
+  "examine": "Your pet: an ember hatchling.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_squeak": {
+  "name": "Squeak",
+  "examine": "Your pet: a page to His Excellency.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_ding": {
+  "name": "Ding",
+  "examine": "Your pet: a handbell on legs.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_ember": {
+  "name": "Pilot",
+  "examine": "Your pet: the smallest flame Brenna would let go.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_twinkle": {
+  "name": "Twinkle",
+  "examine": "Your pet: a lens with an eyelid.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_quill": {
+  "name": "Blot",
+  "examine": "Your pet: an ink spot with ambitions.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_woodcutting": {
+  "name": "Twig",
+  "examine": "Your pet: a stick insect that thinks it is a log.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_mining": {
+  "name": "Pebble",
+  "examine": "Your pet: a rock biter who has not learned to bite.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_fishing": {
+  "name": "Bubble",
+  "examine": "Your pet: a crab on a string.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_hunter": {
+  "name": "Bolt",
+  "examine": "Your pet: a rabbit with a very straight face.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_farming": {
+  "name": "Management",
+  "examine": "Your pet: a gosling. It has the look.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_smithing": {
+  "name": "Tink",
+  "examine": "Your pet: an anvil the size of a cat.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_crafting": {
+  "name": "Bobbin",
+  "examine": "Your pet: a ball of wool that rolls after you.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_cooking": {
+  "name": "Crumbs",
+  "examine": "Your pet: a pie with feet.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_fletching": {
+  "name": "Quiver",
+  "examine": "Your pet: a hedgehog.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_herblore": {
+  "name": "Ribbit",
+  "examine": "Your pet: not a witch, probably.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_runecraft": {
+  "name": "Pocket",
+  "examine": "Your pet: a paper imp from the cupboard.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_firemaking": {
+  "name": "Glim",
+  "examine": "Your pet: the marsh light, if it chooses to stay.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_agility": {
+  "name": "Ribbon",
+  "examine": "Your pet: a stoat.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_thieving": {
+  "name": "Alibi",
+  "examine": "Your pet: a ferret.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_construction": {
+  "name": "Nail",
+  "examine": "Your pet: a very small ghost of Miss Finch's cat.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_sailing": {
+  "name": "Admiral",
+  "examine": "Your pet: the gull.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8a878",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ }
+}

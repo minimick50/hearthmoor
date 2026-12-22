@@ -1,0 +1,514 @@
+class_name Windows
+extends Control
+## Pop-up windows: bank, shops, exchange, making things, building, the shipyard, port tasks, skill guides, quest log and maps.
+
+var hud: Hud
+var win: Panel
+var win_name := ""
+var bank_grid: GridContainer
+var bank_search := ""
+var bank_info: Label
+var shop_id := ""
+var shop_grid: GridContainer
+var ge_slot := -1
+var ge := {"buy": true, "id": "", "qty": 1, "price": 1}
+var make_qty := 28
+
+func setup() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Game.bank_changed.connect(func() -> void: if win_name == "bank": _fill_bank())
+	Game.inv_changed.connect(func() -> void: if win_name == "shop": _fill_shop())
+	Game.offers_changed.connect(func() -> void: if win_name == "exchange": open_exchange())
+
+func layout(v: Vector2) -> void: if win: win.position = _spot(v, win.size)
+func _spot(v: Vector2, s: Vector2) -> Vector2: return Vector2(maxf(4, (v.x - Hud.SIDE_W - s.x) / 2), maxf(4, (v.y - 168 - s.y) / 2)).floor()
+func any_open() -> bool: return win != null or hud.chat_over.visible
+func covers(m: Vector2) -> bool: return win != null and win.get_global_rect().has_point(m)
+
+func close_all() -> void:
+	if win:
+		win.queue_free()
+		win = null
+	win_name = ""
+	hud.set_action_text([])
+
+func open(id: String, title: String, s: Vector2, tex := "stone") -> Panel:
+	close_all()
+	# Only the bank, shops and the Exchange change what a click on the bag does. They turn it on after this.
+	hud.set_mode("")
+	win_name = id
+	win = Ui.panel(self, Rect2(_spot(get_viewport_rect().size, s), s), tex)
+	Ui.label(win, title, Vector2(30, 8), Ui.ORANGE if tex != "parchment" else Color("#7f0000"), 26, s.x - 60, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.button(win, "X", Rect2(s.x - 36, 8, 28, 28), func() -> void: hud.close_windows())
+	return win
+
+func entry(verb: String, target: String, fn: Callable) -> Dictionary: return {"verb": verb, "target": target, "col": "#ff9040", "fn": fn, "ui": true}
+
+# ---------------------------------------------------------------- bank
+func open_bank() -> void:
+	open("bank", "Bank of Hearthmoor", Vector2(500, 500))
+	hud.show_tab("inv")
+	hud.set_mode("bank")
+	bank_search = ""
+	var s := LineEdit.new()
+	s.placeholder_text = "Search"
+	s.position = Vector2(14, 44)
+	s.size = Vector2(150, 28)
+	s.text_changed.connect(func(t: String) -> void: bank_search = t.to_lower(); _fill_bank())
+	win.add_child(s)
+	bank_info = Ui.label(win, "", Vector2(176, 48), Color("#e0d4b8"), 18)
+	var v := Ui.scroll(win, Rect2(14, 80, 472, 366))
+	bank_grid = GridContainer.new()
+	bank_grid.columns = 9
+	v.add_child(bank_grid)
+	Ui.label(win, "Amount:", Vector2(14, 460))
+	var btns: Array = []
+	for i in 4:
+		var n: int = [1, 5, 10, 1 << 30][i]
+		btns.append(Ui.button(win, ["1", "5", "10", "All"][i], Rect2(80 + i * 42, 456, 38, 30), func() -> void:
+			hud.panels.bank_mode = n
+			for j in 4: btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if j == i else Color("#5d5040")))
+			hud.panels.refresh_inv()))
+		if hud.panels.bank_mode == n: btns[i].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	Ui.button(win, "Deposit bag", Rect2(262, 456, 106, 30), func() -> void: Game.deposit_all())
+	Ui.button(win, "Deposit worn", Rect2(374, 456, 112, 30), func() -> void: Game.deposit_worn())
+	_fill_bank()
+
+func _fill_bank() -> void:
+	Ui.clear(bank_grid)
+	bank_info.text = "%d items, worth about %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
+	for b: Dictionary in Game.bank:
+		if bank_search != "" and not DB.item_name(b.id).to_lower().contains(bank_search): continue
+		var id: String = b.id
+		var s := ItemSlot.new()
+		s.custom_minimum_size = Vector2(48, 44)
+		s.put(id, int(b.qty))
+		s.entries = func() -> Array:
+			var l: Array = []
+			var order := [1, 5, 10, 1 << 30]
+			order.erase(hud.panels.bank_mode)
+			order.push_front(hud.panels.bank_mode)
+			for n: int in order: l.append(entry("Withdraw-%s" % ("All" if n > 1000 else str(n)), DB.item_name(id), func() -> void: Game.withdraw(id, n)))
+			l.append(entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine)))
+			return l
+		bank_grid.add_child(s)
+
+# ---------------------------------------------------------------- shops
+func stock(id: String) -> Dictionary:
+	if not Game.shop_stock.has(id):
+		Game.shop_stock[id] = {}
+		for s: Array in DB.SHOPS[id].stock: Game.shop_stock[id][s[0]] = s[1]
+	return Game.shop_stock[id]
+
+func open_shop(id: String) -> void:
+	shop_id = id
+	open("shop", DB.SHOPS[id].name, Vector2(480, 380))
+	hud.show_tab("inv")
+	hud.set_mode("shop")
+	var v := Ui.scroll(win, Rect2(16, 50, 450, 280))
+	shop_grid = GridContainer.new()
+	shop_grid.columns = 7
+	shop_grid.add_theme_constant_override("h_separation", 14)
+	shop_grid.add_theme_constant_override("v_separation", 8)
+	v.add_child(shop_grid)
+	Ui.label(win, "Left-click an item for its price. Right-click to buy or sell.", Vector2(16, 344), Color("#e0d4b8"), 18, 448, HORIZONTAL_ALIGNMENT_CENTER)
+	_fill_shop()
+
+func buy_price(id: String) -> int: return maxi(1, int(DB.items[id].value))
+func sell_price(id: String) -> int: return int(int(DB.items[id].value) * 0.4)
+
+func _fill_shop() -> void:
+	Ui.clear(shop_grid)
+	var st := stock(shop_id)
+	for id: String in st:
+		var s := ItemSlot.new()
+		s.put(id, int(st[id]))
+		s.dim = int(st[id]) <= 0
+		s.entries = func() -> Array:
+			var nm := DB.item_name(id)
+			var l: Array = [entry("Value", "%s  (%s coins)" % [nm, Ui.commas(buy_price(id))], func() -> void: Game.say("%s: costs %s coins." % [nm, Ui.commas(buy_price(id))]))]
+			for n: int in [1, 5, 10, 50]: l.append(entry("Buy %d" % n, nm, func() -> void: shop_buy(id, n)))
+			l.append(entry("Examine", nm, func() -> void: Game.say(DB.items[id].examine)))
+			return l
+		shop_grid.add_child(s)
+
+func shop_buy(id: String, n: int) -> void:
+	var st := stock(shop_id)
+	var got := 0
+	var most := mini(n, int(st.get(id, 0)))
+	if most == 0: Game.say("The shop has run out of stock."); return
+	if DB.stackable(id):
+		got = mini(most, Game.count("coins") / buy_price(id))
+		if got > 0:
+			if not Game.can_hold(id): Game.say("You don't have enough inventory space."); return
+			Game.remove_item("coins", got * buy_price(id))
+			Game.add_item(id, got)
+	else:
+		while got < most and Game.has("coins", buy_price(id)):
+			Game.remove_item("coins", buy_price(id))
+			if Game.free_slots() == 0:
+				Game.add_item("coins", buy_price(id))
+				Game.say("You don't have enough inventory space.")
+				break
+			Game.add_item(id)
+			got += 1
+	if got == 0 and Game.count("coins") < buy_price(id): Game.say("You don't have enough coins.")
+	st[id] = int(st[id]) - got
+	if got > 0: Game.note("buy", id, got)
+	if got > 0: Sfx.play("coins", 0.6)
+	if win_name == "shop": _fill_shop()
+
+func shop_sell(id: String, n: int) -> void:
+	var st := stock(shop_id)
+	if id == "coins" or DB.items[id].get("untradeable", false): Game.say("You can't sell that."); return
+	if not DB.SHOPS[shop_id].get("buys_all", false) and not st.has(id): Game.say("This shop doesn't buy that. Try Odile's General Store."); return
+	n = mini(n, Game.count(id))
+	Game.remove_item(id, n)
+	if sell_price(id) * n > 0: Game.give("coins", sell_price(id) * n)
+	st[id] = int(st.get(id, 0)) + n
+	if n > 0: Game.note("sell", id, n)
+	Sfx.play("coins", 0.6)
+	_fill_shop()
+
+func restock() -> void:
+	for sid: String in Game.shop_stock:
+		var base: Dictionary = {}
+		for s: Array in DB.SHOPS[sid].stock: base[s[0]] = s[1]
+		var st: Dictionary = Game.shop_stock[sid]
+		for id: String in st.keys():
+			var b: int = base.get(id, 0)
+			st[id] = move_toward(int(st[id]), b, maxi(1, b / 20))
+			if int(st[id]) == 0 and b == 0: st.erase(id)
+	if win_name == "shop": _fill_shop()
+
+# ---------------------------------------------------------------- exchange
+func open_exchange() -> void:
+	open("exchange", "Hearthmoor Exchange", Vector2(520, 430))
+	hud.show_tab("inv")
+	hud.set_mode("exchange")
+	for i in 4:
+		var r := Rect2(16 + (i % 2) * 248, 50 + (i / 2) * 160, 240, 150)
+		var p := Ui.panel(win, r, "dark")
+		var o = Game.offers[i]
+		if o == null:
+			Ui.label(p, "Empty slot", Vector2(0, 20), Color("#e0d4b8"), 20, 240, HORIZONTAL_ALIGNMENT_CENTER)
+			Ui.button(p, "Buy", Rect2(24, 70, 90, 44), func() -> void: _search(i), 22)
+			Ui.button(p, "Sell", Rect2(126, 70, 90, 44), func() -> void: ge_slot = i; Game.say("Click an item in your inventory to sell it."), 22)
+		else:
+			Ui.label(p, "%s %s" % ["Buying" if o.buy else "Selling", DB.item_name(o.id)], Vector2(8, 8), Ui.ORANGE, 18, 224, HORIZONTAL_ALIGNMENT_CENTER)
+			Ui.icon(p, DB.icon(o.id), Vector2(14, 40), 44)
+			Ui.label(p, "%d / %d at %s each" % [o.done, o.qty, Ui.commas(o.price)], Vector2(66, 40), Color.WHITE, 17)
+			var bar := ColorRect.new()
+			bar.color = Color("#1c1710"); bar.position = Vector2(66, 66); bar.size = Vector2(160, 14)
+			p.add_child(bar)
+			var f := ColorRect.new()
+			f.color = Color("#2f9a2f") if int(o.done) >= int(o.qty) else Color("#c88a1e"); f.position = bar.position; f.size = Vector2(160.0 * int(o.done) / int(o.qty), 14)
+			p.add_child(f)
+			var have := int(o.gold) > 0 or int(o["items"]) > 0
+			var cb := Ui.button(p, "Collect", Rect2(20, 104, 96, 32), func() -> void: Exchange.collect(i))
+			cb.disabled = not have
+			if int(o.done) < int(o.qty): Ui.button(p, "Cancel", Rect2(124, 104, 96, 32), func() -> void: Exchange.cancel(i))
+	Ui.label(win, "Fair prices fill quickly. Offers carry on while you are away. Sales are taxed at 2%.", Vector2(16, 384), Color("#e0d4b8"), 18, 488, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _search(slot: int) -> void:
+	ge_slot = slot
+	open("ge_search", "What would you like to buy?", Vector2(440, 440))
+	var s := LineEdit.new()
+	s.placeholder_text = "Type an item name"
+	s.position = Vector2(20, 50)
+	s.size = Vector2(400, 32)
+	win.add_child(s)
+	var v := Ui.scroll(win, Rect2(20, 92, 404, 330))
+	var fill := func(t: String) -> void:
+		Ui.clear(v)
+		var n := 0
+		for id: String in DB.items:
+			if n >= 40: break
+			if not Exchange.tradeable(id) or (t != "" and not DB.item_name(id).to_lower().contains(t.to_lower())): continue
+			n += 1
+			var b := Button.new()
+			b.text = "          %s   -   %s coins" % [DB.item_name(id), Ui.commas(Exchange.guide_price(id))]
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.custom_minimum_size.y = 40
+			b.focus_mode = Control.FOCUS_NONE
+			b.pressed.connect(func() -> void: ge = {"buy": true, "id": id, "qty": 1, "price": Exchange.guide_price(id)}; _offer())
+			v.add_child(b)
+			Ui.icon(b, DB.icon(id), Vector2(6, 2))
+	s.text_changed.connect(fill)
+	fill.call("")
+	s.grab_focus()
+
+func offer_sell(id: String) -> void:
+	if not Exchange.tradeable(id): Game.say("You can't sell that here."); return
+	if ge_slot < 0 or Game.offers[ge_slot] != null: ge_slot = Game.offers.find(null)
+	if ge_slot < 0: Game.say("All four offer slots are in use."); return
+	ge = {"buy": false, "id": id, "qty": Game.count(id), "price": Exchange.guide_price(id)}
+	_offer()
+
+func _offer() -> void:
+	open("ge_offer", ("Buy: " if ge.buy else "Sell: ") + DB.item_name(ge.id), Vector2(420, 330))
+	hud.set_mode("exchange")
+	Ui.icon(win, DB.icon(ge.id), Vector2(188, 44), 48)
+	var lq := Ui.label(win, "", Vector2(0, 100), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
+	var lp := Ui.label(win, "", Vector2(0, 172), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
+	var lt := Ui.label(win, "", Vector2(0, 236), Ui.YELLOW, 18, 420, HORIZONTAL_ALIGNMENT_CENTER)
+	var g := Exchange.guide_price(ge.id)
+	var up := func() -> void:
+		var top := Game.count(ge.id) if not ge.buy else 100000
+		ge.qty = clampi(ge.qty, 1, maxi(1, top))
+		ge.price = maxi(1, ge.price)
+		lq.text = "Quantity: %s" % Ui.commas(ge.qty)
+		lp.text = "Price each: %s   (guide %s)" % [Ui.commas(ge.price), Ui.commas(g)]
+		lt.text = "Total: %s coins\n%s" % [Ui.commas(ge.qty * ge.price), "You can buy %s more of these for now." % Ui.commas(Exchange.limit(ge.id) - Exchange.bought(ge.id)) if ge.buy else "After tax: %s" % Ui.commas(ge.qty * ge.price - Exchange.tax(ge.qty * ge.price))]
+	var qs := [[-10, "-10"], [-1, "-1"], [1, "+1"], [10, "+10"], [100, "+100"]]
+	for i in qs.size(): Ui.button(win, qs[i][1], Rect2(48 + i * 66, 130, 60, 30), func() -> void: ge.qty = (0 if ge.qty == 1 and qs[i][0] > 1 else ge.qty) + qs[i][0]; up.call())
+	var ps := [["-5%", 0.95], ["Guide", 0.0], ["+5%", 1.05]]
+	for i in ps.size(): Ui.button(win, ps[i][0], Rect2(108 + i * 70, 202, 64, 30), func() -> void:
+		var old: int = ge.price
+		ge.price = g if ps[i][1] == 0.0 else roundi(ge.price * ps[i][1])
+		if ge.price == old and ps[i][1] != 0.0: ge.price += 1 if ps[i][1] > 1.0 else -1
+		up.call())
+	Ui.button(win, "Confirm offer", Rect2(110, 284, 200, 36), func() -> void: if Exchange.place(ge_slot, ge.buy, ge.id, ge.qty, ge.price): ge_slot = -1; open_exchange(), 20)
+	up.call()
+
+# ---------------------------------------------------------------- making things
+func open_make(list: Array[Dictionary], at: WorldObject) -> void:
+	list = list.duplicate()
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.level < b.level)
+	var cols := mini(6, maxi(3, list.size()))
+	var rows := ceili(list.size() / float(cols))
+	var s := Vector2(cols * 84 + 44, minf(130 + rows * 94, 470))
+	open("make", "What would you like to %s?" % ("make" if list.size() > 1 else String(list[0].verb).get_slice(" ", 0)), Vector2(maxf(s.x, 380), s.y))
+	var v := Ui.scroll(win, Rect2(20, 46, win.size.x - 34, s.y - 104))
+	var g := GridContainer.new()
+	g.columns = cols
+	v.add_child(g)
+	for r in list:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(80, 88)
+		b.focus_mode = Control.FOCUS_NONE
+		var ok := Game.lvl(r.skill) >= int(r.level) and Actions.can_make(r)
+		var needs := ""
+		for i: String in r["in"]: needs += "\n%d x %s" % [r["in"][i], DB.item_name(i)]
+		b.tooltip_text = "%s\n%s level %d, %s XP%s" % [DB.item_name(r.out), String(r.skill).capitalize(), r.level, str(r.xp).trim_suffix(".0"), needs]
+		b.pressed.connect(func() -> void: var q := make_qty; hud.close_windows(); Actions.produce(r, q, at))
+		g.add_child(b)
+		var ic := Ui.icon(b, DB.icon(r.out), Vector2(20, 4), 40)
+		if not ok: ic.modulate = Color(0.3, 0.3, 0.3)
+		Ui.label(b, DB.item_name(r.out), Vector2(2, 44), Color.WHITE if ok else Color("#a09080"), 15, 76, HORIZONTAL_ALIGNMENT_CENTER)
+		if r.qty > 1: Ui.label(b, "x%d" % r.qty, Vector2(4, 0), Ui.YELLOW, 15)
+	Ui.label(win, "Amount:", Vector2(24, win.size.y - 44))
+	var btns: Array = []
+	for i in 4:
+		var n: int = [1, 5, 10, 28][i]
+		btns.append(Ui.button(win, ["1", "5", "10", "All"][i], Rect2(100 + i * 52, win.size.y - 48, 46, 32), func() -> void:
+			make_qty = n
+			for j in 4: btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if j == i else Color("#5d5040")))))
+		if make_qty == n: btns[i].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+
+# ---------------------------------------------------------------- skill guides
+static func unlocks(skill: String) -> Array:
+	var l: Array = []
+	for id: String in DB.items:
+		var it: Dictionary = DB.items[id]
+		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Wield " if it.equip.slot in ["weapon", "shield"] else ("Fire " if it.equip.slot == "ammo" else "Wear ")) + it.name.to_lower(), id])
+	for r in DB.recipes: if r.skill == skill and r.xp > 1.0: l.append([r.level, "%s: %s" % [String(r.verb).get_slice(" ", 0).capitalize(), DB.item_name(r.out)], r.out])
+	match skill:
+		"strength":
+			var last := 0
+			for n in range(1, 100):
+				var hit := int(((n + 11) * 64 + 320) / 640.0)
+				if hit > last: l.append([n, "Hit up to %d with bare hands" % hit, "strength_potion_3"])
+				last = hit
+		"woodcutting": for t: String in DB.TREES: l.append([DB.TREES[t].level, "Chop %s" % ("trees" if t == "tree" else t + " trees"), DB.TREES[t].log])
+		"mining": for r: String in DB.ROCKS: l.append([DB.ROCKS[r].level, "Mine %s" % r, DB.ROCKS[r].ore if DB.ROCKS[r].ore != "" else "uncut_ruby"])
+		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
+		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + DB.item_name(g).to_lower(), g])
+		"runecraft": for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s runes" % a, a + "_rune"])
+		"farming": for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + DB.item_name(DB.CROPS[c].gives).to_lower().replace("grimy ", ""), c])
+		"thieving":
+			for p: String in DB.PICKPOCKET: l.append([DB.PICKPOCKET[p].level, "Pickpocket: " + DB.NPCS[p].name, "coins"])
+			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Steal from the %s" % WorldObject.DEFS[s].name.to_lower(), DB.STALLS[s].loot[0][0]])
+			l.append([45, "Pick the lock on the old chest", "uncut_emerald"])
+		"construction":
+			for m: String in House.ROOMS: if m != "garden": l.append([House.ROOMS[m][0], "Room: " + m, "stone_brick"])
+			for k: String in House.BUILDS: for i in House.BUILDS[k].size(): l.append([House.BUILDS[k][i][1], "Build: " + String(House.BUILDS[k][i][0]).to_lower(), House.model(k, i + 1)])
+			for i in range(2, Sea.HULLS.size()): l.append([Sea.HULLS[i].build, "Boat: " + String(Sea.HULLS[i].name).to_lower(), Sea.HULLS[i].model])
+		"hunter":
+			for n: String in Hunter.PREY: l.append([Hunter.PREY[n].level, "%s: %s" % [{"snare": "Bird snare", "box": "Box trap", "log": "Deadfall", "net": "Net trap", "": "Butterfly net"}[Hunter.PREY[n].trap], DB.NPCS[n].name], {"finch": "feather", "heron": "feather", "wagtail": "raw_bird", "lynx": "lynx_fur"}.get(n, Hunter.PREY[n].loot[0][0])])
+			for i in 4: l.append([[20, 40, 60, 80][i], "Set %d traps at once" % (i + 2), "box_trap"])
+		"sailing":
+			for q: Array in Sea.ZONES: l.append([q[1], "Sail the " + q[0], "boat_raft"])
+			for i in range(2, Sea.HULLS.size()): l.append([Sea.HULLS[i].level, "Boat: " + String(Sea.HULLS[i].name).to_lower(), Sea.HULLS[i].model])
+			for i in range(2, Sea.SAILS.size()): l.append([Sea.SAILS[i].level, "Fit: " + String(Sea.SAILS[i].name).to_lower(), "cloth"])
+			for i in range(1, Sea.HOOKS.size()): l.append([Sea.HOOKS[i].level, "Fit: " + String(Sea.HOOKS[i].name).to_lower(), "boat_hook"])
+			for w: String in Sea.WRECKS: l.append([Sea.WRECKS[w].level, "Salvage: %s wrecks" % w, w + "_salvage"])
+			for q: String in Sea.RACES: l.append([Sea.RACES[q].level, "Race: " + Sea.RACES[q].name, "navigator_cape"])
+		"agility": l.append([1, "Fenn's agility course", "leather_boots"]); l.append([15, "Stepping stones over the river", "leather_boots"])
+		"slayer": for n: String in DB.NPCS: if DB.NPCS[n].has("slayer"): l.append([DB.NPCS[n].slayer, "Fight: " + DB.NPCS[n].name, "steel_sword"])
+		"magic": for s: Dictionary in DB.SPELLS: l.append([s.level, "Cast " + s.name, "staff_fire"])
+		"prayer": for p: Dictionary in DB.PRAYERS: l.append([p.level, p.name, p.icon])
+		"herblore": for h: Array in [["mossleaf", 1], ["bitterwort", 5], ["silverthyme", 20], ["emberroot", 25], ["dreamcap", 40], ["frostbloom", 54]]: l.append([h[1], "Clean " + h[0], h[0]])
+	l.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
+	return l
+
+static func unlocks_at(skill: String, level: int) -> Array:
+	var o: Array = []
+	for u: Array in unlocks(skill): if int(u[0]) == level and o.size() < 3: o.append(u[1])
+	return o
+
+const HOW := {"attack": "Fight with the Accurate style.", "strength": "Fight with the Aggressive style.", "defence": "Fight with the Defensive style.", "hitpoints": "Rises whenever you deal damage. Each level gives one more Hitpoint.", "ranged": "Fight with a bow and arrows.", "magic": "Cast spells with runes.", "prayer": "Bury bones. Recharge at the chapel altar.",
+	"mining": "Mine rocks at the Ironback Mine.", "smithing": "Smelt ore in a furnace, then hammer bars at an anvil.", "fishing": "Fish at the docks, the river and Willow Pond.", "cooking": "Cook food on a range or a fire.", "woodcutting": "Chop trees with an axe.", "firemaking": "Use a tinderbox on logs.", "crafting": "Sew leather, spin wool, cut gems and make jewellery.", "fletching": "Use a knife on logs to make bows and arrows.",
+	"runecraft": "Carry rune essence to a rune altar.", "agility": "Run the course east of the river.", "thieving": "Pickpocket people and steal from stalls.", "herblore": "Clean herbs and mix potions.", "farming": "Rake, plant and harvest patches at Millbrook Farm.", "slayer": "Get assignments from Captain Rhea, north-west of the square.",
+	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Set traps near animals and check them, or net butterflies. Start at the Trapper's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
+
+func open_guide(skill: String) -> void:
+	open("guide", skill.capitalize(), Vector2(440, 470), "parchment")
+	Ui.label(win, HOW[skill], Vector2(24, 42), Color.BLACK, 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Level %d    XP %s" % [Game.lvl(skill), Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(20, 110, 404, 344))
+	v.add_theme_constant_override("separation", 0)
+	for u: Array in unlocks(skill):
+		var row := Control.new()
+		row.custom_minimum_size.y = 34
+		v.add_child(row)
+		var ok := Game.lvl(skill) >= int(u[0])
+		Ui.label(row, str(u[0]), Vector2(8, 7), Color("#005f00") if ok else Color("#7f0000"), 19)
+		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
+		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
+
+# ---------------------------------------------------------------- quests
+func open_quest(q: String) -> void:
+	var d: Dictionary = DB.QUESTS[q]
+	open("quest", d.name, Vector2(440, 330), "parchment")
+	var st: int = Game.quests[q]
+	var t: String = d.start if st == 0 else ("You have finished this quest!" if st >= 100 else d.stages[st])
+	Ui.label(win, t, Vector2(30, 60), Color.BLACK, 19, 380)
+	Ui.label(win, "Reward: " + ", ".join(Quest.reward_lines(q)), Vector2(30, 260), Color("#000080"), 18, 380)
+
+func quest_complete(q: String) -> void:
+	open("quest_done", "Quest finished", Vector2(420, 260), "parchment")
+	Ui.label(win, "%s" % DB.QUESTS[q].name, Vector2(20, 54), Color.BLACK, 24, 380, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.icon(win, DB.icon(DB.QUESTS[q].get("icon", "coins")), Vector2(178, 118), 64)
+	Ui.label(win, "You gain: " + ", ".join(Quest.reward_lines(q)), Vector2(30, 196), Color("#000080"), 18, 360, HORIZONTAL_ALIGNMENT_CENTER)
+
+# ---------------------------------------------------------------- world map
+func toggle_map() -> void:
+	if win_name == "map": close_all(); return
+	open_map(Game.aboard or Game.player.tile.x >= 128)
+
+func open_map(sea: bool) -> void:
+	hud.close_windows()
+	open("map", "Sea Chart" if sea else "Hearthmoor Isle", Vector2(560, 384 if sea else 540), "dark")
+	win.position.y = 4
+	var m := MapView.new()
+	m.sea = sea
+	m.position = Vector2(20, 44)
+	m.size = Vector2(520, 264 if sea else 480)
+	win.add_child(m)
+	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "Isle map" if sea else "Sea chart", Rect2(8, 8, 90, 28), func() -> void: open_map(not sea), 16)
+	if sea:
+		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, 318), Color("#e0d4b8"), 16, 528, HORIZONTAL_ALIGNMENT_CENTER)
+		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, 346), Ui.YELLOW, 18, 528, HORIZONTAL_ALIGNMENT_CENTER)
+
+# ---------------------------------------------------------------- building
+## "3 / 5 Oak plank" for each material, green when you have enough.
+func _needs(parent: Control, needs: Dictionary, pos: Vector2, coins := 0) -> void:
+	var x := pos.x
+	var all := needs.duplicate()
+	if coins > 0: all["coins"] = coins
+	for i: String in all:
+		var have := Game.count(i)
+		var ic := Ui.icon(parent, DB.icon(i), Vector2(x, pos.y), 26)
+		ic.mouse_filter = Control.MOUSE_FILTER_STOP
+		ic.tooltip_text = DB.item_name(i)
+		var l := Ui.label(parent, "%s/%s" % [Ui.qty_text(have), Ui.qty_text(all[i])], Vector2(x + 27, pos.y + 4), Color("#60f060") if have >= int(all[i]) else Color("#ff7050"), 16)
+		x += 34 + l.get_minimum_size().x + 6
+
+func open_build(o: WorldObject) -> void:
+	var k: String = o.data.kind
+	var list: Array = House.BUILDS[k]
+	var now := House.tier(o.data.pid)
+	open("build", "Build: %s" % House.spot_name(o).replace(" space", ""), Vector2(500, 92 + list.size() * 92))
+	for i in list.size():
+		var b: Array = list[i]
+		var p := Ui.panel(win, Rect2(14, 46 + i * 92, 472, 86), "dark")
+		var ok := Game.lvl("construction") >= int(b[1])
+		var ic := Ui.icon(p, DB.icon(House.model(k, i + 1)), Vector2(8, 10), 64)
+		if not ok: ic.modulate = Color(0.35, 0.35, 0.35)
+		Ui.label(p, "%s  (level %d)" % [b[0], b[1]], Vector2(82, 5), Ui.ORANGE if ok else Color("#ff7050"), 19)
+		Ui.label(p, b[3], Vector2(82, 27), Color("#e0d4b8"), 16)
+		_needs(p, b[2], Vector2(82, 52))
+		if now == i + 1: Ui.label(p, "Built", Vector2(384, 30), Ui.GREEN, 20, 76, HORIZONTAL_ALIGNMENT_CENTER)
+		else:
+			var bt := Ui.button(p, "Build", Rect2(388, 26, 72, 34), func() -> void: hud.close_windows(); House.build(o, i + 1), 20)
+			bt.tooltip_text = "%s XP" % Ui.commas(int(House.xp_of(b[2])))
+			bt.disabled = not ok
+	Ui.label(win, "You need a hammer and a saw. Better materials give more XP.", Vector2(14, win.size.y - 36), Color("#e0d4b8"), 17, 472, HORIZONTAL_ALIGNMENT_CENTER)
+
+func open_book(title: String, text: String) -> void:
+	open("book", title, Vector2(400, 240), "parchment")
+	Ui.label(win, text, Vector2(34, 64), Color.BLACK, 20, 332, HORIZONTAL_ALIGNMENT_CENTER)
+
+func open_wardrobe() -> void:
+	open("wardrobe", "Wardrobe", Vector2(460, 270))
+	hud.look_editor(win, 52.0, true)
+
+# ---------------------------------------------------------------- shipyard and port tasks
+func open_shipyard() -> void:
+	open("shipyard", "Merrin's Shipyard", Vector2(520, 372))
+	var h := Sailing.hull()
+	Ui.label(win, "Your %s: %.1f knots, %d cargo" % [String(h.name).to_lower(), Sailing.speed() * 4.0, h.cargo], Vector2(14, 42), Ui.YELLOW, 18, 492, HORIZONTAL_ALIGNMENT_CENTER)
+	var y := 68.0
+	for kind: String in ["hull", "sail", "hook"]:
+		var list := Sailing.parts(kind)
+		var n := int(Game.boat[kind])
+		var p := Ui.panel(win, Rect2(14, y, 492, 92), "dark")
+		y += 98
+		var pic: String = {"hull": h.model, "sail": "cloth", "hook": "boat_hook"}[kind]
+		if n + 1 >= list.size():
+			Ui.icon(p, DB.icon(pic), Vector2(8, 14), 64)
+			Ui.label(p, "%s: the best there is" % list[n].name, Vector2(84, 32), Ui.GREEN, 20)
+			continue
+		var u: Dictionary = list[n + 1]
+		Ui.icon(p, DB.icon(u.get("model", pic)), Vector2(8, 14), 64)
+		Ui.label(p, u.name, Vector2(84, 5), Ui.ORANGE, 20)
+		var what: String = {"hull": "%.1f knots, carries %d cargo" % [float(u.get("speed", 0)) * 4.0, u.get("cargo", 0)], "sail": "%.1f knots faster" % ((float(u.get("speed", 0)) - float(list[n].get("speed", 0))) * 4.0), "hook": "Hauls salvage from wrecks" if n == 0 else "Hauls salvage faster"}[kind]
+		var ok: bool = Game.lvl("sailing") >= int(u.level) and Game.lvl("construction") >= int(u.get("build", 1))
+		Ui.label(p, "%s.  Needs Sailing %d%s" % [what, u.level, ", Construction %d" % u.build if u.has("build") else ""], Vector2(84, 29), Color("#e0d4b8") if ok else Color("#ff7050"), 16)
+		_needs(p, u.needs, Vector2(84, 56), u.coins)
+		var bt := Ui.button(p, "Build", Rect2(416, 50, 66, 34), func() -> void: Sailing.upgrade(kind); open_shipyard(), 18)
+		bt.disabled = not ok
+
+func open_port(port: String) -> void:
+	open("port", "%s: port tasks" % Sea.PORTS[port].name, Vector2(520, 424))
+	var here: Array = []
+	for j: Dictionary in Game.boat.jobs: here.append(j)
+	Ui.label(win, "On your boat (%d of %d)" % [here.size(), Sailing.hull().cargo if Sailing.owned() else 0], Vector2(18, 42), Ui.YELLOW, 18)
+	var v := Ui.scroll(win, Rect2(14, 64, 492, 112))
+	if here.is_empty(): Ui.label(v, "No cargo aboard." if Sailing.owned() else "You need a boat to carry cargo. Merrin at Saltwhistle Docks can help.", Vector2.ZERO, Color("#e0d4b8"), 17)
+	for j: Dictionary in here:
+		var row := Control.new()
+		row.custom_minimum_size.y = 32
+		v.add_child(row)
+		var at: bool = j.to == port
+		Ui.label(row, "%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name], Vector2(6, 6), Ui.GREEN if at else Color("#e0d4b8"), 18)
+		if at: Ui.button(row, "Deliver", Rect2(382, 1, 90, 29), func() -> void: Sailing.deliver(port); open_port(port))
+		else: Ui.button(row, "Drop task", Rect2(382, 1, 90, 29), func() -> void: Game.boat.jobs.erase(j); open_port(port), 16)
+	Ui.label(win, "On the board", Vector2(18, 182), Ui.YELLOW, 18)
+	var l := Sailing.offers(port)
+	for i in l.size():
+		var j: Dictionary = l[i]
+		var p := Ui.panel(win, Rect2(14, 206 + i * 70, 492, 64), "dark")
+		if j.is_empty():
+			Ui.label(p, "Nothing here for now. Check back later.", Vector2(12, 20), Color("#a09880"), 18)
+			continue
+		if j.kind == "courier":
+			Ui.icon(p, DB.icon("small_salvage"), Vector2(8, 8), 46)
+			Ui.label(p, "Carry %s to %s" % [j.goods, Sea.PORTS[j.to].name], Vector2(64, 8), Ui.ORANGE, 19)
+		else:
+			Ui.icon(p, DB.icon(j.item), Vector2(8, 8), 46)
+			Ui.label(p, "Wanted here: %d x %s" % [j.n, DB.item_name(j.item)], Vector2(64, 8), Ui.ORANGE, 19)
+		Ui.label(p, "%s Sailing XP, %s coins" % [Ui.commas(int(j.xp)), Ui.commas(int(j.coins))], Vector2(64, 34), Color("#e0d4b8"), 17)
+		Ui.button(p, "Accept" if j.kind == "courier" else "Hand in", Rect2(396, 15, 84, 34), func() -> void: Sailing.accept(port, i); open_port(port))

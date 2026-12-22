@@ -1,0 +1,332 @@
+class_name Talk
+extends RefCounted
+## Conversations and quests. Each talk is a simple script: `await c.npc("...")`, `await c.me("...")`, `await c.ask([...])`.
+
+signal next(choice: int)
+var who: Npc
+
+static func start(n: Npc, opt: String) -> void:
+	var c := Talk.new()
+	c.who = n
+	Game.hud.begin_talk(c)
+	c.run(n.id, opt)
+
+func npc(text: String) -> void:
+	Game.hud.show_talk(who.def.name, text)
+	await next
+
+func me(text: String) -> void:
+	Game.hud.show_talk(Game.player_name, text, true)
+	await next
+
+## Somebody else in the conversation, by their row in DB.NPCS.
+func other(id: String, text: String) -> void:
+	Game.hud.show_talk(DB.NPCS[id].name, text)
+	await next
+
+## A line that nobody says.
+func note(text: String) -> void:
+	Game.hud.show_talk("", text)
+	await next
+
+## The same with a picture of an item, for giving and finding things.
+func item(id: String, text: String) -> void:
+	Game.hud.show_talk("", text, false, id)
+	await next
+
+## Hands over items. Returns false, and says what is missing, if the player does not have them: [[id, amount], ...].
+func take(list: Array) -> bool:
+	for i: Array in list: if not Game.has(i[0], i[1]): return false
+	for i: Array in list: Game.remove_item(i[0], i[1])
+	return true
+
+## Leaves the conversation open for a window that is about to appear, such as a shop. Call it, open the window, then return true.
+func leave() -> void: Game.hud.end_talk(self)
+
+func ask(options: Array) -> int:
+	Game.hud.show_choices("You say:", options)
+	return await next
+
+func run(id: String, opt: String) -> void:
+	if await Packs.talk(self, id, opt):
+		Game.hud.end_talk(self)
+		return
+	match id:
+		"guide": await guide()
+		"baker": await baker()
+		"trader": await trader()
+		"priest": await priest()
+		"wizard": await wizard()
+		"slayer_master": await slayer(opt == "Assignment")
+		"tanner": await tanner()
+		"smith":
+			await npc("Welcome to my forge. Smelt your ore in the furnace, then hammer the bars on an anvil.")
+			await npc("Copper and tin make bronze. You'll find both at the Ironback Mine, north-east over the river.")
+			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("smithy"); return
+		"gardener":
+			await npc("Hello, dear! These patches are free for anyone to use.")
+			await npc("Rake the weeds, plant a seed with a dibber, then come back when it has grown. Vegetables need a spade to dig up.")
+			await npc("Compost keeps crops from dying. The bin over there turns weeds into compost.")
+			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("farming"); return
+		"herbalist":
+			if Game.lvl("herblore") < 3 and not Game.flags.get("yarrow", false):
+				Game.flags["yarrow"] = true
+				await npc("Never mixed anything? Hold this. Smell it. No, don't drink it. Good, that's most of what they teach at the academy.")
+				Game.add_xp("herblore", 180.0)
+				Game.give("mossleaf"); Game.give("vial_water"); Game.give("spider_fang")
+				await npc("Put the mossleaf in the vial, then add the spider fang. That's an Attack potion, and that's you a herbalist.")
+			await npc("Potions, is it? Clean a herb, put it in a vial of water, then add a second ingredient.")
+			await npc("Mossleaf and spider fang make an Attack potion. Spiders live in Greyoak Forest.")
+			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("herbs"); return
+		"sawyer":
+			await sawyer()
+			if talk_done: return
+		"trapper":
+			await trapper()
+			if talk_done: return
+		"shipwright":
+			await shipwright()
+			if talk_done: return
+		"keeper":
+			await npc("Welcome to Gull Rock! It's mostly gulls and rock. The palm wagtails are worth a snare, if you have the patience.")
+			await npc("Buoys start just off the harbour mouth. Sail the Gull Rock Run fast enough and there's prize money in it.")
+			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("chandlery"); return
+		"islander":
+			await npc("You made it through the Strait! Help yourself to coconuts. Just don't stand under them.")
+			await npc("Grey hoppers live in the long grass. Box traps work best. The smugglers on the far beach are less friendly.")
+			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("key"); return
+		"furrier":
+			await npc("Close the door, you're letting the cold in! Oh, there is no door. That explains a lot.")
+			await npc("Snow lynx hunt west of here. Their fur makes the finest cloak there is. Mind the wolves to the east.")
+			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("furs"); return
+		"hermit":
+			await npc("I moved to a volcano to get away from visitors. And yet, here you are.")
+			await npc("Newts to the west, red hoppers to the east, and rocks nobody else is mad enough to mine. Take what you like. Quietly.")
+		"coach":
+			await npc("Six obstacles, one lap. Start with the log, then follow the course round. Finish a full lap for a big bonus!")
+			await npc("Better agility brings your run energy back faster. There's a shortcut over the river to the south, too, at level 15.")
+		"villager": await npc(["Lovely weather today.", "Have you seen the Exchange? You can buy nearly anything.", "I heard howling in the Ashfields last night.", "Don't go into the crypt. Nobody comes back.", "Mind your purse. There are thieves about."].pick_random())
+		"farmer": await npc(["These crops won't grow themselves.", "The goblins took my best hat.", "You can grind wheat at the mill just up there."].pick_random())
+	Game.hud.end_talk(self)
+
+var talk_done := false
+
+func sawyer() -> void:
+	await npc("Bram's the name, planks are the game. Bring me logs and a few coins, and the sawmill does the rest.")
+	while true:
+		var own := House.owned("parlour")
+		match await ask(["How do I build things?", "Tell me about the house." if not own else "What should I build next?", "What do you sell?", "Goodbye."]):
+			0:
+				await npc("You need a hammer, a saw and planks. Most jobs take nails too, and you can smith those from any bar.")
+				await npc("Stand by one of the blue building spaces in your house and choose Build. Better wood gives a lot more experience.")
+			1:
+				if not own:
+					await npc("See that big house just east of here? It's empty, and it's yours for 1,000 coins. Click the boarded front door.")
+					await npc("It starts with a parlour and a garden. The other rooms are boarded up until you're skilled enough to open them.")
+				else:
+					var next := ""
+					for r: String in House.ROOMS: if next == "" and not House.owned(r): next = r
+					if next != "": await npc("The %s is next. You'll need Construction level %d and %s coins." % [next, House.ROOMS[next][0], Ui.commas(House.ROOMS[next][1])])
+					else: await npc("Every room is open! Work on that altar. Bones offered at home are worth far more than bones in the ground.")
+			2: talk_done = true; Game.hud.open_shop("timber"); return
+			_: return
+
+func trapper() -> void:
+	await npc("Shh. You walk like a cow in boots. Want to learn to hunt?")
+	while true:
+		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "Goodbye."]):
+			0:
+				await npc("Start with a bird snare. Lay it on open ground near the red finches, just south of here, then step back and wait.")
+				await npc("If the trap has caught something, check it. If it has fallen, reset it. Leave it too long and it falls apart.")
+				if not Game.tasks.has("trap") and not Game.owns("bird_snare") and Hunter.active_traps().is_empty():
+					Game.give("bird_snare")
+					await npc("Here, take one of mine to get started.")
+			1:
+				await npc("Birds: here and round Willow Pond. Stoats: the west of Greyoak Forest. Badgers: south-east, over the river. Ferrets: north of town, by the Timber Yard.")
+				await npc("Marsh newts like the pond's south bank. Use a rope and a small net on a young tree. For stoats and badgers, build a deadfall with a knife and a log.")
+				await npc("The best game is over the sea. Hoppers, snow lynx, ember newts. You'll want a boat.")
+			2: talk_done = true; Game.hud.open_shop("hunting"); return
+			_: return
+
+func shipwright() -> void:
+	if not Sailing.owned():
+		await npc("You there! You look like someone who needs a boat. Everybody does. Most of them just don't know it.")
+		if await ask(["I'd love a boat.", "I get seasick."]) != 0: return
+		Sailing.give_raft()
+		Game.say("You now own a raft! Click the mooring at the end of the dock to board it.", Color("#7f0000"))
+		await npc("Then take this raft. I built it for a bet. She floats, mostly, and she's tied up at the end of the dock.")
+		await npc("Click the water to steer. When a gust blows, trim your sails for a burst of speed. Gull Rock is due east.")
+		await npc("The task board by the bank chest pays you to carry cargo. When you've earned it, I'll build you something better.")
+		return
+	await npc("How's she handling?")
+	match await ask(["Show me the shipyard.", "How do I train Sailing?", "Goodbye."]):
+		0: talk_done = true; Game.hud.open_shipyard()
+		1:
+			await npc("Port tasks pay best to begin with. Take cargo from one board and hand it in at the next.")
+			await npc("Glowing spots on the water are uncharted. Sail up and chart them. From level 15, a salvage hook will pull treasure out of wrecks.")
+			await npc("The Palm Strait needs level 15, the Frozen Reach 35 and the Cinder Sea 55. I won't have you wrecking my boats sooner than that.")
+
+func guide() -> void:
+	await npc("Welcome to Hearthmoor, %s! I'm Tobin. I help new folk find their feet." % Game.player_name)
+	while true:
+		match await ask(["What should I do first?", "Where is everything?", "How do I fight?", "Any quests about?", "Goodbye."]):
+			0:
+				await npc("Open the Quests tab and look at the starter tasks. There's one for every skill, and each pays 100 coins.")
+				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some shrimps and cook them!")
+			1:
+				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
+				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
+				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. The Trapper's Camp is west of the forge. Merrin builds boats at the docks.")
+				await npc("Click the World Map button under the minimap if you get lost.")
+			2:
+				await npc("Click a monster to attack it. Your weapon and combat style decide which skill you train. Chickens and rats are a good start.")
+				await npc("Eat food when your Hitpoints run low. If you die, you keep your three most valuable items and must fetch the rest.")
+			3:
+				await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")
+			_: return
+
+func baker() -> void:
+	match int(Game.quests.cake):
+		0:
+			await npc("Oh, what a disaster! The Reeve orders one cake a year, always today, and never says why. And I've nothing to bake it with!")
+			if await ask(["What do you need? (Start quest)", "Sorry, I'm busy."]) == 0:
+				Quest.begin("cake")
+				await npc("An egg, a bucket of milk and a pot of flour. The farm to the south has everything.")
+				await npc("The dairy cow is in the sheep pen. The brown ones only give you a look. Odile sells buckets and pots.")
+				await npc("Pick some wheat, then grind it at the mill with an empty pot.")
+				await me("I'll be back soon.")
+		1:
+			await npc("Do you have the egg, milk and flour?")
+			if Game.has("egg") and Game.has("bucket_milk") and Game.has("flour"):
+				await me("I have all of them right here.")
+				if Quest.at("cake", 1) and take([["egg", 1], ["bucket_milk", 1], ["flour", 1]]):
+					Quest.finish("cake")
+					await npc("You've saved the day! Use my ranges whenever you like. They hardly ever burn anything, if you know where to stand.")
+			else:
+				var miss: Array = []
+				for i: String in ["egg", "bucket_milk", "flour"]: if not Game.has(i): miss.append(DB.item_name(i).to_lower())
+				await me("I still need: %s." % ", ".join(miss))
+		_: await npc("The Reeve ate the whole cake himself! My ranges are yours to use. You'll burn far less on them than anywhere else.")
+
+func trader() -> void:
+	match int(Game.quests.ledger):
+		0:
+			await npc("Goblins! They ran off with my ledger. I can't tell who owes me what!")
+			match await ask(["I'll get it back. (Start quest)", "What are you selling?", "Bad luck."]):
+				0:
+					Quest.begin("ledger")
+					await npc("Would you? Their camp is north-west of town. One of them must have it. Bring a sword!")
+					await npc("Stick to the small ones by the road, mind. The big brutes at the back have flattened better folk than you.")
+				1: Game.hud.open_shop("general")
+		1, 2:
+			if Game.has("stolen_ledger"):
+				await me("Is this your ledger?")
+				if Quest.active("ledger") and Game.remove_item("stolen_ledger"):
+					Quest.finish("ledger")
+					await npc("It is! A bit chewed, but I can read it. Here, you've earned this.")
+			else:
+				await npc("Any sign of my ledger? The goblin camp is north-west of town.")
+				if await ask(["I'm still looking.", "What are you selling?"]) == 1: Game.hud.open_shop("general")
+		_:
+			await npc("My favourite customer! What can I get you?")
+			if await ask(["Let me see.", "Nothing today."]) == 0: Game.hud.open_shop("general")
+
+func priest() -> void:
+	match int(Game.quests.king):
+		0:
+			if Game.quests.cake < 100 or Game.quests.ledger < 100:
+				await npc("Blessings, traveller. Bury the bones of the fallen, and pray at the altar when you are weary.")
+				await npc("Something troubles me, but I need someone the town trusts. Help Marla and Odile first, then come back.")
+				return
+			await npc("You've helped Marla and Odile. Then I can trust you. The dead walk in the Ashfields.")
+			await npc("Long ago a king was buried there. He bargained for endless life and got only hunger. I fear he is awake.")
+			if await ask(["I'll deal with him. (Start quest)", "That sounds dangerous."]) == 0:
+				Quest.begin("king")
+				await npc("Brave soul. His crypt is sealed. Ask Maelis the wizard, south of the square, how to open it.")
+		1: await npc("Speak to Maelis. Her house is south of the square.")
+		2: await npc("Has Maelis made the key yet?")
+		3: await npc("Take food, a good weapon, and pray for a ward if you are able. He uses both blade and magic.")
+		4:
+			await me("It is done. Here is his crown.")
+			if Quest.at("king", 4):
+				Game.remove_item("hollow_crown")
+				Quest.finish("king")
+				await npc("At last he can rest. Hearthmoor owes you everything. Wear this cape with pride.")
+				await npc("His spirit may rise again. If it does, his old blade might be worth the trouble.")
+		_:
+			await npc("Bless you, champion.")
+			if not Game.owns("champion_cape"):
+				Game.give("champion_cape")
+				await npc("You've lost your cape? The moths would have had it anyway. I kept a spare.")
+
+func wizard() -> void:
+	if Game.quests.king == 1:
+		await me("Father Aldous says you can open the Hollow Crypt.")
+		await npc("Can I? Probably. Should I? Certainly not. But I will.")
+		Quest.to("king", 2)
+		await npc("A key for the dead must be made from the dead. Bring me 5 grave dust. The skeletons in the Ashfields leave it behind.")
+		return
+	if Game.quests.king == 2:
+		if Game.has("grave_dust", 5):
+			await me("I have the grave dust.")
+			if Quest.at("king", 2) and Game.remove_item("grave_dust", 5):
+				Game.give("crypt_key")
+				Quest.to("king", 3)
+				await npc("There. Take this key. The crypt is at the far east of the dungeon beneath the graveyard. Try not to die.")
+		else: await npc("I need 5 grave dust. You have %d." % Game.count("grave_dust"))
+		return
+	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It will open for you.")
+	await npc("Runes are power, you know. Mine essence at the Ironback Mine, then carry it to a rune altar.")
+	await npc("The air altar is south-west, near the coast. The mind altar is in the trees north-west of town.")
+	if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("magic")
+
+func tanner() -> void:
+	await npc("Hides, is it? One coin for cowhide, fifteen for wolf pelt, sixty for drake hide.")
+	match await ask(["Tan my hides.", "Can I see your wares?", "Goodbye."]):
+		0: Actions.tan_hides()
+		1: Game.hud.open_shop("crafts")
+
+func assign() -> void:
+	var ok: Array = []
+	for t: Array in DB.SLAYER_TASKS:
+		if Game.lvl("slayer") >= t[1] and Game.combat_level() >= t[2] and (t[2] >= Game.combat_level() / 4 or Game.combat_level() < 20): ok.append(t[0])
+	if ok.is_empty(): ok = ["goblin"]
+	Game.slayer.npc = ok.pick_random()
+	Game.slayer.left = randi_range(8, 16) if DB.NPCS[Game.slayer.npc].level < 60 else randi_range(4, 8)
+
+func slayer(quick: bool) -> void:
+	if not quick: await npc("I'm Captain Rhea. I pay in experience. You kill what I tell you to kill.")
+	if Game.slayer.left > 0:
+		await npc("You still have %d x %s to kill." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
+		match await ask(["On it.", "Cancel my assignment (10 points)", "Slayer rewards"]):
+			1:
+				if Game.slayer.points < 10: await npc("You don't have 10 points.")
+				else:
+					Game.slayer.points -= 10
+					assign()
+					await npc("Fine. Kill %d x %s instead." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
+			2: await rewards()
+	else:
+		match await ask(["I need an assignment.", "Slayer rewards", "Goodbye."]):
+			0:
+				assign()
+				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the goblin camp", "goblin_brute": "the goblin camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, "the dungeon under the graveyard")
+				await npc("Your assignment is to kill %d x %s. You'll find them in %s." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower(), where])
+				Game.quests_changed.emit()
+			1: await rewards()
+
+func rewards() -> void:
+	await npc("You have %d Slayer points." % Game.slayer.points)
+	var list := [["1,000 Slayer XP (25 points)", 25], ["5 drake scales (40 points)", 40], ["Mystic hat (60 points)", 60]]
+	var names: Array = []
+	for l in list: names.append(l[0])
+	names.append("Nothing.")
+	var i := await ask(names)
+	if i >= list.size(): return
+	if Game.slayer.points < list[i][1]: await npc("Come back when you've earned it."); return
+	Game.slayer.points -= list[i][1]
+	match i:
+		0: Game.add_xp("slayer", 1000.0)
+		1: Game.give("drake_scale", 5)
+		2: Game.give("mystic_hat")
+	await npc("Well earned.")
