@@ -255,6 +255,7 @@ var SPECIALS := {
 	"flurry": {"name": "Flurry", "cost": 25, "acc": 1.15, "hits": 2, "text": "Two stabs before anybody can object."},
 	"reap": {"name": "Reap", "cost": 60, "acc": 1.1, "dmg": 1.1, "round": 1, "text": "One swing at everything next to you."},
 	"drop_anchor": {"name": "Drop anchor", "cost": 55, "acc": 1.2, "dmg": 1.2, "stun": 4, "text": "Lands hard, and nobody goes anywhere for a moment."},
+	"boil": {"name": "Boil Over", "cost": 60, "acc": 1.1, "dmg": 1.15, "round": 1, "text": "Hits everything next to you, and warms up the rest."},
 	"sunburst": {"name": "Sunburst", "cost": 60, "dmg": 1.35, "acc": 1.1, "text": "A third more damage, and no apology."}}
 ## Area tasks. See Goals for the shape of a row.
 var DIARIES := {}

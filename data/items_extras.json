@@ -115,5 +115,14 @@
   "col": "#a86a86",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_clink": {
+  "name": "Clink",
+  "examine": "It ticks when it is happy. It ticks when it is not.",
+  "value": 0,
+  "model": "ore",
+  "col": "#e8682a",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

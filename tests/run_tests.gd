@@ -58,7 +58,8 @@ func slot(id: String) -> int:
 ## A place on foot to start from: town, the dungeon ladder, or the harbour of the right island.
 func start_for(t: Vector2i) -> Vector2i:
 	if t.y >= MapData.SURFACE_H: return MapData.deep(10, 151)
-	if t.x < 128: return Vector2i(63, 65)
+	if t.x < 128 or w.paths.same_area(Vector2i(63, 65), t): return Vector2i(63, 65)
+	for k in Packs.all: for q: Vector2i in k.arrivals(): if w.paths.same_area(q, t): return q
 	var best := Vector2i.ZERO
 	var near_d := INF
 	for q: String in Sea.PORTS:

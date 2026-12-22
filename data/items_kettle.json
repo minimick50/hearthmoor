@@ -1,0 +1,351 @@
+{
+ "clinker_maul": {
+  "name": "Clinker maul",
+  "examine": "Still warm.",
+  "value": 120000,
+  "model": "maul",
+  "col": "#5a4a48",
+  "speed": 7,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 75
+   },
+   "bonus": {
+    "atk_melee": 104,
+    "str": 138
+   }
+  },
+  "two_handed": true,
+  "col2": "#6b4a2b",
+  "special": "boil"
+ },
+ "clinker_helm": {
+  "name": "Clinker full helm",
+  "examine": "It is like wearing a chimney.",
+  "value": 36000,
+  "model": "helm",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 44,
+    "def_ranged": 44,
+    "def_magic": 0,
+    "atk_magic": -6,
+    "atk_ranged": -2,
+    "str": 2
+   }
+  },
+  "col2": "#d8501e"
+ },
+ "clinker_platebody": {
+  "name": "Clinker platebody",
+  "examine": "Cracked, black and still a little warm.",
+  "value": 129600,
+  "model": "platebody",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 110,
+    "def_ranged": 110,
+    "def_magic": 0,
+    "atk_magic": -30,
+    "atk_ranged": -10,
+    "str": 4
+   }
+  },
+  "col2": "#d8501e"
+ },
+ "clinker_platelegs": {
+  "name": "Clinker platelegs",
+  "examine": "You will never have cold knees again.",
+  "value": 64800,
+  "model": "platelegs",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 71,
+    "def_ranged": 71,
+    "def_magic": 0,
+    "atk_magic": -21,
+    "atk_ranged": -7,
+    "str": 3
+   }
+  },
+  "col2": "#d8501e"
+ },
+ "clinker_shield": {
+  "name": "Clinker kiteshield",
+  "examine": "Somebody could toast bread on this.",
+  "value": 57600,
+  "model": "shield",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 75
+   },
+   "bonus": {
+    "def_melee": 70,
+    "def_ranged": 70,
+    "def_magic": 0,
+    "atk_magic": -8,
+    "atk_ranged": -3
+   }
+  },
+  "col2": "#d8501e"
+ },
+ "steel_boots": {
+  "name": "Steel boots",
+  "examine": "They do not bend. You will have to.",
+  "value": 240,
+  "model": "boots",
+  "col": "#c3c8cc",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 5
+   },
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "cobalt_boots": {
+  "name": "Cobalt boots",
+  "examine": "Blue, loud and heavy.",
+  "value": 660,
+  "model": "boots",
+  "col": "#4a62c4",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "verdite_boots": {
+  "name": "Verdite boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 1800,
+  "model": "boots",
+  "col": "#4f9a5c",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "sunsteel_boots": {
+  "name": "Sunsteel boots",
+  "examine": "You can see them coming.",
+  "value": 6000,
+  "model": "boots",
+  "col": "#e8a33a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 40
+   },
+   "bonus": {
+    "def_melee": 13,
+    "def_ranged": 13
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "hound_treads": {
+  "name": "Hound treads",
+  "examine": "Made from something that never stopped running.",
+  "value": 60000,
+  "model": "boots",
+  "col": "#3a2f2a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60,
+    "strength": 60
+   },
+   "bonus": {
+    "def_melee": 14,
+    "def_ranged": 14,
+    "str": 4
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "ring_slag": {
+  "name": "Slag ring",
+  "examine": "It leaves a mark.",
+  "value": 70000,
+  "model": "ring",
+  "col": "#5a4a48",
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "strength": 70
+   },
+   "bonus": {
+    "str": 7,
+    "atk_melee": 3
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "limestone": {
+  "name": "Limestone",
+  "examine": "Older than it looks.",
+  "value": 9,
+  "model": "ore",
+  "col": "#c9c4b4",
+  "col2": "#6b4a2b"
+ },
+ "slag_salt": {
+  "name": "Slag salt",
+  "examine": "Sharp, grey and faintly fizzy.",
+  "value": 130,
+  "model": "seeds",
+  "col": "#8a7a70",
+  "col2": "#6b4a2b"
+ },
+ "sprocket": {
+  "name": "Sprocket",
+  "examine": "Round, toothed, important to somebody.",
+  "value": 150,
+  "model": "cog",
+  "col": "#c98a44",
+  "col2": "#8a4e2a"
+ },
+ "clinker_core": {
+  "name": "Clinker core",
+  "examine": "It has not finished cooling. It may never.",
+  "value": 18000,
+  "model": "core",
+  "col": "#ff7a1e",
+  "col2": "#ffc83a"
+ },
+ "hops": {
+  "name": "Hops",
+  "examine": "Bitter about something.",
+  "value": 16,
+  "model": "herb",
+  "col": "#8ab84a",
+  "col2": "#6b4a2b"
+ },
+ "hops_seed": {
+  "name": "Hops cutting",
+  "examine": "Plant it and wait.",
+  "value": 8,
+  "model": "seeds",
+  "col": "#8ab84a",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "boiler_plate": {
+  "name": "Boiler plate",
+  "examine": "It is flat, and it is staying flat.",
+  "value": 130,
+  "model": "plate",
+  "col": "#aab0b6",
+  "col2": "#6d7076"
+ },
+ "poached_perch": {
+  "name": "Poached perch",
+  "examine": "It was cooked when you caught it.",
+  "value": 120,
+  "model": "fish",
+  "col": "#d8b890",
+  "col2": "#6b4a2b",
+  "heal": 12
+ },
+ "stout": {
+  "name": "Smith's stout",
+  "examine": "It is nearly bread.",
+  "value": 55,
+  "model": "mug",
+  "col": "#2f1a10",
+  "col2": "#6b4a2b"
+ },
+ "bath_salts": {
+  "name": "Bath salts",
+  "examine": "Slag, but with a herb in it.",
+  "value": 260,
+  "model": "seeds",
+  "col": "#9ac8b8",
+  "col2": "#6b4a2b"
+ },
+ "love_letters": {
+  "name": "Four hundred letters",
+  "examine": "DEAR GERDA. There are three hundred and ninety-nine more.",
+  "value": 0,
+  "model": "letter",
+  "col": "#efe6cc",
+  "col2": "#b8342a",
+  "untradeable": true
+ },
+ "spring_gloves": {
+  "name": "Spring gloves",
+  "examine": "They clench by themselves.",
+  "value": 16000,
+  "model": "gloves",
+  "col": "#b9703c",
+  "col2": "#c9a040",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "strength": 50
+   },
+   "bonus": {
+    "atk_melee": 4,
+    "str": 4,
+    "def_melee": 5,
+    "def_ranged": 5
+   }
+  }
+ },
+ "stoker_hood": {
+  "name": "Stoker's hood",
+  "examine": "It smells of a very long night.",
+  "value": 45000,
+  "model": "coif",
+  "col": "#2a2422",
+  "col2": "#a8502a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 26,
+    "def_ranged": 26,
+    "def_magic": 6,
+    "str": 3
+   }
+  }
+ }
+}
