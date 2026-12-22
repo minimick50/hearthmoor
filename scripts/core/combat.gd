@@ -238,7 +238,10 @@ static func roll_drops(def: Dictionary) -> Array:
 	for a: Array in def.get("always", []): out.append([a[0], randi_range(a[1], a[2])])
 	_roll(def.get("drops", []), out)
 	# Rare things are rolled on their own: [item, one in this many kills].
-	for d: Array in def.get("rare", []): if randf() * float(d[1]) < 1.0: out.append([d[0], 1, true])
+	# A lucky coin from the contract board gives one boss a second go.
+	var goes := 1
+	if def.get("boss", false) and int(Game.flags.get("lucky", 0)) > 0: goes = 2; Game.flags.erase("lucky")
+	for i in goes: for d: Array in def.get("rare", []): if randf() * float(d[1]) < 1.0: out.append([d[0], 1, true])
 	return out
 
 static func _roll(list: Array, out: Array) -> void:

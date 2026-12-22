@@ -79,7 +79,7 @@ static func _harbour(p: Plot) -> void:
 	p.m.sea_rocks.append([p.x0 + 6, p.z0 + 72, 5])
 	_house(p, 22, 60, 8, 7, [[26, 66, S]], T.DARKWOOD, {"tint": "#2f8a84", "sign": "boat_skiff", "canopy": "#2f8a84"}, "wall")
 	p.put("table", 24.5, 62.5, 0, 1, 0, true); p.put("sands_ledgers", 26.5, 60.6, 0, 0.8, 0); p.block(25, 60, 3, 1); p.put("sands_rug_b", 26, 64.2, 90); p.put("chair", 24.5, 63.5, 180, 1, 0, true)
-	_house(p, 22, 79, 9, 7, [[26, 79, N]], T.DARKWOOD, {"tint": "#b5403a", "sign": "salvage"}, "wall")
+	_house(p, 22, 79, 9, 7, [[26, 79, N]], T.DARKWOOD, {"tint": "#b5403a", "sign": "merchant_salvage"}, "wall")
 	for a: Array in [["crate_stack", 23.5, 84.5], ["barrel_group", 29.5, 84.5], ["sacks", 24.5, 80.6], ["sands_rugs", 28.5, 81.5], ["sands_packs", 25.5, 84.5], ["crate", 30.4, 82.5]]: p.put(a[0], a[1], a[2], 0, 1, 0, true)
 	p.npc("harbourmaster", 23, 69, 1)
 	p.npc("marl", 21, 74, 0)

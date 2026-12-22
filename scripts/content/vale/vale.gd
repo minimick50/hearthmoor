@@ -23,9 +23,16 @@ func recipes() -> void:
 	DB.recipe("fletching", 15, 30.0, {"silver_bar": 1, "feather": 1, "strawberry": 1}, "silver_lure", 1, "", ["knife"], {"verb": "make"})
 	for a: Array in [["goblin", 70], ["goblin_brute", 50], ["spider", 90], ["villager", 90], ["farmer", 80], ["rat", 120], ["skeleton", 70]]: Helpers.rare(a[0], "scrap_easy", a[1])
 	for a: Array in [["guard", 90], ["bandit", 80], ["ogre", 70], ["wolf", 110]]: Helpers.rare(a[0], "scrap_medium", a[1])
+	# Everybody strong enough carries one of the harder scraps now and then, and bosses more often.
+	for n: String in DB.NPCS:
+		var d: Dictionary = DB.NPCS[n]
+		if not d.has("hp") or n.begins_with("rival_") or n.begins_with("pit_") or n.begins_with("guest_") or n == "nine_arm": continue
+		if d.get("boss", false): Helpers.rare(n, "scrap_elite" if int(d.level) >= 90 else "scrap_hard", 25)
+		elif int(d.level) >= 90: Helpers.rare(n, "scrap_elite", 130)
+		elif int(d.level) >= 55: Helpers.rare(n, "scrap_hard", 110)
 
 func gifts() -> Array:
-	return ["beet", "reeve_cake", "recipe_card", "silver_spoon", "tiny_tongs", "hand_bell", "bravery_medal", "honey", "duke", "duke_hat", "wedding_ring", "casket_easy", "casket_medium", "scrap_easy", "scrap_medium"] + Hunts.FINE.easy + Hunts.FINE.medium
+	return ["beet", "reeve_cake", "recipe_card", "silver_spoon", "tiny_tongs", "hand_bell", "bravery_medal", "honey", "duke", "duke_hat", "wedding_ring", "casket_easy", "casket_medium", "scrap_easy", "scrap_medium", "casket_hard", "casket_elite", "scrap_hard", "scrap_elite"] + Hunts.FINE.easy + Hunts.FINE.hard + Hunts.FINE.elite + Hunts.FINE.medium
 
 func build(m: MapData) -> void:
 	# Clear the trees round the house, so that people can find the door.
@@ -47,8 +54,8 @@ func build_late(m: MapData) -> void: Rows.build_late(m)
 
 func item_options(item: String) -> Array:
 	match item:
-		"recipe_card", "scrap_easy", "scrap_medium": return ["Read"]
-		"casket_easy", "casket_medium": return ["Open"]
+		"recipe_card", "scrap_easy", "scrap_medium", "scrap_hard", "scrap_elite": return ["Read"]
+		"casket_easy", "casket_medium", "casket_hard", "casket_elite": return ["Open"]
 		"spade": return ["Dig"]
 	return []
 
@@ -301,3 +308,5 @@ func _test_cake(t: Node) -> void:
 	await t.talk("baker", {})
 	t.check(Quest.at("cake", 1) and Game.has("flour"), "an older save in the middle of the cake can go on")
 	t.check(w.is_blocked(Vector2i(82, 87)), "nobody can walk into the Reeve's house")
+
+func killed(n: Npc) -> void: Hunts.killed(n.id)

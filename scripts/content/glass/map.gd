@@ -88,7 +88,7 @@ static func _camp(p: Plot) -> void:
 	p.obj("glass_well", 36, 38)
 	# The Dry Cup, with beds upstairs
 	var inn := p.building(38, 25, 9, 7, [[42, 31, MapData.S]], "wall", T.TILES, "#a85a3a")
-	inn.roof["look"] = {"tint": "#a85a3a", "roof": "tile", "trim": "#2f6a76", "plaster": "#e2c79a", "sign": "glass_flask"}
+	inn.roof["look"] = {"tint": "#a85a3a", "roof": "tile", "trim": "#2f6a76", "plaster": "#e2c79a", "sign": "vial"}
 	var beds := inn.up()
 	inn.stairs(7, 3)
 	p.obj("range", 39, 25)
@@ -134,7 +134,7 @@ static func _dig(p: Plot) -> void:
 	p.reserve(54, 36, 29, 22)
 	p.level(72, 36, 11, 10)
 	var hut := p.building(74, 38, 8, 6, [[74, 41, MapData.WW]], "wall", T.WOOD, "#6a7a4a")
-	hut.roof["look"] = {"tint": "#6a7a4a", "floors": 1, "roof": "tile", "trim": "#5a3a2a", "plaster": "#e0cca0", "sign": "relic_pot"}
+	hut.roof["look"] = {"tint": "#6a7a4a", "floors": 1, "roof": "tile", "trim": "#5a3a2a", "plaster": "#e0cca0", "sign": "pot"}
 	p.obj("glass_museum", 77, 39)
 	_put(p, [["bookshelf", 75.5, 38.4], ["bed", 81.0, 39.4], ["table", 78.5, 42.5], ["chair", 77.4, 42.5, 90], ["crate_stack", 81.2, 42.6], ["painting", 81.9, 41.4, -90]])
 	for a: Array in [[59, 42], [67, 43], [71, 48], [62, 48], [58, 53], [68, 53]]: p.obj("glass_dig", a[0], a[1])

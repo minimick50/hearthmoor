@@ -41,29 +41,37 @@ static func run(k: Pack, t: Node) -> void:
 	# Treasure hunts: every step of both kinds can be done.
 	var lands: Dictionary = t.lands()
 	Game.flags["candle_gate"] = true
+	var kept: Dictionary = Game.quests.duplicate()
+	for q: String in DB.QUESTS: Game.quests[q] = 100
 	w.refresh_conditions()
 	for tier: String in Hunts.DIG:
 		for r: Array in Hunts.DIG[tier]:
 			var ok := false
 			for z in range(-1, 2): for x in range(-1, 2):
 				var at := Vector2i(r[0] + x, r[1] + z)
-				if not w.is_blocked(at) and not w.find_path(Vector2i(63, 65), at).is_empty() and w.find_path(Vector2i(63, 65), at).back() == at: ok = true
-			t.check(ok, "you can dig at %d,%d for \"%s\"" % r)
+				if not w.is_blocked(at) and w.paths.same_area(t.start_for(at), at): ok = true
+			t.check(ok, "you can dig at %d,%d for \"%s\"" % [r[0], r[1], r[2]])
 		for r: Array in Hunts.SHOW[tier]: t.check(_obj(r[0]) != null or t.npc(r[0]) != null, "%s is in the world for the scraps" % r[0])
 	t.check(lands.size() > 0, "lands are known")
+	Game.quests = kept
+	w.refresh_conditions()
 	for tier: String in Hunts.DIG:
 		Game.inv.fill(null)
 		Game.give("scrap_" + tier)
 		k.item_act("scrap_" + tier, 0, "Read")
 		var steps := 0
-		while Game.has("scrap_" + tier) and steps < 12:
+		while Game.has("scrap_" + tier) and steps < 24:
 			steps += 1
 			var h: Dictionary = Hunts.now(tier)
+			if h.kind == "fight":
+				t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "rival_" + tier), "somebody was waiting")
+				for n: Npc in w.npcs.duplicate(): if n.id == "rival_" + tier: n.die(); k.killed(n); w.remove_npc(n)
+				continue
 			if h.kind == "show":
 				var id: String = Hunts.SHOW[tier][h.n][0]
 				k.use_on(_obj(id) if _obj(id) != null else t.npc(id), "scrap_" + tier, 0)
 			else: dig.call(Hunts._spot(tier).x, Hunts._spot(tier).y)
-		t.check(Game.has("casket_" + tier) and steps >= 2 and steps <= 5, "a %s hunt ends with a casket after %d steps" % [tier, steps])
+		t.check(Game.has("casket_" + tier) and steps >= 2 and steps <= 15, "a %s hunt ends with a casket after %d steps" % [tier, steps])
 		k.item_act("casket_" + tier, 0, "Open")
 		t.check(not Game.has("casket_" + tier) and Game.free_slots() < 28, "the casket has something in it")
 		for f: Array in Hunts.PLAIN[tier]: t.check(DB.items.has(f[0]), "casket item exists: " + f[0])

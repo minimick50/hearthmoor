@@ -403,5 +403,293 @@
   "col": "#f4f0e4",
   "col2": "#c8c0b0",
   "stack": true
+ },
+ "scrap_hard": {
+  "name": "Shiniest scrap",
+  "examine": "It has been folded into a small, smug square.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8d0e8",
+  "col2": "#7a3a8a",
+  "untradeable": true
+ },
+ "scrap_elite": {
+  "name": "Scrap with a seal",
+  "examine": "The seal says OPEN ME, and then NOT YOU.",
+  "value": 0,
+  "model": "letter",
+  "col": "#2a2a38",
+  "col2": "#e8c040",
+  "untradeable": true
+ },
+ "casket_hard": {
+  "name": "Iron-bound casket",
+  "examine": "It hums when you are not looking.",
+  "value": 0,
+  "model": "tinderbox",
+  "col": "#5a3a6a",
+  "col2": "#e8c040",
+  "untradeable": true
+ },
+ "casket_elite": {
+  "name": "Old kingdom casket",
+  "examine": "It is warm, and it has your initials on. Nobody knows how.",
+  "value": 0,
+  "model": "tinderbox",
+  "col": "#1f1f2a",
+  "col2": "#f0d060",
+  "untradeable": true
+ },
+ "gilded_helm": {
+  "name": "Gilded full helm",
+  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "value": 42000,
+  "model": "helm",
+  "col": "#e8c040",
+  "col2": "#8a6a20",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 45
+   },
+   "bonus": {
+    "def_melee": 33,
+    "def_ranged": 33,
+    "def_magic": -2
+   }
+  }
+ },
+ "kingdom_helm": {
+  "name": "First Kingdom full helm",
+  "examine": "Somebody wore this before there were kings to wear it for.",
+  "value": 240000,
+  "model": "helm",
+  "col": "#7f8fa8",
+  "col2": "#e8d8a0",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 46,
+    "def_ranged": 46,
+    "def_magic": 13,
+    "prayer": 2
+   }
+  }
+ },
+ "gilded_platebody": {
+  "name": "Gilded platebody",
+  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "value": 42000,
+  "model": "platebody",
+  "col": "#e8c040",
+  "col2": "#8a6a20",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 45
+   },
+   "bonus": {
+    "def_melee": 83,
+    "def_ranged": 83,
+    "def_magic": -6
+   }
+  }
+ },
+ "kingdom_platebody": {
+  "name": "First Kingdom platebody",
+  "examine": "Somebody wore this before there were kings to wear it for.",
+  "value": 240000,
+  "model": "platebody",
+  "col": "#7f8fa8",
+  "col2": "#e8d8a0",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 117,
+    "def_ranged": 117,
+    "def_magic": 35,
+    "prayer": 2
+   }
+  }
+ },
+ "gilded_platelegs": {
+  "name": "Gilded platelegs",
+  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "value": 42000,
+  "model": "platelegs",
+  "col": "#e8c040",
+  "col2": "#8a6a20",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 45
+   },
+   "bonus": {
+    "def_melee": 53,
+    "def_ranged": 53,
+    "def_magic": -4
+   }
+  }
+ },
+ "kingdom_platelegs": {
+  "name": "First Kingdom platelegs",
+  "examine": "Somebody wore this before there were kings to wear it for.",
+  "value": 240000,
+  "model": "platelegs",
+  "col": "#7f8fa8",
+  "col2": "#e8d8a0",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 75,
+    "def_ranged": 75,
+    "def_magic": 22,
+    "prayer": 2
+   }
+  }
+ },
+ "gilded_shield": {
+  "name": "Gilded kiteshield",
+  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "value": 42000,
+  "model": "shield",
+  "col": "#e8c040",
+  "col2": "#8a6a20",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 45
+   },
+   "bonus": {
+    "def_melee": 52,
+    "def_ranged": 52,
+    "def_magic": -2
+   }
+  }
+ },
+ "kingdom_shield": {
+  "name": "First Kingdom kiteshield",
+  "examine": "Somebody wore this before there were kings to wear it for.",
+  "value": 240000,
+  "model": "shield",
+  "col": "#7f8fa8",
+  "col2": "#e8d8a0",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 73,
+    "def_ranged": 73,
+    "def_magic": 21,
+    "prayer": 2
+   }
+  }
+ },
+ "tail_coat": {
+  "name": "Tail coat",
+  "examine": "For people who know which fork.",
+  "value": 9000,
+  "model": "leatherbody",
+  "col": "#7a1f2a",
+  "col2": "#e8d8b0",
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 4
+   }
+  }
+ },
+ "bicorne": {
+  "name": "Bicorne",
+  "examine": "It has two corners, and you may only face one of them.",
+  "value": 8000,
+  "model": "wizhat",
+  "col": "#24305a",
+  "col2": "#e8c040",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "seven_boots": {
+  "name": "Seven-mile boots",
+  "examine": "Six of the miles are uphill.",
+  "value": 30000,
+  "model": "boots",
+  "col": "#6a3a1f",
+  "col2": "#e8c040",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "agility": 60
+   },
+   "bonus": {
+    "def_melee": 11,
+    "def_ranged": 11,
+    "def_magic": 3,
+    "rstr": 2,
+    "str": 2
+   }
+  }
+ },
+ "ring_compass": {
+  "name": "Ring of the lost",
+  "examine": "It always points at you.",
+  "value": 160000,
+  "model": "ring",
+  "col": "#7fa8c8",
+  "col2": "#e8c040",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "atk_melee": 6,
+    "atk_ranged": 6,
+    "atk_magic": 6,
+    "str": 4,
+    "rstr": 3,
+    "prayer": 2
+   }
+  }
+ },
+ "map_cloak": {
+  "name": "Cloak of maps",
+  "examine": "It is the whole world. You are standing on the hem.",
+  "value": 140000,
+  "model": "cape",
+  "col": "#d8c090",
+  "col2": "#6a4a2a",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 11,
+    "def_ranged": 11,
+    "def_magic": 11,
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3,
+    "prayer": 3
+   }
+  }
  }
 }

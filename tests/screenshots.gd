@@ -35,6 +35,7 @@ func run() -> void:
 	Game.new_game()
 	Game.hud.show_game_ui(true)
 	main.begin()
+	if "cost" in only: await cost(); get_tree().quit(); return
 	Game.world.npcs.map(func(n): n.def = n.def)
 	say_all()
 	if want("town"): go(63, 65); await snap("town", 1.0)
@@ -232,3 +233,32 @@ func run() -> void:
 		Game.hud.close_windows()
 	print("SHOTS DONE fps ", Engine.get_frames_per_second())
 	get_tree().quit()
+
+## How much each place asks of the computer: things drawn, triangles, and milliseconds of game code a frame, standing still and while running through it.
+func cost() -> void:
+	Game.hp = 99
+	for q: String in DB.QUESTS: Game.quests[q] = 100
+	Game.flags["candle_gate"] = true
+	Game.world.refresh_conditions()
+	for a: Array in [["Hearthmoor", 63, 65, 1, 0], ["Forest", 22, 60, 1, 0], ["Tallowgate", 84, 195, 0, -1], ["Sallowfen", 56, 292, 1, 0], ["Kettlebeck", 207, 192, 0, 1], ["Lantern Wells", 138, 290, 1, 0], ["Forfeit", 290, 300, 1, 0], ["Tamarisk", 341, 68, 0, 1], ["Desert", 420, 90, -1, 0], ["Jungle camp", 400, 225, 1, 0], ["Jungle deep", 440, 215, 1, 0], ["Mountains", 412, 384, 0, -1], ["Mountain top", 415, 341, 1, 0], ["Frostholm", 223, 40, 0, -1]]:
+		go(a[1], a[2], 0, 45, 18)
+		await get_tree().create_timer(1.5).timeout
+		var still: Array = await _frames(1500)
+		Game.running = true
+		Game.player.walk_to(Game.player.tile + Vector2i(a[3], a[4]) * 24)
+		var moving: Array = await _frames(4500)
+		print("COST %-14s drawn %4d  triangles %7d  still %.1f / %.1f ms  running %.1f / %.1f ms  nodes %d" % [a[0], Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), still[0], still[1], moving[0], moving[1], Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
+	print("COST memory %d MB, video %d MB" % [Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
+
+## Watches frames go by for a while: [the usual length of one, the longest one], in milliseconds. Run with --headless to leave out the drawing.
+func _frames(ms: int) -> Array:
+	var l: Array = []
+	var end := Time.get_ticks_msec() + ms
+	var was := Time.get_ticks_usec()
+	while Time.get_ticks_msec() < end:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		l.append((now - was) / 1000.0)
+		was = now
+	l.sort()
+	return [l[l.size() / 2], l[-1]]

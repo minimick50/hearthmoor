@@ -1,0 +1,27 @@
+{
+ "bounty_cloak": {
+  "name": "Bounty cloak",
+  "examine": "Every seal on it was somebody.",
+  "value": 90000,
+  "model": "cape",
+  "col": "#5a1a1f",
+  "col2": "#e8c860",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "slayer": 60
+   },
+   "bonus": {
+    "def_melee": 11,
+    "def_ranged": 11,
+    "def_magic": 11,
+    "str": 5,
+    "rstr": 3,
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3
+   }
+  }
+ }
+}
