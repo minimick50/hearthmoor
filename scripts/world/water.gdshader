@@ -1,15 +1,41 @@
 shader_type spatial;
+// Sea and rivers: shallow water is green and clear, deep water is dark, and foam washes in and out along the shore.
 render_mode unshaded, cull_disabled;
+uniform sampler2D shore : filter_linear, repeat_disable;
+uniform sampler2D shore_wide : filter_linear, repeat_disable;
+uniform vec2 map_size = vec2(256.0, 128.0);
+uniform vec3 deep = vec3(0.110, 0.255, 0.385);
+uniform vec3 shallow = vec3(0.255, 0.500, 0.520);
+uniform vec3 foam = vec3(0.84, 0.92, 0.93);
 varying vec3 world_pos;
 
 void vertex() { world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+float noise(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+// Two layers of drifting noise folded over each other. The folds are the bright wavering lines on the water.
+float ripple(vec2 p, float t) {
+	p += 0.6 * vec2(noise(p * 0.7 + t * 0.3), noise(p * 0.7 - t * 0.25 + 9.0));
+	return 1.0 - abs(noise(p + vec2(t * 0.35, t * 0.2)) + noise(p * 1.7 - vec2(t * 0.25, t * 0.4)) - 1.0) * 2.0;
+}
+
 void fragment() {
-	vec2 p = floor(world_pos.xz * 6.0) / 6.0;
-	float a = sin(p.x * 1.7 + TIME * 0.9 + sin(p.y * 1.3)) + sin(p.y * 2.1 - TIME * 0.7 + sin(p.x * 0.9));
-	vec3 deep = vec3(0.17, 0.36, 0.56);
-	vec3 light = vec3(0.23, 0.44, 0.64);
-	vec3 c = mix(deep, light, smoothstep(-0.6, 1.6, a));
-	c = mix(c, vec3(0.40, 0.60, 0.77), step(1.88, a));
-	ALBEDO = c;
+	vec2 w = world_pos.xz;
+	vec2 s = vec2(texture(shore, w / map_size).r, texture(shore_wide, w / map_size).r);
+	if (w.x < 0.0 || w.y < 0.0 || w.x > map_size.x || w.y > map_size.y) s = vec2(0.0);
+	float near = 1.0 - clamp(length(world_pos - CAMERA_POSITION_WORLD) / 55.0, 0.0, 1.0);
+	float depth = smoothstep(0.02, 0.55, s.y);
+	float swell = sin(w.x * 0.33 + TIME * 0.6 + sin(w.y * 0.22) * 1.6) * 0.5 + sin(w.y * 0.42 - TIME * 0.45 + sin(w.x * 0.3)) * 0.5;
+	vec3 c = mix(deep, shallow, depth) * (1.0 + 0.07 * swell);
+	float r = ripple(vec2(w.x * 0.9, w.y * 1.35), TIME);
+	c += vec3(0.13, 0.16, 0.16) * smoothstep(0.86, 0.98, r) * near * (0.45 + 0.55 * depth);
+	c -= vec3(0.03, 0.03, 0.02) * smoothstep(0.35, 0.0, r) * near;
+	// foam: a ragged band at the waterline and a thinner one behind it, breathing in and out
+	float rag = (noise(w * 2.6 + TIME * 0.15) - 0.5) * 0.22 + (noise(w * 6.0) - 0.5) * 0.10;
+	float k = s.x + rag + 0.045 * sin(TIME * 0.9 + w.x * 0.5 + w.y * 0.4);
+	float f = smoothstep(0.44, 0.50, k) * 0.80 + smoothstep(0.24, 0.28, k) * (1.0 - smoothstep(0.31, 0.36, k)) * 0.40;
+	ALBEDO = mix(c, foam, clamp(f, 0.0, 0.85));
 }

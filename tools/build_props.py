@@ -4,7 +4,11 @@ from blender_lib import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); OUT = os.path.join(ROOT, "assets/models")
 P = {}
 def prop(f): P[f.__name__] = f; return f
-WOOD="#7a5230"; DWOOD="#553820"; STONE="#8c8880"; DSTONE="#66635d"; IRON="#5a5c60"; THATCH="#b7964f"; PLASTER="#cdbf9f"
+WOOD="#8a6038"; DWOOD="#66462a"; STONE="#8c8880"; DSTONE="#66635d"; IRON="#5a5c60"; THATCH="#b7964f"; PLASTER="#cdbf9f"
+# Which texture goes with which paint. Shades made with shade() and mix() keep the texture of the colour they came from.
+for _t, _c in dict(grain=(WOOD, DWOOD, "#8a5f38", "#8a6039", "#b5823a", "#8a5f35", "#77583a", "#6a4a28", "#8a6a45", "#b98d58", "#c99a5a", "#a9a266", "#c4703f", "#8f4f33", "#6f93ab", "#6a4526", "#8a5a34", "#7a4a2c", "#4a3530"), planks=("#93693c", "#a37a3e", "#a07a4a", "#6a4a6a"), rock=(STONE, DSTONE, "#a5a199", "#d5d0c4", "#ece8dc", "#4a4450", "#3a3540", "#5a5460", "#7b7a74", "#7a766e"),
+                 metal=(IRON, "#6d7076", "#3d3f43", "#c9a23a", "#f2cf3d", "#c3c8cc"), thatch=(THATCH,), plaster=(PLASTER,), rooftile=("#8a3b2e",), straw=("#d2b352", "#d8bd62", "#c0a25c", "#cbb06a", "#d8bd72"), cloth=("#9a7f52", "#b04a4a", "#a8433a", "#efeadb", "#8a2a3a", "#7a2a3a", "#b59c69", "#a68d5b", "#a83232", "#efe6cf", "#8a3a8a", "#e0d0e8", "#2a4a8a", "#d8d8e8", "#d8cba8"), dirt=("#5a3d24", "#4a3019", "#6b5a3a"), fur=("#b98a5a", "#a8703f", "#6f6f74", "#d8d2c4")).items():
+    for _h in _c: dye(_h, _t)
 
 def tree(m, trunk, leaf, h=1.6, r=.95, style="round", tr=.16):
     m.cyl((0,0,0), tr*1.5, tr, h, trunk, 6, base=True)
@@ -524,16 +528,6 @@ def crane(m): m.box((0,0,1.2),(.18,.18,2.4),DWOOD); m.box((0,-.7,2.4),(.14,2.0,.
 @prop
 def slipway(m): [m.box((x,0,.12),(.16,4.4,.2),DWOOD) for x in(-.5,.5)]; [m.box((0,y,.24),(1.5,.16,.12),WOOD) for y in(-1.6,-.5,.6,1.7)]; hull(m,3.6,1.5,.6,"#b98d58","#8a6038",(0,0,.3),gap=((2,1),(3,1),(4,-1),(5,-1)))
 
-ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
-def icons(names):
-    import build_items as bi
-    reset(); sc=bpy.context.scene; cam=bi.render_setup(sc)
-    for i,n in enumerate(names):
-        m=Mesh(i+3); P[n](m); o=m.obj(n); R=Euler((math.radians(-68),0,0)).to_matrix() @ Euler((0,0,math.radians(-28))).to_matrix(); o.rotation_mode="QUATERNION"; o.rotation_quaternion=R.to_quaternion()
-        vs=[R@v.co for v in o.data.vertices]; lo=[min(v[a] for v in vs) for a in(0,1)]; hi=[max(v[a] for v in vs) for a in(0,1)]; o.location=(-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,0); cam.data.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1])*1.12
-        p=f"{ROOT}/assets/icons/{n}.png"; sc.render.filepath=p; bpy.ops.render.render(write_still=True); bi.outline(p); bpy.data.objects.remove(o)
-    print("ICONS",len(names))
-
 @prop
 def stairs(m):
     for i in range(6): m.box((0,.42-i*.0-(5-i)*.155+.0,.2+i*.4),(.92,.17,.4+.0),WOOD if i%2 else shade(WOOD,1.1)); m.box((0,.42-(5-i)*.155,(.2+i*.4)/2-.1),(.86,.15,max(.02,i*.4)),DWOOD)
@@ -544,14 +538,25 @@ def stairs_down(m):
     for x in(-.47,.47): m.box((x,0,.45),(.05,1,.06),DWOOD); [m.box((x,y,.22),(.05,.05,.45),DWOOD) for y in(-.45,0,.45)]
     m.box((0,.47,.45),(.95,.05,.06),DWOOD); m.box((0,.47,.22),(.05,.05,.45),DWOOD)
 
+import nature, clutter; nature.install(P); clutter.install(P)
+ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
+def icons(names):
+    import build_items as bi
+    reset(); sc=bpy.context.scene; cam=bi.render_setup(sc)
+    for i,n in enumerate(names):
+        m=Mesh(i+3); P[n](m); o=m.obj(n); R=Euler((math.radians(-68),0,0)).to_matrix() @ Euler((0,0,math.radians(-28))).to_matrix(); o.rotation_mode="QUATERNION"; o.rotation_quaternion=R.to_quaternion()
+        vs=[R@v.co for v in o.data.vertices]; lo=[min(v[a] for v in vs) for a in(0,1)]; hi=[max(v[a] for v in vs) for a in(0,1)]; o.location=(-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,0); cam.data.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1])*1.12
+        p=f"{ROOT}/assets/icons/{n}.png"; sc.render.filepath=p; bpy.ops.render.render(write_still=True); bi.outline(p); bpy.data.objects.remove(o)
+    print("ICONS",len(names))
+
 if __name__ == "__main__":
     if len(sys.argv)>1 and sys.argv[1]=="icons": icons(ICONS); sys.exit()
-    # "only a,b,c" builds just those models.
-    if len(sys.argv)>2 and sys.argv[1]=="only":
-        for n in sys.argv[2].split(","): reset(); m = Mesh(list(P).index(n)+3); P[n](m); export([m.obj(n)], f"{OUT}/{n}.glb")
-        print("PROPS", sys.argv[2]); sys.exit()
+    only = sys.argv[1].split(",") if len(sys.argv)>1 else None
     reset(); obs = []
     for i,(n,f) in enumerate(P.items()):
+        if only and n not in only: continue
         m = Mesh(i+3); f(m); o = m.obj(n); obs.append(o); export([o], f"{OUT}/{n}.glb")
     for i,o in enumerate(obs): o.location = ((i%12)*4, (i//12)*4, 0)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT,"assets_src/props.blend")); print("PROPS", len(obs))
+    
+    if not only: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT,"assets_src/props.blend"))
+    print("PROPS", len(obs))

@@ -62,6 +62,13 @@ var hills: Array[Array] = []
 ## Coloured water: x, z, radius, colour.
 var water_tints: Array[Array] = []
 var rng := RandomNumberGenerator.new()
+## What lies about on cave floors.
+const LITTER := ["pebbles", "pebbles", "bone_bits", "cave_mushrooms", "pebbles", "twig"]
+## Places where the paths are paved with stone.
+const PAVED: Array[Rect2i] = [Rect2i(44, 44, 39, 38), Rect2i(66, 103, 9, 8), Rect2i(64, 39, 14, 6)]
+func paved(x: int, z: int) -> bool:
+	for p in PAVED: if p.has_point(Vector2i(x, z)): return true
+	return false
 ## Changes to the ground outside this rectangle are ignored.
 var clip := Rect2i(0, 0, W, H)
 ## Areas kept clear of random trees: x, z, width, height.
@@ -138,13 +145,13 @@ func wall_piece(model: String, x: int, z: int, side: int, y := 0.0) -> void:
 func building(x: int, z: int, w: int, h: int, doors: Array, style := "wall", floor_t := T.WOOD, roof := "#8a3b2e", roof_kind := "gable") -> Building:
 	rect(x, z, w, h, floor_t)
 	for j in range(z - 1, z + h + 1): for i in range(x - 1, x + w + 1): flat[idx(i, j)] = 1
-	shell(x, z, w, h, doors, style)
+	shell(x, z, w, h, doors)
 	if roof_kind == "flat": battlements(x, z, w, h, STOREY)
 	var b := Building.new()
 	b.m = self
 	b.rect = Rect2i(x, z, w, h)
 	b.style = style
-	b.roof = {"x": x, "z": z, "w": w, "h": h, "color": roof, "kind": roof_kind, "storeys": 1, "floors": []}
+	b.roof = {"x": x, "z": z, "w": w, "h": h, "color": roof, "kind": roof_kind, "storeys": 1, "floors": [], "style": style, "doors": doors}
 	roofs.append(b.roof)
 	return b
 
@@ -156,23 +163,18 @@ func battlements(x: int, z: int, w: int, h: int, y: float) -> void:
 		wall_piece("battlement", x, z + j, WW, y)
 		wall_piece("battlement", x + w - 1, z + j, E, y)
 
-## Outer walls of one storey, with a window in every third piece.
-func shell(x: int, z: int, w: int, h: int, doors: Array, style: String) -> void:
-	var edge := func(i: int, j: int, side: int, k: int) -> void:
-		for d: Array in doors:
-			if d[0] == i and d[1] == j and d[2] == side:
-				wall_piece(style + "_door", i, j, side)
-				return
+## Marks the outer walls of one storey.
+func shell(x: int, z: int, w: int, h: int, doors: Array) -> void:
+	# houses.gd draws the walls. This only marks where you cannot walk.
+	var edge := func(i: int, j: int, side: int) -> void:
+		for d: Array in doors: if d[0] == i and d[1] == j and d[2] == side: return
 		wall(i, j, side)
-		wall_piece(style + ("_window" if k % 3 == 1 else ""), i, j, side)
 	for i in w:
-		edge.call(x + i, z, N, i)
-		edge.call(x + i, z + h - 1, S, i)
+		edge.call(x + i, z, N)
+		edge.call(x + i, z + h - 1, S)
 	for j in h:
-		edge.call(x, z + j, WW, j)
-		edge.call(x + w - 1, z + j, E, j)
-	if style == "wall":
-		for c: Array in [[x, z], [x + w, z], [x, z + h], [x + w, z + h]]: put("corner_post", c[0], c[1])
+		edge.call(x, z + j, WW)
+		edge.call(x + w - 1, z + j, E)
 
 func fence(x: int, z: int, w: int, h: int, gates: Array, model := "fence") -> void:
 	for i in w: for e: Array in [[x + i, z, N], [x + i, z + h - 1, S]]:
@@ -218,6 +220,7 @@ func build() -> void:
 	_north()
 	_east()
 	_altars()
+	_dress_town()
 	_scenery()
 	_islands()
 	_sea()
@@ -316,8 +319,9 @@ func _terrain() -> void:
 	labels.append_array([["Hearthmoor", 63, 60], ["Greyoak Forest", 22, 58], ["Goblin Camp", 24, 22], ["Ironback Mine", 105, 24], ["The Ashfields", 62, 12], ["Saltwhistle Docks", 70, 112], ["Millbrook Farm", 48, 92], ["Fenn's Course", 104, 60], ["Bandit Hollow", 104, 92], ["Willow Pond", 26, 97], ["Timber Yard", 52, 40], ["Your House", 73, 36], ["Trapper's Camp", 41, 72]])
 	areas.append({"rect": Rect2i(0, 0, 128, 128), "name": "Hearthmoor Isle", "track": "wilds", "climate": "mild"})
 	areas.append({"rect": Rect2i(40, 40, 46, 80), "name": "", "track": "town", "climate": "mild"})
-	for a: Array in [["Hearthmoor", 44, 44, 38, 38], ["Greyoak Forest", 8, 32, 34, 58], ["Goblin Camp", 14, 12, 22, 22], ["Ironback Mine", 94, 10, 30, 30], ["The Ashfields", 34, 4, 50, 24], ["Saltwhistle Docks", 55, 102, 31, 24], ["Millbrook Farm", 36, 82, 43, 22],
-		["Fenn's Course", 96, 52, 22, 20], ["Bandit Hollow", 94, 84, 20, 20], ["Willow Pond", 14, 88, 25, 20], ["Timber Yard", 48, 33, 13, 10], ["Your House", 64, 29, 14, 15], ["Trapper's Camp", 33, 66, 11, 18]]: areas.append({"rect": Rect2i(a[1], a[2], a[3], a[4]), "name": a[0], "track": "", "climate": ""})
+	for a: Array in [["Hearthmoor", 44, 44, 38, 38], ["Greyoak Forest", 8, 32, 34, 58, "wood"], ["Goblin Camp", 14, 12, 22, 22], ["Ironback Mine", 94, 10, 30, 30], ["The Ashfields", 34, 4, 50, 24, "ash"], ["Saltwhistle Docks", 55, 102, 31, 24], ["Millbrook Farm", 36, 82, 43, 22],
+		["Fenn's Course", 96, 52, 22, 20], ["Bandit Hollow", 94, 84, 20, 20], ["Willow Pond", 14, 88, 25, 20], ["Timber Yard", 48, 33, 13, 10], ["Your House", 64, 29, 14, 15], ["Trapper's Camp", 33, 66, 11, 18]]: areas.append({"rect": Rect2i(a[1], a[2], a[3], a[4]), "name": a[0], "track": "", "climate": a[5] if a.size() > 5 else ""})
+	for a: Array in [[192, 0, 64, 72, "snow"], [138, 0, 54, 60, "cinder"]]: areas.append({"rect": Rect2i(a[0], a[1], a[2], a[3]), "name": "", "track": "", "climate": a[4]})
 
 func _town() -> void:
 	rect(56, 55, 15, 15, T.PATH)
@@ -361,6 +365,26 @@ func _town() -> void:
 	for p: Array in [[58, 64], [66, 71], [60, 58], [70, 65]]: npc("villager", p[0], p[1], 7)
 	for p: Array in [[56, 55], [70, 55], [56, 70], [70, 70]]: put("lamp_post", p[0] + 0.5, p[1] + 0.5, 0, 1, 0, true)
 	put("signpost", 65.5, 72.5, 0, 1, 0, true); put("banner", 61.2, 53.3, 0, 1, 0); put("banner", 64.6, 53.3, 0, 1, 0)
+
+## Street furniture and room contents. Solid pieces stand against walls and stalls, clear of doors and of the way through.
+func _dress_town() -> void:
+	var solid := func(m: String, x: float, z: float, rot: float) -> void: if not blocked[idx(int(x), int(z))]: put(m, x, z, rot, 1.0, 0.0, true)
+	for p: Array in [[55.5, 58.5, 90], [55.5, 65.5, 90], [71.5, 58.5, -90], [62.5, 54.6, 0]]: solid.call("bench", p[0], p[1], p[2])
+	for p: Array in [[54.4, 54.4], [54.4, 56.6], [73.4, 55.4], [73.4, 57.6], [73.4, 67.4], [54.4, 68.4], [61.4, 53.6], [64.5, 53.6], [59.4, 72.5], [69.6, 72.5], [59.5, 60.5], [64.5, 60.5], [59.5, 63.5], [64.5, 63.5]]: solid.call("planter", p[0], p[1], 0)
+	solid.call("notice_board", 64.0, 56.5, 0); block(63, 56, 2, 1)
+	for p: Array in [[45.5, 68.5, 90], [54.5, 71.5, 90]]: solid.call("woodpile", p[0], p[1], p[2])
+	for p: Array in [[82.4, 67.5, 90], [73.5, 71.5, 0], [54.5, 72.6, 10], [66.5, 78.5, 0]]: solid.call("crate_stack", p[0], p[1], p[2])
+	for p: Array in [[82.4, 69.5, 0], [73.4, 52.6, 0], [55.4, 74.5, 0], [58.4, 53.5, 0], [81.5, 60.5, 180]]: solid.call("barrel_group", p[0], p[1], p[2])
+	solid.call("wheelbarrow", 45.5, 74.5, 30); solid.call("trough", 55.5, 48.5, 0); solid.call("basket", 58.5, 67.6, 0); solid.call("basket", 67.4, 68.5, 40)
+	for x in range(47, 53): put("hedge", x + 0.5, 60.4, 0)
+	for x in range(74, 80): put("hedge", x + 0.5, 61.0 + 3.6, 0)
+	for p: Array in [[56.5, 60.5], [56.5, 64.5], [70.5, 60.5], [66.5, 70.5], [61.5, 70.5]]: put("bollard", p[0], p[1])
+	# inside: bank, smithy, chapel, bakery, shop, tower
+	put("rug", 51.2, 55.6, 90); put("tapestry", 50.5, 52.12, 180); put("tapestry", 52.5, 52.12, 180); solid.call("candle_stand", 53.5, 53.5, 0); solid.call("candle_stand", 53.5, 58.5, 0)
+	put("weapon_rack", 52.5, 66.2, 180); put("wall_shelf", 49.5, 72.88, 0)
+	put("rug", 62.5, 50.2, 90); put("rug", 62.5, 48.0, 90); solid.call("candle_stand", 59.5, 46.5, 0); solid.call("candle_stand", 65.5, 46.5, 0); put("tapestry", 59.6, 45.12, 180); put("tapestry", 65.4, 45.12, 180)
+	put("rug", 77.4, 57.4, 0); put("wall_shelf", 80.88, 55.5, 90); put("painting", 80.88, 57.0, 90); put("wall_shelf", 76.4, 53.12, 180)
+	put("rug", 76.8, 69.8, 90); put("painting", 76.4, 66.12, 180); put("tapestry", 58.6, 73.12, 180); put("rug", 58.8, 76.3, 0); put("cauldron", 49.0, 78.6, 0); put("wall_shelf", 52.88, 77.2, 90); put("weapon_rack", 49.5, 45.2, 180)
 
 func _farm() -> void:
 	building(42, 82, 6, 6, [[45, 87, S]], "wall", T.WOOD, "#b7964f")
@@ -512,13 +536,17 @@ func _altars() -> void:
 			put("standing_stone", a[1] + 1.5 + cos(an) * 3.2, a[2] + 1.5 + sin(an) * 3.2, 90 - rad_to_deg(an), 0.8, 0, true)
 
 func _scenery() -> void:
-	for i in 900:
-		var x := rng.randi_range(8, 118)
-		var z := rng.randi_range(8, 116)
+	# Ground cover. Each kind of ground has its own mix, and things grow in patches and not evenly.
+	var grow := FastNoiseLite.new(); grow.seed = 21; grow.frequency = 0.11
+	var mixes := {T.GRASS: ["grass_tuft", "grass_tuft", "grass_tuft", "flowers", "grass_tuft", "pebbles", "bush", "grass_tuft"], T.DARKGRASS: ["fern", "grass_tuft", "fern", "leaf_litter", "mushrooms", "twig", "bush", "leaf_litter", "grass_tuft"],
+		T.SAND: ["shells", "pebbles", "driftwood", "pebbles", "shells"], T.ASH: ["pebbles", "bone_bits", "twig", "pebbles"], T.ROCKY: ["pebbles", "pebbles", "grass_tuft", "twig"], T.DIRT: ["pebbles", "twig", "grass_tuft"]}
+	for z in range(4, 122): for x in range(4, 124):
 		var t := g(x, z)
-		if not t in [T.GRASS, T.DARKGRASS] or used(x, z, 1): continue
-		var m: String = ["grass_tuft", "grass_tuft", "grass_tuft", "flowers", "bush"][rng.randi_range(0, 4)]
-		put(m, x + rng.randf(), z + rng.randf(), rng.randf_range(0, 360), rng.randf_range(0.7, 1.15), 0, false)
+		if not mixes.has(t) or flat[idx(x, z)] and rng.randf() < 0.55: continue
+		var k := grow.get_noise_2d(x, z) * 0.5 + 0.5
+		if rng.randf() > (0.10 + 0.55 * k * k) * (1.0 if t in [T.GRASS, T.DARKGRASS] else 0.35) or blocked[idx(x, z)] or walls[idx(x, z)] or used(x, z, 1): continue
+		var list: Array = mixes[t]
+		put(list[rng.randi() % list.size()], x + rng.randf_range(0.15, 0.85), z + rng.randf_range(0.15, 0.85), rng.randf_range(0, 360), rng.randf_range(0.8, 1.25))
 	for i in 420:
 		var x := rng.randi_range(8, 118)
 		var z := rng.randi_range(8, 116)
@@ -575,7 +603,7 @@ func _islands() -> void:
 	for p: Array in [[218, 35], [225, 37], [221, 28], [216, 25]]: npc("frostwing", p[0], p[1], 5)
 	for p: Array in [[233, 38], [235, 34], [230, 42], [222, 25], [227, 23]]: npc("frost_wolf", p[0], p[1], 4)
 	scatter("pine", 206, 22, 32, 28, 16, 3, [T.SNOW]); offshore("fish_deep", 222, 36, 1, 0)
-	dress(["ice_shard", "boulder"], 206, 22, 32, 28, 34, [T.SNOW], true, 0.6, 1.1)
+	dress(["ice_shard", "boulder_snow"], 206, 22, 32, 28, 34, [T.SNOW], true, 0.6, 1.1)
 	# Cinder Isle
 	blob(164, 30, 16, 13, T.ASH, 0.08); blob(160, 25, 5, 4, T.ROCKY, 0.2, T.ASH)
 	jetty(164, 41, 2, 7); path([[164, 41], [164, 32]], 2, T.DIRT)
@@ -667,6 +695,10 @@ func _dungeon() -> void:
 		var x := rng.randi_range(8, 116)
 		var z := rng.randi_range(134, 172) + D
 		if g(x, z) == T.CAVE and not used(x, z, 2) and _near(x, z, T.VOID): put(["stalagmite", "cave_mushrooms", "cobweb"][i % 3], x + 0.5, z + 0.5, rng.randf_range(0, 360), 0.8, 0, i % 3 == 0)
+	# Loose stones, bones and mushrooms on the cave floor, thickest along the walls.
+	for z in range(SURFACE_H, SURFACE_H + 52): for x in 128:
+		if g(x, z) != T.CAVE or blocked[idx(x, z)]: continue
+		if rng.randf() < (0.30 if _near(x, z, T.VOID) else 0.07): put(LITTER[rng.randi() % LITTER.size()], x + rng.randf_range(0.2, 0.8), z + rng.randf_range(0.2, 0.8), rng.randf_range(0, 360), rng.randf_range(0.7, 1.2))
 	for z in range(SURFACE_H, SURFACE_H + 52): for x in 128:
 		if g(x, z) == T.VOID and _near(x, z, T.CAVE): put("cavewall", x + 0.5, z + 0.5, rng.randf_range(0, 360), rng.randf_range(1.0, 1.25))
 
@@ -707,12 +739,21 @@ func _heights() -> void:
 			if f > 0.0 and z < SURFACE_H: y = maxf(-0.1, (noise.get_noise_2d(x, z) + 0.25) * 2.4) * f
 			heights[i] = y + (rise[i] if not rise.is_empty() else 0.0)
 	var corners := [[0, 0], [1, 0], [0, 1], [1, 1]]
+	# The shore slopes down over a few tiles, by how much of the ground around each corner is water. That rounds off the steps.
+	for z in SURFACE_H + 1: for x in W + 1:
+		var land := 0.0
+		var all := 0.0
+		for j in range(-2, 2): for i in range(-2, 2):
+			var k := 1.0 if i in [-1, 0] and j in [-1, 0] else 0.45
+			all += k
+			if inside(x + i, z + j) and not ground[(z + j) * W + x + i] in [T.WATER, T.DOCK]: land += k
+		if land < all: heights[z * vw + x] = lerpf(-0.95, maxf(heights[z * vw + x], 0.0), smoothstep(0.18, 0.80, land / all))
 	for z in H: for x in W:
 		var t := ground[z * W + x]
-		if t == T.WATER or t == T.DOCK:
-			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.75
-		elif t == T.LAVA:
+		if t == T.LAVA:
 			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.18
+		elif z >= SURFACE_H and t == T.WATER:
+			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.75
 	# Raise the bank where a bridge or dock meets the land.
 	for z in H: for x in W:
 		if g(x, z) == T.DOCK:
@@ -877,7 +918,7 @@ const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "object
 
 ## A fingerprint of everything that shapes the map. Empty in an exported game, where the scripts are not readable as text.
 static func signature() -> String:
-	var files := ["res://scripts/world/map_data.gd", "res://scripts/world/plot.gd", "res://scripts/world/building.gd", "res://scripts/world/world_object.gd", "res://scripts/core/house.gd", "res://scripts/core/sea.gd"]
+	var files := ["res://scripts/world/map_data.gd", "res://scripts/world/plot.gd", "res://scripts/world/building.gd", "res://scripts/world/ground.gd", "res://scripts/world/world_object.gd", "res://scripts/core/house.gd", "res://scripts/core/sea.gd"]
 	Packs.load_all()
 	for p in Packs.all: files.append((p.get_script() as Script).resource_path)
 	for d: String in (DirAccess.get_directories_at("res://scripts/content") if DirAccess.dir_exists_absolute("res://scripts/content") else PackedStringArray()):

@@ -1,29 +1,52 @@
 class_name Models
 extends RefCounted
-## Loads the Blender models and gives them the game's simple vertex-coloured materials.
+## Loads the Blender models and gives them the game's materials.
 
+const TEXTURES := ["flat", "plaster", "planks", "grain", "ashlar", "rubble", "brick", "rooftile", "slate", "thatch", "bark", "leaves", "metal", "cloth", "mail", "rock", "grass", "dirt", "cobble", "sand", "snow", "boards", "flags", "fur", "scales", "straw", "track"]
 static var _meshes: Dictionary = {}
 static var _scenes: Dictionary = {}
 static var _mats: Dictionary = {}
 static var _keep: Array = []
-static var vertex_mat: StandardMaterial3D
+static var layers: Texture2DArray
 
-static func base_material() -> StandardMaterial3D:
-	if vertex_mat == null:
-		vertex_mat = StandardMaterial3D.new()
-		vertex_mat.vertex_color_use_as_albedo = true
-		vertex_mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-		vertex_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
-		vertex_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return vertex_mat
+## All surface textures in one array, so everything in the world can share a material.
+static func textures() -> Texture2DArray:
+	if layers == null:
+		var list: Array[Image] = []
+		for i in TEXTURES.size():
+			var im: Image = (load("res://assets/tex/%02d_%s.png" % [i, TEXTURES[i]]) as Texture2D).get_image()
+			if im.is_compressed(): im.decompress()
+			im.convert(Image.FORMAT_RGBA8)
+			im.generate_mipmaps()
+			list.append(im)
+		layers = Texture2DArray.new()
+		layers.create_from_images(list)
+	return layers
 
-static func tinted(col: Color, glow := false) -> StandardMaterial3D:
+static func shaded(file: String) -> ShaderMaterial:
+	if not _mats.has(file):
+		var m := ShaderMaterial.new()
+		m.shader = load("res://scripts/world/%s.gdshader" % file)
+		m.set_shader_parameter("layers", textures())
+		_mats[file] = m
+	return _mats[file]
+
+static func base_material() -> ShaderMaterial: return shaded("surface")
+
+static func tinted(col: Color, glow := false) -> Material:
 	var k := "%s%s" % [col.to_html(), glow]
 	if not _mats.has(k):
-		var m := base_material().duplicate() as StandardMaterial3D
-		m.albedo_color = col
-		if glow: m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_mats[k] = m
+		if glow:
+			var g := StandardMaterial3D.new()
+			g.vertex_color_use_as_albedo = true
+			g.cull_mode = BaseMaterial3D.CULL_DISABLED
+			g.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			g.albedo_color = col
+			_mats[k] = g
+		else:
+			var m := base_material().duplicate() as ShaderMaterial
+			m.set_shader_parameter("tint", Vector3(col.r, col.g, col.b))
+			_mats[k] = m
 	return _mats[k]
 
 static func see_through(col: Color, a: float) -> StandardMaterial3D:
@@ -45,23 +68,35 @@ static func mesh(path: String) -> Mesh:
 		var n: Node = scene(path).instantiate()
 		var mi := _find(n)
 		var m := display_mesh(mi.mesh)
-		for i in m.get_surface_count(): 
-			if m.surface_get_material(i) == null or not m.surface_get_material(i).resource_name in ["glow", "sail"]: m.surface_set_material(i, base_material())
+		for i in m.get_surface_count():
+			var mn: String = m.surface_get_material(i).resource_name if m.surface_get_material(i) != null else ""
+			if mn == "leaf": m.surface_set_material(i, shaded("leaves"))
+			elif mn == "flame": m.surface_set_material(i, tinted(Color("#ffffff"), true))
+			elif not mn in ["glow", "sail"]: m.surface_set_material(i, base_material())
 		_meshes[path] = m
 		n.free()
 	return _meshes[path]
 
-## glTF stores linear vertex colours, but the Compatibility renderer wants them as sRGB.
+## glTF stores linear vertex colours, but the Compatibility renderer wants them as sRGB. The texture's layer number, which
+## Blender wrote in the second UV map, moves into the alpha of the colour.
+static func pack(a: Array) -> Array:
+	var c: PackedColorArray = a[Mesh.ARRAY_COLOR]
+	var u2 = a[Mesh.ARRAY_TEX_UV2]
+	for k in c.size():
+		var q := c[k].linear_to_srgb()
+		q.a = floorf(u2[k].x * 32.0) * 8.0 / 255.0 if u2 != null else 0.0
+		c[k] = q
+	a[Mesh.ARRAY_COLOR] = c
+	a[Mesh.ARRAY_TEX_UV2] = null
+	a[Mesh.ARRAY_TANGENT] = null
+	return a
+
 static func display_mesh(src: Mesh) -> ArrayMesh:
 	var key := "conv%d" % src.get_instance_id()
 	if _meshes.has(key): return _meshes[key]
 	var out := ArrayMesh.new()
 	for i in src.get_surface_count():
-		var a := src.surface_get_arrays(i)
-		var c: PackedColorArray = a[Mesh.ARRAY_COLOR]
-		for k in c.size(): c[k] = c[k].linear_to_srgb()
-		a[Mesh.ARRAY_COLOR] = c
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pack(src.surface_get_arrays(i)))
 		out.surface_set_material(i, src.surface_get_material(i))
 	_meshes[key] = out
 	_keep.append(src)

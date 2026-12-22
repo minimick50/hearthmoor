@@ -17,7 +17,7 @@ func up(floor_t := MapData.T.WOOD) -> Plot:
 	var d := rect.position - r.position
 	p.zone = m._add_zone({"rect": r, "off": Vector3(d.x, MapData.STOREY * level, d.y), "kind": "up", "base": rect, "level": level, "name": "", "track": "", "climate": ""})
 	m.rect(r.position.x, r.position.y, r.size.x, r.size.y, floor_t)
-	m.shell(r.position.x, r.position.y, r.size.x, r.size.y, [], style)
+	m.shell(r.position.x, r.position.y, r.size.x, r.size.y, [])
 	floors.append(p)
 	roof.storeys = level + 1
 	roof.floors.append(p.zone)

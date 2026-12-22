@@ -18,6 +18,8 @@ var lure_left := 0
 var awake := false
 var shift := Vector2i.ZERO
 var realm := 0
+## The exact outfit this person has on, when their look has several.
+var wearing: Dictionary = {}
 ## Moved by a scene, so it does nothing by itself.
 var scripted := false
 ## Crabs look like something harmless until somebody steps next to them. Their row has "disguise": {name, examine, model, tint}.
@@ -70,7 +72,13 @@ func _dress() -> void:
 	model.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	model.floaty = def.get("float", false)
 	for k: String in shown.get("tint", {}): model.tint(k, Color(shown.tint[k]))
-	if def.has("look") and not hiding: model.apply_look(DB.LOOKS[def.look])
+	model.grazes = id in ["cow", "dairy_cow", "sheep"]
+	if def.has("look") and not hiding:
+		wearing = DB.LOOKS[def.look].duplicate()
+		if wearing.has("variants"):
+			wearing.merge(wearing.variants[absi(spawn.x * 7 + spawn.y * 13) % wearing.variants.size()], true)
+			wearing.erase("variants")
+		model.apply_look(wearing)
 	model.rotation.y = _facing
 
 func pick_box() -> AABB: return AABB(position - Vector3(size.x * 0.45, 0.05, size.y * 0.45), Vector3(size.x * 0.9, pick_height, size.y * 0.9))

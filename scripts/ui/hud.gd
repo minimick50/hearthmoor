@@ -3,7 +3,7 @@ extends CanvasLayer
 ## The whole interface. Tabs are built in panels.gd and pop-up windows in windows.gd.
 
 const TABS := [["combat", "Combat"], ["stats", "Skills"], ["quests", "Quests and tasks"], ["inv", "Inventory"], ["worn", "Worn equipment"], ["prayer", "Prayer"], ["magic", "Magic"], ["settings", "Settings"]]
-const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_long", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"]}
+const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"]}
 const SIDE_W := 236.0
 const SIDE_H := 330.0
 
@@ -197,7 +197,7 @@ func close_over() -> void:
 
 func _on_level(skill: String, level: int) -> void:
 	Sfx.play("level")
-	if Game.world: Game.world.burst(Game.player.position + Vector3(0, 2.2, 0), Color(DB.SKILL_COL[skill]).lightened(0.3), 40)
+	if Game.world and DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, Game.player.position, Color(DB.SKILL_COL[skill]).lightened(0.3)); Game.world.burst(Game.player.position + Vector3(0, 2.2, 0), Color(DB.SKILL_COL[skill]).lightened(0.3), 40)
 	if Game.player and not main.playing: return
 	if talk_state != "": return
 	_open_over()
@@ -225,13 +225,29 @@ func begin_talk(c: Talk) -> void:
 	close_windows()
 	cur_talk = c
 
-func show_talk(who: String, text: String, me := false, picture := "") -> void:
+## Somebody speaks. face: the row in DB.NPCS of whoever is speaking, if it is not the person the talk is with.
+func show_talk(who: String, text: String, me := false, picture := "", face := "") -> void:
 	if cur_talk == null: return
 	talk_state = "say"
 	_open_over()
-	if who != "": Ui.label(chat_over, who, Vector2(20, 14), Color("#7f0000"), 22, 500, HORIZONTAL_ALIGNMENT_CENTER)
-	if picture != "": Ui.icon(chat_over, DB.icon(picture), Vector2(24, 44), 56)
-	Ui.label(chat_over, text, Vector2(40 if picture == "" else 92, 48), Color.BLACK, 20, 460 if picture == "" else 408, HORIZONTAL_ALIGNMENT_CENTER)
+	var left := 40.0
+	var wide := 460.0
+	var n: Npc = cur_talk.who
+	var look: Dictionary = {}
+	if face != "": look = DB.LOOKS.get(DB.NPCS[face].get("look", ""), {})
+	elif not me and who != "" and n != null and n.def.has("look"): look = n.wearing if not n.wearing.is_empty() else DB.LOOKS[n.def.look]
+	if picture != "":
+		Ui.icon(chat_over, DB.icon(picture), Vector2(24, 44), 56)
+		left = 92.0; wide = 408.0
+	elif DisplayServer.get_name() == "headless": pass
+	elif me:
+		Chathead.make(chat_over, Vector2(420, 14), Vector2(112, 124), true, func(m: CharModel) -> void: m.wear(Game.equip, Game.look))
+		left = 24.0; wide = 392.0
+	elif not look.is_empty():
+		Chathead.make(chat_over, Vector2(8, 14), Vector2(112, 124), false, func(m: CharModel) -> void: m.apply_look(look))
+		left = 124.0; wide = 392.0
+	if who != "": Ui.label(chat_over, who, Vector2(left, 14), Color("#7f0000"), 22, wide, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(chat_over, text, Vector2(left, 48), Color.BLACK, 20, wide, HORIZONTAL_ALIGNMENT_CENTER)
 	_continue()
 	if auto_talk.is_valid(): advance.call_deferred(0)
 

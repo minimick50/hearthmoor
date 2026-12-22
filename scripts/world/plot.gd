@@ -43,6 +43,7 @@ func path(pts: Array, width: int, t: int) -> void:
 	_off()
 ## Puts rock round the edge of everything dug out of a cave.
 func cave_walls(model := "cavewall", lo := 1.0, hi := 1.25) -> void:
+	for z in h: for x in w: if g(x, z) == T.CAVE and not m.blocked[m.idx(x0 + x, z0 + z)] and rng.randf() < 0.12: put(MapData.LITTER[rng.randi() % MapData.LITTER.size()], x + rng.randf_range(0.2, 0.8), z + rng.randf_range(0.2, 0.8), rng.randf_range(0, 360), rng.randf_range(0.7, 1.2))
 	for z in range(-1, h + 1): for x in range(-1, w + 1):
 		if g(x, z) != T.VOID: continue
 		for d: Vector2i in Paths.STEPS:

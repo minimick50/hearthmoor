@@ -3,10 +3,11 @@ extends Node3D
 ## Shows the part of the map around the player, runs the 0.6 second game tick, and finds paths.
 ## The map is drawn in chunks of 16 by 16 tiles. Only the chunks close to the player exist at any time.
 
-## Light, fog and weather for each kind of place.
+## Light, sky and mist for each kind of place: sky top, mist, where the mist starts and ends, shade, strength of shade, sun, strength of sun.
 const CLIMATES := {
-	"mild": {"sky": "#8fb4cf", "from": 30.0, "to": 58.0, "ambient": "#c8d2e0", "ambient_power": 0.6, "sun": "#fff2d8", "sun_power": 0.75},
-	"cave": {"sky": "#060507", "from": 8.0, "to": 27.0, "ambient": "#a294b4", "ambient_power": 0.75, "sun": "#ffc890", "sun_power": 0.45}}
+	"mild": ["#5f93bf", "#b7cbd2", 36.0, 62.0, "#bccadb", 0.66, "#fff0d2", 0.92], "wood": ["#6f9aa8", "#a9c0ac", 28.0, 58.0, "#b6c8ba", 0.66, "#fff0c4", 0.84], "ash": ["#77767c", "#a8a099", 20.0, 48.0, "#bdb6b4", 0.62, "#f4e2cc", 0.70],
+	"snow": ["#8fb0cc", "#dbe6ec", 22.0, 52.0, "#c6d6ea", 0.74, "#fff6ea", 0.80], "cinder": ["#5a3a34", "#a5745a", 20.0, 48.0, "#c4a498", 0.60, "#ffd2a4", 0.80], "sea": ["#4f8abc", "#b4ccd6", 34.0, 62.0, "#bccadb", 0.70, "#fff2d8", 0.92],
+	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 14.0, 40.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
 ## Chunks drawn in each direction around the player's own.
 const VIEW := 4
 
@@ -36,7 +37,10 @@ var _by_chunk: Dictionary = {}
 var _buildings: Dictionary = {}
 var _ticking: Dictionary = {}
 var _sea_level := -1
-var _fade: Tween
+var sky: ProceduralSkyMaterial
+var _light_now: Array = []
+var ground: Ground
+var blobs: MultiMeshInstance3D
 
 func build() -> void:
 	Game.world = self
@@ -47,7 +51,9 @@ func build() -> void:
 	add_child(surface)
 	add_child(depths)
 	_lighting()
+	ground = Ground.new(map)
 	_water()
+	_lamps()
 	for i in map.roofs.size():
 		var r: Dictionary = map.roofs[i]
 		var key := map.chunk_of(Vector2i(r.x + r.w / 2, r.z + r.h / 2))
@@ -74,8 +80,16 @@ func build() -> void:
 # ---------------------------------------------------------------- light, fog and water
 func _lighting() -> void:
 	env = Environment.new()
-	env.background_mode = Environment.BG_COLOR
+	sky = ProceduralSkyMaterial.new()
+	sky.sun_angle_max = 0.0
+	sky.sky_curve = 0.22
+	sky.ground_curve = 0.02
+	var sk := Sky.new()
+	sk.sky_material = sky
+	env.sky = sk
+	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
 	env.fog_density = 1.0
@@ -89,23 +103,25 @@ func _lighting() -> void:
 	set_climate("mild", true)
 
 func set_climate(id: String, at_once := false) -> void:
-	if id == climate or not CLIMATES.has(id): return
+	if not CLIMATES.has(id): return
 	climate = id
-	var c: Dictionary = CLIMATES[id]
-	if _fade: _fade.kill()
-	if at_once or DisplayServer.get_name() == "headless":
-		env.background_color = Color(c.sky)
-		env.fog_light_color = Color(c.sky)
-		env.fog_depth_begin = c.from
-		env.fog_depth_end = c.to
-		env.ambient_light_color = Color(c.ambient)
-		env.ambient_light_energy = c.ambient_power
-		sun.light_color = Color(c.sun)
-		sun.light_energy = c.sun_power
-		return
-	_fade = create_tween().set_parallel()
-	for q: Array in [[env, "background_color", Color(c.sky)], [env, "fog_light_color", Color(c.sky)], [env, "fog_depth_begin", c.from], [env, "fog_depth_end", c.to], [env, "ambient_light_color", Color(c.ambient)], [env, "ambient_light_energy", c.ambient_power], [sun, "light_color", Color(c.sun)], [sun, "light_energy", c.sun_power]]:
-		_fade.tween_property(q[0], q[1], q[2], 2.5)
+	if at_once: _light_now.clear(); _light(1.0)
+
+## Moves the light towards the climate the player is in.
+func _light(delta: float) -> void:
+	var m: Array = CLIMATES[climate]
+	var want: Array = [Color(m[0]), Color(m[1]), m[2], m[3], Color(m[4]), m[5], Color(m[6]), m[7]]
+	if _light_now == want: return
+	if _light_now.is_empty(): _light_now = want
+	else:
+		var close := true
+		for i in want.size():
+			_light_now[i] = lerp(_light_now[i], want[i], minf(1.0, delta * 1.2))
+			if want[i] is float and absf(_light_now[i] - want[i]) > 0.01: close = false
+		if close: _light_now = want
+	sky.sky_top_color = _light_now[0]; sky.sky_horizon_color = _light_now[1]; sky.ground_horizon_color = _light_now[1]; sky.ground_bottom_color = _light_now[1]
+	env.fog_light_color = _light_now[1]; env.fog_depth_begin = _light_now[2]; env.fog_depth_end = _light_now[3]
+	env.ambient_light_color = _light_now[4]; env.ambient_light_energy = _light_now[5]; sun.light_color = _light_now[6]; sun.light_energy = _light_now[7]
 
 func _water() -> void:
 	var water := MeshInstance3D.new()
@@ -115,6 +131,11 @@ func _water() -> void:
 	water.position = Vector3(MapData.W / 2.0, -0.32, MapData.SURFACE_H / 2.0)
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://scripts/world/water.gdshader")
+	if DisplayServer.get_name() != "headless":
+		var land := ground.shore()
+		sm.set_shader_parameter("shore", land[0])
+		sm.set_shader_parameter("shore_wide", land[1])
+		sm.set_shader_parameter("map_size", Vector2(MapData.W, MapData.SURFACE_H))
 	water.material_override = sm
 	surface.add_child(water)
 
@@ -162,14 +183,15 @@ func _show_chunk(key: int) -> void:
 	var c := Vector2i(key & 1023, (key >> 10) & 1023)
 	(depths if key >> 20 else surface).add_child(node)
 	var box := Rect2i(c * MapData.CHUNK, Vector2i(MapData.CHUNK, MapData.CHUNK))
-	var ground := ground_mesh(box, key >> 20)
-	if ground:
+	var land := ground.piece(box, key >> 20)
+	if land:
 		var mi := MeshInstance3D.new()
-		mi.mesh = ground
+		mi.mesh = land
 		mi.position = Vector3(box.position.x, 0, box.position.y)
 		node.add_child(mi)
 	_decor(node, key, Vector3(box.position.x, 0, box.position.y))
 	for o: WorldObject in _by_chunk.get(key, []): node.add_child(o); o.wake()
+	_still_shadows(node, key)
 	for i: int in _buildings.get(key, []): _show_building(node, map.roofs[i])
 
 func _drop_chunk(key: int) -> void:
@@ -182,112 +204,7 @@ func _drop_chunk(key: int) -> void:
 		for f: int in map.roofs[i].floors: if _live.has(f << 20): _drop_chunk(f << 20)
 	node.queue_free()
 
-## The ground of an area, one square per tile, in coordinates that start at the area's corner.
-func ground_mesh(box: Rect2i, zone := 0) -> ArrayMesh:
-	var vw := MapData.W + 1
-	var bw := box.size.x
-	var bh := box.size.y
-	var hard := PackedByteArray()
-	hard.resize(64)
-	for t: int in MapData.HARD: hard[t] = 1
-	# Colours of the tiles in the area and one row round it.
-	var cw := bw + 2
-	var cols := PackedColorArray()
-	cols.resize(cw * (bh + 2))
-	var soft := PackedByteArray()
-	soft.resize(cols.size())
-	for j in bh + 2: for i in cw:
-		var x := box.position.x + i - 1
-		var z := box.position.y + j - 1
-		if not map.inside(x, z): continue
-		var t := map.g(x, z)
-		cols[j * cw + i] = _tile_color(x, z, t)
-		soft[j * cw + i] = 1 if hard[t] == 0 else 0
-	# Blended colour and shade at each corner.
-	var kw := bw + 1
-	var corner := PackedColorArray()
-	corner.resize(kw * (bh + 1))
-	var norm := PackedVector3Array()
-	norm.resize(corner.size())
-	var shade := PackedFloat32Array()
-	shade.resize(corner.size())
-	for j in bh + 1: for i in kw:
-		var r := 0.0
-		var gr := 0.0
-		var b := 0.0
-		var n := 0
-		for k: int in [j * cw + i, j * cw + i + 1, (j + 1) * cw + i, (j + 1) * cw + i + 1]:
-			if soft[k]:
-				var c := cols[k]
-				r += c.r; gr += c.g; b += c.b
-				n += 1
-		var at := j * kw + i
-		if n > 0: corner[at] = Color(r / n, gr / n, b / n)
-		var x := box.position.x + i
-		var z := box.position.y + j
-		var v := z * vw + x
-		var hw := map.heights[v - 1] if x > 0 else map.heights[v]
-		var he := map.heights[v + 1] if x < MapData.W else map.heights[v]
-		var hn := map.heights[v - vw] if z > 0 else map.heights[v]
-		var hs := map.heights[v + vw] if z < MapData.H else map.heights[v]
-		norm[at] = Vector3(hw - he, 2.0, hn - hs).normalized()
-		# Ground is a little darker next to solid things.
-		var solid := 0
-		for q: Vector2i in [Vector2i(x - 1, z - 1), Vector2i(x, z - 1), Vector2i(x - 1, z), Vector2i(x, z)]:
-			if map.inside(q.x, q.y) and map.blocked[q.y * MapData.W + q.x]: solid += 1
-		shade[at] = 1.0 - 0.055 * solid
-	var verts := PackedVector3Array()
-	var colours := PackedColorArray()
-	var normals := PackedVector3Array()
-	var index := PackedInt32Array()
-	for j in bh: for i in bw:
-		var x := box.position.x + i
-		var z := box.position.y + j
-		if not map.inside(x, z): continue
-		var t := map.g(x, z)
-		if t == MapData.T.VOID or (t == MapData.T.WATER and _deep(x, z)): continue
-		if zone > 0 and map.zone_ids[z * MapData.W + x] != zone: continue
-		var v := z * vw + x
-		var a := j * kw + i
-		var n := verts.size()
-		var ha := map.heights[v]
-		var hb := map.heights[v + 1]
-		var hc := map.heights[v + vw + 1]
-		var hd := map.heights[v + vw]
-		verts.append(Vector3(i, ha, j)); verts.append(Vector3(i + 1, hb, j)); verts.append(Vector3(i + 1, hc, j + 1)); verts.append(Vector3(i, hd, j + 1))
-		var own := cols[(j + 1) * cw + i + 1]
-		for k: int in [a, a + 1, a + kw + 1, a + kw]:
-			normals.append(norm[k])
-			var c := own if hard[t] else corner[k]
-			colours.append(Color(c.r * shade[k], c.g * shade[k], c.b * shade[k]))
-		# The square is folded along the flatter diagonal.
-		if absf(ha - hc) <= absf(hb - hd): index.append_array(PackedInt32Array([n, n + 1, n + 2, n, n + 2, n + 3]))
-		else: index.append_array(PackedInt32Array([n, n + 1, n + 3, n + 1, n + 2, n + 3]))
-	if verts.is_empty(): return null
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = verts
-	arr[Mesh.ARRAY_COLOR] = colours
-	arr[Mesh.ARRAY_NORMAL] = normals
-	arr[Mesh.ARRAY_INDEX] = index
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	m.surface_set_material(0, Models.base_material())
-	return m
-
-func _tile_color(x: int, z: int, t: int) -> Color:
-	var c := Color(MapData.COLORS[t if t != MapData.T.WATER and t != MapData.T.DOCK else MapData.T.SAND])
-	if t == MapData.T.WATER or t == MapData.T.DOCK: c = Color("#8d7f58")
-	var h := fposmod(sin(x * 12.9898 + z * 78.233) * 43758.5453, 1.0)
-	return c.lightened(h * 0.05) if h > 0.5 else c.darkened((0.5 - h) * 0.12)
-
-## Water with no land close by. The sea bed is not drawn there.
-func _deep(x: int, z: int) -> bool:
-	for d: Array in [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]]:
-		if map.inside(x + d[0], z + d[1]) and z + d[1] < MapData.SURFACE_H and map.g(x + d[0], z + d[1]) != MapData.T.WATER: return false
-	return true
-
-const SMALL := ["grass_tuft", "flowers", "bush"]
+const SMALL := ["grass_tuft", "flowers", "bush", "fern", "pebbles", "mushrooms", "leaf_litter", "twig", "shells", "bone_bits", "cave_mushrooms", "driftwood"]
 
 ## All the scenery of a chunk, joined into one or two meshes so it costs almost nothing to draw.
 func _decor(node: Node3D, key: int, origin: Vector3) -> void:
@@ -299,86 +216,171 @@ func _decor(node: Node3D, key: int, origin: Vector3) -> void:
 		var rows: PackedFloat32Array = lists[model]
 		for s in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(s)
-			var plain := mat == Models.base_material()
-			var group := ("small" if model in SMALL else "big") if plain else "glow"
+			if mat != null and mat.resource_name == "glow": mat = Models.tinted(Color("#a8d8e8"), true)
+			var group := [model in SMALL, mat]
 			if not tools.has(group):
 				tools[group] = SurfaceTool.new()
 				tools[group].begin(Mesh.PRIMITIVE_TRIANGLES)
 			var st: SurfaceTool = tools[group]
 			for i in range(0, rows.size(), 5):
 				st.append_from(mesh, s, Transform3D(Basis(Vector3.UP, rows[i + 3]).scaled(Vector3.ONE * rows[i + 4]), Vector3(rows[i], rows[i + 1], rows[i + 2]) - origin))
-	for group: String in tools:
+	for group: Array in tools:
 		var mi := MeshInstance3D.new()
 		mi.mesh = tools[group].commit()
-		mi.material_override = Models.base_material() if group != "glow" else Models.tinted(Color("#a8d8e8"), true)
+		mi.material_override = group[1]
 		mi.position = origin
-		mi.visibility_range_end = 46.0 if group == "small" else 0.0
+		mi.visibility_range_end = 46.0 if group[0] else 0.0
 		node.add_child(mi)
 
 # ---------------------------------------------------------------- buildings
-## Adds a building's roof and its upper floors.
+## Adds a building's walls, its upper floors and its roof.
 func _show_building(node: Node3D, r: Dictionary) -> void:
+	var plan := Houses.build(r)
+	var base := Vector3(0, map.height(r.x + r.w / 2.0, r.z + r.h / 2.0), 0)
+	var low := MeshInstance3D.new()
+	low.mesh = plan.walls
+	low.position = base
+	node.add_child(low)
+	if not plan.sign.is_empty(): low.add_child(Houses.sign_node(plan.sign))
 	var top := MeshInstance3D.new()
-	if r.kind != "flat":
-		top.mesh = _roof_mesh(r)
-		top.material_override = Models.base_material()
+	top.mesh = plan.top
+	top.position = base
 	node.add_child(top)
 	var floors: Array[Node3D] = []
-	for f: int in r.floors:
+	for n: int in r.floors.size():
+		var f: int = r.floors[n]
 		var z: Dictionary = map.zones[f - 1]
 		var fl := Node3D.new()
-		var mesh := ground_mesh(z.rect, f)
 		var mi := MeshInstance3D.new()
-		mi.mesh = mesh
+		mi.mesh = ground.piece(z.rect, f)
 		mi.position = Vector3(z.rect.position.x, 0.03, z.rect.position.y) + z.off
 		fl.add_child(mi)
 		_decor(fl, f << 20, Vector3(z.rect.position.x, 0, z.rect.position.y))
 		for c in fl.get_children(): if c != mi: c.position += z.off
+		var walls := MeshInstance3D.new()
+		walls.mesh = plan.rooms[n]
+		walls.position = base + Vector3(0, MapData.STOREY * (n + 1), 0)
+		fl.add_child(walls)
 		node.add_child(fl)
 		_live[f << 20] = fl
 		for o: WorldObject in _by_chunk.get(f << 20, []): fl.add_child(o); o.wake()
 		floors.append(fl)
-	node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "high": MapData.STOREY * int(r.storeys)}])
+	node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "high": float(plan.height) - 1.7}])
 
-func _roof_mesh(r: Dictionary) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var col := Color(r.color)
-	var o := 0.35
-	var x0: float = r.x - o
-	var x1: float = r.x + r.w + o
-	var z0: float = r.z - o
-	var z1: float = r.z + r.h + o
-	var y0: float = map.height(r.x + r.w / 2.0, r.z + r.h / 2.0) + MapData.STOREY * int(r.storeys) - 0.04
-	var span := minf(x1 - x0, z1 - z0)
-	var y1 := y0 + minf(span * 0.42, 3.4)
-	var quad := func(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: float) -> void:
-		# Rows of tiles, each a slightly different shade.
-		var rows := 5
-		for i in rows:
-			var f0 := float(i) / rows
-			var f1 := float(i + 1) / rows
-			var cc := (col.darkened(tint + 0.05 * (i % 2)))
-			var q := [a.lerp(d, f0), b.lerp(c, f0), b.lerp(c, f1), a.lerp(d, f1)]
-			var n: Vector3 = (q[2] - q[0]).cross(q[1] - q[0]).normalized()
-			if n.y < 0: n = -n
-			for k: int in [0, 1, 2, 0, 2, 3]:
-				st.set_color(cc); st.set_normal(n); st.add_vertex(q[k])
-	if x1 - x0 >= z1 - z0:
-		var m := (z0 + z1) / 2.0
-		var i := span * 0.3
-		quad.call(Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1 - i, y1, m), Vector3(x0 + i, y1, m), 0.0)
-		quad.call(Vector3(x1, y0, z0), Vector3(x0, y0, z0), Vector3(x0 + i, y1, m), Vector3(x1 - i, y1, m), 0.12)
-		quad.call(Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x0 + i, y1, m), Vector3(x0 + i, y1, m), 0.18)
-		quad.call(Vector3(x1, y0, z1), Vector3(x1, y0, z0), Vector3(x1 - i, y1, m), Vector3(x1 - i, y1, m), 0.06)
-	else:
-		var m := (x0 + x1) / 2.0
-		var i := span * 0.3
-		quad.call(Vector3(x1, y0, z1), Vector3(x1, y0, z0), Vector3(m, y1, z0 + i), Vector3(m, y1, z1 - i), 0.0)
-		quad.call(Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(m, y1, z1 - i), Vector3(m, y1, z0 + i), 0.12)
-		quad.call(Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(m, y1, z1 - i), Vector3(m, y1, z1 - i), 0.06)
-		quad.call(Vector3(x1, y0, z0), Vector3(x0, y0, z0), Vector3(m, y1, z0 + i), Vector3(m, y1, z0 + i), 0.18)
-	return st.commit()
+# ---------------------------------------------------------------- soft round shadows
+static var _blob: Mesh
+static func blob_mesh() -> Mesh:
+	if _blob: return _blob
+	var pm := PlaneMesh.new()
+	pm.size = Vector2.ONE
+	var sm := ShaderMaterial.new()
+	sm.shader = Shader.new()
+	sm.shader.code = "shader_type spatial;\nrender_mode unshaded, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment() { float d = length(UV - 0.5) * 2.0; ALBEDO = vec3(0.05, 0.05, 0.08); ALPHA = COLOR.a * (1.0 - smoothstep(0.25, 1.0, d)); }"
+	sm.render_priority = -1
+	pm.material = sm
+	_blob = pm
+	return pm
+
+func _blob_field(n: int) -> MultiMesh:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = blob_mesh()
+	mm.instance_count = n
+	return mm
+
+## Lies flat on the slope at a place on the map.
+func _on_slope(x: float, z: float, wide: float) -> Transform3D:
+	var e := 0.4
+	var up := Vector3(map.height(x - e, z) - map.height(x + e, z), e * 2.0, map.height(x, z - e) - map.height(x, z + e)).normalized()
+	var side := Vector3.RIGHT.slide(up).normalized()
+	return Transform3D(Basis(side * wide, up, side.cross(up) * wide), map.world_pos(x, z) + up * 0.045)
+
+const TREE_SHADE := {"tree": 1.15, "oak": 1.6, "maple": 1.25, "yew": 1.8, "elder": 1.2, "willow": 1.5, "pine": 1.25, "palm": 1.1, "dead_tree": 0.5}
+const PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "crate": 0.48, "sacks": 0.48, "haybale": 0.48, "tent": 1.5, "lamp_post": 0.48, "signpost": 0.48, "table": 0.48, "bookshelf": 0.48, "counter": 0.48, "standing_stone": 0.48, "tombstone": 0.48, "scarecrow": 0.48, "cart": 1.0, "banner": 0.48,
+	"coffin": 0.95, "torch": 0.48, "stalagmite": 0.48, "bush": 0.48, "bed": 0.8, "chair": 0.48, "lumber_pile": 1.0, "plank_pile": 0.9, "bench": 0.75, "planter": 0.48, "notice_board": 0.6, "woodpile": 0.8, "crate_stack": 0.7, "barrel_group": 0.65, "wheelbarrow": 0.7, "trough": 0.75, "basket": 0.34, "hedge": 0.6, "bollard": 0.26, "candle_stand": 0.3, "cauldron": 0.5}
+
+## Shadows under everything in a chunk that stands still.
+func _still_shadows(node: Node3D, key: int) -> void:
+	var spots: Array = []
+	for o: WorldObject in _by_chunk.get(key, []):
+		if o.id.begins_with("fish_") or o.id.begins_with("wreck_") or o.id in ["house_door", "chart_spot", "race_start", "patch", "wheat", "mooring", "house_spot", "trap", "fire"] or o.def.sea: continue
+		var kind: String = o.def.get("as", o.id)
+		spots.append([_on_slope(o.position.x, o.position.z, 2.0 * float(TREE_SHADE.get(o.id, TREE_SHADE.get(kind, 0.62 * maxf(o.size.x, o.size.y))))), 0.5 if TREE_SHADE.has(kind) else 0.42])
+	var lists: Dictionary = map.chunks.get(key, {})
+	for m: String in lists:
+		if not PROP_SHADE.has(m): continue
+		var rows: PackedFloat32Array = lists[m]
+		for i in range(0, rows.size(), 5): spots.append([_on_slope(rows[i], rows[i + 2], 2.0 * PROP_SHADE[m] * rows[i + 4]), 0.42])
+	if spots.is_empty(): return
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = _blob_field(spots.size())
+	for i in spots.size():
+		mi.multimesh.set_instance_transform(i, spots[i][0])
+		mi.multimesh.set_instance_color(i, Color(0, 0, 0, spots[i][1]))
+	node.add_child(mi)
+
+## Shadows under the people and animals near the player.
+func _shadows() -> void:
+	var n := 0
+	var mm := blobs.multimesh
+	var list: Array = [player]
+	list.append_array(npcs)
+	for m: Mover in list:
+		if n >= mm.instance_count: break
+		if not m.is_inside_tree() or not m.is_visible_in_tree() or m.position.distance_squared_to(player.position) > 1000.0 or (m == player and Game.aboard): continue
+		var r := 0.84 * maxf(1.0, m.size.x * 0.9) * (0.7 if m.pick_height < 0.9 else 1.0)
+		mm.set_instance_transform(n, _on_slope(m.flat.x, m.flat.y, r))
+		mm.set_instance_color(n, Color(0, 0, 0, 0.55))
+		n += 1
+	mm.visible_instance_count = n
+
+# ---------------------------------------------------------------- firelight
+## what gives light: height, reach, strength, colour. Only the nearest few are switched on, because every light costs time.
+const GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"]}
+const LAMPS := 6
+var fires: Array = []
+var lamps: Array[OmniLight3D] = []
+
+func _lamps() -> void:
+	for key: int in map.chunks:
+		for m: String in GLOW:
+			if not map.chunks[key].has(m): continue
+			var rows: PackedFloat32Array = map.chunks[key][m]
+			for i in range(0, rows.size(), 5): fires.append([Vector3(rows[i], rows[i + 1] + GLOW[m][0], rows[i + 2]) + map.lift(Vector2i(int(rows[i]), int(rows[i + 2]))), GLOW[m]])
+	for o in map.objects:
+		if GLOW.has(o.id):
+			var s: Array = WorldObject.row(o.id).get("size", [1, 1])
+			fires.append([map.world_pos(o.x + s[0] / 2.0, o.z + s[1] / 2.0) + Vector3(0, GLOW[o.id][0], 0.6), GLOW[o.id]])
+	for i in LAMPS:
+		var l := OmniLight3D.new()
+		l.omni_attenuation = 1.1
+		l.light_specular = 0.0
+		l.visible = false
+		add_child(l)
+		lamps.append(l)
+	blobs = MultiMeshInstance3D.new()
+	blobs.multimesh = _blob_field(80)
+	blobs.custom_aabb = AABB(Vector3(-20, -10, -20), Vector3(MapData.W + 40, 40, MapData.H + 40))
+	add_child(blobs)
+
+func _firelight() -> void:
+	var near: Array = []
+	for f: Array in fires:
+		var d: float = f[0].distance_squared_to(player.position)
+		if d < 520.0 and (f[0].z >= MapData.SURFACE_H) == in_depths: near.append([d, f])
+	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var tm := Time.get_ticks_msec() / 1000.0
+	for i in LAMPS:
+		var l := lamps[i]
+		l.visible = i < near.size()
+		if not l.visible: continue
+		var f: Array = near[i][1]
+		l.position = f[0]
+		l.omni_range = f[1][1]
+		l.light_color = Color(f[1][3])
+		# In daylight a fire is only a warm touch. Underground it is what you see by.
+		l.light_energy = f[1][2] * (1.0 if in_depths else 0.35) * (1.0 + 0.10 * sin(tm * 11.0 + i * 2.1) + 0.07 * sin(tm * 17.3 + i))
 
 ## Hides roofs and upper floors that are over the player, or between the player and the camera.
 func update_roofs(cam: Vector3) -> void:
@@ -662,7 +664,12 @@ func tick() -> void:
 	if Game.ticks % 50 == 0 and Game.hud.main.playing: Game.save_game()
 	if Game.ticks % 30 == 0: Game.hud.windows.restock()
 
-func _process(_delta: float) -> void: stream()
+func _process(delta: float) -> void:
+	stream()
+	_light(delta)
+	if DisplayServer.get_name() == "headless": return
+	_shadows()
+	_firelight()
 
 ## Objects and people that are not being drawn are not part of the scene, so they are freed by hand.
 func _exit_tree() -> void:
@@ -711,11 +718,12 @@ func region_check(at_once := false) -> void:
 			if a.track != "" and (best.is_empty() or a.rect.get_area() < best.rect.get_area()): best = a; track = a.track
 		var small: Dictionary = {}
 		for a in map.areas: if a.rect.has_point(here) and a.name != "" and (small.is_empty() or a.rect.get_area() < small.rect.get_area()): small = a
-		for a in map.areas: if a.rect.has_point(here) and a.climate != "" and a.rect.get_area() <= (best.rect.get_area() if not best.is_empty() else 1 << 30): look = a.climate
+		var least := 1 << 30
+		for a in map.areas: if a.climate != "" and a.rect.has_point(here) and a.rect.get_area() < least: least = a.rect.get_area(); look = a.climate
 		if small != area:
 			area = small
 			if not small.is_empty(): Packs.entered(small.name); Game.note("visit", small.name)
-	if Game.aboard: track = "sea"
+	if Game.aboard: track = "sea"; look = "sea"
 	set_climate(look, at_once)
 	Sfx.music(track)
 
@@ -770,28 +778,35 @@ func remove_ground(g: GroundItem) -> void:
 func hitsplat(e: Mover, n: int) -> void: if Game.hud: Game.hud.overlay.hitsplat(e, n)
 
 func projectile(a: Mover, b: Mover, col: Color, ticks: int, magic: bool) -> void:
-	var mi := MeshInstance3D.new()
+	if DisplayServer.get_name() == "headless": return
+	var kind := Fx.kind_of(col) if magic else ""
+	var mi: Node3D
 	if magic:
-		var s := SphereMesh.new()
-		s.radius = 0.16; s.height = 0.32; s.radial_segments = 6; s.rings = 3
-		mi.mesh = s
-		mi.material_override = Models.tinted(col, true)
+		mi = Fx.missile(kind)
+		Fx.gather(effects, a.position, kind)
 	else:
-		mi.mesh = Models.item("arrow_shaft")
+		mi = MeshInstance3D.new()
+		(mi as MeshInstance3D).mesh = Models.item("arrow_shaft")
 		mi.scale = Vector3.ONE * 0.7
 	effects.add_child(mi)
-	var from := a.position + Vector3(0, 1.2, 0)
+	mi.visible = false
+	var from := a.position + Vector3(sin(a._facing) * 0.5, 1.25, cos(a._facing) * 0.5)
 	mi.position = from
 	var tw := mi.create_tween()
+	# The caster has to swing first, so the missile leaves a moment later.
+	tw.tween_interval(minf(0.34, ticks * DB.TICK * 0.4))
+	tw.tween_callback(func() -> void: mi.visible = true)
 	tw.tween_method(func(k: float) -> void:
 		if not is_instance_valid(b): return
-		var to := b.center() + Vector3(0, b.pick_height * 0.5, 0)
-		var p := from.lerp(to, k) + Vector3(0, sin(k * PI) * 0.5, 0)
-		if not magic and p.distance_to(mi.position) > 0.01:
-			mi.look_at_from_position(p, p + (p - mi.position), Vector3(0.01, 1, 0)); mi.rotate_object_local(Vector3.RIGHT, -PI / 2)
-		mi.position = p, 0.0, 1.0, ticks * DB.TICK)
+		var to := b.center() + Vector3(0, b.pick_height * 0.55, 0)
+		var p := from.lerp(to, k) + Vector3(0, sin(k * PI) * 0.45, 0)
+		if p.distance_to(mi.position) > 0.01:
+			var up := (p - mi.position).normalized()
+			var side := up.cross(Vector3.UP).normalized() if absf(up.y) < 0.98 else Vector3.RIGHT
+			mi.basis = Basis(side, up, side.cross(up)) * Basis(Vector3.UP, k * 16.0 if magic else 0.0) * (1.0 if magic else 0.7)
+		mi.position = p, 0.0, 1.0, maxf(0.2, ticks * DB.TICK - 0.34))
 	tw.tween_callback(func() -> void:
-		if magic: burst(mi.position, col)
+		if magic and is_instance_valid(b): Fx.impact(effects, mi.position, b.position, kind)
 		mi.queue_free())
 
 func burst(p: Vector3, col: Color, n := 12) -> void:

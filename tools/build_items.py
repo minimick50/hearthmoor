@@ -3,7 +3,9 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blender_lib import *
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-WD="#6b4a2b"; ST="#c3c8cc"
+WD=dye("#7a5632","grain"); ST=dye("#c3c8cc","metal")
+METALLIC={"sword","dagger","greatsword","battleaxe","axe","pickaxe","hammer","helm","platebody","platelegs","shield","bar","harpoon","spade","chisel","shears","knife","rake"}; WOODEN={"staff","shortbow","longbow","shortbow_u","longbow_u","fishing_rod","fly_rod","plank","logs"}
+from blender_lib import _tex
 F = {}
 def it(*names, view=(62,0,25)):
     def d(f):
@@ -248,7 +250,12 @@ if __name__=="__main__":
     if n>1: sc.render.threads_mode="FIXED"; sc.render.threads=1
     for i,(id,d) in enumerate(items.items()):
         if i%n!=k: continue
-        fn,view=F[d["model"]]; m=Mesh(5); m.jit=.05; fn(m,d["col"],d["col2"]); o=m.obj(id); export([o],f"{ROOT}/assets/items/{id}.glb")
+        fn,view=F[d["model"]]; m=Mesh(5); m.ground=False; m.ao=.5; m.aod=.15; m.grad=(1,1)
+        for c in (d["col"],d["col2"]):
+            if d["model"] in METALLIC: dye(c,"metal")
+            elif d["model"] in WOODEN: dye(c,"grain")
+        fn(m,d["col"],d["col2"]); o=m.obj(id); export([o],f"{ROOT}/assets/items/{id}.glb")
+        if len(sys.argv)>2 and sys.argv[2]=="models": bpy.data.objects.remove(o); _tex.pop(d["col"],None); _tex.pop(d["col2"],None); continue
         R=Euler([math.radians(a) for a in ((-90+0,0,0))]).to_matrix()
         # orient so the camera (looking down -Z) sees the item from its `view` elevation
         el,roll,yaw=view; R=(Euler((math.radians(-el),0,0)).to_matrix() @ Euler((0,0,math.radians(yaw))).to_matrix())

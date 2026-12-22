@@ -787,7 +787,7 @@ static func cast_self(id: String) -> void:
 	p.busy = wait + 1
 	p.model.play("cast" if id != "home" else "pray", wait * DB.TICK)
 	Sfx.play("teleport")
-	Game.world.burst(p.position + Vector3(0, 1, 0), Color(s.col))
+	if DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, p.position, Color(s.col))
 	Game.world.later(wait, func() -> void:
 		if p.dying: return
 		Game.hud.fade()

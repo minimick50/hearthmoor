@@ -1,9 +1,19 @@
 class_name CharModel
 extends Node3D
-## A jointed character. Animations are poses worked out in code, so any new monster only needs named parts:
-## people use torso, head, armL/R, foreL/R, legL/R, shinL/R. Animals use body, head, leg0-7, tail, wingL/R.
+## A person, animal or monster.
+## People are one dressed mesh on a skeleton (see people.gd) and move with the key poses in data/anims.json.
+## Animals and the older monsters are jointed parts: body, head, leg0-7, tail, wingL/R, or torso, head, armL/R and so on.
 
 const OPTIONAL := ["hair", "hair_long", "beard", "ears", "helm", "coif", "wizhat", "crown", "plate", "cape", "pauldronL", "pauldronR", "gloveL", "gloveR", "kneeL", "kneeR", "skirt"]
+## How each kind of weapon is carried: stance, attacks in turn, turn of the weapon in the hand.
+const CARRY := {
+	"": ["none", ["punch", "punch", "kick"], 0.0], "sword": ["one", ["slash", "slash_back"], 78.0], "dagger": ["one", ["stab", "slash"], 78.0], "greatsword": ["two", ["two_slash", "two_smash"], 70.0], "battleaxe": ["two", ["two_smash", "two_slash"], 70.0],
+	"axe": ["one", ["smash", "slash"], 80.0], "pickaxe": ["one", ["smash", "smash"], 80.0], "hammer": ["one", ["smash", "slash"], 80.0], "staff": ["staff", ["two_smash", "jab"], 90.0], "shortbow": ["bow", ["bow"], 0.0], "longbow": ["bow", ["bow"], 0.0],
+	"harpoon": ["staff", ["jab"], 90.0], "rake": ["staff", ["two_smash"], 90.0], "spade": ["one", ["smash"], 20.0], "fishing_rod": ["one", ["smash"], 62.0], "bfnet": ["staff", ["smash"], 90.0], "hopper": ["one", ["throw"], 60.0], "saw": ["one", ["slash"], 60.0]}
+## Work loops that look different with another tool in the hand.
+const LOOPS := {"fish": {"net": "fish_net", "lobster_pot": "fish_net", "harpoon": "fish_harpoon"}, "smith": {"saw": "saw"}, "bend": {"": "plant"}, "rake": {"spade": "dig"}}
+const FIDGETS := ["fidget_look", "fidget_look", "fidget_hips", "fidget_scratch", "fidget_stretch"]
+
 var parts: Dictionary = {}
 var rest: Dictionary = {}
 var surfaces: Dictionary = {}
@@ -22,14 +32,42 @@ var bow := false
 var weapon_node: MeshInstance3D
 var shield_node: MeshInstance3D
 var root: Node3D
+# people only
+var sk: Skeleton3D
+var body: MeshInstance3D
+var outfit: Array = []
+var bone: Dictionary = {}
+var now: Dictionary = {}
+var weapon_kind := ""
+var stance := "none"
+var talking := false
+var swing := 0
+var fidget_in := randf_range(6.0, 24.0)
+var lazy := 0.0
+var grazes := false
+var graze_t := randf_range(-20.0, 0.0)
+var build: Dictionary = {}
+var drop := 0.0
 
 func setup(model: String) -> void:
+	t = randf() * 10.0
+	if model == "human":
+		sk = People.skeleton()
+		root = sk
+		add_child(sk)
+		for i in sk.get_bone_count(): bone[StringName(sk.get_bone_name(i))] = i
+		body = MeshInstance3D.new()
+		sk.add_child(body)
+		body.skin = People.skin
+		body.skeleton = NodePath("..")
+		humanoid = true
+		return
 	root = Models.scene("res://assets/models/char_%s.glb" % model).instantiate()
 	add_child(root)
 	_index(root)
 	humanoid = parts.has("hips")
 	for o: String in OPTIONAL: if parts.has(o): parts[o].visible = false
-	t = randf() * 10.0
+	if humanoid: People.ready()
 
 func _index(n: Node) -> void:
 	if n is Node3D and n != root:
@@ -49,169 +87,217 @@ func _index(n: Node) -> void:
 	for c in n.get_children(): _index(c)
 
 func tint(mat: String, col: Color) -> void:
-	colors[mat] = col
+	colors[mat] = col.to_html(false)
+	if sk != null: _dress(); return
 	for s: Array in surfaces.get(mat, []): s[0].set_surface_override_material(s[1], Models.tinted(col))
 
 func show_part(id: String, on := true) -> void: if parts.has(id): parts[id].visible = on
 
+func _dress() -> void: if not outfit.is_empty(): body.mesh = People.compose(outfit, colors)
+
 func apply_look(look: Dictionary) -> void:
-	for k: String in look:
-		if look[k] is String and String(look[k]).begins_with("#"): tint(k, Color(look[k]))
-	for s: String in look.get("show", []): show_part(s)
+	if look.has("variants"):
+		var pick: Dictionary = look.variants[randi() % look.variants.size()]
+		look = look.merged(pick, true)
+	if sk != null:
+		for k: String in look: if look[k] is String and String(look[k]).begins_with("#"): colors[k] = String(look[k]).trim_prefix("#")
+		if not colors.has("trim"): colors["trim"] = Color(look.get("trim", Color(look.get("shirt", "#888888")).lightened(0.35).to_html(false))).to_html(false)
+		outfit = People.outfit(look)
+		shape(look.get("build", {}))
+		_dress()
+	else:
+		for k: String in look: if look[k] is String and String(look[k]).begins_with("#"): tint(k, Color(look[k]))
+		for s: String in look.get("show", []): show_part(s)
 	hold(look.get("weapon", ""), look.get("shield", ""))
 
+## Changes the build: {bone: [x, y, z]} makes that part bigger or smaller without changing what hangs from it. "lean" bends the back.
+func shape(b: Dictionary) -> void:
+	build = b
+	if sk == null: return
+	drop = 0.425 * (1.0 - float(b.get("legL", [1, 1, 1])[1])) + 0.395 * (1.0 - float(b.get("shinL", [1, 1, 1])[1]))
+	for i in sk.get_bone_count():
+		var up := sk.get_bone_parent(i)
+		var mine: Array = b.get(sk.get_bone_name(i), [1, 1, 1])
+		var par: Array = b.get(sk.get_bone_name(up), [1, 1, 1]) if up >= 0 else [1, 1, 1]
+		sk.set_bone_pose_scale(i, Vector3(float(mine[0]) / float(par[0]), float(mine[1]) / float(par[1]), float(mine[2]) / float(par[2])))
+
 func hold(weapon: String, shield: String) -> void:
-	if not parts.has("handR"): return
-	if weapon_node: weapon_node.queue_free(); weapon_node = null
-	if shield_node: shield_node.queue_free(); shield_node = null
+	for n: Node in [weapon_node, shield_node]:
+		if n: (n.get_parent() if sk != null else n).queue_free()
+	weapon_node = null
+	shield_node = null
 	bow = false
-	if weapon != "":
+	weapon_kind = String(DB.items[weapon].model) if weapon != "" else ""
+	stance = CARRY.get(weapon_kind, ["one"])[0]
+	bow = weapon_kind.ends_with("bow")
+	if weapon != "" and (sk != null or parts.has("handR")):
 		weapon_node = MeshInstance3D.new()
 		weapon_node.mesh = Models.item(weapon)
-		bow = String(DB.items[weapon].model).ends_with("bow")
-		if bow:
-			parts["handL"].add_child(weapon_node)
-			weapon_node.transform.basis = Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0))
-		else:
-			parts["handR"].add_child(weapon_node)
-			weapon_node.rotation.x = deg_to_rad(55 if DB.items[weapon].model != "staff" else 15)
-	if shield != "":
+		_on_hand("handL" if bow else "handR").add_child(weapon_node)
+		if sk != null:
+			weapon_node.position = Vector3(-0.018 if bow else 0.018, -0.088, -0.010)
+			weapon_node.basis = Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)) if bow else Basis(Vector3.RIGHT, deg_to_rad(CARRY.get(weapon_kind, ["", [], 80.0])[2]))
+		elif bow: weapon_node.transform.basis = Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0))
+		else: weapon_node.rotation.x = deg_to_rad(CARRY.get(weapon_kind, ["", [], 80.0])[2])
+	if shield != "" and (sk != null or parts.has("foreL")):
 		shield_node = MeshInstance3D.new()
 		shield_node.mesh = Models.item(shield)
-		parts["foreL"].add_child(shield_node)
-		shield_node.position = Vector3(0.1, -0.16, 0.08)
-		shield_node.rotation.y = deg_to_rad(55)
+		_on_hand("foreL").add_child(shield_node)
+		if sk != null:
+			# Upright and facing forward and to the left while the arm is in its carrying pose.
+			var st: Dictionary = People.stances.shield
+			var arm := Basis.from_euler((st.armL as Vector3) * (PI / 180.0)) * Basis.from_euler((st.foreL as Vector3) * (PI / 180.0))
+			shield_node.basis = arm.inverse() * Basis(Vector3.UP, deg_to_rad(34))
+			shield_node.position = Vector3(0, -0.15, 0) + arm.inverse() * Vector3(0.055, 0.02, 0.075)
+		else:
+			shield_node.position = Vector3(0.1, -0.16, 0.08)
+			shield_node.rotation.y = deg_to_rad(55)
+
+func _on_hand(at: String) -> Node3D:
+	if sk == null: return parts[at]
+	var b := BoneAttachment3D.new()
+	sk.add_child(b)
+	b.bone_name = at
+	return b
 
 ## Shows the gear the player is wearing.
 func wear(equip: Dictionary, look: Dictionary) -> void:
-	for o: String in OPTIONAL: show_part(o, false)
-	for k in ["skin", "hair", "shirt", "legs", "feet"]: tint(k, Color(look[k]))
-	var hat: String = equip.head.id if equip.has("head") else ""
-	if hat != "":
-		var kind: String = DB.items[hat].model
-		show_part(kind); tint("head", Color(DB.items[hat].col))
-		if kind == "wizhat": show_part(look.style)
-	else: show_part(look.style)
-	if look.get("beard", false) and (hat == "" or DB.items[hat].model != "helm"): show_part("beard")
-	if equip.has("body"):
-		var b: Dictionary = DB.items[equip.body.id]
-		tint("shirt", Color(b.col))
-		if b.model == "platebody":
-			tint("plate", Color(b.col)); show_part("plate"); show_part("pauldronL"); show_part("pauldronR")
-	if equip.has("legs"):
-		var l: Dictionary = DB.items[equip.legs.id]
-		tint("legs", Color(l.col))
-		if l.model == "platelegs": show_part("kneeL"); show_part("kneeR")
-		if l.model == "robeskirt": show_part("skirt")
-	if equip.has("hands"): tint("hands", Color(DB.items[equip.hands.id].col)); show_part("gloveL"); show_part("gloveR")
-	if equip.has("feet"): tint("feet", Color(DB.items[equip.feet.id].col))
-	if equip.has("cape"): tint("cape", Color(DB.items[equip.cape.id].col)); show_part("cape")
+	var d := People.dressed(equip, look)
+	outfit = d[0]
+	colors = {}
+	for k: String in d[1]: colors[k] = String(d[1][k]).trim_prefix("#")
+	_dress()
 	hold(equip.weapon.id if equip.has("weapon") else "", equip.shield.id if equip.has("shield") else "")
 
 func play(anim: String, length := 0.6) -> void:
+	if humanoid:
+		var c: Array = CARRY.get(weapon_kind, ["one", ["slash"], 80.0])
+		if anim in ["slash", "stab", "attack"]:
+			anim = c[1][swing % c[1].size()]
+			swing += 1
+		elif anim == "cast" and weapon_kind == "staff": anim = "staff_cast"
+		elif anim == "block" and shield_node != null: anim = "block_shield"
+		elif anim == "block" and weapon_kind == "": anim = "hurt"
+		if People.anims.has(anim): length = maxf(length, People.anims[anim].len)
 	shot = anim
 	shot_t = 0.0
 	shot_len = length
 
-func _rot(part: String, x := 0.0, y := 0.0, z := 0.0) -> void:
-	if parts.has(part): parts[part].transform = rest[part] * Transform3D(Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))), Vector3.ZERO)
-
 func _process(delta: float) -> void:
 	if not is_visible_in_tree(): return
+	# Far away people move in fewer steps. Nobody can see the difference, and it saves a lot of work in a browser.
+	lazy += delta
+	if Game.player != null and shot == "" and lazy < 0.12 and global_position.distance_squared_to(Game.player.position) > 400.0: return
+	delta = lazy
+	lazy = 0.0
 	t += delta
 	if shot != "":
 		shot_t += delta
 		if shot_t >= shot_len and shot != "death": shot = ""
-	if humanoid: _pose_human()
-	else: _pose_animal()
+	if humanoid: _pose_person(delta)
+	else: _pose_animal(delta)
 
-func _pose_human() -> void:
-	var y := 0.0
-	var tilt := 0.0
-	var a := {"armL": [0.0, 0.0, 4.0], "armR": [0.0, 0.0, -4.0], "foreL": [-12.0, 0.0, 0.0], "foreR": [-12.0, 0.0, 0.0], "torso": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "legL": [0.0, 0.0, 0.0], "legR": [0.0, 0.0, 0.0], "shinL": [0.0, 0.0, 0.0], "shinR": [0.0, 0.0, 0.0], "cape": [6.0, 0.0, 0.0]}
-	if moving:
-		var sp := 11.0 if run else 7.0
-		var amp := 42.0 if run else 27.0
-		var s := sin(t * sp)
-		a.legL[0] = s * amp; a.legR[0] = -s * amp
-		a.shinL[0] = maxf(0.0, cos(t * sp)) * amp * 1.1; a.shinR[0] = maxf(0.0, -cos(t * sp)) * amp * 1.1
-		a.armL[0] = -s * amp * 0.8; a.armR[0] = s * amp * 0.8
-		if run: a.foreL[0] = -70.0; a.foreR[0] = -70.0; a.torso[0] = 8.0
-		y = absf(cos(t * sp)) * 0.04
-		a.cape[0] = 28.0 if run else 15.0
+# ---------------------------------------------------------------- people
+static func sample(anim: Dictionary, k: float) -> Dictionary:
+	var ks: Array = anim.keys
+	var i := 0
+	while i < ks.size() - 2 and k > ks[i + 1][0]: i += 1
+	var a: Array = ks[i]
+	var b: Array = ks[i + 1]
+	var f := clampf((k - a[0]) / maxf(0.0001, b[0] - a[0]), 0.0, 1.0)
+	return {"a": a[1], "b": b[1], "f": f * f * (3.0 - 2.0 * f)}
+
+func _pose_person(delta: float) -> void:
+	var base: Dictionary = People.stances[stance]
+	var name_ := ""
+	var k := 0.0
+	var quick := 14.0
+	if shot != "" and People.anims.has(shot): name_ = shot; k = clampf(shot_t / shot_len, 0.0, 1.0); quick = 32.0
+	elif moving:
+		name_ = ("run_" if run else "walk_") + stance
+		k = fposmod(t / float(People.anims[name_].len), 1.0)
+		quick = 22.0
+	elif loop_anim != "":
+		name_ = LOOPS.get(loop_anim, {}).get(weapon_kind, loop_anim)
+		if not People.anims.has(name_): name_ = "idle_none"
+		k = fposmod(t / float(People.anims[name_].len), 1.0)
+		quick = 26.0
 	else:
-		a.torso[0] = sin(t * 1.6) * 1.2
-		a.head[1] = sin(t * 0.5) * 8.0
-	var anim := shot if shot != "" else ("" if moving else loop_anim)
-	var k := shot_t / shot_len if shot != "" else fposmod(t, 1.2) / 1.2
-	match anim:
-		"slash":
-			var q := sin(minf(k * 1.4, 1.0) * PI)
-			a.armR = [lerpf(-150, -20, smoothstep(0.15, 0.6, k)), 0.0, -14.0]; a.foreR[0] = -20.0; a.torso[1] = lerpf(25, -30, smoothstep(0.1, 0.6, k)); a.legL[0] = -18.0 * q; a.legR[0] = 14.0 * q
-		"stab":
-			var q := sin(k * PI)
-			a.armR = [-85.0 * q, 0.0, 0.0]; a.foreR[0] = -60.0 + 55.0 * q; a.torso[1] = -22.0 * q
-		"bow":
-			a.armL = [-90.0, 0.0, 0.0]; a.foreL[0] = 0.0; a.torso[1] = -35.0; a.armL[1] = 35.0; a.armR = [-88.0, -20.0, 0.0]; a.foreR[0] = -90.0 if k < 0.6 else -120.0; a.head[1] = 30.0
-		"cast":
-			var q := sin(k * PI)
-			a.armR = [-150.0 * q, 0.0, 0.0]; a.armL = [-120.0 * q, 0.0, 10.0]; a.head[0] = -10.0 * q
-		"chop":
-			var q := smoothstep(0.35, 0.55, k) - smoothstep(0.7, 1.0, k)
-			a.torso[1] = lerpf(48, -22, q); a.armR = [-72.0, -20.0, -20.0]; a.armL = [-70.0, -40.0, 0.0]; a.foreR[0] = -30.0; a.foreL[0] = -40.0; a.legL[0] = -10.0
-		"mine", "smith", "rake":
-			var q := smoothstep(0.35, 0.55, k) - smoothstep(0.7, 1.0, k)
-			a.armR = [lerpf(-165, -45, q), 0.0, 0.0]; a.foreR[0] = -20.0; a.torso[0] = 14.0 * q
-			if anim != "smith": a.armL = [lerpf(-160, -45, q), -12.0, 0.0]; a.foreL[0] = -25.0
-		"fish":
-			a.armR = [-62.0 + sin(t * 2.0) * 4.0, 0.0, 0.0]; a.armL = [-52.0, -16.0, 0.0]; a.foreL[0] = -40.0
-		"craft":
-			a.armR = [-42.0, -14.0 + sin(t * 9.0) * 8.0, 0.0]; a.armL = [-42.0, 14.0, 0.0]; a.foreR[0] = -62.0 + sin(t * 9.0) * 12.0; a.foreL[0] = -62.0; a.head[0] = 18.0
-		"use":
-			var q := sin(k * PI)
-			a.armR = [-70.0 * q, 0.0, 0.0]; a.armL = [-70.0 * q, 0.0, 0.0]; a.torso[0] = 8.0 * q
-		"bend":
-			var q := sin(k * PI)
-			a.torso[0] = 58.0 * q; a.armR[0] = -60.0 * q; a.armL[0] = -40.0 * q; a.legL[0] = -30.0 * q; a.shinL[0] = 40.0 * q; a.legR[0] = 8.0 * q; a.shinR[0] = 30.0 * q; y = -0.16 * q
-		"pray":
-			a.armR = [-60.0, -20.0, 0.0]; a.armL = [-60.0, 20.0, 0.0]; a.foreR[0] = -70.0; a.foreL[0] = -70.0; a.head[0] = 28.0
-		"eat": a.armR = [-60.0, -20.0, 0.0]; a.foreR[0] = -115.0
-		"block":
-			var q := sin(k * PI)
-			a.armL = [-60.0 * q, -20.0 * q, 0.0]; a.foreL[0] = -50.0; a.torso[0] = -10.0 * q
-		"jump":
-			y = sin(k * PI) * 0.7; a.legL[0] = -50.0; a.legR[0] = 25.0; a.armL[0] = -120.0; a.armR[0] = -120.0
-		"climb":
-			var s := sin(t * 9.0)
-			a.armL[0] = -140.0 + s * 30.0; a.armR[0] = -140.0 - s * 30.0; a.legL[0] = -30.0 - s * 25.0; a.legR[0] = -30.0 + s * 25.0; a.shinL[0] = 40.0; a.shinR[0] = 40.0
-		"crawl": tilt = 80.0; y = -0.45; a.armL[0] = -150.0 + sin(t * 8.0) * 25.0; a.armR[0] = -150.0 - sin(t * 8.0) * 25.0; a.head[0] = -50.0
-		"balance": a.armL = [0.0, 0.0, 80.0 + sin(t * 4.0) * 10.0]; a.armR = [0.0, 0.0, -80.0 + sin(t * 4.0) * 10.0]
-		"stun": a.torso[2] = sin(t * 14.0) * 10.0; a.head[2] = sin(t * 14.0 + 1.0) * 16.0; a.armL[0] = -70.0; a.armR[0] = -70.0; a.foreL[0] = -100.0; a.foreR[0] = -100.0
-		"cheer": a.armL[0] = -165.0 + sin(t * 12.0) * 12.0; a.armR[0] = -165.0 - sin(t * 12.0) * 12.0; y = absf(sin(t * 8.0)) * 0.15
-		"death": tilt = -90.0 * smoothstep(0.0, 0.8, k); y = -0.05 * k
-	for p: String in a: _rot(p, a[p][0], a[p][1], a[p][2])
-	if floaty: y += 0.12 + sin(t * 2.2) * 0.07
-	root.position.y = y
+		name_ = "idle_" + stance
+		k = fposmod(t / float(People.anims[name_].len), 1.0)
+		fidget_in -= delta
+		if fidget_in <= 0.0 and stance in ["none", "one"]:
+			fidget_in = randf_range(9.0, 30.0)
+			play(FIDGETS.pick_random(), 2.0)
+	var s := sample(People.anims[name_], k)
+	var ease := 1.0 - exp(-delta * quick)
+	var shielded := shield_node != null and shot == "" and loop_anim == ""
+	for b: StringName in (bone if sk != null else rest):
+		var from: StringName = &"cloak" if b == &"cape" else b
+		var z: Vector3 = base.get(from, Vector3.ZERO)
+		if shielded and People.stances.shield.has(b): z = People.stances.shield[b]
+		var v: Vector3 = (s.a.get(from, z) as Vector3).lerp(s.b.get(from, z), s.f)
+		if shielded and People.stances.shield.has(b): v = z.lerp(v, 0.25)
+		if talking and People.anims.talk.keys[0][1].has(b): v += _talk(b)
+		if build.has("lean"):
+			if b == &"torso": v.x += float(build.lean)
+			elif b == &"head": v.x -= float(build.lean) * 0.8
+		v = (now.get(b, v) as Vector3).lerp(v, ease)
+		now[b] = v
+		if sk != null: sk.set_bone_pose_rotation(bone[b], Quaternion.from_euler(v * (PI / 180.0)))
+		else: parts[String(b)].transform = rest[b] * Transform3D(Basis.from_euler(v * (PI / 180.0)), Vector3.ZERO)
+	var at: Vector3 = (s.a.get(&"at", Vector3.ZERO) as Vector3).lerp(s.b.get(&"at", Vector3.ZERO), s.f)
+	var tilt := lerpf((s.a.get(&"tilt", Vector3.ZERO) as Vector3).x, (s.b.get(&"tilt", Vector3.ZERO) as Vector3).x, s.f)
+	if floaty: at.y += 0.12 + sin(t * 2.2) * 0.07
+	at.y -= drop
+	root.position = root.position.lerp(at, ease)
 	root.rotation.x = deg_to_rad(tilt)
 
-func _pose_animal() -> void:
+func _talk(b: StringName) -> Vector3:
+	var s := sample(People.anims.talk, fposmod(t / 1.8, 1.0))
+	return (s.a.get(b, Vector3.ZERO) as Vector3).lerp(s.b.get(b, Vector3.ZERO), s.f)
+
+# ---------------------------------------------------------------- animals
+func _rot(part: String, x := 0.0, y := 0.0, z := 0.0) -> void:
+	if parts.has(part): parts[part].transform = rest[part] * Transform3D(Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))), Vector3.ZERO)
+
+func _pose_animal(delta: float) -> void:
 	var y := 0.0
-	var s := sin(t * 10.0) * (28.0 if moving else 0.0)
+	var beat := t * 8.5
+	var sw := 26.0 if moving else 0.0
 	for i in 8:
-		var ph := 1.0 if (i % 2 == 0) == (i < 4) else -1.0
-		if parts.has("leg4"): _rot("leg%d" % i, s * 0.35 * ph, s * 0.6 * ph, 0.0)
-		else: _rot("leg%d" % i, s * (1.0 if i in [0, 3] else -1.0))
-	var hx := sin(t * 1.3) * 4.0
+		if parts.has("leg4"):
+			var ph := 1.0 if (i % 2 == 0) == (i < 4) else -1.0
+			_rot("leg%d" % i, sin(t * 10.0) * sw * 0.38 * ph, sin(t * 10.0) * sw * 0.64 * ph, 0.0)
+		elif i < 4:
+			var ph := beat + (0.0 if i in [0, 3] else PI)
+			_rot("leg%d" % i, sin(ph) * sw)
+			_rot("knee%d" % i, maxf(0.0, cos(ph)) * sw * 1.5)
+	if moving: y = absf(sin(beat)) * 0.025
+	var hx := sin(t * 1.3) * 4.0 + (sin(beat * 2.0) * 3.0 if moving else 0.0)
+	var hy := sin(t * 0.7) * 10.0
 	var bx := 0.0
+	var bite := 0.0
 	var lunge := 0.0
+	if grazes and shot == "":
+		# Head down to the grass for a while, then up again to look round.
+		graze_t = -randf_range(4.0, 14.0) if moving or graze_t > 9.0 else graze_t + delta
+		if graze_t > 0.0:
+			var k := smoothstep(0.0, 1.0, graze_t) * (1.0 - smoothstep(8.0, 9.0, graze_t))
+			hx = lerpf(hx, 62.0 + sin(t * 5.0) * 4.0, k); hy = lerpf(hy, sin(t * 0.9) * 12.0, k); bx = 5.0 * k
 	if shot != "" and shot != "death" and shot != "block":
-		lunge = sin(clampf(shot_t / shot_len, 0, 1) * PI)
-		hx = -26.0 * lunge; bx = -6.0 * lunge
+		var q := clampf(shot_t / shot_len, 0.0, 1.0)
+		var back := sin(clampf(q / 0.35, 0.0, 1.0) * PI) if q < 0.35 else 0.0      # rear back, then snap forward
+		lunge = sin(clampf((q - 0.28) / 0.55, 0.0, 1.0) * PI)
+		hx = 14.0 * back - 22.0 * lunge; bx = -7.0 * back + 4.0 * lunge; bite = 26.0 * maxf(back, 1.0 - absf(q - 0.45) * 5.0 if absf(q - 0.45) < 0.2 else 0.0)
+		lunge -= back * 0.35
+	elif shot == "block": hx = -16.0 * sin(clampf(shot_t / shot_len, 0.0, 1.0) * PI); lunge = -0.3 * sin(clampf(shot_t / shot_len, 0.0, 1.0) * PI)
 	_rot("body", bx, 0, 0)
-	_rot("head", hx, sin(t * 0.7) * 10.0, 0)
-	_rot("tail", 0, sin(t * 3.0) * 18.0, 0)
-	var flap := sin(t * (9.0 if lunge > 0 else 2.0)) * 14.0
-	if floaty: flap = 25.0 + sin(t * 15.0) * 50.0; y = sin(t * 1.7) * 0.18
+	_rot("head", hx, hy, 0)
+	_rot("jaw", bite, 0, 0)
+	_rot("tail", 0, sin(t * (7.0 if moving else 2.4)) * 16.0, 0)
+	var flap := sin(t * (9.0 if lunge > 0.05 else 2.0)) * 14.0
+	if floaty: flap = 25.0 + sin(t * 15.0) * 50.0; y += sin(t * 1.7) * 0.18
 	_rot("wingL", 0, 0, flap); _rot("wingR", 0, 0, -flap)
 	root.position = Vector3(0, y, lunge * 0.25)
 	root.rotation.z = deg_to_rad(90.0 * smoothstep(0.0, 0.8, shot_t / shot_len)) if shot == "death" else 0.0

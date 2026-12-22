@@ -21,7 +21,7 @@ func me(text: String) -> void:
 
 ## Somebody else in the conversation, by their row in DB.NPCS.
 func other(id: String, text: String) -> void:
-	Game.hud.show_talk(DB.NPCS[id].name, text)
+	Game.hud.show_talk(DB.NPCS[id].name, text, false, "", id)
 	await next
 
 ## A line that nobody says.
