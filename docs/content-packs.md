@@ -96,3 +96,14 @@ godot --headless --path . -- --test packs,reach,rules
 A quest can change the light for a while: set `Game.world.mood` to a key of `World.CLIMATES` (`"night"` is there for this), and back to `""` afterwards.
 
 The sea: a `"SEA"` table can add `ZONES`, `PORTS`, `WANTS`, `CHARTS`, `WRECKS`, `RACES` and `SALVAGE` (see `scripts/core/sea.gd` for the shape of each, and `scripts/content/ocean/rows.gd` for an example). `sea_act(entity, option)` is called for anything clicked from a boat.
+
+## More that a pack can do
+
+- Other tables: `PRAYERS`, `POTIONS`, `HERBS`, `TRAVEL` (rows on a ship's list), `SITES` and `RESTS` (where the simulated adventurers train and sit), `CLIMATES` (light and fog), `TRACKS` (names of music), `FIGHT` and `COLLECTION`.
+- `build_late(m)` runs after every pack has built its land, for things that go in somebody else's. `started()` runs each time a game begins.
+- Packs are asked in the order of `LIST`, and the first to return true wins. A pack with a quest for somebody who already has lines goes before the pack that owns them.
+- Music: put the piece in `tools/packs/<id>_music.py`, make it with `tools/audio/tracks.py`, and save it as `assets/audio/music_<name>.ogg`.
+- **Saves remember** plots, perches, shrines, boards and towns by their place in the list (`scripts/content/trades/rows.gd`). Add new ones at the end.
+- The world is kept in `data/world.bin` and `data/world_map.bin`. Delete both after changing a map. The next start makes them again.
+- Do not fill a table from inside `build()`: it does not run when the kept world is used.
+- In GDScript, `if a: x(); if b: y()` on one line followed by `else:` belongs to the second `if`. Give it its own lines.

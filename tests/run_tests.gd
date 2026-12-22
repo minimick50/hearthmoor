@@ -198,6 +198,17 @@ func touch(e: Entity, seen: Dictionary) -> Variant:
 	return null
 
 func test_reach() -> void:
+	# Wherever a ship, a spell, a ladder or a door puts somebody down, there is room to stand and to step away.
+	var down: Array = []
+	for n: String in DB.TRAVEL: for i: String in DB.TRAVEL[n].stops: down.append([n + " " + i, DB.TRAVEL[n].stops[i].at])
+	for q: Dictionary in DB.SPELLS: if q.has("to"): down.append([q.id, q.to])
+	for o in w.objects: if o.data.has("to"): down.append([o.id, o.data.to])
+	for q: String in Sea.PORTS: var l: Vector2i = Sailing.land(q); down.append([q, [l.x, l.y]])
+	for r: Array in down:
+		var c := Vector2i(int(r[1][0]), int(r[1][1]))
+		var free := 0
+		for z in range(-1, 2): for x in range(-1, 2): if (x != 0 or z != 0) and not w.is_blocked(c + Vector2i(x, z)): free += 1
+		check(not w.is_blocked(c) and free > 0, "%s puts you somewhere you can stand, at %s" % [r[0], c])
 	fresh()
 	Game.house.rooms = House.ROOMS.keys()
 	House.refresh()

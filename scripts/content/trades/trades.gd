@@ -481,7 +481,7 @@ const FINDERS := {"chop": 170, "mine": 170, "fish": 130, "steal": 90, "hunt": 40
 func noted(kind: String, what: String, n: int) -> void:
 	Orders.noted(kind, what, n)
 	if kind == "make" and Charms.LASTS.has(what): Game.note("charm", what)
-	if not FINDERS.has(kind): return
+	if not FINDERS.has(kind) or (kind == "fish" and not DB.items.has(what)): return
 	if kind == "fish": _weigh(what)
 	var skill: String = {"chop": "woodcutting", "mine": "mining", "fish": "fishing", "steal": "thieving", "hunt": "hunter"}[kind]
 	if randi_range(1, FINDERS[kind]) == 1:

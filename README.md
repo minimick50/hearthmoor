@@ -75,6 +75,12 @@ The journal puts quests in order of difficulty, and Warden Tobin will suggest on
 
 Eighteen dungeons, one for every five combat levels from 15 to 100. Each has its own monsters, a puzzle that opens the last door, a boss with a trick, and something to keep. Orla Tench, by the silk stall in Hearthmoor, has the list, knows which one suits you next and gives advice about it. The level is on every door. Once you have beaten a boss, its puzzle stays solved.
 
+Four quests go with them. Orla has lost her brother down there, and when he is back he has something to say about the stairs. After the last dungeon, talk to him again.
+
+### Old Jack's Yard
+
+Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcutting, Fletching, Firemaking and Construction. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
+
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 
 ## Getting better

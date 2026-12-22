@@ -476,7 +476,9 @@ static func _slide(q: Vector2i) -> void:
 
 const LUNGS := 9
 static func _breathe(q: Vector2i) -> void:
-	if not crossing(q): s.air = LUNGS; if q.x >= 9: solve("You come up on the far side with a great deal to say about it.")
+	if not crossing(q):
+		s.air = LUNGS
+		if q.x >= 9: solve("You come up on the far side with a great deal to say about it.")
 	else:
 		s.air = int(s.get("air", LUNGS)) - 1
 		for a: Vector2i in [Vector2i(5, 8), Vector2i(7, 1)]: if maxi(absi(a.x - q.x), absi(a.y - q.y)) <= 1:

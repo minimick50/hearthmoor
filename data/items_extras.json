@@ -187,5 +187,14 @@
   "col": "#8a9aa8",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_flake": {
+  "name": "Flake",
+  "examine": "It sits down wherever it likes. It is a bit chilly.",
+  "value": 0,
+  "model": "critter",
+  "col": "#d8ecff",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

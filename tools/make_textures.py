@@ -133,7 +133,9 @@ def t_sand():
     for k in range(26): cx, cy = r.uniform(0, N, 2); d = np.hypot((X-cx+N/2) % N-N/2, (Y-cy+N/2) % N-N/2); a = np.where(d < 1.6, .5+r.choice([-.16, .14]), a)
     return grey(steps(a, 24))
 @tex
-def t_snow(): a = .52+.022*fbm(3, 4, 9)+.022*emboss(fbm(4, 3, 4)*4); a += .06*(noise(64, 64, 6) > .88); return warm(grey(steps(a, 26)), -fbm(3, 2, 8), .03, .01, -.03)
+def t_snow():
+    """Soft drifts with a little sparkle. Many tones, because a few would draw a hard line round every drift and show the repeat."""
+    a = .52+.007*fbm(3, 4, 9)+.05*emboss(fbm(5, 4, 4)*2)+.012*noise(22, 9, 3)+.01*noise(48, 48, 5); a += .055*(noise(64, 64, 6) > .9); return warm(grey(steps(a, 110)), -fbm(3, 2, 8), .012, .004, -.012)
 @tex
 def t_boards():
     n = 5; w = N/n; k = np.floor(Y/w).astype(int); r = np.random.default_rng(24); f = (Y % w)/w; a = .5+r.uniform(-.06, .06, n)[k]+.05*noise(5, 70, 6)+.03*np.sin((Y+4*noise(3, 6, 3))*1.7+k*3); a -= .2*(f < .05); a += .05*((f >= .05) & (f < .11))
