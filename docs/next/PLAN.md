@@ -17,7 +17,7 @@ Read this first. Tick things off here as they are finished, so the next work per
 
 - [x] **Look.** Shaped people, armour, robes, keyframed movement, textured houses, ground and trees, shadows, firelight, new water, talking heads. (22 December)
 - [x] **First town and road.** The Low Road and Tallowgate: `scripts/content/tallowgate/`. Quests: The Low Road, The Night Shift, The Rat Ambassador, An Evening at Crumb's, A Stick with Notches. To repeat: lamp round, Crumb's shifts, the Pit, odd jobs. `guard` and `element` in combat. (22 December)
-- [ ] **Still to do in Tallowgate:** One Careful Owner (the heist) with the museum cases and night market, area tasks for the city (there is no window for area tasks yet), the rooftop course, endless waves in the Pit, special attacks, crossbows. Add the rest of `data/items_common.json` only when something in the game gives or uses the item.
+- [ ] **Still to do in Tallowgate:** the rooftop course, endless waves in the Pit, special attacks, crossbows. Add the rest of `data/items_common.json` only when something in the game gives or uses the item.
 - [x] **The Vale.** `scripts/content/vale/`. Quests: A Cake for the Reeve (new), Duchess and the Shinies, The Goose Problem, A Door in a Field, Do Not Open the Cupboard, The One That Got Away. Systems: treasure hunts (easy and medium), nine Old Doors, cupboard short cuts, beehives, weights board, Gaffer Bly's lines, a message for rare drops. (22 December)
 - [ ] **Still to do in the Vale:** Good Bones (needs the house upstairs), Rhea's Last Contract, the inn, hard and elite treasure hunts. Final Demand and A Letter, Late come last, after every other region.
 - [x] **Interface.** One world map with symbols, zoom and dragging; symbols on the minimap; typed amounts; bank tabs; quest journal with needs; area tasks for the Vale and Tallowgate (`DIARIES` in each pack); collection log (`COLLECTION`); item details; more settings; interface size. (22 December)
@@ -26,8 +26,10 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [ ] **Sound, later:** the other 30 pieces and about 250 effects listed in feel.md 8 and 9.
 - [x] **Sallowfen.** `scripts/content/fen/`. Quests: Mind the Gap, The Witch Is Not In, Old Maud (first new boss). Bellmetal, greater potions, eels, pike, bog oak, punts, area tasks, its own music. (22 December)
 - [ ] **Still to do in the Sallowfen:** Will and the Wisp (needs Smoke Without Fire in Greyoak), eelskin gear, pets.
-- [ ] **Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss. Copy the shape of `scripts/content/fen/`.
-- [ ] **Greyoak, East Bank, Ashfields, Four Seas** quests and bosses.
+- [x] **Kettle Hills** (`kettle`), **Glassmoor** (`glass`), and two new places: **the Long Dry** (`sands`) and **the Verge** (`jungle`). Also **the Far Water** (`ocean`). (22 December)
+- [ ] **The Forfeit** and the end of the story (`finale`): half built, saved on the branch `wip-regions`.
+- [x] **Greyoak and the East Bank** (`north`). (22 December)
+- [ ] **Ashfields and Four Seas** (`seas`) and **the southern mountains** (`peaks`): half built, saved on the branch `wip-regions`. Each builder's copy started from commit b695c45.
 - [x] **Simulated adventurers.** `scripts/core/crowd.gd`, `scripts/world/adventurer.gd`. Packs add places for them through `SITES` and `RESTS`. Also pets (`scripts/content/extras/`) and special attacks (`DB.SPECIALS`, `"special"` on a weapon). (22 December)
 - [ ] **Left over from the reviews** in `reviews/`: redrawing port tasks for pay, repeated race prizes, crafting that earns too much, more to unlock at high levels, save backups, touch controls.
 

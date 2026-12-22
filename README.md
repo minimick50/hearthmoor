@@ -33,6 +33,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Run | R, or the boot by the minimap |
 | Steer your boat | Left-click the water, the minimap or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
+| Special attack, if your weapon has one | X |
 | World map | M. Drag it to move, use the wheel to zoom |
 | What an item does | Rest the mouse on it |
 | Bank tabs | Drag an item on to a tab, or right-click it |
@@ -52,6 +53,20 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 6. Find Pip by the fountain, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
 7. With 2 quest points, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
 8. South of Tallowgate is the Sallowfen. It wants level 20 Construction and Woodcutting to get in, and there is something under the water.
+
+After that the world opens up in several directions, and you can take them in any order your levels allow:
+
+| Place | How to get there | Good from |
+|---|---|---|
+| Greyoak Forest, Snibtown and the Rootcellar | West of Hearthmoor | The start |
+| Ironback Deep | Under the mine, in the north-east | Level 20 or so |
+| The Kettle Hills | The road east of Tallowgate | Level 35 |
+| The Long Dry, a desert with the city of Tamarisk | A ship from Saltwhistle Docks | Level 30 |
+| The Verge, a jungle | The same ship, or on foot from the desert | Level 45 |
+| The Glassmoor and the Inverted Tower | South of the Kettle Hills, or a causeway from the Sallowfen | Level 60 |
+| The Southern Deep | Your own boat, and a deck gun | Level 55 Sailing |
+
+The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 
