@@ -85,6 +85,10 @@ Go through the frozen gate at the north-east corner of Hearthmoor, by the river,
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 
+### Number Thirteen
+
+In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Pym, the lodger, stands outside it. You go in with three adventurers, for combat levels of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
+
 ### The Big Ones
 
 Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Nettie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.

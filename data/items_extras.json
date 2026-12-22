@@ -205,5 +205,14 @@
   "col": "#d86a3a",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_smudge": {
+  "name": "Smudge",
+  "examine": "It is a pillowcase, really. Do not tell it.",
+  "value": 0,
+  "model": "cloth",
+  "col": "#e8e4dc",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

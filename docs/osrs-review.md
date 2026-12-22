@@ -1,6 +1,6 @@
 # Old School RuneScape: the big topics, and what Hearthmoor does with them
 
-Numbers for Hearthmoor were counted from the game itself at version 1.9. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
+Numbers for Hearthmoor were counted from the game itself at version 2.0. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
 
 | Topic | In Old School RuneScape | In Hearthmoor |
 |---|---|---|
@@ -25,6 +25,7 @@ Numbers for Hearthmoor were counted from the game itself at version 1.9. Those f
 | Sailing | Port tasks, charting, salvage, trials, boat upgrades, sea fights | All of those: 8 ports, 36 places to chart, and a deck gun |
 | Dungeons | Many | 18 with a puzzle and a boss each, one for every five combat levels from 15 to 100, and a stair with no bottom |
 | Minigames | Dozens | Old Jack's Yard (a group keeps the fires lit), six roaming giants that draw a crowd, the Trades Cellar, races, the casting shop, the Critic's kitchen |
+| Raids | Groups go through a chain of rooms to a hard boss | One, for you and three simulated adventurers: five rooms from eight, half of them about skills, in three sizes |
 | Other players | Thousands | None. Up to a few dozen simulated adventurers train, trade, chat and join fights |
 | Death | You keep your three most valuable items | The same. The rest stays where you died for a while |
 | Interface | Side tabs, minimap, chat box, right-click menu | The same layout, drawn from scratch |
@@ -32,7 +33,7 @@ Numbers for Hearthmoor were counted from the game itself at version 1.9. Those f
 ## What it does not have
 
 - **Other real players.** No trading, chat, clans or player fighting. Online play needs a server, and is a separate project.
-- **Large raids** for a group, and fights between players.
+- **Fights between players.**
 - **Moving rooms around** in the house. Its layout is fixed.
 
 ## If you plan to release it

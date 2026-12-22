@@ -48,6 +48,13 @@ static func run(t: Node, k: Pack) -> void:
 		var coins := Game.free_slots()
 		k.item_act("gi_sack", t.slot("gi_sack"), "Open")
 		t.check(Game.free_slots() <= coins + 1, "something was in it")
+	# Somebody who is only there for the crabs is left alone.
+	t.fresh(15)
+	k.call_out("gi_crab")
+	p.teleport(k._room(k.at("gi_crab")) + Vector2i(-4, 0))
+	t.ticks(60)
+	t.check(is_instance_valid(k._boss) and Hazard.live.is_empty() and k._boss.target == null, "it leaves people alone who leave it alone")
+	k._end()
 	# Somebody new, with sandwiches
 	t.fresh(3)
 	Game.xp["hitpoints"] = float(DB.xp_for(10)); Game.hp = 10

@@ -182,7 +182,8 @@ func _battle() -> void:
 	if _boss.target == null and not _team.is_empty() and t % 5 == 0:
 		_boss.face_target = _team[randi() % _team.size()].n
 		_boss.play("slash", 0.8)
-	if t % 15 == 9 and _boss.dist(p.tile) <= 9: _swing(t / 15)
+	# It has no quarrel with somebody who is only standing about nearby, training on something smaller.
+	if t % 15 == 9 and _boss.dist(p.tile) <= 9 and (_hurt > 0.0 or _fed > 0 or p.target == _boss): _swing(t / 15)
 
 func _help(h: Dictionary) -> void:
 	var n: Npc = h.n
