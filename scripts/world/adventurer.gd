@@ -4,7 +4,6 @@ extends Npc
 ## `me` is the part that is saved. The rules, the places and the talking are in core/crowd.gd.
 
 var me: Dictionary = {}
-var awake := false
 ## go, hop (out of sight on the stairs or a ship), work, bank, rest, team, race, down or off.
 var phase := "rest"
 var then := ""
@@ -69,7 +68,7 @@ func examine() -> String:
 
 ## Puts them on a tile, above or below ground.
 func appear(t: Vector2i) -> void:
-	var l := Game.world._layer(t.y)
+	var l: Node3D = Game.world.depths if Game.world._realm(t) else Game.world.surface
 	if is_inside_tree() and get_parent() != l: reparent(l, false)
 	place(t)
 	dest = t
@@ -95,10 +94,9 @@ func dress() -> void:
 	if t != "" and t != "none": e["weapon"] = {"id": t, "qty": 1}
 	_holding = t
 	model.wear(e, me.look)
-	model.bake()
 
 # ---------------------------------------------------------------- near and far
-func wake() -> void:
+func wake(_parent: Node3D = null) -> void:
 	awake = true
 	visible = phase != "hop"
 	set_process(true)
@@ -488,7 +486,7 @@ func _land(n: Npc, dmg: int) -> void:
 	n.hp -= dmg
 	n.last_hit_tick = Game.ticks
 	Game.world.hitsplat(n, dmg)
-	n.model.play("block", 0.4)
+	n.play("block", 0.4)
 	if dmg > 0: _sound("hit")
 	if n.hp > 0: return
 	# A team mate's last blow still counts as the player's kill, with the player's drops.
@@ -551,7 +549,7 @@ func _team() -> void:
 	var p: Player = Game.player
 	var w: World = Game.world
 	if p.dying or Game.aboard or Game.ticks >= until: leave_team(p.dying); return
-	if dist(p.tile) > 16 or (tile.y >= MapData.SURFACE_H) != (p.tile.y >= MapData.SURFACE_H):
+	if dist(p.tile) > 16 or not Game.world.same_floor(tile, p.tile):
 		# Keeps up through doors, stairs and teleports.
 		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1)]:
 			if w.can_step(p.tile, d) and not w.is_blocked(p.tile + d): appear(p.tile + d); break

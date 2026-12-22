@@ -1,0 +1,110 @@
+{
+ "pet_ossie": {
+  "name": "Ossie",
+  "examine": "A very small king. He has kept the crown.",
+  "value": 0,
+  "model": "crown",
+  "col": "#d8b040",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_cinder": {
+  "name": "Cinder",
+  "examine": "A drake the size of a boot, with the temper of the whole shoe shop.",
+  "value": 0,
+  "model": "fang",
+  "col": "#c8402f",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_squeak": {
+  "name": "Squeak",
+  "examine": "He has a business card.",
+  "value": 0,
+  "model": "round",
+  "col": "#8a8078",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_ding": {
+  "name": "Ding",
+  "examine": "Old Maud's youngest. She cannot do it quietly.",
+  "value": 0,
+  "model": "hand_bell",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_twig": {
+  "name": "Twig",
+  "examine": "It fell out of a tree and took it personally.",
+  "value": 0,
+  "model": "shaft",
+  "col": "#7a5a34",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_pebble": {
+  "name": "Pebble",
+  "examine": "It has legs. You would rather it did not.",
+  "value": 0,
+  "model": "ore",
+  "col": "#8f8a80",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_nip": {
+  "name": "Nip",
+  "examine": "A crab with nothing to be sideways about.",
+  "value": 0,
+  "model": "lobster",
+  "col": "#d86a3a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_shiny": {
+  "name": "Shiny",
+  "examine": "A young magpie. Count your buttons.",
+  "value": 0,
+  "model": "feather",
+  "col": "#20242c",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_tuft": {
+  "name": "Tuft",
+  "examine": "A lynx kitten. It is hunting your bootlace.",
+  "value": 0,
+  "model": "critter",
+  "col": "#c8b8a0",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_hop": {
+  "name": "Hop",
+  "examine": "A frog that came with the vegetables.",
+  "value": 0,
+  "model": "hopper",
+  "col": "#6a9a3a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_skipper": {
+  "name": "Skipper",
+  "examine": "It thinks that it is the captain.",
+  "value": 0,
+  "model": "coconut",
+  "col": "#e8e4d8",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "pet_ember": {
+  "name": "Ember",
+  "examine": "A small warm newt. Do not let it sleep in your bag.",
+  "value": 0,
+  "model": "newt",
+  "col": "#e8682a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ }
+}

@@ -1,0 +1,172 @@
+extends Pack
+## Pets. Each is a small friend with a long wait: one comes from each boss, and others turn up while you work.
+## A pack adds more through the PETS table: {item id: {npc: row for DB.NPCS, says: [lines], from: how to get it}}.
+
+func _init() -> void: id = "extras"
+
+## What a pet is, what it says, and where it comes from. kill: monster. do: [what Game.note reports, one in this many].
+static var PETS := {
+	"pet_ossie": {"npc": {"model": "human", "look": "pet_ossie", "scale": 0.42}, "says": ["Kneel. ...Lower than me. No, lower.", "I had a bigger crown. It fell off."], "kill": ["hollow_king", 250]},
+	"pet_cinder": {"npc": {"model": "drake", "scale": 0.22}, "says": ["Cinder coughs up a spark and looks very pleased.", "Cinder has set fire to a daisy."], "kill": ["drake", 900]},
+	"pet_squeak": {"npc": {"model": "rat", "scale": 0.8}, "says": ["Squeak hands you a card. It says: CONSULTANT.", "Squeak would like it in writing."], "kill": ["excellency", 200]},
+	"pet_ding": {"npc": {"model": "maud", "scale": 0.42}, "says": ["DING.", "...ding?"], "kill": ["old_maud", 300]},
+	"pet_twig": {"npc": {"model": "critter", "tint": {"body": "#6a4a2a", "wing": "#4a7a2f"}, "scale": 0.9}, "says": ["Twig is watching you hold that axe.", "Twig has buried something. It was yours."], "do": ["chop", 3500]},
+	"pet_pebble": {"npc": {"model": "crab", "tint": {"body": "#8f8a80", "wing": "#6a655c"}, "scale": 0.4}, "says": ["Pebble sits very still until you stop looking.", "Pebble has met your pickaxe, and has notes."], "do": ["mine", 3500]},
+	"pet_nip": {"npc": {"model": "crab", "tint": {"body": "#d86a3a", "wing": "#a8482a"}, "scale": 0.42}, "says": ["Nip offers you a very small claw to shake.", "Nip goes left. Nip always goes left."], "do": ["fish", 3500]},
+	"pet_shiny": {"npc": {"model": "bird", "tint": {"body": "#1a1c24", "wing": "#e8ecf0"}, "scale": 0.8}, "says": ["Shiny has found you a button. It is yours.", "Shiny looks at your ring and thinks."], "do": ["steal", 3000]},
+	"pet_tuft": {"npc": {"model": "lynx", "scale": 0.4}, "says": ["Tuft pounces on your shadow and wins.", "Tuft is asleep on her feet. She will deny it."], "do": ["hunt", 1500]},
+	"pet_hop": {"npc": {"model": "hopper", "tint": {"body": "#6a9a3a"}, "scale": 0.7}, "says": ["Ribbit.", "Ribbit ribbit."], "do": ["harvest", 1500]},
+	"pet_skipper": {"npc": {"model": "bird", "tint": {"body": "#f0f0ec", "wing": "#8a9098"}, "scale": 0.95}, "says": ["Skipper would have tacked by now.", "Skipper is counting the biscuits."], "do": ["salvage", 700]},
+	"pet_ember": {"npc": {"model": "newt", "tint": {"body": "#e8682a", "wing": "#f0b040"}, "scale": 0.8}, "says": ["Ember has made the kettle boil by sitting near it.", "Ember is toasting something. You hope it is bread."], "do": ["light", 3500]}}
+
+func tables() -> Dictionary:
+	var npcs := {}
+	for p: String in PETS:
+		var row: Dictionary = PETS[p].npc.duplicate()
+		row.merge({"name": DB_NAMES[p], "examine": "It has decided that you are its person.", "options": ["Pet", "Pick-up"], "called": true})
+		npcs[p] = row
+	return {"NPCS": npcs, "COLLECTION": {"Pets": PETS.keys()},
+		"LOOKS": {"pet_ossie": {"skin": "#e4e0d0", "hair": "#e4e0d0", "shirt": "#4a2a5a", "legs": "#4a2a5a", "head": "#e8c040", "trim": "#e8c040", "feet": "#3a2a20", "cape": "#5a2a6a", "show": [], "parts": ["skull_head", "ribs", "limb_bones", "crown", "cape"]}}}
+const DB_NAMES := {"pet_ossie": "Ossie", "pet_cinder": "Cinder", "pet_squeak": "Squeak", "pet_ding": "Ding", "pet_twig": "Twig", "pet_pebble": "Pebble", "pet_nip": "Nip", "pet_shiny": "Shiny", "pet_tuft": "Tuft", "pet_hop": "Hop", "pet_skipper": "Skipper", "pet_ember": "Ember"}
+
+func gifts() -> Array: return PETS.keys()
+func item_options(item: String) -> Array: return ["Let-out"] if PETS.has(item) else []
+
+func item_act(item: String, _slot: int, opt: String) -> bool:
+	if not PETS.has(item) or opt != "Let-out": return false
+	if Game.flags.get("pet", "") != "": Game.say("One at a time. They talk about each other."); return true
+	Game.remove_item(item)
+	Game.flags["pet"] = item
+	Game.say("%s shakes itself, looks round and falls in behind you." % DB.item_name(item))
+	return true
+
+func npc_act(n: Npc, opt: String) -> bool:
+	if not PETS.has(n.id): return false
+	if opt == "Pet":
+		var line: String = PETS[n.id].says.pick_random()
+		n.play("attack", 0.6)
+		if line.begins_with(n.def.name): Game.say(line)
+		else: n.say(line)
+	elif not Game.can_hold(n.id): Game.say("There is no room in your bag, and it is not going in on top of the fish.")
+	else:
+		Game.flags.erase("pet")
+		Game.give(n.id)
+		_gone()
+		Game.say("%s climbs into your bag." % DB.item_name(n.id))
+	return true
+
+static var _out: Npc
+func _gone() -> void:
+	if is_instance_valid(_out): Game.world.remove_npc(_out)
+	_out = null
+
+func started() -> void: _out = null
+
+## Keeps the pet at the player's heels, through doors, ships and teleports.
+func tick() -> void:
+	var id: String = Game.flags.get("pet", "")
+	var p: Player = Game.player
+	if id == "" or not PETS.has(id):
+		if is_instance_valid(_out): _gone()
+		return
+	if Game.aboard or p.dying:
+		_gone()
+		return
+	if not is_instance_valid(_out) or _out.id != id or _out.dist(p.tile) > 12 or not Game.world.same_floor(_out.tile, p.tile):
+		_gone()
+		var at := p.tile
+		for d: Vector2i in Paths.STEPS: if Game.world.can_step(p.tile, d): at = p.tile + d; break
+		_out = Game.world._add_npc(id, at, 0)
+		_out.temp = true
+		_out.scripted = true
+		Game.world._wake()
+		return
+	if _out.dist(p.tile) <= 1: _out.face_target = p if randf() < 0.1 else _out.face_target; return
+	_out.face_target = null
+	var way := Game.world.path_to_entity(_out.tile, p)
+	if way.is_empty(): return
+	var steps: Array[Vector2i] = [way[0]]
+	if way.size() > 2: steps.append(way[1])
+	_out.travel(steps)
+
+## They choose you, not the other way round.
+func _meet(id: String) -> void:
+	if Game.owns(id) or Game.flags.get("pet", "") == id: return
+	if Game.flags.get("pet", "") == "" and not Game.aboard:
+		Game.flags["pet"] = id
+		Game.find(id)
+		Game.say("You have a funny feeling that you are being followed. It is %s." % DB.item_name(id), Color("#7f0000"))
+	else:
+		Game.give(id)
+		Game.say("Something climbs into your bag and makes itself at home. It is %s." % DB.item_name(id), Color("#7f0000"))
+	Sfx.jingle("rare_drop")
+
+func killed(n: Npc) -> void:
+	for p: String in PETS: if PETS[p].has("kill") and PETS[p].kill[0] == n.id and randf() * float(PETS[p].kill[1]) < 1.0: _meet(p)
+
+func noted(kind: String, _what: String, _n: int) -> void:
+	for p: String in PETS: if PETS[p].has("do") and PETS[p].do[0] == kind and randf() * float(PETS[p].do[1]) < 1.0: _meet(p)
+
+func shots(t: Node) -> void:
+	for a: Array in [["pet_ossie", 60, 66], ["pet_cinder", 61, 66], ["pet_ding", 62, 67], ["pet_squeak", 63, 66], ["pet_tuft", 64, 66], ["pet_pebble", 65, 67], ["pet_shiny", 66, 66], ["pet_twig", 60, 68], ["pet_nip", 62, 69], ["pet_hop", 64, 68], ["pet_skipper", 66, 68], ["pet_ember", 65, 69]]:
+		var n := Game.world._add_npc(a[0], Vector2i(a[1], a[2]), 0)
+		n.scripted = true
+		n._facing = 0.0
+	t.go(63, 70, 0, 40, 9)
+	await t.snap("pets", 1.5)
+	t.go(63, 63, 0, 40, 18)
+	await t.snap("square", 6.0)
+	t.go(52, 57, -60, 45, 13)
+	await t.snap("bank", 4.0)
+	t.go(101, 26, 0, 42, 16)
+	await t.snap("mine", 5.0)
+	Game.hud.windows.open_rankings("")
+	await t.snap("rank", 0.4)
+	Game.hud.windows.open_settings()
+	await t.snap("settings", 0.4)
+	Game.hud.close_windows()
+
+func test(t: Node) -> void:
+	var p: Player = Game.player
+	t.check(DB_NAMES.size() == PETS.size(), "every pet has a name")
+	for id: String in PETS:
+		t.check(DB.items.has(id) and DB.item_name(id) == DB.NPCS[id].name, "%s is an item and an animal" % id)
+		if PETS[id].has("kill"): t.check(DB.NPCS.has(PETS[id].kill[0]), "%s comes from a monster that exists" % id)
+	_meet("pet_twig")
+	t.ticks(2)
+	t.check(is_instance_valid(_out) and _out.id == "pet_twig", "a pet turns up")
+	_meet("pet_nip")
+	t.check(Game.has("pet_nip"), "a second one waits in the bag")
+	_meet("pet_twig")
+	t.check(not Game.has("pet_twig"), "nobody gets the same one twice")
+	p.walk_to(Vector2i(63, 76))
+	t.until(func() -> bool: return p.path.is_empty(), 60)
+	t.ticks(4)
+	t.check(_out.dist(p.tile) <= 2, "it keeps up")
+	p.teleport(Vector2i(100, 28))
+	t.ticks(2)
+	t.check(is_instance_valid(_out) and _out.dist(p.tile) <= 2, "and follows through a teleport")
+	npc_act(_out, "Pick-up")
+	t.ticks(2)
+	t.check(Game.has("pet_twig") and not is_instance_valid(_out), "it goes back in the bag")
+	item_act("pet_nip", 0, "Let-out")
+	t.ticks(1)
+	t.check(_out.id == "pet_nip" and not Game.has("pet_nip"), "and another comes out")
+	Game.flags.erase("pet")
+	t.ticks(1)
+	# Special attacks
+	t.fresh(80)
+	Game.equip = {"weapon": {"id": "tollhammer", "qty": 1}}
+	var cow: Npc = t.npc("cow")
+	t.near(cow)
+	Combat.arm()
+	t.check(Game.special_on, "the special attack is armed")
+	p.interact(cow, "Attack")
+	t.until(func() -> bool: return not Game.special_on, 20)
+	t.check(int(Game.special_energy) <= 51 and (cow.hp < cow.max_hp or cow.dead), "Toll costs half the energy and cannot miss")
+	Combat.arm(); Game.special_on = false; Game.special_energy = 20.0; Combat.arm()
+	t.check(not Game.special_on, "and needs enough energy")
+	t.ticks(50)
+	t.check(Game.special_energy > 28.0, "which comes back")
+	for i: String in DB.items: if DB.items[i].has("special"): t.check(DB.SPECIALS.has(DB.items[i].special), "%s has a special attack that exists" % i)
+	Game.equip.clear()

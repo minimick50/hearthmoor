@@ -67,6 +67,17 @@ var laps := 0
 var ticks := 0
 var clock := 0.0
 var shop_stock: Dictionary = {}
+## The simulated adventurers: names, looks, XP and gear. See crowd.gd.
+var folk: Array = []
+## How many of them are out, and how much they say. Kept with the player's other settings.
+var crowd_size: String:
+	get: return Settings.read("people", "Normal")
+	set(v): Settings.write("people", v)
+var crowd_chat: String:
+	get: return Settings.read("chat", "All")
+	set(v): Settings.write("chat", v)
+## When the player last beat the boss. The town talks about it when they come home.
+var big_news := -1
 var saved_tile := Vector2i(63, 65)
 ## Items from a death that were still on the ground when the game was saved: [id, amount, x, z, ticks left].
 var remains: Array = []
@@ -97,6 +108,7 @@ func new_game() -> void:
 	house = House.fresh()
 	boat = Sailing.fresh()
 	traps = []
+	folk = []
 	aboard = false
 	flags = {}
 	goals = {}
@@ -423,6 +435,7 @@ const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "e
 func to_dict() -> Dictionary:
 	var d := {"version": 1, "time": Time.get_unix_time_from_system(), "sound": Sfx.to_dict()}
 	for k: String in SAVED: d[k] = get(k)
+	d["folk"] = Crowd.pack()
 	if player != null:
 		# At sea, the save puts you back at the last port.
 		var at := Sailing.land(boat.port) if aboard else player.tile
@@ -442,6 +455,8 @@ func from_dict(d: Dictionary) -> void:
 	for q: String in DB.QUESTS: if not quests.has(q): quests[q] = 0
 	house.merge(House.fresh())
 	boat.merge(Sailing.fresh())
+	folk = Crowd.unpack(d.get("folk", []))
+	if not folk.is_empty(): Crowd.catch_up(Time.get_unix_time_from_system() - float(d.get("time", 0)))
 	hp = maxi(1, int(hp))
 	# Crops keep growing while the game is closed.
 	var away := clampf(Time.get_unix_time_from_system() - float(d.get("time", 0)), 0.0, 86400.0 * 7)

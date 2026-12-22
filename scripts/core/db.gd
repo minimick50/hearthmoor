@@ -315,6 +315,8 @@ func _merge(p: Pack) -> void:
 		match k:
 			"OBJECTS": WorldObject.DEFS.merge(t[k])
 			"PREY": Hunter.PREY.merge(t[k])
+			"SITES": Crowd.SITES.merge(t[k])
+			"RESTS": Crowd.RESTS.merge(t[k])
 			"CLIMATES": World.CLIMATES.merge(t[k])
 			"GLOW": World.GLOW.merge(t[k])
 			"PROP_SHADE": World.PROP_SHADE.merge(t[k])

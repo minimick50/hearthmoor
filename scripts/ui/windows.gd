@@ -461,6 +461,37 @@ func open_guide(skill: String) -> void:
 		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
 		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
 
+# ---------------------------------------------------------------- rankings
+## Where the player stands among everybody, overall or in one skill.
+func open_rankings(skill: String) -> void:
+	hud.close_windows()
+	open("rankings", "Rankings: %s" % ("Overall" if skill == "" else skill.capitalize()), Vector2(500, 470), "parchment")
+	var l := Crowd.rankings(skill)
+	var mine := 0
+	for i in l.size(): if l[i][4]: mine = i
+	var v := Ui.scroll(win, Rect2(14, 44, 330, 412))
+	v.add_theme_constant_override("separation", 0)
+	for i in l.size():
+		if i >= 10 and absi(i - mine) > 4: continue
+		var row := Control.new()
+		row.custom_minimum_size.y = 25
+		v.add_child(row)
+		var col := Color("#a01818") if l[i][4] else Color.BLACK
+		Ui.label(row, str(l[i][0]), Vector2(6, 3), col, 18)
+		Ui.label(row, l[i][1], Vector2(44, 3), col, 18)
+		Ui.label(row, str(l[i][2]), Vector2(176, 3), col, 18, 44, HORIZONTAL_ALIGNMENT_RIGHT)
+		Ui.label(row, Ui.commas(int(l[i][3])), Vector2(222, 3), col, 18, 96, HORIZONTAL_ALIGNMENT_RIGHT)
+	for i in DB.SKILLS.size() + 1:
+		var s: String = "" if i == 0 else DB.SKILLS[i - 1]
+		var b := Button.new()
+		b.position = Vector2(356 + (i % 4) * 33, 50 + (i / 4) * 36)
+		b.size = Vector2(31, 34)
+		b.focus_mode = Control.FOCUS_NONE
+		b.tooltip_text = "Overall" if s == "" else s.capitalize()
+		b.pressed.connect(func() -> void: open_rankings(s))
+		win.add_child(b)
+		Ui.icon(b, load("res://assets/ui/stats.png") if s == "" else hud.skill_icon(s), Vector2(3, 5), 25)
+
 # ---------------------------------------------------------------- quests
 func open_quest(q: String) -> void:
 	var d: Dictionary = DB.QUESTS[q]
@@ -557,7 +588,7 @@ func open_music() -> void:
 	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_settings() -> void:
-	open("settings", "Settings", Vector2(400, 410))
+	open("settings", "Settings", Vector2(400, 480))
 	# A list, because a function made here can only change what is inside something.
 	var at := [52.0]
 	var toggle := func(key: String, text: String, note: String) -> void:
@@ -577,6 +608,14 @@ func open_settings() -> void:
 	toggle.call("danger_click", "Left-click attacks stronger monsters", "If off, you must right-click a monster above your level.")
 	toggle.call("far_view", "See further", "Draws more of the world. Turn it off if the game is slow.")
 	var y: float = at[0]
+	# The other adventurers: how many there are, and how much they say.
+	for q: Array in [["Other adventurers:", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["Their chat:", "crowd_chat", ["All", "Quiet", "Off"]]]:
+		Ui.label(win, q[0], Vector2(24, y + 6))
+		Ui.button(win, Game.get(q[1]), Rect2(170, y + 2, 110, 30), func() -> void:
+			Game.set(q[1], q[2][(q[2].find(Game.get(q[1])) + 1) % q[2].size()])
+			if q[1] == "crowd_size": Crowd.start()
+			open_settings())
+		y += 36
 	Ui.label(win, "Interface size:", Vector2(24, y + 6))
 	var k := 0
 	for n: int in [100, 125, 150]:

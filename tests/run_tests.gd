@@ -86,7 +86,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1304,3 +1304,258 @@ func test_packs(only := "") -> void:
 		await pk.test(self)
 		Hazard.clear()
 		print("    pack %s: %d checks" % [pk.id, passed - before])
+
+# ---------------------------------------------------------------- simulated adventurers
+func crowd(size := "Busy", level := 40) -> void:
+	fresh(level)
+	Game.crowd_size = size
+	Game.crowd_chat = "All"
+	Crowd.start()
+
+func test_crowd() -> void:
+	seed(11)
+	crowd()
+	_crowd_data()
+	for q: String in DB.QUESTS: Game.quests[q] = 100
+	Game.flags["candle_gate"] = true
+	w.refresh_conditions()
+	_crowd_places()
+	_crowd_life()
+	_crowd_player()
+	Game.crowd_size = "Off"
+	Crowd.start()
+	check(Crowd.out.is_empty() and not w.npcs.any(func(n: Npc) -> bool: return n is Adventurer), "adventurers can be switched off")
+
+func _crowd_data() -> void:
+	var d: Dictionary = Crowd.data
+	check(d.names.size() >= 200, "at least 200 names")
+	var seen: Dictionary = {}
+	for n: String in d.names:
+		check(n.length() <= 12 and not seen.has(n), "name is short and used once: " + n)
+		seen[n] = true
+	var lines := 0
+	for t: String in d.lines:
+		lines += d.lines[t].size()
+		check(d.lines[t].size() >= 4, "enough lines for: " + t)
+		for l: String in d.lines[t]:
+			var out := Crowd._fill(Crowd.out[0], l, {"item": "iron ore", "price": 17, "n": 5, "name": "Somebody"})
+			check(not "{" in out, "every word in braces is filled in: " + l)
+	check(lines >= 200, "at least 200 lines")
+	for s: String in d.tips:
+		check(s in DB.SKILLS, "tips are for a real skill: " + s)
+		check(int(d.tips[s][0][0]) == 1, "there is advice for a beginner in " + s)
+	for m: Dictionary in Game.folk:
+		check(m.xp.size() == DB.SKILLS.size(), "%s has every skill" % m.name)
+		for sl: String in m.gear: check(DB.items.has(m.gear[sl]) and Crowd._can_wear(m, m.gear[sl]), "%s may wear the %s" % [m.name, m.gear[sl]])
+
+func _crowd_places() -> void:
+	for id: String in Crowd.SITES:
+		var s: Dictionary = Crowd.SITES[id]
+		var at := Crowd.at(id)
+		check(not w.is_blocked(at), "middle of %s is open ground" % id)
+		var path := w.find_path(start_for(at), at)
+		check(not path.is_empty() and path[-1] == at, "%s can be walked to" % id)
+		if s.has("bank") and s.bank != "": check(Crowd.SITES.has("bank_" + s.bank), "%s has a bank" % id)
+		if s.act == "fight": check(w.npcs.any(func(n: Npc) -> bool: return n.id == s.what and n.spawn.distance_to(at) <= int(s.r) + 3), "there are monsters at " + id)
+		elif not s.act in ["lap", "burn"]:
+			check(not Crowd.spots(id).is_empty(), "there is somewhere to stand at " + id)
+			for q: Array in Crowd.spots(id): check(not w.is_blocked(q[0]), "standing room at %s is open" % id)
+	check(Crowd.course().size() == 6, "the agility course has six obstacles")
+
+func _crowd_life() -> void:
+	crowd()
+	var start: Dictionary = {}
+	for a in Crowd.out: start[a] = a.trips
+	var before := 0.0
+	for m: Dictionary in Game.folk: before += Crowd._xp_of(m.xp, "")
+	log_lines.clear()
+	var bad := 0
+	var stuck: Dictionary = {}
+	var worst := 0
+	for i in 5000:
+		w.tick()
+		if i % 25 != 0: continue
+		for a in Crowd.out:
+			if a.awake and w.is_blocked(a.tile): bad += 1
+			if a.phase == "go" and Game.ticks > a.until + 150:
+				stuck[a.me.name] = "%s at %s to %s" % [a.site, a.tile, a.dest]
+			if not a.phase in ["go", "hop", "work", "bank", "rest", "team", "race", "down", "off"]: bad += 1
+	check(bad == 0, "nobody stands in a wall or in the sea (%d times)" % bad)
+	check(stuck.is_empty(), "nobody gets stuck: %s" % str(stuck).left(300))
+	var after := 0.0
+	for m: Dictionary in Game.folk: after += Crowd._xp_of(m.xp, "")
+	check(after > before, "adventurers gain XP")
+	var idle := 0
+	for a in Crowd.out: if start.has(a) and a.trips == start[a] and a.trips == 0: idle += 1
+	check(idle <= 6, "nearly everybody finishes a trip in 50 minutes (%d did not)" % idle)
+	for m: Dictionary in Game.folk:
+		for sl: String in m.gear: check(Crowd._can_wear(m, m.gear[sl]), "%s still wears only what their levels allow" % m.name)
+	# Talk: not too much, and no line twice in a row.
+	var said: Array = log_lines.filter(func(l: String) -> bool: return Crowd.data.names.any(func(n: String) -> bool: return l.begins_with(n + ": ")))
+	check(said.size() > 60 and said.size() < 700, "a sensible amount of chat in 50 minutes: %d lines" % said.size())
+	var rep := 0
+	for i in range(8, said.size()):
+		for j in range(i - 8, i): if String(said[i]).get_slice(": ", 1) == String(said[j]).get_slice(": ", 1) and String(said[i]).length() > 24: rep += 1
+	check(rep <= 2, "lines do not repeat close together (%d did)" % rep)
+	# Places: the player is never alone in town, and never crowded out of a resource.
+	for id: String in Crowd.SITES: if Crowd.SITES[id].has("cap"): worst = maxi(worst, Crowd.users(id) - int(Crowd.SITES[id].cap))
+	check(worst <= 2, "no place is badly overfull (%d over)" % worst)
+
+func _crowd_player() -> void:
+	# Gathering next to them works as before.
+	crowd()
+	for t: Array in [["bronze_axe", "tree", "Chop down", "normal_logs"], ["bronze_pickaxe", "rock_iron", "Mine", "iron_ore"]]:
+		Game.inv.fill(null)
+		Game.add_item(t[0])
+		p.teleport(Vector2i(63, 65))
+		near(obj(t[1]))
+		ticks(60)
+		var ok := until(func() -> bool:
+			if p.target == null and not p.activity.is_valid():
+				var o := obj(t[1])
+				if o != null: near(o); p.interact(o, t[2])
+			return Game.count(t[3]) >= 5, 700)
+		check(ok, "the player can still gather %s with 40 people about" % t[3])
+	# Gaining level after level does not set off a wall of congratulations.
+	p.teleport(Vector2i(63, 65))
+	ticks(60)
+	log_lines.clear()
+	for l in range(41, 60):
+		Game.add_xp("cooking", float(DB.xp_for(l) - DB.xp_for(l - 1)) + 1.0)
+		ticks(6)
+	var fuss := log_lines.filter(func(t: String) -> bool: return "Grats Adv" in t or "Well done Adv" in t or "Adventurer" in t).size()
+	check(fuss <= 8, "nineteen quick levels are not nineteen rounds of applause (%d)" % fuss)
+	# Left-click never lands on a person.
+	p.teleport(Vector2i(63, 64))
+	ticks(40)
+	var a: Adventurer = null
+	for b in Crowd.out: if b.awake and b.phase == "rest" and (a == null or b.dist(p.tile) < a.dist(p.tile)): a = b
+	check(a != null, "somebody is resting in town")
+	if a == null: return
+	check(a.options().slice(0, 3) == ["Talk-to", "Trade with", "Follow"], "adventurers can be talked to, traded with and followed")
+	# Talking
+	p.interact(a, "Talk-to")
+	Game.hud.auto_talk = func(o: Array) -> int: return o.size() - 1
+	check(until(func() -> bool: return p.target == null, 80), "the player reaches somebody to talk, and they wait")
+	check(Game.hud.cur_talk != null and Game.hud.cur_talk.who == a, "a conversation starts")
+	Game.hud.close_windows()
+	ticks(5)
+	# Trading, both ways, never makes money out of nothing
+	a.me.kind = "maker"; a.me.coins = 5000; a.me.traded = -9999.0; a.me.goods = {"id": "iron_ore", "n": 20}
+	Game.inv.fill(null)
+	Game.add_item("coal", 10)
+	var o := Crowd.offer(a)
+	check(o.buy and o.id == "coal", "a maker buys coal")
+	var purse := int(a.me.coins)
+	check(Crowd.deal(a, o, 10) and Game.count("coal") == 0 and Game.count("coins") == 10 * int(o.price) and int(a.me.coins) == purse - 10 * int(o.price), "selling to an adventurer moves the right coins")
+	check(Crowd.offer(a).is_empty(), "nobody trades twice in a row")
+	a.me.traded = -9999.0
+	o = Crowd.offer(a)
+	check(not o.buy and o.id == "iron_ore" and int(o.price) <= Exchange.guide_price("iron_ore"), "they sell what they gathered, at or under the guide price")
+	Game.add_item("coins", 5000)
+	check(Crowd.deal(a, o, 5) and Game.count("iron_ore") == 5 and int(a.me.goods.n) == 15, "buying from an adventurer hands over the goods")
+	check(not Crowd.deal(a, {"buy": false, "id": "iron_ore", "n": 5, "price": 99999999}, 5), "no coins, no deal")
+	# Following
+	p.stop()
+	Actions._npc(a, "Follow")
+	a.set_out(Vector2i(63, 80), "rest"); a.site = "square"
+	ticks(40)
+	check(p.tile.y > 70 and p.trail == a, "following somebody keeps up with them (%s)" % p.tile)
+	p.walk_to(Vector2i(63, 70))
+	check(p.trail == null, "walking away stops following")
+	# Friends stay
+	a.me.friend = true
+	a.leaves = 0
+	a.phase = "rest"
+	Crowd.decide(a)
+	check(a.phase != "off", "friends do not log off while you are playing")
+	# A race
+	crowd("Few")
+	p.teleport(Vector2i(100, 57))
+	ticks(5)
+	var r: Adventurer = Crowd.out[0]
+	r.appear(Vector2i(100, 59)); r.wake()
+	Crowd.challenge(r)
+	check(until(func() -> bool: return Crowd.race.get("state", "") == "run", 80), "the race starts when both are at the log")
+	check(until(func() -> bool: return Crowd.race.is_empty(), 400) and log_lines.slice(-12).any(func(l: String) -> bool: return "wins the race" in l), "an adventurer runs the whole course")
+	# A team mate helps, and the kill still belongs to the player
+	crowd("Few", 60)
+	var t: Adventurer = null
+	for b in Crowd.out: if t == null or Crowd.combat_level(b.me) > Crowd.combat_level(t.me): t = b
+	t.me.kind = "fighter"
+	for s: String in ["attack", "strength", "defence", "hitpoints"]: t.me.xp[s] = float(DB.xp_for(70))
+	p.teleport(Vector2i(63, 65)); t.appear(Vector2i(63, 66)); t.wake()
+	check(Crowd.can_team(t), "a strong adventurer can join the player")
+	t.join_team()
+	p.teleport(Vector2i(62, 14)); ticks(3)
+	check(t.dist(p.tile) <= 3, "team mates keep up with a teleport")
+	Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
+	var kills := int(Game.kills.get("skeleton", 0))
+	check(fight("skeleton", 300) and int(Game.kills.get("skeleton", 0)) == kills + 1, "the kill counts for the player")
+	t.leave_team()
+	check(t.phase != "team", "a team mate can be sent home")
+	# Two team mates and the boss
+	crowd("Few", 65)
+	Game.quests.king = 3
+	Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}, "body": {"id": "verdite_platebody", "qty": 1}, "shield": {"id": "verdite_shield", "qty": 1}}
+	p.teleport(MapData.deep(99, 142))
+	for b in Crowd.out.slice(0, 2):
+		b.me.kind = "fighter"
+		for s: String in ["attack", "strength", "defence", "hitpoints"]: b.me.xp[s] = float(DB.xp_for(65))
+		b.max_hp = 65; b.hp = 65
+		b.appear(MapData.deep(100, 143)); b.wake(); b.join_team()
+	check(Crowd.team().size() == 2, "two team mates at once")
+	check(fight("hollow_king", 400), "a team of three can beat the Hollow King")
+	check(Game.quests.king == 4 and Game.has("hollow_crown"), "the crown and the quest step go to the player")
+	for b in Crowd.team(): b.leave_team(true)
+	# Quiet places fill up as the player walks towards them, always out of sight
+	crowd()
+	for b in Crowd.out: b.appear(Vector2i(20, 60)); b.sleep(); b.phase = "rest"; b.until = Game.ticks + 99999
+	p.teleport(Vector2i(92, 40))
+	var seen_near := false
+	for i in 40:
+		var had: Array = Crowd.out.filter(func(b: Adventurer) -> bool: return b.dist(p.tile) < 17)
+		ticks(5)
+		for b in Crowd.out: if b.dist(p.tile) < 12 and not b in had and b.phase == "work" and b.tile.distance_to(p.tile) < 6.0: seen_near = true
+	check(Crowd.around(p.tile, 36) >= 4 and not seen_near, "a deserted corner fills up out of sight (%d people)" % Crowd.around(p.tile, 36))
+	# A small island: they come by ship
+	crowd()
+	for b in Crowd.out: b.me.xp["sailing"] = float(DB.xp_for(60))
+	p.teleport(Vector2i(148, 107))
+	ticks(400)
+	check(Crowd.around(p.tile, 26) >= 2, "people turn up on Gull Rock while the player is there (%d)" % Crowd.around(p.tile, 26))
+	p.teleport(Vector2i(63, 65))
+	ticks(2)
+	var faces: Dictionary = {}
+	for n in w.npcs: if n.id == "villager" and n.model != null: faces[str(n.model.colors)] = true
+	check(faces.size() >= 4, "no two villagers look the same")
+	# Ships and stairs
+	for id: String in ["smugglers", "gull_nets", "cinder_ore", "shades"]:
+		crowd("Few")
+		var v: Adventurer = Crowd.out[1]
+		v.job = id; v.trips = 0; v.stay = 9
+		v.appear(Vector2i(63, 66)); v.phase = "rest"
+		Crowd.send(v, id, "work")
+		check(until(func() -> bool: return v.phase == "work" and v.site == id, 900) and Crowd.region(v.tile) == Crowd.region(Crowd.at(id)), "somebody can travel to %s" % id)
+		v.bag = 28
+		Crowd.leave(v)
+		check(until(func() -> bool: return v.phase == "bank", 900), "and on to a bank with the takings")
+	# Rankings
+	var l := Crowd.rankings("")
+	check(l.size() == Crowd.ROSTER + 1 and l.filter(func(q: Array) -> bool: return q[4]).size() == 1, "the player is in the rankings once")
+	for i in range(1, l.size()): check(l[i][2] <= l[i - 1][2], "rankings are in order")
+	# Saving
+	var txt := JSON.stringify(Game.to_dict())
+	var names: Array = Game.folk.map(func(m: Dictionary) -> String: return m.name)
+	var xp0 := int(Game.folk[3].xp.mining)
+	Game.from_dict(JSON.parse_string(txt))
+	Crowd.start()
+	check(Game.folk.map(func(m: Dictionary) -> String: return m.name) == names and int(Game.folk[3].xp.mining) == xp0, "the same people come back after loading")
+	var was: float = 0.0
+	for m: Dictionary in Game.folk: was += Crowd._xp_of(m.xp, "")
+	Crowd.catch_up(6.0 * 3600.0)
+	var then_xp: float = 0.0
+	for m: Dictionary in Game.folk: then_xp += Crowd._xp_of(m.xp, "")
+	check(then_xp > was + 10000.0 and Game.folk.all(func(m: Dictionary) -> bool: return m.gear.values().all(func(g: String) -> bool: return Crowd._can_wear(m, g))), "people get on with things while the game is closed")
+	check(JSON.stringify(Crowd.pack()).length() < 26000, "saving them stays small: %d bytes" % JSON.stringify(Crowd.pack()).length())
+	Game.hud.auto_talk = Callable()

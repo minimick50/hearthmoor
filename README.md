@@ -55,6 +55,10 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 
 The quest tab lists 30 starter tasks that lead you through most of the skills.
 
+## Other adventurers
+
+Hearthmoor is a single-player game. The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
+
 ## Construction, Hunter and Sailing
 
 **Construction**

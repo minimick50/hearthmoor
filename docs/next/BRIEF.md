@@ -27,6 +27,8 @@ Grep `scripts/core/db.gd` for the shape of any table. Do not read whole large fi
 - Its quests, each with a puzzle, a twist or a choice, and each opening something lasting (a place, travel, gear, a way to train). A reward text must be true: whatever it promises has to work.
 - One boss with attacks that are marked on the floor first (`Hazard`), fair for its level.
 - Something worth repeating. Area tasks (`DIARIES`, 3 tiers, each with a perk that really works), `COLLECTION`, `SLAYER_TASKS` with your opening quest as the fourth value, a `"where"` on each new monster (used in "You'll find them in %s."), a teleport spell unlocked by the main quest, map labels, `area()` with your music track and a climate, `gaffer()` lines, `"giver"` on every quest.
+- A weapon worth having can have a special attack: `"special": id` on the item, and a row in `SPECIALS` (see `DB.SPECIALS`). A boss can have a pet: ask in your report, and say what model it should use.
+- Places for the simulated adventurers: `SITES` and `RESTS` in tables(), as in `scripts/content/tallowgate/rows.gd`, with `"quest"` set to the quest that opens the region. The `crowd` test checks them.
 - Its own piece of music (add to `TRACKS` through tables()).
 
 ## Writing

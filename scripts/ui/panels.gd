@@ -99,7 +99,8 @@ func _stats() -> void:
 		Ui.icon(b, hud.skill_icon(s), Vector2(5, 4), 25)
 		var l := Ui.label(b, "", Vector2(30, 6), Ui.YELLOW, 18, 40, HORIZONTAL_ALIGNMENT_CENTER)
 		skill_cells[s] = [b, l]
-	total_label = Ui.label(tabs["stats"], "", Vector2(0, 292), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	total_label = Ui.label(tabs["stats"], "", Vector2(0, 296), Ui.YELLOW, 19, 140, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.button(tabs["stats"], "Rankings", Rect2(142, 292, 86, 28), func() -> void: hud.windows.open_rankings(""), 17)
 	refresh_stats()
 
 func refresh_stats() -> void:

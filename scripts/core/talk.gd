@@ -105,10 +105,59 @@ func run(id: String, opt: String) -> void:
 			await npc("Six obstacles, one lap. Start with the log, then follow the course round. Finish a full lap for a big bonus!")
 			await npc("Better agility brings your run energy back faster. There's a shortcut over the river to the south, too, at level 15.")
 		"villager": await npc(["Lovely weather today.", "Have you seen the Exchange? You can buy nearly anything.", "I heard howling in the Ashfields last night.", "Don't go into the crypt. Nobody comes back.", "Mind your purse. There are thieves about."].pick_random())
+		"adventurer": await adventurer(who as Adventurer, opt)
 		"farmer": await npc(["These crops won't grow themselves.", "The goblins took my best hat.", "You can grind wheat at the mill just up there."].pick_random())
 	Game.hud.end_talk(self)
 
 var talk_done := false
+
+## A chat with one of the simulated adventurers.
+func adventurer(a: Adventurer, opt: String) -> void:
+	a.polite = 6
+	if opt == "Trade with": await _swap(a); return
+	if opt == "Team up": await _team(a); return
+	await npc(Crowd.text(a, "greet_friend" if a.me.friend or int(a.me.kin) >= 3 else "greet"))
+	while is_instance_valid(a):
+		var racing: bool = Crowd.course()[0].dist(Game.player.tile) <= 16 and Crowd.race.is_empty() and int(a.me.coins) >= Crowd.STAKE and Game.has("coins", Crowd.STAKE)
+		match await ask(["What are you up to?", "Want to trade?", "Where should I train?", "Race you round the course!" if racing else "Come with me.", "Goodbye."]):
+			0: await npc(Crowd.text(a, "status" if Crowd.SITES.get(a.job, {}).has("low") and randf() < 0.7 else "status_rest"))
+			1: await _swap(a)
+			2:
+				var l: Array = data_skills()
+				var names: Array = []
+				for s: String in l: names.append(s.capitalize())
+				var i := await ask(names)
+				await npc(Crowd.tip(l[i]))
+			3:
+				if not racing: await _team(a); return
+				await npc(Crowd.text(a, "race_yes"))
+				Crowd.challenge(a)
+				Game.say("Race %s for %d coins. Meet by the log at the start of the course." % [a.me.name, Crowd.STAKE], Color("#7f0000"))
+				return
+			_: return
+
+## The player's five lowest skills that somebody could give advice about.
+func data_skills() -> Array:
+	var l: Array = Crowd.data.tips.keys()
+	l.shuffle()
+	l.sort_custom(func(x: String, y: String) -> bool: return Game.lvl(x) < Game.lvl(y))
+	return l.slice(0, 5)
+
+func _swap(a: Adventurer) -> void:
+	var o := Crowd.offer(a)
+	if o.is_empty(): await npc(Crowd.text(a, "no_trade")); return
+	await npc(Crowd.text(a, "buy" if o.buy else "sell", {"item": DB.item_name(o.id).to_lower(), "price": o.price, "n": o.n}))
+	var few := maxi(1, int(o.n) / 4)
+	match await ask(["%s %d for %s coins." % ["Sell" if o.buy else "Buy", o.n, Ui.commas(int(o.n) * int(o.price))], "%s %d for %s coins." % ["Sell" if o.buy else "Buy", few, Ui.commas(few * int(o.price))], "No, thanks."]):
+		0: await npc(Crowd.text(a, "deal" if Crowd.deal(a, o, int(o.n)) else "no_deal"))
+		1: await npc(Crowd.text(a, "deal" if Crowd.deal(a, o, few) else "no_deal"))
+		_: await npc(Crowd.text(a, "no_deal"))
+
+func _team(a: Adventurer) -> void:
+	if not Crowd.can_team(a): await npc(Crowd.text(a, "join_no")); return
+	await npc(Crowd.text(a, "join"))
+	a.join_team()
+	Game.say("%s joins you. They fight what you fight, and every kill and drop is yours." % a.me.name, Color("#7f0000"))
 
 func sawyer() -> void:
 	await npc("Bram's the name, planks are the game. Bring me logs and a few coins, and the sawmill does the rest.")

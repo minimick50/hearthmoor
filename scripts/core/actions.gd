@@ -98,7 +98,7 @@ static func chop(o: WorldObject) -> void:
 	p.start("chop", 4, func() -> bool:
 		if o.depleted: return _end_gather()
 		Sfx.play("chop", 0.8)
-		if randf() < clampf((Game.cur("woodcutting") + axe * 8 + 25) / (70.0 * float(tr.hard)), 0.03, 0.95):
+		if randf() < clampf((Game.cur("woodcutting") + Crowd.company("chop") + axe * 8 + 25) / (70.0 * float(tr.hard)), 0.03, 0.95):
 			Game.add_item(tr.log)
 			Game.say("You stack some %s in your bag." % DB.item_name(tr.log).to_lower())
 			Game.add_xp("woodcutting", tr.xp)
@@ -129,7 +129,7 @@ static func mine(o: WorldObject) -> void:
 	p.start("mine", [5, 4, 4, 3, 3, 3][pick_t], func() -> bool:
 		if o.depleted: return _end_gather()
 		Sfx.play("mine", 0.6)
-		if randf() < clampf((Game.cur("mining") + pick_t * 8 + 25) / (70.0 * float(r.hard)), 0.03, 0.95):
+		if randf() < clampf((Game.cur("mining") + Crowd.company("mine") + pick_t * 8 + 25) / (70.0 * float(r.hard)), 0.03, 0.95):
 			var ore: String = r.ore
 			if ore == "": ore = "uncut_" + String(["sapphire", "sapphire", "sapphire", "emerald", "emerald", "ruby", "diamond"].pick_random())
 			Game.add_item(ore)
@@ -164,7 +164,7 @@ static func fish(o: WorldObject, opt: String) -> void:
 		if f.bait != "" and not Game.has(f.bait): Game.say("You have run out of %s." % DB.item_name(f.bait).to_lower()); return _end_gather()
 		for c: Array in f["catch"]:
 			if Game.lvl("fishing") < int(c[1]): continue
-			if randf() < clampf(0.28 + (Game.cur("fishing") - int(c[1])) * 0.009, 0.0, 0.85):
+			if randf() < clampf(0.28 + (Game.cur("fishing") + Crowd.company("fish") - int(c[1])) * 0.009, 0.0, 0.85):
 				if f.bait != "": Game.remove_item(f.bait)
 				Game.add_item(c[0])
 				Game.say("Into the bag: %s." % DB.item_name(c[0]).to_lower().replace("raw ", ""))
@@ -545,6 +545,7 @@ static func player_death() -> void:
 	for s: String in DB.SKILLS: Game.boosts[s] = 0
 	p.dying = false
 	p.model.shot = ""
+	Crowd.react("you_died", {}, 2)
 	Game.hud.fade()
 	p.teleport(Vector2i(63, 65))
 	Game.say("You wake up in Hearthmoor. Your other items are where you fell, for 10 minutes.")
@@ -753,7 +754,13 @@ static func _npc(n: Npc, opt: String) -> void:
 			else:
 				n.face_target = Game.player
 				Talk.start(n, opt)
-		"Talk-to", "Assignment":
+		"Follow" when n is Adventurer: Game.player.trail = n
+		"Dismiss": (n as Adventurer).leave_team()
+		"Add friend", "Remove friend":
+			var a := n as Adventurer
+			a.me.friend = opt == "Add friend"
+			Game.say("%s is %s your friends list." % [a.me.name, "now on" if a.me.friend else "no longer on"])
+		"Talk-to", "Assignment", "Trade with", "Team up":
 			n.face_target = Game.player
 			Game.note("talk", n.id)
 			Talk.start(n, opt)

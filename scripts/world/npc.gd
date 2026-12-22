@@ -5,6 +5,8 @@ extends Mover
 var spawn := Vector2i.ZERO
 var wander := 4
 var target: Player
+## The adventurer it is fighting, when it is not fighting the player.
+var foe: Adventurer
 var dead := false
 var timer := 0
 var hidden_ticks := 0
@@ -131,6 +133,9 @@ func tick() -> void:
 		_rest = 0
 		_fight()
 		return
+	if foe != null:
+		_spar()
+		return
 	face_target = null
 	_recover()
 	if _go_home(): return
@@ -220,11 +225,39 @@ func _fight() -> void:
 			var use := style
 			if def.has("alt"): use = def.alt if (not melee_ok or randf() < 0.35) else "melee"
 			attack_cd = def.speed
-			Combat.npc_attack(self, p, use)
+			# With company, a boss turns on one of the others about a third of the time.
+			var mate := Crowd.mate(self) if def.get("boss", false) and randf() < 0.35 else null
+			if mate != null:
+				play("slash", 0.6)
+				mate.wounded(randi_range(0, int(def.max)))
+			else: Combat.npc_attack(self, p, use)
 		if melee_ok or style != "melee": return
-	# Walk straight towards the player. Monsters can get stuck behind scenery, just like the old days.
+	_chase(p.tile)
+
+## Fighting an adventurer. The player always comes first: hit the monster and it turns on you instead.
+func _spar() -> void:
+	if not is_instance_valid(foe) or foe.aim != self or not foe.awake or foe.dist(tile) > 10 or maxi(absi(tile.x - spawn.x), absi(tile.y - spawn.y)) > wander + 8:
+		foe = null
+		face_target = null
+		return
+	face_target = foe
+	var far: bool = def.get("style", "melee") != "melee"
+	if beside(foe.tile) or (far and dist(foe.tile) <= int(def.get("range", 1))):
+		if attack_cd > 0: return
+		attack_cd = def.speed
+		var dfn := (Crowd.lvl(foe.me, "defence") + 9) * (64 + foe.armour())
+		var dmg := randi_range(0, int(def.max)) if randf() < Combat.hit_chance((int(def.atk) + 9) * 64, dfn) else 0
+		if far:
+			play("cast" if def.style == "magic" else "bow", 0.7)
+			Game.world.projectile(self, foe, Color("#7fe0d8") if def.style == "magic" else Color("#b58a55"), 1, def.style == "magic")
+		else: play("slash" if def.get("look", "") != "" else "attack", 0.6)
+		foe.wounded(dmg)
+		return
+	_chase(foe.tile)
+
+## Walks straight towards somebody. Monsters can get stuck behind scenery, just like the old days.
+func _chase(goal: Vector2i) -> void:
 	var c := tile
-	var goal := p.tile
 	var d := Vector2i(signi(goal.x - c.x) if goal.x < c.x or goal.x > c.x + size.x - 1 else 0, signi(goal.y - c.y) if goal.y < c.y or goal.y > c.y + size.y - 1 else 0)
 	if dist(goal) == 0: d = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)].pick_random()
 	elif dist(goal) == 1 and d.x != 0 and d.y != 0: d.y = 0
@@ -241,6 +274,7 @@ func refresh() -> void:
 
 func die() -> void:
 	dead = true
+	foe = null
 	hidden_ticks = 0
 	target = null
 	play("death", 0.9)

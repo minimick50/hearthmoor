@@ -28,7 +28,7 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [ ] **Still to do in the Sallowfen:** Will and the Wisp (needs Smoke Without Fire in Greyoak), eelskin gear, pets.
 - [ ] **Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss. Copy the shape of `scripts/content/fen/`.
 - [ ] **Greyoak, East Bank, Ashfields, Four Seas** quests and bosses.
-- [ ] **Simulated adventurers** from `adventurers/`.
+- [x] **Simulated adventurers.** `scripts/core/crowd.gd`, `scripts/world/adventurer.gd`. Packs add places for them through `SITES` and `RESTS`. Also pets (`scripts/content/extras/`) and special attacks (`DB.SPECIALS`, `"special"` on a weapon). (22 December)
 - [ ] **Left over from the reviews** in `reviews/`: redrawing port tasks for pay, repeated race prizes, crafting that earns too much, more to unlock at high levels, save backups, touch controls.
 
 ## Done

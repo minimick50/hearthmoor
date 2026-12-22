@@ -525,6 +525,7 @@ func _wake() -> void:
 	var here := map.below(player.tile)
 	var realm := _realm(player.tile)
 	for n in npcs:
+		if n is Adventurer: continue
 		var d := n.tile + n.shift - here
 		var near := absi(d.x) < 44 and absi(d.y) < 44 and n.realm == realm
 		if near and (n.def.has("if") or not n.awake):
@@ -689,6 +690,7 @@ func tick() -> void:
 	player.tick()
 	if Game.aboard: boat.tick()
 	for n: Npc in npcs.duplicate():
+		if n is Adventurer: continue
 		if n.dead or n.target != null or n.awake: n.tick()
 	for o: WorldObject in _ticking.keys():
 		if not is_instance_valid(o): _ticking.erase(o); continue
@@ -699,6 +701,7 @@ func tick() -> void:
 		if g.life <= 0: remove_ground(g)
 	Hazard.tick()
 	Packs.tick()
+	Crowd.tick()
 	_player_upkeep()
 	region_check()
 	if Game.ticks % 50 == 0 and Game.hud.main.playing: Game.save_game()
@@ -870,8 +873,8 @@ func burst(p: Vector3, col: Color, n := 12) -> void:
 	ps.emitting = true
 	get_tree().create_timer(1.2).timeout.connect(ps.queue_free)
 
-## Moves the player over an obstacle.
-func glide(p: Player, to: Vector2i, ticks: int, anim: String) -> void:
+## Moves somebody over an obstacle.
+func glide(p: Mover, to: Vector2i, ticks: int, anim: String) -> void:
 	var from := p.position
 	p.tile = to
 	var end := p.world_spot(to)

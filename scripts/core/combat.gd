@@ -103,7 +103,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		Game.stats_changed.emit()
 	var dmg := 0
 	var weak := weak_to(n, spell)
-	var hit := randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
+	var hit: bool = randf() < hit_chance(attack_roll(kind) * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
 	var top := ceili(max_hit(kind, spell) * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)))
 	if hit: dmg = randi_range(1 if top > 0 else 0, top)
 	dmg = mini(dmg, n.hp)
@@ -231,6 +231,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			Game.give("hollow_crown")
 			Game.set_quest("king", 4)
 			Game.say("The Hollow King falls. You take his crown.", Color("#7f0000"))
+		Game.big_news = Game.ticks
 
 static func roll_drops(def: Dictionary) -> Array:
 	var out: Array = []

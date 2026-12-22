@@ -17,6 +17,8 @@ var dying := false
 var under_attack_by: Npc
 var eat_cd := 0
 var _ran := false
+## The adventurer the player is following.
+var trail: Adventurer
 
 func setup() -> void:
 	kind = "player"
@@ -40,6 +42,7 @@ func stop() -> void:
 	fighting = false
 	face_target = null
 	path.clear()
+	trail = null
 	stop_activity()
 
 func stop_activity() -> void:
@@ -114,6 +117,10 @@ func tick() -> void:
 		if path.is_empty():
 			Game.say("There's no way to that from here.")
 			stop()
+	if trail != null and path.is_empty():
+		if not is_instance_valid(trail) or not trail.visible: trail = null
+		elif trail.dist(tile) > 1: path = Game.world.find_path(tile, trail.tile)
+		else: face_target = trail
 	if not path.is_empty():
 		_step()
 		if target != null and is_instance_valid(target) and in_reach():

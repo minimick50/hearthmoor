@@ -60,6 +60,7 @@ func begin() -> void:
 	world.boat.rebuild()
 	world.boat.moor()
 	Hunter.bring_home()
+	Crowd.start()
 	Packs.started()
 	Settings.apply()
 	for r: Array in Game.remains: world.drop_item(r[0], int(r[1]), Vector2i(int(r[2]), int(r[3])), int(r[4]), true)
@@ -152,7 +153,14 @@ func menu_for(mouse: Vector2) -> Array:
 	var p := world.player
 	var spell := DB.spell(hud.sel_spell) if hud.sel_spell != "" else {}
 	var risky: Array = []
+	# Other adventurers never get in the way of a left-click: what they offer comes after "Walk here".
+	var others: Array = []
 	for e: Entity in r.ents:
+		if e is Adventurer:
+			var lv := Crowd.combat_level(e.me) - Game.combat_level()
+			var c := "#ffff00" if lv == 0 else (Color("#ffff00").lerp(Color("#ff3020"), clampf(lv / 10.0, 0, 1)) if lv > 0 else Color("#ffff00").lerp(Color("#30ff30"), clampf(-lv / 10.0, 0, 1))).to_html(false)
+			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "col": c, "fn": func() -> void: p.interact(e, o)})
+			continue
 		var col := "#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")
 		var nm := e.display_name()
 		if e is GroundItem and e.qty > 1: nm += " (%d)" % e.qty
@@ -173,6 +181,7 @@ func menu_for(mouse: Vector2) -> Array:
 		if hud.sel_item < 0 and spell.is_empty(): 
 			var walk := {"verb": "Sail here" if Game.aboard else "Walk here", "target": "", "col": "#ffffff", "fn": func() -> void: p.walk_to(tile_at(g)), "walk": g}
 			out.append(walk)
+	out.append_array(others)
 	out.append_array(risky)
 	for e: Entity in r.ents:
 		var ex := e.examine()

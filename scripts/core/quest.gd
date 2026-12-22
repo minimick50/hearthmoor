@@ -49,6 +49,7 @@ static func finish(id: String) -> void:
 	for i: Array in r.get("items", []): Game.give(i[0], i[1])
 	Game.event("quest")
 	Game.note("quest", id)
+	Crowd.react("you_quest")
 	Sfx.jingle("quest_grand" if int(DB.QUESTS[id].points) >= 3 else ("quest_medium" if int(DB.QUESTS[id].points) == 2 else "quest_small"))
 	if Game.hud: Game.hud.show_quest_complete(id)
 

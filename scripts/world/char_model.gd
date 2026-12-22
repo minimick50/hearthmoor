@@ -27,6 +27,7 @@ var shot_t := 0.0
 var shot_len := 0.6
 var t := 0.0
 var floaty := false
+var thrifty := false
 var dead := false
 var bow := false
 var weapon_node: MeshInstance3D
