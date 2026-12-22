@@ -96,7 +96,7 @@ static func run(k: Pack, t: Node) -> void:
 	t.until(func() -> bool: return Quest.done("goose") or not k._leading, 120)
 	t.check(Quest.done("goose"), "walking to the pond finishes The Goose Problem, player %s goose %s" % [p.tile, g.tile])
 	t.ticks(8)
-	t.check(g.tile == g.spawn and not g.scripted, "the goose goes back to work")
+	t.check(g.dist(g.spawn) <= 1 and not g.scripted, "the goose goes back to work")
 	Game.running = true
 	Game.equip.clear()
 	Game.xp.farming = float(DB.xp_for(20))

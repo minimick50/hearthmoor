@@ -145,7 +145,7 @@ func run() -> void:
 		go(d.tile.x + 1, d.tile.y + 1, 0, 30, 12); await snap("door", 1.0)
 		go(67, 64, 0, 40, 10); await snap("pip", 1.0)
 		Game.equip = {"body": {"id": "goose_costume", "qty": 1}, "head": {"id": "straw_boater", "qty": 1}, "feet": {"id": "yellow_boots", "qty": 1}}; Game.equip_changed.emit()
-		go(46, 90, 30, 24, 5); var gs: Npc = v._goose(); gs.place(Vector2i(45, 89)); gs.scripted = true; gs._facing = 0.6; await snap("goose", 1.0)
+		go(46, 90, 30, 24, 5); var gs: Npc = v._goose(); gs.place(Vector2i(47, 90)); gs.scripted = true; gs._facing = 0.6; await snap("goose", 1.0)
 		go(58, 76, 0, 50, 9); await snap("cupboard", 1.0)
 		Game.quests.cupboard = 1; Game.quests_changed.emit()
 		var c: WorldObject = find.call("cupboard")
