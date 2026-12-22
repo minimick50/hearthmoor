@@ -551,6 +551,18 @@ func test_quests() -> void:
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
 func test_systems() -> void:
+	# A game saved underground in a version with other caves.
+	fresh()
+	p.teleport(MapData.deep(10, 151))
+	var old: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
+	check(int(old.layout) == w.map.layout() and int(old.tile[1]) >= MapData.SURFACE_H, "a save remembers how the caves were laid out")
+	Game.from_dict(old)
+	Game.remains = [["coins", 7, 10, MapData.SURFACE_H + 3, 90], ["coins", 5, 60, 60, 90]]
+	Game.bank.clear()
+	Game.caves_moved()
+	check(Game.saved_tile == Vector2i(63, 65) and Game.remains.size() == 1 and int(Game.bank[0].qty) == 7, "if they move, the player wakes up in town and loses nothing")
+	Game.remains = []
+	p.teleport(Vector2i(63, 65))
 	var hud := Game.hud
 	fresh()
 	# Inventory and bank

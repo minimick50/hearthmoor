@@ -76,5 +76,4 @@ add("clay_ticket", "Clay ticket", "It says: PLEASE WAIT.", 1, "ticket", "#c8875a
 add("stamped_ticket", "Stamped ticket", "Three stamps and a thumbprint. It is very nearly your turn.", 1, "ticket", "#e0b080", "#7a2a22", untradeable=True)
 add("night_page", "Copy of the night book", "One page, in a very neat hand.", 1, "letter", "#f0e6cc", "#7a5a3a", untradeable=True)
 # potion
-for n in (3, 2, 1): add(f"greater_ranging_potion_{n}", f"Greater ranging potion({n})", f"{n} dose{'s' if n > 1 else ''}. It points at things.", [120, 240, 420][n-1], f"potion{n}", "#e0a04a", potion="greater_ranging", dose=n)
 json.dump(I, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/items_sands.json"), "w"), indent=1); print(len(I), "items")

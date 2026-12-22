@@ -1,0 +1,330 @@
+{
+ "final_notice": {
+  "name": "Final Notice",
+  "examine": "There will be no further letters.",
+  "value": 320000,
+  "model": "sword",
+  "col": "#2a2a33",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 85
+   },
+   "bonus": {
+    "atk_melee": 107,
+    "str": 105
+   }
+  },
+  "special": "served",
+  "col2": "#6b4a2b"
+ },
+ "ring_fortune": {
+  "name": "Ring of fortune",
+  "examine": "Rare things are a tenth less rare.",
+  "value": 9000,
+  "model": "ring",
+  "col": "#7a8af0",
+  "equip": {
+   "slot": "ring",
+   "req": {},
+   "bonus": {
+    "prayer": 2
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bond_rune": {
+  "name": "Bond rune",
+  "examine": "Read it before you use it.",
+  "value": 420,
+  "model": "rune",
+  "col": "#2a2a33",
+  "stack": true,
+  "col2": "#6b4a2b"
+ },
+ "iron_ledger": {
+  "name": "Iron ledger",
+  "examine": "It weighs exactly what you owe.",
+  "value": 2400,
+  "model": "book",
+  "col": "#5a5a62",
+  "col2": "#6b4a2b"
+ },
+ "last_word": {
+  "name": "The Last Word",
+  "examine": "Everybody wants it. It fires arrows, and it is not fussy which.",
+  "value": 320000,
+  "model": "crossbow",
+  "col": "#2a2a33",
+  "speed": 5,
+  "range": 9,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 85
+   },
+   "bonus": {
+    "atk_ranged": 124,
+    "rstr": 8
+   }
+  },
+  "special": "last_word",
+  "col2": "#6b4a2b"
+ },
+ "quill": {
+  "name": "The Quill",
+  "examine": "Mightier than most swords. Not all.",
+  "value": 320000,
+  "model": "bigquill",
+  "col": "#f0eee6",
+  "col2": "#3a3a48",
+  "speed": 5,
+  "magic_staff": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 85
+   },
+   "bonus": {
+    "atk_magic": 42,
+    "atk_melee": 6,
+    "str": 8,
+    "mdmg": 16
+   }
+  }
+ },
+ "page_seven": {
+  "name": "Page seven",
+  "examine": "Twelve sums, in very neat ink. Somebody was in a hurry, or was not.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f0e8d0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "old_letter": {
+  "name": "A very old letter",
+  "examine": "It has a last line now.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8d8b0",
+  "untradeable": true,
+  "col2": "#6b4a2b"
+ },
+ "old_deed": {
+  "name": "Deed of the Last Straw",
+  "examine": "Seven stones, seven distances and one ring from a mug.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e2d2a0",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "tally_bundle": {
+  "name": "Six tally halves",
+  "examine": "Six people, each waiting for the other half.",
+  "value": 0,
+  "model": "sticks",
+  "col": "#8a6a42",
+  "col2": "#b8432f",
+  "untradeable": true
+ },
+ "carpet_bag": {
+  "name": "Carpet bag",
+  "examine": "It keeps the six best things that you find in the Forfeit safe. Nobody has ever been allowed to search it.",
+  "value": 0,
+  "model": "bag",
+  "col": "#8a3a4a",
+  "col2": "#d8b45a",
+  "untradeable": true
+ },
+ "forfeit_crate": {
+  "name": "Settled crate",
+  "examine": "PAID, it says, in very cross handwriting.",
+  "value": 6000,
+  "model": "crate_box",
+  "col": "#93693c",
+  "col2": "#efe6cc",
+  "stack": true
+ },
+ "ledger_shield": {
+  "name": "Paperweight",
+  "examine": "A door-sized iron book. It is all bad news, and none of it gets through.",
+  "value": 190000,
+  "model": "shield",
+  "col": "#5a5a62",
+  "col2": "#c8a13b",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 78,
+    "def_ranged": 80,
+    "def_magic": 18,
+    "atk_magic": -6,
+    "atk_ranged": -3,
+    "str": 2,
+    "prayer": 2
+   }
+  }
+ },
+ "small_print": {
+  "name": "The Small Print",
+  "examine": "A necklace of very tiny words. Nobody has ever read to the end.",
+  "value": 120000,
+  "model": "amulet",
+  "col": "#2a2a33",
+  "col2": "#a8322a",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "magic": 80
+   },
+   "bonus": {
+    "atk_magic": 19,
+    "def_magic": 16,
+    "mdmg": 3,
+    "prayer": 3
+   }
+  }
+ },
+ "soft_slippers": {
+  "name": "Bailiff's slippers",
+  "examine": "They make no sound at all. Collectors come half as often if you wear them.",
+  "value": 45000,
+  "model": "slippers",
+  "col": "#6a2f3a",
+  "col2": "#e8d8b0",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 6,
+    "prayer": 2
+   }
+  }
+ },
+ "good_cushion": {
+  "name": "A very good cushion",
+  "examine": "It has soaked up a lot, over the years.",
+  "value": 70000,
+  "model": "cushion",
+  "col": "#7a2f4a",
+  "col2": "#d8b45a",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 70,
+    "prayer": 70
+   },
+   "bonus": {
+    "def_melee": 24,
+    "def_ranged": 24,
+    "def_magic": 26,
+    "prayer": 13
+   }
+  }
+ },
+ "tally_cape": {
+  "name": "The Tallyman's cape",
+  "examine": "Everyone is slightly more polite to you.",
+  "value": 0,
+  "model": "cape",
+  "col": "#15141a",
+  "col2": "#a8322a",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 4,
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 10,
+    "str": 4,
+    "rstr": 2,
+    "prayer": 3
+   }
+  }
+ },
+ "black_cutting": {
+  "name": "Black apple cutting",
+  "examine": "A twig with a bad attitude.",
+  "value": 380,
+  "model": "seeds",
+  "col": "#3a2f45",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "black_apple": {
+  "name": "Black apple",
+  "examine": "It looks at you first.",
+  "value": 210,
+  "model": "round",
+  "col": "#241c2c",
+  "col2": "#6b4a2b",
+  "heal": 8
+ },
+ "black_crumble": {
+  "name": "Black apple crumble",
+  "examine": "Dark, hot and far better than it has any right to be.",
+  "value": 620,
+  "model": "pot",
+  "col": "#3a2636",
+  "col2": "#d9b36a",
+  "heal": 24
+ },
+ "raw_carp": {
+  "name": "Raw gilt carp",
+  "examine": "It has a ticket on its fin.",
+  "value": 360,
+  "model": "fish",
+  "col": "#d0a030",
+  "col2": "#6b4a2b"
+ },
+ "gilt_carp": {
+  "name": "Cooked gilt carp",
+  "examine": "It was somebody's pride and joy. Now it is lunch.",
+  "value": 460,
+  "model": "fish",
+  "col": "#a8662a",
+  "col2": "#6b4a2b",
+  "heal": 22
+ },
+ "birthday_slice": {
+  "name": "Slice of birthday cake",
+  "examine": "Somebody left it here for somebody.",
+  "value": 0,
+  "model": "slice",
+  "col": "#d9a85a",
+  "col2": "#f6efe4",
+  "heal": 12,
+  "untradeable": true
+ },
+ "place_card": {
+  "name": "Place card",
+  "examine": "It has your name on it. They have even spelt it right.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f8f2e0",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "bond_order": {
+  "name": "Final reminder",
+  "examine": "It is printed in red. It is always printed in red.",
+  "value": 260,
+  "model": "letter",
+  "col": "#d86a5a",
+  "col2": "#6b4a2b"
+ }
+}

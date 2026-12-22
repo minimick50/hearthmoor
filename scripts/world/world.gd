@@ -73,6 +73,7 @@ func build() -> void:
 	Game.player = player
 	add_child(player)
 	player.setup()
+	if Game.saved_layout != map.layout(): Game.caves_moved()
 	player.place(Game.saved_tile if not is_blocked(Game.saved_tile) else Vector2i(63, 65))
 	boat = Boat.new()
 	surface.add_child(boat)

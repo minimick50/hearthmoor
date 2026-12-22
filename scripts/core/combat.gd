@@ -33,7 +33,7 @@ static func max_hit(kind: String, spell := "") -> int:
 	var st := Game.combat_style
 	match kind:
 		"ranged": return int((effective("ranged", 3 if st == 0 else 0) * (Game.bonus("rstr") + 64) + 320) / 640.0)
-		"magic": return int(DB.spell(spell).max)
+		"magic": return int(DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0))
 	return int((effective("strength", 3 if st == 1 else (1 if st == 3 else 0)) * (Game.bonus("str") + 64) + 320) / 640.0)
 
 static func defence_roll(kind: String) -> int:

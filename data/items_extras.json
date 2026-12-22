@@ -142,5 +142,14 @@
   "col": "#d8a040",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_blot": {
+  "name": "Blot",
+  "examine": "It fell off a pen. It would rather not talk about whose.",
+  "value": 0,
+  "model": "critter",
+  "col": "#15131a",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

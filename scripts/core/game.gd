@@ -79,6 +79,8 @@ var crowd_chat: String:
 ## When the player last beat the boss. The town talks about it when they come home.
 var big_news := -1
 var saved_tile := Vector2i(63, 65)
+## The layout of the caves when the game was saved. See MapData.layout.
+var saved_layout := 0
 ## Items from a death that were still on the ground when the game was saved: [id, amount, x, z, ticks left].
 var remains: Array = []
 var rng := RandomNumberGenerator.new()
@@ -432,6 +434,14 @@ func total_wealth() -> int:
 # ---------------------------------------------------------------- saving
 const SAVED := ["player_name", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]
 
+## The caves have moved since this game was saved: somebody underground wakes up in town, and what they had dropped down there is in their bank.
+func caves_moved() -> void:
+	if saved_tile.y >= MapData.SURFACE_H: saved_tile = Vector2i(63, 65)
+	for r: Array in remains.duplicate():
+		if int(r[3]) < MapData.SURFACE_H: continue
+		remains.erase(r)
+		bank_add(r[0], int(r[1]))
+
 func to_dict() -> Dictionary:
 	var d := {"version": 1, "time": Time.get_unix_time_from_system(), "sound": Sfx.to_dict()}
 	for k: String in SAVED: d[k] = get(k)
@@ -440,6 +450,7 @@ func to_dict() -> Dictionary:
 		# At sea, the save puts you back at the last port.
 		var at := Sailing.land(boat.port) if aboard else player.tile
 		d["tile"] = [at.x, at.y]
+		d["layout"] = world.map.layout() if world != null else saved_layout
 	# Things lying where the player died, with the time they have left.
 	d["remains"] = []
 	if world != null: for g in world.ground_items: if g.mine: d.remains.append([g.id, g.qty, g.tile.x, g.tile.y, g.life])
@@ -467,6 +478,7 @@ func from_dict(d: Dictionary) -> void:
 	remains = d.get("remains", [])
 	Sfx.from_dict(d.get("sound", {}))
 	if d.has("tile"): saved_tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
+	saved_layout = int(d.get("layout", 0))
 
 func _ints(v: Variant) -> Variant:
 	if v is float and v == floorf(v): return int(v)

@@ -918,6 +918,9 @@ func _sort_decor() -> void:
 const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "water_tints", "steps", "area_ids", "sea_steps", "sea_areas", "chunks"]
 
 ## A fingerprint of everything that shapes the map. Empty in an exported game, where the scripts are not readable as text.
+## A number that changes when the caves and upper floors are laid out differently, as they are in most new versions.
+func layout() -> int: return hash(zones.map(func(z: Dictionary) -> Array: return [z.name, z.rect]))
+
 static func signature() -> String:
 	var files := ["res://scripts/world/map_data.gd", "res://scripts/world/plot.gd", "res://scripts/world/building.gd", "res://scripts/world/ground.gd", "res://scripts/world/world_object.gd", "res://scripts/core/house.gd", "res://scripts/core/sea.gd"]
 	Packs.load_all()
