@@ -80,7 +80,7 @@
   "name": "Chapel hand bell",
   "examine": "It still rings. Everybody looks up.",
   "value": 0,
-  "model": "jar",
+  "model": "hand_bell",
   "col": "#d8b040",
   "col2": "#6b4a2b",
   "untradeable": true

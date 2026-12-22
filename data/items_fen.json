@@ -1,0 +1,388 @@
+{
+ "frog_spit": {
+  "name": "Frog spit",
+  "examine": "You asked for it.",
+  "value": 20,
+  "model": "vial",
+  "col": "#a8d86a",
+  "col2": "#6b4a2b"
+ },
+ "leech": {
+  "name": "Leech",
+  "examine": "It has taken a liking to you.",
+  "value": 26,
+  "model": "newt",
+  "col": "#3a2a30",
+  "col2": "#6b4a2b"
+ },
+ "hag_hair": {
+  "name": "Hag hair",
+  "examine": "It is still growing.",
+  "value": 110,
+  "model": "string",
+  "col": "#6a7a5a",
+  "col2": "#6b4a2b"
+ },
+ "bell_shard": {
+  "name": "Bell shard",
+  "examine": "It hums if you hold it to your ear.",
+  "value": 420,
+  "model": "ore",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b"
+ },
+ "raw_eel": {
+  "name": "Raw eel",
+  "examine": "It has tied itself in a knot to spite you.",
+  "value": 115,
+  "model": "fish",
+  "col": "#3a4a44",
+  "col2": "#6b4a2b"
+ },
+ "eel": {
+  "name": "Cooked eel",
+  "examine": "It has stopped wriggling. Mostly.",
+  "value": 150,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 13,
+  "col2": "#6b4a2b"
+ },
+ "raw_pike": {
+  "name": "Raw pike",
+  "examine": "All teeth and no regrets.",
+  "value": 205,
+  "model": "fish",
+  "col": "#6a7a4a",
+  "col2": "#6b4a2b"
+ },
+ "pike": {
+  "name": "Cooked pike",
+  "examine": "It looks sorry now.",
+  "value": 270,
+  "model": "fish",
+  "col": "#94562a",
+  "heal": 16,
+  "col2": "#6b4a2b"
+ },
+ "bog_oak_logs": {
+  "name": "Bog oak logs",
+  "examine": "Black, heavy and four hundred years old.",
+  "value": 340,
+  "model": "logs",
+  "col": "#2f2a26",
+  "col2": "#6b4a2b"
+ },
+ "tollhammer": {
+  "name": "Tollhammer",
+  "examine": "The clapper of a very large bell.",
+  "value": 80000,
+  "model": "maul",
+  "col": "#8a7a58",
+  "speed": 6,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 84,
+    "str": 100,
+    "prayer": 3
+   }
+  },
+  "two_handed": true,
+  "col2": "#6b4a2b"
+ },
+ "abbess_bead": {
+  "name": "Abbess's beads",
+  "examine": "Worn smooth by worry.",
+  "value": 80000,
+  "model": "amulet",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "prayer": 50
+   },
+   "bonus": {
+    "prayer": 14,
+    "def_magic": 6
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "heron_bow": {
+  "name": "Heron bow",
+  "examine": "It waits. Then it does not.",
+  "value": 90000,
+  "model": "longbow",
+  "col": "#9aa6b0",
+  "speed": 5,
+  "range": 10,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 65
+   },
+   "bonus": {
+    "atk_ranged": 94,
+    "rstr": 14
+   }
+  },
+  "two_handed": true,
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_bar": {
+  "name": "Bellmetal bar",
+  "examine": "Tap it. Go on.",
+  "value": 900,
+  "model": "bar",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_sword": {
+  "name": "Bellmetal sword",
+  "examine": "It hums when you swing it.",
+  "value": 42000,
+  "model": "sword",
+  "col": "#c9a86a",
+  "speed": 4,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 69,
+    "str": 67
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_helm": {
+  "name": "Bellmetal full helm",
+  "examine": "It rings if you fall over.",
+  "value": 26000,
+  "model": "helm",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 36,
+    "def_ranged": 36,
+    "def_magic": 2,
+    "atk_magic": -6,
+    "atk_ranged": -2,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_platebody": {
+  "name": "Bellmetal platebody",
+  "examine": "It rings if you fall over.",
+  "value": 93600,
+  "model": "platebody",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 94,
+    "def_ranged": 94,
+    "def_magic": 2,
+    "atk_magic": -30,
+    "atk_ranged": -10,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_platelegs": {
+  "name": "Bellmetal platelegs",
+  "examine": "It rings if you fall over.",
+  "value": 46800,
+  "model": "platelegs",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 60,
+    "def_ranged": 60,
+    "def_magic": 2,
+    "atk_magic": -21,
+    "atk_ranged": -7,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_shield": {
+  "name": "Bellmetal kiteshield",
+  "examine": "It rings if you fall over.",
+  "value": 41600,
+  "model": "shield",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 58,
+    "def_ranged": 58,
+    "def_magic": 2,
+    "atk_magic": -8,
+    "atk_ranged": -3,
+    "prayer": 1
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "bellmetal_boots": {
+  "name": "Bellmetal boots",
+  "examine": "Good for kicking doors. Bad for creeping.",
+  "value": 16000,
+  "model": "boots",
+  "col": "#c9a86a",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 60
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16
+   }
+  },
+  "col2": "#6b4a2b"
+ },
+ "greater_attack_potion_3": {
+  "name": "Greater attack potion(3)",
+  "examine": "3 doses. It is still moving.",
+  "value": 330,
+  "model": "potion3",
+  "col": "#6ac8a8",
+  "col2": "#6b4a2b",
+  "potion": "greater_attack",
+  "dose": 3
+ },
+ "greater_attack_potion_2": {
+  "name": "Greater attack potion(2)",
+  "examine": "2 doses. It is still moving.",
+  "value": 220,
+  "model": "potion2",
+  "col": "#6ac8a8",
+  "col2": "#6b4a2b",
+  "potion": "greater_attack",
+  "dose": 2
+ },
+ "greater_attack_potion_1": {
+  "name": "Greater attack potion(1)",
+  "examine": "1 dose. It is still moving.",
+  "value": 110,
+  "model": "potion1",
+  "col": "#6ac8a8",
+  "col2": "#6b4a2b",
+  "potion": "greater_attack",
+  "dose": 1
+ },
+ "greater_strength_potion_3": {
+  "name": "Greater strength potion(3)",
+  "examine": "3 doses. It is still moving.",
+  "value": 330,
+  "model": "potion3",
+  "col": "#d86a4a",
+  "col2": "#6b4a2b",
+  "potion": "greater_strength",
+  "dose": 3
+ },
+ "greater_strength_potion_2": {
+  "name": "Greater strength potion(2)",
+  "examine": "2 doses. It is still moving.",
+  "value": 220,
+  "model": "potion2",
+  "col": "#d86a4a",
+  "col2": "#6b4a2b",
+  "potion": "greater_strength",
+  "dose": 2
+ },
+ "greater_strength_potion_1": {
+  "name": "Greater strength potion(1)",
+  "examine": "1 dose. It is still moving.",
+  "value": 110,
+  "model": "potion1",
+  "col": "#d86a4a",
+  "col2": "#6b4a2b",
+  "potion": "greater_strength",
+  "dose": 1
+ },
+ "greater_defence_potion_3": {
+  "name": "Greater defence potion(3)",
+  "examine": "3 doses. It is still moving.",
+  "value": 330,
+  "model": "potion3",
+  "col": "#6a8ad8",
+  "col2": "#6b4a2b",
+  "potion": "greater_defence",
+  "dose": 3
+ },
+ "greater_defence_potion_2": {
+  "name": "Greater defence potion(2)",
+  "examine": "2 doses. It is still moving.",
+  "value": 220,
+  "model": "potion2",
+  "col": "#6a8ad8",
+  "col2": "#6b4a2b",
+  "potion": "greater_defence",
+  "dose": 2
+ },
+ "greater_defence_potion_1": {
+  "name": "Greater defence potion(1)",
+  "examine": "1 dose. It is still moving.",
+  "value": 110,
+  "model": "potion1",
+  "col": "#6a8ad8",
+  "col2": "#6b4a2b",
+  "potion": "greater_defence",
+  "dose": 1
+ },
+ "bogoak_shield": {
+  "name": "Bog oak shield",
+  "examine": "Four hundred years in the mud, and it still will not bend.",
+  "value": 9000,
+  "model": "shield",
+  "col": "#2f2a26",
+  "col2": "#8a9a6a",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 45
+   },
+   "bonus": {
+    "def_melee": 34,
+    "def_ranged": 36,
+    "def_magic": 22,
+    "atk_magic": 4
+   }
+  }
+ },
+ "maud_clapper": {
+  "name": "Small bell",
+  "examine": "Old Maud, but smaller, and she cannot do anything about it.",
+  "value": 0,
+  "model": "hand_bell",
+  "col": "#c9a86a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ }
+}

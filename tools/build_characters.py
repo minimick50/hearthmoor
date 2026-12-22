@@ -108,6 +108,15 @@ def goose():
     for s,x in(("R",-1),("L",1)):
         M().ball((x*.02,.06,-.02),.17,"#e4ded0",(.22,1.45,.75),1,.02).box((x*.03,.27,-.01),(.035,.18,.09),"#c8c2b4",(-8,0,0)).obj("wing"+s,bo,(x*.18,-.02,.05)); M().box((0,0,-.12),(.035,.035,.24),O).box((0,-.06,-.235),(.14,.17,.02),O,(0,0,0)).obj("leg"+("0" if x<0 else "1"),root,(x*.09,0,.25))
     return root
+def maud():
+    """A great bronze bell with a face in it, hung with chain."""
+    root = empty("root"); C="#a8895a"; D="#7a6340"; V="#4f7a6a"
+    m = M().lathe([(.62,-.52),(.60,-.46),(.47,-.20),(.38,.12),(.33,.34),(.22,.46),(.02,.50)],[C,V,C,C,V,C],14).ring((0,0,-.46),.60,.045,D,16,5).ring((0,0,-.02),.43,.03,D,14,4).ring((0,0,.36),.32,.03,D,14,4)
+    m.ball((-.15,-.36,.12),.075,"#0c0e10",(1,.5,1.25)).ball((.15,-.36,.12),.075,"#0c0e10",(1,.5,1.25)).ball((-.15,-.40,.12),.03,"#9ff0d8").ball((.15,-.40,.12),.03,"#9ff0d8").ball((0,-.43,-.14),.12,"#0c0e10",(1.1,.45,1.3)); [m.box((x,-.46+abs(x)*.12,-.33),(.1,.03,.025),D) for x in (-.36,-.12,.12,.36)]
+    bo = m.obj("body",root,(0,0,.95)); h = M(); h.ring((0,0,.10),.12,.035,D,10,5,(90,0,0)); [h.ring((0,0,.24+i*.13),.07,.022,"#5a5d62",7,4,(90,0,90*(i%2))) for i in range(4)]; h.obj("head",bo,(0,0,.48)); M().cyl((0,0,-.34),.035,.03,.4,D,6,base=True).ball((0,0,-.40),.12,D).obj("jaw",bo,(0,0,-.14))
+    for s,x in (("R",-1),("L",1)):
+        w = M(); [w.ring((x*(.10+i*.13),0,-.02-i*.05),.07,.022,"#5a5d62",7,4,(90*(i%2),0,0) if i%2 else (90,0,0)) for i in range(6)]; w.cyl((x*.86,0,-.42),.02,.13,.24,"#6a6e74",6,base=True); w.obj("wing"+s,bo,(x*.40,0,.10))
+    return root
 def spider(c="#3a2f2a", c2="#6a3a2a", name="spider"):
     root = empty("root"); bo = M().ball((0,.32,.08),.36,c,(1,1.15,.85),1,.05).ball((0,-.08,0),.22,c2,(1,1,.8),1).box((0,.4,.38),(.12,.3,.04),"#c03a2a").obj("body",root,(0,0,.4))
     h = M().ball((0,-.05,0),.14,c2); [h.box((x*.05+.0,-.17,.05+.05*k),(.04,.04,.04),"#e03020") for x in(-1,1) for k in(0,1)]; [h.cyl((x*.06,-.17,-.09),.03,0,.14,"#e8e0c8",4,(180,0,0),base=True) for x in(-1,1)]; h.obj("head",bo,(0,-.26,0))
@@ -186,7 +195,7 @@ def rocks():
 
 if __name__ == "__main__":
     import re
-    all_ = dict(human=human, skeleton=lambda: human(True), cow=cow, sheep=sheep, sheep_shorn=lambda: sheep(True), rat=rat, wolf=wolf, drake=drake, chicken=chicken, goose=goose, spider=spider, crawler=crawler, golem=golem, shade=shade_ghost, bird=bird, heron=heron, butterfly=butterfly, critter=critter, lynx=lynx, hopper=hopper, newt=newt, crab=crab, rocks=rocks)
+    all_ = dict(human=human, skeleton=lambda: human(True), cow=cow, sheep=sheep, sheep_shorn=lambda: sheep(True), rat=rat, wolf=wolf, drake=drake, chicken=chicken, goose=goose, maud=maud, spider=spider, crawler=crawler, golem=golem, shade=shade_ghost, bird=bird, heron=heron, butterfly=butterfly, critter=critter, lynx=lynx, hopper=hopper, newt=newt, crab=crab, rocks=rocks)
     if len(sys.argv)>1: all_ = {k: all_[k] for k in sys.argv[1].split(",")}
     for n,f in all_.items():
         reset(); r = f(); export([r], f"{OUT}/char_{n}.glb"); bpy.ops.wm.save_as_mainfile(filepath=f"{ROOT}/assets_src/char_{n}.blend")

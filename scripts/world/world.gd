@@ -7,7 +7,7 @@ extends Node3D
 const CLIMATES := {
 	"mild": ["#5f93bf", "#b7cbd2", 36.0, 62.0, "#bccadb", 0.66, "#fff0d2", 0.92], "wood": ["#6f9aa8", "#a9c0ac", 28.0, 58.0, "#b6c8ba", 0.66, "#fff0c4", 0.84], "ash": ["#77767c", "#a8a099", 20.0, 48.0, "#bdb6b4", 0.62, "#f4e2cc", 0.70],
 	"snow": ["#8fb0cc", "#dbe6ec", 22.0, 52.0, "#c6d6ea", 0.74, "#fff6ea", 0.80], "cinder": ["#5a3a34", "#a5745a", 20.0, 48.0, "#c4a498", 0.60, "#ffd2a4", 0.80], "sea": ["#4f8abc", "#b4ccd6", 34.0, 62.0, "#bccadb", 0.70, "#fff2d8", 0.92],
-	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 14.0, 40.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
+	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 22.0, 56.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
 ## Chunks drawn in each direction around the player's own.
 const VIEW := 4
 ## Smaller when the player has turned off "See further".
@@ -57,6 +57,7 @@ func build() -> void:
 	_lighting()
 	ground = Ground.new(map)
 	_water()
+	_pools()
 	_lamps()
 	for i in map.roofs.size():
 		var r: Dictionary = map.roofs[i]
@@ -144,6 +145,24 @@ func _water() -> void:
 	surface.add_child(water)
 
 # ---------------------------------------------------------------- drawing chunks
+## Water under the ground: still, dark and a little green. It is only drawn where a cave has some.
+func _pools() -> void:
+	if DisplayServer.get_name() == "headless": return
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var any := false
+	for q in map.zones:
+		if q.kind != "cave": continue
+		for z in range(q.rect.position.y, q.rect.end.y): for x in range(q.rect.position.x, q.rect.end.x):
+			if map.ground[map.idx(x, z)] != MapData.T.WATER: continue
+			any = true
+			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]: st.add_vertex(Vector3(x + c[0], -0.22, z + c[1]))
+	if not any: return
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = Models.see_through(Color("#1c4a4c"), 0.82)
+	depths.add_child(mi)
+
 func _layer(z: int) -> Node3D: return depths if z >= MapData.SURFACE_H else surface
 
 ## Number of the cave the player is in, or 0 on the surface and upstairs.

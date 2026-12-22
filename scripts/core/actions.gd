@@ -209,6 +209,7 @@ static func can_make(r: Dictionary) -> bool:
 static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 	var p: Player = Game.player
 	if not need(r.skill, r.level, "%s that" % r.verb): return
+	if r.has("quest") and not Quest.done(r.quest): Game.say("You don't know how to %s that. Finish %s first." % [r.verb, DB.QUESTS[r.quest].name]); return
 	if not can_make(r): Game.say("You don't have everything you need to %s that." % r.verb); return
 	p.stop()
 	# A fire can burn out while the food is on it, or before the player has chosen what to cook.
@@ -646,7 +647,7 @@ static func drink(slot: int, it: Dictionary) -> void:
 		"prayer": Game.restore_prayer(7 + Game.lvl("prayer") / 4)
 		"energy": Game.energy = minf(100.0, Game.energy + 25.0)
 		_:
-			for s: String in DB.POTIONS[kind]: Game.boost(s, 3 + Game.lvl(s) / 10)
+			for s: String in DB.POTIONS[kind]: Game.boost(s, 5 + int(Game.lvl(s) * 0.15) if kind.begins_with("greater_") else 3 + Game.lvl(s) / 10)
 	Sfx.play("drink")
 	Game.note("drink", kind)
 	Game.player.model.play("eat", 0.6)

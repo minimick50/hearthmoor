@@ -4,6 +4,8 @@ Read this first. Tick things off here as they are finished, so the next work per
 
 ## How to work
 
+0. Each release adds about 130 MB to the repository, because of the three zips in `play/`. Finish several pieces before each release. Option names that the game uses itself (Attack, Cast, Use, Talk-to) cannot be used for something else on an object.
+
 1. If the tools are missing: Godot 4.8-stable and its export templates come from the godotengine/godot releases on GitHub. Blender is the Python module `bpy` 5.3.1 with numpy and Pillow, in a virtual environment.
 2. Work on the branch `next`. Commit and push after every finished piece, so nothing is lost if the work stops suddenly.
 3. When a piece is finished and every test passes, merge it into `main`, rebuild the three zips in `play/`, and put the new browser build on `gh-pages`. Never leave `main` or the playable versions broken.
@@ -22,7 +24,9 @@ Read this first. Tick things off here as they are finished, so the next work per
 - [ ] **Interface, later:** music, emotes and summary tabs, answering with keys 6 to 9, search on the map, more settings from feel.md 5.8.
 - [x] **Sound.** `tools/audio/`: six long pieces (town, farm, open country, Tallowgate, depths, sea), 60 reward tunes, footsteps on seven kinds of ground, animal and monster voices, fires you can hear. Music fades between places, is unlocked as you go, and has a list. Nobody has listened to it by ear yet. (22 December)
 - [ ] **Sound, later:** the other 30 pieces and about 250 effects listed in feel.md 8 and 9.
-- [ ] **Sallowfen, Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss.
+- [x] **Sallowfen.** `scripts/content/fen/`. Quests: Mind the Gap, The Witch Is Not In, Old Maud (first new boss). Bellmetal, greater potions, eels, pike, bog oak, punts, area tasks, its own music. (22 December)
+- [ ] **Still to do in the Sallowfen:** Will and the Wisp (needs Smoke Without Fire in Greyoak), eelskin gear, pets.
+- [ ] **Kettle Hills, Glassmoor, the Forfeit**, one at a time, each with its quests and boss. Copy the shape of `scripts/content/fen/`.
 - [ ] **Greyoak, East Bank, Ashfields, Four Seas** quests and bosses.
 - [ ] **Simulated adventurers** from `adventurers/`.
 - [ ] **Left over from the reviews** in `reviews/`: redrawing port tasks for pay, repeated race prizes, crafting that earns too much, more to unlock at high levels, save backups, touch controls.

@@ -4,7 +4,7 @@ from blender_lib import *
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 WD=dye("#7a5632","grain"); ST=dye("#c3c8cc","metal")
-METALLIC={"sword","dagger","greatsword","battleaxe","axe","pickaxe","hammer","helm","platebody","platelegs","shield","bar","harpoon","spade","chisel","shears","knife","rake"}; WOODEN={"staff","shortbow","longbow","shortbow_u","longbow_u","fishing_rod","fly_rod","plank","logs"}
+METALLIC={"maul","hand_bell","sword","dagger","greatsword","battleaxe","axe","pickaxe","hammer","helm","platebody","platelegs","shield","bar","harpoon","spade","chisel","shears","knife","rake"}; WOODEN={"staff","shortbow","longbow","shortbow_u","longbow_u","fishing_rod","fly_rod","plank","logs"}
 from blender_lib import _tex
 F = {}
 def it(*names, view=(62,0,25)):
@@ -52,6 +52,10 @@ def f(m,c,d): m.cyl((0,0,0),.13,.12,.62,c,8,base=True); m.cyl((0,0,.62),.012,.01
 def f(m,c,d): m.box((0,0,0),(.62,.44,.03),c); m.box((0,.06,.02),(.5,.02,.012),shade(c,.8)); m.box((0,-.02,.02),(.5,.02,.012),shade(c,.8)); m.cyl((.18,-.13,.02),.07,.07,.02,d,8,base=True)
 @it("tally",view=LONG)
 def f(m,c,d): m.box((0,0,.2),(.09,.05,1.0),c); [m.box((.03,0,z),(.06,.07,w),"#3a2618") for z,w in ((-.18,.09),(-.02,.09),(.14,.09),(.3,.05),(.4,.05),(.5,.03),(.58,.012),(.62,.012),(.66,.012))]
+@it("maul",view=LONG)
+def f(m,c,d): haft(m,1.0,-.3); m.cyl((0,0,.72),.17,.2,.34,c,9); m.ring((0,0,.86),.18,.025,shade(c,1.2),9,4); m.ball((0,0,.93),.1,shade(c,.8))
+@it("hand_bell",view=(80,0,20))
+def f(m,c,d): m.lathe([(.26,-.2),(.22,-.1),(.15,.12),(.09,.2),(.02,.22)],c,10); m.ball((0,0,-.2),.06,shade(c,.7)); m.cyl((0,0,.22),.03,.035,.26,WD,6,base=True)
 @it("shears",view=LONG)
 def f(m,c,d): [m.box((x*.07,0,.18),(.05,.03,.45),c,(0,x*12,0)) for x in(-1,1)]; [m.ring((x*.08,0,-.13),.08,.025,"#8a3b2e",7,4,(90,0,0)) for x in(-1,1)]
 def bow(m,c,h,string):

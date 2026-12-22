@@ -7,7 +7,7 @@ signal track_unlocked(id: String)
 ## Track id: name shown in the music tab, and where it is found.
 const TRACKS := {
 	"town": ["Market Morning", "Hearthmoor."], "farm": ["Hens First", "The farm at Millbrook."], "wilds": ["Off the Path", "The open country."], "tallow": ["Never Quite Dark", "A city on the mainland."],
-	"depths": ["Under the Hill", "Anywhere under the ground."], "sea": ["Fair Wind", "Out at sea."]}
+	"fen": ["The Names in the Bell", "A marsh in the south."], "depths": ["Under the Hill", "Anywhere under the ground."], "sea": ["Fair Wind", "Out at sea."]}
 ## Object id to looping sound: file, and how many tiles away it can be heard.
 const LOOPS := {"campfire": ["loop_fire", 7.0], "fire": ["loop_fire", 7.0], "furnace": ["loop_fire", 6.0], "range": ["loop_fire", 3.5]}
 ## Sounds creatures make by themselves now and then.

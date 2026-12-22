@@ -55,6 +55,17 @@ FARM = dict(bpm=92, meter=4, room="outdoors", seed=63, sections=[
          tune="C5:1 F5:1.5 G5:.5 A5:1 Bb5:1 A5:.5 G5:.5 F5:2 A5:1 G5:.5 F5:.5 C5:2 G4:1 Bb4:1 E5:2 | F5:1.5 E5:.5 D5:1 A4:1 Bb4:1 D5:1 F5:2 E5:1 G5:1 Bb5:.5 A5:.5 G5:1 F5:3 R:1"),
     dict(n=4, chords="Bb F C F", loud=.45, lead="flute", under="lute harp", tune="D5:2 Bb4:2 A4:2 C5:2 Bb4:1 A4:1 G4:2 F4:4")])
 
+# The marsh. A phrygian: the B flat a half step up never settles. Slow, damp, with a bell somewhere in it.
+FEN = dict(bpm=66, meter=4, room="outdoors", seed=71, sections=[
+    dict(n=4, chords="Am Am Bb Am", loud=.42, under="drone", tune=None),
+    dict(n=8, chords="Am Bb Gm Am Dm Am Bb Am", loud=.52, lead="reed", under="harp drone",
+         tune="E4:3 F4:1 D4:2 F4:2 G4:1.5 F4:.5 D4:2 E4:3 R:1 | A4:2 F4:1 D4:1 E4:3 C4:1 D4:2 Bb3:2 A3:3 R:1"),
+    dict(n=8, chords="Dm Am Bb F Gm Dm Bb Am", loud=.62, lead="fiddle", under="strings cello harp", second=("glock", -10, "R:3 A5:5 R:3 F5:5 | R:3 D5:5 R:3 E5:5"),
+         tune="A4:3 D5:1 C5:3 A4:1 Bb4:2 D5:2 C5:4 | Bb4:1 A4:1 G4:2 F4:3 D4:1 F4:2 D4:2 E4:4"),
+    dict(n=8, chords="Am Bb Gm Am Dm Am Bb Am", loud=.74, lead="strings+reed", under="cello bass bigdrum harp", second=("horn", -5, "A3:4 Bb3:4 G3:4 A3:4 | D4:4 C4:4 Bb3:4 A3:4"),
+         tune="E4:3 F4:1 D4:2 F4:2 G4:1.5 F4:.5 D4:2 E4:3 R:1 | A4:2 F4:1 D4:1 E4:3 C4:1 D4:2 Bb3:2 A3:3 R:1"),
+    dict(n=4, chords="Bb Gm Bb Am", loud=.42, lead="glock", under="drone", tune="R:2 F5:4 D5:4 Bb5:2 E5:4")])
+
 PLAY = {"flute": flute, "horn": horn, "fiddle": fiddle, "strings": strings, "reed": reed, "dulcimer": dulcimer, "glock": glock, "harp": harp}
 
 def near(prev, chord):
@@ -127,5 +138,5 @@ def make(d):
     return s
 
 if __name__ == "__main__":
-    t0 = time.time(); s = make({"wilds": WILDS, "sea": SEA, "tallow": TALLOW, "farm": FARM}[sys.argv[1]]); x = s.master(.6)
+    t0 = time.time(); s = make({"wilds": WILDS, "sea": SEA, "tallow": TALLOW, "farm": FARM, "fen": FEN}[sys.argv[1]]); x = s.master(.6)
     print(sys.argv[1], "parts", s.levels, "notes", len(s.score), "seconds long %.1f" % (s.n / SR), "made in %.0f s" % (time.time() - t0)); print("loudness, peak:", save(sys.argv[2], x, lufs=-19.5, q=1), "bytes", os.path.getsize(sys.argv[2]), "join", round(float(np.abs(x[..., 0] - x[..., -1]).max()), 4))

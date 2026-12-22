@@ -128,6 +128,29 @@ func run() -> void:
 		b.halt(); b.at = Vector2(240, 14); b.tile = Vector2i(240, 14); await snap("frozen", 1.5)
 	if want("islands"):
 		for q: Array in [["gull", 145, 105, 40, 35, 20], ["gull2", 134, 104, -90, 30, 18], ["coconut", 192, 109, 30, 38, 18], ["frost", 221, 42, 0, 38, 20], ["frost2", 213, 34, 30, 42, 14], ["cinder", 164, 32, 0, 38, 20], ["cinder2", 156, 31, 40, 42, 13]]: go(q[1], q[2], q[3], q[4], q[5]); await snap("isle_" + q[0], 0.7)
+	if want("fen"):
+		var f: Pack = Packs.all.filter(func(q: Pack) -> bool: return q.id == "fen")[0]
+		for k in Game.xp: Game.xp[k] = float(DB.xp_for(75))
+		Game.hp = 75
+		for q in ["cake", "ledger", "low_road", "gap", "notches", "king"]: Game.quests[q] = 100
+		Game.quests.gap = 2; Game.flags["candle_gate"] = true; Game.quests_changed.emit()
+		var see := func(x: int, z: int, yaw: float, pitch: float, zoom: float) -> void: var at: Vector2i = f.at(x, z); go(at.x, at.y, yaw, pitch, zoom)
+		see.call(84, 2, 180, 30, 14); await snap("f_boards", 2.0)
+		see.call(48, 39, 0, 36, 20); await snap("f_village", 2.0)
+		see.call(78, 58, 0, 34, 13); await snap("f_hut", 1.5)
+		see.call(22, 74, 180, 28, 20); await snap("f_abbey", 2.0)
+		see.call(40, 66, 30, 30, 18); await snap("f_bog", 1.5)
+		Game.quests.bell = 4
+		Game.equip = {"weapon": {"id": "bellmetal_sword", "qty": 1}, "body": {"id": "bellmetal_platebody", "qty": 1}, "legs": {"id": "bellmetal_platelegs", "qty": 1}, "head": {"id": "bellmetal_helm", "qty": 1}, "shield": {"id": "bogoak_shield", "qty": 1}}; Game.equip_changed.emit()
+		main.world.player.teleport(f._pit().position + Vector2i(13, 20)); main.focus = main.world.player.position; main.yaw = 0; main.pitch = 38; main.zoom = 17; await snap("f_pit", 1.5)
+		f._ring(f.PEAL.duplicate()); main.world.player.interact(f._maud, "Attack")
+		for i in 80:
+			Game.hp = 75
+			await get_tree().create_timer(0.2).timeout
+			if Hazard.live.size() > 1: break
+		await snap("f_maud", 0.2)
+		for i in ["tollhammer", "abbess_bead", "heron_bow", "maud_clapper", "bellmetal_bar", "bell_shard", "hag_hair", "leech", "frog_spit", "raw_eel", "pike", "bog_oak_logs", "greater_attack_potion_3"]: Game.give(i)
+		main.hud.windows.open_map("land"); await snap("f_map", 0.4); main.hud.close_windows()
 	if want("vale"):
 		go(80, 93, 0, 34, 13); await snap("reeve", 1.0)
 		go(62, 96, 0, 38, 11); await snap("churn", 0.8)
