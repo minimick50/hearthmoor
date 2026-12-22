@@ -1,0 +1,151 @@
+{
+ "raw_bluefin": {
+  "name": "Raw bluefin",
+  "examine": "It pulled harder than you did.",
+  "value": 420,
+  "model": "fish",
+  "col": "#3f6fa8",
+  "col2": "#6b4a2b"
+ },
+ "bluefin": {
+  "name": "Bluefin steak",
+  "examine": "Worth the blisters.",
+  "value": 560,
+  "model": "fish",
+  "col": "#c07a3c",
+  "col2": "#6b4a2b",
+  "heal": 16
+ },
+ "raw_sunfish": {
+  "name": "Raw sunfish",
+  "examine": "All head and no plan.",
+  "value": 980,
+  "model": "fish",
+  "col": "#d8b86a",
+  "col2": "#6b4a2b"
+ },
+ "sunfish": {
+  "name": "Sunfish",
+  "examine": "It feeds a family, or you.",
+  "value": 1250,
+  "model": "fish",
+  "col": "#d89a4c",
+  "col2": "#6b4a2b",
+  "heal": 22
+ },
+ "trawl_net": {
+  "name": "Trawl net",
+  "examine": "Drag it behind you and hope.",
+  "value": 180,
+  "model": "rope",
+  "col": "#8a9a5c",
+  "col2": "#6b4a2b"
+ },
+ "cannonball": {
+  "name": "Cannonball",
+  "examine": "Round, and very sure of itself.",
+  "value": 24,
+  "model": "cannonball",
+  "col": "#3a3e44",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "deck_gun": {
+  "name": "Deck gun",
+  "examine": "It wants a boat under it.",
+  "value": 2600,
+  "model": "cannonball",
+  "col": "#4a4f56",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "great_anchor": {
+  "name": "Great anchor",
+  "examine": "You can lift it. You wish that you had not.",
+  "value": 1400,
+  "model": "anchor",
+  "col": "#5a6068",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "anchor_maul": {
+  "name": "Ninefingers' anchor",
+  "examine": "She threw it at you. It counts as a gift.",
+  "value": 48000,
+  "model": "anchor_maul",
+  "col": "#5f7f86",
+  "col2": "#3a2a1c",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60,
+    "strength": 60
+   },
+   "bonus": {
+    "atk_melee": 78,
+    "str": 103
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "special": "drop_anchor"
+ },
+ "mariner_coat": {
+  "name": "Mariner's coat",
+  "examine": "It smells of tar, salt and other people's advice.",
+  "value": 6500,
+  "model": "leatherbody",
+  "col": "#24405a",
+  "col2": "#c9a23a",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "sailing": 60
+   },
+   "bonus": {
+    "def_melee": 24,
+    "def_ranged": 28,
+    "def_magic": 20,
+    "atk_ranged": 8
+   }
+  }
+ },
+ "mariner_hat": {
+  "name": "Mariner's hat",
+  "examine": "Wear it straight. Wearing it crooked is a different job.",
+  "value": 2400,
+  "model": "coif",
+  "col": "#24405a",
+  "col2": "#c9a23a",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "sailing": 55
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 10,
+    "def_magic": 9,
+    "atk_ranged": 4
+   }
+  }
+ },
+ "dhow_salvage": {
+  "name": "Dhow salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 160,
+  "model": "salvage",
+  "col": "#2f9a94",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "galleon_salvage": {
+  "name": "Galleon salvage",
+  "examine": "Sort through it to see what's inside.",
+  "value": 900,
+  "model": "salvage",
+  "col": "#d8b45a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ }
+}

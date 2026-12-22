@@ -94,3 +94,5 @@ godot --headless --path . -- --test packs,reach,rules
 ```
 
 A quest can change the light for a while: set `Game.world.mood` to a key of `World.CLIMATES` (`"night"` is there for this), and back to `""` afterwards.
+
+The sea: a `"SEA"` table can add `ZONES`, `PORTS`, `WANTS`, `CHARTS`, `WRECKS`, `RACES` and `SALVAGE` (see `scripts/core/sea.gd` for the shape of each, and `scripts/content/ocean/rows.gd` for an example). `sea_act(entity, option)` is called for anything clicked from a boat.

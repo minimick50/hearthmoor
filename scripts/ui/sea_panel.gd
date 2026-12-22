@@ -8,10 +8,11 @@ var info: Label
 var trim: Button
 var stop: Button
 var dock: Button
+var crew: Button
 
 func setup(h: Hud) -> void:
 	hud = h
-	size = Vector2(330, 104)
+	size = Vector2(396, 104)
 	add_theme_stylebox_override("panel", Ui.stone("dark"))
 	zone = Ui.label(self, "", Vector2(10, 5), Ui.ORANGE, 20)
 	info = Ui.label(self, "", Vector2(10, 30), Color("#e0d4b8"), 17)
@@ -19,6 +20,7 @@ func setup(h: Hud) -> void:
 	stop = Ui.button(self, "Stop", Rect2(136, 62, 54, 34), func() -> void: Game.player.stop(); Game.world.boat.halt())
 	Ui.button(self, "Chart", Rect2(196, 62, 58, 34), func() -> void: hud.windows.open_map("sea"))
 	dock = Ui.button(self, "Dock", Rect2(260, 62, 62, 34), func() -> void: _dock())
+	crew = Ui.button(self, "Crew", Rect2(328, 62, 60, 34), func() -> void: Packs.named("ocean").call("send_ashore"))
 	trim.tooltip_text = "Space. Works when a gust is blowing."
 	visible = false
 
@@ -41,4 +43,5 @@ func _process(_d: float) -> void:
 	trim.disabled = not blow
 	if blow: trim.modulate = Color(1.0, 1.0, 1.0) if fmod(Time.get_ticks_msec() / 250.0, 2.0) < 1.0 else Color(1.7, 1.5, 0.8)
 	else: trim.modulate = Color.WHITE
+	crew.disabled = Game.flags.get("crew", []).is_empty()
 	dock.disabled = Sailing.near_port() == ""

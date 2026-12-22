@@ -1459,8 +1459,8 @@ func _crowd_player() -> void:
 	p.stop()
 	Actions._npc(a, "Follow")
 	a.set_out(Vector2i(63, 80), "rest"); a.site = "square"
-	ticks(40)
-	check(p.tile.y > 70 and p.trail == a, "following somebody keeps up with them (%s)" % p.tile)
+	until(func() -> bool: return p.tile.y > 70, 40)
+	check(p.tile.y > 70 and p.trail == a and p.tile.distance_to(a.tile) < 8.0, "following somebody keeps up with them (%s, they are at %s)" % [p.tile, a.tile])
 	p.walk_to(Vector2i(63, 70))
 	check(p.trail == null, "walking away stops following")
 	# Friends stay

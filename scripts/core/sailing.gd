@@ -71,6 +71,7 @@ static func sail_to(t: Vector2i) -> void:
 static func interact(e: Entity, opt: String, slot := -1) -> void:
 	var b: Boat = Game.world.boat
 	Game.player.stop()
+	if slot < 0 and Packs.sea_act(e, opt): return
 	if slot >= 0 or not e is WorldObject or not (e.id in ["mooring", "chart_spot", "race_start"] or e.id.begins_with("wreck_")): Game.say("You can't reach that from the boat."); return
 	if locked(e.tile): return
 	if e.id == "mooring":
@@ -98,7 +99,7 @@ static func chart(o: WorldObject) -> void:
 	for c: Array in Sea.CHARTS: if c[0] == id: Game.say(c[3])
 	Game.add_xp("sailing", Sea.chart_xp(lv))
 	Game.say("Charted: %d of %d." % [Game.boat.chart.size(), Sea.CHARTS.size()], Color("#000080"))
-	if Game.boat.chart.size() == Sea.CHARTS.size():
+	if Game.boat.chart.size() == Sea.CHARTS.size() and not Game.owns("navigator_cape"):
 		Game.give("navigator_cape")
 		Game.say("You have charted every sea! You are given a Navigator's cape.", Color("#7f0000"))
 

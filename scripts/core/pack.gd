@@ -30,6 +30,8 @@ func talk(_t: Talk, _who: String, _opt: String) -> bool: return false
 ## An option on an object, a person or an item. Return true if this pack handled it.
 func act(_o: WorldObject, _opt: String) -> bool: return false
 func npc_act(_n: Npc, _opt: String) -> bool: return false
+## The same for anything the player clicks while sailing their own boat.
+func sea_act(_e: Entity, _opt: String) -> bool: return false
 func item_act(_item: String, _slot: int, _opt: String) -> bool: return false
 ## Extra options for an item in the bag, listed before "Use".
 func item_options(_item: String) -> Array: return []

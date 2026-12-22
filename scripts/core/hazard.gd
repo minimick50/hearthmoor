@@ -25,6 +25,8 @@ static func _add(h: Dictionary) -> void:
 			mi.material_override = Models.see_through(Color(h.col), 0.55)
 			Game.world.effects.add_child(mi)
 			mi.position = Game.world.map.world_pos(t.x + 0.5, t.y + 0.5) + Vector3(0, 0.05, 0)
+			# At sea the marks lie on the water.
+			if Game.aboard: mi.position.y = -0.26
 			h.nodes.append(mi)
 	live.append(h)
 

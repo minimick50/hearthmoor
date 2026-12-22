@@ -106,5 +106,14 @@
   "col": "#e8682a",
   "col2": "#6b4a2b",
   "untradeable": true
+ },
+ "pet_tenth": {
+  "name": "Tenth",
+  "examine": "One of hers. It has counted your fingers and is not impressed.",
+  "value": 0,
+  "model": "critter",
+  "col": "#a86a86",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

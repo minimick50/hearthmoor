@@ -254,6 +254,7 @@ var SPECIALS := {
 	"stoop": {"name": "Stoop", "cost": 55, "acc": 1.2, "dmg": 2.0, "far": 5, "text": "One arrow, twice the damage. Only from five paces or more."},
 	"flurry": {"name": "Flurry", "cost": 25, "acc": 1.15, "hits": 2, "text": "Two stabs before anybody can object."},
 	"reap": {"name": "Reap", "cost": 60, "acc": 1.1, "dmg": 1.1, "round": 1, "text": "One swing at everything next to you."},
+	"drop_anchor": {"name": "Drop anchor", "cost": 55, "acc": 1.2, "dmg": 1.2, "stun": 4, "text": "Lands hard, and nobody goes anywhere for a moment."},
 	"sunburst": {"name": "Sunburst", "cost": 60, "dmg": 1.35, "acc": 1.1, "text": "A third more damage, and no apology."}}
 ## Area tasks. See Goals for the shape of a row.
 var DIARIES := {}
@@ -315,6 +316,7 @@ func _merge(p: Pack) -> void:
 		match k:
 			"OBJECTS": WorldObject.DEFS.merge(t[k])
 			"PREY": Hunter.PREY.merge(t[k])
+			"SEA": Sea.add(t[k])
 			"SITES": Crowd.SITES.merge(t[k])
 			"RESTS": Crowd.RESTS.merge(t[k])
 			"CLIMATES": World.CLIMATES.merge(t[k])

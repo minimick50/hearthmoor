@@ -2,7 +2,7 @@ class_name Packs
 extends RefCounted
 ## All content packs, and the places where the rest of the game asks them for something.
 
-const LIST: Array[Script] = [preload("res://scripts/content/vale/vale.gd"), preload("res://scripts/content/tallowgate/tallowgate.gd"), preload("res://scripts/content/fen/fen.gd"), preload("res://scripts/content/extras/extras.gd")]
+const LIST: Array[Script] = [preload("res://scripts/content/vale/vale.gd"), preload("res://scripts/content/tallowgate/tallowgate.gd"), preload("res://scripts/content/fen/fen.gd"), preload("res://scripts/content/ocean/ocean.gd"), preload("res://scripts/content/extras/extras.gd")]
 
 static var all: Array[Pack] = []
 
@@ -10,10 +10,18 @@ static func load_all() -> void:
 	if not all.is_empty(): return
 	for s: Script in LIST: all.append(s.new())
 
+## One pack by its id, or null.
+static func named(id: String) -> Pack:
+	for p in all: if p.id == id: return p
+	return null
+
 static func act(o: WorldObject, opt: String) -> bool:
 	for p in all: if p.act(o, opt): return true
 	return false
 
+static func sea_act(e: Entity, opt: String) -> bool:
+	for p in all: if p.sea_act(e, opt): return true
+	return false
 static func npc_act(n: Npc, opt: String) -> bool:
 	for p in all: if p.npc_act(n, opt): return true
 	return false

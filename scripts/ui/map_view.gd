@@ -4,7 +4,7 @@ extends Control
 
 var off := Vector2(4, 4)
 var sea := false
-## The land map can be dragged and zoomed. `middle` is the tile in the centre and `zoom` is the size of a tile on screen.
+## Both can be dragged and zoomed. `middle` is the tile in the centre and `zoom` is the size of a tile on screen.
 var middle := Vector2.ZERO
 var zoom := 4.0
 var _held := false
@@ -33,22 +33,24 @@ func _ready() -> void:
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	middle = Game.player.flat
-	if _depth():
+	if sea:
+		zoom = 2.0
+		middle = Vector2(Game.world.boat.tile)
+		if middle.x < 256 and middle.y < 128: middle = Vector2(128, 64)
+	elif _depth():
 		var r := Game.world.map.zone_at(Game.player.tile)
 		if not r.is_empty(): middle = Vector2(r.rect.get_center()); zoom = clampf(minf(size.x / r.rect.size.x, size.y / r.rect.size.y), 2.0, 8.0)
 
 func _process(_d: float) -> void: queue_redraw()
 
-func _depth() -> bool: return Game.player.tile.y >= MapData.SURFACE_H
-func _k() -> float: return 2.0 if sea else zoom
+func _depth() -> bool: return not sea and Game.player.tile.y >= MapData.SURFACE_H
+func _k() -> float: return zoom
 ## The part of the world shown, in tiles.
 func _area() -> Rect2:
-	if sea: return Rect2(0, 0, 256, 128)
 	return Rect2(middle - (size - off * 2.0) / zoom / 2.0, (size - off * 2.0) / zoom)
 func spot(x: float, z: float) -> Vector2: return off + (Vector2(x, z) - _area().position) * _k()
 
 func zoom_by(k: float, at := Vector2(-1, -1)) -> void:
-	if sea: return
 	if at.x < 0: at = size / 2.0
 	var under := (at - off) / zoom + _area().position
 	zoom = clampf(zoom * k, 1.2, 10.0)
@@ -56,7 +58,7 @@ func zoom_by(k: float, at := Vector2(-1, -1)) -> void:
 	_keep()
 
 func _keep() -> void:
-	middle = middle.clamp(Vector2.ZERO, Vector2(MapData.W, MapData.H if _depth() else MapData.SURFACE_H))
+	middle = middle.clamp(Vector2.ZERO, Vector2(MapData.W, MapData.H if _depth() and not sea else MapData.SURFACE_H))
 
 func _name(text: String, x: float, z: float, col := Color("#ffe9a0"), sz := 18) -> void:
 	var p := spot(x, z) - Vector2(Ui.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x / 2, 0)
@@ -101,13 +103,10 @@ func _draw_sea() -> void:
 	var lv := Game.lvl("sailing")
 	for z: Array in Sea.ZONES:
 		if z[1] == 1: continue
-		var r := Rect2(spot(z[2][0], z[2][1]), Vector2(z[2][2], z[2][3]) * 2.0)
+		var r := Rect2(spot(z[2][0], z[2][1]), Vector2(z[2][2], z[2][3]) * _k())
 		if lv < int(z[1]): draw_rect(r, Color(0.05, 0.05, 0.12, 0.42))
 		draw_rect(r, Color(1, 1, 1, 0.25), false, 1.0)
-	_name("Cinder Sea (55)", 160, 57, Color("#ff9a70") if lv >= 55 else Color("#b0a8b0"), 16)
-	_name("Frozen Reach (35)", 224, 69, Color("#cfeaff") if lv >= 35 else Color("#b0a8b0"), 16)
-	_name("Palm Strait (15)", 226, 78, Color("#9aebc0") if lv >= 15 else Color("#b0a8b0"), 16)
-	_name("Saltwhistle Sound", 152, 79, Color("#a8d0ff"), 16)
+	for z: Array in Sea.ZONES: _name(z[0] if z[1] == 1 else "%s (%d)" % [z[0], z[1]], z[3][0], z[3][1], Color(z[4]) if lv >= int(z[1]) else Color("#b0a8b0"), 16)
 	_name("Hearthmoor", 63, 60)
 	for q: String in Sea.PORTS:
 		var p: Dictionary = Sea.PORTS[q]
@@ -124,7 +123,7 @@ func _draw_sea() -> void:
 	for r: String in Sea.RACES: draw_rect(Rect2(spot(Sea.RACES[r].start[0], Sea.RACES[r].start[1]) - Vector2(4, 4), Vector2(8, 8)), Color.WHITE); draw_rect(Rect2(spot(Sea.RACES[r].start[0], Sea.RACES[r].start[1]) - Vector2(4, 4), Vector2(4, 4)), Color.BLACK); draw_rect(Rect2(spot(Sea.RACES[r].start[0], Sea.RACES[r].start[1]), Vector2(4, 4)), Color.BLACK)
 
 func _gui_input(ev: InputEvent) -> void:
-	if ev is InputEventMouseMotion and _held and not sea:
+	if ev is InputEventMouseMotion and _held:
 		_moved += ev.relative.length()
 		middle -= ev.relative / zoom
 		_keep()

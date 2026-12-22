@@ -633,7 +633,7 @@ func quest_complete(q: String) -> void:
 func toggle_map() -> void:
 	if win_name == "map": close_all(); return
 	var t := Game.player.tile
-	open_map("sea" if Game.aboard or (t.x >= 128 and t.y < 128) else "land")
+	open_map("sea" if Game.aboard else "land")
 
 func open_map(which: String) -> void:
 	var sea := which == "sea"
@@ -646,10 +646,9 @@ func open_map(which: String) -> void:
 	m.size = Vector2(520, 264 if sea else 480)
 	win.add_child(m)
 	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "World map" if sea else "Sea chart", Rect2(8, 8, 90, 28), func() -> void: open_map("land" if sea else "sea"), 16)
-	if not sea:
-		Ui.button(win, "+", Rect2(404, 8, 30, 28), func() -> void: m.zoom_by(1.3))
-		Ui.button(win, "-", Rect2(438, 8, 30, 28), func() -> void: m.zoom_by(1.0 / 1.3))
-		Ui.button(win, "Me", Rect2(472, 8, 40, 28), func() -> void: m.middle = Game.player.flat)
+	Ui.button(win, "+", Rect2(404, 8, 30, 28), func() -> void: m.zoom_by(1.3))
+	Ui.button(win, "-", Rect2(438, 8, 30, 28), func() -> void: m.zoom_by(1.0 / 1.3))
+	Ui.button(win, "Me", Rect2(472, 8, 40, 28), func() -> void: m.middle = Game.player.flat)
 	if sea:
 		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, 318), Color("#e0d4b8"), 16, 528, HORIZONTAL_ALIGNMENT_CENTER)
 		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, 346), Ui.YELLOW, 18, 528, HORIZONTAL_ALIGNMENT_CENTER)
