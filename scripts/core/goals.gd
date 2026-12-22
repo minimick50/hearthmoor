@@ -7,21 +7,27 @@ extends RefCounted
 const TIERS := ["easy", "medium", "hard", "elite"]
 
 static func note(kind: String, what: String, n: int) -> void:
-	for d: String in DB.DIARIES:
-		var tiers: Dictionary = DB.DIARIES[d].tiers
-		for tier: String in tiers:
-			for t: Array in tiers[tier].tasks:
-				if is_done(t[0]): continue
-				var c: Dictionary = t[2]
-				if c.do[0] != kind or not _fits(c.do[1] if c.do.size() > 1 else "", what): continue
-				if c.has("in") and not Game.world.is_in(c.in): continue
-				var have := int(Game.goals.get(t[0], 0)) + n
-				if have < int(c.get("n", 1)): Game.goals[t[0]] = have; continue
-				Game.goals[t[0]] = -1
-				Game.say("Area task complete: %s (%s, %s)" % [t[1], DB.DIARIES[d].name, tier], Color("#7f0000"))
-				Sfx.jingle("task_done")
-				if Game.hud: Game.hud.toast("Task complete", t[1])
-				Game.quests_changed.emit()
+	if _by_kind.is_empty(): _sort()
+	for q: Array in _by_kind.get(kind, []):
+		var t: Array = q[2]
+		if is_done(t[0]): continue
+		var c: Dictionary = t[2]
+		if not _fits(c.do[1] if c.do.size() > 1 else "", what): continue
+		if c.has("in") and not Game.world.is_in(c.in): continue
+		var have := int(Game.goals.get(t[0], 0)) + n
+		if have < int(c.get("n", 1)): Game.goals[t[0]] = have; continue
+		Game.goals[t[0]] = -1
+		Game.say("Area task complete: %s (%s, %s)" % [t[1], DB.DIARIES[q[0]].name, q[1]], Color("#7f0000"))
+		Sfx.jingle("task_done")
+		if Game.hud: Game.hud.toast("Task complete", t[1])
+		Game.quests_changed.emit()
+
+## Every area task by the kind of thing it waits for: {kind: [[area, tier, task], ...]}. There are hundreds, and most deeds only touch a few.
+static var _by_kind: Dictionary = {}
+static func _sort() -> void:
+	for d: String in DB.DIARIES: for tier: String in DB.DIARIES[d].tiers: for t: Array in DB.DIARIES[d].tiers[tier].tasks:
+		if not _by_kind.has(t[2].do[0]): _by_kind[t[2].do[0]] = []
+		_by_kind[t[2].do[0]].append([d, tier, t])
 
 static func _fits(want: Variant, what: String) -> bool:
 	if want is Array: return what in want

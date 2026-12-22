@@ -98,8 +98,11 @@ func tick() -> void:
 	if is_instance_valid(_foe) and not _foe.dead and _foe.hp < _foe.max_hp: return
 	if is_instance_valid(_foe) and not _foe.dead and _foe.hp == _foe.max_hp and _foe.target != null: return
 	_foe = null
-	for n in Game.world.npcs:
-		if n.awake and not n.dead and _who(n.id) != "" and (n.hp < n.max_hp or n.target == Game.player): _foe = n; _began = Game.ticks; _ate = false; return
+	# Only somebody the player is fighting, or who is fighting the player, can be the one.
+	for e: Variant in [Game.player.target, Game.player.under_attack_by]:
+		if not is_instance_valid(e) or not e is Npc: continue
+		var n := e as Npc
+		if not n.dead and _who(n.id) != "" and (n.hp < n.max_hp or n.target == Game.player): _foe = n; _began = Game.ticks; _ate = false; return
 
 static func _who(n: String) -> String: return "old_clinker" if n == "clinker_first" else (n if BOSSES.has(n) else "")
 
@@ -206,7 +209,9 @@ func test(t: Node) -> void:
 			var n := Game.world._add_npc("excellency", t.p.tile + Vector2i(1, 0), 0)
 			n.temp = true; n.scripted = true; n.awake = true
 			n.hp -= 5
+			t.p.target = n
 			tick()
+			t.p.target = null
 			t.check(_foe == n, "the fight is being timed")
 			_began = Game.ticks - 40
 			Game.note("kill", "excellency")
