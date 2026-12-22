@@ -66,8 +66,9 @@ static func run(t: Node, k: Pack) -> void:
 	t.ticks(2)
 	t.check(k.r.is_empty() and k.step == 99, "leaving any other way ends it as well")
 	p.teleport(k.org() + Vector2i(6, 8))
+	Game.give("n13_tray")
 	k.started()
-	t.check(not k.here(), "nobody is left inside after a save")
+	t.check(not k.here() and not Game.has("n13_tray"), "nobody is left inside after a save")
 	# The wrong word, the wrong plant, and making a noise
 	k.enter(0, ["library", "glasshouse", "hallway", "boiler", "cellar"])
 	t.ticks(16)

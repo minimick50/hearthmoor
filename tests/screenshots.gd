@@ -38,6 +38,17 @@ func run() -> void:
 	if "cost" in only: await cost(); get_tree().quit(); return
 	Game.world.npcs.map(func(n): n.def = n.def)
 	say_all()
+	if "next" in only:
+		for lv: int in [1, 45, 88]:
+			for k: String in DB.SKILLS: Game.xp[k] = float(DB.xp_for(maxi(1, lv - absi(hash(k)) % 12)))
+			if lv > 1:
+				for q: String in DB.QUESTS: if Quest.weight(q) < lv * 40: Game.quests[q] = 100
+				Game.patches["herb_1"] = {"seed": "mossleaf_seed", "at": Game.clock - 9999.0, "weeds": 0, "dies_at": -1}
+				Game.slayer = {"npc": "ogre", "left": 14, "points": 0, "streak": 0}
+			Game.hud.windows.open_next()
+			await snap("next_%d" % lv, 0.6)
+		get_tree().quit()
+		return
 	# TOUR="0,4" takes every fourth named place on the map, starting with the first.
 	# DIP="0,4" does the same for every cave and upper floor.
 	if "dip" in only:

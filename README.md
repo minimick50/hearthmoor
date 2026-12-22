@@ -95,6 +95,7 @@ Every half an hour or so something enormous turns up somewhere: a goose, a crab,
 
 ## Getting better
 
+- **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
 - **Where to train.** Click any skill in the skills tab, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Agility and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The rune bench turns jewellery into charms (Runecraft).

@@ -1734,6 +1734,14 @@ func test_text() -> void:
 	for g: Dictionary in Beasts.pages().values(): win.open_beasts(g.main); await look.call("book " + g.name)
 	for s: String in DB.SHOPS: win.open_shop(s); await look.call("shop " + s)
 	win.open_knacks(); await look.call("knacks")
+	for lv: int in [1, 12, 30, 50, 75, 99]:
+		fresh(lv)
+		Packs.named("giants").call_out("gi_goose")
+		Game.slayer = {"npc": "wolf", "left": 12, "points": 0, "streak": 0}
+		win.open_next(); await look.call("what next, level %d" % lv)
+		check(Advice.list().size() >= 5 and Advice.list().all(func(q: Array) -> bool: return q[1] != "" and q[2] != "" and DB.icon(q[0]) != null), "there is always something to do at level %d: %d things" % [lv, Advice.list().size()])
+		Packs.named("giants")._end()
+	fresh(99)
 	for s: String in ["attack", "construction", "sailing"]: win.open_rankings(s); await look.call("rankings " + s)
 	win.open_music(); await look.call("music")
 	win.open_settings(); await look.call("settings")

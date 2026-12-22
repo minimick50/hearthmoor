@@ -219,6 +219,11 @@ func guide() -> void:
 	while true:
 		match await ask(["What should I do first?", "Where is everything?", "How do I fight?", "Any quests about?", "How do I get better at things?", "Goodbye."]):
 			0:
+				if Game.tasks.size() >= 6:
+					await npc("You? You've found your feet already. Let me have a think about what would suit you.")
+					leave()
+					Game.hud.windows.open_next()
+					return
 				await npc("Open the Quests tab and look at the starter tasks. There's one for every skill, and each pays 100 coins.")
 				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some shrimps and cook them!")
 			1:

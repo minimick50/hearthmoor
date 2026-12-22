@@ -74,7 +74,10 @@ func _clear() -> void:
 	Game.world.refresh_conditions()
 	if is_instance_valid(_panel): _panel.queue_free()
 	_panel = null
-	for i: String in ["n13_tray", "n13_dish", "n13_dinner", "n13_lump"]: if Game.count(i) > 0: Game.remove_item(i, Game.count(i))
+	_empty_pockets()
+
+## Her things stay in her house.
+func _empty_pockets() -> void: for i: String in ["n13_tray", "n13_dish", "n13_dinner", "n13_lump"]: if Game.count(i) > 0: Game.remove_item(i, Game.count(i))
 
 func leave(msg := "It is much later than it was. The door is not there any more.") -> void:
 	_clear()
@@ -83,6 +86,7 @@ func leave(msg := "It is much later than it was. The door is not there any more.
 func started() -> void:
 	r = {}
 	step = 99
+	_empty_pockets()
 	if here(): Game.player.teleport(home()); Game.say("You wake up on the step of a house that is not there.")
 
 ## Falling over costs points, and nothing else. After four times the others carry you out.

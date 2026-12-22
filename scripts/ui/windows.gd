@@ -489,6 +489,27 @@ func open_guide(skill: String, ways := false) -> void:
 		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
 		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
 
+# ---------------------------------------------------------------- what next
+func open_next() -> void:
+	open("next", "What next?", Vector2(560, 480), "parchment")
+	Ui.label(win, "What is waiting for you, what there is to do, and what could do with some practice.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(14, 66, 532, 400))
+	v.add_theme_constant_override("separation", 0)
+	for q: Array in Advice.list():
+		var row := Control.new()
+		row.custom_minimum_size.y = 50
+		v.add_child(row)
+		Ui.icon(row, DB.icon(q[0]), Vector2(4, 7), 34)
+		var wide := 380 if q[3].is_valid() else 462
+		var f := Ui.font
+		var cut := func(t: String, sz: int) -> String:
+			if f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x <= wide: return t
+			while t.length() > 4 and f.get_string_size(t + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > wide: t = t.left(-1)
+			return t.strip_edges() + "..."
+		Ui.label(row, cut.call(q[1], 18), Vector2(48, 5), Color("#7f0000"), 18)
+		Ui.label(row, cut.call(q[2], 16), Vector2(48, 26), Color("#3a3020"), 16)
+		if q[3].is_valid(): Ui.button(row, "Show", Rect2(438, 9, 70, 30), q[3], 17)
+
 # ---------------------------------------------------------------- the monster book
 var _book_top := 0
 func open_beasts(id := "") -> void:

@@ -284,6 +284,7 @@ func refresh_quests() -> void:
 				else: groups[2].append(q)
 			for g: Array in groups: g.sort_custom(func(a: String, b: String) -> bool: return Quest.weight(a) < Quest.weight(b))
 			head.text = "%d of %d done, %d points" % [done, DB.QUESTS.size(), Game.quest_points()]
+			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
 			if Game.slayer.left > 0: row.call("Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
 			for k in 4:
 				if groups[k].is_empty(): continue
