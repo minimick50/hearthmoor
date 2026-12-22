@@ -57,5 +57,351 @@
   "col": "#f0e4c4",
   "col2": "#8a5a2a",
   "untradeable": true
+ },
+ "silver_spoon": {
+  "name": "Marla's good spoon",
+  "examine": "It has stirred better things than you.",
+  "value": 0,
+  "model": "knife",
+  "col": "#dfe4e8",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "tiny_tongs": {
+  "name": "Garrick's small tongs",
+  "examine": "For small hot problems.",
+  "value": 0,
+  "model": "shears",
+  "col": "#6a6e74",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "hand_bell": {
+  "name": "Chapel hand bell",
+  "examine": "It still rings. Everybody looks up.",
+  "value": 0,
+  "model": "jar",
+  "col": "#d8b040",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "bravery_medal": {
+  "name": "Bravery medal",
+  "examine": "\"Sergeant Peck, for valour.\"",
+  "value": 0,
+  "model": "coins",
+  "col": "#e8c860",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "scrap_easy": {
+  "name": "Shiny scrap",
+  "examine": "A torn bit of paper that wants you to go somewhere.",
+  "value": 0,
+  "model": "letter",
+  "col": "#f4e8b0",
+  "col2": "#d8a020",
+  "untradeable": true
+ },
+ "scrap_medium": {
+  "name": "Shinier scrap",
+  "examine": "It is torn more neatly, by somebody cleverer.",
+  "value": 0,
+  "model": "letter",
+  "col": "#d8f0e8",
+  "col2": "#2f8a7a",
+  "untradeable": true
+ },
+ "casket_easy": {
+  "name": "Small casket",
+  "examine": "It rattles in a promising way.",
+  "value": 0,
+  "model": "tinderbox",
+  "col": "#a87a3a",
+  "col2": "#e8c040",
+  "untradeable": true
+ },
+ "casket_medium": {
+  "name": "Heavy casket",
+  "examine": "It does not rattle. It is too full.",
+  "value": 0,
+  "model": "tinderbox",
+  "col": "#3a6a6a",
+  "col2": "#e8c040",
+  "untradeable": true
+ },
+ "straw_boater": {
+  "name": "Fine straw hat",
+  "examine": "For standing near rivers.",
+  "value": 4000,
+  "model": "wizhat",
+  "col": "#e6d28a",
+  "col2": "#6b4a2b",
+  "wear": "strawhat",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 1,
+    "def_magic": 2
+   }
+  }
+ },
+ "paper_crown": {
+  "name": "Paper crown",
+  "examine": "King of whatever this is.",
+  "value": 6000,
+  "model": "crown",
+  "col": "#d8504a",
+  "col2": "#6b4a2b",
+  "wear": "crown",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_magic": 1
+   }
+  }
+ },
+ "chef_hat": {
+  "name": "Tall hat",
+  "examine": "It adds a foot, and some confidence.",
+  "value": 5000,
+  "model": "wizhat",
+  "col": "#f8f8f4",
+  "col2": "#6b4a2b",
+  "wear": "cook_hat",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 1
+   }
+  }
+ },
+ "green_cape": {
+  "name": "Mossy cape",
+  "examine": "It has been outdoors longer than you have.",
+  "value": 3500,
+  "model": "cape",
+  "col": "#4a7a3a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "blue_cape": {
+  "name": "Evening cape",
+  "examine": "The colour of just after supper.",
+  "value": 3500,
+  "model": "cape",
+  "col": "#2f3f8a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "yellow_boots": {
+  "name": "Yellow boots",
+  "examine": "You will be seen from space.",
+  "value": 4500,
+  "model": "boots",
+  "col": "#e8c030",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "feet",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  }
+ },
+ "heirloom_shield": {
+  "name": "Heirloom shield",
+  "examine": "Somebody's great-aunt hit somebody with this.",
+  "value": 16000,
+  "model": "shield",
+  "col": "#7a2f4a",
+  "col2": "#e8c040",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 20,
+    "def_ranged": 21,
+    "def_magic": 2
+   }
+  }
+ },
+ "runner_boots": {
+  "name": "Runner's boots",
+  "examine": "They would like to leave.",
+  "value": 24000,
+  "model": "boots",
+  "col": "#d8562a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "agility": 30
+   },
+   "bonus": {
+    "atk_melee": 1,
+    "atk_ranged": 2,
+    "def_melee": 4,
+    "def_ranged": 4
+   }
+  }
+ },
+ "cloak_of_leaves": {
+  "name": "Cloak of leaves",
+  "examine": "It rustles when you lie.",
+  "value": 22000,
+  "model": "cape",
+  "col": "#8a5a1f",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "ranged": 30
+   },
+   "bonus": {
+    "atk_ranged": 4,
+    "def_melee": 3,
+    "def_ranged": 4,
+    "def_magic": 3
+   }
+  }
+ },
+ "clever_hat": {
+  "name": "Clever hat",
+  "examine": "You feel cleverer. You are not.",
+  "value": 26000,
+  "model": "wizhat",
+  "col": "#5a2f7a",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 30
+   },
+   "bonus": {
+    "atk_magic": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "goose_costume": {
+  "name": "Goose costume",
+  "examine": "Nobody is fooled except geese.",
+  "value": 0,
+  "model": "robetop",
+  "col": "#fbfbf6",
+  "col2": "#f09a2a",
+  "trim": "#f09a2a",
+  "untradeable": true,
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_magic": 1
+   }
+  }
+ },
+ "honey": {
+  "name": "Pot of honey",
+  "examine": "The bees want it back.",
+  "value": 45,
+  "model": "pot",
+  "col": "#e8a020",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "honey_cake_mix": {
+  "name": "Honey cake mix",
+  "examine": "Sticky already.",
+  "value": 60,
+  "model": "bread",
+  "col": "#e8c070",
+  "col2": "#6b4a2b"
+ },
+ "honey_cake": {
+  "name": "Honey cake",
+  "examine": "It sticks to your teeth and your heart.",
+  "value": 110,
+  "model": "cake",
+  "col": "#d89a3a",
+  "col2": "#6b4a2b",
+  "heal": 14
+ },
+ "silver_lure": {
+  "name": "Silver lure",
+  "examine": "Shiny, still and sweet. Nobody could resist it.",
+  "value": 0,
+  "model": "fang",
+  "col": "#e4eaee",
+  "col2": "#d84a4a",
+  "untradeable": true
+ },
+ "duke": {
+  "name": "The Duke of Saltwhistle",
+  "examine": "He has a face like a tax man.",
+  "value": 0,
+  "model": "swordfish",
+  "col": "#8a9ab0",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "duke_hat": {
+  "name": "The Duke's hat",
+  "examine": "He tipped it, and it came off.",
+  "value": 0,
+  "model": "wizhat",
+  "col": "#2a2a30",
+  "col2": "#6b4a2b",
+  "wear": "strawhat",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "wedding_ring": {
+  "name": "Pike's wedding ring",
+  "examine": "Thirty-nine years at sea, and still too small.",
+  "value": 0,
+  "model": "ring",
+  "col": "#e8c860",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "paper": {
+  "name": "Paper",
+  "examine": "Imps throw it. It is rarely important.",
+  "value": 4,
+  "model": "letter",
+  "col": "#f4f0e4",
+  "col2": "#c8c0b0",
+  "stack": true
  }
 }

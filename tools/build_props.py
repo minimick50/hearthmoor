@@ -556,7 +556,17 @@ def beet_plant(m):
         m.ball((x,y,.05),.12,"#d8cdb4",(1,1,.8))
         for i in range(5): a=i*1.26+x*9; m.box((x+.09*math.cos(a),y+.09*math.sin(a),.24),(.09,.02,.30),"#4f8a3a",(math.degrees(math.sin(a))*.4,-math.degrees(math.cos(a))*.4,math.degrees(a)))
 def shut_door(m): m.box((0,.42,.08),(1.1,.5,.16),STONE); m.box((0,.46,1.0),(.86,.08,1.85),"#33334a"); [m.box((x,.44,1.05),(.12,.12,2.0),DWOOD) for x in(-.5,.5)]; m.box((0,.44,2.05),(1.14,.12,.14),DWOOD); m.ball((.28,.40,1.0),.05,"#c9a23a"); [m.box((0,.41,z),(.8,.03,.06),IRON) for z in(.5,1.5)]
-for _f in (churn,beet_plant,shut_door,lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
+def old_door(m,leaf="#3f6a5a"):
+    m.box((0,0,.06),(1.3,.7,.12),STONE); [m.box((x,0,1.15),(.18,.24,2.2),DWOOD) for x in(-.56,.56)]; m.box((0,0,2.3),(1.42,.3,.2),DWOOD)
+    m.box((0,.02,1.15),(.95,.09,2.05),leaf); [m.box((0,-.05,z),(.7,.03,.72),shade(leaf,.82)) for z in(.62,1.62)]; m.ball((.36,-.08,1.12),.055,"#d8b040"); m.ring((0,-.07,1.45),.1,.018,"#d8b040",8,4,(90,0,0))
+def rune_door(m):
+    m.box((0,0,.06),(1.3,.6,.12),STONE); [m.box((x,0,1.1),(.2,.3,2.1),STONE) for x in(-.56,.56)]; m.box((0,0,2.2),(1.4,.34,.24),STONE); m.box((0,0,1.1),(.94,.12,2.0),"#5a4a6a"); m.ball((0,-.12,1.5),.17,"#ffffff",(1,.5,1),mat="glow")
+def rune_door_open(m):
+    m.box((0,0,.06),(1.3,.6,.12),STONE); [m.box((x,0,1.1),(.2,.3,2.1),STONE) for x in(-.56,.56)]; m.box((0,0,2.2),(1.4,.34,.24),STONE); m.box((0,.06,1.1),(.94,.03,2.0),"#ffffff",mat="glow"); m.box((-.52,-.42,1.1),(.08,.84,1.95),"#5a4a6a")
+def cupboard(m): m.box((0,0,1.0),(.95,.6,1.95),DWOOD); [m.box((x,-.31,1.05),(.42,.04,1.7),WOOD) for x in(-.22,.22)]; [m.ball((x,-.35,1.05),.035,"#c9a23a") for x in(-.05,.05)]; m.box((.2,-.345,1.5),(.22,.015,.28),"#f4ecd0"); m.box((0,0,2.0),(1.05,.7,.08),DWOOD)
+def beehive(m): m.box((0,0,.16),(.7,.6,.05),DWOOD); [m.box((x,y,.08),(.07,.07,.16),DWOOD) for x in(-.28,.28) for y in(-.22,.22)]; m.lathe([(.32,.18),(.36,.34),(.35,.52),(.28,.7),(.15,.84),(.02,.9)],"#d8b060",10); [m.ring((0,0,z),r,.022,"#b88a3a",10,4) for z,r in((.3,.36),(.45,.36),(.6,.33),(.74,.24))]; m.ball((0,-.34,.3),.07,"#2a1c10")
+def small_headstone(m): m.box((0,.05,.03),(.4,.5,.06),"#5a4a38"); m.box((0,.1,.26),(.32,.1,.46),STONE); m.cyl((0,.1,.49),.16,.16,.1,STONE,9,(90,0,0))
+for _f in (old_door,rune_door,rune_door_open,cupboard,beehive,small_headstone,churn,beet_plant,shut_door,lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
 import nature, clutter; nature.install(P); clutter.install(P)
 ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
 def icons(names):

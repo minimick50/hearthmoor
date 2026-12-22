@@ -166,7 +166,12 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	Packs.killed(n)
 	if kind == "ranged": Game.event("shoot")
 	if kind == "magic": Game.event("cast")
-	for d: Array in roll_drops(n.def): Game.world.drop_item(d[0], d[1], n.center_tile())
+	for d: Array in roll_drops(n.def):
+		Game.world.drop_item(d[0], d[1], n.center_tile())
+		if d.size() > 2:
+			Game.say("Something rare: %s. Kills so far: %d." % [DB.item_name(d[0]).to_lower(), int(Game.kills[n.id])], Color("#7f0000"))
+			Game.note("rare", d[0])
+			Sfx.play("task")
 	if n.id == Game.slayer.npc and Game.slayer.left > 0:
 		Game.add_xp("slayer", float(n.def.hp))
 		Game.slayer.left -= 1
@@ -194,7 +199,7 @@ static func roll_drops(def: Dictionary) -> Array:
 	for a: Array in def.get("always", []): out.append([a[0], randi_range(a[1], a[2])])
 	_roll(def.get("drops", []), out)
 	# Rare things are rolled on their own: [item, one in this many kills].
-	for d: Array in def.get("rare", []): if randf() * float(d[1]) < 1.0: out.append([d[0], 1])
+	for d: Array in def.get("rare", []): if randf() * float(d[1]) < 1.0: out.append([d[0], 1, true])
 	return out
 
 static func _roll(list: Array, out: Array) -> void:

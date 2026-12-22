@@ -15,6 +15,8 @@ func recipes() -> void: pass
 
 ## Puts the land on the map. Take a piece with m.plot(...) and work in its own coordinates.
 func build(_m: MapData) -> void: pass
+## The same, after every pack has built its land. For things that stand in somebody else's.
+func build_late(_m: MapData) -> void: pass
 
 ## Map tiles the player can get to in a way the map does not show, such as the far end of a ferry run by a person. Used by the tests.
 func arrivals() -> Array[Vector2i]: return []

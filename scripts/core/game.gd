@@ -212,7 +212,7 @@ func give(id: String, n := 1) -> void:
 	var left := add_item(id, n)
 	if left <= 0: return
 	bank_add(id, left)
-	say("Your bag is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower()], Color("#7f0000"))
+	say("Your bag is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower().trim_prefix("the ")], Color("#7f0000"))
 
 ## True if the player has one anywhere: in the bag, worn or in the bank.
 func owns(id: String) -> bool:

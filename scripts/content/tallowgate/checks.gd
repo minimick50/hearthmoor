@@ -6,6 +6,7 @@ static func run(k: Pack, t: Node) -> void:
 	var p: Player = Game.player
 	var city := func(x: int, z: int) -> Vector2i: return k.city(x, z)
 	# The gate is shut and the tide washes people back.
+	w.refresh_conditions()
 	t.check(w.find_path(Vector2i(63, 65), city.call(39, 11)).back() == city.call(39, 11), "the causeway joins the isle to the mainland")
 	t.check(w.is_blocked(city.call(39, 14)), "the city gate is shut at first")
 	var inside: Array = w.find_path(city.call(39, 11), city.call(52, 47))

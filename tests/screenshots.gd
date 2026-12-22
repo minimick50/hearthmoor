@@ -135,6 +135,26 @@ func run() -> void:
 		go(82, 91, 0, 34, 9)
 		Packs.all[0]._knock(); Game.hud.advance(0); await snap("knock1", 0.6); Game.hud.advance(0); await snap("knock2", 1.0)
 		Game.hud.close_windows()
+	if want("vale2"):
+		var v: Pack = Packs.all[0]
+		for k in Game.xp: Game.xp[k] = float(DB.xp_for(60))
+		var find := func(id: String, key := "", val := "") -> WorldObject:
+			for o: WorldObject in main.world.objects: if o.id == id and (key == "" or o.data[key] == val): return o
+			return null
+		var d: WorldObject = find.call("old_door", "door", "vale")
+		go(d.tile.x + 1, d.tile.y + 1, 0, 30, 12); await snap("door", 1.0)
+		go(67, 64, 0, 40, 10); await snap("pip", 1.0)
+		Game.equip = {"body": {"id": "goose_costume", "qty": 1}, "head": {"id": "straw_boater", "qty": 1}, "feet": {"id": "yellow_boots", "qty": 1}}; Game.equip_changed.emit()
+		go(46, 90, 30, 24, 5); var gs: Npc = v._goose(); gs.place(Vector2i(45, 89)); gs.scripted = true; gs._facing = 0.6; await snap("goose", 1.0)
+		go(58, 76, 0, 50, 9); await snap("cupboard", 1.0)
+		Game.quests.cupboard = 1; Game.quests_changed.emit()
+		var c: WorldObject = find.call("cupboard")
+		main.world.player.teleport(Vector2i(c.data.to[0], c.data.to[1] - 4)); main.focus = main.world.player.position; main.yaw = 0; main.pitch = 50; main.zoom = 17; await snap("runeroom", 1.5)
+		Game.quests.pike = 2; go(70, 114, 160, 35, 13); v.Fishing.cast(); await snap("duke", 6.0)
+		v.Fishing.stop()
+		var b: WorldObject = find.call("weights_board"); go(b.tile.x, b.tile.y + 2, 0, 38, 11); await snap("board", 1.0)
+		for i in ["silver_spoon", "tiny_tongs", "hand_bell", "bravery_medal", "scrap_easy", "scrap_medium", "casket_easy", "casket_medium", "paper_crown", "chef_hat", "green_cape", "heirloom_shield", "runner_boots", "cloak_of_leaves", "clever_hat", "honey", "honey_cake", "silver_lure", "duke", "duke_hat", "paper"]: Game.give(i)
+		await snap("bag", 0.6)
 	if want("tallow"):
 		var pk: Pack = Packs.all.filter(func(q: Pack) -> bool: return q.id == "tallowgate")[0]
 		for k in Game.xp: Game.xp[k] = float(DB.xp_for(70))

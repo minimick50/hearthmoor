@@ -101,6 +101,13 @@ def chicken():
     for s,x in(("R",-1),("L",1)):
         M().box((0,.02,-.02),(.04,.24,.16),"#ddd3bf").obj("wing"+s,bo,(x*.17,0,.04)); M().box((0,0,-.1),(.03,.03,.2),"#e8a030").box((0,-.04,-.2),(.09,.12,.02),"#e8a030").obj("leg"+("0" if x<0 else "1"),root,(x*.07,0,.21))
     return root
+def goose():
+    root = empty("root"); F="#f6f3ea"; O="#ee8f28"
+    bo = M().ball((0,0,0),.23,F,(.88,1.4,.88),2,.02).ball((0,.24,.05),.13,"#e6e0d2",(.8,1.3,.6),1,.03).box((0,.40,.10),(.14,.16,.04),F,(-20,0,0)).ball((0,-.20,.02),.17,F,(.9,.9,1),1,.02).obj("body",root,(0,0,.42))
+    M().cyl((0,.0,.0),.075,.05,.44,F,8,(10,0,0),base=True).ball((0,-.10,.47),.085,F,(.85,1.2,.9),2).cyl((0,-.19,.455),.042,.02,.14,O,6,(96,0,0),base=True).ball((0,-.185,.485),.03,O).ball((-.06,-.135,.495),.016,"#15110f").ball((.06,-.135,.495),.016,"#15110f").box((-.06,-.135,.522),(.03,.05,.012),"#8a8474",(18,-14,0)).box((.06,-.135,.522),(.03,.05,.012),"#8a8474",(18,14,0)).obj("head",bo,(0,-.25,.08))
+    for s,x in(("R",-1),("L",1)):
+        M().ball((x*.02,.06,-.02),.17,"#e4ded0",(.22,1.45,.75),1,.02).box((x*.03,.27,-.01),(.035,.18,.09),"#c8c2b4",(-8,0,0)).obj("wing"+s,bo,(x*.18,-.02,.05)); M().box((0,0,-.12),(.035,.035,.24),O).box((0,-.06,-.235),(.14,.17,.02),O,(0,0,0)).obj("leg"+("0" if x<0 else "1"),root,(x*.09,0,.25))
+    return root
 def spider(c="#3a2f2a", c2="#6a3a2a", name="spider"):
     root = empty("root"); bo = M().ball((0,.32,.08),.36,c,(1,1.15,.85),1,.05).ball((0,-.08,0),.22,c2,(1,1,.8),1).box((0,.4,.38),(.12,.3,.04),"#c03a2a").obj("body",root,(0,0,.4))
     h = M().ball((0,-.05,0),.14,c2); [h.box((x*.05+.0,-.17,.05+.05*k),(.04,.04,.04),"#e03020") for x in(-1,1) for k in(0,1)]; [h.cyl((x*.06,-.17,-.09),.03,0,.14,"#e8e0c8",4,(180,0,0),base=True) for x in(-1,1)]; h.obj("head",bo,(0,-.26,0))
@@ -179,7 +186,7 @@ def rocks():
 
 if __name__ == "__main__":
     import re
-    all_ = dict(human=human, skeleton=lambda: human(True), cow=cow, sheep=sheep, sheep_shorn=lambda: sheep(True), rat=rat, wolf=wolf, drake=drake, chicken=chicken, spider=spider, crawler=crawler, golem=golem, shade=shade_ghost, bird=bird, heron=heron, butterfly=butterfly, critter=critter, lynx=lynx, hopper=hopper, newt=newt, crab=crab, rocks=rocks)
+    all_ = dict(human=human, skeleton=lambda: human(True), cow=cow, sheep=sheep, sheep_shorn=lambda: sheep(True), rat=rat, wolf=wolf, drake=drake, chicken=chicken, goose=goose, spider=spider, crawler=crawler, golem=golem, shade=shade_ghost, bird=bird, heron=heron, butterfly=butterfly, critter=critter, lynx=lynx, hopper=hopper, newt=newt, crab=crab, rocks=rocks)
     if len(sys.argv)>1: all_ = {k: all_[k] for k in sys.argv[1].split(",")}
     for n,f in all_.items():
         reset(); r = f(); export([r], f"{OUT}/char_{n}.glb"); bpy.ops.wm.save_as_mainfile(filepath=f"{ROOT}/assets_src/char_{n}.blend")

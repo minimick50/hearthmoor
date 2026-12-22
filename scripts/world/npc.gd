@@ -42,7 +42,7 @@ func setup(npc_id: String, t: Vector2i, wander_r: int) -> void:
 	hiding = def.has("disguise")
 	shift = Game.world.map.below(t) - t
 	realm = Game.world._realm(t)
-	pick_height = {"chicken": 0.7, "rat": 0.6, "sheep": 1.0, "cow": 1.4, "spider": 0.9, "crawler": 0.7, "wolf": 1.0, "drake": 2.2, "bird": 0.7, "heron": 1.4, "butterfly": 1.4, "critter": 0.6, "lynx": 1.0, "hopper": 0.8, "newt": 0.4, "crab": 0.75}.get(def.model, 1.85) * float(def.get("scale", 1.0))
+	pick_height = {"chicken": 0.7, "goose": 1.1, "rat": 0.6, "sheep": 1.0, "cow": 1.4, "spider": 0.9, "crawler": 0.7, "wolf": 1.0, "drake": 2.2, "bird": 0.7, "heron": 1.4, "butterfly": 1.4, "critter": 0.6, "lynx": 1.0, "hopper": 0.8, "newt": 0.4, "crab": 0.75}.get(def.model, 1.85) * float(def.get("scale", 1.0))
 	place(t)
 	_facing = randf() * TAU
 	if wander == 0: _facing = {"banker": PI / 2, "trader": PI / 2, "clerk": 0.0}.get(id, 0.0)

@@ -228,6 +228,7 @@ func build() -> void:
 	_dungeon()
 	Packs.load_all()
 	for p in Packs.all: p.build(self)
+	for p in Packs.all: p.build_late(self)
 	_heights()
 	_finish()
 
