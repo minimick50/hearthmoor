@@ -274,7 +274,7 @@ func test_skills() -> void:
 		Game.add_item(d.tool)
 		if d.bait != "": Game.add_item(d.bait, 100)
 		var ob: WorldObject = null
-		for q in w.objects: if q.id.begins_with("fish_") and f in q.def.options: ob = q; break
+		for q in w.objects: if f in q.def.options: ob = q; break
 		check(ob != null, "there is somewhere to use " + f)
 		gather(ob, f, d["catch"][0][0], "fishing")
 	# Level and tool checks.

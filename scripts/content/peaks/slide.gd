@@ -235,7 +235,7 @@ func finish() -> void:
 	var t := score()
 	var m := medal(t)
 	if is_inside_tree(): queue_free()
-	else: free.call_deferred()
+	else: call_deferred("free")
 	pay(t, m)
 	cb.call(t, m)
 
