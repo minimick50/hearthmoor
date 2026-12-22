@@ -1,0 +1,499 @@
+{
+ "dl_snuffer": {
+  "name": "The Snuffer",
+  "examine": "It has put out bigger things than you.",
+  "value": 900,
+  "model": "maul",
+  "col": "#c8a040",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 10
+   },
+   "bonus": {
+    "atk_melee": 19,
+    "str": 18
+   }
+  },
+  "speed": 4
+ },
+ "dl_manhole": {
+  "name": "Manhole cover",
+  "examine": "PROPERTY OF THE SNIBTOWN WATER BORED.",
+  "value": 1600,
+  "model": "round",
+  "col": "#5a5f66",
+  "col2": "#3a3f44",
+  "untradeable": true,
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 15
+   },
+   "bonus": {
+    "def_melee": 23,
+    "def_ranged": 23,
+    "def_magic": 3
+   }
+  }
+ },
+ "dl_signet": {
+  "name": "The Regent's signet",
+  "examine": "It smells of honey, and of somebody else's job.",
+  "value": 3000,
+  "model": "ring",
+  "col": "#e8b030",
+  "col2": "#6a3a14",
+  "untradeable": true,
+  "equip": {
+   "slot": "ring",
+   "req": {
+    "hitpoints": 18
+   },
+   "bonus": {
+    "str": 2,
+    "rstr": 1,
+    "prayer": 2,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "dl_brothers_cloak": {
+  "name": "The brothers' cloak",
+  "examine": "It is one third red, one third green and one third blue. They would not budge.",
+  "value": 5000,
+  "model": "cape",
+  "col": "#6a2a2a",
+  "col2": "#2f5a3a",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "defence": 22
+   },
+   "bonus": {
+    "def_melee": 6,
+    "def_ranged": 6,
+    "def_magic": 6,
+    "atk_melee": 2,
+    "atk_ranged": 2,
+    "atk_magic": 2,
+    "str": 1
+   }
+  }
+ },
+ "dl_penny": {
+  "name": "The bad penny",
+  "examine": "It always turns up.",
+  "value": 8000,
+  "model": "amulet",
+  "col": "#c08a40",
+  "col2": "#e8c860",
+  "untradeable": true,
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "thieving": 15
+   },
+   "bonus": {
+    "atk_melee": 6,
+    "atk_ranged": 6,
+    "atk_magic": 4,
+    "str": 9,
+    "rstr": 2,
+    "def_melee": 2,
+    "def_ranged": 2,
+    "def_magic": 2
+   }
+  }
+ },
+ "dl_choir_hood": {
+  "name": "Dame Oriole's hood",
+  "examine": "If you hold it to your ear you can hear the second verse.",
+  "value": 11000,
+  "model": "coif",
+  "col": "#2a5a5a",
+  "col2": "#e8d070",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "magic": 32
+   },
+   "bonus": {
+    "atk_magic": 8,
+    "def_magic": 9,
+    "prayer": 4,
+    "def_melee": 6,
+    "def_ranged": 6
+   }
+  }
+ },
+ "dl_gauntlets": {
+  "name": "The Foreman's gauntlets",
+  "examine": "They are still pointing at something that you should be doing.",
+  "value": 15000,
+  "model": "gloves",
+  "col": "#8a8078",
+  "col2": "#e8a030",
+  "untradeable": true,
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "attack": 35,
+    "defence": 35
+   },
+   "bonus": {
+    "atk_melee": 6,
+    "atk_ranged": 6,
+    "atk_magic": 3,
+    "str": 6,
+    "def_melee": 8,
+    "def_ranged": 8,
+    "def_magic": 4
+   }
+  }
+ },
+ "dl_back_brush": {
+  "name": "Mr. Suds's back brush",
+  "examine": "Long enough for anybody's back, whether or not they agreed.",
+  "value": 22000,
+  "model": "greatsword",
+  "col": "#c8925a",
+  "col2": "#f0ece0",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 40,
+    "strength": 40
+   },
+   "bonus": {
+    "atk_melee": 72,
+    "str": 79
+   }
+  },
+  "speed": 7,
+  "two_handed": true,
+  "special": "reap"
+ },
+ "dl_prism": {
+  "name": "Prism staff",
+  "examine": "It gives out seven colours, and one of them is new.",
+  "value": 30000,
+  "model": "staff",
+  "col": "#dfe8f0",
+  "col2": "#c890ff",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "magic": 45
+   },
+   "bonus": {
+    "atk_magic": 25,
+    "mdmg": 3,
+    "atk_melee": 6,
+    "str": 6
+   }
+  },
+  "speed": 5,
+  "magic_staff": true
+ },
+ "dl_refusal": {
+  "name": "The Final Refusal",
+  "examine": "A stone tablet that says NO in eleven languages.",
+  "value": 36000,
+  "model": "shield",
+  "col": "#c8b080",
+  "col2": "#2f6a6a",
+  "untradeable": true,
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 48
+   },
+   "bonus": {
+    "def_melee": 54,
+    "def_ranged": 55,
+    "def_magic": 18,
+    "prayer": 2
+   }
+  }
+ },
+ "dl_stamen": {
+  "name": "Stamen bow",
+  "examine": "Do not sniff it.",
+  "value": 45000,
+  "model": "shortbow",
+  "col": "#7a9a48",
+  "col2": "#e8b0d0",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 52
+   },
+   "bonus": {
+    "atk_ranged": 84,
+    "rstr": 8
+   }
+  },
+  "speed": 4,
+  "range": 8,
+  "two_handed": true
+ },
+ "dl_woollies": {
+  "name": "Auntie's woollies",
+  "examine": "They itch. They have stopped three axes.",
+  "value": 52000,
+  "model": "platelegs",
+  "col": "#d8e4ec",
+  "col2": "#7a9ac0",
+  "untradeable": true,
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 55
+   },
+   "bonus": {
+    "def_melee": 59,
+    "def_ranged": 59,
+    "def_magic": 24
+   }
+  }
+ },
+ "dl_slag_boots": {
+  "name": "Slag boots",
+  "examine": "Do not stand on a rug.",
+  "value": 60000,
+  "model": "boots",
+  "col": "#3a2a26",
+  "col2": "#ff7020",
+  "untradeable": true,
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 58
+   },
+   "bonus": {
+    "def_melee": 16,
+    "def_ranged": 16,
+    "def_magic": 2,
+    "str": 4,
+    "atk_melee": 2
+   }
+  }
+ },
+ "dl_pendulum": {
+  "name": "The Pendulum",
+  "examine": "It swings, and you get older.",
+  "value": 80000,
+  "model": "longhand",
+  "col": "#e0b840",
+  "col2": "#5a3420",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 62,
+    "strength": 62
+   },
+   "bonus": {
+    "atk_melee": 90,
+    "str": 110
+   }
+  },
+  "speed": 6,
+  "two_handed": true,
+  "special": "toll"
+ },
+ "dl_sky": {
+  "name": "A piece of sky",
+  "examine": "It is night in there.",
+  "value": 100000,
+  "model": "amulet",
+  "col": "#2a2a6a",
+  "col2": "#fff0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "neck",
+   "req": {
+    "hitpoints": 66
+   },
+   "bonus": {
+    "atk_melee": 15,
+    "atk_ranged": 15,
+    "atk_magic": 15,
+    "str": 10,
+    "rstr": 4,
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "prayer": 2
+   }
+  }
+ },
+ "dl_purser_coat": {
+  "name": "The Purser's plate",
+  "examine": "Under the braid there are two hundred brass buttons and one hole.",
+  "value": 120000,
+  "model": "platebody",
+  "col": "#24344a",
+  "col2": "#e0b840",
+  "untradeable": true,
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 70
+   },
+   "bonus": {
+    "def_melee": 102,
+    "def_ranged": 102,
+    "def_magic": 12,
+    "atk_ranged": -6,
+    "atk_magic": -20,
+    "str": 2
+   }
+  }
+ },
+ "dl_gavel": {
+  "name": "The Gavel",
+  "examine": "Order. Order. ORDER.",
+  "value": 150000,
+  "model": "maul",
+  "col": "#5a2a1a",
+  "col2": "#e0b840",
+  "untradeable": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 74,
+    "strength": 74
+   },
+   "bonus": {
+    "atk_melee": 98,
+    "str": 108
+   }
+  },
+  "speed": 5,
+  "special": "order"
+ },
+ "dl_hearth_cape": {
+  "name": "Hearth cape",
+  "examine": "It is always just come in from the cold, and just sat down.",
+  "value": 200000,
+  "model": "cape",
+  "col": "#c8482a",
+  "col2": "#ffc860",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "hitpoints": 75
+   },
+   "bonus": {
+    "def_melee": 13,
+    "def_ranged": 13,
+    "def_magic": 13,
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 4,
+    "str": 5,
+    "rstr": 3,
+    "prayer": 4
+   }
+  }
+ },
+ "dl_lamp": {
+  "name": "Delver's lamp",
+  "examine": "Orla's second best one.",
+  "value": 9000,
+  "model": "lantern",
+  "col": "#e0b040",
+  "col2": "#6b4a2b",
+  "untradeable": true,
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 20
+   },
+   "bonus": {
+    "def_melee": 12,
+    "def_ranged": 12,
+    "def_magic": 12,
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 6,
+    "prayer": 3
+   }
+  }
+ },
+ "dl_hat": {
+  "name": "Delver's hat",
+  "examine": "It has a candle on it, and a singed bit above the candle.",
+  "value": 9000,
+  "model": "helm",
+  "col": "#c8a030",
+  "col2": "#fff0b0",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 17,
+    "def_ranged": 17,
+    "def_magic": 10,
+    "prayer": 2
+   }
+  }
+ },
+ "dl_coat": {
+  "name": "Delver's coat",
+  "examine": "It has more pockets than you have things.",
+  "value": 15000,
+  "model": "leatherbody",
+  "col": "#6a4a2a",
+  "col2": "#c8a030",
+  "untradeable": true,
+  "equip": {
+   "slot": "body",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 50,
+    "def_ranged": 50,
+    "def_magic": 24,
+    "prayer": 2
+   }
+  }
+ },
+ "dl_trews": {
+  "name": "Delver's trousers",
+  "examine": "The knees have been replaced so often that they are mostly knees.",
+  "value": 12000,
+  "model": "chaps",
+  "col": "#4a4438",
+  "col2": "#c8a030",
+  "untradeable": true,
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "defence": 30
+   },
+   "bonus": {
+    "def_melee": 30,
+    "def_ranged": 30,
+    "def_magic": 16,
+    "prayer": 1
+   }
+  }
+ }
+}

@@ -79,11 +79,9 @@ func _index(n: Node) -> void:
 			for i in n.mesh.get_surface_count():
 				var m: Material = n.mesh.surface_get_material(i)
 				var mn := m.resource_name if m else "vc"
-				if mn == "vc": n.set_surface_override_material(i, Models.base_material())
-				else:
-					if not surfaces.has(mn): surfaces[mn] = []
-					surfaces[mn].append([n, i])
-					n.set_surface_override_material(i, Models.tinted(Color("#888888")))
+				if not surfaces.has(mn): surfaces[mn] = []
+				surfaces[mn].append([n, i])
+				n.set_surface_override_material(i, Models.base_material() if mn == "vc" else Models.tinted(Color("#888888")))
 	for c in n.get_children(): _index(c)
 
 func tint(mat: String, col: Color) -> void:

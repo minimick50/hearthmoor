@@ -908,5 +908,7 @@ func glide(p: Mover, to: Vector2i, ticks: int, anim: String) -> void:
 	var lift := 1.9 if anim == "climb" else (0.5 if anim == "jump" else 0.0)
 	var tw := p.create_tween()
 	tw.tween_method(func(k: float) -> void:
+		# Somebody who has been taken elsewhere in the meantime stays there.
+		if p.tile != to: return
 		p.face(p.position + (end - from))
 		p.position = from.lerp(end, k) + Vector3(0, sin(k * PI) * lift, 0), 0.0, 1.0, ticks * DB.TICK)

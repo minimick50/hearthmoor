@@ -256,6 +256,7 @@ var SPECIALS := {
 	"reap": {"name": "Reap", "cost": 60, "acc": 1.1, "dmg": 1.1, "round": 1, "text": "One swing at everything next to you."},
 	"drop_anchor": {"name": "Drop anchor", "cost": 55, "acc": 1.2, "dmg": 1.2, "stun": 4, "text": "Lands hard, and nobody goes anywhere for a moment."},
 	"boil": {"name": "Boil Over", "cost": 60, "acc": 1.1, "dmg": 1.15, "round": 1, "text": "Hits everything next to you, and warms up the rest."},
+	"order": {"name": "Order!", "cost": 50, "acc": 1.3, "dmg": 1.25, "stun": 2, "text": "Hits harder, and nobody speaks for a moment."},
 	"sunburst": {"name": "Sunburst", "cost": 60, "dmg": 1.35, "acc": 1.1, "text": "A third more damage, and no apology."}}
 ## Area tasks. See Goals for the shape of a row.
 var DIARIES := {}

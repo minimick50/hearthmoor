@@ -75,7 +75,11 @@ static func run(k: Pack, t: Node) -> void:
 		k.item_act("casket_" + tier, 0, "Open")
 		t.check(not Game.has("casket_" + tier) and Game.free_slots() < 28, "the casket has something in it")
 		for f: Array in Hunts.PLAIN[tier]: t.check(DB.items.has(f[0]), "casket item exists: " + f[0])
-	# The Goose Problem
+	# The Goose Problem. Whoever was guarding the last casket stays behind.
+	for n in Game.world.npcs: n.target = null
+	Game.world.timers.clear()
+	Game.player.dying = false
+	Game.player.teleport(Vector2i(63, 65))
 	Game.inv.fill(null)
 	Game.hp = 10
 	await t.talk("gardener", {"all right on the farm": 1, "deal with a goose": 1})

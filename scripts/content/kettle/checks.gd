@@ -328,6 +328,8 @@ static func _works(k: Pack, t: Node) -> void:
 	p.teleport(k.at(74, 71))
 	for i in Map.STEPS.size() - 1:
 		var o := _obj("geyser_step", "step", i)
+		# Go just after it has blown, not just before it blows again.
+		while not k.erupting(i): t.ticks(1); ticks[0] += 1
 		while k.erupting(i): t.ticks(1); ticks[0] += 1
 		p.interact(o, "Hop-over")
 		t.check(t.until(func() -> bool: ticks[0] += 1; return p.busy == 0 and p.tile == Vector2i(o.data.to[0], o.data.to[1]), 12), "jump %d lands" % (i + 1))
