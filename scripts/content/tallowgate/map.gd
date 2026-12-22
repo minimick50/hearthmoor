@@ -93,9 +93,8 @@ static func _city(m: MapData) -> void:
 	p.put("candle_stand", 80.5, 19.5, 0, 1, 0, true)
 	for a: Array in [["tapestry", 82.5, 18.3, 0], ["painting", 85.5, 18.3, 0], ["tapestry", 88.0, 18.3, 0], ["weapon_rack", 91.3, 25.5, 90], ["f_globe_1", 84.5, 23.5, 0], ["rug", 81.5, 24.5, 90]]: p.put(a[0], a[1], a[2], a[3])
 	for a: Array in [["f_trophy_2", 90.5, 28.6, 180], ["millstone", 81.5, 21.5, 20], ["tombstone", 88.5, 26.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
-	top.put("throne", 3.5, 2.5, 180, 1, 0, true)
-	top.put("bookshelf", 7.5, 0.7, 180, 1, 0, true)
-	top.put("candle_stand", 6.5, 6.5, 0, 1, 0, true)
+	top.put("bookshelf", 4.5, 0.7, 180, 1, 0, true)
+	preload("heist.gd").build(p, top, m)
 	# The Moot, where the city is run
 	var moot := p.building(34, 56, 14, 11, [[41, 56, MapData.N]], "stonewall", T.DARKWOOD, "#4a3a5a")
 	moot.roof["look"] = {"tint": "#54465f", "sign": "rat_letter", "roof": "slate", "trim": "#6a2a4a"}

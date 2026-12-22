@@ -197,12 +197,105 @@ static func run(k: Pack, t: Node) -> void:
 	k.item_act("bank_scroll", 0, "Read")
 	t.check(not Game.has("bank_scroll") and Game.hud.windows.win_name == "bank", "a bank scroll opens the bank")
 	Game.hud.close_windows()
+	# The endless Pit
+	t.fresh(99)
+	Game.flags["pit_rank"] = 10
+	Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}, "body": {"id": "sunsteel_platebody", "qty": 1}}
+	k.wave(1)
+	t.until(func() -> bool:
+		Game.hp = 99
+		if k.fighting() and p.target == null and is_instance_valid(k._fight.who) and not k._fight.who.dead: p.interact(k._fight.who, "Attack")
+		return k.flag("pit_waves") >= 3, 700)
+	t.check(k.flag("pit_waves") >= 3 and Game.count("pit_mark") >= 4, "waves follow one another, reached %d" % k.flag("pit_waves"))
+	p.teleport(city.call(70, 65))
+	t.ticks(2)
+	t.check(not k.fighting(), "walking out ends the waves")
+	Game.equip.clear()
+	# One Careful Owner
+	Game.quests["night"] = 100
+	await t.talk("harriet", {"arrive": 1})
+	t.check(Quest.at("heist", 1), "Harriet has a plan")
+	await t.talk("bartram", {})
+	await t.talk("osgood", {})
+	t.check(Quest.at("heist", 2), "both guards count")
+	Game.inv.fill(null)
+	Game.give("honey"); Game.give("thread")
+	Actions.produce(DB.recipes_for_items("honey", "thread")[0], 1)
+	t.ticks(6)
+	t.check(Game.has("wax_candle") and Game.has("pot"), "dip a better candle")
+	await t.talk("harriet", {"tonight": 1})
+	var H: GDScript = preload("heist.gd")
+	var box: Rect2i = H.floor_box()
+	t.check(Quest.at("heist", 3) and box.size == Vector2i(14, 12), "night falls on the museum")
+	for lap: Array in H.ROUNDS:
+		for i in lap.size():
+			var a := Vector2i(lap[i][0], lap[i][1])
+			var b := Vector2i(lap[(i + 1) % lap.size()][0], lap[(i + 1) % lap.size()][1])
+			t.check(a.x == b.x or a.y == b.y, "guards walk in straight lines")
+			while a != b: t.check(not w.is_blocked(box.position + a), "nothing in the guards' way at %s" % a); a += (b - a).sign()
+	p.teleport(box.position + Vector2i(6, 3))
+	t.ticks(12)
+	t.check(p.tile == Vector2i(114, 181), "standing in front of a guard gets you shown out")
+	# Somebody who looks where the guards look can get to the case: search every step in time.
+	var stairs: WorldObject = null
+	for o in w.objects: if o.id == "stairs_down" and box.has_point(o.tile): stairs = o
+	p.teleport(box.position + Vector2i(12, 3))
+	Game.hud.auto_choose = 0
+	var route := _sneak(H, w, box, box.position + Vector2i(12, 3))
+	t.check(not route.is_empty(), "there is a way past the guards, %d ticks long" % route.size())
+	k.act(w.objects.filter(func(o: WorldObject) -> bool: return o.id == "candle_case")[0], "Open")
+	t.check(Quest.at("heist", 4) and Game.has("first_candle") and not Game.has("wax_candle"), "the candles are swapped")
+	await t.talk("harriet", {})
+	await t.talk("thackle", {"won't tell": 1})
+	t.check(Quest.done("heist") and k.flag("thackle_kept") == 1, "One Careful Owner is finished")
+	Game.hud.auto_choose = -1
+	var safe: WorldObject = t.obj("wall_safe")
+	Game.xp.thieving = float(DB.xp_for(99))
+	Game.hp = 99
+	for i in 12:
+		if safe.depleted: break
+		p.busy = 0
+		k.act(safe, "Crack")
+		t.ticks(6)
+	t.check(safe.depleted, "a wall safe opens")
+	for id: String in DB.items: if Game.found.size() < 20 and DB.is_collected(id): Game.found[id] = true
+	k.act(t.obj("museum_case"), "Donations")
+	t.check(k.flag("museum_paid") == 1, "the museum pays for the first fifteen")
 	# Weakness
 	var golem: Npc = t.npc("tallow_golem")
 	t.check(Combat.weak_to(golem, "fire_strike") and not Combat.weak_to(golem, "water_strike"), "tallow melts")
 	t.check(Combat.npc_def_roll(golem, "ranged") > Combat.npc_def_roll(golem, "melee"), "arrows sink into tallow")
 	# A save in the middle of all this comes back.
+	Game.quests["low_road"] = 100
+	Game.flags["candle_gate"] = true
 	Game.flags["job"] = {"row": 1, "n": 9, "left": 4, "big": false}
 	var copy: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
 	Game.from_dict(copy)
 	t.check(Quest.done("low_road") and Game.flags.candle_gate and int(J.now().left) == 4, "progress is saved")
+
+## Tries every way through the museum, tick by tick, with the guards on their rounds. Returns the tiles of the quickest one.
+static func _sneak(H: GDScript, w: World, box: Rect2i, from: Vector2i) -> Array:
+	var where := func(g: int, tick: int) -> Array:
+		var r: Array = H.ROUNDS[g]
+		var tiles: Array = []
+		for i in r.size():
+			var a := Vector2i(r[i][0], r[i][1])
+			var b := Vector2i(r[(i + 1) % r.size()][0], r[(i + 1) % r.size()][1])
+			while a != b: tiles.append([box.position + a, (b - a).sign()]); a += (b - a).sign()
+		return tiles[(tick / 2) % tiles.size()]
+	var open: Array = [[from, 0, []]]
+	var seen := {}
+	while not open.is_empty():
+		var s: Array = open.pop_front()
+		if s[0].distance_to(box.position + Vector2i(1, 8)) <= 1.5: return s[2] + [s[0]]
+		if int(s[1]) > 240: continue
+		for d: Vector2i in Paths.STEPS + [Vector2i.ZERO]:
+			var at: Vector2i = s[0] + d
+			var k := int(s[1]) + 1
+			if (d != Vector2i.ZERO and not w.can_step(s[0], d)) or not box.has_point(at) or seen.has([at, k]): continue
+			var bad := false
+			for g in 2: var q: Array = where.call(g, k); bad = bad or H.sees(q[0], q[1], at) or q[0] == at
+			if bad: continue
+			seen[[at, k]] = true
+			open.append([at, k, s[2] + [s[0]]])
+	return []

@@ -5,6 +5,7 @@ extends Node3D
 
 ## Light, sky and mist for each kind of place: sky top, mist, where the mist starts and ends, shade, strength of shade, sun, strength of sun.
 static var CLIMATES := {
+	"night": ["#0d1226", "#141a30", 14.0, 40.0, "#5a6aa8", 0.60, "#8ea4e0", 0.30],
 	"mild": ["#5f93bf", "#b7cbd2", 36.0, 62.0, "#bccadb", 0.66, "#fff0d2", 0.92], "wood": ["#6f9aa8", "#a9c0ac", 28.0, 58.0, "#b6c8ba", 0.66, "#fff0c4", 0.84], "ash": ["#77767c", "#a8a099", 20.0, 48.0, "#bdb6b4", 0.62, "#f4e2cc", 0.70],
 	"snow": ["#8fb0cc", "#dbe6ec", 22.0, 52.0, "#c6d6ea", 0.74, "#fff6ea", 0.80], "cinder": ["#5a3a34", "#a5745a", 20.0, 48.0, "#c4a498", 0.60, "#ffd2a4", 0.80], "sea": ["#4f8abc", "#b4ccd6", 34.0, 62.0, "#bccadb", 0.70, "#fff2d8", 0.92],
 	"cave": ["#060507", "#060507", 12.0, 32.0, "#8f8ab0", 0.62, "#b8b0d8", 0.34], "fen": ["#6f7f78", "#93a08c", 22.0, 56.0, "#a8b4a4", 0.66, "#e8ecc8", 0.62], "desert": ["#6fa4c8", "#e2d0a4", 30.0, 62.0, "#d8ccb8", 0.66, "#fff0c8", 1.0], "dusk": ["#3a3a5c", "#8a6a78", 18.0, 46.0, "#9a90b4", 0.62, "#ffb890", 0.66], "steam": ["#6f8a9a", "#c4ccc8", 22.0, 50.0, "#bcc4cc", 0.68, "#fff0d8", 0.80]}
@@ -31,6 +32,8 @@ var surface := Node3D.new()
 var depths := Node3D.new()
 var area: Dictionary = {}
 var climate := ""
+## A climate that a quest puts in place of the usual one, for as long as it is set.
+var mood := ""
 
 var _live: Dictionary = {}
 var _wanted: Array[int] = []
@@ -767,7 +770,7 @@ func region_check(at_once := false) -> void:
 			area = small
 			if not small.is_empty(): Packs.entered(small.name); Game.note("visit", small.name)
 	if Game.aboard: track = "sea"; look = "sea"
-	set_climate(look, at_once)
+	set_climate(look if mood == "" else mood, at_once)
 	Sfx.music(track)
 
 ## True if the player is in a place with this name, or close to a map label with it.

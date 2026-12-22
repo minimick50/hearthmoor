@@ -6,6 +6,7 @@ const Map := preload("map.gd")
 const Rows := preload("rows.gd")
 const Jobs := preload("jobs.gd")
 const Kitchen := preload("kitchen.gd")
+const Heist := preload("heist.gd")
 
 func _init() -> void: id = "tallowgate"
 
@@ -14,6 +15,7 @@ func tables() -> Dictionary: return Rows.tables(self)
 func recipes() -> void:
 	DB.recipe("cooking", 1, 6.0, {"fat": 1}, "tallow", 1, "cook", [], {"verb": "melt", "sfx": "cook"})
 	DB.recipe("crafting", 5, 14.0, {"tallow": 1, "thread": 1}, "candle", 2, "", [], {"verb": "dip", "event": "craft"})
+	DB.recipe("crafting", 20, 40.0, {"honey": 1, "thread": 1}, "wax_candle", 1, "", [], {"verb": "dip", "event": "craft", "returns": ["pot"]})
 	DB.NPCS.cow.always.append(["fat", 1, 1])
 	DB.NPCS.fisher.options = ["Talk-to", "Trade"]
 
@@ -21,7 +23,7 @@ func build(m: MapData) -> void: Map.build(m)
 
 func arrivals() -> Array[Vector2i]: return [city(52, 47)]
 
-func gifts() -> Array: return ["mitts_1", "mitts_2", "mitts_3", "mitts_4", "mitts_5", "pit_mark", "pit_wraps", "pit_boots", "pit_cape", "notched_stick", "rat_letter", "rat_treaty", "wax_seal", "bank_scroll", "advice_1", "advice_2", "tiny_crown"]
+func gifts() -> Array: return ["mitts_1", "mitts_2", "mitts_3", "mitts_4", "mitts_5", "pit_mark", "pit_wraps", "pit_boots", "pit_cape", "notched_stick", "rat_letter", "rat_treaty", "wax_seal", "bank_scroll", "advice_1", "advice_2", "tiny_crown", "first_candle", "honey"]
 
 static func city(x: int, z: int) -> Vector2i: return Map.CITY_AT + Vector2i(x, z)
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
@@ -101,12 +103,14 @@ func started() -> void:
 	_row.clear()
 	_lit.clear()
 	_safe = Vector2i.ZERO
+	Heist.reset()
 	_peace()
 	Game.world.refresh_conditions()
 
 func tick() -> void:
 	_tide()
 	_ring_check()
+	Heist.tick()
 
 func noted(kind: String, what: String, n: int) -> void: Jobs.noted(kind, what, n)
 
@@ -117,6 +121,7 @@ func _peace() -> void:
 
 # ---------------------------------------------------------------- things to click
 func act(o: WorldObject, opt: String) -> bool:
+	if Heist.act(o, opt): return true
 	match o.id:
 		"tide_bell":
 			Sfx.play("bell")
@@ -266,14 +271,36 @@ func next_bout() -> void:
 	var best := flag("pit_rank")
 	if Quest.stage("low_road") < 100: return
 	var names: Array = []
+	if best >= Rows.FIGHTERS.size(): names.append("Everybody, one after another (best: wave %d)" % flag("pit_waves"))
 	for i in mini(best + 1, Rows.FIGHTERS.size()): names.append("%s (level %d)" % [Rows.FIGHTERS[i][0], Rows.FIGHTERS[i][1]])
+	var waves := best >= Rows.FIGHTERS.size()
 	names.reverse()
-	Game.hud.pick("Who do you want to fight?", names, func(k: int) -> void: bout(names.size() - k))
+	Game.hud.pick("Who do you want to fight?", names, func(k: int) -> void:
+		var i := names.size() - 1 - k
+		if waves and i == 0: wave(1)
+		else: bout(i + (0 if waves else 1)))
 
 func bout(rank: int) -> void:
 	if fighting(): return
 	_begin("pit_%d" % rank, rank, city(84, 65), city(78, 65), Rect2i(Map.CITY_AT + Map.RING.position, Map.RING.size))
 	Game.say("%s steps on to the sand. If you fall here, you only lose the bout." % Rows.FIGHTERS[rank - 1][0], Color("#7f0000"))
+
+## After the champion: one fighter after another, each a little tougher, until you fall or walk out.
+func wave(n: int) -> void:
+	var rank := mini(Rows.FIGHTERS.size(), 1 + (n - 1) * 2 / 3)
+	if n == 1: _begin("pit_%d" % rank, rank, city(84, 65), city(78, 65), Rect2i(Map.CITY_AT + Map.RING.position, Map.RING.size))
+	else:
+		var f := Game.world._add_npc("pit_%d" % rank, city(84, 65) if Game.player.tile.x < city(82, 65).x else city(77, 65), 0)
+		f.temp = true
+		_fight["who"] = f
+		_fight["rank"] = rank
+		Game.world._wake()
+		f.target = Game.player
+	_fight["wave"] = n
+	var who: Npc = _fight.who
+	who.max_hp = int(who.max_hp * (0.6 + n * 0.03))
+	who.hp = who.max_hp
+	Game.say("Wave %d: %s." % [n, Rows.FIGHTERS[rank - 1][0]], Color("#7f0000"))
 
 func _duel() -> void:
 	if fighting(): return
@@ -304,6 +331,13 @@ func killed(n: Npc) -> void:
 	if not fighting() or n != _fight.who: return
 	var rank: int = _fight.rank
 	Hazard.clear()
+	if _fight.has("wave"):
+		var w: int = _fight.wave
+		Game.flags["pit_waves"] = maxi(flag("pit_waves"), w)
+		Game.note("kill", "pit_wave_%d" % w)
+		Game.give("pit_mark", (1 + w / 3) * (2 if Goals.claimed("tallowgate", "hard") else 1))
+		wave(w + 1)
+		return
 	_end()
 	if rank == 0:
 		if Quest.at("rats", 2): Game.flags["rats_treaty"] = 0; Game.remove_item("rat_letter"); Game.give("tiny_crown"); Quest.to("rats", 3); Game.say("You take the very small crown.")
@@ -374,6 +408,7 @@ func _drawers() -> void:
 
 # ---------------------------------------------------------------- conversations
 func talk(t: Talk, who: String, _opt: String) -> bool:
+	if await Heist.talk(t, who): return true
 	match who:
 		"guide": return await _tobin(t)
 		"fisher": await _pike(t)
@@ -641,3 +676,15 @@ func _holt(t: Talk) -> void:
 
 # ---------------------------------------------------------------- checks
 func test(t: Node) -> void: await preload("checks.gd").run(self, t)
+
+func shots(t: Node) -> void:
+	Game.quests["night"] = 100
+	Game.quests["heist"] = 3
+	Game.world.refresh_conditions()
+	var box: Rect2i = Heist.floor_box()
+	t.go(box.position.x + 9, box.position.y + 6, 0, 55, 14)
+	await t.snap("h_museum", 3.0)
+	for n: Npc in Game.world.npcs: if n.id == "harriet": t.go(n.tile.x + 1, n.tile.y, 0, 45, 9); break
+	await t.snap("h_harriet", 1.5)
+	for o in Game.world.objects: if o.id == "wall_safe": t.go(o.tile.x, o.tile.y + 1, 0, 45, 9); break
+	await t.snap("h_safe", 1.5)

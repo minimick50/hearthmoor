@@ -92,3 +92,5 @@ A row in `DIARIES` holds tasks in four tiers. Each task waits for something in t
 ```bash
 godot --headless --path . -- --test packs,reach,rules
 ```
+
+A quest can change the light for a while: set `Game.world.mood` to a key of `World.CLIMATES` (`"night"` is there for this), and back to `""` afterwards.

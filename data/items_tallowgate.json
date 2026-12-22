@@ -313,5 +313,22 @@
     "def_magic": 6
    }
   }
+ },
+ "wax_candle": {
+  "name": "Beeswax candle",
+  "examine": "For best.",
+  "value": 60,
+  "model": "candle",
+  "col": "#e8c860",
+  "col2": "#6b4a2b"
+ },
+ "first_candle": {
+  "name": "The First Candle",
+  "examine": "Three hundred years old, and never lit. It says fourpence on the bottom.",
+  "value": 0,
+  "model": "candle",
+  "col": "#d8c8a0",
+  "col2": "#6b4a2b",
+  "untradeable": true
  }
 }

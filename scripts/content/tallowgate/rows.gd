@@ -57,7 +57,7 @@ static func tables(pack: Pack) -> Dictionary:
 		var woman := i in [3, 5, 9]
 		var parts: Array = ["hair_bun" if i == 9 else ("hair_tail" if woman else ["hair", "hair_bald", "hair_side", "hair_crop"][i % 4]), "jerkin" if i < 5 else "plate", "sleeves" if i > 4 else "forearms", "trousers", "boots"]
 		looks[id] = _look(["#e0b088", "#8a5a3a", "#c8935f", "#d9a679"][i % 4], ["#5a3a1f", "#1a1412", "#a8622a"][i % 3] if i != 9 else "#d8d8d8", coats[i], "#3a342c", "#c9a23a", parts, {"weapon": arms[i], "plate": coats[i], "build": WOMAN if woman else ({"torso": [1.2, 1, 1.24], "chest": [1.24, 1, 1.2]} if i == 1 else {})})
-	return {"NPCS": npcs, "LOOKS": looks,
+	var all := {"NPCS": npcs, "LOOKS": looks,
 		"OBJECTS": {
 			"tide_bell": {"name": "Tide bell", "model": "tide_bell", "opt": ["Ring"], "ex": "It tells you how long you have.", "h": 2.1},
 			"candle_gate": {"name": "City gate", "model": "gate_bar", "opt": ["Pay-toll"], "ex": "One candle each. It keeps the big one going.", "size": [4, 1], "h": 1.2, "gate": true, "if": func() -> bool: return not Game.flags.get("candle_gate", false)},
@@ -75,7 +75,7 @@ static func tables(pack: Pack) -> Dictionary:
 			"tallowgate": {"name": "Tallowgate", "at": [72, 165], "price": 25, "needs": {"quests": ["low_road"]}}}}},
 		"STALLS": {"stall_fruit": {"level": 12, "xp": 19.0, "loot": [["strawberry", 1, 1], ["cabbage", 1, 1], ["onion", 1, 1]], "respawn": 5}},
 		"SPELLS": [{"id": "tallow_tele", "name": "Tallowgate Teleport", "level": 34, "runes": {"law_rune": 1, "air_rune": 3, "fire_rune": 1}, "xp": 45.0, "type": "teleport", "to": [84, 183], "icon": "candle", "col": "#ffc060", "desc": "Takes you to the square in Tallowgate. Finish A Stick with Notches first.", "quest": "notches"}],
-		"SITES": {"tg_canal": {"act": "fish", "what": "Net", "at": [104, 232], "r": 6, "low": 1, "high": 45, "cap": 2, "bank": "tallow", "quest": "low_road"}, "tg_oaks": {"act": "chop", "what": "oak", "at": [116, 244], "r": 12, "low": 15, "high": 60, "cap": 3, "bank": "tallow", "quest": "low_road"}, "tg_clay": {"act": "mine", "what": "iron", "at": [46, 187], "r": 6, "low": 15, "high": 70, "cap": 3, "bank": "tallow", "quest": "low_road"},
+		"SITES": {"tg_canal": {"act": "fish", "what": "Net", "at": [109, 232], "r": 4, "low": 1, "high": 45, "cap": 2, "bank": "tallow", "quest": "low_road"}, "tg_oaks": {"act": "chop", "what": "oak", "at": [116, 244], "r": 12, "low": 15, "high": 60, "cap": 3, "bank": "tallow", "quest": "low_road"}, "tg_clay": {"act": "mine", "what": "iron", "at": [46, 187], "r": 6, "low": 15, "high": 70, "cap": 3, "bank": "tallow", "quest": "low_road"},
 			"tg_range": {"act": "cook", "what": "range", "at": [61, 218], "r": 5, "low": 1, "high": 99, "cap": 2, "bank": "tallow", "quest": "low_road"},
 			"bank_tallow": {"act": "bank", "at": [61, 179], "r": 3}, "tg_square": {"act": "rest", "say": "square", "at": [84, 193], "r": 5, "cap": 6, "w": 4.0}, "tg_market": {"act": "rest", "say": "market", "at": [90, 185], "r": 3, "cap": 4, "w": 3.0}},
 		"RESTS": {"tallow": ["tg_square", "tg_market"]},
@@ -90,7 +90,7 @@ static func tables(pack: Pack) -> Dictionary:
 			"crumb": {"name": "Crumb's Pantry", "stock": [["flour", 50], ["egg", 50], ["bucket_milk", 50], ["onion", 50], ["potato", 50], ["raw_trout", 20], ["pot", 20]]},
 			"loam": {"name": "Loam's Enchantments", "stock": [["staff_air", 1], ["staff_water", 1], ["staff_earth", 1], ["staff_fire", 1], ["nature_rune", 100], ["law_rune", 100], ["chaos_rune", 250], ["gold_ring", 5]]},
 			"wick": {"name": "Wick and Daughters", "stock": [["candle", 200], ["tallow", 50], ["thread", 500]]},
-			"fruit": {"name": "Greengrocer", "stock": [["strawberry", 30], ["cabbage", 30], ["onion", 30], ["potato", 30], ["strawberry_seed", 20]]}},
+			"fruit": {"name": "Greengrocer", "stock": [["strawberry", 30], ["cabbage", 30], ["onion", 30], ["potato", 30], ["honey", 10], ["strawberry_seed", 20]]}},
 		"QUESTS": {
 			"low_road": {"giver": "guide", "name": "The Low Road", "points": 1, "region": "The Low Road", "level": "Easy", "length": "Medium", "start": "Talk to Warden Tobin in Hearthmoor square. You need 2 quest points.", "needs": {"points": 2}, "icon": "leather_boots",
 				"stages": {1: "A causeway runs south from Pincer Beach to the mainland, and it floods. The warden at the far end has stopped writing. Old Pike at the docks knows the tides. I should ask him.", 2: "First bell, wet boots. Second bell, dry road. Third bell, run. The road starts at the beach in the south-west. There is a bell to ring at each end and one on the rock half way. I need to find Warden Hale.", 3: "Hale gave me his word for the north gate of Tallowgate. Every visitor must bring one candle. Lumps of fat from cows melt into tallow on a fire, and tallow and thread make candles. There is also a boy who sells them."},
@@ -107,3 +107,5 @@ static func tables(pack: Pack) -> Dictionary:
 			"notches": {"giver": "thackle", "name": "A Stick with Notches", "points": 2, "region": "Tallowgate", "level": "Medium", "length": "Short", "start": "Talk to Ambrose Thackle in the museum in Tallowgate.", "needs": {"quests": ["ledger", "low_road"]}, "icon": "notched_stick",
 				"stages": {1: "Somebody left half a tally stick on the museum step. The width of each notch is a number. I should read it.", 2: "Three notches as wide as a palm (100 each), two as wide as a thumb (20), one finger (5) and four barleycorns (1). The drawers at the back of the museum are in order of number.", 3: "The drawer holds the other half. The name on it is Osmund. A Mr. Quill is waiting in the museum, and he is very sorry to bother me.", 4: "That is done, one way or another. Provost Crisp likes people who can read small print. She is in the Moot."},
 				"rewards": {"xp": {"crafting": 1500, "magic": 1500}, "text": ["Tallowgate Teleport", "The odd-jobs board"]}}}}
+	preload("heist.gd").tables(all)
+	return all
