@@ -399,7 +399,7 @@ func _clear(o: WorldObject) -> void:
 	var pick := Game.best_tool("pickaxe", "mining")
 	if pick < 0: Game.say("You need a pickaxe for that."); return
 	var p: Player = Game.player
-	p.model.hold(DB.TIERS[pick] + "_pickaxe", "")
+	p.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
 	p.face_target = o
 	var left := [6]
 	Game.say("You start on the ceiling, which has come down to meet you.")

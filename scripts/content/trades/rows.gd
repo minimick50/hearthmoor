@@ -8,23 +8,24 @@ const JOBS := {"woodcutting": ["chop", "Chop %d x %s"], "mining": ["mine", "Mine
 	"cooking": ["cook", "Cook %d x %s"], "herblore": ["brew", "Mix %d x %s"], "farming": ["harvest", "Harvest %d x %s"], "firemaking": ["light", "Burn %d x %s"], "runecraft": ["rune", "Craft %d x %s"], "thieving": ["steal", "Steal %d times from: %s"],
 	"hunter": ["hunt", "Catch %d x %s"], "prayer": ["bury", "Bury %d x %s"], "agility": ["lap", "Finish %d laps of any course"], "construction": ["mend", "Mend %d broken things"]}
 const SHOP := [["tr_log_carrier", 25], ["tr_creel", 25], ["tr_satchel", 30], ["tr_barrow", 35], ["Bag of tree seeds", 6], ["tr_box_2", 8], ["advice_1", 14], ["advice_2", 42], ["tr_guild_gloves", 40], ["tr_guild_boots", 40], ["tr_guild_hat", 55], ["tr_guild_apron", 80]]
-const BOARDS := [["Hearthmoor", 58, 56], ["Tallowgate", 88, 197], ["Kettlebeck", 207, 197], ["Tamarisk", 362, 80], ["Eaveswick", 409, 385], ["Stiltwick", 59, 291]]
+const BOARDS := [["Hearthmoor", 58, 56], ["Tallowgate", 88, 197], ["Kettlebeck", 207, 197], ["Tamarisk", 362, 80], ["Eaveswick", 409, 385], ["Stiltwick", 59, 291], ["The Laurels", 325, 214]]
 
 # ---------------------------------------------------------------- trees that you plant
 ## seed: [what it grows into, Farming level, seconds to grow, XP when it is grown, model, what it gives, XP for each]
 const TIMBER := {"tr_acorn": ["oak", 15, 600, 420.0, "tree_oak", "oak_logs", 37.5], "tr_willow_seed": ["willow", 30, 840, 1150.0, "tree_willow", "willow_logs", 67.5], "tr_maple_seed": ["maple", 45, 1080, 2500.0, "tree_maple", "maple_logs", 100.0],
-	"tr_yew_seed": ["yew", 60, 1320, 4600.0, "tree_yew", "yew_logs", 175.0], "tr_elder_seed": ["elder", 75, 1560, 7800.0, "tree_elder", "elder_logs", 250.0]}
+	"tr_yew_seed": ["yew", 60, 1320, 4600.0, "tree_yew", "yew_logs", 175.0], "tr_elder_seed": ["elder", 75, 1560, 7800.0, "tree_elder", "elder_logs", 250.0], "tr_kingswood_seed": ["kingswood", 88, 1800, 12500.0, "la_kingswood", "kingswood_logs", 285.0]}
 const FRUIT := {"tr_apple_pip": ["apple tree", 22, 660, 760.0, "tr_fruit_0", "apple", 12.0], "tr_pear_pip": ["pear tree", 37, 840, 1650.0, "tr_fruit_1", "pear", 20.0], "tr_quince_pip": ["quince tree", 51, 1020, 3000.0, "tr_fruit_2", "quince", 30.0],
 	"tr_cherry_stone": ["cherry tree", 65, 1200, 4900.0, "tr_fruit_3", "cherries", 42.0], "tr_lemon_pip": ["lemon tree", 80, 1440, 8200.0, "tr_fruit_4", "lemon", 58.0]}
+## Saves remember these by number, so new ones go at the end.
 const PLOTS := [["timber", 31, 67, "Greyoak Forest"], ["timber", 64, 98, "Millbrook Farm"], ["timber", 101, 187, "Tallowgate"], ["timber", 209, 191, "Kettlebeck"], ["timber", 437, 247, "The Verge"],
-	["fruit", 40, 101, "Millbrook Farm"], ["fruit", 61, 284, "Stiltwick"], ["fruit", 373, 88, "Tamarisk"], ["fruit", 397, 238, "Damp Landing"]]
+	["fruit", 40, 101, "Millbrook Farm"], ["fruit", 61, 284, "Stiltwick"], ["fruit", 373, 88, "Tamarisk"], ["fruit", 397, 238, "Damp Landing"], ["fruit", 301, 206, "The Laurels"], ["timber", 296, 216, "The Laurels"]]
 const FRUITS := 6
 const REGROW := 90.0
 
 # ---------------------------------------------------------------- birdhouses
 ## item: [Hunter level, XP, seeds that may be left behind]
 const HOUSES := {"tr_house_normal": [6, 80.0, ["tr_acorn", "tr_apple_pip"]], "tr_house_oak": [18, 180.0, ["tr_acorn", "tr_apple_pip", "tr_willow_seed"]], "tr_house_willow": [31, 310.0, ["tr_willow_seed", "tr_pear_pip"]],
-	"tr_house_maple": [45, 470.0, ["tr_maple_seed", "tr_quince_pip", "tr_pear_pip"]], "tr_house_yew": [60, 690.0, ["tr_yew_seed", "tr_cherry_stone", "tr_maple_seed"]], "tr_house_elder": [74, 950.0, ["tr_elder_seed", "tr_lemon_pip", "tr_yew_seed"]]}
+	"tr_house_maple": [45, 470.0, ["tr_maple_seed", "tr_quince_pip", "tr_pear_pip"]], "tr_house_yew": [60, 690.0, ["tr_yew_seed", "tr_cherry_stone", "tr_maple_seed"]], "tr_house_elder": [74, 950.0, ["tr_elder_seed", "tr_lemon_pip", "tr_yew_seed"]], "tr_house_kingswood": [87, 1250.0, ["tr_kingswood_seed", "tr_elder_seed", "tr_lemon_pip"]]}
 const PERCHES := [[20, 50, "Greyoak Forest"], [38, 86, "Millbrook Farm"], [98, 66, "Fenn's Course"], [46, 34, "the Timber Yard"], [80, 172, "Tallowgate"], [60, 306, "the Sallowfen"], [173, 181, "the Coldwood"], [427, 262, "the Verge"]]
 const NESTING := 600.0
 
@@ -37,9 +38,9 @@ const TENDED := 480.0
 # ---------------------------------------------------------------- repairs
 ## Places with three things that break. Each: [model when mended, model when broken, name]
 const BROKEN := [["bench", "tr_bench_broken", "bench"], ["cart", "tr_cart_broken", "cart"], ["signpost", "tr_sign_broken", "signpost"]]
-const TOWNS := [["Hearthmoor", [[53, 58], [73, 63], [64, 76]]], ["Tallowgate", [[80, 196], [94, 188], [76, 206]]], ["Kettlebeck", [[200, 192], [212, 200], [198, 204]]], ["Stiltwick", [[52, 284], [64, 294], [50, 296]]], ["Tamarisk", [[356, 82], [370, 74], [376, 80]]], ["Eaveswick", [[405, 388], [414, 379], [420, 384]]]]
+const TOWNS := [["Hearthmoor", [[53, 58], [73, 63], [64, 76]]], ["Tallowgate", [[80, 196], [94, 188], [76, 206]]], ["Kettlebeck", [[200, 192], [212, 200], [198, 204]]], ["Stiltwick", [[52, 284], [64, 294], [50, 296]]], ["Tamarisk", [[356, 82], [370, 74], [376, 80]]], ["Eaveswick", [[405, 388], [414, 379], [420, 384]]], ["The Laurels", [[312, 212], [334, 216], [318, 228]]]]
 ## [Construction level, plank]
-const WOODS := [[1, "normal_plank"], [18, "oak_plank"], [32, "willow_plank"], [47, "maple_plank"], [62, "yew_plank"], [77, "elder_plank"]]
+const WOODS := [[1, "normal_plank"], [18, "oak_plank"], [32, "willow_plank"], [47, "maple_plank"], [62, "yew_plank"], [77, "elder_plank"], [90, "kingswood_plank"]]
 
 # ---------------------------------------------------------------- fire
 const CLAMPS := [[58, 34, "the Timber Yard"], [161, 167, "the Coldwood"], [411, 233, "the Verge"]]
@@ -70,21 +71,21 @@ const WAYS := {
 	"magic": [[1, "Strike spells", "anywhere"], [1, "The drill floor", "Trades Cellar"], [15, "Loafcraft: bones into bread", "anywhere"], [22, "Charms at the rune bench", "Trades Cellar"], [38, "Forge Breath", "with ore in your bag"], [43, "Straighten: logs into planks", "anywhere"], [53, "Greater Gilding", "anywhere"]],
 	"slayer": [[1, "Assignments from Captain Rhea", "Hearthmoor"], [15, "The Unders", "Orla Tench"], [40, "Contracts", "Hearthmoor"]],
 	"prayer": [[1, "Bury bones", "anywhere"], [1, "Tend the wayside shrines", "eight roads"], [20, "Scatter grave dust", "anywhere"], [40, "Offer bones at your own altar", "your house"], [45, "Old bones", "the Unders, level 45 and up"], [50, "The ash altar and incense", "the Roof"]],
-	"mining": [[1, "Copper, tin and rune essence", "Ironback Mine"], [15, "Iron", "Ironback Mine"], [25, "The pay seam, washed for whatever is in it", "Ironback and the Slag Heaps"], [20, "Ironback Deep", "the Pithead"], [40, "Fine essence and gems", "Ironback Deep"], [62, "Hoarstone", "the Roof"], [78, "Starstone", "Starfall"]],
+	"mining": [[1, "Copper, tin and rune essence", "Ironback Mine"], [15, "Iron", "Ironback Mine"], [25, "The pay seam, washed for whatever is in it", "Ironback and the Slag Heaps"], [20, "Ironback Deep", "the Pithead"], [40, "Fine essence and gems", "Ironback Deep"], [62, "Hoarstone", "the Roof"], [78, "Starstone", "Starfall"], [92, "Gloam ore", "the Laurels"]],
 	"smithing": [[1, "Dart tips, arrowtips and nails", "any anvil"], [1, "Orders", "any orders board"], [30, "Steel, with coal or charcoal", "any furnace"], [40, "The casting shop", "Kettlebeck"], [22, "Wear a ring of the forge", "rune bench"]],
-	"fishing": [[1, "Nets and bait", "Saltwhistle Docks"], [20, "Trout and salmon", "the river"], [40, "Lobster, swordfish and shark", "deep water"], [48, "Perch, sand carp and eel", "warmer places"], [30, "Trawling", "your own boat"], [1, "Whoppers: weigh your biggest", "the anglers' board"]],
-	"cooking": [[1, "Whatever you catch", "any fire"], [24, "Fruit pies from your own trees", "any range"], [20, "The kitchen", "Tallowgate"], [35, "The Critic", "Snibtown"], [60, "Curries and tagines", "Tamarisk"]],
+	"fishing": [[1, "Nets and bait", "Saltwhistle Docks"], [20, "Trout and salmon", "the river"], [40, "Lobster, swordfish and shark", "deep water"], [48, "Perch, sand carp and eel", "warmer places"], [30, "Trawling", "your own boat"], [1, "Whoppers: weigh your biggest", "the anglers' board"], [86, "Dozers and regal salmon", "the Laurels"]],
+	"cooking": [[1, "Whatever you catch", "any fire"], [24, "Fruit pies from your own trees", "any range"], [20, "The kitchen", "Tallowgate"], [35, "The Critic", "Snibtown"], [60, "Curries and tagines", "Tamarisk"], [89, "Dozers and champions' stew", "the Laurels"]],
 	"crafting": [[1, "Leather and wool", "anywhere"], [5, "Gold jewellery, for charms", "furnace"], [20, "Gems", "with a chisel"], [36, "Pots", "Tamarisk"], [20, "Glass", "the Glassmoor"], [32, "Silkweave", "Greyoak"]],
-	"fletching": [[1, "Arrows", "anywhere"], [5, "Bows", "anywhere"], [8, "Birdhouses", "anywhere"], [10, "Darts", "anywhere"], [62, "Thorn darts", "the Verge"]],
-	"woodcutting": [[1, "Trees", "everywhere"], [15, "Trees that you planted yourself", "five timber plots"], [30, "Willows", "Willow Pond"], [50, "Larch", "the Roof"], [60, "Yews", "Greyoak"], [88, "Petrified trees", "the Stone Orchard"]],
+	"fletching": [[1, "Arrows", "anywhere"], [5, "Bows", "anywhere"], [8, "Birdhouses", "anywhere"], [10, "Darts", "anywhere"], [62, "Thorn darts", "the Verge"], [88, "Kingswood bows", "the Laurels"]],
+	"woodcutting": [[1, "Trees", "everywhere"], [15, "Trees that you planted yourself", "five timber plots"], [30, "Willows", "Willow Pond"], [50, "Larch", "the Roof"], [60, "Yews", "Greyoak"], [82, "Kingswood", "the Laurels"], [88, "Petrified trees", "the Stone Orchard"], [94, "Great laurels", "the Laurels"]],
 	"firemaking": [[1, "Light logs", "anywhere"], [1, "Stoke a fire that is already lit", "any fire"], [10, "Burn charcoal", "three charcoal clamps"], [12, "Make and launch fireworks", "anywhere"], [20, "Light the street lamps", "Tallowgate"], [50, "Beacons and the ash altar", "the Roof"]],
-	"farming": [[1, "Vegetables and herbs", "every farm"], [15, "Timber trees", "five plots"], [22, "Fruit trees", "four plots"], [20, "Honey", "Greyoak"], [80, "The Black Orchard", "the Forfeit"]],
-	"herblore": [[1, "Clean herbs", "anywhere"], [3, "Potions", "anywhere"], [17, "Angler's potion, and one for sneaking", "anywhere"], [45, "Workshop potion", "anywhere"], [56, "Greater potions", "anywhere"], [88, "Battle potion", "anywhere"]],
-	"runecraft": [[1, "Air, mind, water, earth and fire", "the altars"], [6, "Runes that are two kinds at once", "the altars"], [22, "Charms", "rune bench, Trades Cellar"], [40, "Fine essence", "Ironback Deep"], [75, "Star runes", "the Inverted Tower"], [88, "Bond runes", "the Forfeit"]],
-	"agility": [[1, "Fenn's course", "over the river"], [1, "The Rungs: touch the lit post", "Trades Cellar"], [30, "The sledge run", "the Roof"], [30, "Rooftops and races", "Tamarisk"], [45, "The ice tunnel", "Frostholm"], [52, "The Long Way Round", "the Verge"], [52, "Geyser steps", "the Kettle Hills"]],
-	"thieving": [[1, "Pockets and stalls", "every town"], [8, "Locked tins", "found while working"], [38, "Nan's vault", "Bandit Hollow"], [50, "Wall safes", "Tallowgate"], [78, "Strongboxes", "the Glassmoor and the Forfeit"]],
-	"hunter": [[1, "Snares, boxes, deadfalls and nets", "every region"], [6, "Birdhouses", "eight perches"], [17, "Fox trails", "Greyoak"], [52, "Wisps", "the Sallowfen"]],
-	"construction": [[1, "Repairs for people", "Hob, in the Trades Cellar"], [1, "Rooms and furniture", "your house"], [30, "Better boats", "Saltwhistle Docks"], [50, "The lift", "the Kettle Hills"]],
+	"farming": [[1, "Vegetables and herbs", "every farm"], [15, "Timber trees", "five plots"], [22, "Fruit trees", "four plots"], [20, "Honey", "Greyoak"], [80, "The Black Orchard", "the Forfeit"], [85, "Golden onions and evenbells", "the Laurels"]],
+	"herblore": [[1, "Clean herbs", "anywhere"], [3, "Potions", "anywhere"], [17, "Angler's potion, and one for sneaking", "anywhere"], [45, "Workshop potion", "anywhere"], [56, "Greater potions", "anywhere"], [88, "Battle potion", "anywhere"], [91, "Laurel cordial and evening draught", "anywhere"]],
+	"runecraft": [[1, "Air, mind, water, earth and fire", "the altars"], [6, "Runes that are two kinds at once", "the altars"], [22, "Charms", "rune bench, Trades Cellar"], [40, "Fine essence", "Ironback Deep"], [75, "Star runes", "the Inverted Tower"], [82, "Dusk runes", "the Laurels"], [88, "Bond runes", "the Forfeit"]],
+	"agility": [[1, "Fenn's course", "over the river"], [1, "The Rungs: touch the lit post", "Trades Cellar"], [30, "The sledge run", "the Roof"], [30, "Rooftops and races", "Tamarisk"], [45, "The ice tunnel", "Frostholm"], [52, "The Long Way Round", "the Verge"], [52, "Geyser steps", "the Kettle Hills"], [75, "The Constitutional, faster from 90", "the Laurels"]],
+	"thieving": [[1, "Pockets and stalls", "every town"], [8, "Locked tins", "found while working"], [38, "Nan's vault", "Bandit Hollow"], [50, "Wall safes", "Tallowgate"], [78, "Strongboxes", "the Glassmoor and the Forfeit"], [82, "Retired knights, and Fingers Mabel at 93", "the Laurels"]],
+	"hunter": [[1, "Snares, boxes, deadfalls and nets", "every region"], [6, "Birdhouses", "eight perches"], [17, "Fox trails", "Greyoak"], [52, "Wisps", "the Sallowfen"], [83, "Velvet hares and gentleman badgers", "the Laurels"]],
+	"construction": [[1, "Repairs for people", "Hob, in the Trades Cellar"], [1, "Rooms and furniture", "your house"], [30, "Better boats", "Saltwhistle Docks"], [50, "The lift", "the Kettle Hills"], [80, "Six statues for the avenue", "the Laurels"]],
 	"sailing": [[1, "Port tasks and charts", "any port"], [15, "Salvage and races", "at sea"], [55, "The Southern Deep", "with a deck gun"]]}
 
 # ---------------------------------------------------------------- looks and rows

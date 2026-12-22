@@ -17,7 +17,7 @@ const SPOTS := {
 	"garden_1": ["garden", 66, 41, 0, "garden"], "garden_2": ["garden", 74, 41, 0, "garden"]}
 const SIZES := {"altar": [2, 1], "bed": [1, 2], "garden": [2, 2]}
 ## Plank XP. Other materials add a little.
-const MAT_XP := {"normal_plank": 29.0, "oak_plank": 60.0, "willow_plank": 75.0, "maple_plank": 100.0, "yew_plank": 125.0, "elder_plank": 160.0, "cloth": 15.0, "stone_brick": 12.0, "iron_bar": 15.0, "steel_bar": 25.0, "gold_bar": 60.0, "cobalt_bar": 50.0, "stoat_fur": 30.0, "badger_fur": 60.0, "lynx_fur": 120.0}
+const MAT_XP := {"kingswood_plank": 205.0, "laurel_plank": 270.0, "normal_plank": 29.0, "oak_plank": 60.0, "willow_plank": 75.0, "maple_plank": 100.0, "yew_plank": 125.0, "elder_plank": 160.0, "cloth": 15.0, "stone_brick": 12.0, "iron_bar": 15.0, "steel_bar": 25.0, "gold_bar": 60.0, "cobalt_bar": 50.0, "stoat_fur": 30.0, "badger_fur": 60.0, "lynx_fur": 120.0}
 ## Furniture, cheapest first: name, level, materials, what it does.
 const BUILDS := {
 	"chair": [["Crude chair", 1, {"normal_plank": 2, "nails": 2}, "Somewhere to sit. Rests your legs."], ["Cushioned chair", 14, {"oak_plank": 2, "cloth": 1}, "Rests your legs faster."], ["Rocking chair", 38, {"maple_plank": 3, "cloth": 1}, "Rests your legs very fast."], ["Moonwood throne", 78, {"elder_plank": 5, "cloth": 2, "gold_bar": 2}, "Fit for a king. Restores all your energy."]],

@@ -393,9 +393,9 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 # ---------------------------------------------------------------- skill guides
 ## Things to do that are not in any table: courses, locks, altars and the like.
 const PLACES := {
-	"agility": [[30, "Sledge run, the Roof", "racing_sledge"], [45, "Ice tunnel, Frostholm", "mammoth_cloak"], [52, "Geyser steps, Kettle Hills", "steel_boots"], [52, "The Long Way Round, the Verge", "canopy_boots"]],
+	"agility": [[75, "The Constitutional, the Laurels", "la_wreath"], [90, "The Constitutional, briskly", "la_wreath"], [30, "Sledge run, the Roof", "racing_sledge"], [45, "Ice tunnel, Frostholm", "mammoth_cloak"], [52, "Geyser steps, Kettle Hills", "steel_boots"], [52, "The Long Way Round, the Verge", "canopy_boots"]],
 	"thieving": [[8, "Pick a small locked tin", "tr_box_0"], [30, "Pick a locked tin", "tr_box_1"], [54, "Pick a battered strongbox", "tr_box_2"], [77, "Pick a banded strongbox", "tr_box_3"], [38, "Rob Nan's vault, Bandit Hollow", "crypt_key"], [50, "Crack wall safes, Tallowgate", "coins"], [78, "Force the raiders' strongbox, Glassmoor", "shard_sabre"], [85, "Strongboxes in the Forfeit", "gold_bar"]],
-	"hunter": [[6, "Birdhouse: plain", "tr_house_normal"], [18, "Birdhouse: oak", "tr_house_oak"], [31, "Birdhouse: willow", "tr_house_willow"], [45, "Birdhouse: maple", "tr_house_maple"], [60, "Birdhouse: yew", "tr_house_yew"], [74, "Birdhouse: elder", "tr_house_elder"], [17, "Follow fox trails, Greyoak", "scrap_easy"], [52, "Jar wisps, the Sallowfen", "wisp_jar"]],
+	"hunter": [[6, "Birdhouse: plain", "tr_house_normal"], [18, "Birdhouse: oak", "tr_house_oak"], [31, "Birdhouse: willow", "tr_house_willow"], [45, "Birdhouse: maple", "tr_house_maple"], [60, "Birdhouse: yew", "tr_house_yew"], [74, "Birdhouse: elder", "tr_house_elder"], [87, "Birdhouse: kingswood", "tr_house_kingswood"], [17, "Follow fox trails, Greyoak", "scrap_easy"], [52, "Jar wisps, the Sallowfen", "wisp_jar"]],
 	"farming": [[20, "Take honey from the hives", "honey"]],
 	"firemaking": [[10, "Burn charcoal in a clamp", "tr_charcoal"], [20, "Light the lamps of Tallowgate", "candle"], [50, "Beacons and the ash altar, the Roof", "larch_logs"]],
 	"prayer": [[1, "Tend the wayside shrines", "wax_candle"], [50, "Incense and the ash altar, the Roof", "holy_symbol"]]}

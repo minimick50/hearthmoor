@@ -59,9 +59,10 @@ static func around(c: Vector2i, r: int, ring := false) -> Array:
 static func line(a: Vector2i, b: Vector2i, length: int, width := 1) -> Array:
 	var out: Array = []
 	var d := Vector2(b - a).normalized()
-	for k in range(1, length + 1):
+	# Half steps, so that a wide line at an angle has no holes in it.
+	for k in range(2, length * 2 + 1):
 		for w in width:
-			var t := Vector2i((Vector2(a) + d * k + Vector2(-d.y, d.x) * (w - (width - 1) / 2.0)).round())
+			var t := Vector2i((Vector2(a) + d * k * 0.5 + Vector2(-d.y, d.x) * (w - (width - 1) / 2.0)).round())
 			if not t in out and not Game.world.is_blocked(t): out.append(t)
 	return out
 

@@ -93,7 +93,7 @@ static func chop(o: WorldObject) -> void:
 	if not Game.room_for(tr.log): Game.say("Your bag won't take another log."); return
 	Game.say("You set to work on the tree.")
 	var p: Player = Game.player
-	p.model.hold(DB.TIERS[axe] + "_axe", "")
+	p.model.hold(DB.TOOLS[axe] + "_axe", "")
 	p.face_target = o
 	p.start("chop", 4, func() -> bool:
 		if o.depleted: return _end_gather()
@@ -125,9 +125,9 @@ static func mine(o: WorldObject) -> void:
 	if not Game.room_for(r.ore if r.ore != "" else "uncut_ruby"): Game.say("Your bag won't take another lump."); return
 	Game.say("You start on the rock.")
 	var p: Player = Game.player
-	p.model.hold(DB.TIERS[pick_t] + "_pickaxe", "")
+	p.model.hold(DB.TOOLS[pick_t] + "_pickaxe", "")
 	p.face_target = o
-	p.start("mine", [5, 4, 4, 3, 3, 3][pick_t], func() -> bool:
+	p.start("mine", [5, 4, 4, 3, 3, 3, 3][pick_t], func() -> bool:
 		if o.depleted: return _end_gather()
 		Sfx.play("mine", 0.6)
 		if randf() < clampf((Game.cur("mining") + Crowd.company("mine") + pick_t * 8 + 25) / (70.0 * float(r.hard)), 0.03, 0.95):

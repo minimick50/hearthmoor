@@ -127,6 +127,11 @@ func test_rules() -> void:
 	for s: Dictionary in DB.SPELLS: for r: String in s.runes: check(DB.items.has(r), "rune exists: " + r)
 	for s: String in DB.SKILLS: check(not Windows.unlocks(s).is_empty() or s == "hitpoints", "skill guide has entries: " + s)
 	for id: String in DB.items:
+		# Whatever is worn has to be seen.
+		if DB.items[id].get("equip", {}).get("slot", "") == "head":
+			People.ready()
+			var on: Array = People.dressed({"head": {"id": id, "qty": 1}}, Game.look)[0]
+			check(on.any(func(q: String) -> bool: return q in ["helm", "hood", "wizhat", "strawhat", "cook_hat", "crown", "coif"] and People.parts.has(q)), "%s shows when it is worn: %s" % [id, on])
 		check(ResourceLoader.exists("res://assets/icons/%s.png" % id) and ResourceLoader.exists("res://assets/items/%s.glb" % id), "item has icon and model: " + id)
 	# Every item can be obtained somewhere.
 	var src := {"coins": 1, "burnt_food": 1, "weeds": 1, "crypt_key": 1, "hollow_crown": 1, "stolen_ledger": 1, "champion_cape": 1, "wheat": 1, "flax": 1, "wool": 1, "bucket_water": 1, "bucket_milk": 1, "leather": 1, "wolfhide": 1, "drakehide": 1}

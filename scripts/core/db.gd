@@ -13,6 +13,8 @@ var SKILL_ICON := {"attack": "steel_sword", "hitpoints": "", "mining": "iron_pic
 	"defence": "steel_shield", "herblore": "mossleaf", "fishing": "raw_trout", "ranged": "willow_shortbow", "thieving": "silk", "cooking": "bread", "prayer": "holy_symbol",
 	"crafting": "needle", "firemaking": "tinderbox", "magic": "apprentice_hat", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
 const TIERS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"]
+## Axes and pickaxes go one better than armour does.
+const TOOLS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "gloam"]
 const WOODS := ["normal", "oak", "willow", "maple", "yew", "elder"]
 
 var items: Dictionary = {}

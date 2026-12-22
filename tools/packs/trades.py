@@ -20,13 +20,13 @@ def props(P, g):
         for x,y,z in((.0,.0,.85),(.12,.05,.7),(-.12,-.04,.66)): m.ball((x,y,z),.14,LEAF,(1,1,.8),1,.2)
     @add
     def young(m):
-        base(m); m.cyl((0,0,.1),.1,.06,1.2,BARK,7,base=True); m.cyl((.32,0,.1),.03,.03,1.1,"#a88a5a",5,base=True)
-        for x,y,z,s in((0,0,1.6,.42),(.28,.1,1.35,.3),(-.26,-.08,1.36,.32),(.02,-.25,1.3,.28)): m.ball((x,y,z),s,LEAF,(1,1,.85),2,.18)
-    def tree(m,col,leaf=LEAF):
-        base(m); m.cyl((0,0,.1),.16,.1,1.3,BARK,8,base=True); m.cyl((0,0,1.2),.07,.04,.7,BARK,6,(0,38,0),base=True); m.cyl((0,0,1.2),.07,.04,.7,BARK,6,(20,-38,0),base=True)
-        for x,y,z,s in((0,0,2.15,.62),(.5,.1,1.85,.45),(-.48,.08,1.88,.47),(.05,-.45,1.8,.42),(0,.45,1.85,.42)): m.ball((x,y,z),s,leaf,(1,1,.82),2,.16)
+        from nature import leafy
+        leafy(m,"#74a444","#6a4a2e",.85,[(0,0,1.5,.42,1.04),(.26,.06,1.24,.28,.94),(-.24,-.06,1.26,.3,1.0)],.09,.05,.04); base(m); m.cyl((.32,0,.1),.03,.03,1.1,"#a88a5a",5,base=True)
+    from nature import leafy
+    def tree(m,col):
+        leafy(m,"#6a9a3c","#6a4a2e",1.1,[(0,0,2.02,.66,1.04),(.56,.12,1.66,.5,.94),(-.54,-.12,1.68,.5,1.0),(.04,.54,1.6,.44,.88),(-.02,-.56,1.6,.46,1.08)],.17,.1,.05); base(m)
         if col:
-            for i in range(14): a=i*2.4; r=.55+.25*(i%3)/2; m.ball((math.cos(a)*r,math.sin(a)*r-.08,1.6+.62*((i*5)%7)/7),.085,col,(1,1,1.1),1)
+            for i in range(15): a=i*2.4; r=.62+.1*(i%3); m.ball((math.cos(a)*r,math.sin(a)*r,1.42+.72*((i*5)%8)/8),.085,col,(1,1,1.1),1)
     P["tr_fruit_bare"]=lambda m: tree(m,None)
     for k,c in enumerate(("#c8342a","#b8c43a","#e8b830","#a01a30","#f4e040")): P["tr_fruit_%d"%k]=lambda m,c=c: tree(m,c)
     def post(m): m.cyl((0,0,0),.09,.07,2.0,DWOOD,7,base=True); m.box((.22,0,1.94),(.5,.07,.07),DWOOD); m.cyl((.4,0,1.72),.012,.012,.2,IRON,4,base=True)

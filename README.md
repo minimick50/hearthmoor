@@ -67,6 +67,7 @@ After that the world opens up in several directions, and you can take them in an
 | The Roof, snowy mountains | On foot from the south of the jungle, or by ship | Level 40 |
 | The Forfeit, where the story ends | South-east of the Kettle Hills, or Crispin's coach from Tallowgate | Level 80 |
 | The Southern Deep | Your own boat, and a deck gun | Level 55 Sailing |
+| The Laurels, where heroes retire | Crabtree's mate, on Saltwhistle Docks, or your own boat | Level 75 and up |
 
 The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.
 

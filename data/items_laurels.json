@@ -1,0 +1,489 @@
+{
+ "kingswood_logs": {
+  "name": "Kingswood logs",
+  "examine": "They are already standing up straight.",
+  "value": 620,
+  "model": "logs",
+  "col": "#a8542a",
+  "col2": "#6b4a2b"
+ },
+ "laurel_logs": {
+  "name": "Laurel logs",
+  "examine": "They smell of victory, and slightly of soup.",
+  "value": 1100,
+  "model": "logs",
+  "col": "#8a9a5a",
+  "col2": "#6b4a2b"
+ },
+ "kingswood_plank": {
+  "name": "Kingswood plank",
+  "examine": "You feel that you should bow to it.",
+  "value": 1100,
+  "model": "plank",
+  "col": "#c86a3a",
+  "col2": "#6b4a2b"
+ },
+ "laurel_plank": {
+  "name": "Laurel plank",
+  "examine": "It would like a small plaque.",
+  "value": 1900,
+  "model": "plank",
+  "col": "#b0b878",
+  "col2": "#6b4a2b"
+ },
+ "gloam_ore": {
+  "name": "Gloam ore",
+  "examine": "It is darker on the side that you are not looking at.",
+  "value": 1500,
+  "model": "ore",
+  "col": "#6a5a9a",
+  "col2": "#e8a060"
+ },
+ "gloam_bar": {
+  "name": "Gloamsteel bar",
+  "examine": "It holds the evening in, and lets it out when it is hit.",
+  "value": 3200,
+  "model": "bar",
+  "col": "#6a5a9a",
+  "col2": "#6b4a2b"
+ },
+ "gloam_axe": {
+  "name": "Gloamsteel axe",
+  "examine": "Trees lean towards it, to get it over with.",
+  "value": 60000,
+  "model": "axe",
+  "col": "#6a5a9a",
+  "col2": "#6b4a2b",
+  "speed": 5,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 40,
+    "str": 46
+   }
+  }
+ },
+ "gloam_pickaxe": {
+  "name": "Gloamsteel pickaxe",
+  "examine": "Rocks have been seen to sigh.",
+  "value": 60000,
+  "model": "pickaxe",
+  "col": "#6a5a9a",
+  "col2": "#6b4a2b",
+  "speed": 5,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 60
+   },
+   "bonus": {
+    "atk_melee": 36,
+    "str": 42
+   }
+  }
+ },
+ "gloam_shield": {
+  "name": "Gloamsteel kiteshield",
+  "examine": "Blows arrive late, and tired.",
+  "value": 140000,
+  "model": "shield",
+  "col": "#6a5a9a",
+  "col2": "#e8a060",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 82
+   },
+   "bonus": {
+    "def_melee": 80,
+    "def_ranged": 81,
+    "def_magic": 12,
+    "atk_magic": -6,
+    "atk_ranged": -2
+   }
+  }
+ },
+ "la_kingsbow_u": {
+  "name": "Kingswood shortbow (u)",
+  "examine": "It needs a string, and an introduction.",
+  "value": 1500,
+  "model": "shortbow_u",
+  "col": "#a8542a",
+  "col2": "#6b4a2b"
+ },
+ "la_kingsbow": {
+  "name": "Kingswood shortbow",
+  "examine": "It does not miss. It declines.",
+  "value": 26000,
+  "model": "shortbow",
+  "col": "#a8542a",
+  "col2": "#e8c860",
+  "speed": 4,
+  "range": 8,
+  "two_handed": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 78
+   },
+   "bonus": {
+    "atk_ranged": 101,
+    "rstr": 8
+   }
+  }
+ },
+ "la_kingslong_u": {
+  "name": "Kingswood longbow (u)",
+  "examine": "Two people could sleep under it.",
+  "value": 1900,
+  "model": "longbow_u",
+  "col": "#a8542a",
+  "col2": "#6b4a2b"
+ },
+ "la_kingslong": {
+  "name": "Kingswood longbow",
+  "examine": "You could hit tomorrow with it.",
+  "value": 42000,
+  "model": "longbow",
+  "col": "#a8542a",
+  "col2": "#e8c860",
+  "speed": 6,
+  "range": 10,
+  "two_handed": true,
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "ranged": 82
+   },
+   "bonus": {
+    "atk_ranged": 128,
+    "rstr": 14
+   }
+  }
+ },
+ "raw_dozer": {
+  "name": "Raw dozer",
+  "examine": "It is still asleep.",
+  "value": 380,
+  "model": "fish",
+  "col": "#7a8a9a",
+  "col2": "#6b4a2b"
+ },
+ "dozer": {
+  "name": "Dozer",
+  "examine": "It went from one long sleep to another.",
+  "value": 480,
+  "model": "fish",
+  "col": "#94562a",
+  "col2": "#6b4a2b",
+  "heal": 23
+ },
+ "raw_regal": {
+  "name": "Raw regal salmon",
+  "examine": "It has a small crown. That is just how they grow.",
+  "value": 800,
+  "model": "fish",
+  "col": "#e8a040",
+  "col2": "#6b4a2b"
+ },
+ "regal": {
+  "name": "Regal salmon",
+  "examine": "You ought to stand up to eat it.",
+  "value": 980,
+  "model": "fish",
+  "col": "#b8642a",
+  "col2": "#6b4a2b",
+  "heal": 27
+ },
+ "la_onion_seed": {
+  "name": "Golden onion seed",
+  "examine": "Plant three in an allotment patch, and do not mention soup.",
+  "value": 260,
+  "model": "seeds",
+  "col": "#e8c040",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "la_onion": {
+  "name": "Golden onion",
+  "examine": "It has made better people than you cry.",
+  "value": 420,
+  "model": "round",
+  "col": "#e8b830",
+  "col2": "#6b4a2b",
+  "heal": 6
+ },
+ "la_stew": {
+  "name": "Champions' stew",
+  "examine": "Nine heroes have lied about the recipe.",
+  "value": 1500,
+  "model": "bowl",
+  "col": "#a8542a",
+  "col2": "#e8b830",
+  "heal": 25,
+  "lifts": {
+   "mining": 6,
+   "woodcutting": 6
+  }
+ },
+ "evenbell_seed": {
+  "name": "Evenbell seed",
+  "examine": "Plant it in a herb patch, any time after tea.",
+  "value": 900,
+  "model": "seeds",
+  "col": "#8a7ac0",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
+ "grimy_evenbell": {
+  "name": "Grimy evenbell",
+  "examine": "It rings, but muddily.",
+  "value": 760,
+  "model": "herb",
+  "col": "#4b4a2c",
+  "col2": "#6b4a2b"
+ },
+ "evenbell": {
+  "name": "Evenbell",
+  "examine": "It opens at six o'clock. Here, that is always.",
+  "value": 800,
+  "model": "herb",
+  "col": "#8a7ac0",
+  "col2": "#6b4a2b"
+ },
+ "greater_cordial_potion_3": {
+  "name": "Laurel cordial(3)",
+  "examine": "3 doses. One is plenty, says the label, and then it winks.",
+  "value": 1504,
+  "model": "potion3",
+  "col": "#8aa83a",
+  "col2": "#6b4a2b",
+  "potion": "greater_cordial",
+  "dose": 3
+ },
+ "greater_cordial_potion_2": {
+  "name": "Laurel cordial(2)",
+  "examine": "2 doses. One is plenty, says the label, and then it winks.",
+  "value": 1004,
+  "model": "potion2",
+  "col": "#8aa83a",
+  "col2": "#6b4a2b",
+  "potion": "greater_cordial",
+  "dose": 2
+ },
+ "greater_cordial_potion_1": {
+  "name": "Laurel cordial(1)",
+  "examine": "1 dose. One is plenty, says the label, and then it winks.",
+  "value": 504,
+  "model": "potion1",
+  "col": "#8aa83a",
+  "col2": "#6b4a2b",
+  "potion": "greater_cordial",
+  "dose": 1
+ },
+ "greater_evening_potion_3": {
+  "name": "Evening draught(3)",
+  "examine": "3 doses. One is plenty, says the label, and then it winks.",
+  "value": 1704,
+  "model": "potion3",
+  "col": "#7a5ab0",
+  "col2": "#6b4a2b",
+  "potion": "greater_evening",
+  "dose": 3
+ },
+ "greater_evening_potion_2": {
+  "name": "Evening draught(2)",
+  "examine": "2 doses. One is plenty, says the label, and then it winks.",
+  "value": 1137,
+  "model": "potion2",
+  "col": "#7a5ab0",
+  "col2": "#6b4a2b",
+  "potion": "greater_evening",
+  "dose": 2
+ },
+ "greater_evening_potion_1": {
+  "name": "Evening draught(1)",
+  "examine": "1 dose. One is plenty, says the label, and then it winks.",
+  "value": 570,
+  "model": "potion1",
+  "col": "#7a5ab0",
+  "col2": "#6b4a2b",
+  "potion": "greater_evening",
+  "dose": 1
+ },
+ "dusk_rune": {
+  "name": "Dusk rune",
+  "examine": "It is warm on one side.",
+  "value": 330,
+  "model": "rune",
+  "col": "#8f8c86",
+  "col2": "#e8a060",
+  "stack": true
+ },
+ "gloam_bones": {
+  "name": "Gloam bones",
+  "examine": "They are heavier in the evening.",
+  "value": 900,
+  "model": "bigbone",
+  "col": "#a89ac8",
+  "col2": "#6b4a2b"
+ },
+ "la_velvet": {
+  "name": "Velvet",
+  "examine": "Very soft, and very pleased about it.",
+  "value": 700,
+  "model": "hide",
+  "col": "#7a4a6a",
+  "col2": "#6b4a2b"
+ },
+ "la_brush": {
+  "name": "Badger bristle",
+  "examine": "The best shaving brush in the world, before anybody gets to it.",
+  "value": 900,
+  "model": "feather",
+  "col": "#e8e8e4",
+  "col2": "#6b4a2b"
+ },
+ "la_cloak": {
+  "name": "Evening cloak",
+  "examine": "It is always slightly later than you think, in there.",
+  "value": 60000,
+  "model": "cape",
+  "col": "#5a3a5a",
+  "col2": "#e8a060",
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "defence": 60,
+    "magic": 70
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 16,
+    "atk_magic": 8,
+    "mdmg": 2,
+    "prayer": 2
+   }
+  }
+ },
+ "la_mitts": {
+  "name": "Badger mitts",
+  "examine": "You feel ready to complain to somebody.",
+  "value": 52000,
+  "model": "gloves",
+  "col": "#2a2a30",
+  "col2": "#f0f0ec",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "defence": 70,
+    "ranged": 70
+   },
+   "bonus": {
+    "atk_melee": 8,
+    "atk_ranged": 10,
+    "atk_magic": 4,
+    "str": 6,
+    "rstr": 2,
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 8
+   }
+  }
+ },
+ "la_wreath": {
+  "name": "Laurel wreath",
+  "examine": "You did well. Sit down.",
+  "value": 90000,
+  "model": "la_wreath",
+  "col": "#7a9a3a",
+  "col2": "#e8c860",
+  "untradeable": true,
+  "equip": {
+   "slot": "head",
+   "req": {
+    "prayer": 60
+   },
+   "bonus": {
+    "def_melee": 18,
+    "def_ranged": 18,
+    "def_magic": 18,
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 6,
+    "str": 2,
+    "prayer": 7
+   }
+  },
+  "wear": "crown"
+ },
+ "la_slippers": {
+  "name": "Dragon slippers",
+  "examine": "They are for a dragon. You are wearing one of them, and it is wearing you.",
+  "value": 160000,
+  "model": "slippers",
+  "col": "#a83a4a",
+  "col2": "#e8c860",
+  "equip": {
+   "slot": "feet",
+   "req": {
+    "defence": 80
+   },
+   "bonus": {
+    "def_melee": 18,
+    "def_ranged": 18,
+    "def_magic": 10,
+    "atk_melee": 3,
+    "atk_ranged": 3,
+    "atk_magic": 3,
+    "str": 5,
+    "rstr": 3,
+    "prayer": 2
+   }
+  }
+ },
+ "la_toothpick": {
+  "name": "Grizelda's toothpick",
+  "examine": "It used to be somebody's lance.",
+  "value": 260000,
+  "model": "sword",
+  "col": "#e0dcc8",
+  "col2": "#a83a4a",
+  "speed": 4,
+  "special": "flurry",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 88
+   },
+   "bonus": {
+    "atk_melee": 110,
+    "str": 106
+   }
+  }
+ },
+ "la_scale": {
+  "name": "Shed scale",
+  "examine": "She says that it is only dandruff.",
+  "value": 260000,
+  "model": "shell_shield",
+  "col": "#6a7a5a",
+  "col2": "#e8a060",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 85
+   },
+   "bonus": {
+    "def_melee": 84,
+    "def_ranged": 86,
+    "def_magic": 40,
+    "prayer": 2
+   }
+  }
+ }
+}

@@ -16,7 +16,7 @@ static func run(t: Node, k: Pack) -> void:
 	var w: World = Game.world
 	var p: Player = Game.player
 	# Everything is where it should be, and not on top of anything.
-	for q: Array in [["tr_board", R.BOARDS.size() + 1], ["tr_plot_timber", 5], ["tr_plot_fruit", 4], ["tr_perch", 8], ["tr_shrine", 8], ["tr_clamp", 3], ["tr_mend", 18], ["rock_paydirt", 8], ["tr_trough", 2], ["tr_post", 9]]: t.check(objs(q[0]).size() == q[1], "%d x %s" % [q[1], q[0]])
+	for q: Array in [["tr_board", R.BOARDS.size() + 1], ["tr_plot_timber", R.PLOTS.filter(func(q: Array) -> bool: return q[0] == "timber").size()], ["tr_plot_fruit", R.PLOTS.filter(func(q: Array) -> bool: return q[0] == "fruit").size()], ["tr_perch", 8], ["tr_shrine", 8], ["tr_clamp", 3], ["tr_mend", R.TOWNS.size() * 3], ["rock_paydirt", 8], ["tr_trough", 2], ["tr_post", 9]]: t.check(objs(q[0]).size() == q[1], "%d x %s" % [q[1], q[0]])
 	for s: String in DB.SKILLS: t.check(R.WAYS.has(s) and R.WAYS[s].size() >= 2, "%s says where to train" % s)
 
 	# ------------------------------------------------ orders

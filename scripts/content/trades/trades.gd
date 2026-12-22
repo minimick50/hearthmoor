@@ -13,6 +13,7 @@ func _init() -> void: id = "trades"
 
 func tables() -> Dictionary: return {
 	"NPCS": R.NPCS, "LOOKS": R.LOOKS, "OBJECTS": R.OBJECTS, "DIARIES": {"trades": R.DIARY},
+	"TRACKS": {"trades": ["Thursday, They Said", "The Trades Cellar."]},
 	"ROCKS": {"paydirt": {"level": 25, "xp": 29.0, "ore": "paydirt", "hard": 2.2, "respawn": 0}},
 	"BONES": {"tr_old_bones": 34.0},
 	"POTIONS": {"angler": ["fishing", "cooking"], "sneaking": ["thieving", "agility"], "workshop": ["smithing", "crafting", "fletching", "construction"], "greater_battle": ["attack", "strength", "defence", "ranged"], "greater_prayer": [], "greater_energy": []},
@@ -40,6 +41,7 @@ func recipes() -> void:
 		DB.recipe("fletching", [8, 22, 37, 52, 67, 82][i], [18.0, 36.0, 72.0, 110.0, 148.0, 190.0][i], {"tr_%s_tips" % tiers[i]: 12, "feather": 12}, "tr_%s_dart" % tiers[i], 12, "", [], {"event": "fletch", "verb": "fletch", "ticks": 2})
 	var woods := ["normal", "oak", "willow", "maple", "yew", "elder"]
 	for i in 6: DB.recipe("fletching", [6, 19, 32, 47, 62, 77][i], [16.0, 38.0, 76.0, 122.0, 170.0, 225.0][i], {woods[i] + "_logs": 2, "nails": 2}, "tr_house_" + woods[i], 1, "", ["hammer", "knife"], {"event": "fletch", "verb": "build"})
+	DB.recipe("fletching", 89, 290.0, {"kingswood_logs": 2, "nails": 2}, "tr_house_kingswood", 1, "", ["hammer", "knife"], {"event": "fletch", "verb": "build"})
 	var bake := {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook"}
 	DB.recipe("cooking", 24, 112.0, {"flour": 1, "apple": 3}, "apple_pie", 1, "range", [], bake.merged({"burn": 56, "returns": ["pot"]}))
 	DB.recipe("cooking", 38, 158.0, {"flour": 1, "pear": 3}, "pear_tart", 1, "range", [], bake.merged({"burn": 68, "returns": ["pot"]}))
@@ -66,7 +68,7 @@ func _doses() -> Array:
 
 # ---------------------------------------------------------------- the Cellar
 func build(m: MapData) -> void:
-	var p := m.cave(CELLAR, 56, 40, "town", "dl_hearth")
+	var p := m.cave(CELLAR, 56, 40, "trades", "dl_hearth")
 	for w: Array in [[[[15, 11], [24, 11]], 3], [[[34, 11], [42, 11]], 3], [[[28, 14], [28, 26]], 3]]: p.path(w[0], w[1], T.COBBLE)
 	p.rect(19, 4, 19, 13, T.STONE)
 	p.rect(21, 6, 15, 9, T.WOOD)

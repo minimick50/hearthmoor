@@ -180,22 +180,27 @@ func refresh_worn() -> void:
 
 # ---------------------------------------------------------------- prayer
 func _prayer() -> void:
-	for i in DB.PRAYERS.size():
-		var p: Dictionary = DB.PRAYERS[i]
+	var all := DB.PRAYERS.duplicate()
+	all.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.level) < int(b.level))
+	for i in all.size():
+		var p: Dictionary = all[i]
 		var b := Button.new()
-		b.position = Vector2(10 + (i % 4) * 54, 10 + (i / 4) * 52)
-		b.size = Vector2(50, 48)
+		b.position = Vector2(10 + (i % 4) * 54, 8 + (i / 4) * 45)
+		b.size = Vector2(50, 42)
 		b.focus_mode = Control.FOCUS_NONE
-		var what := ""
-		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): what = "Raises %s by %d%%." % [k.capitalize(), roundi((p[k] - 1.0) * 100)]
-		if p.has("ward"): what = "Blocks %s attacks from monsters." % p.ward
-		if p.id == "rapid_heal": what = "Hitpoints come back twice as fast."
-		if p.id == "protect_item": what = "Keep one extra item if you die."
-		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, what]
+		var what: Array = []
+		var up: Array = []
+		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): up.append("%s by %d%%" % [k.capitalize(), roundi((p[k] - 1.0) * 100)])
+		if not up.is_empty(): what.append("Raises %s." % ", ".join(up))
+		if p.has("ward"): what.append("Blocks %s attacks from monsters." % p.ward)
+		if p.id == "rapid_heal": what.append("Hitpoints come back twice as fast.")
+		if p.id == "protect_item": what.append("Keep one extra item if you die.")
+		if p.has("desc"): what.append(p.desc)
+		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
 		tabs["prayer"].add_child(b)
-		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(8, 7), 34)]
-	info = Ui.label(tabs["prayer"], "", Vector2(68, 282), Ui.YELLOW, 18, 160, HORIZONTAL_ALIGNMENT_CENTER)
+		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(8, 4), 34)]
+	info = Ui.label(tabs["prayer"], "", Vector2(0, 282), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	refresh_prayer()
 
 func refresh_prayer() -> void:
@@ -204,7 +209,7 @@ func refresh_prayer() -> void:
 		var ok := Game.lvl("prayer") >= int(p.level)
 		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8c078") if on else Color("#4d4335")))
 		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.25, 0.25, 0.25)
-	info.text = "Points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
+	info.text = "Prayer points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 
 # ---------------------------------------------------------------- magic
 func _magic() -> void:

@@ -32,7 +32,7 @@ static var DEFS := {
 	"stairs_up": {"name": "Stairs", "model": "stairs", "opt": ["Climb-up"], "ex": "Up you go.", "h": 1.6}, "stairs_down": {"name": "Stairs", "model": "stairs_down", "opt": ["Climb-down"], "ex": "Mind your step.", "h": 0.5},
 	"ladder_up_up": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "A sturdy ladder.", "h": 2.4}, "ladder_up_down": {"name": "Ladder", "model": "trapdoor", "opt": ["Climb-down"], "ex": "A way down.", "h": 0.4},
 	"ag_log": {"name": "Log balance", "model": "stump_big", "opt": ["Walk-across"], "ex": "Don't look down.", "h": 0.6}, "ag_net": {"name": "Climbing net", "model": "climb_net", "opt": ["Climb-over"], "ex": "Up and over.", "h": 2.2}, "ag_hurdle": {"name": "Hurdle", "model": "hurdle", "opt": ["Jump-over"], "ex": "I can jump this.", "h": 0.8}, "ag_rope": {"name": "Rope swing", "model": "rope_swing", "opt": ["Swing-on"], "ex": "Hold on tight!", "h": 3.0}, "ag_pipe": {"name": "Pipe", "model": "pipe", "opt": ["Squeeze-through"], "ex": "It's a tight fit.", "h": 1.0}, "ag_stones": {"name": "Stepping stones", "model": "stepping_stone", "opt": ["Cross"], "ex": "A shortcut across the river.", "h": 0.5}}
-const RUNE_COL := {"air": "#dfe6ee", "mind": "#e8892c", "water": "#3465d6", "earth": "#a8743c", "fire": "#ff4a28", "chaos": "#e0c02a", "nature": "#3aa845", "law": "#4aa9e8", "death": "#f2f2f2"}
+const RUNE_COL := {"air": "#dfe6ee", "mind": "#e8892c", "water": "#3465d6", "earth": "#a8743c", "fire": "#ff4a28", "chaos": "#e0c02a", "nature": "#3aa845", "law": "#4aa9e8", "death": "#f2f2f2", "dusk": "#e8a060"}
 
 var data: Dictionary = {}
 var mi: MeshInstance3D

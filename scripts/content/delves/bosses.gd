@@ -91,7 +91,7 @@ static func _act(n: Npc, t: int) -> bool:
 				var l := _floor().filter(func(q: Vector2i) -> bool: return n.dist(q) >= 5)
 				for i in 2: if not l.is_empty(): _add("dl_drone", l.pick_random())
 				return true
-			if t % 13 == 9: _strike(Hazard.line(c, p.tile, 9), 3, 1.0, "#f0b020"); return true
+			if t % 17 == 9: _strike(Hazard.line(c, p.tile, 9), 3, 1.0, "#f0b020"); return true
 		30: if t % 15 == 8: n.play("slash", 0.8); _strike(Hazard.around(p.tile, 1), 3, 1.0); return true
 		35:
 			if n.hp * 4 < n.max_hp * (3 - st.calls) and st.calls < 3:
@@ -158,7 +158,7 @@ static func _drones(n: Npc) -> void:
 		if a.id != "dl_drone": continue
 		a.target = null
 		if n.dist(a.tile) <= 1:
-			n.hp = mini(n.max_hp, n.hp + 5)
+			n.hp = mini(n.max_hp, n.hp + 3)
 			n.say("Thank you, dear.")
 			st.adds.erase(a)
 			Game.world.remove_npc(a)

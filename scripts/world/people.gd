@@ -132,7 +132,8 @@ static func dressed(equip: Dictionary, look: Dictionary) -> Array:
 	if hair == "bald": hair = "hair_bald" if look.get("tonsure", false) else ""
 	var hides_face := false
 	if not hat.is_empty():
-		var kind: String = {"helm": "helm", "coif": "hood", "wizhat": "wizhat"}.get(hat.model, hat.model)
+		# Every kind of hat is worn as one of the shapes that people have.
+		var kind: String = {"coif": "hood", "cap": "strawhat", "plume_hat": "strawhat", "society_hat": "strawhat", "woolly_hat": "coif", "nightcap": "coif", "s_nightcap": "coif", "la_wreath": "crown"}.get(hat.model, hat.model)
 		if hat.has("wear"): kind = hat.wear
 		out.append(kind)
 		cols["head"] = hat.col

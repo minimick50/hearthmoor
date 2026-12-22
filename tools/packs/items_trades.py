@@ -5,7 +5,7 @@ def it(id, name, ex, value, model, col, col2="#6b4a2b", **k): I[id] = dict(name=
 def eq(slot, req, **b): return dict(slot=slot, req=req, bonus=b)
 # ---- seeds and fruit
 for i, n, ex, v, c in (("tr_acorn", "Acorn", "Great things, eventually.", 40, "#8a6a3a"), ("tr_willow_seed", "Willow seed", "It is already drooping.", 120, "#8aa85a"), ("tr_maple_seed", "Maple seed", "It comes with its own wing.", 320, "#c8642a"),
-    ("tr_yew_seed", "Yew seed", "Dark, slow and very small.", 800, "#7a2a2a"), ("tr_elder_seed", "Elder seed", "It is older than you are.", 1900, "#4a3a6a"), ("tr_apple_pip", "Apple pip", "You ate around it.", 50, "#5a3420"), ("tr_pear_pip", "Pear pip", "Like an apple pip, but with standards.", 140, "#3a2a1a"),
+    ("tr_yew_seed", "Yew seed", "Dark, slow and very small.", 800, "#7a2a2a"), ("tr_elder_seed", "Elder seed", "It is older than you are.", 1900, "#4a3a6a"), ("tr_kingswood_seed", "Kingswood seed", "It is standing to attention.", 4200, "#a8542a"), ("tr_apple_pip", "Apple pip", "You ate around it.", 50, "#5a3420"), ("tr_pear_pip", "Pear pip", "Like an apple pip, but with standards.", 140, "#3a2a1a"),
     ("tr_quince_pip", "Quince pip", "Nobody is quite sure what it wants to be.", 360, "#c8a02a"), ("tr_cherry_stone", "Cherry stone", "Tinker, tailor, soldier.", 850, "#d8b890"), ("tr_lemon_pip", "Lemon pip", "It has a hard life ahead, and it knows.", 2000, "#e8dc9a")):
     it(i, n, ex + " Plant it in a %s plot." % ("timber" if "seed" in i or i == "tr_acorn" else "fruit"), v, "seeds", c, stack=True)
 for i, n, ex, v, c, h in (("apple", "Apple", "One a day, they say, and then do not say what happens.", 20, "#c8342a", 3), ("pear", "Pear", "Ripe for about eleven minutes.", 45, "#a8b83a", 4), ("quince", "Quince", "Do not eat it like that. You will want to eat it like that.", 90, "#e0b830", 5),
@@ -23,7 +23,7 @@ for t, n, c, v, rq, a, r in (("bronze", "Bronze", "#c08a4a", 2, 1, 6, 5), ("iron
     it("tr_%s_tips" % t, n + " dart tips", "Sharp at one end, which is the point.", v, "arrowtips", c, stack=True)
     it("tr_%s_dart" % t, n + " dart", "Throw it. Do not run after it.", v + 3, "thorn_dart", c, "#e8e4d8", stack=True, thrown=True, speed=4, range=6, equip=eq("weapon", {"ranged": rq}, atk_ranged=a, rstr=r))
 # ---- birdhouses
-for t, n, c, v in (("normal", "Plain", "#a8804e", 20), ("oak", "Oak", "#9a7040", 50), ("willow", "Willow", "#b09a5a", 110), ("maple", "Maple", "#b8683a", 220), ("yew", "Yew", "#7a3f2a", 420), ("elder", "Elder", "#5a4a7a", 850)): it("tr_house_" + t, n + " birdhouse", "One room, no stairs, good views.", v, "tr_birdhouse", c, "#4a2f1c")
+for t, n, c, v in (("normal", "Plain", "#a8804e", 20), ("oak", "Oak", "#9a7040", 50), ("willow", "Willow", "#b09a5a", 110), ("maple", "Maple", "#b8683a", 220), ("yew", "Yew", "#7a3f2a", 420), ("elder", "Elder", "#5a4a7a", 850), ("kingswood", "Kingswood", "#a8542a", 1500)): it("tr_house_" + t, n + " birdhouse", "One room, no stairs, good views.", v, "tr_birdhouse", c, "#4a2f1c")
 # ---- potions
 for p, n, c, v in (("angler", "Angler's potion", "#4aa0b8", 60), ("sneaking", "Sneaking potion", "#5a5a7a", 80), ("workshop", "Workshop potion", "#b87a3a", 160), ("greater_energy", "Greater energy potion", "#e8c040", 340), ("greater_prayer", "Greater prayer potion", "#60e0d0", 520), ("greater_battle", "Battle potion", "#c0302a", 1400)):
     for d in (3, 2, 1): it("%s_potion_%d" % (p, d), "%s(%d)" % (n, d), "%d dose%s. It smells like hard work." % (d, "" if d == 1 else "s"), v * d // 3 + 4, "potion%d" % d, c, potion=p, dose=d)

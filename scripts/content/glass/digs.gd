@@ -36,7 +36,7 @@ static func dig(o: WorldObject) -> void:
 	if Game.free_slots() == 0: Game.say("There is no room in your bag for the past."); return
 	var p: Player = Game.player
 	Game.say("You start to dig, politely.")
-	p.model.hold(DB.TIERS[pick] + "_pickaxe", "")
+	p.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
 	p.face_target = o
 	p.start("mine", 5, func() -> bool:
 		if o.depleted: return Actions._end_gather()

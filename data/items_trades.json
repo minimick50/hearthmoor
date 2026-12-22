@@ -44,6 +44,15 @@
   "col2": "#6b4a2b",
   "stack": true
  },
+ "tr_kingswood_seed": {
+  "name": "Kingswood seed",
+  "examine": "It is standing to attention. Plant it in a timber plot.",
+  "value": 4200,
+  "model": "seeds",
+  "col": "#a8542a",
+  "col2": "#6b4a2b",
+  "stack": true
+ },
  "tr_apple_pip": {
   "name": "Apple pip",
   "examine": "You ate around it. Plant it in a fruit plot.",
@@ -471,6 +480,14 @@
   "value": 850,
   "model": "tr_birdhouse",
   "col": "#5a4a7a",
+  "col2": "#4a2f1c"
+ },
+ "tr_house_kingswood": {
+  "name": "Kingswood birdhouse",
+  "examine": "One room, no stairs, good views.",
+  "value": 1500,
+  "model": "tr_birdhouse",
+  "col": "#a8542a",
   "col2": "#4a2f1c"
  },
  "angler_potion_3": {

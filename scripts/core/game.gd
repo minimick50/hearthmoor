@@ -286,9 +286,9 @@ func remove_at(slot: int, n := 1) -> void:
 	inv_changed.emit()
 
 func best_tool(kind: String, skill: String) -> int:
-	for i in range(5, -1, -1):
-		var id: String = DB.TIERS[i] + "_" + kind
-		if has_tool(id) and lvl(skill) >= [1, 1, 6, 21, 31, 41][i]: return i
+	for i in range(6, -1, -1):
+		var id: String = DB.TOOLS[i] + "_" + kind
+		if has_tool(id) and lvl(skill) >= [1, 1, 6, 21, 31, 41, 90][i]: return i
 	return -1
 
 # ---------------------------------------------------------------- equipment

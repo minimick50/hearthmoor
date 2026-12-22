@@ -26,6 +26,7 @@ func tables() -> Dictionary:
 		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It is waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
 	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % d.name, {"do": ["delve", str(d.lv)]}])
 	return {"NPCS": R.npcs(Bosses.brain), "LOOKS": R.LOOKS, "OBJECTS": things,
+		"TRACKS": {"under": ["Candle, String, Biscuit", "The Unders, near the top."], "under_deep": ["No Candle", "The Unders, further down."]},
 		"CLIMATES": {"dl_honey": ["#0a0602", "#140c04", 13.0, 36.0, "#c0a070", 0.62, "#ffd080", 0.40], "dl_choir": ["#040c0c", "#081616", 13.0, 36.0, "#88b0a8", 0.62, "#b8f0e0", 0.34], "dl_hearth": ["#0c0604", "#1a0c06", 15.0, 42.0, "#c0a090", 0.66, "#ffc080", 0.44]},
 		"COLLECTION": {"The Unders": R.ALL.map(func(d: Dictionary) -> String: return d.item) + ["dl_lamp", "dl_hat", "dl_coat", "dl_trews"]},
 		"DIARIES": {"unders": {"name": "The Unders", "giver": "dl_orla", "tiers": {

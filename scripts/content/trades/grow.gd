@@ -8,7 +8,9 @@ static func all(k: String) -> Dictionary:
 
 # ---------------------------------------------------------------- trees
 static func kinds(o: WorldObject) -> Dictionary: return R.TIMBER if o.id == "tr_plot_timber" else R.FRUIT
-static func plot(o: WorldObject) -> Dictionary: return all("tr_plots").get(str(int(o.data.k)), {})
+static func plot(o: WorldObject) -> Dictionary:
+	var p: Dictionary = all("tr_plots").get(str(int(o.data.k)), {})
+	return p if p.is_empty() or kinds(o).has(p.s) else {}
 static func row(o: WorldObject) -> Array: return kinds(o)[plot(o).s]
 
 ## empty, growing, grown (nobody has looked yet) or ready.
@@ -99,7 +101,7 @@ static func _fell(o: WorldObject) -> void:
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe for that."); return
 	var p: Player = Game.player
-	p.model.hold(DB.TIERS[axe] + "_axe", "")
+	p.model.hold(DB.TOOLS[axe] + "_axe", "")
 	p.face_target = o
 	# It is your own tree, so it comes down more easily than a wild one.
 	p.start("chop", 4, func() -> bool:
