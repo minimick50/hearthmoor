@@ -27,7 +27,7 @@ static func tables(_k: Pack) -> Dictionary: return {
 		"lorn": look("#b8805a", "#4a3018", "#2e2438", "#2e2438", "#a83a5a", ["hair_curly", "robe", "sleeves_wide", "skirt", "bare_feet"]),
 		"lorn_home": look("#b8805a", "#4a3018", "#7a8a5a", "#5a4a3a", "#d8ccb0", ["hair_curly", "shirt", "vest", "sleeves", "trousers", "shoes"]),
 		"precentor": look("#a8b0a8", "#d8d8dc", "#4a2438", "#3a1c2c", "#c9a23a", ["hair_bald", "beard_long", "robe", "sleeves_wide", "skirt", "shoes", "cape"], {"cape": "#2a1420", "weapon": "staff"}),
-		"ghoul": look("#8a9a7a", "#3a2a1f", "#4a4438", "#3a342c", "#5a5444", ["goblin_face", "jerkin", "forearms", "trousers", "bare_feet"], {"build": {"lean": 22, "handL": [1.4, 1.3, 1.4], "handR": [1.4, 1.3, 1.4], "armL": [0.9, 1.1, 0.9], "armR": [0.9, 1.1, 0.9]}}),
+		"ghoul": look("#9aa694", "#8a8478", "#5a5448", "#4a443c", "#6a6454", ["hair_long", "bib", "tunic", "sleeves_short", "forearms", "trousers", "bare_feet"], {"weapon": "toasting_fork", "build": {"lean": 22, "handL": [1.4, 1.3, 1.4], "handR": [1.4, 1.3, 1.4], "armL": [0.9, 1.1, 0.9], "armR": [0.9, 1.1, 0.9]}}),
 		"hollow_guard": look("#c8c4b4", "#2a2a2e", "#3a3a44", "#33333c", "#6a5a3a", ["helm_open", "plate", "plate_arms", "gauntlets", "plate_legs", "boots", "cape"], {"plate": "#4a5058", "head": "#4a5058", "hands": "#3f444c", "cape": "#3a1a30", "weapon": "verdite_sword", "shield": "verdite_shield"})},
 	"OBJECTS": {
 		"mabry_kettle": {"name": "Mabry's kettle", "model": "tea_stove", "opt": ["Make-tea"], "ex": "It has been about to boil since breakfast.", "h": 1.2, "station": "fire"},

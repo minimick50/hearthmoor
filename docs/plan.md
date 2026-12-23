@@ -56,7 +56,9 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Vows are wax seals, spells are paper charms and tickets, and quests have a candle each instead of three colours
 - [x] Coasts with headlands, where there were straight edges
 - [x] Seventeen shapes of fish, where there was one in seventeen colours
-- [ ] Look again at: the people (guards, bandits, ogres), ores and bars, and the first ten minutes
+- [x] Ogres with napkins and stew-pots, bandits hung with purses, acolytes with nobody inside, a Tor giant with a nest
+- [x] The first advice in the game is about the Hearth, and not about logs, fire and fish in that order
+- [ ] Look again at: ores and bars, the guards, and the first ten minutes as somebody new plays them
 
 ## Ideas for next, not started
 - [ ] Try it on a real phone, and watch somebody new play the first ten minutes

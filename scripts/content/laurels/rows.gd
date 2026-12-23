@@ -108,5 +108,5 @@ static func _looks() -> Dictionary: return {
 	"la_crabtree": _look("#b07850", "#e8e4dc", "#2a4a6a", "#3a3a42", "#d8d0b8", ["hair_bald", "beard", "jerkin", "sleeves_short", "forearms", "trousers", "boots"]),
 	"la_mate": _look("#7a4e34", "#1f1814", "#2a4a6a", "#4a4438", "#d8d0b8", ["hair_tail", "shirt", "vest", "sleeves_short", "forearms", "trousers", "boots"]),
 	"la_knight": _look("#d8b090", "#d8d4cc", "#6a7a9a", "#5a5a64", "#c8a040", ["helm_open", "moust", "plate", "sleeves", "trousers", "shoes"], {"plate": "#a8acb4", "head": "#a8acb4"}),
-	"la_ogre": _look("#8a9a6a", "#4a3a2a", "#6a4a6a", "#4a4a3a", "#c8a040", ["hair_crop", "ears", "vest", "forearms", "trousers", "bare_feet"]),
+	"la_ogre": _look("#8a9a6a", "#4a3a2a", "#6a4a6a", "#4a4a3a", "#c8a040", ["hair_crop", "moust", "shirt", "vest", "sleeves", "bib", "trousers", "slippers"]),
 	"la_lich": _look("#c8ccb8", "#e8e4d8", "#5a2a4a", "#5a2a4a", "#e0c060", ["skull_head", "ribs", "limb_bones", "robe", "sleeves_wide", "skirt", "necklace", "shoes"])}

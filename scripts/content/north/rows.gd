@@ -60,7 +60,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"wendel": _look("#d9a679", "#d8d4cc", "#4a6a3a", "#5a4a34", "#8a6a3a", ["strawhat", "under", "beard_long", "jerkin", "sleeves", "trousers", "boots"], {"head": "#5a4a2a", "weapon": "steel_axe", "build": {"lean": 8}}),
 		"pim": _look("#f0c8a0", "#f0f0f0", "#e8e8f0", "#c8c8d8", "#a8a8c8", ["hair_long", "beard_long", "robe", "sleeves_wide", "skirt", "shoes"], {"build": {"lean": 10}}),
 		"salesman": _look("#e0b088", "#2a2018", "#3a4a6a", "#2a3448", "#d8b040", ["hair_side", "moust", "shirt", "vest", "sleeves", "trousers", "shoes"]),
-		"cutthroat": _look("#b8805a", "#3a2a1f", "#3a3238", "#2a262a", "#6a2f2a", ["hood", "jerkin", "sleeves", "gauntlets", "trousers", "boots"], {"head": "#6a2f2a", "hands": "#2a231c", "weapon": "steel_dagger"}),
+		"cutthroat": _look("#b8805a", "#3a2a1f", "#3a3238", "#2a262a", "#6a2f2a", ["bicorne", "under", "kerchief", "vest", "shirt", "sleeves", "purses", "gauntlets", "trousers", "boots"], {"head": "#3a3440", "scarf": "#3f6f8a", "hands": "#2a231c", "weapon": "steel_dagger"}),
 		"red_nan": _look("#d9a679", "#b8321f", "#8a1f1f", "#2f2a35", "#d8b040", ["hair_long", "bodice", "vest", "sleeves", "gauntlets", "trousers", "boots", "cape"], {"cape": "#5a1414", "hands": "#2f2320", "weapon": "nans_cutlass", "build": SLIM}),
 		"vault_guard": _look("#c8935f", "#2a1f18", "#2f3440", "#23262e", "#c9a23a", ["hood", "jerkin", "sleeves", "trousers", "boots", "cape"], {"head": "#23262e", "cape": "#23262e", "weapon": "steel_sword"}),
 		"colm": _look("#d9a679", "#6a4a2a", "#5a5248", "#3a342c", "#3a342c", ["hood", "tunic", "sleeves", "trousers", "shoes"], {"head": "#6a2f2a", "build": {"lean": 12}}),

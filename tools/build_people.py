@@ -444,6 +444,48 @@ def night_shirt(m):
 @part
 def slippers(m):
     for s, x in SIDES: foot(m, s, x, W, "feet", .012); m.bone = "foot"+s; m.ball((x*.100, -.128, .090), .030, "#fdf6ea", sub=1, rough=.14, tex="fur"); m.loft(tube([(x*.098, .012, .080), (x*.098, .012, .118)], [(.062, .068), (.064, .070)], 8), "#fdf6ea", tex="fur", caps=(False, False))
+# ------------------------------------------------------------------ ogres eat out, bandits keep what they take, and there is nobody inside the Hollow King's servants
+@part
+def bib(m):
+    """A checked napkin the size of a tablecloth, tied at the back. It has seen some dinners."""
+    R = []; rows = ((1.500, .100, -.118, "chest"), (1.440, .150, -.150, "chest"), (1.340, .172, -.176, "chest"), (1.230, .165, -.176, ("torso", "chest", .5)), (1.120, .130, -.166, "torso"), (1.030, .070, -.160, ("hips", "torso", .5)))
+    for z, w, y, b in rows: R.append([(w*(k/3-1), y+.055*(k/3-1)**2, z-.02*abs(k/3-1)) for k in range(7)])
+    B = [r[3] for r in rows]; m.loft(R, lambda k, i: ("#f8f2e6", "#d86a58")[(k+i) % 2], tex="cloth", bones=B, closed=False, ghost=True); m.loft([list(reversed([(x, y+.006, z) for x, y, z in r])) for r in R], "#d8c8b8", tex="cloth", bones=B, closed=False, ghost=True); m.bone = "chest"
+    m.loft([oval((0, .006, 1.500), .118, .102, 14, 2.1, (-6, 0, 0)), oval((0, .008, 1.532), .092, .088, 14, 2.1, (-6, 0, 0))], "#d86a58", tex="cloth", caps=(False, False)); [m.ball((x, .110, 1.520), .034, "#f8f2e6", (1.3, .6, .8), 1) for x in (-.034, .034)]; [m._add([(x-.022, y, z), (x+.018, y-.001, z+.010), (x+.012, y, z-.026)], [(0, 1, 2)], "#7a4a24") for x, y, z in ((.05, -.182, 1.30), (-.07, -.180, 1.22), (.02, -.180, 1.15))]
+@part
+def stewpot(m):
+    """It is still warm. There is a spoon in it."""
+    I = dye("#4a4650", "metal"); I2 = "#6a6672"; upside(m, [(1.752, .134), (1.756, .146), (1.800, .152), (1.880, .148), (1.930, .140), (1.932, .152), (1.946, .152), (1.948, .136)], [I, I, I, I, I2, I2, I2], tex="metal", tilt=(3, 0, 0)); m.bone = "head"
+    for x in (-1, 1): m.ring((x*.162, .006, 1.880), .030, .009, I2, 9, 4, (90, 0, 0), tex="metal")
+    m.cyl((.03, .02, 1.950), .150, .120, .022, I2, 16, (0, 14, 0), base=True, tex="metal"); m.ball((.036, .02, 1.990), .022, "#2a2018", sub=1); m.loft(tube([(-.09, .0, 1.93), (-.16, -.02, 2.06), (-.20, -.03, 2.13)], [.010, .011, .012], 5), dye("#a8784a", "grain")); m.loft(tube([(.10, -.115, 1.95), (.11, -.150, 1.90), (.108, -.152, 1.84)], [.014, .018, .020], 5), "#b8783a")
+@part
+def kerchief(m):
+    """Spotted, and tied over the nose."""
+    m.bone = "head"; R = []
+    for z, rx, f, b in ((1.700, .106, .128, .112), (1.655, .110, .134, .112), (1.600, .100, .128, .104), (1.545, .070, .112, .090), (1.480, .022, .118, .030)): R.append([(math.cos(math.radians(a))*rx, (f if math.sin(math.radians(a)) < 0 else b)*math.sin(math.radians(a)), z-(.0 if z > 1.5 else .0)) for a in [180+180*k/8 for k in range(9)]])
+    m.loft(R, lambda k, i: W if (k+i) % 3 else "#e8e8e8", "scarf", tex="cloth", closed=False); m.loft([list(reversed([(x*.985, y*.985, z) for x, y, z in r])) for r in R], D, "scarf", closed=False, ghost=True); [m.ball((x, y, z), .010, "#fdf6ea", (1, .5, 1), 0) for x, y, z in ((-.05, -.126, 1.655), (.04, -.128, 1.632), (-.01, -.132, 1.600), (.055, -.112, 1.585), (-.05, -.112, 1.580), (.0, -.120, 1.545))]
+    m.loft([oval((0, .004, 1.690), .110, .132, 14, 2, back=.116), oval((0, .004, 1.712), .109, .130, 14, 2, back=.115)], W, "scarf", caps=(False, False)); [m.loft(tube([(x*.02, .118, 1.700), (x*.05, .160, 1.650), (x*.06, .165, 1.590)], [.018, .022, .004], 5), W, "scarf") for x in (-1, 1)]
+@part
+def purses(m):
+    """Other people's. He knows them all by name."""
+    C = ["#8a4a34", "#4f6a4a", "#6a4a7a", "#b8863a", "#3f5f80", "#a83a44"]
+    def purse(p, r, c, b): m.bone = b; m.ball(p, r, c, (1, .82, 1.05), 1, .04, tex="cloth"); m.cyl((p[0], p[1], p[2]+r*.75), r*.42, r*.72, r*.55, shade(c, 1.15), 7, base=True, tex="cloth"); m.ring((p[0], p[1], p[2]+r*.85), r*.46, r*.12, "#e0b840", 7, 4)
+    m.loft(tube([(.150, -.070, 1.470), (.090, -.150, 1.360), (-.010, -.166, 1.220), (-.110, -.130, 1.090)], [(.012, .030)]*4, 4), LEATHER, bones=["chest", "chest", ("chest", "torso", .5), "torso"], ghost=True)
+    for k, (x, y, z, r, b) in enumerate(((.098, -.176, 1.330, .040, "chest"), (.030, -.196, 1.235, .044, ("chest", "torso", .5)), (-.048, -.186, 1.140, .040, "torso"), (-.172, -.066, .985, .050, "hips"), (-.100, -.142, .965, .044, "hips"), (.060, -.156, .970, .050, "hips"), (.150, -.100, .985, .042, "hips"), (.186, .010, .975, .046, "hips"))): purse((x, y, z), r, C[k % 6], b)
+@part
+def nobody(m):
+    """What is inside the hood: the dark, and two ends of candle that will not go out."""
+    m.bone = "head"; m.loft([oval((0, .0, z), rx, f, 12, 2, back=b) for z, rx, f, b in ((1.540, .080, .030, .090), (1.62, .104, .052, .110), (1.72, .106, .060, .120), (1.81, .088, .050, .105), (1.86, .040, .020, .060))], "#120e18")
+    for x in (-1, 1): m.cyl((x*.042, -.066, 1.688), .017, .016, .036, "#f0e4c4", 7, base=True); m.box((x*.042, -.068, 1.742), (.020, .020, .042), "#ffb43a", (0, 0, 45), top=.15); m.box((x*.042, -.076, 1.736), (.010, .010, .022), "#fff2b0", (0, 0, 45), top=.2)
+@part
+def overgrown(m):
+    """He has stood still for so long that things have moved in."""
+    R = random.Random(6); H = ["#8a5a9a", "#a878b4", "#5f7a3c", "#74903f"]
+    for s, x in SIDES:
+        m.bone = "arm"+s; m.ball((x*.205, .0, 1.478), .098, "#6d8a3e", (1.15, 1, .50), 1, .10, tex="grass")
+        for k in range(9): a = R.uniform(0, math.tau); r = R.uniform(.02, .09); px, py = x*.205+math.cos(a)*r*1.1, math.sin(a)*r; m.loft(tube([(px, py, 1.50), (px*1.03, py, 1.57+R.uniform(0, .04))], [.014, .003], 4), H[k % 4], tex="grass")
+    m.bone = "head"; m.loft([oval((0, .010, z), r, r*1.05, 12) for z, r in ((1.815, .098), (1.850, .130), (1.885, .138), (1.880, .098), (1.850, .070))], ["#7a5a34", "#94703f", "#6a4c2c", "#8a683a"], tex="straw"); [m.loft(tube([(math.cos(a)*.12, .01+math.sin(a)*.12, 1.86), (math.cos(a+.5)*.19, .01+math.sin(a+.5)*.18, 1.89)], [.006, .002], 4), "#5a4024") for a in (.4, 1.6, 2.7, 3.9, 5.2)]
+    [m.ball((x, y, 1.884), .032, "#bfe0e4", (1, 1, 1.25), 1) for x, y in ((-.035, -.01), (.035, .0), (.0, .05))]; m.ball((.075, -.085, 1.925), .038, "#a8482f", (1, 1.2, 1), 1); m.ball((.082, -.120, 1.958), .025, "#a8482f", sub=1); m.box((.084, -.150, 1.955), (.008, .026, .008), "#e8a030")
 def knob(m, a, b, r, k=1.75, mat="bone", n=5, bones=None):
     a, b = Vector(a), Vector(b); d = b-a; P = [a, a+d*.10, a+d*.24, a+d*.76, a+d*.90, b]; m.loft(tube(P, [r*k*.6, r*k, r, r, r*k, r*k*.6], n), W, mat, bones=bones)
 @part

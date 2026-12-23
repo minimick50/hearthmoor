@@ -235,15 +235,15 @@ func guide() -> void:
 					leave()
 					Game.hud.windows.open_next()
 					return
-				await npc("Open the Quests tab and look at the starter tasks. There's one for every skill, and each pays 100 coins.")
-				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some mudlings and cook them!")
+				if not Quest.started("keeping"): await npc("See the cold hearth in the middle of the square? The town is named after it. Wilf Tallow wants it lit again, and he can't do it on his own. You've an axe and a tinderbox. I'd start there.")
+				await npc("Supper is mudlings, if you net some at the docks and cook them on a fire. After that, follow your nose. The Journal has a page of starter tasks, and each of them pays 100 coins.")
 			1:
 				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
 				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. The Trapper's Camp is west of the forge. Merrin builds boats at the docks.")
 				await npc("There's a map beside the compass if you get lost.")
 			2:
-				await npc("Click a monster to fight it. Your weapon and your stance decide which skill you train. Chickens and rats are a good start.")
+				await npc("Click on something to fight it. What you hold, and how you hold it, decides what you get better at. The hens and the rats are a good start. Mind the jumpers.")
 				await npc("Bigger things draw back for a heavy blow, and a ring closes round them. Brace against blades. Step aside from arrows and spells. Or strike first, and hope.")
 				await npc("The later you leave it, the better it works. I left one far too late once. I don't recommend it.")
 				await npc("Eat something when your health runs low. If you die, you keep your three most valuable items and must fetch the rest.")
