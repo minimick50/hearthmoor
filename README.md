@@ -171,8 +171,6 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 
 ## Playing with friends
 
-*This is ready, and about to be switched on. Until it is, the game does not mention it.*
-
 Press **G**, or the button in the settings, and make a room. It has a code of six letters and numbers, and a link that has the code in it. Up to eight people who have the code can come in. You see each other walk, work, fight, sail and wave, and you can talk: press **T**, or **Say** over the belt. A green mark on the compass is a friend.
 
 Everybody keeps a game of their own. Monsters, quests, shops, weather and belongings are not shared, and nobody can touch anything of yours. Right-click a friend to follow them, wave at them, or stop hearing them.

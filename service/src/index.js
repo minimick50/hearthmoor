@@ -5,9 +5,11 @@ import { clean, cleanHello, CODE } from "./clean.js";
 
 const PROTOCOL = 1;
 const ROOM_FOR = 8;
-const STALE = 10 * 60 * 1000;
+// The game says something at least every forty seconds, unless it is in a tab that nobody is looking at.
+const STALE = 150 * 1000;
+const LOOK = 60 * 1000;
 // Why a door was shut. The game has a sentence for each.
-const NOBODY = 4001, FULL = 4002, TAKEN = 4003, OLD = 4004, NOISY = 4005, RUDE = 4006, ELSEWHERE = 4007;
+const NOBODY = 4001, FULL = 4002, TAKEN = 4003, OLD = 4004, NOISY = 4005, RUDE = 4006, ELSEWHERE = 4007, SILENT = 4008;
 
 function allowed(request, env) {
 	const from = request.headers.get("Origin");
@@ -73,15 +75,22 @@ export class Room extends DurableObject {
 		return new Response(null, { status: 101, webSocket: client });
 	}
 
-	// A line that has been silent for ten minutes is not coming back, and neither is somebody who has stood in the door for half a minute without a hello.
+	// A line that has gone silent is let go, so that nobody is left standing about after their computer has been shut. The game comes back by itself if it can.
+	// So is somebody who has stood in the door for half a minute without a hello.
 	sweep() {
 		const now = Date.now();
 		for (const ws of this.ctx.getWebSockets()) {
 			const a = ws.deserializeAttachment() || {};
 			const last = this.ctx.getWebSocketAutoResponseTimestamp(ws);
 			if (!a.gone && !a.hi && now - (a.since || 0) > 30000) this.dismiss(ws, RUDE, "no hello");
-			else if (!a.gone && now - Math.max(a.since || 0, a.heard || 0, last ? last.getTime() : 0) > STALE) this.dismiss(ws, NOISY, "silent");
+			else if (!a.gone && now - Math.max(a.since || 0, a.heard || 0, last ? last.getTime() : 0) > (Number(this.env.STALE) || STALE)) this.dismiss(ws, SILENT, "silent");
 		}
+	}
+
+	// Looks round once a minute, for as long as there is somebody to see a ghost.
+	async alarm() {
+		this.sweep();
+		if (this.people().length > 1) await this.ctx.storage.setAlarm(Date.now() + (Number(this.env.LOOK) || LOOK));
 	}
 
 	dismiss(ws, code, why) {
@@ -109,7 +118,7 @@ export class Room extends DurableObject {
 		return false;
 	}
 
-	webSocketMessage(ws, data) {
+	async webSocketMessage(ws, data) {
 		const a = ws.deserializeAttachment();
 		if (!a || a.gone) return;
 		if (this.tooFast(ws)) {
@@ -127,6 +136,7 @@ export class Room extends DurableObject {
 			ws.serializeAttachment({ ...a, hi, now: {}, heard: now });
 			ws.send(JSON.stringify({ t: "you", id: a.id, who }));
 			this.tell({ t: "in", id: a.id, ...hi }, ws);
+			if (who.length > 0 && (await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(now + (Number(this.env.LOOK) || LOOK));
 			return;
 		}
 		const c = clean(m);

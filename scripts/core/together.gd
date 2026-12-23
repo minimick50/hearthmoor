@@ -5,13 +5,13 @@ extends Node
 ## The rooms themselves are in service/. What is said here goes to the people in the room and is not kept.
 
 ## Where the rooms are. Empty means that there are none, and then nobody is offered any.
-const WHERE := ""
+const WHERE := "wss://hearthmoor-rooms.hearthmoor-game.workers.dev"
 const VERSION := 1
 const LETTERS := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 const EMOTES := {"wave": "Wave", "cheer": "Cheer", "clap": "Clap", "bow_low": "Bow", "dance": "Dance", "sit": "Sit down", "nod": "Nod", "shake": "Shake no", "shrug": "Shrug", "think": "Think"}
 const SLOTS := ["head", "body", "legs", "weapon", "shield", "cape", "feet", "hands", "neck", "ring", "ammo"]
 const WHY := {4001: "There is nobody in that room. Check the code, or ask them to make a new one.", 4002: "That room is full. Eight is the most.", 4003: "", 4004: "Your game and theirs are not the same version. Refresh the page, or get the newest download.",
-	4005: "The room did not hear from you for a long time.", 4006: "The room could not make sense of that.", 4007: "You came into the room from somewhere else."}
+	4005: "The room could not keep up with you.", 4006: "The room could not make sense of that.", 4007: "You came into the room from somewhere else."}
 ## How long to wait before trying a line that has gone dead again.
 const AGAIN := [2.0, 4.0, 8.0, 15.0, 30.0, 30.0, 60.0, 60.0]
 

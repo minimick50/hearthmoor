@@ -62,6 +62,12 @@ check(flood.shut === 4005 && a.all("say").length - was <= 31, `and a flood: ${fl
 const more = []; for (let i = 0; i < 9; i++) more.push(await come(r, "join", { hello: "P" + i }));
 check(more.some((p) => p.shut === 4002) && more.filter((p) => p.shut === 0).length <= 6, "eight is enough: " + more.map((p) => p.shut).join(" "));
 const ids = [a, b2, c, ...more].filter((p) => p.shut === 0).map((p) => p.got[0].id); check(new Set(ids).size === ids.length, "everybody has a number of their own");
+// ---------------- somebody whose computer has been shut (only when the rooms are told not to wait long: STALE and LOOK)
+if (process.env.QUICK) {
+	const g = code(); const x = await come(g, "new", { hello: "Awake" }); const y = await come(g, "join", { hello: "Ghost" }); y.ws.pause?.();
+	for (let i = 0; i < 12; i++) { x.send("ping"); await wait(500); }
+	check(x.all("out").length === 1 && x.ws.readyState === 1, "nobody is left standing about: " + JSON.stringify(x.all("out")));
+}
 // ---------------- the last one out
 for (const p of all) p.ws.terminate(); await wait(600);
 const after = await come(r, "join"); check(after.shut === 4001, "and when they have all gone, so has the room: " + after.shut);
