@@ -863,8 +863,8 @@ func _heath() -> void:
 		for x in W:
 			if ground[idx(x, z)] != T.HEATH or blocked[idx(x, z)] == 1: continue
 			var q := r.randf()
-			if q > 0.26 or used(x, z, 1): continue
-			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.03 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))
+			if q > 0.15 or used(x, z, 1): continue
+			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.02 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))
 
 func _finish() -> void:
 	_heath()

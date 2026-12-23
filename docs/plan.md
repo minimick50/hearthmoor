@@ -36,4 +36,6 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Every item picture redrawn, smooth and inked, in place of the 36 pixel ones
 - [x] Shops as a counter of price tags, and a way to take back what was sold by mistake
 - [x] The opening without a crowd in it
+- [x] Heather and gorse on the open moor; the Pit has seats and a ring, the Drowned Abbey has water in it, and the Tor has its stones
+- [x] People upstairs go out of sight with their floor
 - [ ] The weakest-looking places, one by one, from pictures

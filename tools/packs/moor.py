@@ -5,17 +5,17 @@ def props(P, g):
     def heather(cols, n):
         def f(m):
             m.ao = 0; m.smooth = 0; m.grad = (.82, 1.10); r = m.rng
-            for k in range(5): a = k*1.257+.3; m.ball((math.cos(a)*.15, math.sin(a)*.15, .055), .115, ("#4a5434", "#565c3a", "#434c30")[k % 3], (1, 1, .75), 1, .22)
+            for k in range(3): a = k*2.094+.3; m.ball((math.cos(a)*.12, math.sin(a)*.12, .050), .150, ("#4a5434", "#565c3a", "#434c30")[k % 3], (1, 1, .75), 1, .22)
             for k in range(n):
                 a = k*2.4; d = .055*math.sqrt(k)+.01; x, y = math.cos(a)*d, math.sin(a)*d; h = r.uniform(.15, .25)*(1.15-d*1.2); c = cols[k % len(cols)]
-                m.cyl((x, y, .06), .034, 0, h, c, 4, (math.degrees(-y)*1.15, math.degrees(x)*1.15, k*31), base=True)
+                m.cyl((x, y, .06), .040, 0, h, c, 3, (math.degrees(-y)*1.15, math.degrees(x)*1.15, k*31), base=True)
         return f
-    P["heather_a"] = heather(("#a86ab0", "#9458a4", "#bb82bc", "#8a5098"), 24); P["heather_b"] = heather(("#b8789c", "#a4648c", "#c890ac", "#9a6a8a"), 19)
+    P["heather_a"] = heather(("#a86ab0", "#9458a4", "#bb82bc", "#8a5098"), 17); P["heather_b"] = heather(("#b8789c", "#a4648c", "#c890ac", "#9a6a8a"), 14)
     def gorse(m):
         m.ao = .4; m.smooth = 0; r = m.rng
         for x, y, z, s in ((0, 0, .26, .32), (.27, .09, .20, .23), (-.24, .13, .22, .25), (.04, -.24, .18, .22), (-.08, .26, .20, .20)): m.ball((x, y, z), s, ("#4c5c2c", "#566832")[int(s*100) % 2], (1, 1, .92), 1, .24)
-        for k in range(26):
-            a = k*2.4; q = (k+.5)/26; t = math.acos(1-q*1.15); d = .37; x, y, z = math.cos(a)*math.sin(t)*d, math.sin(a)*math.sin(t)*d, .24+math.cos(t)*.30; s = r.uniform(.045, .072); m.box((x, y, z), (s, s, s*.8), ("#f0c030", "#f8d858", "#e0a820")[k % 3], (k*37 % 60, k*23 % 50, k*41 % 90), top=.5)
+        for k in range(17):
+            a = k*2.4; q = (k+.5)/17; t = math.acos(1-q*1.15); d = .37; x, y, z = math.cos(a)*math.sin(t)*d, math.sin(a)*math.sin(t)*d, .24+math.cos(t)*.30; s = r.uniform(.045, .072); m.box((x, y, z), (s, s, s*.8), ("#f0c030", "#f8d858", "#e0a820")[k % 3], (k*37 % 60, k*23 % 50, k*41 % 90), top=.5)
     P["gorse"] = gorse
     # ------------------------------------------------ the Pit
     def stand(m):
