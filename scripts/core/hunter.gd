@@ -36,7 +36,7 @@ static func gear() -> int:
 	for s: String in Game.equip: t += int(DB.items[Game.equip[s].id].equip.bonus.get("trap", 0))
 	return t
 
-static func chance(prey: String) -> float: return clampf(0.42 + (Game.cur("hunter") + gear() - int(PREY[prey].level)) * 0.011 + Knacks.percent("hunter") / 100.0, 0.25, 0.98)
+static func chance(prey: String) -> float: return clampf(0.42 + (Game.cur("hunter") + gear() - int(PREY[prey].level)) * 0.011 + Knacks.percent("hunter") / 100.0, 0.25, 0.98 / Weather.help("trap")) * Weather.help("trap")
 
 static func kind_of(o: WorldObject) -> String: return o.data.trap if o.id == "trap" else o.id.trim_prefix("trap_")
 
@@ -219,7 +219,7 @@ static func net(n: Npc) -> void:
 	var p: Player = Game.player
 	if not Actions.need("hunter", q.level, "catch this butterfly"): return
 	if not Game.has_tool("butterfly_net"): Game.say("You need a butterfly net. Sable sells them at the Trapper's Camp."); return
-	if not Game.has("butterfly_jar"): Game.say("You need an empty butterfly jar."); return
+	if not Game.has("butterfly_jar") and not q.get("shake", false): Game.say("You need an empty butterfly jar."); return
 	if not Game.can_hold(q.loot[0][0]) and Game.count("butterfly_jar") > 1: Game.say("Your satchel is full."); return
 	p.face_target = n
 	p.model.hold("butterfly_net", "")
@@ -228,12 +228,13 @@ static func net(n: Npc) -> void:
 	Game.world.later(2, p.refresh_gear)
 	Sfx.play("bow", 0.4)
 	if randf() < chance(n.id):
-		Game.remove_item("butterfly_jar")
-		Game.give(q.loot[0][0])
+		# Moths are shaken, politely, and let go.
+		if not q.get("shake", false): Game.remove_item("butterfly_jar")
+		Game.give(q.loot[0][0], randi_range(int(q.loot[0][1]), int(q.loot[0][2])))
 		Game.add_xp("hunter", q.xp)
 		Game.event("hunt")
 		Game.note("hunt", n.id)
-		Game.say("You catch the %s and put it in a jar." % n.def.name.to_lower())
+		Game.say("You catch the %s%s" % [n.def.name.to_lower(), " and put it in a jar." if not q.get("shake", false) else ", shake it over your bag, and let it go. It gives you a look."])
 		vanish(n)
 	else: Game.say("The %s flutters out of reach." % n.def.name.to_lower())
 

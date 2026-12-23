@@ -130,7 +130,7 @@ static func mine(o: WorldObject) -> void:
 	p.start("mine", [5, 4, 4, 3, 3, 3, 3][pick_t], func() -> bool:
 		if o.depleted: return _end_gather()
 		Sfx.play("mine", 0.6)
-		if randf() < clampf((Game.cur("mining") + Crowd.company("mine") + pick_t * 8 + 25) / (70.0 * float(r.hard)), 0.03, 0.95):
+		if randf() < clampf((Game.cur("mining") + Crowd.company("mine") + pick_t * 8 + 25) / (70.0 * float(r.hard)) * Weather.help("dig"), 0.03, 0.95):
 			var ore: String = r.ore
 			if ore == "": ore = "uncut_" + String(["sapphire", "sapphire", "sapphire", "emerald", "emerald", "ruby", "diamond"].pick_random())
 			Game.gather(ore)
@@ -165,7 +165,7 @@ static func fish(o: WorldObject, opt: String) -> void:
 		if f.bait != "" and not Game.has(f.bait): Game.say("You have run out of %s." % DB.item_name(f.bait).to_lower()); return _end_gather()
 		for c: Array in f["catch"]:
 			if Game.lvl("fishing") < int(c[1]): continue
-			if randf() < clampf(0.28 + (Game.cur("fishing") + Crowd.company("fish") - int(c[1])) * 0.009, 0.0, 0.85):
+			if randf() < clampf(0.28 + (Game.cur("fishing") + Crowd.company("fish") - int(c[1])) * 0.009, 0.0, 0.85) * Weather.help("fish"):
 				if f.bait != "": Game.remove_item(f.bait)
 				Game.gather(c[0])
 				Game.say("Into the bag: %s." % DB.item_name(c[0]).to_lower().replace("raw ", ""))
@@ -301,7 +301,7 @@ static func light(slot: int) -> void:
 		Game.remove_item(id)
 		Game.world.spawn_fire(t, 100 + randi_range(0, 80))
 		Game.say("The wood takes. Mind your boots.")
-		Game.add_xp("firemaking", d[1])
+		Game.add_xp("firemaking", d[1] * Weather.help("kindle"))
 		Game.event("light")
 		Game.note("light", id)
 		Sfx.play("fire")
@@ -411,7 +411,7 @@ static func pickpocket(n: Npc) -> void:
 	p.model.play("use", 0.5)
 	Game.say("You drift a little too close to the %s." % n.def.name.to_lower())
 	p.busy = 2
-	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008 + Knacks.percent("thieving") / 100.0, 0.0, 0.97)) / Combat.prayer_mult("steady"):
+	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008 + Knacks.percent("thieving") / 100.0, 0.0, 0.97)) / Combat.prayer_mult("steady") / Weather.help("steal"):
 		var l: Array = d.loot.pick_random()
 		Game.give(l[0], randi_range(l[1], l[2]))
 		Game.add_xp("thieving", d.xp)

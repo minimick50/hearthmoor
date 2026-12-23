@@ -658,10 +658,10 @@ static func _fill(a: Adventurer, s: String, v: Dictionary) -> String:
 		3: s = s.trim_suffix(".") + ("!" if not s[-1] in ["!", "?"] else "")
 	var sk: String = v.get("skill", SKILL.get(SITES.get(a.job, {}).get("act", ""), style(m)))
 	var lv := int(v.get("level", lvl(m, sk)))
-	var goal := mini(99, (lv / 10 + 1) * 10)
-	var all := {"you": Game.player_name, "skill": sk.to_lower(), "level": lv, "goal": goal, "left": "one level" if goal - lv == 1 else "%d levels" % (goal - lv)}
+	var goal := mini(DB.TOP, (lv / 10 + 1) * 10)
+	var all := {"you": Game.player_name, "skill": sk, "level": lv, "goal": goal, "left": "one level" if goal - lv == 1 else "%d levels" % (goal - lv)}
 	all.merge(v, true)
-	all.skill = String(all.skill).to_lower()
+	all.skill = DB.skill_name(String(all.skill).to_lower()).to_lower()
 	for k: String in all: s = s.replace("{%s}" % k, str(all[k]))
 	return s[0].to_upper() + s.substr(1) if int(m.voice) in [0, 3] else s
 

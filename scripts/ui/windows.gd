@@ -653,7 +653,7 @@ func open_music() -> void:
 	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_settings() -> void:
-	open("settings", "Settings", Vector2(560, 452))
+	open("settings", "Settings", Vector2(560, 510))
 	# A list, because a function made here can only change what is inside something.
 	var at := [0]
 	var toggle := func(key: String, text: String, note: String, then := Callable()) -> void:
@@ -674,12 +674,14 @@ func open_settings() -> void:
 	toggle.call("ink", "Ink lines", "An outline round everything. Turn it off if the game is slow.", func(_on: bool) -> void: Settings.write("ink_asked", true))
 	toggle.call("far_view", "See further", "Draws more of the world. This one costs time too.")
 	toggle.call("day_turns", "Day and night", "If off, it is always the middle of the afternoon.")
+	toggle.call("weather", "Weather", "If off, it is always fair.")
+	toggle.call("flashes", "Lightning flashes", "If off, a storm only rumbles.")
 	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
 	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
 	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that is above your level." % Fingers.hold())
-	var y := 290.0
+	var y := 346.0
 	# The other adventurers: how many there are, and how much they say.
 	for q: Array in [["Other adventurers", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["What they say", "crowd_chat", ["All", "Quiet", "Off"]]]:
 		Ui.label(win, q[0], Vector2(28, y + 5), Ui.CREAM)

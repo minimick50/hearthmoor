@@ -25,6 +25,7 @@ static func _material() -> StandardMaterial3D:
 		_paint = StandardMaterial3D.new()
 		_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_paint.render_priority = Models.OVER_INK
 		_paint.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 		_paint.vertex_color_use_as_albedo = true
 		_paint.albedo_texture = t
@@ -83,6 +84,7 @@ static func _milk() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.render_priority = Models.OVER_INK
 	mat.vertex_color_use_as_albedo = true
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

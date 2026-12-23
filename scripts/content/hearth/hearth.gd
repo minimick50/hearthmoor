@@ -34,7 +34,7 @@ const PLAYERS := {
 
 func _init() -> void: id = "hearth"
 
-static func evening() -> bool: return Hours.now() >= 0.56 and Hours.now() < 0.94
+static func evening() -> bool: return Hours.real() >= 0.56 and Hours.real() < 0.94
 
 func tables() -> Dictionary:
 	var npcs := {
@@ -45,7 +45,7 @@ func tables() -> Dictionary:
 	var looks := {
 		"ha_wilf": {"skin": "#e0b898", "hair": "#c9b8a0", "shirt": "#7a3a2a", "legs": "#3a3440", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_side", "moustache", "jerkin", "sleeves", "trousers", "boots"]},
 		"ha_old": {"skin": "#8a5a3a", "hair": "#e8e4dc", "shirt": "#3f6f8c", "legs": "#2f4a5a", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_bun", "bodice", "sleeves", "skirt", "shoes", "necklace"]},
-		"ha_pedlar": {"skin": "#c98a60", "hair": "#2a1f18", "shirt": "#b9522f", "legs": "#4a4438", "feet": "#2a231c", "trim": "#f6bd55", "show": [], "parts": ["strawhat", "beard", "robe", "sleeves_wide", "cape", "boots"]},
+		"ha_pedlar": {"skin": "#c98a60", "hair": "#2a1f18", "shirt": "#b9522f", "legs": "#4a4438", "feet": "#2a231c", "trim": "#f6bd55", "show": [], "parts": ["strawhat", "beard", "robe", "sleeves_wide", "skirt", "cape", "boots"], "head": "#c0a25c", "cape": "#574271"},
 		"ha_ned": {"skin": "#d8bd72", "hair": "#c0a25c", "shirt": "#9a7f52", "legs": "#6a5a3a", "feet": "#5a4638", "trim": "#8a4a38", "show": [], "parts": ["strawhat", "tunic", "sleeves", "trousers", "boots"]}}
 	for d: Dictionary in [FOLK, PLAYERS]:
 		for k: String in d:
@@ -291,7 +291,7 @@ func _wait() -> void:
 	var names: Array = HOUR_NAMES.map(func(h: Array) -> String: return h[0])
 	Game.hud.choose("The porch is dry, and there is a seat in it. Wait until when?", names + ["Never mind"], func(i: int) -> void:
 		if i >= HOUR_NAMES.size(): return
-		var by := fposmod(float(HOUR_NAMES[i][1]) - Hours.now(), 1.0)
+		var by := fposmod(float(HOUR_NAMES[i][1]) - Hours.real(), 1.0)
 		await Scene.fade_out(0.6)
 		Game.flags["waited"] = fposmod(float(Game.flags.get("waited", 0.0)) + by, 1.0)
 		Sfx.play("bell")

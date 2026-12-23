@@ -1,0 +1,148 @@
+{
+ "moth_dust": {
+  "name": "Moth dust",
+  "examine": "It comes off on everything. In the Moth Market it is money, and everywhere else it is a nuisance.",
+  "value": 9,
+  "stack": true,
+  "model": "moth_heap",
+  "col": "#efe4b0",
+  "col2": "#8a7ac0"
+ },
+ "moon_hood": {
+  "name": "Moonsilk hood",
+  "examine": "It is easier to see out of than into. Worn at night, it teaches you a little more of everything.",
+  "value": 700,
+  "model": "coif",
+  "col": "#3b3568",
+  "col2": "#ffd98a",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_magic": 4,
+    "atk_magic": 2,
+    "trap": 2
+   }
+  }
+ },
+ "moon_shirt": {
+  "name": "Moonsilk shirt",
+  "examine": "Woven by something with six legs and strong opinions. Worn at night, it teaches you a little more of everything.",
+  "value": 1300,
+  "model": "robetop",
+  "col": "#3b3568",
+  "col2": "#ffd98a",
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_magic": 9,
+    "atk_magic": 4,
+    "trap": 3
+   }
+  }
+ },
+ "moon_skirt": {
+  "name": "Moonsilk skirts",
+  "examine": "They do not rustle. They sigh. Worn at night, they teach you a little more of everything.",
+  "value": 1100,
+  "model": "robeskirt",
+  "col": "#3b3568",
+  "col2": "#ffd98a",
+  "equip": {
+   "slot": "legs",
+   "req": {},
+   "bonus": {
+    "def_magic": 7,
+    "atk_magic": 3,
+    "trap": 2
+   }
+  }
+ },
+ "moon_slippers": {
+  "name": "Moonsilk slippers",
+  "examine": "They have never been indoors. Worn at night, they teach you a little more of everything.",
+  "value": 600,
+  "model": "boots",
+  "col": "#3b3568",
+  "col2": "#ffd98a",
+  "equip": {
+   "slot": "feet",
+   "req": {},
+   "bonus": {
+    "def_magic": 3,
+    "atk_magic": 1,
+    "trap": 1
+   }
+  }
+ },
+ "moth_cloak": {
+  "name": "Moth cloak",
+  "examine": "Two very large wings, freely given. Worn at night, it teaches you a little more of everything.",
+  "value": 1800,
+  "model": "cape",
+  "col": "#8a7ac0",
+  "col2": "#efe4b0",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_magic": 4,
+    "def_ranged": 4,
+    "trap": 3
+   }
+  }
+ },
+ "hand_lantern": {
+  "name": "Hand lantern",
+  "examine": "Some of somebody's lamplight, with a handle. Hold it, and it lights the way.",
+  "value": 900,
+  "model": "lantern",
+  "col": "#5a5c60",
+  "col2": "#ffd070",
+  "equip": {
+   "slot": "shield",
+   "req": {},
+   "bonus": {
+    "def_magic": 2,
+    "def_melee": 2,
+    "def_ranged": 2
+   }
+  }
+ },
+ "morning_dew": {
+  "name": "Vial of morning dew",
+  "examine": "Drink it for your breath and your candle, or pour it over something that is growing.",
+  "value": 60,
+  "model": "potion3",
+  "col": "#d8f4ff",
+  "col2": "#6b4a2b"
+ },
+ "star_bun": {
+  "name": "Star bun",
+  "examine": "It has a star on it, in icing. It is warm, and it is very late at night, and it is the best thing you have ever eaten.",
+  "value": 26,
+  "model": "cake",
+  "col": "#d8a050",
+  "col2": "#fff0d8",
+  "heal": 11
+ },
+ "moth_jar": {
+  "name": "Lamplight in a jar",
+  "examine": "It belongs on a post in Hearthmoor. It is humming.",
+  "value": 0,
+  "model": "jar",
+  "col": "#ffe39a",
+  "col2": "#ffb050",
+  "untradeable": true
+ },
+ "pet_moth": {
+  "name": "Bombazine",
+  "examine": "A moth the size of a cat. She thinks that you are a lamp.",
+  "value": 0,
+  "model": "feather",
+  "col": "#8a7ac0",
+  "col2": "#efe4b0",
+  "untradeable": true
+ }
+}

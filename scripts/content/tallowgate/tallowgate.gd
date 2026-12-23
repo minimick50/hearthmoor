@@ -85,6 +85,7 @@ func _show_water(near: bool) -> void:
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.render_priority = Models.OVER_INK
 		mat.vertex_color_use_as_albedo = true
 		_water = MeshInstance3D.new()
 		_water.mesh = st.commit()

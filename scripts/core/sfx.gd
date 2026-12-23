@@ -203,6 +203,7 @@ func _area() -> void:
 		var q: Array = LOOPS[o.id]
 		var v := 1.0 - o.position.distance_to(Game.player.position) / float(q[1])
 		if v > float(near.get(q[0], 0.0)): near[q[0]] = v
+	for f: String in ["loop_rain", "loop_wind"]: if Weather.sound(f) > 0.02: near[f] = Weather.sound(f)
 	for f: String in near:
 		if not _loops.has(f) and ResourceLoader.exists("res://assets/audio/%s.ogg" % f):
 			var p := _player(true)

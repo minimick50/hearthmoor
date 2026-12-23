@@ -31,5 +31,8 @@ void fragment() {
 	vec3 dyed = mix(vec3(0.19, 0.13, 0.31), vec3(1.10, 0.80, 0.50), smoothstep(0.04, 0.80, g)) * (0.30 + 0.86 * g) + col * 0.36;
 	col = mix(col, dyed, split * 0.46);
 	col = max(col * 1.10, vec3(0.0));
+	// Snow and white walls keep their grain: whatever is very bright is pressed together, and never quite reaches white.
+	vec3 over = max(col - 0.74, vec3(0.0));
+	col = min(col, vec3(0.74)) + 0.24 * (1.0 - exp(-over * 2.6));
 	ALBEDO = mix(col, ink, mark * 0.88);
 }

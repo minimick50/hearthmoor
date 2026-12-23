@@ -149,7 +149,7 @@ func _regen() -> void:
 		Game.special_energy = minf(100.0, Game.special_energy + 0.2)
 		if Game.ticks % 10 == 0: Game.stats_changed.emit()
 	if _ran: return
-	Game.energy = minf(100.0, Game.energy + (0.25 + Game.lvl("agility") / 120.0) * (1.25 if Goals.claimed("vale", "easy") else 1.0) * Knacks.more("firemaking"))
+	Game.energy = minf(100.0, Game.energy + (0.25 + Game.lvl("agility") / 120.0) * (1.25 if Goals.claimed("vale", "easy") else 1.0) * Knacks.more("firemaking") * Weather.help("breath"))
 
 func _step() -> void:
 	var steps: Array[Vector2i] = []

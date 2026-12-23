@@ -21,7 +21,12 @@ const BEGIN := 0.47
 ## Tests and pictures can hold the clock still.
 static var held := -1.0
 
-static func now() -> float: return held if held >= 0.0 else (fposmod(BEGIN + Game.clock / LONG + float(Game.flags.get("waited", 0.0)), 1.0) if Settings.read("day_turns") else 0.38)
+## The hour that it really is, for whatever only happens at certain times. It goes round even for somebody who has turned the dark off.
+static func real() -> float: return held if held >= 0.0 else fposmod(BEGIN + Game.clock / LONG + float(Game.flags.get("waited", 0.0)), 1.0)
+## The hour that it looks like.
+static func now() -> float: return real() if held >= 0.0 or Settings.read("day_turns") else 0.38
+static func night() -> bool: return real() >= 0.65 and real() < 0.95
+static func dawn() -> bool: return real() >= 0.95 or real() < 0.10
 
 static func title() -> String:
 	var t := now()

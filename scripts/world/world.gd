@@ -136,6 +136,7 @@ func _light(delta: float) -> void:
 		dark = h[7]
 		lean = h[8]
 		split = h[9]
+		Weather.tint(want)
 	if absf(sun.rotation_degrees.x - lean) > 0.2: sun.rotation_degrees.x = lean
 	if _light_now == want: return
 	if _light_now.is_empty(): _light_now = want
@@ -364,7 +365,7 @@ static func blob_mesh() -> Mesh:
 	var sm := ShaderMaterial.new()
 	sm.shader = Shader.new()
 	sm.shader.code = "shader_type spatial;\nrender_mode unshaded, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment() { float d = length(UV - 0.5) * 2.0; ALBEDO = vec3(0.05, 0.05, 0.08); ALPHA = COLOR.a * (1.0 - smoothstep(0.25, 1.0, d)); }"
-	sm.render_priority = -1
+	sm.render_priority = Models.OVER_INK - 5
 	pm.material = sm
 	_blob = pm
 	return pm
@@ -392,6 +393,8 @@ static var PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "
 func _still_shadows(node: Node3D, key: int) -> void:
 	var spots: Array = []
 	for o: WorldObject in _by_chunk.get(key, []):
+		# Whatever comes and goes would leave its shadow behind.
+		if WorldObject.row(o.id).has("if"): continue
 		if o.id.begins_with("fish_") or o.id.begins_with("wreck_") or o.id in ["house_door", "chart_spot", "race_start", "vd_arch", "patch", "wheat", "mooring", "house_spot", "trap", "fire"] or o.def.sea: continue
 		var kind: String = o.def.get("as", o.id)
 		spots.append([_on_slope(o.position.x, o.position.z, 2.0 * float(TREE_SHADE.get(o.id, TREE_SHADE.get(kind, 0.62 * maxf(o.size.x, o.size.y))))), 0.5 if TREE_SHADE.has(kind) else 0.42])
@@ -753,6 +756,7 @@ func later(ticks: int, fn: Callable) -> void: timers.append([Game.ticks + ticks,
 func tick() -> void:
 	Game.ticks += 1
 	Beat.tick()
+	Weather.tick()
 	Game.clock += DB.TICK
 	var due: Array = []
 	for t: Array in timers: if t[0] <= Game.ticks: due.append(t)
@@ -783,6 +787,8 @@ func tick() -> void:
 func _process(delta: float) -> void:
 	stream()
 	_light(delta)
+	Weather.frame(delta)
+	if Weather.flash > 0.0 and not _light_now.is_empty(): env.ambient_light_energy = _light_now[5] + Weather.flash
 	if DisplayServer.get_name() == "headless": return
 	_shadows()
 	_firelight()

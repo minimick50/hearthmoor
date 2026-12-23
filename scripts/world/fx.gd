@@ -19,6 +19,7 @@ static func paint(glow := true) -> StandardMaterial3D:
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.vertex_color_use_as_albedo = true
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.render_priority = Models.OVER_INK
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if glow: m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	return m

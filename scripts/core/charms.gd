@@ -31,6 +31,14 @@ static func use(id: String) -> bool:
 	return true
 
 ## The guild's working clothes: a little more experience in every skill that is not fighting.
+const MOONSILK := ["moon_hood", "moon_shirt", "moon_skirt", "moon_slippers", "moth_cloak"]
+## Moonsilk, worn at night: a little more of everything for each piece.
+static func moonlit() -> float:
+	if not Hours.night(): return 1.0
+	var n := 0
+	for i: String in MOONSILK: if worn(i): n += 1
+	return 1.0 + n * 0.02
+
 static func lesson(skill: String) -> float:
 	if skill in FIGHTING: return 1.0
 	var n := 0

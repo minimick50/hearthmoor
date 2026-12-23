@@ -2,6 +2,8 @@ class_name Models
 extends RefCounted
 ## Loads the Blender models and gives them the game's materials.
 
+## Anything see-through is drawn after the ink (see main.gd), or the ink would paint it out.
+const OVER_INK := 110
 const TEXTURES := ["flat", "plaster", "planks", "grain", "ashlar", "rubble", "brick", "rooftile", "slate", "thatch", "bark", "leaves", "metal", "cloth", "mail", "rock", "grass", "dirt", "cobble", "sand", "snow", "boards", "flags", "fur", "scales", "straw", "track"]
 static var _meshes: Dictionary = {}
 static var _scenes: Dictionary = {}
@@ -63,6 +65,7 @@ static func see_through(col: Color, a: float) -> StandardMaterial3D:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(col, a)
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.render_priority = OVER_INK
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_mats[k] = m
 	return _mats[k]

@@ -86,10 +86,11 @@ func run() -> void:
 	w = main.world
 	p = w.player
 	main.playing = false
+	Weather.held = "fair"
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -876,6 +877,7 @@ func test_hunter() -> void:
 					if b != null: near(b); p.interact(b, "Catch")
 				return Game.has(q.loot[0][0]), 80)
 			check(ok, "net a " + id)
+			if q.get("shake", false): Game.inv.fill(null); continue
 			Game.hp = 40
 			Actions.item_action(slot(q.loot[0][0]), "Release")
 			check(not Game.has(q.loot[0][0]) and (Game.hp > 40 or Game.boosts.values().any(func(v: Variant) -> bool: return int(v) > 0)), "releasing a %s helps you" % id)
@@ -2110,4 +2112,40 @@ func test_beat() -> void:
 	check(seen >= 2 and seen <= 5, "it draws back %d times in 60 ticks" % seen)
 	check(not Beat.fights(npc("chicken")), "chickens do not go in for that")
 	w.remove_npc(n)
+	fresh()
+
+## The weather: it changes by itself, belongs to the place, and is good for something.
+func test_weather() -> void:
+	fresh(50)
+	p.teleport(Vector2i(63, 65)); w.region_check(true)
+	Weather.held = ""
+	Game.clock = 100.0
+	check(Weather.now() == "fair", "a new game begins fair")
+	var seen := {}
+	for i in 400: Game.clock = 900.0 + i * Weather.SPELL; var k := Weather.now(); seen[k] = int(seen.get(k, 0)) + 1
+	check(seen.size() == 5 and not seen.has("snow") and int(seen.fair) > 120 and int(seen.storm) in range(15, 75), "every kind comes round on the moor: %s" % [seen])
+	for l: Array in [["snow", ["fair", "snow"]], ["desert", ["fair", "haze", "dust"]], ["cave", [""]], ["attic", [""]]]:
+		if not World.CLIMATES.has(l[0]): continue
+		var was := w.climate
+		w.climate = l[0]
+		var odd := []
+		for i in 120: Game.clock = 900.0 + i * Weather.SPELL; if not Weather.now() in l[1]: odd.append(Weather.now())
+		check(odd.is_empty(), "%s has weather of its own: %s" % [l[0], odd])
+		w.climate = was
+	Settings.write("weather", false)
+	check(Weather.now() == "" and Weather.help("fish") == 1.0, "it can be turned off")
+	Settings.write("weather", true)
+	for k: String in Weather.KINDS:
+		Weather.held = k
+		check(Weather.HELP.has(k) and Weather.title() != "", "%s does something" % k)
+	Weather.held = "rain"
+	Game.patches = {"x": {"seed": "potato_seed", "at": 500.0}}
+	for i in 10: Game.ticks += 1; Weather.tick()
+	check(float(Game.patches.x.at) == 497.0, "rain brings on the crops")
+	Game.patches = {}
+	Weather.held = "storm"
+	Weather.shown = "storm"; Weather.much = 1.0
+	check(Weather.sound("loop_rain") > 0.5 and Weather.sound("loop_wind") > 0.5, "a storm is loud")
+	Weather.much = 0.0; Weather.shown = "fair"
+	Weather.held = "fair"
 	fresh()
