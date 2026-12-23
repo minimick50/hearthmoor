@@ -159,7 +159,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	return false
 
 func _dates(o: WorldObject) -> void:
-	if not Game.can_hold("dates", 1): Game.say("Your bag is full."); return
+	if not Game.can_hold("dates", 1): Game.say("Your satchel is full."); return
 	var n := randi_range(2, 4)
 	Game.player.model.play("climb", 0.8)
 	Game.player.busy = 2
@@ -378,7 +378,7 @@ func _sift(o: WorldObject) -> void:
 	if not Quest.done("camel"): Game.say("Dr. Sprake says that nobody digs until she has read your ticket."); return
 	if not Actions.need("mining", 35, "sift this without breaking it"): return
 	if not Game.has_tool("spade"): Game.say("You need a spade. Wadi sells them in Tamarisk."); return
-	if Game.free_slots() == 0: Game.say("Your bag is full of the past already."); return
+	if Game.free_slots() == 0: Game.say("Your satchel is full of the past already."); return
 	var p: Player = Game.player
 	p.model.hold("spade", "")
 	p.face_target = o

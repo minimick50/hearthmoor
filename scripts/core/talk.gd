@@ -241,7 +241,7 @@ func guide() -> void:
 				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
 				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. The Trapper's Camp is west of the forge. Merrin builds boats at the docks.")
-				await npc("Click the World Map button under the minimap if you get lost.")
+				await npc("There's a map beside the compass if you get lost.")
 			2:
 				await npc("Click a monster to attack it. Your weapon and combat style decide which skill you train. Chickens and rats are a good start.")
 				await npc("Eat food when your Hitpoints run low. If you die, you keep your three most valuable items and must fetch the rest.")

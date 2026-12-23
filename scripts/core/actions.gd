@@ -74,7 +74,7 @@ static func travel_fade(t: Vector2i, msg: String) -> void:
 
 static func take(g: GroundItem) -> void:
 	if not Game.can_hold(g.id, 1):
-		Game.say("Your bag is full.")
+		Game.say("Your satchel is full.")
 		return
 	var left := Game.add_item(g.id, g.qty)
 	Sfx.play("pickup")
@@ -179,7 +179,7 @@ static func fish(o: WorldObject, opt: String) -> void:
 
 static func pick(o: WorldObject) -> void:
 	var id := "coconut" if o.id == "palm" else o.id
-	if not Game.can_hold(id): Game.say("Your inventory is full."); return
+	if not Game.can_hold(id): Game.say("Your satchel is full."); return
 	Game.player.model.play("bend" if id != "coconut" else "climb", 0.6)
 	Sfx.play("pickup", 0.6)
 	Game.add_item(id)
@@ -354,7 +354,7 @@ static func farm(o: WorldObject, opt: String) -> void:
 			var c: Dictionary = DB.CROPS[p.seed]
 			if not p.has("yield"): p["yield"] = randi_range(5, 8) + (2 if p.get("compost", false) else 0)
 			pl.start("bend", 2, func() -> bool:
-				if not Game.room_for(c.gives): Game.say("Your bag is full."); return _end_gather()
+				if not Game.room_for(c.gives): Game.say("Your satchel is full."); return _end_gather()
 				Game.gather(c.gives)
 				if Charms.worn("tr_amulet_harvest") and randf() < 0.2 and Charms.use("tr_amulet_harvest"): Game.give(c.gives)
 				Game.add_xp("farming", c.harvest)
@@ -434,7 +434,7 @@ static func pickpocket(n: Npc) -> void:
 static func stall(o: WorldObject) -> void:
 	var d: Dictionary = DB.STALLS[o.id]
 	if not need("thieving", d.level, "steal from this stall"): return
-	if Game.free_slots() == 0: Game.say("Your inventory is full."); return
+	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
 	for n: Npc in Game.world.npcs:
 		if n.id == "guard" and not n.dead and n.target == null and n.dist(Game.player.tile) <= 3:
 			n.say("Oi! I saw that!")
@@ -740,7 +740,7 @@ static func milk() -> void:
 static func shear(n: Npc) -> void:
 	if n.shorn > 0: Game.say("This one has nothing left to give."); return
 	if not Game.has("shears"): Game.say("You need some shears to do that."); return
-	if not Game.can_hold("wool"): Game.say("Your inventory is full."); return
+	if not Game.can_hold("wool"): Game.say("Your satchel is full."); return
 	Game.give("wool")
 	n.shorn = 50
 	n.refresh()

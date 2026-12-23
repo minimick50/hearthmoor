@@ -1,6 +1,8 @@
 # Hearthmoor
 
-A single-player, old-school style skilling RPG made in Godot 4.8. The models are made with Blender scripts. The art, sounds, maps and code were made for this project. The skills, the experience table and some monster ideas, such as crabs that look like rocks, follow Old School RuneScape. It is not connected to Jagex.
+A single-player game about a small town on a wide moor, and about getting good at things. Chop, brew, bake, sail, poke about under the ground, build a bridge with your own hands, and get to know the people, most of whom are in the middle of something.
+
+It is drawn like a storybook, in ink and dusk, and its pages are stitched out of felt. Every model, picture, tune, map and line was made for it, in Godot 4.8 and Blender.
 
 ## Play
 
@@ -27,18 +29,21 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Action | Control |
 |---|---|
 | Walk, use, attack | Left-click |
-| More options | Right-click |
+| Everything else you could do there | Right-click |
 | Turn the camera | Arrow keys, WASD, or drag with the middle mouse button |
 | Zoom | Mouse wheel |
-| Run | R, or the boot by the minimap |
-| Steer your boat | Left-click the water, the minimap or the sea chart |
+| Run or walk | R, or the lowest thread on your name card |
+| Which way is what | The strip along the top. Click it to face north |
+| Steer your boat | Left-click the water or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
 | Special attack, if your weapon has one | X |
-| World map | M. Drag it to move, use the wheel to zoom |
+| The map | M. Drag it to move, use the wheel to zoom. N puts a little one under your name |
+| Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
 | What an item does | Rest the mouse on it |
 | Bank tabs | Drag an item on to a tab, or right-click it |
-| Bigger text and buttons | Settings tab, then More settings |
-| Tabs | F1 to F8 |
+| Bigger writing, no ink lines, no night | The last ribbon, then *More settings* |
+| The pages at the side | The ribbons on the right, or F1 to F8. The same ribbon again shuts it |
+| What just happened | It fades away at the bottom left. The patch beside it has the whole day |
 | Close a window | Escape |
 
 On a phone or tablet, turn it sideways. Tap to walk or use something, press and hold for the menu that a right-click gives, drag to turn the camera, and pinch to zoom. Items, lists and the map can be dragged with one finger. The writing starts out bigger on a phone, and *More settings* can change that.
@@ -83,7 +88,7 @@ Four quests go with them. Orla has lost her brother down there, and when he is b
 
 Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcutting, Fletching, Firemaking and Construction. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
 
-The quest tab lists 30 starter tasks that lead you through most of the skills.
+The journal lists 30 starter tasks that lead you through most of the skills.
 
 ### Number Thirteen
 
@@ -96,11 +101,11 @@ Every half an hour or so something enormous turns up somewhere: a goose, a crab,
 ## Getting better
 
 - **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
-- **Where to train.** Click any skill in the skills tab, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
+- **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Agility and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The rune bench turns jewellery into charms (Runecraft).
 - **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
-- **The monster book.** In the Log tab, on the Slayer page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Slayer experience, presents, and a little more damage against that creature. Kills from older saves count.
+- **The monster book.** In the journal's log, on the Slayer page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Slayer experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Mining, Firemaking and Construction (and 50 in Agility, Runecraft and Prayer), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Magic, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Hitpoints. The magic tab has a page for them, and one each for fighting, travelling and everything else.
 - **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate fire, drakes and golems hate water, skeletons hate earth, and crabs hate air. The right spell hits more often, and harder.
@@ -152,11 +157,11 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 | `scripts/core/` | Skills, combat, farming, conversations, the exchange, saving |
 | `scripts/world/map_data.gd` | The map: the main island, the four small islands, buildings, trees, monsters |
 | `scripts/world/` | Pathfinding, movement, monsters, the world scene |
-| `scripts/ui/` | Side tabs, minimap, windows, right-click menu |
+| `scripts/ui/` | The name card, compass, pages, belt, speech bubbles and windows. The felt comes from `tools/make_felt.py` |
 | `data/items.json` | Every item. Made by `tools/gen_items.py` |
 | `tools/` | The Blender, item and sound scripts |
 | `assets_src/` | Blender files for the characters and scenery |
-| `docs/` | The Old School RuneScape review and how to add content |
+| `docs/` | The plan, and how to add content |
 | `scripts/content/` | Add-on packs for new lands, people and quests. See `docs/content-packs.md` |
 | `tests/` | The automatic tests |
 

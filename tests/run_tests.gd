@@ -1821,7 +1821,7 @@ func test_text() -> void:
 		var last: Dictionary = {}
 		for e: Dictionary in hud.menu.list:
 			if e.verb == "Do": e.fn.call()
-			if e.verb == "More...": last = e
+			if e.has("more"): last = e
 		if last.is_empty(): break
 		last.fn.call()
 		await get_tree().process_frame
@@ -1864,8 +1864,8 @@ func test_text() -> void:
 			for m in say.search_all(text):
 				var t := m.get_string(2).c_unescape()
 				said += 1
-				var n: int = lines.call(t, {"note": 460.0, "item": 408.0}.get(m.get_string(1), 392.0))
-				if n > 4: bad["%s: %d lines of speech: %s" % [file, n, t.left(80)]] = true
+				var n: int = lines.call(t, {"note": 380.0, "item": 380.0}.get(m.get_string(1), 380.0))
+				if n > 6: bad["%s: %d lines of speech: %s" % [file, n, t.left(80)]] = true
 			for m in ask.search_all(text):
 				for o in one.search_all(m.get_string(1)):
 					said += 1

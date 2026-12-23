@@ -176,7 +176,7 @@ static func shop() -> void:
 	Game.hud.choose("You have %d rosettes." % Game.count("rosette"), names + ["Nothing."], func(i: int) -> void:
 		if i >= GOODS.size(): return
 		var g: Array = GOODS[i]
-		if not Game.can_hold(g[1], g[2]): Game.say("Your bag is full."); return
+		if not Game.can_hold(g[1], g[2]): Game.say("Your satchel is full."); return
 		if not Game.remove_item("rosette", g[3]): Game.say("Umber Pock counts them twice. It is not enough either time."); return
 		Game.give(g[1], g[2])
 		Game.say("Umber Pock hands it over, and looks at the rosettes as if he had missed them."))

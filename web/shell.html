@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearthmoor</title>
 <style>
-html,body{margin:0;height:100%;background:#120e0a;overflow:hidden}
+html,body{margin:0;height:100%;background:#1c1328;overflow:hidden}
 #canvas{display:block;outline:none;touch-action:none}
-#load{position:absolute;inset:0;background:#120e0a url(index.png) center/cover no-repeat;image-rendering:pixelated;color:#f0e2c0;font:18px/1.4 Verdana,sans-serif}
+#load{position:absolute;inset:0;background:#1c1328 url(index.png) center/cover no-repeat;color:#f1e7d8;font:18px/1.4 Georgia,serif}
 @media(max-aspect-ratio:1/1){#load{background-size:contain}}
 #box{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(440px,84vw);text-align:center}
-#bar{height:22px;margin-top:10px;border:2px solid #1d1812;outline:2px solid #6b5d49;background:#2a231b}
-#fill{height:100%;width:0;background:#a8321c}
-#msg{text-shadow:0 2px 3px #000}
-#turn{display:none;position:fixed;left:0;right:0;top:42%;padding:14px;background:#120e0ae6;color:#f0e2c0;font:17px/1.4 Verdana,sans-serif;text-align:center;pointer-events:none}
+#bar{height:18px;margin-top:10px;border-radius:12px;border:3px solid #1c1328;outline:2px dashed #e6d8bf99;outline-offset:3px;background:#3f3054;overflow:hidden}
+#fill{height:100%;width:0;background:#f0a94a;border-radius:9px}
+#msg{text-shadow:0 0 6px #1c1328,0 2px 4px #1c1328}
+#turn{display:none;position:fixed;left:0;right:0;top:42%;padding:14px;background:#1c1328e6;color:#f1e7d8;font:17px/1.4 Georgia,serif;text-align:center;pointer-events:none}
 @media(orientation:portrait) and (pointer:coarse) and (max-width:600px){#turn{display:block}}
 </style>
 $GODOT_HEAD_INCLUDE
@@ -33,7 +33,7 @@ if (missing.length) fail('this browser is missing ' + missing.join(', '));
 else new Engine(config).startGame({onProgress(now, total) {
 	if (!total) return;
 	fill.style.width = Math.min(100, now / total * 100) + '%';
-	msg.textContent = now >= total ? 'Building the island' : 'Loading Hearthmoor, ' + (now / 1048576).toFixed(0) + ' of ' + (total / 1048576).toFixed(0) + ' MB';
+	msg.textContent = now >= total ? 'Lighting the lamps' : 'Loading Hearthmoor, ' + (now / 1048576).toFixed(0) + ' of ' + (total / 1048576).toFixed(0) + ' MB';
 }}).then(() => { load.remove(); document.getElementById('canvas').focus(); }, fail);
 document.getElementById('canvas').addEventListener('contextmenu', e => e.preventDefault());
 }

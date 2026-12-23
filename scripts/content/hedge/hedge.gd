@@ -32,7 +32,7 @@ func tables() -> Dictionary:
 		"OBJECTS": things, "SPELLS": spells,
 		"QUESTS": {"hedge": {"giver": "hd_quickset", "name": "The Other Book", "points": 2, "region": "The Vale", "level": "Medium", "length": "Medium", "start": "Talk to Mother Quickset, in the hedge by Millbrook Farm.", "needs": {"skills": {"magic": 45}}, "icon": "hd_book",
 			"stages": {1: "Mother Quickset will teach me hedge magic if I bring her four things. Nettles, from the bed at Millbrook Farm: I should wear gloves. Frost that has not melted, from beside the frozen gate in Hearthmoor: I need a knife. Thistledown, from the Ogre Hills: I need something to catch it in. Ivy, from an old stump in Greyoak Forest: I need an axe.", 2: "I have all four. They have to go between the pages in the right order. \"The one that stings was first awake. The cold came next, for the first one's sake. What flies was sown when both were done, and what holds on outlived each one.\""},
-			"rewards": {"xp": {"magic": 9000, "farming": 2500}, "items": [["hd_book", 1], ["nature_rune", 60], ["chaos_rune", 60]], "text": ["Hedge magic: twelve spells, on their own page of the magic tab"]}}},
+			"rewards": {"xp": {"magic": 9000, "farming": 2500}, "items": [["hd_book", 1], ["nature_rune", 60], ["chaos_rune", 60]], "text": ["Hedge magic: twelve spells, on a page of their own among your spells"]}}},
 		"COLLECTION": {"The hedge": ["hd_book"]}}
 
 func gifts() -> Array: return ORDER + ["hd_book"]

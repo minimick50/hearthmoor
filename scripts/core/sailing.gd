@@ -110,7 +110,7 @@ static func salvage(o: WorldObject) -> void:
 	var w: Dictionary = Sea.WRECKS[kind]
 	if int(Game.boat.hook) == 0: Game.say("You need a salvage hook on your boat. Merrin can fit one at the shipyard."); return
 	if not Actions.need("sailing", w.level, "salvage this wreck"): return
-	if Game.free_slots() == 0: Game.say("Your inventory is too full to hold any more salvage."); return
+	if Game.free_slots() == 0: Game.say("Your satchel is too full to hold any more salvage."); return
 	Game.say("You swing out the hook and start hauling.")
 	var item := kind + "_salvage"
 	var p: Player = Game.player
@@ -126,7 +126,7 @@ static func salvage(o: WorldObject) -> void:
 				o.deplete(70)
 				Game.say("The wreck slips under. There is nothing more to pull up here for now.")
 				return false
-			if Game.free_slots() == 0: Game.say("Your inventory is too full to hold any more salvage."); return false
+			if Game.free_slots() == 0: Game.say("Your satchel is too full to hold any more salvage."); return false
 		return true)
 
 static func sort(slot: int, id: String) -> void:

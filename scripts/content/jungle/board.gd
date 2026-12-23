@@ -72,7 +72,7 @@ static func shop() -> void:
 	Game.hud.pick("You have %d society stamps." % Game.count("society_stamp"), GOODS.map(func(g: Array) -> String: return "%s (%d stamps)" % [g[0], g[3]]) + ["Nothing."], func(i: int) -> void:
 		if i >= GOODS.size(): return
 		var g: Array = GOODS[i]
-		if not Game.can_hold(g[1], g[2]): Game.say("Your bag is full."); return
+		if not Game.can_hold(g[1], g[2]): Game.say("Your satchel is full."); return
 		if not Game.remove_item("society_stamp", g[3]): Game.say("You don't have enough stamps for that."); return
 		Game.give(g[1], g[2])
 		Game.say("You lick the stamps, stick them to a form, and post the form through a slot. The goods come out of the slot. Nobody is behind it."))

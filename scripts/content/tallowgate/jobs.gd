@@ -85,7 +85,7 @@ static func shop() -> void:
 	Game.hud.pick("You have %d wax seals." % Game.count("wax_seal"), names + ["Nothing."], func(i: int) -> void:
 		if i >= GOODS.size(): return
 		var g: Array = GOODS[i]
-		if not Game.can_hold(g[1], g[2]): Game.say("Your inventory is full."); return
+		if not Game.can_hold(g[1], g[2]): Game.say("Your satchel is full."); return
 		if not Game.remove_item("wax_seal", g[3]): Game.say("You don't have enough seals for that."); return
 		Game.give(g[1], g[2])
 		Game.say("A hand comes out from behind the board, takes the seals and gives you the goods."))

@@ -141,7 +141,7 @@ static func check(o: WorldObject, keep := false) -> bool:
 	var q: Dictionary = PREY[o.prey]
 	var slots := 0
 	for l: Array in q.loot: if not (DB.stackable(l[0]) and Game.has(l[0])): slots += 1
-	if Game.free_slots() < slots: Game.say("You need %d free inventory space%s to take your catch." % [slots, "" if slots == 1 else "s"]); return false
+	if Game.free_slots() < slots: Game.say("You need %d free space%s in your satchel to take your catch." % [slots, "" if slots == 1 else "s"]); return false
 	Game.player.model.play("bend", 0.7)
 	for l: Array in q.loot: Game.give(l[0], randi_range(l[1], l[2]))
 	Game.add_xp("hunter", q.xp)
@@ -220,7 +220,7 @@ static func net(n: Npc) -> void:
 	if not Actions.need("hunter", q.level, "catch this butterfly"): return
 	if not Game.has_tool("butterfly_net"): Game.say("You need a butterfly net. Sable sells them at the Trapper's Camp."); return
 	if not Game.has("butterfly_jar"): Game.say("You need an empty butterfly jar."); return
-	if not Game.can_hold(q.loot[0][0]) and Game.count("butterfly_jar") > 1: Game.say("Your inventory is full."); return
+	if not Game.can_hold(q.loot[0][0]) and Game.count("butterfly_jar") > 1: Game.say("Your satchel is full."); return
 	p.face_target = n
 	p.model.hold("butterfly_net", "")
 	p.model.play("slash", 0.6)

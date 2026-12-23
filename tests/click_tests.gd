@@ -80,7 +80,7 @@ func menu_pick(verb: String) -> bool:
 	var m: ContextMenu = main.hud.menu
 	for i in m.list.size():
 		if m.visible and String(m.list[i].verb) == verb:
-			await click(m.global_position + Vector2(20, 32 + i * ContextMenu.ROW))
+			await click(m.spot(i))
 			return true
 	check(false, "right-click menu has '%s', it has %s" % [verb, m.list.map(func(e: Dictionary) -> String: return e.verb)])
 	m.visible = false
@@ -176,16 +176,30 @@ func walk() -> void:
 	check(main.yaw != yaw and not main.dragging, "middle mouse drags the camera")
 	main.yaw = 0.0; main.zoom = 13.0
 	var from := p.tile
+	await key(KEY_N)
+	check(main.hud.mini_root.visible, "N brings out the little map")
 	await click(mid(main.hud.minimap) + Vector2(18, 6))
-	check(await until(func() -> bool: return p.tile != from, 5.0), "click the minimap to walk")
+	check(await until(func() -> bool: return p.tile != from, 5.0), "click the little map to walk")
+	await key(KEY_N)
+	check(not main.hud.mini_root.visible, "and puts it away")
+	main.yaw = 60.0
+	await click(mid(main.hud.compass))
+	check(await until(func() -> bool: return absf(wrapf(main.yaw, -180.0, 180.0)) < 1.0, 3.0), "click the compass to face north")
+	await click(mid(main.hud.map_button))
+	check(main.hud.windows.win_name == "map", "the map button opens the map")
+	await key(KEY_ESCAPE)
 	p.stop()
 	var was: bool = Game.running
 	await click(mid(main.hud.orbs.run))
-	check(Game.running != was, "click the run orb")
+	check(Game.running != was, "click the breath on the name card to run or walk")
 	await key(KEY_R)
 	check(Game.running == was, "R toggles run")
 
 func items() -> void:
+	# Nobody else about: this is about things, and a passer-by would be in the way of the clicks.
+	var folk := Game.crowd_size
+	Game.crowd_size = "Off"
+	Crowd.start()
 	var tree := closest("tree")
 	await jump(beside(tree))
 	await click_entity(tree, "Chop down")
@@ -203,19 +217,20 @@ func items() -> void:
 	check(await until(func() -> bool: return closest("fire") != null and closest("fire").dist(Game.player.tile) < 3, 30.0), "tinderbox on logs lights a fire")
 	Game.player.stop()
 	# Drag, drop and pick up.
-	var a: ItemSlot = main.hud.panels.slots[0]
-	var b: ItemSlot = main.hud.panels.slots[27]
+	var slots := main.hud.panels.slots.filter(func(q: ItemSlot) -> bool: return q.is_visible_in_tree() and Panels.pocket(q.item) == "Tools") as Array
+	var a: ItemSlot = slots[0]
+	var b: ItemSlot = slots[2]
 	var id := a.item
-	await move(mid(a)); await press(mid(a))
-	for i in 8:
-		var m := InputEventMouseMotion.new()
-		m.position = mid(a).lerp(mid(b), (i + 1) / 8.0); m.global_position = m.position
-		m.relative = (mid(b) - mid(a)) / 8.0; m.button_mask = MOUSE_BUTTON_MASK_LEFT
-		Input.warp_mouse(m.position); Input.parse_input_event(m); await frames(2)
-	await press(mid(b), MOUSE_BUTTON_LEFT, false)
-	check(b.item == id and a.item == "", "drag an item to another slot")
+	var other := b.item
+	await drag(mid(a), mid(b))
+	check(b.item == id and a.item == other, "drag one thing on to another to change them round")
+	await drag(mid(b), mid(main.hud.belt.loops[6]))
+	check(Game.belt[6] == "item:" + id, "drag something on to the belt, got %s" % [Game.belt])
+	await click(mid(main.hud.belt.loops[6]), MOUSE_BUTTON_RIGHT)
+	await menu_pick("Take off the belt")
+	check(Game.belt[6] == "", "and take it off again")
 	await jump(Vector2i(63, 84))
-	await click(mid(b), MOUSE_BUTTON_RIGHT)
+	await click(mid(slot_of(id)), MOUSE_BUTTON_RIGHT)
 	await menu_pick("Drop")
 	check(await until(func() -> bool: return main.world.ground_items.any(func(g: GroundItem) -> bool: return g.id == id), 3.0) and not Game.has(id), "drop an item")
 	Game.player.walk_to(Vector2i(65, 84))
@@ -225,16 +240,27 @@ func items() -> void:
 	Game.hp = 3
 	await click(mid(slot_of("bread")))
 	check(await until(func() -> bool: return Game.hp > 3, 3.0), "click bread to eat it")
+	if not Game.has("bread"): Game.add_item("bread")
+	main.hud.belt.put(1, "item:bread")
+	Game.hp = 3
+	await until(func() -> bool: return Game.player.eat_cd <= 0, 4.0)
+	await key(KEY_2)
+	check(await until(func() -> bool: return Game.hp > 3, 3.0), "2 eats the bread that hangs on the belt: %s" % [[Game.belt, Game.count("bread"), main.hud.talk_state, main.hud.sel_item, Game.player.eat_cd, main.hud.mode, said.slice(-2)]])
 	Game.hp = Game.max_hp()
+	Game.crowd_size = folk
+	Crowd.start()
 
 func people() -> void:
 	var hud: Hud = main.hud
+	hud.show_tab("settings")
 	for i in Hud.TABS.size():
 		await click(mid(hud.tab_buttons[Hud.TABS[i][0]]))
-		check(hud.tab == Hud.TABS[i][0], "tab button " + Hud.TABS[i][0])
-	await key(KEY_F2)
-	check(hud.tab == "stats", "F2 opens skills")
-	await click(mid(hud.panels.tabs["stats"].get_child(5)))
+		check(hud.tab == Hud.TABS[i][0] and hud.side.visible, "the ribbon for " + Hud.TABS[i][0])
+	await click(mid(hud.tab_buttons["settings"]))
+	check(not hud.side.visible, "the same ribbon again shuts the page")
+	await key(KEY_F3)
+	check(hud.tab == "stats" and hud.side.visible, "F3 opens what you know")
+	await click(mid(hud.panels.skill_cells["mining"][0]))
 	check(hud.windows.win_name == "guide", "click a skill for its guide")
 	await press_button("X")
 	check(not hud.windows.any_open(), "X closes a window")
@@ -312,7 +338,8 @@ func fight() -> void:
 	check(await until(func() -> bool:
 		if Game.player.target == null and not c.dead: Game.player.interact(c, "Attack")
 		return c.dead, 60.0), "the chicken loses")
-	await key(KEY_F1)
+	main.hud.show_tab("inv")
+	await key(KEY_F5)
 	var style := Game.combat_style
 	for b: Button in main.hud.panels.tabs["combat"].find_children("*", "Button", true, false):
 		if b.text.begins_with("Aggressive"): await click(mid(b)); break
@@ -337,6 +364,7 @@ func save() -> void:
 	Game.hud.close_windows()
 	var xp: float = Game.xp.woodcutting
 	var bread := Game.count("bread")
+	main.hud.show_tab("inv")
 	await key(KEY_F8)
 	await press_button("Save and quit to title")
 	await frames(12)
@@ -345,7 +373,7 @@ func save() -> void:
 	await press_button("Continue")
 	check(main.playing and Game.player_name == "Wanda" and Game.xp.woodcutting == xp and Game.count("bread") == bread, "Continue brings everything back")
 	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
-	await click(mid(slot_of("bread") if slot_of("bread") else main.hud.tab_buttons["inv"]))
+	await click(mid(slot_of("bread") if slot_of("bread") else main.hud.compass))
 	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
 	# Somebody may be standing on the tile, and then a click would talk to them.
 	var t := Game.player.tile
@@ -354,6 +382,7 @@ func save() -> void:
 		var at: Vector2 = main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5))
 		if main.menu_for(at)[0].verb == "Walk here": await click(at); break
 	check(await until(func() -> bool: return Game.player.tile == t, 8.0), "walking still works after loading")
+	main.hud.show_tab("inv")
 	await key(KEY_F8)
 	await press_button("Save and quit to title")
 	await frames(12)
@@ -414,7 +443,7 @@ func hunt() -> void:
 	Game.inv.fill(null)
 	Game.add_item("bird_snare"); Game.add_item("butterfly_net"); Game.add_item("butterfly_jar", 9)
 	Game.xp.hunter = float(DB.xp_for(60))
-	await key(KEY_F4)
+	main.hud.show_tab("inv")
 	await jump(Vector2i(39, 78))
 	await click(mid(slot_of("bird_snare")))
 	check(await until(func() -> bool: return Hunter.active_traps().size() == 1, 8.0), "click a snare in the bag to lay it")
@@ -503,6 +532,7 @@ func ui() -> void:
 	await drag(mid(m), mid(m) + Vector2(60, 40))
 	check(m.middle.distance_to(was) > 3.0 and Game.player.path.is_empty(), "dragging moves the map and not the player")
 	await key(KEY_ESCAPE)
+	hud.show_tab("inv")
 	await click(mid(hud.tab_buttons["quests"]))
 	for t: String in ["Tasks", "Log", "Quests"]: await press_button(t)
 	check(hud.panels.journal == "quests", "the journal's three lists")
@@ -514,6 +544,7 @@ func ui() -> void:
 	Settings.write("ui_size", 125)
 	Settings.apply()
 	await frames(6)
+	hud.show_tab("stats")
 	await click(mid(hud.tab_buttons["inv"]) * 1.25)
 	check(hud.tab == "inv", "tabs work at 125%")
 	await jump(Vector2i(63, 70))
@@ -581,10 +612,11 @@ func touch() -> void:
 		check(main.zoom < 10.0 and p.path.is_empty(), "two fingers zoom, to %.1f, at %d%%" % [main.zoom, scale])
 		main.zoom = 13.0
 		await frames(20)
-		await hold(ground(p.tile + Vector2i(1, 2)))
+		await hold(ground(p.tile + Vector2i(1, 1)))
 		check(hud.menu_open(), "press and hold opens the menu, at %d%%" % scale)
-		await tap(Vector2(hud.menu.position.x - 60, hud.menu.position.y + 10))
+		await tap(Vector2(hud.menu.position.x - 70, hud.menu.position.y + 10))
 		check(not hud.menu_open() and p.path.is_empty(), "a tap beside it only puts it away, at %d%%" % scale)
+		hud.show_tab("stats")
 		await tap(mid(hud.tab_buttons["inv"]))
 		check(hud.tab == "inv", "tabs can be tapped, at %d%%" % scale)
 	Settings.write("ui_size", 100)
@@ -598,16 +630,16 @@ func touch() -> void:
 	await hold(mid(slot_of("bread")))
 	check(hud.menu_open(), "hold on an item for its menu")
 	for i in hud.menu.list.size():
-		if hud.menu.list[i].verb == "Drop": await tap(hud.menu.global_position + Vector2(40, 32 + i * 20)); break
+		if hud.menu.list[i].verb == "Drop": await tap(hud.menu.spot(i)); break
 	check(await until(func() -> bool: return not Game.has("bread"), 3.0), "and pick Drop from it")
 	Game.add_item("bread")
 	Game.inv_changed.emit()
 	await frames(4)
 	var a := mid(slot_of("bread"))
 	await finger(0, a, true)
-	await slide(0, a, a + Vector2(90, 80))
-	await finger(0, a + Vector2(90, 80), false)
-	check(Game.inv[0] == null and Game.has("bread"), "drag an item to another place")
+	await slide(0, a, mid(hud.belt.loops[7]))
+	await finger(0, mid(hud.belt.loops[7]), false)
+	check(Game.belt[7] == "item:bread" and Game.has("bread"), "drag something on to the belt with a finger: %s" % [Game.belt])
 	# The map: one finger moves it.
 	hud.windows.open_map("world")
 	await frames(4)
@@ -626,6 +658,7 @@ func touch() -> void:
 	check(m.zoom > z, "and two zoom it")
 	hud.close_windows()
 	# A list of buttons scrolls under a finger, and nothing in it is pressed.
+	hud.show_tab("inv")
 	await tap(mid(hud.tab_buttons["quests"]))
 	await frames(6)
 	var list: ScrollContainer = hud.panels.tabs["quests"].find_children("*", "ScrollContainer", true, false)[0]

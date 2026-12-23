@@ -562,7 +562,7 @@ func _advise(t: Talk) -> void:
 		ways.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) > int(b[0]))
 		var q: Array = ways[0] if not ways.is_empty() else R.WAYS[s][0]
 		await t.npc("Your %s is only %d. You could try this: %s (%s)." % [s.capitalize(), Game.lvl(s), String(q[1]).to_lower(), q[2]])
-	await t.npc("It's all written down, mind. Click any skill in your skills tab, then press Where to train.")
+	await t.npc("It's all written down, mind. Click any skill on the page of what you know, then press Where to train.")
 
 func shots(t: Node) -> void: await load("res://scripts/content/trades/shots.gd").run(t, self)
 func test(t: Node) -> void: await load("res://scripts/content/trades/checks.gd").run(t, self)

@@ -62,7 +62,7 @@ static func act(o: WorldObject, opt: String) -> void:
 			Game.player.face_target = o
 			Game.player.start("bend", 2, func() -> bool:
 				if fruit(o) <= 0: Game.say("That is all of them. More will come."); refresh(o); return false
-				if not Game.can_hold(row(o)[5]): Game.say("Your bag is full."); return false
+				if not Game.can_hold(row(o)[5]): Game.say("Your satchel is full."); return false
 				p["n"] = fruit(o) - 1
 				p["from"] = Game.clock
 				Game.add_item(row(o)[5])

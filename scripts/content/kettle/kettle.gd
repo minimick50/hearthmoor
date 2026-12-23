@@ -76,7 +76,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"cold_tap":
 			if Game.has("bucket") or Game.has("vial"): Actions.fill_all()
 			elif Game.can_hold("bucket_water"): Game.give("bucket_water"); Sfx.play("splash"); Game.say("There is a bucket under the tap. You take it, full.")
-			else: Game.say("Your bag is full.")
+			else: Game.say("Your satchel is full.")
 		"ember_bath", "ember_hearth":
 			if opt == "Cook": _cook(o)
 			else: Folk.brenna(o.id == "ember_bath")

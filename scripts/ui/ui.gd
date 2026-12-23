@@ -29,9 +29,11 @@ static func dye(c: Color) -> Color:
 ## The same colour, light enough to read over the world or on dark felt.
 static func bright(c: Color) -> Color:
 	c = ink(c)
-	if c.get_luminance() > 0.45: return c
 	if c.s < 0.35 and c.v < 0.5: return CREAM
-	return Color.from_hsv(c.h, c.s * 0.5, 1.0)
+	c = Color.from_hsv(c.h, c.s, 1.0)
+	# Blues are dark even when they are bright, so they need more white in them than the rest.
+	while c.get_luminance() < 0.62: c = c.lerp(Color.WHITE, 0.15)
+	return c
 
 static func setup() -> void:
 	if theme: return
@@ -57,6 +59,7 @@ static func setup() -> void:
 	theme.set_color("font_color", "LineEdit", CREAM)
 	theme.set_color("font_placeholder_color", "LineEdit", Color("#9d8cb0"))
 	theme.set_color("caret_color", "LineEdit", ORANGE)
+	theme.set_constant("minimum_character_width", "LineEdit", 0)
 	theme.set_color("selection_color", "LineEdit", Color("#8f5a9a"))
 	theme.set_stylebox("normal", "LineEdit", box(Color("#241a31"), Color("#5a4676"), 2, 7))
 	theme.set_stylebox("focus", "LineEdit", box(Color("#241a31"), ORANGE, 2, 7))
@@ -112,6 +115,7 @@ static func stone(tex := "stone") -> StyleBoxTexture: return felt(CLOTH.get(tex,
 ## A panel cut from felt.
 static func panel(parent: Node, r: Rect2, tex := "stone") -> Panel:
 	var p := Panel.new()
+	if tex == "dark" and r.size.y < 110.0 and parent is Panel: tex = "well"
 	# A well is a place sunk into the felt, for things that are too small to have stitches of their own.
 	p.add_theme_stylebox_override("panel", stone(tex) if tex != "well" else box(Color("#291e38"), Color("#1c1328"), 2))
 	p.position = r.position

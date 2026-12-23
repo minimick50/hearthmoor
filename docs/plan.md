@@ -8,9 +8,9 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Name card, compass strip, ribbons, belt, notes that fade, speech bubbles, action card
 - [x] The satchel's three pockets, skills as rings
 - [x] Ink lines, a forty-minute day, lit windows, a lower camera
-- [ ] What You Wear with the character in the middle, the title screen, a drawn map
-- [ ] Every window looked at, touch, smallest screens, speed in a browser
-- [ ] Release 3.0
+- [x] What You Wear with the character in the middle, the title screen, a drawn map
+- [x] Every window looked at, touch, smallest screens, speed in a browser
+- [x] Release 3.0
 
 ## 2. Its own names and numbers
 - [ ] Skills: new names and groups, one shared top level, its own learning curve, renown instead of a combat level

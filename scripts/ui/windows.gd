@@ -242,7 +242,7 @@ func shop_buy(id: String, n: int) -> void:
 	if DB.stackable(id):
 		got = mini(most, Game.count("coins") / buy_price(id))
 		if got > 0:
-			if not Game.can_hold(id): Game.say("You don't have enough inventory space."); return
+			if not Game.can_hold(id): Game.say("There is not enough room in your satchel."); return
 			Game.remove_item("coins", got * buy_price(id))
 			Game.add_item(id, got)
 	else:
@@ -250,7 +250,7 @@ func shop_buy(id: String, n: int) -> void:
 			Game.remove_item("coins", buy_price(id))
 			if Game.free_slots() == 0:
 				Game.add_item("coins", buy_price(id))
-				Game.say("You don't have enough inventory space.")
+				Game.say("There is not enough room in your satchel.")
 				break
 			Game.add_item(id)
 			got += 1
@@ -508,7 +508,7 @@ func open_knacks() -> void:
 	hud.close_windows()
 	open("knacks", "Knacks", Vector2(520, 500), "parchment")
 	Ui.label(win, "Points to spend: %d" % Knacks.points(), Vector2(20, 42), Color("#a01818"), 20)
-	Ui.label(win, "One for level 20, 40, 60, 80 and 99 in each skill, and for mastery 105, 110, 115 and 120.", Vector2(20, 64), Color.BLACK, 16)
+	Ui.label(win, "One for level 20, 40, 60, 80 and 99 in each skill, and for mastery 105, 110, 115 and 120.", Vector2(20, 64), Color.BLACK, 15)
 	var v := Ui.scroll(win, Rect2(14, 88, 492, 362))
 	v.add_theme_constant_override("separation", 2)
 	for s: String in DB.SKILLS:

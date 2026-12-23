@@ -299,7 +299,7 @@ func _chop(o: WorldObject) -> void:
 	if not running(): Game.say("Wait until he has sat down."); return
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe. Nan has a spare one."); return
-	if Game.free_slots() == 0: Game.say("Your bag is full."); return
+	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[axe] + "_axe", "")
 	p.face_target = o

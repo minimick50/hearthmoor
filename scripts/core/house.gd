@@ -242,7 +242,7 @@ static func tools(t: int) -> void:
 	for i: String in BASIC_TOOLS + (MORE_TOOLS if t == 2 else []): if not Game.has_tool(i): l.append(i)
 	if l.is_empty(): Game.say("You already have everything on the rack."); return
 	Game.hud.pick("Take which tool?", l.map(func(i: String) -> String: return DB.item_name(i)), func(i: int) -> void:
-		if Game.free_slots() == 0: Game.say("Your inventory is full."); return
+		if Game.free_slots() == 0: Game.say("Your satchel is full."); return
 		Game.add_item(l[i])
 		Sfx.play("pickup"))
 

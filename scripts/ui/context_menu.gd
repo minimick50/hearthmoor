@@ -79,7 +79,8 @@ func _at(m: Vector2) -> int:
 	return -1
 
 func _process(_d: float) -> void:
-	if not visible: return
+	# A finger does not hover. The card stays until something on it, or beside it, is tapped.
+	if not visible or Fingers.used: return
 	var m := get_local_mouse_position()
 	if not Rect2(Vector2.ZERO, size).grow(26).has_point(m): visible = false; return
 	var h := _at(m)

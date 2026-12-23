@@ -165,7 +165,7 @@ func add_xp(skill: String, amount: float) -> void:
 		say("%s is now level %d." % [skill.capitalize(), after], Color("#000080"))
 		leveled.emit(skill, after)
 		note("level", skill, after - before)
-		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. Look in the skills tab."); break
+		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. It is on the page of what you know."); break
 	if after >= 99: Knacks.went_up(skill, past, Knacks.mastery(skill))
 	stats_changed.emit()
 
@@ -253,7 +253,7 @@ func give(id: String, n := 1) -> void:
 	var left := add_item(id, n)
 	if left <= 0: return
 	bank_add(id, left)
-	say("Your bag is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower().trim_prefix("the ")], Color("#7f0000"))
+	say("Your satchel is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower().trim_prefix("the ")], Color("#7f0000"))
 
 ## Writes an item in the collection log the first time the player gets one.
 func find(id: String) -> void:
@@ -386,7 +386,7 @@ func withdraw(id: String, n: int) -> void:
 	if i < 0: return
 	n = mini(n, int(bank[i].qty))
 	var left := add_item(id, n)
-	if left > 0: say("Your bag is full.")
+	if left > 0: say("Your satchel is full.")
 	bank[i].qty = int(bank[i].qty) - (n - left)
 	if bank[i].qty <= 0: bank.remove_at(i)
 	bank_changed.emit()

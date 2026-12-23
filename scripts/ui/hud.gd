@@ -194,8 +194,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_N: little_map(not mini_root.visible)
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			var i: int = ev.keycode - KEY_1
-			if talk_state == "choose": if i < talk_options.size(): advance(i)
-			elif talk_state == "": belt.use(i)
+			if talk_state == "": belt.use(i)
+			elif talk_state == "choose" and i < talk_options.size(): advance(i)
 
 func little_map(on: bool) -> void:
 	Settings.write("little_map", on)

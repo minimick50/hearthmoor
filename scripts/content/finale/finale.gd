@@ -185,7 +185,7 @@ func _coach(o: WorldObject) -> void:
 # ---------------------------------------------------------------- gathering
 func _locker(o: WorldObject) -> void:
 	if not Actions.need("thieving", 85, "open one of these"): return
-	if Game.free_slots() == 0: Game.say("Your bag is full."); return
+	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
 	var p: Player = Game.player
 	p.face_target = o
 	Game.say("You put your ear to the smallest door.")
@@ -217,7 +217,7 @@ func _apple(o: WorldObject, opt: String) -> void:
 	var cut := opt == "Take-cutting"
 	if not Actions.need("farming", 80 if cut else 75, "take a cutting" if cut else "pick these without being looked at"): return
 	var what := "black_cutting" if cut else "black_apple"
-	if not Game.can_hold(what): Game.say("Your bag is full."); return
+	if not Game.can_hold(what): Game.say("Your satchel is full."); return
 	Game.player.model.play("use", 0.7)
 	Game.player.busy = 2
 	Sfx.play("pickup", 0.6)
