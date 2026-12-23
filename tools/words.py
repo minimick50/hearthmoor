@@ -29,6 +29,7 @@ PLAIN = [
         ("grimy", "muddy"), ("holy symbol", "promise knot"), ("robe top", "robe"), ("robe bottom", "skirts"))],
     (re.compile(r"\b(Mine|Dock|House|Ashfields|Bandit Hollow|Last Straw|Laurels|Lighthouse|Wells|Verge) Teleport\b"), lambda m: "Road to " + {"Mine": "the Mine", "Dock": "the Docks", "House": "My Own Door", "Ashfields": "the Ashfields", "Last Straw": "the Last Straw", "Laurels": "the Laurels", "Lighthouse": "the Lighthouse", "Wells": "the Wells", "Verge": "the Verge"}.get(m.group(1), m.group(1))),
     (re.compile(r"\b([A-Z][a-z]+) Teleport\b"), lambda m: "Road to " + m.group(1)), (re.compile(r"\bTeleports you\b"), lambda m: "Takes you straight"),
+    *[word(a, b) for a, b in (("basalt golems", "range golems"), ("basalt golem", "range golem"), ("giant rats", "belled rats"), ("giant rat", "belled rat"), ("giant spiders", "pincushion spiders"), ("giant spider", "pincushion spider"), ("cave crawlers", "hobnails"), ("cave crawler", "hobnail"))],
     (re.compile(r"\bGOBLIN\b"), lambda m: "SNIB"), word("goblins", "snibs"), word("goblin", "snib"), word("goblins'", "snibs'"),
     word("inventory", "satchel"), (re.compile(r"\byour bag\b"), lambda m: "your satchel"), (re.compile(r"\bYour bag\b"), lambda m: "Your satchel"),
     word("special attack", "flourish"), word("special attacks", "flourishes"), word("collection log", "keepsake book"), word("skillcape", "mantle"), word("cape of mastery", "mantle"), word("auto retaliate", "fight back")]
