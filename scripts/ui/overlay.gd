@@ -95,7 +95,7 @@ func _draw() -> void:
 		var base := maxf(0.62, n.size.x * 0.62)
 		var col: Color = {"melee": Color("#ff7a45"), "ranged": Color("#a9d06a"), "magic": Color("#c39bff")}[n.tell.kind]
 		if n.tell.answer != "": col = col.lerp(Color("#8a7c9c"), 0.6)
-		var just: bool = Beat.left(n) <= Beat.LATE
+		var just: bool = Beat.left(n) <= Beat.late()
 		_hoop(cam, n.position, base, Color("#1c1328"), 7.0)
 		_hoop(cam, n.position, base, Color("#ffe39a") if just else col, 4.0)
 		_hoop(cam, n.position, base + 1.7 * f, Color(col, 0.35 + 0.65 * (1.0 - f)), 3.0)

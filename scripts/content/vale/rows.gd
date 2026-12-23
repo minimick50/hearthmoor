@@ -82,7 +82,7 @@ static func clear(m: MapData, x: int, z: int) -> Vector2i:
 static func build(m: MapData) -> void:
 	m.npc("pip", 67, 62, 2)
 	m.npc("duchess", 68, 61, 2)
-	m.npc("gaffer", 61, 68, 1)
+	m.npc("gaffer", 60, 68, 1)
 	m.npc("edna", 82, 108, 1)
 	m.npc("the_goose", 46, 89, 1)
 	for h: Array in [[42, 89], [43, 89], [48, 89]]: m.obj("beehive", h[0], h[1])

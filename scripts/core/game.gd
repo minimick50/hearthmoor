@@ -154,12 +154,13 @@ func max_hp() -> int: return lvl("hitpoints")
 
 func add_xp(skill: String, amount: float) -> void:
 	if amount <= 0.0: return
-	amount *= Charms.lesson(skill)
+	amount *= Charms.lesson(skill) * Hearth.favour(skill)
 	var before := lvl(skill)
-	var past := Knacks.mastery(skill) if before >= 99 else 99
+	var past := Knacks.mastery(skill) if before >= DB.TOP else DB.TOP
 	xp[skill] = minf(200000000.0, xp[skill] + amount)
 	var after := lvl(skill)
 	xp_gained.emit(skill, amount)
+	Hearth.fed(skill)
 	if after > before:
 		if skill == "hitpoints": hp += after - before
 		if skill == "prayer": prayer_points += after - before
@@ -167,7 +168,7 @@ func add_xp(skill: String, amount: float) -> void:
 		leveled.emit(skill, after)
 		note("level", skill, after - before)
 		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. It is on the page of what you know."); break
-	if after >= 99: Knacks.went_up(skill, past, Knacks.mastery(skill))
+	if after >= DB.TOP: Knacks.went_up(skill, past, Knacks.mastery(skill))
 	stats_changed.emit()
 
 func total_level() -> int:

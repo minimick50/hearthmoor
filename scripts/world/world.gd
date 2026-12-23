@@ -452,6 +452,11 @@ func _lamps() -> void:
 	blobs.custom_aabb = AABB(Vector3(-20, -10, -20), Vector3(MapData.W + 40, 40, MapData.H + 40))
 	add_child(blobs)
 
+## A fire that comes and goes while the game runs. how is height, reach, strength and colour, or nothing for none.
+func set_fire(name: String, at: Vector3, how: Array) -> void:
+	fires = fires.filter(func(f: Array) -> bool: return f.size() < 3 or f[2] != name)
+	if not how.is_empty(): fires.append([at, how, name])
+
 func _firelight() -> void:
 	var near: Array = []
 	for f: Array in fires:

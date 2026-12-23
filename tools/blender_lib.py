@@ -127,6 +127,11 @@ class Mesh:
                 j = (i+1) % n; F.append((k*n+i, k*n+j, (k+1)*n+j, (k+1)*n+i)); C.append(cols[k % len(cols)])
         F.append(tuple(reversed(range(n)))); C.append(cols[0]); L = (len(prof)-1)*n; F.append(tuple(range(L, L+n))); C.append(cols[-1])
         return self._add(V, F, C, mat, self.xf(pos, rot, scale), tex)
+    def flame(self, pos, r, h, seed=0):
+        """One tongue of fire: three skins, red, orange and nearly white. The game makes it move (fire.gdshader)."""
+        for k,(rr,hh,c) in enumerate(((1.0,1.0,"#ff5a14"),(.68,.74,"#ff9a22"),(.38,.48,"#ffe27a"))):
+            self.lathe([(r*rr*.55,.01*k),(r*rr,h*hh*.2),(r*rr*.82,h*hh*.42),(r*rr*.4,h*hh*.74),(.004,h*hh)],c,7,pos=(pos[0],pos[1]-.012*k,pos[2]),mat="fire",rot=(0,0,seed*40))
+        return self
     def ring(self, pos, R, r, col, n=10, k=4, rot=(0,0,0), arc=1.0, scale=(1,1,1), mat="vc", tex=None):
         V = []; F = []; N = n if arc >= 1 else n+1
         for i in range(N):

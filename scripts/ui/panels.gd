@@ -196,26 +196,32 @@ func refresh_stats() -> void:
 func refresh_combat() -> void:
 	var c: Control = tabs["combat"]
 	Ui.clear(c)
-	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 6), Ui.CREAM, 22, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(c, "Renown %d" % Game.combat_level(), Vector2(0, 40), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 2), Ui.CREAM, 22, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Renown %d" % Game.combat_level(), Vector2(0, 30), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var st := Combat.styles()
 	for i in st.size():
 		var trains: String = "a bit of each" if st[i][1] == "shared" else DB.skill_name(st[i][1])
-		var b := Ui.button(c, "%s\n%s" % [st[i][0], trains], Rect2(12 + (i % 2) * 108, 66 + (i / 2) * 58, 102, 52), func() -> void: Game.combat_style = i; Game.autocast = ""; refresh_combat(), 17)
+		var b := Ui.button(c, "%s\n%s" % [st[i][0], trains], Rect2(12 + (i % 2) * 108, 54 + (i / 2) * 55, 102, 51), func() -> void: Game.combat_style = i; Game.autocast = ""; refresh_combat(), 17)
 		if Game.combat_style == i and Game.autocast == "": b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 	if Game.weapon().get("magic_staff", false):
-		var ac := Ui.button(c, "Autocast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 184, 212, 32), func() -> void:
+		var ac := Ui.button(c, "Autocast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 164, 212, 30), func() -> void:
 			if Game.autocast != "": Game.autocast = ""; refresh_combat()
 			else: hud.show_tab("magic"); Game.say("%s a combat spell and choose Autocast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 	var kind := Combat.style()
-	Ui.label(c, "Hits up to %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 218), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Hits up to %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 196), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var sp := Combat.special()
 	if not sp.is_empty():
-		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(12, 284, 212, 34), func() -> void: Combat.arm(); refresh_combat())
+		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(12, 290, 212, 32), func() -> void: Combat.arm(); refresh_combat())
 		b.tooltip_text = "%s\nKey: X" % sp.text
 		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
-	Ui.button(c, "Hit back when hit: %s" % ("yes" if Game.auto_retaliate else "no"), Rect2(12, 246, 212, 32), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
+	var shrug: bool = Game.flags.get("shrug", false)
+	var h := Ui.button(c, "Heavy blows: %s" % ("shrug them off" if shrug else "I answer them"), Rect2(12, 256, 212, 31), func() -> void:
+		if shrug: Game.flags.erase("shrug")
+		else: Game.flags["shrug"] = true
+		refresh_combat(), 16)
+	h.tooltip_text = "When a ring closes round something, a heavy blow is coming.\n%s: best against blades. Just in time, it takes nothing.\n%s: best against arrows and spells. It costs breath.\n%s: a gamble that may spoil it.\nGood answers make your own blows heavier." % ([Beat.NAMES.brace, Beat.NAMES.step, Beat.NAMES.strike] if Fingers.used else ["Q, brace", "E, step aside", "F, strike first"])
+	Ui.button(c, "Hit back when hit: %s" % ("yes" if Game.auto_retaliate else "no"), Rect2(12, 222, 212, 31), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
 
 # ---------------------------------------------------------------- worn things
 ## You, in the middle, with a loop for everything you can put on down both sides.
@@ -428,8 +434,9 @@ func refresh_quests() -> void:
 				elif Quest.can_start(q): groups[1].append(q)
 				else: groups[2].append(q)
 			for g: Array in groups: g.sort_custom(func(a: String, b: String) -> bool: return Quest.weight(a) < Quest.weight(b))
-			head.text = "%d of %d done, %d points" % [done, DB.QUESTS.size(), Game.quest_points()]
+			head.text = "%d of %d done, %d favours" % [done, DB.QUESTS.size(), Game.quest_points()]
 			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
+			row.call("The Hearth: %s" % (Hearth.title().to_lower() if Hearth.lit() else "out"), Color("#ffb050"), HearthView.open)
 			if Game.slayer.left > 0: row.call("Lore: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
 			for k in 4:
 				if groups[k].is_empty(): continue

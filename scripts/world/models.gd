@@ -79,6 +79,7 @@ static func mesh(path: String) -> Mesh:
 		for i in m.get_surface_count():
 			var mn: String = m.surface_get_material(i).resource_name if m.surface_get_material(i) != null else ""
 			if mn == "leaf": m.surface_set_material(i, shaded("leaves"))
+			elif mn == "fire": m.surface_set_material(i, shaded("fire"))
 			elif mn == "flame": m.surface_set_material(i, tinted(Color("#ffffff"), true))
 			elif not mn in ["glow", "sail"]: m.surface_set_material(i, base_material())
 		_meshes[path] = m

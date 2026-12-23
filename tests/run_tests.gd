@@ -482,7 +482,7 @@ func test_combat() -> void:
 	check(until(func() -> bool: return Game.has("raw_chicken"), 20), "pick up a drop")
 	for id: String in DB.NPCS:
 		# "called" is for those who only appear when somebody asks for them. Their packs check them.
-		if not DB.NPCS[id].has("hp") or DB.NPCS[id].get("called", false): continue
+		if not DB.NPCS[id].has("hp") or DB.NPCS[id].get("called", false) or DB.NPCS[id].get("spar", false): continue
 		fresh()
 		if id == "hollow_king": Game.quests.king = 3
 		Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}, "body": {"id": "sunsteel_platebody", "qty": 1}, "legs": {"id": "sunsteel_platelegs", "qty": 1}, "head": {"id": "sunsteel_helm", "qty": 1}, "shield": {"id": "sunsteel_shield", "qty": 1}}

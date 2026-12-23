@@ -13,13 +13,15 @@ const NAMES := {"brace": "Brace", "step": "Step aside", "strike": "Strike first"
 const EVERY := 4
 const HEAVY := 1.5
 const LIGHT := 0.85
-const LATE := 0.42       # seconds before it lands in which an answer is just right
+const LATE := 0.42       # seconds before it lands in which an answer is just right, and a little more for somebody who has practised
 const BREATH := 9.0
 const FULL := 5
 ## How far into the swing of it the player is, from 0 to 5, and when that last changed.
 static var swing := 0
 static var _since := 0
 static var _taught := 0
+
+static func late() -> float: return LATE + (0.09 if Hearth.has("ring") else 0.0)
 
 static func reset() -> void: swing = 0; _since = 0
 
@@ -63,7 +65,7 @@ static func answer(how: String) -> void:
 	if n == null or n.tell.answer != "" or p.dying or p.stunned > 0: return
 	if how == "step" and Game.energy < BREATH: Game.say("You are too out of breath to step anywhere."); return
 	n.tell.answer = how
-	n.tell.good = 1.0 if left(n) <= LATE else 0.0
+	n.tell.good = 1.0 if left(n) <= late() else 0.0
 	match how:
 		"brace":
 			p.model.play("block", 0.6)
@@ -111,11 +113,11 @@ static func _go(by: int) -> void:
 	var was := swing
 	swing = clampi(swing + by, 0, FULL)
 	_since = Game.ticks
-	if swing == FULL and was < FULL: Sfx.play("cheer", 0.35); Game.note("swing")
+	if swing == FULL and was < FULL: Sfx.play("prayer", 0.4); Game.note("swing")
 
 static func tick() -> void:
 	# It fades when nothing is happening.
-	if swing > 0 and Game.ticks - _since > 14: swing -= 1; _since = Game.ticks
+	if swing > 0 and Game.ticks - _since > (28 if Hearth.has("band") else 14): swing -= 1; _since = Game.ticks
 
 ## What the swing of it, and an opening, are worth to the player's next blow: [how much heavier, whether it cannot miss]. Both are used up by it.
 static func reward(n: Npc) -> Array:

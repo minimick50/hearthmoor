@@ -329,7 +329,7 @@ func _terrain() -> void:
 func _town() -> void:
 	rect(56, 55, 15, 15, T.PATH)
 	for z in range(44, 82): for x in range(44, 82): flat[idx(x, z)] = 1
-	obj("fountain", 61, 60)
+	obj("fountain", 61, 67)
 	building(46, 52, 8, 7, [[53, 55, E]], "stonewall", T.STONE, "#5a6a7a")
 	for i in 4: obj("bank_booth", 48, 53 + i, 3)
 	for i in 5:

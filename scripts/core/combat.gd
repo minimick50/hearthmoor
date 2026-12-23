@@ -178,7 +178,8 @@ static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
 	n.play("block", 0.4)
 	if dmg > 0 and n.hp > 0 and randf() < 0.5: Sfx.shout(n, "hurt")
 	if n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
-	give_xp(dmg, kind)
+	# Straw teaches less than whatever is trying to kill you.
+	give_xp(dmg if not n.def.get("spar", false) else dmg / 3, kind)
 	if n.hp <= 0: kill(p, n, kind)
 
 static func give_xp(dmg: int, kind: String) -> void:
@@ -202,6 +203,7 @@ static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force
 	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
 	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = 0
+	if n.def.get("spar", false): dmg = 0
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
 	if randf() < 0.35: Sfx.shout(n, "attack")

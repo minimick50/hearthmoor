@@ -13,16 +13,16 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Release 3.0
 
 ## 2. Its own names and numbers
-- [ ] Skills: new names and groups, one shared top level, its own learning curve, renown instead of a combat level
-- [ ] Metals, armour, weapons, potions, runes, prayers and spells under their own names
-- [ ] The satchel's size, and what a full one means
-- [ ] Old saves carried over, level for level
-- [ ] Release 3.1
+- [x] Skills: new names and groups, one shared top level, its own learning curve, renown instead of a combat level
+- [x] Metals, armour, weapons, potions, runes, prayers and spells under their own names
+- [x] The satchel's size, and what a full one means
+- [x] Old saves carried over, level for level
+- [x] Release 3.1 (together with the first two parts of stage 3)
 
 ## 3. Its own way of playing
-- [ ] Fighting with a rhythm: read what is coming, and answer it
-- [ ] The Hearth: everything done feeds the town's fire, and the town grows with it
-- [ ] Release 3.2
+- [x] Fighting with a rhythm: read what is coming, and answer it
+- [x] The Hearth: everything done feeds the town's fire, and the town grows with it
+- [ ] Release 3.2: whatever comes out of playing with the rhythm and the Hearth
 
 ## After that, biggest gain first
 - [ ] More of the world that changes because of the player: other towns with hearths of their own

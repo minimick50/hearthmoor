@@ -243,8 +243,10 @@ func guide() -> void:
 				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. The Trapper's Camp is west of the forge. Merrin builds boats at the docks.")
 				await npc("There's a map beside the compass if you get lost.")
 			2:
-				await npc("Click a monster to attack it. Your weapon and combat style decide which skill you train. Chickens and rats are a good start.")
-				await npc("Eat food when your Health run low. If you die, you keep your three most valuable items and must fetch the rest.")
+				await npc("Click a monster to fight it. Your weapon and your stance decide which skill you train. Chickens and rats are a good start.")
+				await npc("Bigger things draw back for a heavy blow, and a ring closes round them. Brace against blades. Step aside from arrows and spells. Or strike first, and hope.")
+				await npc("The later you leave it, the better it works. I left one far too late once. I don't recommend it.")
+				await npc("Eat something when your health runs low. If you die, you keep your three most valuable items and must fetch the rest.")
 			3:
 				var q := Quest.suggested()
 				if not Quest.done("cake") and not Quest.done("ledger"): await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")

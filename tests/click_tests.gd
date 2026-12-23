@@ -375,13 +375,16 @@ func save() -> void:
 	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
 	await click(mid(slot_of("bread") if slot_of("bread") else main.hud.compass))
 	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
-	# Somebody may be standing on the tile, and then a click would talk to them.
-	var t := Game.player.tile
+	# Somebody may be standing on the tile, or step on to it just as the click lands, and then it would talk to them.
+	var went := false
 	for step: Vector2i in [Vector2i(2, 1), Vector2i(-2, 1), Vector2i(2, -1), Vector2i(-2, -1), Vector2i(0, 2)]:
-		t = Game.player.tile + step
+		await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 0.6, 3.0)
+		var t: Vector2i = Game.player.tile + step
 		var at: Vector2 = main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5))
-		if main.menu_for(at)[0].verb == "Walk here": await click(at); break
-	check(await until(func() -> bool: return Game.player.tile == t, 8.0), "walking still works after loading")
+		if main.menu_for(at)[0].verb != "Walk here": continue
+		await click(at)
+		if await until(func() -> bool: return Game.player.tile == t, 5.0): went = true; break
+	check(went, "walking still works after loading")
 	main.hud.show_tab("inv")
 	await key(KEY_F8)
 	await press_button("Save and quit to title")
@@ -583,7 +586,7 @@ func touch() -> void:
 		Settings.write("ui_size", scale)
 		Settings.apply()
 		await frames(8)
-		await jump(Vector2i(63, 68))
+		await jump(Vector2i(65, 68))
 		var t := p.tile
 		for go in 5:
 			# People wander about here, and a tap on one of them is a word with them and not a walk.

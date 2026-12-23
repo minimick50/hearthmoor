@@ -251,6 +251,7 @@ static func _article(r: Dictionary) -> String:
 ## Good ranges burn less: the better ones at home, and Marla's once she is a friend.
 static func _care(at: WorldObject) -> float:
 	if at == null: return 1.0
+	if at.id == "ha_oven": return 0.0
 	if at.id == "house_spot": return 1.0 - 0.3 * House.tier(at.data.pid)
 	if at.data.get("marla", false) and Quest.done("cake"): return 0.4
 	return 1.0

@@ -178,7 +178,7 @@ def signpost(m): m.box((0,0,.8),(.1,.1,1.6),DWOOD); m.poly([(0,1.1),(.6,1.1),(.7
 @prop
 def lamp_post(m): m.cyl((0,0,0),.07,.05,2.0,IRON,6,base=True); m.box((0,0,2.12),(.24,.24,.3),"#ffd87a"); m.cyl((0,0,2.27),.24,0,.2,IRON,4,base=True)
 @prop
-def torch(m): m.cyl((0,0,0),.05,.06,1.3,DWOOD,5,base=True); m.cyl((0,0,1.3),.1,.13,.15,IRON,6,base=True); m.cyl((0,0,1.4),.12,0,.42,"#ff8a1e",5,base=True); m.cyl((0,0,1.4),.07,0,.28,"#ffe05a",5,base=True)
+def torch(m): m.cyl((0,0,0),.05,.06,1.3,DWOOD,5,base=True); m.cyl((0,0,1.3),.1,.13,.15,IRON,6,base=True); m.flame((0,0,1.38),.13,.5)
 @prop
 def ladder(m): m.box((-.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); m.box((.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); [m.box((0,.26-i*.085*1.0-.0,.2+i*.4),(.5,.06,.06),DWOOD) for i in range(6)]
 @prop
@@ -192,7 +192,7 @@ def coffin(m): m.box((0,0,.3),(.9,2,.6),DSTONE); m.box((.1,.05,.66),(.95,2.05,.1
 @prop
 def fire(m):
     for a in(0,60,120): m.cyl((0,0,.08),.07,.07,.8,DWOOD,5,(90,0,a))
-    m.cyl((0,0,.08),.26,0,.75,"#ff6a14",6,base=True); m.cyl((.08,.05,.1),.16,0,.55,"#ffb02a",5,base=True); m.cyl((-.06,-.05,.1),.1,0,.4,"#fff08a",5,base=True)
+    m.flame((0,0,.08),.24,.86); m.flame((.15,.09,.1),.13,.52,1); m.flame((-.14,.06,.1),.12,.44,2); m.flame((.01,-.17,.1),.12,.4,3)
 @prop
 def rune_altar(m):
     m.cyl((0,0,0),1.3,1.25,.14,DSTONE,10,base=True); m.box((0,0,.55),(.75,.75,.85),STONE,top=.8); m.box((0,0,1.02),(.95,.95,.14),"#a5a199"); m.ball((0,0,1.32),.17,"#ffffff",mat="glow")
@@ -299,7 +299,7 @@ def f_chair_3(m): f_chair(m,PW["maple"],1,"#2f6a4a",.85); [m.box((x,0,.04),(.07,
 def f_chair_4(m): f_chair(m,PW["elder"],1,"#5a2a8a",1.25); [m.ball((x,.22,1.72),.08,"#f2cf3d") for x in(-.24,.24)]; m.ball((0,.2,1.75),.12,"#7fe0d8",mat="glow"); m.box((0,.17,1.35),(.3,.04,.1),"#f2cf3d")
 def f_fire(m,c,trim):
     m.box((-.4,.12,.55),(.18,.6,1.1),c); m.box((.4,.12,.55),(.18,.6,1.1),c); m.box((0,.36,.7),(.8,.12,1.4),shade(c,.7)); m.box((0,.08,1.17),(1.04,.72,.14),trim); m.box((0,.2,1.75),(.62,.42,1.1),shade(c,.92),top=.85); m.box((0,.05,.04),(.96,.7,.08),shade(c,.6))
-    [m.cyl((0,.08,.14),.06,.06,.5,DWOOD,5,(90,0,a)) for a in(30,100,160)]; m.cyl((0,.08,.14),.18,0,.55,"#ff6a14",6,base=True); m.cyl((.05,.03,.14),.1,0,.38,"#ffd23a",5,base=True)
+    [m.cyl((0,.08,.14),.06,.06,.5,DWOOD,5,(90,0,a)) for a in(30,100,160)]; m.flame((0,.08,.12),.18,.62); m.flame((.11,.04,.12),.09,.36,2)
 @prop
 def f_fireplace_1(m): f_fire(m,STONE,DSTONE)
 @prop
@@ -327,7 +327,7 @@ def f_trophy_2(m): f_trophy(m,PW["maple"],"#6f6f74",1)
 @prop
 def f_trophy_3(m): f_trophy(m,PW["yew"],"#d8d2c4",2)
 @prop
-def f_stove_1(m): m.box((0,0,.25),(.95,.9,.5),STONE); m.box((0,0,.52),(.6,.55,.06),"#2a2020"); m.cyl((0,0,.52),.2,0,.45,"#ff6a14",6,base=True); m.cyl((.05,-.04,.52),.12,0,.3,"#ffd23a",5,base=True); [m.box((x,0,.8),(.05,.05,.7),IRON) for x in(-.4,.4)]; m.box((0,0,1.13),(.86,.05,.05),IRON); m.cyl((0,0,.85),.15,.18,.2,IRON,8,base=True)
+def f_stove_1(m): m.box((0,0,.25),(.95,.9,.5),STONE); m.box((0,0,.52),(.6,.55,.06),"#2a2020"); m.flame((0,0,.5),.19,.52); m.flame((.12,-.05,.5),.09,.3,2); [m.box((x,0,.8),(.05,.05,.7),IRON) for x in(-.4,.4)]; m.box((0,0,1.13),(.86,.05,.05),IRON); m.cyl((0,0,.85),.15,.18,.2,IRON,8,base=True)
 @prop
 def f_stove_2(m): m.box((0,.05,.35),(.98,.85,.7),"#b5673f"); m.ball((0,.08,.72),.5,"#a8582f",(1,.9,.85),1); m.box((0,-.38,.62),(.4,.12,.4),"#241a16"); m.box((0,-.4,.5),(.3,.1,.16),"#ff7a1e"); m.cyl((.2,.25,1.0),.1,.1,.6,"#8a4a2a",6,base=True)
 @prop

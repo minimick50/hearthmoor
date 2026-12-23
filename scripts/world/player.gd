@@ -160,7 +160,7 @@ func _step() -> void:
 	travel(steps)
 	_ran = steps.size() == 2
 	if _ran:
-		Game.energy = maxf(0.0, Game.energy - 0.65 * Knacks.less("agility"))
+		if not (Hearth.has("lamps") and Hearth.in_town(tile)): Game.energy = maxf(0.0, Game.energy - 0.65 * Knacks.less("agility"))
 		if Game.energy < 1.0: Game.running = false; Game.stats_changed.emit()
 
 func _act() -> void:

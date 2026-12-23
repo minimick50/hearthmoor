@@ -21,7 +21,7 @@ const BEGIN := 0.47
 ## Tests and pictures can hold the clock still.
 static var held := -1.0
 
-static func now() -> float: return held if held >= 0.0 else (fposmod(BEGIN + Game.clock / LONG, 1.0) if Settings.read("day_turns") else 0.38)
+static func now() -> float: return held if held >= 0.0 else (fposmod(BEGIN + Game.clock / LONG + float(Game.flags.get("waited", 0.0)), 1.0) if Settings.read("day_turns") else 0.38)
 
 static func title() -> String:
 	var t := now()

@@ -228,10 +228,10 @@ func _fight() -> void:
 		face_target = null
 		if p.under_attack_by == self: p.under_attack_by = null
 		return
-	# Drawing back for a heavy blow, it stands its ground.
-	if not tell.is_empty(): return
 	# A boss can have a "brain": a function that is asked every tick and returns true if it did something instead of a normal attack.
 	if def.has("brain") and def.brain.call(self): return
+	# Drawing back for a heavy blow, it stands its ground.
+	if not tell.is_empty(): return
 	var style: String = def.get("style", "melee")
 	var melee_ok: bool = beside(p.tile) and Game.world.clear_line(center_tile(), p.tile)
 	var rng_ok: bool = (style != "melee" or def.has("alt")) and dist(p.tile) <= int(def.get("range", 1)) and dist(p.tile) > 0 and Game.world.clear_line(center_tile(), p.tile)
@@ -248,7 +248,7 @@ func _fight() -> void:
 			elif Beat.due(self): Beat.wind(self, p, use)
 			else: Combat.npc_attack(self, p, use, Beat.LIGHT if Beat.fights(self) else 1.0)
 		if melee_ok or style != "melee": return
-	_chase(p.tile)
+	if not def.get("spar", false): _chase(p.tile)
 
 ## Fighting an adventurer. The player always comes first: hit the monster and it turns on you instead.
 func _spar() -> void:

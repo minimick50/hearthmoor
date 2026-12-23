@@ -13,6 +13,10 @@ static func list() -> Array:
 		if Goals.tier_done(d, tier) and not Goals.claimed(d, tier): out.append(["coins", "Claim a reward: %s, %s" % [DB.DIARIES[d].name, tier], "You have finished all of its tasks.", func() -> void: win.open_tasks(d)])
 	var pts := Knacks.points()
 	if pts > 0 and DB.SKILLS.any(func(s: String) -> bool: return Knacks.why_not(s) == ""): out.append(["advice_1", "Spend %d knack point%s" % [pts, "" if pts == 1 else "s"], "Every skill has something it can get better at.", func() -> void: win.open_knacks()])
+	if Hearth.lit():
+		if Hearth.owed() > 0 and Hearth.site() == "": out.append(["tinderbox", "Choose what the town makes next", "The Hearth in Hearthmoor has grown.", HearthView.open])
+		elif Hearth.site() != "": out.append(["hammer", "Help them make %s" % Hearth.MAKE[Hearth.site()].name, "It still wants %s." % Hearth.wanted(), HearthView.open])
+		if int(Hearth.all().sat) != Hearth.today(): out.append(["tinderbox", "Sit by the Hearth", "Once a day. It picks a few skills, and you learn them faster.", HearthView.open])
 	var ripe := {}
 	for o in Game.world.objects:
 		var ready := false

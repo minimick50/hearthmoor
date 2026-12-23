@@ -36,6 +36,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Which way is what | The strip along the top. Click it to face north |
 | Steer your boat | Left-click the water or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
+| Answer a heavy blow: brace, step aside, strike first | Q, E, F, or the buttons that come up |
 | Flourish, if your weapon has one | X |
 | The map | M. Drag it to move, use the wheel to zoom. N puts a little one under your name |
 | Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
@@ -52,12 +53,12 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 
 ## First ten minutes
 
-1. Talk to Warden Tobin, just south of where you start.
+1. Talk to Warden Tobin, just south of where you start, and to Wilf Tallow, who is standing by a cold fireplace.
 2. Chop a tree, then click the tinderbox and the logs to light a fire.
 3. Net some shrimps at Saltwhistle Docks, south of town, and cook them on the fire.
 4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
 5. Ask Baker Marla about her cake. That is the first quest.
-6. Find Pip by the fountain, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
+6. Find Pip in the square, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
 7. With 2 favours, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
 8. South of Tallowgate is the Sallowfen. It wants level 20 Building and Woodcraft to get in, and there is something under the water.
 
@@ -98,20 +99,44 @@ In Chandlers' Row, in Tallowgate, there is a house that is only there some of th
 
 Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Nettie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.
 
+## The Hearth
+
+There is a fireplace in the middle of Hearthmoor's square. The town is named after it, and it has been out for eighty years. Wilf Tallow is its Keeper, and he will tell you why.
+
+Once it is lit, everything you do feeds it. The first few turns at something make it leap up, and by the hundredth it is only being polite, so it does best on a day with a bit of everything in it. Quests, new levels and enormous things falling over count for a lot.
+
+- **The town grows with it.** Each time the fire grows, the town wants to make something, and you choose what: a long table, lanterns over the square, a bandstand, an oven that never burns anything, a clock tower and more, twelve in all. Each one is really built, stays there, and is good for something. Bring what it needs, or send for it.
+- **Sit by it once a day.** A day lasts forty minutes. Tell the fire about yours, and it picks a few skills that you have been neglecting. You learn those faster until the next day.
+- **In the evening** people come out and sit round it, and what they talk about is you.
+
+The quest list shows how the fire is doing.
+
+## Fighting
+
+You hit back by yourself, and that will do for small things. Anything bigger draws back now and then for a **heavy blow**. A ring closes round it, and you have time for one answer:
+
+| Answer | Key | Good for |
+|---|---|---|
+| Brace | Q | Blades, teeth and claws |
+| Step aside | E | Arrows and spells. It costs breath |
+| Strike first | F | A gamble: hit first, and you may spoil it |
+
+The later you answer, the better it works, and just in time it takes nothing at all and leaves them open. A run of good answers puts you in the swing of it: the five beads over your belt fill up, your blows get heavier, and at five the next one cannot miss. If you would rather not, there is a button on the *How You Fight* page that shrugs them off for you, and fights are no harder than they need to be.
+
 ## Getting better
 
 - **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
-- **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The charm bench turns jewellery into charms (Motecraft).
+- **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Building). The charm bench turns jewellery into charms (Motecraft).
 - **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
-- **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The magic tab has a page for them, and one each for fighting, travelling and everything else.
-- **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate fire, drakes and golems hate water, skeletons hate earth, and crabs hate air. The right spell hits more often, and harder.
-- **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
-- **Mastery.** Past 99, a skill goes on to 120, with more points on the way.
-- **Skill capes.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 99. It makes that skill's knack better while you wear it.
+- **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The Spells page has a part for them, and one each for fighting, travelling and everything else.
+- **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate ember spells, drakes and golems hate rill, skeletons hate loam, and crabs hate breeze. The right spell hits more often, and harder.
+- **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 100 in each skill. The button is at the bottom of the *What You Know* page.
+- **Mastery.** Past 100, a skill goes on for another twenty steps, with more points on the way.
+- **Mantles.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 100. It makes that skill's knack better while you wear it.
 - **Contracts.** The board by the bank asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
 - **Treasure hunts.** Scraps of paper lead from one end of the world to the other. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been.
 - **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
@@ -122,18 +147,18 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 
 ## Building, Trapping and Seafaring
 
-**Construction**
+**Building**
 1. Take logs and some coins to the Timber Yard, north of the chapel. Click the sawmill to make planks.
 2. Buy a hammer, a saw and nails from Bram, who stands beside it.
 3. Click the boarded front door of the big house next to the yard. It costs 1,000 coins.
 4. Click a blue building space inside and choose what to build. More rooms open as you level up.
 
-**Hunter**
+**Trapping**
 1. Talk to Sable at the Trapper's Camp, west of the forge. Ask to be taught and you get a free bird snare.
 2. Lay the snare near the red finches just south of the camp, step back and wait.
 3. Click it to check it when something is caught, or to reset it if it has fallen over.
 
-**Sailing**
+**Seafaring**
 1. Talk to Merrin at Saltwhistle Docks and take the free raft.
 2. Click the mooring at the end of the dock, then click the water to sail. Gull Rock is due east.
 3. Use the task board at each port to carry cargo, and sail up to the green rings to chart them.
