@@ -1,0 +1,21 @@
+name = "hearthmoor-rooms"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# The pages that may use the rooms, with spaces between them.
+PAGES = "https://minimick50.github.io"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# No record is kept of who came, or of what they said.
+[observability]
+enabled = false

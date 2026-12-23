@@ -4,3 +4,6 @@ builds/*/*
 __pycache__/
 *.blend1
 play/
+service/node_modules/
+service/.wrangler/
+service/.dev.vars
