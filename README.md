@@ -112,6 +112,8 @@ Once it is lit, everything you do feeds it. The first few turns at something mak
 
 - **Other towns want one too.** When the Hearth has become a good fire, Wilf will give you an ember in a pot. Carry it to the cold hearthstone in Tallowgate, Kettlebeck, Tamarisk, Eaveswick or Camp Nearly. You have a quarter of an hour, less in the rain, and a teleport blows it out. Each fire grows on whatever you do in its own land: lanterns and soup first, then something that the town is proud of, a little more XP there, and a road through the smoke from one fire to the next.
 
+- **And why did it go out?** Everybody in Hearthmoor knows: something came down off the moor and ate it. When the Hearth has become a good fire again, there are footprints round it in the mornings. Talk to Wilf. (Renown 35.)
+
 The quest list shows how the fire is doing.
 
 ## The hours and the weather

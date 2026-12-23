@@ -1,0 +1,51 @@
+{
+ "torn_page": {
+  "name": "Scorched page",
+  "examine": "It was under the hearth for eighty years. It is in Gran Tallow's handwriting, and there is soup on it.",
+  "value": 0,
+  "model": "letter",
+  "col": "#e8dcc0",
+  "col2": "#8a5a34",
+  "untradeable": true
+ },
+ "keeper_coat": {
+  "name": "Keeper's coat",
+  "examine": "KEEPER OF THE FIRE, it says on the back. It has finally been near one. Wearing it, the right moment lasts a little longer, in a fight and at work.",
+  "value": 0,
+  "model": "leatherbody",
+  "col": "#7a3a2a",
+  "col2": "#e0c070",
+  "untradeable": true,
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_melee": 34,
+    "def_ranged": 30,
+    "def_magic": 30,
+    "atk_melee": 4,
+    "atk_ranged": 4,
+    "atk_magic": 4
+   }
+  }
+ },
+ "gran_ladle": {
+  "name": "Gran Tallow's ladle",
+  "examine": "It was a very big pot, and it needed a very big ladle.",
+  "value": 9000,
+  "model": "ladle",
+  "col": "#8a9aa8",
+  "col2": "#66462a",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 45
+   },
+   "bonus": {
+    "atk_melee": 42,
+    "str": 46
+   }
+  },
+  "speed": 4
+ }
+}

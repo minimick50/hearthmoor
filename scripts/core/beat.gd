@@ -21,7 +21,9 @@ static var swing := 0
 static var _since := 0
 static var _taught := 0
 
-static func late() -> float: return LATE + (0.09 if Hearth.has("ring") else 0.0)
+static func late() -> float: return LATE + (0.09 if Hearth.has("ring") else 0.0) + coat()
+## The Keeper's coat: a little longer to get it right.
+static func coat() -> float: return 0.07 if Game.equip.has("body") and Game.equip.body.id == "keeper_coat" else 0.0
 
 static func reset() -> void: swing = 0; _since = 0
 
@@ -32,7 +34,7 @@ static func fights(n: Npc) -> bool: return int(n.def.get("level", 0)) >= 5 and i
 static func due(n: Npc) -> bool:
 	if not fights(n): return false
 	n.blows += 1
-	return n.blows % EVERY == 0
+	return n.blows % int(n.def.get("every", EVERY)) == 0
 
 static func wind(n: Npc, p: Player, kind: String) -> void:
 	var t := 3 if n.def.get("boss", false) and int(n.def.speed) >= 5 else 2

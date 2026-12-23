@@ -4,6 +4,7 @@ extends Pack
 
 const Words := preload("res://scripts/content/hearth/words.gd")
 const View := preload("res://scripts/ui/hearth_view.gd")
+const Tales := preload("res://scripts/content/tales/tales.gd")
 const AT := Vector2i(61, 60)
 const HOUR_NAMES := [["First light", 0.03], ["Midday", 0.26], ["Late afternoon", 0.48], ["Dusk", 0.60], ["Night", 0.84]]
 
@@ -131,13 +132,15 @@ func _move_on(t: Vector2i) -> void:
 func _flame() -> void:
 	var o := hearth()
 	if o == null: return
-	var s := Hearth.step() if Hearth.lit() else 0
-	var big := 0 if not Hearth.lit() else (1 if s < 3 else (2 if s < 6 else 3))
+	var burning := Hearth.lit() and not Tales.cold("home")
+	var s := Hearth.step() if burning else 0
+	var big := 0 if not burning else (1 if s < 3 else (2 if s < 6 else 3))
 	if big > 0 and Hearth.has("hood"): big = 4 if _hood_shows else 3
 	o.set_model("ha_cold" if big == 0 else "ha_%d" % big)
 	o.pick_height = [0.9, 1.4, 1.9, 2.0, 5.0][big]
-	o.def.options = ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if Embers.TOWNS.keys().any(Embers.proud) else []) if Hearth.lit() else (["Light", "Look-at"] if Quest.at("keeping", 2) else ["Look-at"])
-	o.def.examine = "Everything that anybody has done lately is in there somewhere." if Hearth.lit() else "The town is named after it. There is a bird's nest in it."
+	o.def.options = ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if Embers.TOWNS.keys().any(Embers.proud) else []) if burning else (["Light", "Look-at"] if Quest.at("keeping", 2) or Tales.cold("home") else ["Look-at"])
+	if burning and Packs.named("thing") != null: o.def.options = Packs.named("thing").call("at_hearth") + o.def.options
+	o.def.examine = "Everything that anybody has done lately is in there somewhere." if burning else "It has gone out. People are standing round it, not saying so." if Hearth.lit() else "The town is named after it. There is a bird's nest in it."
 	Game.world.set_fire("hearth", o.position + Vector3(0, 1.3, 0), [0.0, 7.0 + s * 0.7, 1.6 + s * 0.12, "#ff9a4a"] if big > 0 else [])
 	for m: String in ["oven", "clock", "arch", "lamps"]:
 		var q := _thing(m)
@@ -202,7 +205,9 @@ func act(o: WorldObject, opt: String) -> bool:
 	p.face_target = o
 	if o.id == "ha_hearth":
 		match opt:
-			"Light": _light()
+			"Light":
+				if Tales.cold("home"): Packs.named("tales").call("kindle", "home")
+				else: _light()
 			"Sit-by": _sit()
 			"Follow-the-smoke": Packs.named("embers").call("smoke", "")
 			_:
@@ -258,6 +263,18 @@ func _bunch() -> Array:
 	var s: String = seeds.slice(0, 5).pick_random()
 	return [[s, randi_range(3, 6)], [DB.CROPS[s].gives, randi_range(2, 4)]]
 
+## It burns, for the first time in eighty years.
+func catch() -> void:
+	Quest.finish("keeping")
+	var h := Hearth.all()
+	h.warm = 0.0
+	h.step = 0
+	Hearth.warm(Hearth.start_from())
+	Sfx.play("fire")
+	dress()
+	Game.world.burst(hearth().position + Vector3(0, 1.0, 0), Color("#ffb050"), 40)
+	for n in Game.world.npcs: if n.id == "ha_wilf": n.say("Oh. Oh, that's HOT. Nobody said that it'd be hot.", 5.0); n.play("cheer", 1.6)
+
 func _light() -> void:
 	if not Quest.at("keeping", 2): return
 	if not Game.has_tool("tinderbox"): Game.say("You need a tinderbox. Odile sells them, and Wilf has never owned one."); return
@@ -266,15 +283,7 @@ func _light() -> void:
 	if log == "": Game.say("It wants one log to start with. Any log."); return
 	Game.player.start("light", 4, func() -> bool:
 		if not Game.remove_item(log): return false
-		Quest.finish("keeping")
-		var h := Hearth.all()
-		h.warm = 0.0
-		h.step = 0
-		Hearth.warm(Hearth.start_from())
-		Sfx.play("fire")
-		dress()
-		Game.world.burst(hearth().position + Vector3(0, 1.0, 0), Color("#ffb050"), 40)
-		for n in Game.world.npcs: if n.id == "ha_wilf": n.say("Oh. Oh, that's HOT. Nobody said that it'd be hot.", 5.0); n.play("cheer", 1.6)
+		catch()
 		return false)
 
 func _sit() -> void:

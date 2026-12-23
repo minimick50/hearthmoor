@@ -769,8 +769,11 @@ func open_build(o: WorldObject) -> void:
 	Ui.label(win, "You need a hammer and a saw. Better materials give more XP.", Vector2(14, win.size.y - 36), Color("#e0d4b8"), 17, 472, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_book(title: String, text: String) -> void:
-	open("book", title, Vector2(400, 240), "parchment")
-	Ui.label(win, text, Vector2(34, 64), Color.BLACK, 20, 332, HORIZONTAL_ALIGNMENT_CENTER)
+	# A short note gets a small page. A long one is as tall as it needs to be, and can be scrolled if that is too tall.
+	var high := Ui.font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, 372, 20).y + text.count("\n") * 2.0
+	open("book", title, Vector2(440, clampf(high + 96.0, 220.0, 480.0)), "parchment")
+	var v := Ui.scroll(win, Rect2(24, 56, 400, win.size.y - 76.0))
+	Ui.label(v, text, Vector2.ZERO, Color.BLACK, 20, 372, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_wardrobe() -> void:
 	open("wardrobe", "Wardrobe", Vector2(460, 270))

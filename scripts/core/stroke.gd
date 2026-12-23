@@ -48,7 +48,7 @@ static func frame(delta: float) -> void:
 
 static func strike() -> bool:
 	if left <= 0.0 or not working(): return false
-	var good := left <= SWEET
+	var good := left <= SWEET + Beat.coat()
 	left = 0.0
 	if not good:
 		row = 0

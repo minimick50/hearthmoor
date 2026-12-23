@@ -2,7 +2,8 @@ extends Pack
 ## Four quests that go with the Trades Cellar and the Unders: a form with too many signatures, a brother with a ball of string,
 ## stairs that move, and what to do with the first fire once somebody has put it out.
 const D := preload("res://scripts/content/delves/rows.gd")
-const HEARTHS := [["Hearthmoor", 76, 61, "The baker's boy cheers. The kettle was on."], ["Tallowgate", 86, 204, "Four hundred candles in the street lean towards it."], ["Kettlebeck", 204, 199, "Something in the Great Kettle turns over, and purrs."], ["Tamarisk", 368, 82, "It is forty degrees in the shade. They are glad of it all the same."], ["Eaveswick", 420, 390, "The snow on the roof sits up and listens."]]
+## The fires in the five towns: which one it is to the Hearth and the Embers, and what happens when it is lit again.
+const HEARTHS := [["home", "The baker's boy cheers. The kettle was on."], ["tallow", "Four hundred candles in the street lean towards it."], ["kettle", "Something in the Great Kettle turns over, and purrs."], ["sands", "It is forty degrees in the shade. They are glad of it all the same."], ["roof", "The snow on the roof sits up and listens."]]
 const NOTES := {15: "\"DAY 1. Tied string to rope. The candle says that I am going the wrong way. I am not taking directions from a candle. P.T.\"", 20: "\"DAY 6. Followed string. String had been moved. Goblins say they did not move it. Goblins say that the FLOOR moved. P.T.\"", 25: "\"DAY 11. Bees very kind. Heard shouting through the wall, east. It is three people having one argument. Going to sort it out. I am good with people. P.T.\""}
 const CRACKS := {35: 9, 45: 12, 55: 15}
 
@@ -16,8 +17,7 @@ func tables() -> Dictionary: return {
 	"LOOKS": {"tl_perkin": {"skin": "#b87a50", "hair": "#8a2f1a", "shirt": "#4a6a7a", "legs": "#5a5040", "feet": "#2a231c", "trim": "#e8dcc0", "show": [], "parts": ["hair_curly", "goatee", "shirt", "vest", "sleeves", "trousers", "boots"]}},
 	"OBJECTS": {
 		"tl_note": {"name": "Note on a nail", "model": "sign_broom", "opt": ["Read"], "ex": "It is held up with a nail, and tied on with string, to be sure.", "h": 1.6, "if": func() -> bool: return Quest.started("tench")},
-		"tl_crack": {"name": "Crack in the floor", "model": "glass_pit", "opt": ["Measure"], "ex": "It was not there last year. Perkin has written NOT HERE LAST YEAR next to it.", "h": 0.4, "scale": 0.5, "if": func() -> bool: return Quest.started("stairs")},
-		"tl_hearth": {"name": "Cold hearth", "model": "tl_hearth", "opt": ["Light", "Look-at"], "ex": "It ought to be lit. Everybody is standing round it, waiting.", "h": 1.2}},
+		"tl_crack": {"name": "Crack in the floor", "model": "glass_pit", "opt": ["Measure"], "ex": "It was not there last year. Perkin has written NOT HERE LAST YEAR next to it.", "h": 0.4, "scale": 0.5, "if": func() -> bool: return Quest.started("stairs")}},
 	"QUESTS": {
 		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Bettany Tull in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
 			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Bettany.", 2: "My form has five signatures on it. There were only four to get. Bettany wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
@@ -45,9 +45,6 @@ func build_late(m: MapData) -> void:
 	var clear: Callable = preload("res://scripts/content/vale/rows.gd").clear
 	var at: Vector2i = clear.call(m, 61, 73)
 	m.npc("tl_perkin", at.x, at.y, 1)
-	for i in HEARTHS.size():
-		at = clear.call(m, HEARTHS[i][1], HEARTHS[i][2])
-		m.obj("tl_hearth", at.x, at.y, 0, {"k": i})
 
 ## Something on the wall of the first room of a dungeon, where nobody has to walk.
 func _hang(m: MapData, lv: int, what: String, data: Dictionary) -> void:
@@ -60,13 +57,13 @@ func _hang(m: MapData, lv: int, what: String, data: Dictionary) -> void:
 		return
 	push_error("no wall for %s in %d" % [what, lv])
 
-func started() -> void: for o in Game.world.objects: if o.id == "tl_hearth": _glow(o)
+## The First Fire has been put out, and this one has gone with it, until somebody lights it again.
+static func cold(where: String) -> bool:
+	for k in HEARTHS.size(): if HEARTHS[k][0] == where: return Quest.at("embers", 1) and int(Game.flags.get("tl_hearths", 0)) & (1 << k) == 0
+	return false
 
-func _glow(o: WorldObject) -> void:
-	var cold := Quest.at("embers", 1) and flag("tl_hearths") & (1 << int(o.data.k)) == 0
-	o.set_model("tl_hearth" if cold else "tl_hearth_lit")
-	o.def.name = "Cold hearth" if cold else "Town hearth"
-	o.def.options = ["Light", "Look-at"] if cold else ["Warm-hands", "Look-at"]
+## The fires belong to the Hearth and the Embers. They look again when something here has changed.
+func started() -> void: for id: String in ["hearth", "embers"]: if Packs.named(id) != null: Packs.named(id).call("dress")
 
 # ---------------------------------------------------------------- what is clicked
 func act(o: WorldObject, opt: String) -> bool:
@@ -77,10 +74,6 @@ func act(o: WorldObject, opt: String) -> bool:
 			Game.flags["tl_notes"] = flag("tl_notes") | {15: 1, 20: 2, 25: 4}[lv]
 			if flag("tl_notes") == 7 and Quest.at("tench", 1): Quest.to("tench", 2); Game.world.refresh_conditions()
 		"tl_crack": _measure(int(o.data.lv))
-		"tl_hearth":
-			if opt == "Look-at": Game.say(o.def.examine if o.def.options[0] == "Light" else "There is always somebody sitting by it.")
-			elif opt == "Light": _kindle(o)
-			else: Game.energy = minf(100.0, Game.energy + 10.0); Game.stats_changed.emit(); Game.say("That is better.")
 		"tr_bench":
 			if not Quest.at("ropes", 2) or flag("tl_clues") & 4 != 0: return false
 			_clue(4)
@@ -98,7 +91,9 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 			if Quest.at("stairs", 3): _listen()
 			else: Game.say("It hangs straight down, and then, very slightly, it does not.")
 			return true
-	if item == "tl_ember" and e.id == "tl_hearth": _kindle(e as WorldObject); return true
+	if item == "tl_ember":
+		if e.id == "ha_hearth": kindle("home"); return true
+		if e.id.begins_with("em_stone_"): kindle((e as WorldObject).data.town); return true
 	return false
 
 func _measure(lv: int) -> void:
@@ -116,16 +111,20 @@ func _listen() -> void:
 	Game.say("Something takes hold of the other end, quite gently. \"COLD,\" it says, up the string. \"COLD. COME CLOSER.\"", Color("#7f0000"))
 	Quest.to("stairs", 4)
 
-func _kindle(o: WorldObject) -> void:
-	if not Quest.at("embers", 1): return
+func kindle(where: String) -> void:
+	if not cold(where): return
 	if not Game.has("tl_ember"): Game.say("You need the last ember. Perkin is looking after it."); return
-	var k := int(o.data.k)
+	var k := HEARTHS.map(func(h: Array) -> String: return h[0]).find(where)
 	Game.player.play("bend", 0.9)
 	Sfx.play("fire")
 	Game.flags["tl_hearths"] = flag("tl_hearths") | (1 << k)
-	Game.world.burst(o.center() + Vector3(0, 1.0, 0), Color("#ff9030"), 20)
-	Game.say(HEARTHS[k][3], Color("#7f0000"))
-	_glow(o)
+	# A fire that nobody had got round to lighting is lit now.
+	if where == "home":
+		if not Quest.done("keeping"): Packs.named("hearth").call("catch")
+	elif not Embers.lit(where): Embers.all()[where] = 0.0
+	Game.world.burst(Game.player.position + Vector3(0, 1.0, 0), Color("#ff9030"), 20)
+	Game.say(HEARTHS[k][1], Color("#7f0000"))
+	started()
 	if flag("tl_hearths") == (1 << HEARTHS.size()) - 1: Quest.to("embers", 2)
 
 # ---------------------------------------------------------------- things that count

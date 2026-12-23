@@ -7,6 +7,7 @@ const SAYS := {
 	"sands": ["People say, why would you want a fire in a desert? They've never been here at night.", "In the day I'd have you arrested. Now, budge up.", "My grandmother says that this is how it used to be. She says that about everything."],
 	"roof": ["I can feel my ears! Both of them!", "The snowman doesn't come this side any more. We wave.", "It's a proper fire, this. The other one's a monk's."],
 	"verge": ["The damp's gone out of my left sock. The left one!", "Something out there is watching us. I think it's cold.", "This is it. This is where the camp should have been all along."]}
+const Tales := preload("res://scripts/content/tales/tales.gd")
 const FOLK := [["hair_bun", "bodice", "sleeves", "skirt", "shoes"], ["hair_side", "beard", "vest", "sleeves", "trousers", "boots"], ["hair_crop", "tunic", "sleeves_short", "forearms", "trousers", "shoes"]]
 const CLOTHES := {"tallow": ["#6a4a7a", "#8a7a5a", "#4a5a7a"], "kettle": ["#9a5a3a", "#5a6a6a", "#b08a4a"], "sands": ["#d8b04a", "#2f8f94", "#c8603a"], "roof": ["#7a8ab0", "#a8433a", "#5a4a6a"], "verge": ["#5f7a4a", "#a8804a", "#7a5a3a"]}
 const SKINS := ["#e0b898", "#8a5a3a", "#c98a60"]
@@ -65,12 +66,13 @@ func dress() -> void:
 		if o == null: continue
 		# The lanterns lie on the same tiles, and are only there to be looked at.
 		for j in 2: for i in 2: w.object_tiles[o.tile + Vector2i(i, j)] = o
-		var s := 0 if not Embers.lit(t) else (3 if Embers.proud(t) else Embers.step(t))
+		var gone := Tales.cold(t)
+		var s := 0 if not Embers.lit(t) or gone else (3 if Embers.proud(t) else Embers.step(t))
 		o.set_model("em_cold" if s == 0 else "em_%d" % s)
 		o.pick_height = 0.9 if s == 0 else 1.6
 		o.def.name = "Cold hearthstone" if s == 0 else "%s's fire" % Embers.TOWNS[t].name
 		o.def.examine = "Every town had one, once." if s == 0 else "It came from Hearthmoor in a pot. It has settled in."
-		o.def.options = (["Light", "Look-at"] if Game.has("ember_pot") else ["Look-at"]) if s == 0 else ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if s == 3 else [])
+		o.def.options = (["Light", "Look-at"] if Game.has("ember_pot") or gone else ["Look-at"]) if s == 0 else ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if s == 3 else [])
 		w.set_fire("em_" + t, o.position + Vector3(0, 1.2, 0), [0, 5.0 + s * 1.8, 1.3 + s * 0.35, "#ff9a4a"] if s > 0 else [])
 		w.set_fire("em_l_" + t, o.position + Vector3(0, 2.9, 0), [0, 8.0, 0.9, "#ffc878"] if s >= 2 else [])
 		for q: Array in [["em_soup_" + t, Embers.step(t) >= 2], [Embers.TOWNS[t].thing[0], Embers.proud(t)]]:
@@ -144,6 +146,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	return true
 
 func _light(t: String) -> void:
+	if Tales.cold(t): Packs.named("tales").call("kindle", t); return
 	if Embers.lit(t): Game.say("It is lit. It is doing very well."); return
 	if not Game.has("ember_pot"): Game.say("You need embers from the Hearth in Hearthmoor. Ask Wilf Tallow."); return
 	Game.player.start("light", 3, func() -> bool:

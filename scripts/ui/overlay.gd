@@ -93,7 +93,7 @@ func _draw() -> void:
 		var e: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else Game.player
 		var at: Vector3 = e.position if e != Game.player else Game.player.position
 		var f := Stroke.left / Stroke.OPEN
-		var ripe := Stroke.left <= Stroke.SWEET
+		var ripe := Stroke.left <= Stroke.SWEET + Beat.coat()
 		var r := 0.8 if not e is WorldObject else maxf(0.8, (e as WorldObject).size.x * 0.6)
 		_hoop(cam, at, r, Color("#1c1328"), 7.0)
 		_hoop(cam, at, r, Color("#ffe39a") if ripe else Color("#9ccf6a"), 4.0)

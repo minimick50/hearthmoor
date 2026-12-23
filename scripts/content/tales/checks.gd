@@ -7,7 +7,7 @@ static func objs(id: String) -> Array: return Game.world.objects.filter(func(o: 
 static func run(t: Node, k: Pack) -> void:
 	var w: World = Game.world
 	var p: Player = Game.player
-	t.check(objs("tl_note").size() == 3 and objs("tl_crack").size() == 3 and objs("tl_hearth").size() == 5, "notes, cracks and hearths are in place")
+	t.check(objs("tl_note").size() == 3 and objs("tl_crack").size() == 3, "notes and cracks are in place")
 
 	# ------------------------------------------------ One Signature Too Many
 	t.fresh(10)
@@ -92,11 +92,15 @@ static func run(t: Node, k: Pack) -> void:
 	Game.flags["dl_100"] = 1
 	await t.talk("tl_perkin", {"something left": 1})
 	t.check(Quest.at("embers", 1) and Game.has("tl_ember"), "one ember")
-	for o: WorldObject in objs("tl_hearth"):
-		t.check(o.options()[0] == "Light", "it is cold")
+	Embers.all()["tallow"] = 700.0
+	k.started()
+	for h: Array in k.HEARTHS:
+		var o: WorldObject = Packs.named("hearth").call("hearth") if h[0] == "home" else Packs.named("embers").call("stone", h[0])
+		t.check(k.cold(h[0]) and o.options()[0] == "Light" and o.model_id in ["ha_cold", "em_cold"], "%s has gone out" % h[0])
 		t.near(o)
-		k.act(o, "Light")
-		t.check(o.options()[0] == "Warm-hands" and o.model_id == "tl_hearth_lit", "and then it is not")
+		(Packs.named("hearth") if h[0] == "home" else Packs.named("embers")).act(o, "Light")
+		t.check(not k.cold(h[0]) and o.options()[0] == "Sit-by" and not o.model_id in ["ha_cold", "em_cold"], "and is lit again")
+	t.check(Hearth.lit() and Embers.proud("tallow") and Embers.count() == 4, "nothing that had grown is lost, and what was never lit is lit now")
 	t.check(Quest.at("embers", 2), "all five are burning")
 	await t.talk("tl_perkin", {"First Fire again": 1})
 	t.check(Quest.done("embers") and Game.has("tl_lantern") and not Game.has("tl_ember") and k.flag("tl_lit") == 1, "home fires")

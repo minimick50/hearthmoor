@@ -30,4 +30,6 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Good strokes: the rhythm of a fight, in every skill
 - [x] Walls under the ground that suit the place: dressed stone, brick, panelling, sandstone, roots, basalt
 - [x] A painted sky, an opening scene, and travellers who talk like people
+- [x] Who Ate the Fire?, and Home Fires joined up with the fires that the player has lit
+- [x] Candles and lamplight indoors, and furniture in the bare shops
 - [ ] The weakest-looking places, one by one, from pictures
