@@ -11,6 +11,8 @@ static func run(t: Node, k: Pack) -> void:
 	t.fresh(5)
 	k.started()
 	var hub := Vector2i(63, 65)
+	await k.arrive()
+	t.check(not Scene.playing and p.tile == Vector2i(60, 63) and Game.hud.fader.color.a == 0.0, "somebody comes up the road")
 	# ---------------- Keeping the Fire
 	Game.add_xp("mining", 10.0)
 	t.check(int(Hearth.all().day.mining) == 1 and Hearth.warmth() == 0.0, "the ashes keep count, but do not burn")

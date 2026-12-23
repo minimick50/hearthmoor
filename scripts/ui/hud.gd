@@ -433,6 +433,8 @@ func show_title() -> void:
 		chat.clear()
 		main.begin()
 		Game.save_game()
+		# The tests press Play as well, and have no time for stories.
+		if not load_it and OS.get_cmdline_user_args().is_empty(): await Packs.named("hearth").call("arrive")
 		Game.say("Welcome to Hearthmoor, %s." % Game.player_name)
 		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
 	if Game.has_save():

@@ -49,7 +49,7 @@ var _by_chunk: Dictionary = {}
 var _buildings: Dictionary = {}
 var _ticking: Dictionary = {}
 var _sea_level := -1
-var sky: ProceduralSkyMaterial
+var sky: ShaderMaterial
 var _light_now: Array = []
 var ground: Ground
 var blobs: MultiMeshInstance3D
@@ -98,12 +98,12 @@ func build() -> void:
 # ---------------------------------------------------------------- light, fog and water
 func _lighting() -> void:
 	env = Environment.new()
-	sky = ProceduralSkyMaterial.new()
-	sky.sun_angle_max = 0.0
-	sky.sky_curve = 0.22
-	sky.ground_curve = 0.02
+	sky = ShaderMaterial.new()
+	sky.shader = load("res://scripts/world/sky.gdshader")
 	var sk := Sky.new()
 	sk.sky_material = sky
+	# Nothing is lit by it or shines with it, so the copy that the engine keeps for that can be as small as it goes.
+	sk.radiance_size = Sky.RADIANCE_SIZE_32
 	env.sky = sk
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -142,6 +142,7 @@ func _light(delta: float) -> void:
 		split = h[9]
 		Weather.tint(want)
 	if absf(sun.rotation_degrees.x - lean) > 0.2: sun.rotation_degrees.x = lean
+	_paint_sky(delta)
 	if _light_now == want: return
 	if _light_now.is_empty(): _light_now = want
 	else:
@@ -151,13 +152,28 @@ func _light(delta: float) -> void:
 			if want[i] is float and absf(_light_now[i] - want[i]) > 0.01: close = false
 			if want[i] is Color and absf(_light_now[i].r - want[i].r) + absf(_light_now[i].b - want[i].b) > 0.02: close = false
 		if close: _light_now = want
-	sky.sky_top_color = _light_now[0]; sky.sky_horizon_color = _light_now[1]; sky.ground_horizon_color = _light_now[1]; sky.ground_bottom_color = _light_now[1]
+	sky.set_shader_parameter("top", Vector3(_light_now[0].r, _light_now[0].g, _light_now[0].b))
+	sky.set_shader_parameter("low", Vector3(_light_now[1].r, _light_now[1].g, _light_now[1].b))
 	# What does not get its light from the lamps has to be told: the sea, and the windows of the houses.
 	var tone: Color = _light_now[4] * _light_now[5] + _light_now[6] * (_light_now[7] * 0.5)
 	if sea_paint: sea_paint.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
 	Models.windows(dark)
 	env.fog_light_color = _light_now[1]; env.fog_depth_begin = _light_now[2]; env.fog_depth_end = _light_now[3]
 	env.ambient_light_color = _light_now[4]; env.ambient_light_energy = _light_now[5]; sun.light_color = _light_now[6]; sun.light_energy = _light_now[7]
+
+## The sun crosses from east to west by day, and the moon does the same by night.
+var _cover := 0.35
+func _paint_sky(delta: float) -> void:
+	var t := Hours.now()
+	var f := t / 0.70 if t < 0.70 else (t - 0.70) / 0.30
+	var turn := lerpf(75.0, -75.0, f)
+	var high := sin(f * PI) * 0.16 + 0.07
+	sky.set_shader_parameter("sun_way", Vector3(sin(deg_to_rad(turn)), high, -cos(deg_to_rad(turn))))
+	sky.set_shader_parameter("dark", dark)
+	sky.set_shader_parameter("shut", 1.0 if in_depths else 0.0)
+	var want: float = {"fair": 0.47, "haze": 0.40, "rain": 0.72, "storm": 0.80, "mist": 0.30, "snow": 0.66, "dust": 0.25}.get(Weather.shown, 0.47)
+	_cover = move_toward(_cover, want, delta * 0.05 if Weather.held == "" else 1.0)
+	sky.set_shader_parameter("cover", _cover)
 
 func _water() -> void:
 	var water := MeshInstance3D.new()

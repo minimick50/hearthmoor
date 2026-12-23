@@ -264,6 +264,7 @@ func _hover() -> void:
 	hud.set_action_text(hover)
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if Scene.playing and Scene.may_skip and ev.is_pressed() and not ev.is_echo(): Scene.hurry = true
 	if not playing or Scene.playing: return
 	if ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_MIDDLE: dragging = ev.pressed

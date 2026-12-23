@@ -299,6 +299,39 @@ func _wait() -> void:
 		await Scene.fade_in(0.8)
 		Game.say("The clock strikes something. It is %s." % Hours.title().to_lower()))
 
+# ---------------------------------------------------------------- the first minute
+## A new game begins here: the town, the fire that is out, and somebody coming up the road.
+func arrive() -> void:
+	var p: Player = Game.player
+	var wilf: Npc = null
+	for n in Game.world.npcs: if n.id == "ha_wilf": wilf = n
+	Scene.begin()
+	Scene.may_skip = true
+	var hint := Ui.label(Game.hud.root, "Click to skip", Vector2(18, 14), Color(Ui.CREAM, 0.7), 16)
+	Game.hud.fader.color.a = 1.0
+	p.place(Vector2i(47, 62))
+	if wilf != null: wilf.place(Vector2i(64, 62)); wilf.scripted = true; wilf.face_target = hearth()
+	await Scene.look(Vector2i(62, 61), 62.0, 15.0, 9.0, 0.0)
+	Scene.look(Vector2i(62, 61), 24.0, 17.0, 7.5, 9.0)
+	await Scene.fade_in(1.6)
+	await Scene.caption("There is a town on the moor that was named after its fire.", 3.8)
+	await Scene.caption("The fire has been out for eighty years.", 3.4)
+	Scene.walk(p, Vector2i(59, 62))
+	await Scene.look(Vector2i(55, 62), -52.0, 18.0, 10.0, 2.6)
+	await Scene.caption("People come and go, and nobody does anything about it. Then, one evening, you turn up.", 4.0)
+	if wilf != null: wilf.face_target = p
+	await Scene.look(Vector2i(62, 61), -18.0, 20.0, 8.5, 1.8)
+	if wilf != null:
+		await Scene.say(wilf, "Somebody's coming! Look busy. ...No, I don't know how either.", 3.6)
+		await Scene.say(wilf, "Evening. You've a look about you. As if you might DO something.", 3.8)
+		wilf.scripted = false
+	await Scene.look(Vector2i(59, 62), 0.0, 34.0, 11.5, 1.6)
+	p.place(Vector2i(60, 63))
+	Game.hud.main.focus = p.position + Vector3(0, 1, 0)
+	Scene.finish()
+	hint.queue_free()
+	Game.hud.fader.color.a = 0.0
+
 # ---------------------------------------------------------------- talk
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	match who:
