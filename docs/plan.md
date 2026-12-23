@@ -69,3 +69,7 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [ ] Try it on a real phone, and watch somebody new play the first ten minutes
 - [ ] More for the Thing's old shapes to do in the world, and a second story about the Keepers
 - [ ] Clothes for the townsfolk that change with the weather and the season
+
+## 5.1: somewhere to talk
+
+A line for talking is always at the bottom left, in a room or not. On a phone, a tap on any box for typing no longer lands on the ground behind it as well. Mist, storms and blown sand are measured from the player and not from the lens, so they no longer swallow the town when the camera is drawn back, and mist is no longer twice as likely at night.
