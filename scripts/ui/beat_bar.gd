@@ -4,6 +4,7 @@ extends Control
 
 var hud: Hud
 var _patches: Dictionary = {}
+var _work: Button
 var _best := ""
 
 func setup(h: Hud) -> void:
@@ -16,12 +17,17 @@ func setup(h: Hud) -> void:
 		b.button_down.connect(func() -> void: Beat.answer(k))
 		_patches[k] = b
 		x += 143.0
+	_work = Ui.patch(self, "", Rect2(size.x / 2.0 - 100, 22, 200, 44), func() -> void: Stroke.strike(), "moss", 18)
+	_work.button_down.connect(func() -> void: Stroke.strike())
 
-func covers(m: Vector2) -> bool: return _patches.brace.is_visible_in_tree() and _patches.values().any(func(b: Button) -> bool: return b.get_global_rect().has_point(m))
+func covers(m: Vector2) -> bool: return _work.is_visible_in_tree() and _work.get_global_rect().has_point(m) or _patches.brace.is_visible_in_tree() and _patches.values().any(func(b: Button) -> bool: return b.get_global_rect().has_point(m))
 
-func _process(_d: float) -> void:
+func _process(d: float) -> void:
 	var n := Beat.coming()
 	var on := n != null
+	Stroke.frame(d)
+	_work.visible = not on and Stroke.left > 0.0
+	if _work.visible: _work.text = Stroke.cue() if Fingers.used else "Space  %s" % Stroke.cue()
 	for k: String in _patches:
 		var b: Button = _patches[k]
 		b.visible = on
@@ -36,12 +42,13 @@ func _process(_d: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if Beat.swing <= 0 and Beat.coming() == null: return
+	var fight := Beat.swing > 0 or Beat.coming() != null
+	if not fight and Stroke.row <= 0 and Stroke.left <= 0.0: return
 	var c := size.x / 2.0
 	draw_line(Vector2(c - 74, 10), Vector2(c + 74, 10), Color("#1c1328"), 5.0, true)
 	draw_line(Vector2(c - 74, 10), Vector2(c + 74, 10), Color("#a894c4"), 2.0, true)
 	for i in Beat.FULL:
 		var p := Vector2(c - 60 + i * 30, 10)
-		var on := i < Beat.swing
+		var on := i < (Beat.swing if fight else Stroke.row)
 		draw_circle(p, 7.5, Color("#1c1328"), true, -1, true)
-		draw_circle(p, 5.5, (Color("#ff8a50") if Beat.swing >= Beat.FULL else Ui.ORANGE) if on else Color("#4b3963"), true, -1, true)
+		draw_circle(p, 5.5, ((Color("#ff8a50") if Beat.swing >= Beat.FULL else Ui.ORANGE) if fight else Color("#b4dc86")) if on else Color("#4b3963"), true, -1, true)

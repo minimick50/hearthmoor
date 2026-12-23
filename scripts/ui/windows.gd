@@ -680,6 +680,7 @@ func open_settings() -> void:
 	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
+	toggle.call("strokes", "Rings while you work", "Press Space as one closes, for an extra go.")
 	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
 	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that is above your level." % Fingers.hold())
 	var y := 384.0

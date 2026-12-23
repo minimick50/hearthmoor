@@ -90,7 +90,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -282,7 +282,7 @@ func gather(o: WorldObject, opt: String, item: String, skill: String, most := 60
 	near(o)
 	var x: float = Game.xp[skill]
 	p.interact(o, opt)
-	check(until(func() -> bool: return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
+	check(until(func() -> bool: Game.hp = maxi(Game.hp, Game.max_hp()); return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
 	check(Game.xp[skill] > x or Game.xp[skill] >= 200000000.0, "%s trains %s" % [opt, skill])
 
 func test_skills() -> void:
@@ -2148,4 +2148,42 @@ func test_weather() -> void:
 	check(Weather.sound("loop_rain") > 0.5 and Weather.sound("loop_wind") > 0.5, "a storm is loud")
 	Weather.much = 0.0; Weather.shown = "fair"
 	Weather.held = "fair"
+	fresh()
+
+## The rhythm of work: an extra go for whoever is paying attention, and nothing lost for whoever is not.
+func test_stroke() -> void:
+	fresh(60)
+	Game.give("steel_axe")
+	var tree := obj("tree")
+	near(tree)
+	check(not Stroke.strike() and not Stroke.working(), "nothing to do when nobody is working")
+	p.interact(tree, "Chop down")
+	until(func() -> bool: return p.activity.is_valid(), 20)
+	check(p.model.loop_anim == "chop" and Stroke.working(), "somebody is chopping")
+	for a: String in Stroke.WORK: check(Stroke.WORK[a][0] != "" and not (Stroke.WORK[a][1] as Array).is_empty(), "%s has its words" % a)
+	var came := 0
+	for i in 600:
+		Stroke.frame(0.1)
+		if Stroke.left == Stroke.OPEN: came += 1
+	check(came >= 3 and came <= 8, "a ring every ten or fifteen seconds: %d in a minute" % came)
+	check(Stroke.row == 0, "missing them costs nothing")
+	# With a stand-in for the work, so that the goes can be counted.
+	var goes := [0]
+	p.start("chop", 4, func() -> bool: goes[0] += 1; return true)
+	Stroke.left = 1.2
+	check(not Stroke.strike() and goes[0] == 0, "too soon")
+	Stroke.left = 0.2
+	check(Stroke.strike() and goes[0] == 1, "just right is an extra go")
+	for i in 4: Stroke.left = 0.2; Stroke.strike()
+	check(goes[0] == 7 and Stroke.row == 0, "and three for the fifth in a row: %d" % goes[0])
+	p.start("chop", 4, func() -> bool: return false)
+	Stroke.left = 0.2
+	Stroke.strike()
+	check(not p.activity.is_valid(), "work that is finished stays finished")
+	Settings.write("strokes", false)
+	p.start("chop", 4, func() -> bool: return true)
+	check(not Stroke.working(), "it can be turned off")
+	Settings.write("strokes", true)
+	p.stop_activity()
+	Stroke.reset()
 	fresh()

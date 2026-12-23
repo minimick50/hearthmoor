@@ -67,6 +67,9 @@ static func told(news: String, worth: float) -> void:
 	if h.news.size() > 6: h.news.pop_front()
 	if lit(): warm(worth)
 
+## A small thing that it liked.
+static func pleased(by: float) -> void: if lit(): warm(by)
+
 static func warm(by: float) -> void:
 	var h := all()
 	h.warm = float(h.warm) + by

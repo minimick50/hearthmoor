@@ -3,7 +3,7 @@ extends RefCounted
 ## Things the player sets once for every character: sound, screen and controls. Kept apart from the saved games.
 
 const PATH := "user://hearthmoor_settings.json"
-static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false, "weather": true, "grass": true, "flashes": true}
+static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false, "weather": true, "strokes": true, "grass": true, "flashes": true}
 static var _loaded := false
 
 static func _load() -> void:

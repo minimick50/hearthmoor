@@ -127,6 +127,7 @@ func new_game() -> void:
 	special_energy = 100.0
 	special_on = false
 	Beat.reset()
+	Stroke.reset()
 	belt = []
 	lap_step = 0
 	laps = 0

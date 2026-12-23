@@ -88,6 +88,16 @@ func _draw() -> void:
 				draw_circle(p, 17.0, Color("#1c1328"), true, -1, true)
 				draw_circle(p, 15.0, Color("#c98f2c"), true, -1, true)
 				draw_texture_rect(DB.icon(DB.prayer(id).icon), Rect2(p - Vector2(12, 12), Vector2(24, 24)), false)
+	# A good moment to swing.
+	if Stroke.left > 0.0 and Stroke.working():
+		var e: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else Game.player
+		var at: Vector3 = e.position if e != Game.player else Game.player.position
+		var f := Stroke.left / Stroke.OPEN
+		var ripe := Stroke.left <= Stroke.SWEET
+		var r := 0.8 if not e is WorldObject else maxf(0.8, (e as WorldObject).size.x * 0.6)
+		_hoop(cam, at, r, Color("#1c1328"), 7.0)
+		_hoop(cam, at, r, Color("#ffe39a") if ripe else Color("#9ccf6a"), 4.0)
+		_hoop(cam, at, r + 1.6 * f, Color(Color("#c8f0a0"), 0.35 + 0.65 * (1.0 - f)), 3.0)
 	# A heavy blow on its way: a ring on the ground that closes on the one inside it. When they touch, it lands.
 	for n in Game.world.npcs:
 		if n.awake and not n.dead and n.open >= Game.ticks and n.tell.is_empty(): _mid(self, cam.unproject_position(n.position + Vector3(0, n.pick_height + 0.7, 0)), "open", Ui.ORANGE, 19, Ui.font_big)

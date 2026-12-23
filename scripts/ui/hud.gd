@@ -193,6 +193,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_SPACE:
 			if talk_state == "say": advance(0)
 			elif Game.aboard: Game.world.boat.trim()
+			else: Stroke.strike()
 		KEY_Q: Beat.answer("brace")
 		KEY_E: Beat.answer("step")
 		KEY_F: Beat.answer("strike")

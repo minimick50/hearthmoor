@@ -37,6 +37,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Steer your boat | Left-click the water or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
 | Answer a heavy blow: brace, step aside, strike first | Q, E, F, or the buttons that come up |
+| A good stroke, while you work | Space, as the ring closes |
 | Flourish, if your weapon has one | X |
 | The map | M. Drag it to move, use the wheel to zoom. N puts a little one under your name |
 | Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
@@ -124,6 +125,10 @@ Some things only happen at certain times:
 - **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Jory Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
 
 Day, night, weather and lightning can each be turned off in the settings. Whatever only happens after dark still happens, even if you never see the dark.
+
+## Working
+
+While you chop, dig, fish, forge, cook and so on, a ring closes round what you are doing every ten or fifteen seconds. Press **Space** (or tap the patch) just as it shuts, and you get an extra go straight away. Five in a row is three extra goes. If you miss one, or never look, nothing is lost. It can be turned off in the settings.
 
 ## Fighting
 
