@@ -25,6 +25,6 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Release 3.2: weather, the hours, the Moth Market, grass
 
 ## After that, biggest gain first
-- [ ] More of the world that changes because of the player: other towns with hearths of their own
+- [x] More of the world that changes because of the player: other towns with hearths of their own (Carrying Coals)
 - [x] Weather, and things that only happen at certain hours (moths, the Moth Market, dew, the evening round the Hearth)
 - [ ] The weakest-looking places, one by one, from pictures

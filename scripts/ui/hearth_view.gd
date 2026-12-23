@@ -17,6 +17,7 @@ static func fill(w: Panel) -> void:
 	bar.size = Vector2(480, 20)
 	w.add_child(bar)
 	bar.tooltip_text = "%d of %d. Everything you do feeds it, and a change feeds it best." % [int(Hearth.warmth()), int(Hearth.next_at())]
+	if Embers.count() > 0 or Quest.started("coals"): Ui.patch(w, "Other fires", Rect2(24, 34, 108, 30), open_far, "heather", 15)
 	# ---------------- today
 	Ui.label(w, "Told it today", Vector2(24, 104), Color("#7f0000"), 18)
 	var day: Dictionary = Hearth.all().day if int(Hearth.all().date) == Hearth.today() else {}
@@ -50,10 +51,31 @@ static func fill(w: Panel) -> void:
 		var m: Dictionary = Hearth.MAKE[l[i]]
 		var c := Ui.panel(w, Rect2(20 + i * 188, 282, 182, 204), "stone")
 		Ui.label(c, m.name, Vector2(12, 14), Color("#ffe060"), 16, 158, HORIZONTAL_ALIGNMENT_CENTER)
-		Ui.label(c, m.good, Vector2(12, 56), Color("#e0d4b8"), 14, 158)
+		Ui.label(c, m.good, Vector2(17, 56), Color("#e0d4b8"), 14, 150)
 		var need: Array = m.needs.keys().map(func(s: String) -> String: return "%d %s" % [m.needs[s], Hearth.STUFF[s][1]])
 		if may and Hearth.beside(): Ui.patch(c, "Make this", Rect2(31, 162, 120, 32), func() -> void: if Hearth.begin(l[i]): open(), "ember", 17).tooltip_text = "It takes %s" % ", ".join(need)
-		else: Ui.label(c, "Come to the fire to choose" if may else ", ".join(need), Vector2(12, 160), Color("#c9b6f0"), 14, 158)
+		else: Ui.label(c, "Come to the fire to choose" if may else ", ".join(need), Vector2(17, 160), Color("#c9b6f0"), 14, 150)
+
+## The fires in the other towns.
+static func open_far() -> void:
+	var win: Windows = Game.hud.windows
+	win.open("far_fires", "Other Fires", Vector2(560, 440), "parchment")
+	var w: Panel = win.win
+	Ui.label(w, "Lit with an ember from the Hearth, each burns on what you do in its own land.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	var y := 74.0
+	for t: String in Embers.TOWNS:
+		var s := 3 if Embers.proud(t) else Embers.step(t)
+		Ui.label(w, Embers.TOWNS[t].name, Vector2(24, y), Color("#7f0000"), 19)
+		Ui.label(w, Embers.NAMES[s], Vector2(170, y + 1), Color("#4b6a24") if s > 0 else Color("#5a4a30"), 17)
+		var bar := Bar.new()
+		bar.part = clampf(Embers.warmth(t) / Embers.STEPS[2], 0.0, 1.0) if s > 0 else 0.0
+		bar.position = Vector2(350, y + 3)
+		bar.size = Vector2(186, 16)
+		w.add_child(bar)
+		var next: String = ["Nobody has carried an ember there yet.", "Next: lanterns, soup once a day, and company in the evenings.", "Next: %s, and a road through the smoke." % String(Embers.TOWNS[t].thing[2]).to_lower(), "%s. A little more XP in this land, and you can follow the smoke." % Embers.TOWNS[t].thing[2]][s]
+		Ui.label(w, next, Vector2(24, y + 26), Color("#3a3020"), 15, 512)
+		y += 66.0
+	Ui.patch(w, "The Hearth", Rect2(216, 398, 128, 32), open, "ember", 17)
 
 static func _site(w: Panel) -> void:
 	var m: Dictionary = Hearth.MAKE[Hearth.site()]

@@ -109,6 +109,8 @@ Once it is lit, everything you do feeds it. The first few turns at something mak
 - **Sit by it once a day.** A day lasts forty minutes. Tell the fire about yours, and it picks a few skills that you have been neglecting. You learn those faster until the next day.
 - **In the evening** people come out and sit round it, and what they talk about is you.
 
+- **Other towns want one too.** When the Hearth has become a good fire, Wilf will give you an ember in a pot. Carry it to the cold hearthstone in Tallowgate, Kettlebeck, Tamarisk, Eaveswick or Camp Nearly. You have a quarter of an hour, less in the rain, and a teleport blows it out. Each fire grows on whatever you do in its own land: lanterns and soup first, then something that the town is proud of, a little more XP there, and a road through the smoke from one fire to the next.
+
 The quest list shows how the fire is doing.
 
 ## The hours and the weather

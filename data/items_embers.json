@@ -1,0 +1,11 @@
+{
+ "ember_pot": {
+  "name": "Pot of embers",
+  "examine": "A piece of Hearthmoor's fire, asleep in its own ash. It will not last. It does not like the rain, and it does not hold with teleporting.",
+  "value": 0,
+  "model": "pot",
+  "col": "#7a3f2c",
+  "col2": "#ff8a3a",
+  "untradeable": true
+ }
+}

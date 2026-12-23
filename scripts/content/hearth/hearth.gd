@@ -136,7 +136,7 @@ func _flame() -> void:
 	if big > 0 and Hearth.has("hood"): big = 4 if _hood_shows else 3
 	o.set_model("ha_cold" if big == 0 else "ha_%d" % big)
 	o.pick_height = [0.9, 1.4, 1.9, 2.0, 5.0][big]
-	o.def.options = ["Sit-by", "Look-at"] if Hearth.lit() else (["Light", "Look-at"] if Quest.at("keeping", 2) else ["Look-at"])
+	o.def.options = ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if Embers.TOWNS.keys().any(Embers.proud) else []) if Hearth.lit() else (["Light", "Look-at"] if Quest.at("keeping", 2) else ["Look-at"])
 	o.def.examine = "Everything that anybody has done lately is in there somewhere." if Hearth.lit() else "The town is named after it. There is a bird's nest in it."
 	Game.world.set_fire("hearth", o.position + Vector3(0, 1.3, 0), [0.0, 7.0 + s * 0.7, 1.6 + s * 0.12, "#ff9a4a"] if big > 0 else [])
 	for m: String in ["oven", "clock", "arch", "lamps"]:
@@ -204,6 +204,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		match opt:
 			"Light": _light()
 			"Sit-by": _sit()
+			"Follow-the-smoke": Packs.named("embers").call("smoke", "")
 			_:
 				Game.say(o.def.examine)
 				if Hearth.lit(): View.open()

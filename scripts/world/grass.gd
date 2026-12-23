@@ -64,6 +64,13 @@ func _process(_d: float) -> void:
 		_live[k] = _grow(k)
 		if Time.get_ticks_usec() - began > 2500: return
 
+## Beds in a garden are wider than the tile they stand on.
+func _bed(x: int, z: int) -> bool:
+	for j in range(-1, 2): for i in range(-1, 2):
+		var o := world.object_at(Vector2i(x + i, z + j))
+		if o != null and o.id == "patch": return true
+	return false
+
 func _grow(k: Vector2i) -> MultiMeshInstance3D:
 	var m := world.map
 	var buf := PackedFloat32Array()
@@ -75,7 +82,7 @@ func _grow(k: Vector2i) -> MultiMeshInstance3D:
 			if x < 0 or x >= MapData.W: continue
 			var i := m.idx(x, z)
 			var t := m.ground[i]
-			if not KINDS.has(t) or m.blocked[i] or world.ground.indoors[i] or world.object_tiles.has(Vector2i(x, z)): continue
+			if not KINDS.has(t) or m.blocked[i] or world.ground.indoors[i] or world.object_tiles.has(Vector2i(x, z)) or _bed(x, z): continue
 			var q: Array = KINDS[t]
 			r.seed = x * 7919 + z * 104729
 			var lush := clampf(_thick.get_noise_2d(x, z) * 1.6 + 0.62, 0.12, 1.25)
