@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dmh4fosqmltvi"
-path="res://.godot/imported/char_skeleton.glb-12e7c20b8f7001d60a5c457c73aeae06.scn"
+uid="uid://b18esofrlls8r"
+path="res://.godot/imported/char_cairn.glb-8cd0fc1b06de739d2b7001ecb2545343.scn"
 
 [deps]
 
-source_file="res://assets/models/char_skeleton.glb"
-dest_files=["res://.godot/imported/char_skeleton.glb-12e7c20b8f7001d60a5c457c73aeae06.scn"]
+source_file="res://assets/models/char_cairn.glb"
+dest_files=["res://.godot/imported/char_cairn.glb-8cd0fc1b06de739d2b7001ecb2545343.scn"]
 
 [params]
 

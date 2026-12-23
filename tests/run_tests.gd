@@ -1249,7 +1249,7 @@ func test_crabs() -> void:
 		var four: Array = all.slice(0, 4)
 		var mid: Vector2i = four[0].spawn - Vector2i(1, 0)
 		p.teleport(mid + Vector2i(0, 6)); ticks(3)
-		check(four.all(func(n: Npc) -> bool: return n.hiding and n.options().is_empty() and "rocks" in n.display_name().to_lower()), id + " looks like rocks from a distance")
+		check(four.all(func(n: Npc) -> bool: return n.hiding and n.options().is_empty() and n.display_name() in ["Sandcastle", "Cairn"]), id + " looks like something else from a distance")
 		p.teleport(mid); ticks(2)
 		check(four.all(func(n: Npc) -> bool: return not n.hiding and n.target == p and "Attack" in n.options()), "all four %ss wake up and attack, even at level 126" % id)
 		for s in ["defence", "hitpoints"]: Game.xp[s] = float(DB.xp_for(20))

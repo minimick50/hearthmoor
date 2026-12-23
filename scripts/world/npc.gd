@@ -65,6 +65,8 @@ func sleep() -> void:
 	if model: model.queue_free(); model = null
 	if get_parent(): get_parent().remove_child(self)
 
+## No two are knitted the same, and cows come in four colours.
+const COATS := {"chicken": {"wool": ["#b8483e", "#3f6f9a", "#d8a03a", "#5a8a5a", "#8a5a94", "#d87a8a", "#3f8a8a"]}, "cow": {"hide": ["#b5682f", "#c88444", "#4a3a36", "#e2cfa4", "#8a4a2a"]}}
 func _dress() -> void:
 	model = CharModel.new()
 	add_child(model)
@@ -72,6 +74,7 @@ func _dress() -> void:
 	model.setup(shown.model if shorn == 0 else "sheep_shorn")
 	model.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	model.floaty = def.get("float", false)
+	for k: String in COATS.get(shown.model, {}): model.tint(k, Color(COATS[shown.model][k][absi(spawn.x * 7 + spawn.y * 13) % COATS[shown.model][k].size()]))
 	for k: String in shown.get("tint", {}): model.tint(k, Color(shown.tint[k]))
 	model.grazes = id in ["cow", "dairy_cow", "sheep"]
 	if def.has("look") and not hiding:

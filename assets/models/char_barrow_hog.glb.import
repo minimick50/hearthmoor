@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://di3kc1wmno880"
-path="res://.godot/imported/char_human.glb-d26aa7d92e8494f14348a8182ea8986d.scn"
+uid="uid://iagud2bnhdgs"
+path="res://.godot/imported/char_barrow_hog.glb-3c6221da27466ba3df95b13e2a48ffd8.scn"
 
 [deps]
 
-source_file="res://assets/models/char_human.glb"
-dest_files=["res://.godot/imported/char_human.glb-d26aa7d92e8494f14348a8182ea8986d.scn"]
+source_file="res://assets/models/char_barrow_hog.glb"
+dest_files=["res://.godot/imported/char_barrow_hog.glb-3c6221da27466ba3df95b13e2a48ffd8.scn"]
 
 [params]
 

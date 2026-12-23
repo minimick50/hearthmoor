@@ -28,7 +28,7 @@ static var PETS := {
 	"pet_nip": {"npc": {"model": "crab", "tint": {"body": "#d86a3a", "wing": "#a8482a"}, "scale": 0.42}, "says": ["Nip offers you a very small claw to shake.", "Nip goes left. Nip always goes left."], "do": ["fish", 3500]},
 	"pet_shiny": {"npc": {"model": "bird", "tint": {"body": "#1a1c24", "wing": "#e8ecf0"}, "scale": 0.8}, "says": ["Shiny has found you a button. It is yours.", "Shiny looks at your ring and thinks."], "do": ["steal", 3000]},
 	"pet_tuft": {"npc": {"model": "lynx", "scale": 0.4}, "says": ["Tuft pounces on your shadow and wins.", "Tuft is asleep on her feet. She will deny it."], "do": ["hunt", 1500]},
-	"pet_hop": {"npc": {"model": "hopper", "tint": {"body": "#6a9a3a"}, "scale": 0.7}, "says": ["Ribbit.", "Ribbit ribbit."], "do": ["harvest", 1500]},
+	"pet_hop": {"npc": {"model": "frog", "tint": {"body": "#6a9a3a"}, "scale": 0.7}, "says": ["Ribbit.", "Ribbit ribbit."], "do": ["harvest", 1500]},
 	"pet_skipper": {"npc": {"model": "bird", "tint": {"body": "#f0f0ec", "wing": "#8a9098"}, "scale": 0.95}, "says": ["Skipper would have tacked by now.", "Skipper is counting the biscuits."], "do": ["salvage", 700]},
 	"pet_ember": {"npc": {"model": "newt", "tint": {"body": "#e8682a", "wing": "#f0b040"}, "scale": 0.8}, "says": ["Ember has made the kettle boil by sitting near it.", "Ember is toasting something. You hope it is bread."], "do": ["light", 3500]}}
 

@@ -191,7 +191,7 @@ def items(F, g):
 
 # -------------------------------------------------------------------- who lives there
 def chars(C, g):
-    import inspect, build_beasts as b
+    import build_beasts as b
     from nature import stoneball
     M, trunk_, eyes, legs, hoop, paw, empty_ = b.M, b.trunk, b.eyes, b.legs, b.hoop, b.paw, empty
     W, G, D = "#ffffff", "#dcdcdc", "#b4b4b4"
@@ -203,10 +203,6 @@ def chars(C, g):
             P_ = [(s*.045, -.06, .31), (s*.07, .0, .50), (s*.11, .16, .64), (s*.15, .36, .66), (s*.17, .50, .54)]; h.loft(tube(P_, [.042, .040, .034, .024, .006], 6), [dye("#8a7656", "metal"), "#9a8664", "#a8946e", "#6a5a42"]); [h.ring((P_[0][0]+(P_[3][0]-P_[0][0])*t, -.05+.40*t*t, .34+.36*math.sin(t*1.7)), .043-.012*t, .009, "#5a4a34", 6, 3, (50*t, 0, 0)) for t in (.15, .35, .55, .8)]
             h.loft([[(s*.07, -.02, .28), (s*.07, .02, .26)], [(s*.17, .0, .26), (s*.16, .03, .23)]], c, closed=False)
         h.cyl((0, -.27, .115), .030, .002, .20, shade(c, 1.2), 5, (180, 0, 0), base=True); h.obj("head", bo, (0, -.40, .14)); legs(root, ((.11, -.26), (.11, .28)), .52, .26, .044, c2, hind=.07); t = M(4); t.ball((0, .04, .02), .05, c2, (1, 1.3, 1), tex="fur"); t.obj("tail", bo, (0, .40, .10)); return root
-    def bear():
-        root = empty_("root"); m = M(); trunk_(m, [(-.74, .06, .13, .14, .20), (-.60, .04, .30, .27, .36), (-.28, .06, .38, .36, .42), (.14, .02, .40, .34, .42), (.50, .02, .36, .32, .36), (.72, .0, .16, .18, .20)], lambda k, i: G if 6 <= i <= 8 else W, "body"); bo = m.obj("body", root, (0, 0, .82))
-        h = M(3); trunk_(h, [(.12, -.08, .22, .20, .26), (-.06, .02, .20, .19, .20), (-.22, .02, .18, .16, .16), (-.34, -.03, .10, .09, .09), (-.50, -.05, .075, .065, .065)], lambda k, i: G if 5 <= i <= 7 else W, "body"); h.ball((0, -.52, -.02), .045, "#15110f", (1.2, .8, .8)); eyes(h, .095, -.30, .09, .020); [h.ball((s*.14, .0, .19), .065, G, (1, .5, 1), mat="body", tex="fur") for s in (-1, 1)]
-        hd = h.obj("head", bo, (0, -.68, .12)); j = M(4); trunk_(j, [(.02, 0, .08, .015, .05), (-.24, .0, .05, .012, .03)], G, "body", n=6); j.obj("jaw", hd, (0, -.24, -.10)); legs(root, ((.22, -.44), (.22, .44)), .62, .30, .115, W, "body", paw(G, "body"), .08); return root
     def snowling():
         """Half a snowman that was left out too long and has started to think."""
         s = dye("#eaf3f9", "snow"); root = empty_("root"); hips = M(); hips.ball((0, 0, .16), .26, s, (1.1, 1, .72), 2, .04); hi = hips.obj("hips", root, (0, 0, .0)); t = M(); t.ball((0, 0, .20), .24, s, (1, .95, .95), 2, .04); [t.ball((x, -.21, z), .024, "#1d1a1c") for x, z in ((0, .14), (.01, .27))]; to = t.obj("torso", hi, (0, 0, .26))
@@ -238,13 +234,10 @@ def chars(C, g):
         c = "#6a5a62"; root = empty_("root"); m = M(); m.ball((0, 0, 0), .15, W, (.9, 1.25, 1), 2, .04, mat="body", tex="fur"); bo = m.obj("body", root, (0, 0, 1.0)); h = M(3); h.ball((0, -.04, .03), .105, W, sub=2, mat="body", tex="fur"); [h.loft([[(x*.03, -.03, .10), (x*.09, -.02, .08), (x*.06, .01, .09)], [(x*.085, -.02, .25), (x*.095, -.018, .245), (x*.09, -.01, .247)]], G, "body", tex="fur") for x in (-1, 1)]; [h.ball((x*.045, -.13, .055), .016, "#ffd23a", mat="glow") for x in (-1, 1)]; [h.cyl((x*.02, -.13, -.015), .007, 0, .035, "#f4efe0", 4, (180, 0, 0), base=True) for x in (-1, 1)]; h.obj("head", bo, (0, -.16, .06))
         for x, n in ((1, "L"), (-1, "R")): w = M(6); w.ao = .3; V = [(0, 0, .02), (x*.30, -.12, .10), (x*.62, -.02, .06), (x*.50, .16, .0), (x*.34, .10, .0), (x*.22, .20, -.01), (x*.05, .14, -.01)]; w._add(V, [(0, k, k+1) for k in range(1, 6)], G, "wing", tex="fur"); w._add([(p[0], p[1], p[2]-.012) for p in V], [(0, k+1, k) for k in range(1, 6)], D, "wing", tex="fur"); w.loft(tube([V[0], V[1], V[2]], [.016, .013, .005], 4), W, "body"); w.obj("wing"+n, bo, (x*.08, 0, .03))
         return root
-    def ridge_drake():
-        src = inspect.getsource(b.drake).replace("#a83a2c", "#7fa6c0").replace("#d8a45a", "#e4edf2").replace("#8a2a22", "#a9c8da").replace("#3a2220", "#2c4a60").replace("#4a2c28", "#3a5a70").replace("#2e1a18", "#203848").replace("#ffd83a", "#8ff0ff"); ns = dict(b.__dict__); exec(src, ns); return ns["drake"]()
     def dust_sheet():
         """Whatever was under the sheet left years ago. The sheet stayed."""
         c = dye("#dfe0e4", "cloth"); d = dye("#b9bcc6", "cloth"); root = empty_("root"); h = M(); h.ground = False; h.lathe([(.05, -.86), (.50, -.80), (.34, -.45), (.27, .10)], [d, c, c], 9); hi = h.obj("hips", root, (0, 0, 1.0)); t = M(); t.lathe([(.27, 0), (.31, .30), (.24, .52), (.10, .58)], [c, c, c], 9); [t.loft(tube([(.29*math.cos(a), .29*math.sin(a), .34), (.36*math.cos(a), .36*math.sin(a), -.10), (.42*math.cos(a), .42*math.sin(a), -.60)], [.05, .06, .03], 5), d, tex="cloth") for a in (.3, 1.5, 2.8, 4.0, 5.3)]; to = t.obj("torso", hi, (0, 0, .05))
         q = M(); q.ball((0, 0, .14), .22, c, (1, 1, 1.15), 2, .03, tex="cloth"); [q.ball((x, -.19, .17), .042, "#17151a", (1, .5, 1.5)) for x in (-.075, .075)]; q.ball((0, -.20, .04), .035, "#17151a", (1.3, .5, 1)); q.obj("head", to, (0, 0, .54))
         for k, x in (("R", -1), ("L", 1)): a = M(); a.loft(tube([(0, 0, 0), (x*.14, -.08, -.05), (x*.26, -.22, -.10)], [.10, .085, .05], 6), c, tex="cloth"); a.obj("arm"+k, to, (x*.24, 0, .40))
         return root
-    def attic_spider(): return g["spider"]("#d8e4ec", "#8fb4cc", "attic_spider") if "spider" in g else None
-    C.update(ibex=ibex, snow_bear=bear, snowling=snowling, gargoyle=gargoyle, slump=slump, bat=bat, ridge_drake=ridge_drake, attic_spider=attic_spider, dust_sheet=dust_sheet)
+    C.update(ibex=ibex, snowling=snowling, gargoyle=gargoyle, slump=slump, bat=bat, dust_sheet=dust_sheet)

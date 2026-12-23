@@ -12,6 +12,8 @@ const CARRY := {
 	"harpoon": ["staff", ["jab"], 90.0], "rake": ["staff", ["two_smash"], 90.0], "spade": ["one", ["smash"], 20.0], "fishing_rod": ["one", ["smash"], 62.0], "bfnet": ["staff", ["smash"], 90.0], "hopper": ["one", ["throw"], 60.0], "saw": ["one", ["slash"], 60.0]}
 ## Work loops that look different with another tool in the hand.
 const LOOPS := {"fish": {"net": "fish_net", "lobster_pot": "fish_net", "harpoon": "fish_harpoon"}, "smith": {"saw": "saw"}, "bend": {"": "plant"}, "rake": {"spade": "dig"}}
+## The paint that an animal has when nobody says otherwise.
+const PAINT := {"wool": "#b8483e", "hide": "#b5682f", "body": "#888888", "wing": "#888888"}
 const FIDGETS := ["fidget_look", "fidget_look", "fidget_hips", "fidget_scratch", "fidget_stretch"]
 
 var parts: Dictionary = {}
@@ -81,13 +83,13 @@ func _index(n: Node) -> void:
 				var mn := m.resource_name if m else "vc"
 				if not surfaces.has(mn): surfaces[mn] = []
 				surfaces[mn].append([n, i])
-				n.set_surface_override_material(i, Models.base_material() if mn == "vc" else Models.tinted(Color("#888888")))
+				n.set_surface_override_material(i, Models.base_material() if mn == "vc" else (Models.tinted(Color.WHITE, true) if mn == "glow" else Models.tinted(Color(PAINT.get(mn, "#888888")))))
 	for c in n.get_children(): _index(c)
 
 func tint(mat: String, col: Color) -> void:
 	colors[mat] = col.to_html(false)
 	if sk != null: _dress(); return
-	for s: Array in surfaces.get(mat, []): s[0].set_surface_override_material(s[1], Models.tinted(col))
+	for s: Array in surfaces.get(mat, []): s[0].set_surface_override_material(s[1], Models.tinted(col, mat == "glow"))
 
 func show_part(id: String, on := true) -> void: if parts.has(id): parts[id].visible = on
 
