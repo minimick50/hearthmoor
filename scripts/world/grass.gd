@@ -8,7 +8,7 @@ const SIDE := 8
 const REACH := 3
 ## How thick it grows, how tall, the colour of the tips and how much of that colour there is.
 const KINDS := {
-	T.GRASS: [7.5, 0.27, "#b4c05c", 0.45], T.DARKGRASS: [8.0, 0.31, "#93ac50", 0.45], T.JUNGLE: [8.0, 0.36, "#7fcc58", 0.45], T.DRYGRASS: [7.0, 0.36, "#f0dc90", 0.65], T.HEATH: [7.0, 0.26, "#a87ab8", 0.80],
+	T.GRASS: [7.5, 0.27, "#b4c05c", 0.45], T.DARKGRASS: [8.0, 0.31, "#93ac50", 0.45], T.JUNGLE: [8.0, 0.36, "#7fcc58", 0.45], T.DRYGRASS: [7.0, 0.36, "#f0dc90", 0.65], T.HEATH: [9.0, 0.29, "#b07cc0", 0.80],
 	T.MOSS: [5.0, 0.15, "#9ab86a", 0.45], T.BOG: [5.0, 0.38, "#a8a45a", 0.55], T.DIRT: [0.7, 0.18, "#a89a58", 0.55]}
 static var _blade: ArrayMesh
 

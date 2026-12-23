@@ -519,6 +519,7 @@ func _firelight() -> void:
 func update_roofs(cam: Vector3) -> void:
 	var p := player.position + Vector3(0, 1.0, 0)
 	var here := map.zone_at(player.tile)
+	var upper: Array = []
 	for node: Node3D in _live.values():
 		if not node.has_meta("buildings"): continue
 		for b: Dictionary in node.get_meta("buildings"):
@@ -532,7 +533,13 @@ func update_roofs(cam: Vector3) -> void:
 			elif b.shut: show = 99    # nobody is meant to see inside
 			elif AABB(Vector3(q.position.x - 0.3, 0.6, q.position.y - 0.3), Vector3(q.size.x + 0.6, b.high + 1.2, q.size.y + 0.6)).intersects_segment(cam, p) != null: show = 1
 			b.roof.visible = b.floors.size() + 1 < show and (b.shut or not Settings.read("hide_roofs"))
-			for i in b.floors.size(): b.floors[i].visible = i + 1 < show
+			for i in b.floors.size():
+				b.floors[i].visible = i + 1 < show
+				upper.append([map.zones[int(b.ids[i]) - 1].rect, i + 1 < show])
+	# Whoever is up there goes out of sight with the floor that they are standing on.
+	for n in npcs:
+		if not n.awake or n.tile.y < MapData.SURFACE_H: continue
+		for u: Array in upper: if u[0].has_point(n.tile): n.visible = u[1]; break
 
 ## Platforms in the open are hidden only while a piece of them is over the player, or between the player and the camera.
 func _show_platforms(b: Dictionary, upstairs: bool, cam: Vector3, p: Vector3) -> void:

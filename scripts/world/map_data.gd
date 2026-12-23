@@ -7,7 +7,7 @@ enum T { WATER, GRASS, DARKGRASS, DIRT, PATH, SAND, WOOD, STONE, ASH, CAVE, VOID
 const COLORS := {T.WATER: "#3b6ea5", T.GRASS: "#5c7f32", T.DARKGRASS: "#476a2b", T.DIRT: "#77603c", T.PATH: "#93815c", T.SAND: "#c9b57c", T.WOOD: "#7d5a35",
 	T.STONE: "#837f78", T.ASH: "#5c564e", T.CAVE: "#453d3a", T.VOID: "#0a090a", T.ROCKY: "#7a7060", T.FARM: "#6b4b2c", T.DOCK: "#3b6ea5", T.SNOW: "#dbe6ec",
 	T.COBBLE: "#8d877c", T.MARBLE: "#c9c5bb", T.TILES: "#a0684a", T.CARPET: "#7c2230", T.BLUECARPET: "#2c3f73", T.MUD: "#54452f", T.BOG: "#4a5230", T.DESERT: "#d9b878", T.DRYGRASS: "#a3913f",
-	T.MOSS: "#4f6b3a", T.GRAVEL: "#7d776c", T.HEATH: "#7a6a5c", T.ICE: "#b8d8e6", T.LAVA: "#e2601c", T.SCORCHED: "#3a302c", T.DARKWOOD: "#4f3622", T.SLATE: "#565b66", T.JUNGLE: "#3f7a2f", T.CLAY: "#b0764a"}
+	T.MOSS: "#4f6b3a", T.GRAVEL: "#7d776c", T.HEATH: "#7d6676", T.ICE: "#b8d8e6", T.LAVA: "#e2601c", T.SCORCHED: "#3a302c", T.DARKWOOD: "#4f3622", T.SLATE: "#565b66", T.JUNGLE: "#3f7a2f", T.CLAY: "#b0764a"}
 ## Ground with crisp edges. Everything else blends into its neighbours.
 const HARD := [T.WOOD, T.STONE, T.PATH, T.FARM, T.VOID, T.COBBLE, T.MARBLE, T.TILES, T.CARPET, T.BLUECARPET, T.DARKWOOD, T.SLATE, T.LAVA]
 ## Floors inside buildings. Paths never cover them.
@@ -844,7 +844,30 @@ func _rise() -> PackedFloat32Array:
 	return out
 
 # ---------------------------------------------------------------- finishing touches worked out once
+## It is a moor, after all. The open ground turns to heath in long drifts, away from the town and the farm, with heather and gorse on it.
+func _heath() -> void:
+	var n := FastNoiseLite.new()
+	n.seed = 77
+	n.frequency = 0.045
+	var r := RandomNumberGenerator.new()
+	r.seed = 77
+	# Where people walk and plough, it is kept off: [x, z, how far].
+	var kept := [[63.0, 62.0, 25.0], [52.0, 94.0, 20.0], [70.0, 110.0, 13.0]]
+	for z in 130:
+		for x in 130:
+			if g(x, z) != T.GRASS: continue
+			var need := -0.10
+			for k: Array in kept: need += 0.75 * exp(-pow(Vector2(x - k[0], z - k[1]).length() / k[2], 2.0))
+			if n.get_noise_2d(x, z) > need: ground[idx(x, z)] = T.HEATH
+	for z in SURFACE_H:
+		for x in W:
+			if ground[idx(x, z)] != T.HEATH or blocked[idx(x, z)] == 1: continue
+			var q := r.randf()
+			if q > 0.26 or used(x, z, 1): continue
+			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.03 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))
+
 func _finish() -> void:
+	_heath()
 	# Upper floors go up with the hill that their house stands on.
 	for q in zones:
 		if q.kind != "up": continue

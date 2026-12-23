@@ -86,7 +86,7 @@
   }
  },
  "gloam_shield": {
-  "name": "Gloamsteel round shield",
+  "name": "Gloamsteel kiteshield",
   "examine": "Blows arrive late, and tired.",
   "value": 140000,
   "model": "shield",
@@ -107,7 +107,7 @@
   }
  },
  "la_kingsbow_u": {
-  "name": "Unstrung kingswood hunting bow",
+  "name": "Kingswood shortbow (u)",
   "examine": "It needs a string, and an introduction.",
   "value": 1500,
   "model": "shortbow_u",
@@ -115,7 +115,7 @@
   "col2": "#6b4a2b"
  },
  "la_kingsbow": {
-  "name": "Kingswood hunting bow",
+  "name": "Kingswood shortbow",
   "examine": "It does not miss. It declines.",
   "value": 26000,
   "model": "shortbow",
@@ -136,7 +136,7 @@
   }
  },
  "la_kingslong_u": {
-  "name": "Unstrung kingswood war bow",
+  "name": "Kingswood longbow (u)",
   "examine": "Two people could sleep under it.",
   "value": 1900,
   "model": "longbow_u",
@@ -144,7 +144,7 @@
   "col2": "#6b4a2b"
  },
  "la_kingslong": {
-  "name": "Kingswood war bow",
+  "name": "Kingswood longbow",
   "examine": "You could hit tomorrow with it.",
   "value": 42000,
   "model": "longbow",
@@ -255,7 +255,7 @@
   "col2": "#6b4a2b"
  },
  "greater_cordial_potion_3": {
-  "name": "Laurel cordial",
+  "name": "Laurel cordial(3)",
   "examine": "3 doses. One is plenty, says the label, and then it winks.",
   "value": 1504,
   "model": "potion3",
@@ -265,7 +265,7 @@
   "dose": 3
  },
  "greater_cordial_potion_2": {
-  "name": "Laurel cordial, 2 sips",
+  "name": "Laurel cordial(2)",
   "examine": "2 doses. One is plenty, says the label, and then it winks.",
   "value": 1004,
   "model": "potion2",
@@ -275,7 +275,7 @@
   "dose": 2
  },
  "greater_cordial_potion_1": {
-  "name": "Laurel cordial, 1 sip",
+  "name": "Laurel cordial(1)",
   "examine": "1 dose. One is plenty, says the label, and then it winks.",
   "value": 504,
   "model": "potion1",
@@ -285,7 +285,7 @@
   "dose": 1
  },
  "greater_evening_potion_3": {
-  "name": "Evening draught",
+  "name": "Evening draught(3)",
   "examine": "3 doses. One is plenty, says the label, and then it winks.",
   "value": 1704,
   "model": "potion3",
@@ -295,7 +295,7 @@
   "dose": 3
  },
  "greater_evening_potion_2": {
-  "name": "Evening draught, 2 sips",
+  "name": "Evening draught(2)",
   "examine": "2 doses. One is plenty, says the label, and then it winks.",
   "value": 1137,
   "model": "potion2",
@@ -305,7 +305,7 @@
   "dose": 2
  },
  "greater_evening_potion_1": {
-  "name": "Evening draught, 1 sip",
+  "name": "Evening draught(1)",
   "examine": "1 dose. One is plenty, says the label, and then it winks.",
   "value": 570,
   "model": "potion1",
@@ -315,7 +315,7 @@
   "dose": 1
  },
  "dusk_rune": {
-  "name": "Dusk mote",
+  "name": "Dusk rune",
   "examine": "It is warm on one side.",
   "value": 330,
   "model": "rune",

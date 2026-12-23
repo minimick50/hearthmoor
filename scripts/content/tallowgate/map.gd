@@ -150,6 +150,13 @@ static func _city(m: MapData) -> void:
 	p.npc("holt", 71, 63, 1)
 	p.obj("dummy", 77, 60)
 	p.obj("dummy", 89, 71)
+	p.put("pit_ring", 83.0, 66.0)
+	# Somewhere for people to sit and be wrong about who is going to win.
+	for x: float in [78.0, 82.5, 87.0]: p.put("pit_stand", x, 56.4, 180, 1, 0, true); p.block(int(x) - 2, 55, 4, 2)
+	for x: float in [79.0, 87.0]: p.put("pit_stand", x, 75.8, 0, 1, 0, true); p.block(int(x) - 2, 75, 4, 2)
+	p.put("pit_rack", 83.0, 75.4, 180, 1, 0, true); p.block(82, 75, 2, 1)
+	for a: Array in [[73.5, 57.5], [92.5, 57.5], [73.5, 74.5], [92.5, 74.5]]: p.put("brazier", a[0], a[1], 0, 1, 0, true)
+	for z: float in [61.5, 70.5]: p.put("banner", 92.6, z, -90)
 	p.put("weapon_rack", 72.5, 60.5, 90, 1, 0, true)
 	for x: float in [76.5, 82.5, 88.5]: p.put("banner", x, 57.3, 0, 1, 0, true)
 	# Outside the walls

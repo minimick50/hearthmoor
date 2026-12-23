@@ -292,7 +292,7 @@
   }
  },
  "tamarisk_shortbow_u": {
-  "name": "Unstrung tamarisk hunting bow",
+  "name": "Tamarisk shortbow (u)",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 440,
   "model": "shortbow_u",
@@ -300,7 +300,7 @@
   "col2": "#6b4a2b"
  },
  "tamarisk_shortbow": {
-  "name": "Tamarisk hunting bow",
+  "name": "Tamarisk shortbow",
   "examine": "It creaks like a camel getting up.",
   "value": 9000,
   "model": "shortbow",
@@ -342,7 +342,7 @@
   }
  },
  "sunbaked_helm": {
-  "name": "Sunbaked kettle hat",
+  "name": "Sunbaked helm",
   "examine": "Fired twice, so that it cannot be surprised.",
   "value": 14000,
   "model": "helm",
@@ -363,7 +363,7 @@
   }
  },
  "sunbaked_platebody": {
-  "name": "Sunbaked hearthplate",
+  "name": "Sunbaked platebody",
   "examine": "Fired twice, so that it cannot be surprised.",
   "value": 46000,
   "model": "platebody",
@@ -385,7 +385,7 @@
   }
  },
  "sunbaked_platelegs": {
-  "name": "Sunbaked greaves",
+  "name": "Sunbaked platelegs",
   "examine": "Fired twice, so that it cannot be surprised.",
   "value": 25000,
   "model": "platelegs",
@@ -407,7 +407,7 @@
   }
  },
  "sunbaked_shield": {
-  "name": "Sunbaked round shield",
+  "name": "Sunbaked kiteshield",
   "examine": "Fired twice, so that it cannot be surprised.",
   "value": 22000,
   "model": "shield",
@@ -428,7 +428,7 @@
   }
  },
  "skinkhide_coif": {
-  "name": "Skinkhide hood",
+  "name": "Skinkhide coif",
   "examine": "Light, dry and faster than it looks.",
   "value": 3600,
   "model": "coif",
@@ -470,7 +470,7 @@
   }
  },
  "skinkhide_chaps": {
-  "name": "Skinkhide leggings",
+  "name": "Skinkhide chaps",
   "examine": "Light, dry and faster than it looks.",
   "value": 7200,
   "model": "chaps",
@@ -491,7 +491,7 @@
   }
  },
  "skinkhide_vambraces": {
-  "name": "Skinkhide bracers",
+  "name": "Skinkhide vambraces",
   "examine": "Light, dry and faster than it looks.",
   "value": 3600,
   "model": "gloves",

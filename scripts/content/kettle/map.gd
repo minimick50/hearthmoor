@@ -32,6 +32,7 @@ static func _ground(p: Plot) -> void:
 	p.blob(69, 11, 13, 7, T.SCORCHED, 0.15, T.HEATH)
 	p.blob(50, 26, 12, 11, T.ASH, 0.1, T.HEATH)
 	p.blob(92, 20, 15, 14, T.ROCKY, 0.2, T.HEATH)
+	for b: Array in [[84, 15, 5, 3], [96, 29, 7, 4], [87, 27, 5, 3], [103, 20, 3, 5], [92, 10, 5, 2]]: p.blob(b[0], b[1], b[2], b[3], T.HEATH, 0.3, T.ROCKY)
 	p.blob(16, 81, 10, 9, T.ROCKY, 0.15, T.HEATH)
 	p.blob(88, 75, 19, 15, T.CLAY, 0.12, T.HEATH)
 	p.blob(90, 74, 16, 12.6, T.SAND, 0.06, T.CLAY)
@@ -219,6 +220,10 @@ static func _country(m: MapData, p: Plot) -> void:
 	p.obj("tor_view", 87, 14)
 	for a: Array in [[98, 26, 3], [102, 24, 3], [94, 30, 3], [99, 33, 3], [104, 30, 3], [96, 37, 3]]: p.npc("tor_giant", a[0], a[1], a[2])
 	for a: Array in [["boulder", 86.5, 30.5, 0], ["boulder", 97.5, 40.5, 50], ["standing_stone", 104.0, 37.5, 0], ["boulder", 78.5, 28.5, 90], ["limestone_block", 92.5, 27.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	# Seven stones that nobody put there, and nobody will say so.
+	for i in 7: p.put("standing_stone", 92.0 + cos(i * TAU / 7.0) * 3.4, 19.0 + sin(i * TAU / 7.0) * 3.0, i * 51, 0.62 + 0.09 * (i * 3 % 4), 0, true)
+	p.put("cairn", 86.5, 18.5, 0, 0.8, 0, true); p.put("cairn", 99.5, 24.5, 70, 0.7, 0, true)
+	p.dress(["boulder", "crag_low", "boulder"], 78, 8, 28, 28, 16, [T.ROCKY], true, 0.35, 0.7)
 	# The geyser field
 	for i in STEPS.size() - 1:
 		var a: Array = STEPS[i]

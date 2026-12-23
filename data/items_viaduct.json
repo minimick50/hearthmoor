@@ -37,7 +37,7 @@
  },
  "vd_level": {
   "name": "Edmund's spirit level",
-  "examine": "The bubble has been slightly to one side for thirty-one years. With this in your satchel you never slip on the scaffolding, and sometimes you save a piece.",
+  "examine": "The bubble has been slightly to one side for thirty-one years. With this in your bag you never slip on the scaffolding, and sometimes you save a piece.",
   "model": "plank",
   "col": "#c8a040",
   "col2": "#6fd8a0",
