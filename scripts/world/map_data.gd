@@ -344,17 +344,18 @@ func _town() -> void:
 	npc("smith", 50, 68, 1)
 	building(74, 66, 7, 6, [[74, 68, WW]], "wall", T.WOOD, "#5f7a4a")
 	for i in 3: put("counter", 78.5, 67.5 + i, 90, 1, 0, true)
+	put("rm_goods", 75.5, 66.3, 0, 1, 0, true); put("rm_goods", 80.6, 68.5, -90, 1, 0, true); put("rm_goods", 80.6, 69.5, -90, 1, 0, true); put("sacks", 74.6, 71.5, 0, 1, 0, true)
 	put("bookshelf", 79.5, 66.3, 0, 1, 0, true); put("crate", 80.5, 71.5, 0, 1, 0, true); put("barrel", 77.5, 71.5, 0, 1, 0, true)
 	npc("trader", 77, 69, 0)
 	building(58, 45, 9, 8, [[62, 52, S]], "stonewall", T.STONE, "#6a6f86")
 	obj("altar", 61, 46, 0); npc("priest", 63, 48, 2)
 	for i in 2: for s in [59, 64]: put("chair", s + 0.5, 49.5 + i, 180, 1, 0, true); put("chair", s + 1.5, 49.5 + i, 180, 1, 0, true)
 	building(56, 73, 6, 6, [[60, 73, N]], "wall", T.WOOD, "#4a4a8a")
-	put("bookshelf", 56.5, 78.7, 180, 1, 0, true); put("bookshelf", 57.5, 78.7, 180, 1, 0, true); put("table", 59.5, 77.5, 0, 1, 0, true); npc("wizard", 58, 75, 1)
+	put("bookshelf", 56.5, 78.7, 180, 1, 0, true); put("bookshelf", 57.5, 78.7, 180, 1, 0, true); put("rm_desk", 61.2, 76.5, -90, 1, 0, true); put("f_globe_1", 61.4, 78.4, 0, 1, 0, true); npc("wizard", 58, 76, 1)
 	building(67, 73, 6, 6, [[68, 73, N]], "wall", T.WOOD, "#8a6a3a")
-	obj("spinning_wheel", 71, 74, 0); obj("tanning_rack", 71, 77, 0); obj("loom", 68, 78, 2); npc("tanner", 69, 75, 1)
+	obj("spinning_wheel", 71, 74, 0); obj("tanning_rack", 71, 77, 0); obj("loom", 68, 78, 2); put("rm_hides", 67.6, 75.8, 90, 1, 0, true); npc("tanner", 69, 75, 1)
 	building(47, 75, 6, 5, [[50, 75, N]], "wall", T.WOOD, "#3a6a5a")
-	put("bookshelf", 47.5, 79.7, 180, 1, 0, true); put("table", 51.5, 78.5, 0, 1, 0, true); npc("herbalist", 49, 77, 1)
+	put("bookshelf", 47.5, 79.7, 180, 1, 0, true); put("table", 51.5, 78.5, 0, 1, 0, true); put("rm_herbs", 48.3, 75.2, 0, 1, 0, true); npc("herbalist", 49, 77, 1)
 	building(74, 45, 6, 6, [[76, 50, S]], "wall", T.WOOD, "#6a7a3a")
 	put("archery_target", 75.5, 45.6, 0, 1, 0, true); put("archery_target", 77.5, 45.6, 0, 1, 0, true); npc("archer", 78, 48, 1)
 	building(47, 45, 6, 5, [[50, 49, S]], "wall", T.WOOD, "#7a3a3a")
@@ -384,10 +385,10 @@ func _dress_town() -> void:
 	for p: Array in [[56.5, 60.5], [56.5, 64.5], [70.5, 60.5], [66.5, 70.5], [61.5, 70.5]]: put("bollard", p[0], p[1])
 	# inside: bank, smithy, chapel, bakery, shop, tower
 	put("rug", 51.2, 55.6, 90); put("tapestry", 50.5, 52.12, 180); put("tapestry", 52.5, 52.12, 180); solid.call("candle_stand", 53.5, 53.5, 0); solid.call("candle_stand", 53.5, 58.5, 0)
-	put("weapon_rack", 52.5, 66.2, 180); put("wall_shelf", 49.5, 72.88, 0)
+	put("weapon_rack", 52.5, 66.2, 0); put("wall_shelf", 49.5, 72.88, 180)
 	put("rug", 62.5, 50.2, 90); put("rug", 62.5, 48.0, 90); solid.call("candle_stand", 59.5, 46.5, 0); solid.call("candle_stand", 65.5, 46.5, 0); put("tapestry", 59.6, 45.12, 180); put("tapestry", 65.4, 45.12, 180)
-	put("rug", 77.4, 57.4, 0); put("wall_shelf", 80.88, 55.5, 90); put("painting", 80.88, 57.0, 90); put("wall_shelf", 76.4, 53.12, 180)
-	put("rug", 76.8, 69.8, 90); put("painting", 76.4, 66.12, 180); put("tapestry", 58.6, 73.12, 180); put("rug", 58.8, 76.3, 0); put("cauldron", 49.0, 78.6, 0); put("wall_shelf", 52.88, 77.2, 90); put("weapon_rack", 49.5, 45.2, 180)
+	put("rug", 77.4, 57.4, 0); put("wall_shelf", 80.88, 55.5, -90); put("painting", 80.88, 57.0, -90); put("wall_shelf", 76.4, 53.12, 0)
+	put("rug", 76.8, 69.8, 90); put("painting", 76.4, 66.12, 0); put("tapestry", 58.6, 73.12, 180); put("rug", 58.8, 76.3, 0); put("cauldron", 49.0, 78.6, 0); put("wall_shelf", 52.88, 77.2, -90); put("weapon_rack", 49.5, 45.2, 0)
 
 func _farm() -> void:
 	building(42, 82, 6, 6, [[45, 87, S]], "wall", T.WOOD, "#b7964f")
@@ -853,12 +854,27 @@ func _finish() -> void:
 		var f := WorldObject.footprint(o)
 		if f[1]: continue
 		for j in range(f[0].y): for i in range(f[0].x): if inside(o.x + i, o.z + j): blocked[idx(o.x + i, o.z + j)] = 1
+	_sconces()
 	_steps()
 	area_ids = Paths.label(W, steps)
 	_sea_steps()
 	sea_areas = Paths.label(W, sea_steps)
 	_sort_decor()
 	_find_icons()
+
+## Candles on the far wall of every house, between the windows, wherever nothing else is hanging.
+const HUNG := ["tapestry", "painting", "wall_shelf", "weapon_rack", "rm_goods", "rm_herbs", "bookshelf", "cupboard", "jar_shelf"]
+func _sconces() -> void:
+	for r: Dictionary in roofs:
+		if int(r.z) >= SURFACE_H or int(r.w) < 5 or r.kind == "none": continue
+		var spots: Array = [r.x + 1.0, r.x + r.w - 1.0]
+		if int(r.w) >= 11: spots.append(r.x + floorf(r.w / 2.0))
+		for x: float in spots:
+			var free := true
+			for d: Array in r.doors: if int(d[2]) == N and absf(d[0] + 0.5 - x) < 1.1: free = false
+			for m: String in HUNG:
+				for q: Array in decor.get(m, []): if absf(q[0] - x) < 0.75 and absf(q[1] - r.z) < 0.9: free = false
+			if free: put("rm_sconce", x, r.z + 0.10, 0)
 
 ## For every tile, one bit for each neighbour that can be walked to. The order matches Paths.STEPS.
 func _steps() -> void:

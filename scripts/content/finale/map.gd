@@ -75,7 +75,7 @@ static func _inn(p: Plot) -> void:
 	p.obj("range", 5, 36)
 	for x in range(7, 11): p.put("counter", x + 0.5, 38.5, 0, 1, 0, true)
 	for a: Array in [["barrel", 7.5, 36.5, 0], ["barrel", 8.5, 36.5, 40], ["sacks", 4.5, 43.4, 0], ["table", 12.5, 42.5, 0], ["chair", 11.5, 42.5, -90], ["chair", 13.5, 42.5, 90], ["table", 6.5, 42.5, 0], ["chair", 6.5, 41.5, 180], ["candle_stand", 11.5, 36.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
-	for a: Array in [["rug", 13.0, 40.5, 90], ["wall_shelf", 9.5, 36.12, 180], ["painting", 13.5, 36.12, 0], ["tapestry", 15.88, 42.6, 90]]: p.put(a[0], a[1], a[2], a[3])
+	for a: Array in [["rug", 13.0, 40.5, 90], ["wall_shelf", 9.5, 36.12, 0], ["painting", 13.5, 36.12, 0], ["tapestry", 15.88, 42.6, 90]]: p.put(a[0], a[1], a[2], a[3])
 	var rooms := inn.up(T.DARKWOOD)
 	inn.stairs(10, 1)
 	for a: Array in [["bed", 1.5, 1.8, 0], ["bed", 4.5, 1.8, 0], ["bed", 1.5, 6.5, 0], ["table", 3.5, 0.6, 0], ["f_wardrobe_1", 7.5, 0.6, 180], ["candle_stand", 6.5, 7.5, 0], ["chair", 9.5, 7.4, 30], ["bookshelf", 4.5, 8.6, 0]]: rooms.put(a[0], a[1], a[2], a[3], 1, 0, true)

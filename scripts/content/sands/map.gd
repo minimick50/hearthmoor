@@ -189,7 +189,7 @@ static func _palace(p: Plot) -> void:
 	top.put("sands_rug_a", 9.5, 7.6, 90); top.put("sands_rug_b", 4.0, 5.0)
 	for a: Array in [["sands_divan", 3.5, 1.0, 180], ["sands_divan", 13.0, 10.6, 0], ["sands_screen", 13.0, 1.0, 0], ["bed", 1.5, 9.0, 0], ["sands_jar", 0.6, 4.5, 0], ["candle_stand", 6.5, 2.5, 0], ["candle_stand", 12.5, 5.5, 0], ["sands_lowtable", 4.5, 3.4, 0], ["bookshelf", 6.5, 11.5, 0], ["sands_kingstatue", 1.6, 1.4, 0]]: top.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	top.block(3, 0); top.block(12, 10); top.block(0, 1)
-	top.put("tapestry", 5.5, 0.2, 180); top.put("tapestry", 10.5, 0.2, 180); top.put("painting", 8.5, 0.2, 180)
+	top.put("tapestry", 5.5, 0.2, 180); top.put("tapestry", 10.5, 0.2, 180); top.put("painting", 8.5, 0.2, 0)
 	top.npc("sands_noble", 12, 8, 2)
 	p.npc("sands_noble", 71, 52, 2); p.npc("sands_noble", 63, 57, 3)
 	# the square in front

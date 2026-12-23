@@ -126,7 +126,7 @@ static func _ashfields(m: MapData, p: Plot) -> void:
 	house(m, 63, 23, 6, 4, [63, 25, MapData.WW], {"tint": "#5a5148", "floors": 1, "roof": "thatch", "trim": "#4a4a42", "plaster": "#c8c0ac", "sign": "bones"})
 	m.obj("bank_chest", 64, 23); m.obj("mabry_kettle", 66, 23); m.obj("name_shelf", 67, 26, 2)
 	stand(m, [["bed", 68.5, 24.6, 0], ["table", 65.5, 26.5, 0]])
-	m.put("rug", 65.8, 25.2, 0); m.put("wall_shelf", 65.5, 23.12, 180)
+	m.put("rug", 65.8, 25.2, 0); m.put("wall_shelf", 65.5, 23.12, 0)
 	m.npc("mabry", 65, 25, 1); m.npc("lorn_home", 60, 26, 1)
 	m.npc("lorn", 110, 489, 0)
 	stand(m, [["woodpile", 69.5, 25.5, 90], ["bench", 62.5, 27.5, 90], ["barrel", 62.5, 23.5]])

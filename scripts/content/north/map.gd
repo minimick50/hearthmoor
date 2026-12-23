@@ -90,7 +90,7 @@ static func _greyoak(m: MapData, p: Plot) -> void:
 	_put(p, [["big_root", 24.4, 45.4, 200], ["big_root", 31.4, 42.6, -40], ["woodpile", 31.6, 48.4, 90]])
 	var w := p.building(33, 52, 5, 5, [[35, 56, MapData.S]], "wall", T.WOOD, "#4f6a3a")
 	_house(w, "#57703e", "thatch", "#3a4a2a", "#c8bfa0", "steel_axe")
-	_put(p, [["bed", 33.5, 53.5], ["table", 36.5, 52.6], ["chair", 35.5, 52.6, 90], ["wall_shelf", 37.88, 54.5, 90, 1.0, false], ["rug", 35.5, 54.6, 0, 1.0, false], ["barrel", 37.4, 55.4], ["bench", 37.6, 57.5]])
+	_put(p, [["bed", 33.5, 53.5], ["table", 36.5, 52.6], ["chair", 35.5, 52.6, 90], ["wall_shelf", 37.88, 54.5, -90, 1.0, false], ["rug", 35.5, 54.6, 0, 1.0, false], ["barrel", 37.4, 55.4], ["bench", 37.6, 57.5]])
 	p.npc("pim_home", 38, 58, 1)
 	# Nettie's clearing
 	var n := p.building(9, 66, 5, 5, [[13, 68, MapData.E]], "wall", T.DARKWOOD, "#3a3632")
@@ -119,7 +119,7 @@ static func _greyoak(m: MapData, p: Plot) -> void:
 static func _snibtown(m: MapData, p: Plot) -> void:
 	var s := p.building(31, 20, 5, 5, [[31, 22, MapData.WW]], "wall", T.DARKWOOD, "#8a4a30")
 	_house(s, "#8a5a3a", "thatch", "#b8352c", "#b8a878", "mail_pike")
-	_put(p, [["wall_shelf", 34.0, 20.12, 180, 1.0, false], ["sacks", 35.4, 20.6], ["sacks", 35.4, 21.6, 30], ["table", 33.6, 24.4], ["basket", 35.5, 24.4]])
+	_put(p, [["wall_shelf", 34.0, 20.12, 0, 1.0, false], ["sacks", 35.4, 20.6], ["sacks", 35.4, 21.6, 30], ["table", 33.6, 24.4], ["basket", 35.5, 24.4]])
 	p.npc("grubble", 33, 22, 1)
 	p.npc("snib", 25, 21, 0)
 	p.put("snib_throne", 25.5, 20.3, 0, 1, 0, true)
@@ -309,4 +309,4 @@ static func _vault(m: MapData) -> void:
 	b.obj("back_out", 3, 12, 1, {"to": v.to(4, 8)})
 	for t: Array in [[3.5, 3.5], [18.5, 3.5], [3.5, 16.5], [18.5, 16.5]]: b.put("torch", t[0], t[1], 0, 1, 0, true)
 	_put(b, [["hat_pile", 6.4, 3.5], ["throne", 11.0, 3.8, 0, 1.0], ["barrel_group", 15.5, 3.5], ["bed", 17.5, 4.2], ["table", 13.4, 3.5], ["chair", 14.4, 3.6, 90], ["crate_stack", 18.4, 10.5], ["bookshelf", 18.5, 7.5, -90], ["strongbox_open", 3.6, 8.5, 90], ["strongbox", 3.6, 9.6, 90], ["candle_stand", 8.6, 3.5], ["archery_target", 18.4, 13.5, -90],
-		["weapon_rack", 9.6, 3.12, 180, 1.0, false], ["tapestry", 7.4, 3.12, 180, 1.0, false], ["painting", 14.0, 3.12, 180, 1.0, false], ["rug", 5.5, 12.5, 0, 1.0, false], ["washing_line", 14.5, 16.4, 0, 0.8]])
+		["weapon_rack", 9.6, 3.12, 180, 1.0, false], ["tapestry", 7.4, 3.12, 180, 1.0, false], ["painting", 14.0, 3.12, 0, 1.0, false], ["rug", 5.5, 12.5, 0, 1.0, false], ["washing_line", 14.5, 16.4, 0, 0.8]])

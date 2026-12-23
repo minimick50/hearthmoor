@@ -98,10 +98,15 @@ static func _city(m: MapData) -> void:
 	# The Moot, where the city is run
 	var moot := p.building(34, 56, 14, 11, [[41, 56, MapData.N]], "stonewall", T.DARKWOOD, "#4a3a5a")
 	moot.roof["look"] = {"tint": "#54465f", "sign": "rat_letter", "roof": "slate", "trim": "#6a2a4a"}
+	p.rect(37, 59, 7, 5, T.CARPET)
+	p.put("rm_council", 40.5, 61.5, 0)
+	p.block(38, 60, 5, 3)
+	for a: Array in [[35.2, 58.0], [35.2, 65.4], [46.6, 58.0]]: p.put("candle_stand", a[0], a[1], 0, 1, 0, true)
+	for x in [36.5, 44.5]: p.put("tapestry", x, 56.12, 180)
+	p.put("bookshelf", 34.5, 61.5, 90, 1, 0, true); p.put("rm_desk", 35.4, 63.7, 90, 1, 0, true)
 	var office := moot.up(T.DARKWOOD)
 	moot.stairs(12, 8)
-	p.npc("crisp", 40, 61, 1)
-	p.put("table", 41.5, 63.5, 0, 1, 0, true)
+	p.npc("crisp", 40, 64, 1)
 	p.put("bookshelf", 35.5, 65.6, 0, 1, 0, true)
 	office.put("table", 4.5, 4.5, 0, 1, 0, true)
 	office.put("chair", 4.5, 3.5, 180, 1, 0, true)

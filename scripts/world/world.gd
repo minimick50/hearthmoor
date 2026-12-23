@@ -480,7 +480,19 @@ func set_fire(name: String, at: Vector3, how: Array) -> void:
 	fires = fires.filter(func(f: Array) -> bool: return f.size() < 3 or f[2] != name)
 	if not how.is_empty(): fires.append([at, how, name])
 
+## Lamplight in whatever room the player is in.
+var _room := Rect2i()
+func _light_room() -> void:
+	var t := player.tile
+	if not in_depths and _room.has_point(t) or _room == Rect2i() and map.g(t.x, t.y) not in MapData.FLOORS: return
+	var now := Rect2i()
+	if not in_depths: for r: Dictionary in map.roofs: if Rect2i(r.x, r.z, r.w, r.h).has_point(t): now = Rect2i(r.x, r.z, r.w, r.h); break
+	if now == _room: return
+	_room = now
+	set_fire("room", map.world_pos(now.position.x + now.size.x / 2.0, now.position.y + now.size.y / 2.0) + Vector3(0, 2.3, 0), [0, maxf(now.size.x, now.size.y) * 0.85 + 1.5, 1.2, "#ffbe78"] if now != Rect2i() else [])
+
 func _firelight() -> void:
+	_light_room()
 	var near: Array = []
 	for f: Array in fires:
 		var d: float = f[0].distance_squared_to(player.position)
