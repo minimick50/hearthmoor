@@ -21,7 +21,7 @@ func tables() -> Dictionary: return {
 	"NPCS": {"low": {"name": "Low the Stairkeeper", "examine": "He has been counting the steps. He has not finished.", "model": "human", "look": "stairkeeper", "options": ["Talk-to", "Trade"]}},
 	"LOOKS": {"stairkeeper": {"skin": "#c8a890", "hair": "#8a8a90", "shirt": "#4a4a5a", "legs": "#3a3a44", "trim": "#c8a040", "feet": "#1f1b18", "show": [], "parts": ["hair_bald", "beard_long", "robe", "sleeves_wide", "skirt", "shoes"], "build": {"lean": 12}}},
 	"OBJECTS": {
-		"long_stair": {"name": "The Long Stair", "model": "trapdoor", "opt": ["Climb-down", "Look-at"], "ex": "It goes down. Then it goes on going down.", "h": 0.5},
+		"long_stair": {"name": "The Long Stair", "model": "way_long", "opt": ["Climb-down", "Look-at"], "ex": "It goes down. Then it goes on going down.", "h": 1.2},
 		"stair_door": {"name": "Stair door", "model": "shut_door", "opt": ["Open"], "ex": "It leads down. They all lead down.", "h": 2.4},
 		"stair_out": {"name": "Rope", "model": "ladder", "opt": ["Climb-out"], "ex": "Somebody at the top is holding the other end. Probably.", "h": 2.4}},
 	"DIARIES": {"stair": {"name": "The Long Stair", "giver": "low", "tiers": {

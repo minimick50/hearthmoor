@@ -103,7 +103,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"grumbolds_pot": {"name": "Grumbold's pot", "model": "ogre_pot", "opt": ["Cook-five"], "ex": "You could bath a pony in it. Somebody may have.", "size": [2, 2], "h": 1.5, "icon": "range"},
 		"pie_cart": {"name": "Ma Pickett's cart", "model": "pie_cart", "opt": ["Browse"], "ex": "The pies are hot. The questions are not welcome.", "size": [2, 1], "h": 1.9},
 		"haulage_door": {"name": "Old haulage way", "model": "haulage_door", "opt": ["Go-in"], "ex": "They took ore out this way before there was a lift. The ogres like the quiet.", "size": [3, 1], "h": 2.6, "icon": "dungeon"},
-		"vault_stairs": {"name": "Trapdoor", "model": "trapdoor", "opt": ["Climb-down"], "ex": "It says PRIVATE. Under that it says WE MEAN IT.", "h": 0.4},
+		"vault_stairs": {"name": "Trapdoor", "model": "way_vault", "opt": ["Climb-down"], "ex": "It says PRIVATE. Under that it says WE MEAN IT.", "h": 0.4},
 		"vault_out": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Back to Nan's front room.", "h": 2.4},
 		"vault_door": {"name": "Vault door", "model": "vault_door", "opt": ["Open", "Read-scratches"], "ex": "Three numbers, one wheel and a great many scratches.", "size": [3, 1], "h": 2.6},
 		"strongbox": {"name": "Strongbox", "model": "strongbox", "opt": ["Crack"], "ex": "The lock is good. It is not that good.", "h": 0.9},

@@ -373,7 +373,7 @@ func _town() -> void:
 ## Street furniture and room contents. Solid pieces stand against walls and stalls, clear of doors and of the way through.
 func _dress_town() -> void:
 	var solid := func(m: String, x: float, z: float, rot: float) -> void: if not blocked[idx(int(x), int(z))]: put(m, x, z, rot, 1.0, 0.0, true)
-	for p: Array in [[55.5, 58.5, 90], [55.5, 65.5, 90], [71.5, 58.5, -90], [62.5, 54.6, 0]]: solid.call("bench", p[0], p[1], p[2])
+	for p: Array in [[55.5, 58.5, 90], [55.5, 65.5, 90], [66.5, 54.6, 0], [62.5, 54.6, 0]]: solid.call("bench", p[0], p[1], p[2])
 	for p: Array in [[54.4, 54.4], [54.4, 56.6], [73.4, 55.4], [73.4, 57.6], [73.4, 67.4], [54.4, 68.4], [61.4, 53.6], [64.5, 53.6], [59.4, 72.5], [69.6, 72.5], [59.5, 60.5], [64.5, 60.5], [59.5, 63.5], [64.5, 63.5]]: solid.call("planter", p[0], p[1], 0)
 	solid.call("notice_board", 64.0, 56.5, 0); block(63, 56, 2, 1)
 	for p: Array in [[45.5, 68.5, 90], [54.5, 71.5, 90]]: solid.call("woodpile", p[0], p[1], p[2])
@@ -866,7 +866,16 @@ func _heath() -> void:
 			if q > 0.15 or used(x, z, 1): continue
 			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.02 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))
 
+## Hills behind caves, and what is left of the walls beside doors, stand on ground that nobody can walk through: [x, z] from the thing itself.
+const BEHIND := [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]]
+const BESIDE := [[-1, 0], [1, 0]]
+const SOLID := {"cove_mouth": BEHIND, "ice_mouth": BEHIND, "ice_exit": BEHIND, "tube_mouth": BEHIND, "clinker_ladder": BEHIND, "undertow": BEHIND, "shoal_ladder": BEHIND, "old_door": BESIDE, "jk_gate": BESIDE}
+func _solid() -> void:
+	for o in objects:
+		for d: Array in SOLID.get(o.id, []): if inside(o.x + d[0], o.z + d[1]): blocked[idx(o.x + d[0], o.z + d[1])] = 1
+
 func _finish() -> void:
+	_solid()
 	_heath()
 	# Upper floors go up with the hill that their house stands on.
 	for q in zones:

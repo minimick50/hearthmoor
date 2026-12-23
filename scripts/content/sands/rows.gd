@@ -183,7 +183,7 @@ static func _objects() -> Dictionary:
 		"spring_way": {"name": "Way to the well", "model": "ladder", "opt": ["Climb-up"], "ex": "Up there somewhere is a kitchen.", "h": 2.4},
 		"ladder_out": {"name": "Rope ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Daylight, and quite a lot of it.", "h": 2.4},
 		"tomb_steps": {"name": "Steps up", "model": "stairs", "opt": ["Climb-up"], "ex": "They go up to the morning.", "h": 1.6},
-		"raider_hole": {"name": "Hole in the rock", "model": "trapdoor", "opt": ["Climb-down"], "ex": "Somebody has written NO CARAVANS on it, and drawn a sad camel.", "h": 0.4, "icon": "dungeon"},
+		"raider_hole": {"name": "Hole in the rock", "model": "way_hole", "opt": ["Climb-down"], "ex": "Somebody has written NO CARAVANS on it, and drawn a sad camel.", "h": 0.4, "icon": "dungeon"},
 		"stall_dates": {"name": "Fruit stall", "model": "sands_stall_dates", "opt": ["Steal-from"], "ex": "Fig knows exactly how many there are.", "size": [2, 1], "h": 2.2, "icon": "stalls"},
 		"stall_spice": {"name": "Spice stall", "model": "sands_stall_spice", "opt": ["Steal-from"], "ex": "Five colours of sneeze.", "size": [2, 1], "h": 2.2, "icon": "stalls"},
 		"stall_lamps": {"name": "Lamp stall", "model": "sands_stall_lamps", "opt": ["Steal-from"], "ex": "Do not rub them. They only get shinier.", "size": [2, 1], "h": 2.2, "icon": "stalls"}}

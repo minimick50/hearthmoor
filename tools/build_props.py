@@ -533,11 +533,6 @@ def stairs(m):
     for i in range(6): m.box((0,.42-i*.0-(5-i)*.155+.0,.2+i*.4),(.92,.17,.4+.0),WOOD if i%2 else shade(WOOD,1.1)); m.box((0,.42-(5-i)*.155,(.2+i*.4)/2-.1),(.86,.15,max(.02,i*.4)),DWOOD)
     for x in(-.47,.47): m.box((x,.02,1.55),(.05,1.16,.07),DWOOD,(66.5,0,0)); [m.box((x,-.33+k*.36,.72+k*.86),(.05,.05,.8),DWOOD) for k in range(3)]
 @prop
-def stairs_down(m):
-    m.box((0,0,.0),(1,1,.02),"#17120e"); [m.box((0,-.3+i*.2,-.02-(3-i)*.0+.015),(.9,.17,.02),shade(WOOD,.35+i*.18)) for i in range(4)]
-    for x in(-.47,.47): m.box((x,0,.45),(.05,1,.06),DWOOD); [m.box((x,y,.22),(.05,.05,.45),DWOOD) for y in(-.45,0,.45)]
-    m.box((0,.47,.45),(.95,.05,.06),DWOOD); m.box((0,.47,.22),(.05,.05,.45),DWOOD)
-
 def lamp_unlit(m): m.cyl((0,0,0),.07,.05,2.0,IRON,6,base=True); m.box((0,0,2.12),(.24,.24,.3),"#4a5058"); m.cyl((0,0,2.27),.24,0,.2,IRON,4,base=True)
 def great_candle(m):
     W="#efe2bc"; m.cyl((0,0,0),2.0,1.9,.35,"#8f8a81",14,base=True); m.cyl((0,0,.35),1.65,1.55,.3,"#a39d92",14,base=True)

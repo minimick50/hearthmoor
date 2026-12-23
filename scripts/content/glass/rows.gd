@@ -90,7 +90,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"glass_nest": {"name": "Beetle nest", "model": "glass_nest", "opt": ["Clear-away"], "ex": "Spit, sand and other people's buttons. It is blocking the spring.", "size": [2, 2], "h": 1.3, "if": _stage("water", 0, 3)},
 		"glass_spring": {"name": "Spring", "model": "glass_spring", "opt": ["Look-at"], "ex": "Clean water, coming up as fast as it can.", "size": [2, 2], "h": 1.0, "if": _stage("water", 4, 100)},
 		"glass_hatch": {"name": "Hatch", "model": "glass_hatch", "opt": ["Climb-down"], "ex": "Cool air comes up round the edges.", "h": 0.4},
-		"glass_burrow": {"name": "Hole in the dune", "model": "manhole", "opt": ["Climb-down"], "ex": "Something long came out of it. Something long went back in.", "h": 0.4},
+		"glass_burrow": {"name": "Hole in the dune", "model": "way_worm", "opt": ["Climb-down"], "ex": "Something long came out of it. Something long went back in.", "h": 0.4},
 		"glass_loot": {"name": "Raiders' strongbox", "model": "glass_loot", "opt": ["Force-lock"], "ex": "Everything they own that belongs to somebody else.", "h": 0.9},
 		"glass_skin": {"name": "Shed skin", "model": "glass_ribs", "opt": ["Look-at"], "ex": "It is nine paces long, and it is the small one.", "h": 1.6, "scale": 0.45}},
 	"TREES": {"petrified_tree": {"level": 88, "xp": 300.0, "log": "petrified_logs", "hard": 12.0, "deplete": 0.1, "respawn": 110}},

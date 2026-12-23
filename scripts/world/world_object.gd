@@ -21,7 +21,7 @@ static var DEFS := {
 	"patch": {"name": "Farming patch", "model": "patch_weeds", "opt": ["Rake"], "ex": "A patch for growing things.", "size": [2, 2], "h": 0.7, "scale": 2.0}, "compost_bin": {"name": "Compost bin", "model": "compost_bin", "opt": ["Fill"], "ex": "Good stuff for plants starts here.", "h": 1.0},
 	"stall_bakery": {"name": "Baker's stall", "model": "stall_bakery", "opt": ["Steal-from"], "ex": "Fresh bread and cake.", "size": [2, 1], "h": 2.2}, "stall_silk": {"name": "Silk stall", "model": "stall_silk", "opt": ["Steal-from"], "ex": "Fine silks from over the sea.", "size": [2, 1], "h": 2.2}, "stall_gem": {"name": "Gem stall", "model": "stall_gem", "opt": ["Steal-from"], "ex": "Very shiny. Very guarded.", "size": [2, 1], "h": 2.2},
 	"rune_altar": {"name": "altar", "model": "rune_altar", "opt": ["Craft-rune", "Combine"], "ex": "The stone hums when you lean on it.", "size": [3, 3], "h": 1.5}, "dummy": {"name": "Training dummy", "model": "dummy", "opt": ["Hit"], "ex": "It looks tired of being hit.", "h": 1.7},
-	"crypt_stairs": {"name": "Crypt stairs", "model": "trapdoor", "opt": ["Climb-down"], "ex": "Cold air rises from below.", "h": 0.4}, "ladder_up": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Back to daylight.", "h": 2.4}, "crypt_door": {"name": "Hollow Crypt", "model": "crypt_door", "opt": ["Open"], "ex": "A skull is carved into the stone.", "size": [1, 2], "h": 2.6}, "treasure_chest": {"name": "Old chest", "model": "bank_chest", "opt": ["Pick-lock"], "ex": "The lock looks tricky.", "h": 0.9},
+	"crypt_stairs": {"name": "Crypt stairs", "model": "way_crypt", "opt": ["Climb-down"], "ex": "Cold air rises from below.", "h": 0.9}, "ladder_up": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Back to daylight.", "h": 2.4}, "crypt_door": {"name": "Hollow Crypt", "model": "crypt_door", "opt": ["Open"], "ex": "A skull is carved into the stone.", "size": [1, 2], "h": 2.6}, "treasure_chest": {"name": "Old chest", "model": "bank_chest", "opt": ["Pick-lock"], "ex": "The lock looks tricky.", "h": 0.9},
 	"sawmill": {"name": "Sawmill", "model": "sawmill", "opt": ["Saw"], "ex": "Turns logs into planks, and fingers into stories.", "size": [2, 1], "h": 1.2, "station": "sawmill"}, "loom": {"name": "Loom", "model": "loom", "opt": ["Weave"], "ex": "For weaving wool into cloth.", "h": 1.6, "station": "loom"},
 	"house_door": {"name": "Boarded doorway", "model": "house_board", "opt": ["Open-up"], "ex": "Boarded up. There is a price on the notice.", "h": 2.0}, "house_spot": {"name": "Building space", "model": "spot_1x1", "opt": ["Build"], "ex": "A place to build something.", "h": 1.0},
 	"trap": {"name": "Trap", "model": "trap_snare", "opt": [], "ex": "Now to wait for something to come along.", "h": 0.7, "free": true}, "trap_log": {"name": "Deadfall", "model": "trap_log", "opt": ["Set-trap"], "ex": "A log, a trigger and some patience.", "h": 0.9}, "trap_net": {"name": "Young tree", "model": "trap_net", "opt": ["Set-trap"], "ex": "Springy enough to hold a net trap.", "h": 1.7},
@@ -86,7 +86,7 @@ func setup(d: Dictionary) -> void:
 	size = footprint(d)[0]
 	pick_height = o.get("h", 2.6)
 	rotation.y = int(d.rot) * PI / 2.0
-	model_id = o.model
+	model_id = d.get("model", o.model)
 	set_process(def.flicker or id.begins_with("fish_"))
 
 ## Builds or removes what you see. Objects far from the player have no model.

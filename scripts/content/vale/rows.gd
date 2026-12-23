@@ -96,7 +96,7 @@ static func build(m: MapData) -> void:
 static func build_late(m: MapData) -> void:
 	for d: Array in DOORS:
 		var at := clear(m, d[2], d[3])
-		m.obj("old_door", at.x, at.y, 0, {"door": d[0]})
+		m.obj("old_door", at.x, at.y, 0, {"door": d[0], "model": "old_door_" + d[0]})
 	var c := m.cave("The Cupboard", 27, 27)
 	c.blob(13.5, 13.5, 9.6, 9.6, T.SLATE, 0.0)
 	c.blob(13.5, 13.5, 4.0, 4.0, T.BLUECARPET, 0.0)

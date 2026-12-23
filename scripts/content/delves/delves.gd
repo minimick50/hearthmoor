@@ -9,6 +9,10 @@ const T := MapData.T
 func _init() -> void: id = "delves"
 
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
+## How much ground each way in stands on, and how tall it is for the mouse. The rest are three by two.
+const WIDE := {"dm_wax": [2, 2], "dm_clock": [2, 2], "dm_barrow": [3, 3], "dm_hull": [4, 2]}
+const TALL := {"dm_wax": 1.4, "dm_clock": 4.4, "dm_star": 1.2, "dm_hearth": 4.4, "dm_barrow": 2.0, "dm_glacier": 2.4, "dm_hull": 2.2, "dm_choir": 2.2, "dm_baths": 2.3, "dm_kilns": 2.3, "dm_garden": 2.2, "dl_sandmouth": 2.2, "dm_court": 1.6}
+
 static func cleared(lv: int) -> int: return flag("dl_%d" % lv)
 static func total() -> int: return R.ALL.filter(func(d: Dictionary) -> bool: return cleared(d.lv) > 0).size()
 ## A door is there until its puzzle has been solved. Somebody who has beaten the boss before can walk straight through.
@@ -22,7 +26,7 @@ func tables() -> Dictionary:
 	things.merge(Tricks.OBJECTS)
 	things.merge(Bosses.OBJECTS)
 	for d in R.ALL:
-		things["dl_in_%d" % d.lv] = {"name": "%s (level %d)" % [d.mouth[1], d.lv], "model": d.mouth[0], "opt": ["Enter", "Look-at"], "ex": "%s. Orla has chalked %d on it." % [d.name, d.lv], "h": 1.4}
+		things["dl_in_%d" % d.lv] = {"name": "%s (level %d)" % [d.mouth[1], d.lv], "model": d.mouth[0], "opt": ["Enter", "Look-at"], "ex": "%s. Orla has chalked %d on it." % [d.name, d.lv], "h": TALL.get(d.mouth[0], 1.6), "size": WIDE.get(d.mouth[0], [3, 2])}
 		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It is waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
 	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % d.name, {"do": ["delve", str(d.lv)]}])
 	return {"NPCS": R.npcs(Bosses.brain), "LOOKS": R.LOOKS, "OBJECTS": things,
@@ -125,16 +129,32 @@ func _dress(p: Plot, r: Rect2i, list: Array, road: Dictionary, kept: Dictionary,
 func build_late(m: MapData) -> void:
 	var clear: Callable = preload("res://scripts/content/vale/rows.gd").clear
 	for d in R.ALL:
-		var at: Vector2i = clear.call(m, d.at[0], d.at[1])
+		var big: Array = WIDE.get(d.mouth[0], [3, 2])
+		var at := Vector2i(d.at[0], d.at[1]) if d.get("just", false) else _stand(m, d.at[0] - big[0] / 2, d.at[1] - big[1] / 2, big[0], big[1])
 		m.obj("dl_in_%d" % d.lv, at.x, at.y)
-		m.icons.append(["dungeon", at.x, at.y])
-		# Orla has been here with her chalk.
-		var wide := 2.05 if d.mouth[0] == "dl_sandmouth" else 1.15
-		var side := -wide
-		for dx: int in [-1, 1]: if not m.blocked[m.idx(at.x + dx, at.y)] and not m.used(at.x + dx, at.y, 0): side = dx * wide; break
-		for q: String in ["dl_post", "dl_no_%d" % d.lv]: m.put(q, at.x + 0.5 + side, at.y + 0.75 + (wide - 1.15) * 0.8, -6.0 * signf(side))
+		for b in big[1]: for a in big[0]: m.taken[m.idx(at.x + a, at.y + b)] = 1
+		m.icons.append(["dungeon", at.x + big[0] / 2, at.y])
+		# Orla has been here with her chalk. Her board goes on whichever side there is room.
+		var right: bool = not d.get("left", false) and not m.blocked[m.idx(at.x + big[0], at.y + big[1] - 1)] and not m.walls[m.idx(at.x + big[0], at.y + big[1] - 1)]
+		var bx: float = at.x + big[0] + 0.45 if right else at.x - 0.45
+		for q: String in ["dl_post", "dl_no_%d" % d.lv]: m.put(q, bx, at.y + big[1] - 0.25, -6.0 if right else 6.0)
 	var o: Vector2i = clear.call(m, 60, 71)
 	m.npc("dl_orla", o.x, o.y, 1)
+
+## The nearest place where something this big can stand, with a way to walk past it and a step's room in front.
+static func _stand(m: MapData, x: int, z: int, w: int, h: int) -> Vector2i:
+	for r in 16:
+		for j in range(-r, r + 1): for i in range(-r, r + 1):
+			if maxi(absi(i), absi(j)) != r: continue
+			var ok := true
+			for b in range(0, h + 2): for a in range(-1, w + 1):
+				var u := Vector2i(x + i + a, z + j + b)
+				if not m.inside(u.x, u.y): ok = false; break
+				var k := m.idx(u.x, u.y)
+				if m.taken[k] or m.blocked[k] or m.walls[k] or m.g(u.x, u.y) in MapData.NO_WALK or m.g(u.x, u.y) in [T.WATER, T.DOCK, T.LAVA]: ok = false; break
+			if ok: return Vector2i(x + i, z + j)
+	push_error("no room for a %dx%d way in near %d,%d" % [w, h, x, z])
+	return Vector2i(x, z)
 
 func arrivals() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
@@ -150,13 +170,31 @@ static func _landing(lv: int) -> Vector2i:
 	return R.org(lv) + b.position + b.size / 2 + Vector2i(0, 1)
 
 static func mouth(lv: int) -> Vector2i:
-	for o in Game.world.objects: if o.id == "dl_in_%d" % lv: return o.tile + Vector2i(0, 1)
+	for o in Game.world.objects: if o.id == "dl_in_%d" % lv: return o.tile + Vector2i(o.size.x / 2, o.size.y)
 	return Vector2i(63, 65)
 
 # ---------------------------------------------------------------- going in and out
 var _here := 0
 
+## The last door has a lamp for every dungeon, in order round the arch, and one over the top for its own. tools/packs/ways.py has the same sum.
+func lamps() -> void:
+	for o in Game.world.objects:
+		if o.id != "dl_in_100": continue
+		var had: Node = o.get_node_or_null("lit")
+		if had != null: had.free()
+		var lit := Node3D.new()
+		lit.name = "lit"
+		o.add_child(lit)
+		for i in R.ALL.size():
+			if cleared(R.ALL[i].lv) == 0: continue
+			var a := PI * i / 16.0
+			var l := MeshInstance3D.new()
+			l.mesh = Models.prop("dm_lamp")
+			l.position = Vector3(0, 2.86, 0.50) if i == 17 else Vector3(-cos(a) * 1.16, 1.30 + sin(a) * 1.14, 0.50)
+			lit.add_child(l)
+
 func started() -> void:
+	lamps()
 	R._org.clear()
 	_here = 0
 	Bosses.stop()
@@ -240,6 +278,7 @@ func pay(lv: int) -> void:
 	var d := R.spec(lv)
 	var first := cleared(lv) == 0
 	Game.flags["dl_%d" % lv] = cleared(lv) + 1
+	lamps()
 	var marks := lv / 5 * (3 if first else 1)
 	Game.flags["dl_marks"] = flag("dl_marks") + marks
 	for i in (3 if first else 2): _roll(lv)
