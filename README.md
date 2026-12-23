@@ -167,15 +167,19 @@ The later you answer, the better it works, and just in time it takes nothing at 
 
 ## Other adventurers
 
-Hearthmoor is a single-player game. The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
+You can play Hearthmoor alone, or with friends (see below). The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
 
 ## Playing with friends
 
 Press **G**, or the button in the settings, and make a room. It has a code of six letters and numbers, and a link that has the code in it. Up to eight people who have the code can come in. You see each other walk, work, fight, sail and wave, and you can talk: press **Enter** or tap the line at the bottom left, type, and press Enter or **Send**. A green mark on the compass is a friend.
 
-Everybody keeps a game of their own. Monsters, quests, shops, weather and belongings are not shared, and nobody can touch anything of yours. Right-click a friend to follow them, wave at them, or stop hearing them.
+**You share a world.** The monsters are the same ones for all of you, with one row of hitpoints, and they can turn on anybody. Everybody who has had a hand in a kill gets the kill, the experience for their own blows, and things of their own from it, so nobody has to race for them. With a boss it is enough to be there. A tree that somebody cuts down is down for everybody, a fire that somebody lights is there to cook on, and it is the same time of day and the same weather. The made-up adventurers stay at home while you have company.
 
-The others see the name you typed in, what your character wears, where it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
+**You can help each other.** Your friends' health is under your own name. Click somebody there, or right-click them, to feed them, give them something from your satchel, or follow them. With a friend beside you, you learn a tenth more from everything.
+
+**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Puzzles, races and the raid's rooms are still played by each of you alone.
+
+The others see the name you typed in, what your character wears, where it is, how healthy it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
 
 ## Building, Trapping and Seafaring
 

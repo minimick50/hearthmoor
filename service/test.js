@@ -9,8 +9,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const code = () => Array.from({ length: 6 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join("");
 const all = [];
-function come(room, how, { key = Math.random().toString(36).slice(2), v = 1, origin = PAGE, hello = "Ann" } = {}) {
-	const ws = new WebSocket(`${AT}/room/${room}?v=${v}&how=${how}&key=${key}`, origin === null ? {} : { origin });
+function come(room, how, { key = Math.random().toString(36).slice(2), v = 1, origin = PAGE, hello = "Ann", world = "" } = {}) {
+	const ws = new WebSocket(`${AT}/room/${room}?v=${v}&how=${how}&key=${key}${world ? `&w=${world}` : ""}`, origin === null ? {} : { origin });
 	const p = { ws, got: [], shut: 0, refused: 0, key };
 	all.push(p);
 	p.done = new Promise((r) => {
@@ -30,6 +30,9 @@ check(words("one\ntwo", 90) === "one two", "a new line is a space"); check(words
 check(cleanHello({ name: "\u200b", at: [1, 1] }) === null && cleanHello({ name: "A", at: [1, 9999999] }) === null, "no name, or nowhere, is no hello");
 check(clean({ t: "s", m: [[1, 2]], l: "../../x", a: "slash", z: 1 }).l === undefined && !("z" in clean({ t: "s", m: [[1, 2]], z: 1 })), "only what is known goes on");
 check(clean({ t: "drop_table" }) === null && clean(null) === null && clean([]) === null && clean({ t: "emote", a: "death" }) === null, "and only from the list");
+const w = clean({ t: "w", e: [["n", 4, 60, 61, 8, -1], ["g", 2, 1, "steel_axe", 1], ["x", { a: 1 }], ["N", 1], ["h", 1.5], ["o", 3e12], [], "h", ["+", 100001, "goblin", 1, 2, 3]] });
+check(w.e.length === 3 && w.e[1][3] === "steel_axe", "what happens in the world goes on in rows, and only rows of the right kind: " + JSON.stringify(w));
+check(clean({ t: "w", e: Array(91).fill(["n", 1]) }) === null && clean({ t: "w", e: [["n", "<b>"]] }) === null, "and not too many, and nothing that is not a name");
 // ---------------- two friends
 const r = code();
 const lost = await come(code(), "join"); check(lost.shut === 4001, "nobody there: " + lost.shut);
@@ -51,6 +54,10 @@ const b2 = await come(r, "back", { key: b.key, hello: "Bob" }); await wait(100);
 check(b.shut === 4007 && b2.got[0].who.length === 2 && a.all("out").length === 1 && a.all("in").length === 3, "somebody who comes back is only there once");
 // ---------------- the wrong sort of visitor
 const evil = await come(r, "join", { origin: "https://example.com" }); check(evil.refused === 403, "another page is not let in: " + evil.refused);
+const other = await come(r, "join", { world: "abc123" }); check(other.shut === 4004, "nor another world: " + other.shut);
+const r2 = code(); const w1 = await come(r2, "new", { world: "abc123" }), w2 = await come(r2, "join", { world: "abc123", hello: "Bob" }), w3 = await come(r2, "join"); await wait(100);
+check(w1.got[0].co === 1 && w2.got[0].who.length === 1 && w3.shut === 4004, "two with the same world share it: " + w3.shut);
+w1.send({ t: "w", e: [["h", 26, 3, 0]] }); await wait(150); check(JSON.stringify(w2.all("w")) === JSON.stringify([{ t: "w", e: [["h", 26, 3, 0]], id: 1 }]) && w1.all("w").length === 0, "a blow gets across: " + JSON.stringify(w2.all("w")));
 const old = await come(r, "join", { v: 99 }); check(old.shut === 4004, "nor another version: " + old.shut);
 const odd = await come("aaaaaa", "join"); check(odd.refused >= 400, "nor a code that could not be one: " + odd.refused);
 const mute = await come(r, "join", { hello: "" , key: "m" }); 

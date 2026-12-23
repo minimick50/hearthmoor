@@ -13,8 +13,6 @@ var act_delay := 0
 var act_timer := 0
 var stunned := 0
 var busy := 0
-var dying := false
-var under_attack_by: Npc
 var eat_cd := 0
 var _ran := false
 ## The adventurer or the friend that the player is following.

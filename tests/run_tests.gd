@@ -1792,6 +1792,74 @@ func test_together() -> void:
 	Game.message.disconnect(ear)
 	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there is a page for it"); hud.close_windows()
 
+## One world for everybody in a room: what Marigold's game does with what Tamsin's game says, and what it says itself.
+func test_company() -> void:
+	var t := Together.one
+	var tell := func(m: Dictionary) -> void: t.hear(JSON.parse_string(JSON.stringify(m)))
+	var says := func(rows: Array, id := 2) -> void: tell.call({"t": "w", "id": id, "e": rows})
+	var sent := func(kind: String) -> Array: return Company._out.filter(func(r: Array) -> bool: return r[0] == kind)
+	var playing: bool = main.playing; main.playing = true
+	fresh(40); Game.crowd_size = "Normal"; Crowd.start()
+	check(w.marked.size() == w.map.objects.size() and w.npcs.filter(func(n: Npc) -> bool: return n.mark >= 0).size() == w.map.npcs.size() and Together.world_print().length() <= 16, "everything has its number")
+	p.teleport(Vector2i(48, 97)); ticks(2)
+	var cow := npc("cow"); p.teleport(cow.tile + Vector2i(1, 0)); ticks(1); check(Company.ours(cow) and Company.help() == 1.0, "alone, everything is yours to look after")
+	# In a room that does not pass these things on, each keeps a world of their own.
+	t.state = "in"; t.code = "MVR234"
+	var pal := {"id": 2, "name": "Tamsin", "rank": 20, "at": [cow.tile.x - 1, cow.tile.y]}
+	tell.call({"t": "you", "id": 1, "who": [pal]}); check(not Company.together() and Crowd.out.size() > 5, "an old room is only for looking"); tell.call({"t": "out", "id": 2})
+	# Number 1 looks after what is near both.
+	tell.call({"t": "you", "id": 1, "co": 1, "who": [pal]}); var f: Friend = w.friends[0]
+	check(Company.together() and Company.me == 1 and Crowd.out.is_empty(), "a room with company, and the made-up people have gone home")
+	check(Company.keeper(cow) == 1 and Company.ours(cow), "the lowest number looks after it"); cow.hp = cow.max_hp; Company._out.clear(); Company.tick()
+	check(not sent.call("n").is_empty() and sent.call("v").size() == 1, "and says how it is"); Company._out.clear(); Company.tick(); check(sent.call("v").is_empty(), "but only what has changed")
+	f.tick(); check(is_equal_approx(Company.help(), 1.1), "two learn more than one")
+	says.call([["v", 30, 40]]); check(f.hp == 30 and f.max_hp == 40 and ("Feed" in f.options()) == (Company.food() >= 0), "how a friend is")
+	says.call([["h", cow.mark, 3, 0]]); check(cow.hp == cow.max_hp - 3 and cow.target == f, "their blow lands, and it turns on them")
+	cow.attack_cd = 0; cow.place(f.tile + Vector2i(1, 0)); Company._out.clear(); for i in 6: cow.tick()
+	check(not (sent.call("a") + sent.call("b")).filter(func(r: Array) -> bool: return r[2] == 2).is_empty() and Game.hp == Game.max_hp(), "it hits them and not you: %s" % [Company._out])
+	Game.kills.erase("cow"); says.call([["h", cow.mark, 500, 0]]); check(cow.dead and int(Game.kills.get("cow", 0)) == 0, "one they killed alone is theirs")
+	cow._respawn(); cow.hp = 5; cow.mine = 2; var before: int = w.ground_items.size(); says.call([["h", cow.mark, 5, 0]]); check(cow.dead and int(Game.kills.get("cow", 0)) == 1 and w.ground_items.size() > before, "one that you both hit is both of yours")
+	cow._respawn(); ticks(1)
+	# Things, and a little help.
+	fresh(40); Game.give("coins", 100); Game.give("bread", 2); Company._out.clear(); f.place(p.tile + Vector2i(1, 0))
+	Company.give(f, slot("coins"), 40); var g: Array = sent.call("g")[0]; check(Game.count("coins") == 60 and g[3] == "coins" and g[4] == 40, "forty coins are on their way")
+	says.call([["y", 1, g[2]]]); check(Company._giving.is_empty() and Game.count("coins") == 60, "and have got there")
+	Company._out.clear(); Company.give(f, slot("coins"), 10); says.call([["z", 1, sent.call("g")[0][2]]]); check(Game.count("coins") == 60, "what cannot be taken comes back")
+	Company.give(f, slot("coins"), 10); for i in 18: Game.ticks += 1; Company.tick()
+	check(Game.count("coins") == 60, "and so does what never arrived")
+	says.call([["g", 1, 9, "steel_axe", 1]]); check(Game.has("steel_axe") and sent.call("y").size() == 1, "a present")
+	says.call([["g", 1, 9, "no_such_thing", 1], ["g", 1, 9, "coins", -50], ["g", 1, 9, "rhea_helm", 1]]); check(Game.count("coins") == 60 and not Game.has("rhea_helm") and not Game.has("no_such_thing"), "nonsense is no present")
+	Company._out.clear(); Company.feed(f, slot("bread")); check(Game.count("bread") == 1 and sent.call("e").size() == 1, "something to eat"); Game.hp = 5; says.call([["e", 1, 9999]]); check(Game.hp > 5 and Game.hp <= Game.max_hp(), "and being fed")
+	# A tree is everybody's, and so is a fire.
+	var tree: WorldObject = w.marked.filter(func(o: WorldObject) -> bool: return o.id == "tree" and not o.depleted)[0]
+	Company._out.clear(); says.call([["o", tree.mark, 20]]); check(tree.depleted and sent.call("o").is_empty(), "a tree that they cut is down here too"); tree.respawn = 1; tree.tick()
+	tree.deplete(10); check(sent.call("o") == [["o", tree.mark, 10]], "and yours is down there"); tree.respawn = 1; tree.tick()
+	var chest: Array = w.marked.filter(func(o: WorldObject) -> bool: return not Company._common(o)); says.call([["o", chest[0].mark, 20]]); check(not chest[0].depleted, "but not everything is")
+	# Number 2, whose creatures are looked after by number 1.
+	t._forget(); tell.call({"t": "out", "id": 2}); tell.call({"t": "you", "id": 2, "co": 1, "who": [{"id": 1, "name": "Marigold", "at": [cow.spawn.x, cow.spawn.y]}]}); f = w.friends[0]; p.teleport(cow.spawn + Vector2i(1, 0)); ticks(1)
+	check(Company.keeper(cow) == 1 and not Company.ours(cow), "it is looked after somewhere else")
+	var at := cow.tile; for i in 30: cow.tick()
+	check(cow.tile == at, "so it does nothing by itself"); says.call([["n", cow.mark, at.x + 1, at.y, 6, 1]], 1); check(cow.tile == at + Vector2i(1, 0) and cow.hp == 6 and cow.target == f, "until it is said to")
+	Company._out.clear(); Combat.land(p, cow, 100, "melee", true); check(not cow.dead and sent.call("h").size() == 1, "your blow is sent off, and does not decide it")
+	Game.kills.erase("cow"); says.call([["n", cow.mark, at.x, at.y, 0, -1]], 1); check(cow.dead and int(Game.kills.get("cow", 0)) == 1, "and then you hear that it is down")
+	says.call([["n", cow.mark, at.x, at.y, 8, 0]], 1); check(not cow.dead and cow.hp == 8 and cow.mine == 0, "and up again")
+	var wolf := npc("wolf"); fresh(10); p.teleport(wolf.tile + Vector2i(1, 0)); f.place(wolf.tile); wolf.attack_cd = 0; Game.hp = Game.max_hp(); var most := Game.hp
+	for i in 80:
+		Game.ticks += 2; Game.hp = most; says.call([["a", wolf.mark, 2, 0, 100]], 1)
+		if Game.hp < most: break
+	check(Game.hp < most, "what somebody else looks after can hurt you"); Game.hp = Game.max_hp()
+	var rat := npc("rat"); says.call([["a", rat.mark, 2, 0, 100], ["a", -5, 2, 0, 100], ["a", 99999, 2, 9, 1]], 1); check(Game.hp == Game.max_hp(), "but not from the other side of the world")
+	# Something that somebody's game has made.
+	var many: int = w.npcs.size(); says.call([["+", 100001, "goblin", p.tile.x + 2, p.tile.y, 9], ["+", 100001, "goblin", 60, 60, 9], ["+", 200001, "goblin", 60, 60, 9], ["+", 100002, "no_such", 60, 60, 9]], 1)
+	check(w.npcs.size() == many + 1 and w.npcs[-1].borrowed and w.npcs[-1].hp == 9, "a visitor from another game"); var guest: Npc = w.npcs[-1]
+	says.call([["-", 100001]], 1); check(w.npcs.size() == many and not guest in w.npcs, "and it goes again")
+	for r: Array in [["n"], ["n", "x"], ["n", cow.mark, 1e30, -5, {}, []], ["zz", 1], [], ["h", cow.mark], ["k", cow.mark, 77], ["s", cow.mark, 9e9], ["c"], ["f", -1, -1, -1], ["g"], ["e"], ["v"], ["y", 2, 55], ["+", 1, 2, 3]]: says.call([r], 1)
+	ticks(3); check(Game.world.map.inside(cow.tile.x, cow.tile.y), "nonsense does no harm")
+	says.call([["c", 5000, 25000]], 1); check(absf(Hours.real() - 0.25) < 0.02 or Hours.held >= 0.0, "it is the same time of day: %.2f" % Hours.real())
+	# When they go, everything is yours again.
+	cow.target = f; tell.call({"t": "out", "id": 1}); check(cow.target == null and Company.ours(cow) and not Company.together() and Crowd.out.size() > 5, "on your own again")
+	t.state = "off"; t._drop(); Game.crowd_size = "Off"; Crowd.start(); main.playing = playing; check(not Company.on and Company.hour_off == 0.0, "and out")
+
 ## What keeps the game quick, in ways that nobody would see go wrong.
 func test_quick() -> void:
 	# An animal is one mesh. A new one that is not would be drawn in as many goes as it has parts.

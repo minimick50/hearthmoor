@@ -1,11 +1,13 @@
 class_name Friend
 extends Mover
-## Somebody else who is really playing, in the same room as you. They are drawn where their own game says that they are, and that is all:
-## they cannot be fought, do not stand in anybody's way, and cannot touch anything of yours.
+## Somebody else who is really playing, in the same room as you. They are drawn where their own game says that they are. They fight the same creatures as
+## you (see Company), do not stand in anybody's way, and cannot touch anything of yours.
 
 var number := 0
 var called := ""
 var rank := 1
+## True once they have said how healthy they are.
+var told_hp := false
 var gear: Dictionary = {}
 var look: Dictionary = {}
 ## Walks that have come in and have not been walked yet, one for each tick.
@@ -34,7 +36,12 @@ func enter(n: int, name_: String, renown: int, at: Vector2i) -> void:
 
 func leave() -> void: queue_free()
 func display_name() -> String: return called
-func options() -> Array: return ["Wave at", "Follow", "Listen to" if Together.one.hushed.has(called) else "Hush"]
+func options() -> Array:
+	var o: Array = []
+	if Company.together():
+		if hp < max_hp and Company.food() >= 0: o.append("Feed")
+		o.append("Give")
+	return o + ["Follow", "Wave at", "Listen to" if Together.one.hushed.has(called) else "Hush"]
 func examine() -> String: return "%s, renown %d. That is a real person." % [called, rank]
 func aboard() -> bool: return not boat.is_empty()
 

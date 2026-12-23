@@ -48,6 +48,8 @@ export class Room extends DurableObject {
 		const { 0: client, 1: server } = new WebSocketPair();
 		const how = url.searchParams.get("how");
 		const key = (url.searchParams.get("key") || "").slice(0, 32);
+		// Which world their game has. Two that are not the same would not agree about who is standing where.
+		const world = (url.searchParams.get("w") || "").slice(0, 16);
 		this.sweep();
 		// The same person again, after a bad line: the old one goes, quietly.
 		for (const ws of this.ctx.getWebSockets()) {
@@ -57,6 +59,7 @@ export class Room extends DurableObject {
 		const here = this.ctx.getWebSockets().filter((ws) => ws.readyState === WebSocket.OPEN && !(ws.deserializeAttachment() || {}).gone);
 		let no = 0;
 		if (url.searchParams.get("v") !== String(PROTOCOL)) no = OLD;
+		else if (how !== "new" && here.some((ws) => (ws.deserializeAttachment() || {}).world !== world)) no = OLD;
 		else if (how === "new" && here.length > 0) no = TAKEN;
 		else if (how === "join" && here.length === 0) no = NOBODY;
 		else if (here.length >= ROOM_FOR) no = FULL;
@@ -70,7 +73,7 @@ export class Room extends DurableObject {
 			const used = new Set(here.map((ws) => (ws.deserializeAttachment() || {}).id));
 			let id = 1;
 			while (used.has(id)) id++;
-			server.serializeAttachment({ id, key, since: Date.now() });
+			server.serializeAttachment({ id, key, world, since: Date.now() });
 		}
 		return new Response(null, { status: 101, webSocket: client });
 	}
@@ -125,7 +128,7 @@ export class Room extends DurableObject {
 			if (this.pace.get(ws).over > 60) this.dismiss(ws, NOISY, "too much");
 			return;
 		}
-		if (typeof data !== "string" || data.length > 1800) return this.dismiss(ws, RUDE, "too long");
+		if (typeof data !== "string" || data.length > 5000) return this.dismiss(ws, RUDE, "too long");
 		let m;
 		try { m = JSON.parse(data); } catch { return this.dismiss(ws, RUDE, "nonsense"); }
 		const now = Date.now();
@@ -134,7 +137,7 @@ export class Room extends DurableObject {
 			if (!hi) return this.dismiss(ws, RUDE, "no hello");
 			const who = this.people().map(([, b]) => ({ id: b.id, ...b.hi, ...b.now }));
 			ws.serializeAttachment({ ...a, hi, now: {}, heard: now });
-			ws.send(JSON.stringify({ t: "you", id: a.id, who }));
+			ws.send(JSON.stringify({ t: "you", id: a.id, who, co: 1 }));
 			this.tell({ t: "in", id: a.id, ...hi }, ws);
 			if (who.length > 0 && (await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(now + (Number(this.env.LOOK) || LOOK));
 			return;

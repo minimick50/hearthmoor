@@ -4,7 +4,8 @@ extends Mover
 
 var spawn := Vector2i.ZERO
 var wander := 4
-var target: Player
+## You, or a friend who shares your world.
+var target: Mover
 ## The adventurer it is fighting, when it is not fighting the player.
 var foe: Adventurer
 var dead := false
@@ -26,6 +27,18 @@ var scripted := false
 ## Crabs look like something harmless until somebody steps next to them. Their row has "disguise": {name, examine, model, tint}.
 var hiding := false
 var _idle := 0
+## For people who share a world (see Company): its number, which is the same in every game, whose game has asked for it, when it was last heard of,
+## how much of the damage was yours and what did it, and whether it is only here because it is in somebody else's game.
+var mark := -1
+var kept := 0
+var idle_kept := 0
+var seen := -999
+var mine := 0
+var how := "melee"
+var borrowed := false
+var struck_at := -999
+## Until when it stands still, drawing back for a heavy blow at a friend.
+var hold := -1
 ## Walking home after a chase. It still hits back at anybody next to it.
 var retreat := false
 var _rest := 0
@@ -53,7 +66,7 @@ func wake(parent: Node3D) -> void:
 	awake = true
 	parent.add_child(self)
 	# Nobody was here to see it walk home and rest.
-	if target == null and not dead and not scripted and max_hp > 0: hp = max_hp; tile = spawn; retreat = false
+	if target == null and not dead and not scripted and max_hp > 0 and Game.ticks - seen > 60: hp = max_hp; tile = spawn; retreat = false
 	place(tile)
 	_dress()
 
@@ -125,6 +138,7 @@ func tick() -> void:
 	if shorn > 0:
 		shorn -= 1
 		if shorn == 0: refresh()
+	if not scripted and not Company.ours(self): Company.follow(self); return
 	if dead:
 		hidden_ticks += 1
 		if hidden_ticks == 3: visible = false
@@ -137,7 +151,10 @@ func tick() -> void:
 	if hiding:
 		if dist(Game.player.tile) <= 1 and not Game.player.dying and not Game.aboard and present():
 			if Game.world.settled(): Game.world.shrug()
-			else: reveal()
+			else: reveal(Game.player)
+		else:
+			var by := Company.beside(self, 1)
+			if not by.is_empty() and present(): reveal(by[0])
 		return
 	if def.has("disguise") and target == null:
 		_idle += 1
@@ -160,17 +177,18 @@ func tick() -> void:
 		if p.under_attack_by == null or p.under_attack_by == self or p.tile.y >= MapData.SURFACE_H or def.get("pack", false):
 			target = p
 			return
+	if def.has("aggro") and Company.wants(self): return
 	if wander > 0 and randf() < 0.14:
 		var d := Vector2i(randi_range(-1, 1), randi_range(-1, 1))
 		var n := tile + d
 		if d != Vector2i.ZERO and absi(n.x - spawn.x) <= wander and absi(n.y - spawn.y) <= wander and Game.world.npc_can_step(self, d): travel([n])
 
 ## The rock turns out to be a crab, and attacks.
-func reveal() -> void:
+func reveal(who: Mover) -> void:
 	hiding = false
 	_idle = 0
 	refresh()
-	target = Game.player
+	target = who
 	attack_cd = 2
 	play("attack", 0.5)
 	Sfx.play("rake", 0.5)
@@ -204,6 +222,7 @@ func _recover() -> void:
 	if hp >= max_hp or max_hp <= 0: return
 	_rest += 1
 	if _rest > 10 and _rest % (2 if def.get("boss", false) else 10) == 0: hp = mini(max_hp, hp + maxi(1, max_hp / (25 if def.get("boss", false) else 60)))
+	if hp >= max_hp: mine = 0
 
 ## Walks back after a chase. Returns true while it is still on the way.
 func _go_home() -> bool:
@@ -224,8 +243,9 @@ func center_tile() -> Vector2i: return tile + size / 2
 
 func _fight() -> void:
 	var p := target
+	if not is_instance_valid(p): target = null; return
 	face_target = p
-	if p.dying or Game.aboard or _away() > wander + 11 or dist(p.tile) > 14:
+	if p.dying or (Game.aboard if p == Game.player else (p as Friend).aboard()) or _away() > wander + 11 or dist(p.tile) > 14:
 		retreat = _away() > wander
 		target = null
 		face_target = null
@@ -234,7 +254,7 @@ func _fight() -> void:
 	# A boss can have a "brain": a function that is asked every tick and returns true if it did something instead of a normal attack.
 	if def.has("brain") and def.brain.call(self): return
 	# Drawing back for a heavy blow, it stands its ground.
-	if not tell.is_empty(): return
+	if not tell.is_empty() or Game.ticks < hold: return
 	var style: String = def.get("style", "melee")
 	var melee_ok: bool = beside(p.tile) and Game.world.clear_line(center_tile(), p.tile)
 	var rng_ok: bool = (style != "melee" or def.has("alt")) and dist(p.tile) <= int(def.get("range", 1)) and dist(p.tile) > 0 and Game.world.clear_line(center_tile(), p.tile)
@@ -245,11 +265,17 @@ func _fight() -> void:
 			attack_cd = def.speed
 			# With company, a boss turns on one of the others about a third of the time.
 			var mate := Crowd.mate(self) if def.get("boss", false) and randf() < 0.35 else null
+			var pals := Company.beside(self, 1 if use == "melee" else int(def.get("range", 1))) if def.get("boss", false) and p == Game.player else []
 			if mate != null:
 				play("slash", 0.6)
 				mate.wounded(randi_range(0, int(def.max)))
-			elif Beat.due(self): Beat.wind(self, p, use)
-			else: Combat.npc_attack(self, p, use, Beat.LIGHT if Beat.fights(self) else 1.0)
+			elif not pals.is_empty() and randf() < 0.4: Company.strike(self, pals.pick_random(), use, 1.0, Beat.due(self))
+			elif p is Friend:
+				var heavy := Beat.due(self)
+				if heavy: hold = Game.ticks + 2
+				Company.strike(self, p, use, Beat.LIGHT if Beat.fights(self) else 1.0, heavy)
+			elif Beat.due(self): Beat.wind(self, p, use); Company.struck(self, use)
+			else: Combat.npc_attack(self, p, use, Beat.LIGHT if Beat.fights(self) else 1.0); Company.struck(self, use)
 		if melee_ok or style != "melee": return
 	if not def.get("spar", false): _chase(p.tile)
 
@@ -296,6 +322,7 @@ func die() -> void:
 	foe = null
 	hidden_ticks = 0
 	target = null
+	mine = 0
 	play("death", 0.9)
 
 func _respawn() -> void:
@@ -303,6 +330,7 @@ func _respawn() -> void:
 	tell = {}
 	blows = 1
 	open = -1
+	mine = 0
 	visible = true
 	hp = max_hp
 	if def.has("disguise"): hiding = true; _idle = 0; refresh()

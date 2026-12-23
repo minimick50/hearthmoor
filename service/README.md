@@ -2,9 +2,9 @@
 
 A small Cloudflare Worker that lets friends see each other in Hearthmoor. The game itself does not need it: without it, or when it is down, everybody plays on alone.
 
-Somebody makes a room and gets a code of six letters and numbers. Whoever has the code can come in, up to eight people at once. Each room is one Durable Object. It passes on steps, clothes, movements and words to the others in the room, and it is gone when the last person leaves.
+Somebody makes a room and gets a code of six letters and numbers. Whoever has the code can come in, up to eight people at once. Each room is one Durable Object. It passes on steps, clothes, movements, words, and what happens to the creatures and things around them, and it is gone when the last person leaves. What happens in the world travels as short rows of numbers and names; only the game knows what they mean (`scripts/core/company.gd`).
 
-**What it knows.** A name that the player typed into the game, what their character wears, where it is on the map, and what they say while they say it. None of it is stored, logged or shown to anybody outside the room, and nobody in a room is told anybody else's address.
+**What it knows.** A name that the player typed into the game, what their character wears, where it is on the map, how healthy it is, and what they say while they say it. None of it is stored, logged or shown to anybody outside the room, and nobody in a room is told anybody else's address.
 
 **What it does not trust.** Everything that comes in is built again from the parts that the game knows (`src/clean.js`), and the game looks at it again on arrival (`scripts/core/together.gd`). Only the game's own page, or a downloaded game, can open a connection. More than eight messages a second is ignored, and somebody who keeps it up is shown out.
 

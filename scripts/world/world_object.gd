@@ -39,6 +39,8 @@ const RUNE_COL := {"air": "#dfe6ee", "mind": "#e8892c", "water": "#3465d6", "ear
 var data: Dictionary = {}
 var mi: MeshInstance3D
 var model_id := ""
+## Its number, if it came with the map. It is the same for everybody.
+var mark := -1
 ## Setting any of these asks the world to tick this object until it is done.
 var depleted := false:
 	set(v):
@@ -197,6 +199,7 @@ func active() -> bool: return visible and not (depleted and options().is_empty()
 func refresh_chart() -> void: set_model("chart_done" if data.chart in Game.boat.chart else "chart_new")
 
 func deplete(ticks: int) -> void:
+	Company.emptied(self, ticks)
 	depleted = true
 	respawn = ticks
 	if def.stump != "": set_model(def.stump)

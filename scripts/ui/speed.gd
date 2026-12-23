@@ -28,6 +28,7 @@ func set_shown(on: bool) -> void:
 
 func _process(delta: float) -> void:
 	if not visible: return
+	position.y = maxf(114.0, hud.party.position.y + hud.party.size.y + 6.0) if hud.party.visible else 114.0
 	_worst = maxf(_worst, delta)
 	_in += delta
 	_frames += 1

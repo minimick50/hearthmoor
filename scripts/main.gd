@@ -214,6 +214,11 @@ func menu_for(mouse: Vector2) -> Array:
 	var others: Array = []
 	for e: Entity in r.ents:
 		if e is Friend:
+			if hud.sel_item >= 0 and Company.together() and Game.inv[hud.sel_item] != null:
+				var sl: int = hud.sel_item
+				var it: String = Game.inv[sl].id
+				if DB.items[it].has("heal") and e.hp < e.max_hp: out.append({"verb": "Feed %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: Company.feed(e, sl)})
+				if Company.can_give(it): out.append({"verb": "Give %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: FriendsView.how_many(e, sl)})
 			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
 			continue
 		if e is Adventurer:

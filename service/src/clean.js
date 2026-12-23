@@ -54,6 +54,13 @@ export function clean(m) {
 		}
 		case "gear": return { t: "gear", look: look(m.look), gear: gear(m.gear) };
 		case "say": { const s = words(m.s, 90); return s === "" ? null : { t: "say", s }; }
+		// What happened in the world that they share: up to ninety short rows, each a letter and then whole numbers or names of things. What they mean is
+		// for the game to say, and it looks at them again.
+		case "w": {
+			if (!Array.isArray(m.e) || m.e.length < 1 || m.e.length > 90) return null;
+			const e = m.e.filter((r) => Array.isArray(r) && r.length >= 1 && r.length <= 8 && typeof r[0] === "string" && /^[a-z+-]$/.test(r[0]) && r.slice(1).every((v) => whole(v, -2000000000, 2000000000) || (typeof v === "string" && WORD.test(v))));
+			return e.length ? { t: "w", e } : null;
+		}
 		case "emote": return EMOTES.includes(m.a) ? { t: "emote", a: m.a } : null;
 	}
 	return null;

@@ -1,7 +1,7 @@
 class_name Together
 extends Node
-## Playing with friends. Somebody makes a room and tells the others its code, and then they can see each other walk, work, wave and talk.
-## Everybody keeps a game of their own: monsters, quests, shops and belongings are not shared, and nothing that comes from outside can change them.
+## Playing with friends. Somebody makes a room and tells the others its code, and then they can see each other walk, work, wave and talk,
+## and they share a world: see Company. Everybody's quests, levels and belongings stay their own.
 ## The rooms themselves are in service/. What is said here goes to the people in the room and is not kept.
 
 ## Where the rooms are. Empty means that there are none, and then nobody is offered any.
@@ -86,9 +86,18 @@ func _call() -> void:
 	line.inbound_buffer_size = 1 << 18
 	line.max_queued_packets = 4096
 	state = "calling" if state != "again" else "again"
-	if line.connect_to_url("%s/room/%s?v=%d&how=%s&key=%s" % [where(), code, VERSION, _how, _key]) != OK: _dead()
+	if line.connect_to_url("%s/room/%s?v=%d&how=%s&key=%s&w=%s" % [where(), code, VERSION, _how, _key, world_print()]) != OK: _dead()
 	_ping = 0.0
 	changed.emit()
+
+## Two games that have the same one agree about which creature is number 412.
+static var _print := ""
+static func world_print() -> String:
+	if _print == "":
+		var s := "1"
+		for n: Dictionary in Game.world.map.npcs: s += "%s%d,%d" % [n.id, n.x, n.z]
+		_print = "%x%x" % [absi(hash(s)), Game.world.map.objects.size()]
+	return _print
 
 func leave() -> void:
 	var was := state
@@ -101,6 +110,7 @@ func leave() -> void:
 func _drop() -> void:
 	if line != null: line.close()
 	line = null
+	Company.end()
 	for id: int in friends.keys(): _gone(id, true)
 
 ## The line has gone dead without anybody asking it to.
@@ -166,6 +176,8 @@ func hear(m: Dictionary) -> void:
 			_forget()
 			for id: int in friends.keys(): _gone(id, true)
 			if m.get("who") is Array: for w: Variant in (m.who as Array).slice(0, 8): if w is Dictionary: _come(w, true)
+			Company.begin(_int(m.get("id"), 1), m.get("co") != null)
+			if fresh and not Company.on: Game.say("The rooms are still the old kind: you can see each other and talk, but not fight side by side yet.")
 			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], VOICE)
 			changed.emit()
 		"in": _come(m, false); changed.emit()
@@ -183,6 +195,7 @@ func hear(m: Dictionary) -> void:
 					Game.say("%s: %s" % [f.called, s], VOICE)
 					Sfx.play("click", 0.4)
 				"emote": if EMOTES.has(m.get("a")): f.emote(m.a)
+				"w": if m.get("e") is Array: Company.hear(f, m.e)
 
 func names() -> Array: return friends.values().map(func(f: Friend) -> String: return f.called)
 
@@ -202,6 +215,7 @@ func _come(m: Dictionary, quiet: bool) -> void:
 	friends[id] = f
 	Game.world.friends.append(f)
 	f.hear(m)
+	Company.came()
 	if not quiet: Game.say("%s has come into the room." % called, VOICE); Sfx.play("bell", 0.5)
 
 func _gone(id: int, quiet: bool) -> void:
@@ -210,6 +224,7 @@ func _gone(id: int, quiet: bool) -> void:
 	friends.erase(id)
 	Game.world.friends.erase(f)
 	if Game.player.trail == f: Game.player.trail = null
+	Company.went(f)
 	if not quiet: Game.say("%s has left the room." % f.called, VOICE)
 	f.leave()
 
@@ -283,6 +298,9 @@ func tick() -> void:
 	if m.size() > 1: _send(m)
 	var worn := JSON.stringify([_gear(), Game.look])
 	if worn != _worn: _worn = worn; _send({"t": "gear", "gear": _gear(), "look": _look()})
+	Company.tick()
+	var rows := Company.post()
+	if not rows.is_empty(): _send({"t": "w", "e": rows})
 
 ## What you have done since the last tick.
 func news() -> Dictionary:
@@ -349,6 +367,8 @@ func emote(a: String) -> void:
 ## What can be done about a friend.
 func do(f: Friend, what: String) -> void:
 	match what:
+		"Give": FriendsView.open_give(f)
+		"Feed": Company.feed(f, Company.food())
 		"Wave at":
 			Game.player.face(f.position)
 			emote("wave")

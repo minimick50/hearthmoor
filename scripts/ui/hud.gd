@@ -33,6 +33,7 @@ var beat: BeatBar
 var strip: FriendsView.Strip
 var line: ChatLine
 var speed: Speed
+var party: Party
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
@@ -89,6 +90,10 @@ func setup(m: Node3D) -> void:
 	speed.hud = self
 	root.add_child(speed)
 	root.move_child(speed, chat.get_index() + 1)
+	party = Party.new()
+	party.hud = self
+	root.add_child(party)
+	root.move_child(party, chat.get_index() + 1)
 	line = ChatLine.new()
 	line.hud = self
 	root.add_child(line)
@@ -136,7 +141,7 @@ func skill_icon(s: String) -> Texture2D: return load("res://assets/ui/heart.png"
 func typing() -> bool: return get_viewport().gui_get_focus_owner() is LineEdit
 
 func mouse_over_ui(m: Vector2) -> bool:
-	for c: Control in [side, card, compass, map_button, belt, strip, line, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
+	for c: Control in [side, card, compass, map_button, belt, strip, line, party, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
 	if ribbons.visible: for b: Control in ribbons.get_children(): if b.get_global_rect().has_point(m): return true
 	return windows.covers(m) or chat_over.covers(m) or beat.covers(m) or title != null
 

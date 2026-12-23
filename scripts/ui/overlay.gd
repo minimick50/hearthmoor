@@ -80,7 +80,7 @@ func _draw() -> void:
 		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else (2.1 if not e is Friend or not (e as Friend).aboard() else 3.1), 0)
 		if cam.is_position_behind(top) or e.position.distance_to(Game.player.position) > 25: continue
 		var p := cam.unproject_position(top)
-		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float((e as Npc).hp) / (e as Npc).max_hp, 0, 1))
+		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float(e.hp) / maxi(1, e.max_hp), 0, 1))
 		if e is Friend: _mid(self, p + Vector2(0, 4), (e as Friend).called, Color("#a8f0d8"), 17)
 		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else (16 if e is Friend else 0)), e.overhead)
 	if not Game.active_prayers.is_empty():
@@ -142,7 +142,7 @@ func _draw() -> void:
 	for d: Array in drops:
 		if d[2] < 0.0: continue
 		var a := clampf(2.2 - d[2], 0.0, 1.0)
-		var y: float = 124.0 + minf(1.0, d[2] / 0.25) * 6.0 + d[2] * 16.0
+		var y: float = (Game.hud.party.position.y + Game.hud.party.size.y + 16.0 if Game.hud.party.visible else 124.0) + minf(1.0, d[2] / 0.25) * 6.0 + d[2] * 16.0
 		draw_texture_rect(Game.hud.skill_icon(d[0]), Rect2(30, y - 16, 21, 21), false, Color(1, 1, 1, a))
 		say(self, Vector2(56, y), "+" + ("%.1f" % d[1]).trim_suffix(".0"), Color(Color("#ffe39a"), a), 18)
 	var top: Array = action_ui if not action_ui.is_empty() else action

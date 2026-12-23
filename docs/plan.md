@@ -83,3 +83,9 @@ With the lens drawn right back the browser was asked to draw about 1,200 things 
 5.2 made the world blurry by itself when it was slow, and older versions put the ink and the grass away. That is gone: the game asks once, and Picture in the settings goes back and forth. Edges are smoothed in the ink sheet and not by drawing everything twice as fine, which more than halves the cost of a picture on a computer without much of a graphics chip. Everything that stands still in a chunk is one mesh (`World._decor`, `WorldObject.join` and `loosen`). The browser's engine asks for less (`tools/engine/fewer_calls.patch`). Speed, next to Picture, shows how quickly the game runs and on what.
 
 Measuring: compare two versions while both are running, because the speed of the machine drifts, and make sure that neither of them is allowed to leave anything out.
+
+## 6.0: one world
+
+Friends used to see each other and nothing else. Now everybody in a room shares its creatures, trees, fires, weather and time of day (`scripts/core/company.gd`). Each creature is looked after by one person's game, the lowest number of those close by, and the others send in their blows. Damage to a person is worked out by their own game, with their own armour and vows. Everybody who had a hand in a kill runs it as their own. Creatures that a script makes, such as a boss's helpers, are lent to the others for as long as they last. Not shared yet: puzzles, doors and levers, races, and the rooms of the raid.
+
+The room service has to be the version of 6.0 for this (`service/`): it passes rows of numbers and names along without knowing what they mean, so it should not need to change again. A game that finds the old service falls back to seeing and talking.

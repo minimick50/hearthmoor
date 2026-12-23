@@ -19,6 +19,8 @@ var paths := Paths.new()
 var sea := Paths.new()
 var boat: Boat
 var objects: Array[WorldObject] = []
+## The ones that came with the map, by their number.
+var marked: Array[WorldObject] = []
 var npcs: Array[Npc] = []
 ## The other real people in the room, if there is one.
 var friends: Array[Friend] = []
@@ -79,8 +81,10 @@ func build() -> void:
 		var key := map.chunk_of(Vector2i(r.x + r.w / 2, r.z + r.h / 2))
 		if not _buildings.has(key): _buildings[key] = []
 		_buildings[key].append(i)
-	for d in map.objects: _add_object(d)
-	for n in map.npcs: _add_npc(n.id, Vector2i(n.x, n.z), n.wander)
+	# Everything that the map puts there has a number, which is the same for everybody who has this world.
+	for d in map.objects: var o := _add_object(d); o.mark = marked.size(); marked.append(o)
+	var count := 0
+	for n in map.npcs: var c := _add_npc(n.id, Vector2i(n.x, n.z), n.wander); c.mark = count; count += 1
 	player = Player.new()
 	Game.player = player
 	add_child(player)
@@ -673,6 +677,7 @@ func spawn_fire(t: Vector2i, ticks: int) -> void:
 	var o := _add_object({"id": "fire", "x": t.x, "z": t.y, "rot": 0})
 	o.life = ticks
 	watch(o)
+	Company.lit(t, ticks)
 
 func _add_npc(id: String, t: Vector2i, wander: int) -> Npc:
 	var n := Npc.new()

@@ -21,6 +21,8 @@ var _p := 1.0
 var _facing := 0.0
 var face_target: Entity
 var glide := false
+var dying := false
+var under_attack_by: Npc
 
 func spot(t: Vector2i) -> Vector2: return Vector2(t.x + size.x / 2.0, t.y + size.y / 2.0)
 func world_spot(t: Vector2i) -> Vector3:

@@ -41,10 +41,10 @@ static func now() -> String:
 	var l := land()
 	if l == "" or not Settings.read("weather"): return ""
 	if held != "": return held
-	return _at(l, Game.clock)
+	return _at(l, Game.clock + Company.clock_off)
 
 ## What it is going to be in the next few spells, for people who can tell.
-static func ahead(n: int) -> Array: return range(1, n + 1).map(func(i: int) -> String: return _at(land(), Game.clock + i * SPELL)) if land() != "" else []
+static func ahead(n: int) -> Array: return range(1, n + 1).map(func(i: int) -> String: return _at(land(), Game.clock + Company.clock_off + i * SPELL)) if land() != "" else []
 
 static func _at(l: String, clock: float) -> String:
 	if clock < 720.0: return "fair"

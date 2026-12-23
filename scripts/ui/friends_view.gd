@@ -21,7 +21,7 @@ const RED := Color("#7f0000")
 const INK := Color("#3a3020")
 
 static func _door(w: Panel, t: Together) -> void:
-	Ui.label(w, "Walk about with people you know. You see each other move, work and wave, and you can talk. Everybody keeps a game of their own: monsters, quests and belongings are not shared.", Vector2(28, 48), INK, 17, 464)
+	Ui.label(w, "Play with people you know. You fight the same monsters, and everybody who helps is rewarded. Heal each other, give each other things, and talk.", Vector2(28, 48), INK, 17, 464)
 	Ui.label(w, "Make a room, and tell your friends the code", Vector2(28, 126), RED, 19)
 	var make := Ui.patch(w, "Make a room", Rect2(28, 152, 200, 40), func() -> void: t.make(), "ember", 20)
 	Ui.label(w, "Or go to one that somebody has made", Vector2(28, 208), RED, 19)
@@ -75,6 +75,31 @@ static func _room(w: Panel, t: Together) -> void:
 	Ui.patch(w, "Say something", Rect2(28, 418, 170, 36), func() -> void: Game.hud.close_windows(); Game.hud.line.talk(), "heather", 18)
 	Ui.patch(w, "Leave the room", Rect2(322, 418, 164, 36), func() -> void: t.leave(), "ember", 18)
 
+## What is in your satchel, to give to somebody.
+static func open_give(f: Friend) -> void:
+	var win: Windows = Game.hud.windows
+	var things: Array = []
+	for i in Game.INV_SIZE: if Game.inv[i] != null and Company.can_give(Game.inv[i].id): things.append(i)
+	if things.is_empty(): Game.say("You have nothing with you that can be given away."); return
+	win.open("give", "Give to %s" % f.called, Vector2(436, 104 + ceili(things.size() / 7.0) * 58), "parchment")
+	Ui.label(win.win, "What would you like to give?", Vector2(28, 46), INK, 17)
+	for k in things.size():
+		var slot: int = things[k]
+		var b := Ui.button(win.win, "", Rect2(24 + (k % 7) * 56, 76 + k / 7 * 58, 52, 52), func() -> void: how_many(f, slot))
+		Ui.icon(b, DB.icon(Game.inv[slot].id), Vector2(6, 4), 40)
+		b.tooltip_text = DB.item_name(Game.inv[slot].id)
+		if int(Game.inv[slot].qty) > 1: Ui.label(b, Ui.qty_text(int(Game.inv[slot].qty)), Vector2(3, 32), Ui.CREAM, 14)
+
+static func how_many(f: Friend, slot: int) -> void:
+	if not is_instance_valid(f) or Game.inv[slot] == null: return
+	Game.hud.clear_selection()
+	var id: String = Game.inv[slot].id
+	var have := Game.count(id)
+	if have == 1: Game.hud.close_windows(); Company.give(f, slot, 1); return
+	var some: Array = ([1, 5, 10] if have <= 100 else [1, 10, 100]).filter(func(n: int) -> bool: return n < have)
+	Game.hud.choose("How many %s for %s?" % [DB.item_name(id).to_lower(), f.called], some.map(func(n: int) -> String: return str(n)) + ["All %d" % have, "None"], func(i: int) -> void:
+		if i <= some.size() and is_instance_valid(f): Company.give(f, slot, some[i] if i < some.size() else have))
+
 static func place_of(f: Friend) -> String:
 	var m: MapData = Game.world.map
 	var z := m.zone_at(f.tile)
@@ -91,6 +116,8 @@ class Strip extends Control:
 	var hud: Hud
 	var _bar: Control
 	func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE; size = Vector2(300, 34)
+	# Out of the way of a question and its answers.
+	func _process(_d: float) -> void: modulate.a = 0.0 if hud.talk_state != "" else 1.0
 	func refresh() -> void:
 		if _bar != null: _bar.queue_free(); _bar = null
 		var t := Together.one

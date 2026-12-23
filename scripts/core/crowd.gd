@@ -121,6 +121,8 @@ static func start() -> void:
 		Game.equip_changed.connect(_admire)
 	for sl: String in Game.equip: _admired[Game.equip[sl].id] = true
 	next_talk = Game.ticks + 12
+	# With real people about, the made-up ones stay at home.
+	if Company.together(): return
 	var who: Array = Game.folk.duplicate()
 	who.shuffle()
 	who.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return bool(a.friend) and not bool(b.friend))

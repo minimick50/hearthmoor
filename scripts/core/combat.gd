@@ -177,10 +177,14 @@ static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
 	else: Sfx.play("hit" if dmg > 0 else "block", 0.7)
 	n.play("block", 0.4)
 	if dmg > 0 and n.hp > 0 and randf() < 0.5: Sfx.shout(n, "hurt")
-	if n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
+	n.how = kind
+	# When somebody else's game looks after it, that is where it is decided what it does about this.
+	var theirs := Company.hit(n, dmg, kind)
+	if not theirs and n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
 	# Straw teaches less than whatever is trying to kill you.
 	give_xp(dmg if not n.def.get("spar", false) else dmg / 3, kind)
-	if n.hp <= 0: kill(p, n, kind)
+	if theirs: n.hp = maxi(1, n.hp)
+	elif n.hp <= 0: kill(p, n, kind)
 
 static func give_xp(dmg: int, kind: String) -> void:
 	if dmg <= 0: return
@@ -227,7 +231,8 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	Game.kills[n.id] = int(Game.kills.get(n.id, 0)) + 1
 	Game.event("kill")
 	Game.note("kill", n.id)
-	Packs.killed(n)
+	# What only exists in somebody else's story is not part of yours.
+	if not n.borrowed: Packs.killed(n)
 	if kind == "ranged": Game.event("shoot")
 	if kind == "magic": Game.event("cast")
 	for d: Array in roll_drops(n.def):
