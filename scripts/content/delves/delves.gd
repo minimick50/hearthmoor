@@ -128,6 +128,11 @@ func build_late(m: MapData) -> void:
 		var at: Vector2i = clear.call(m, d.at[0], d.at[1])
 		m.obj("dl_in_%d" % d.lv, at.x, at.y)
 		m.icons.append(["dungeon", at.x, at.y])
+		# Orla has been here with her chalk.
+		var wide := 2.05 if d.mouth[0] == "dl_sandmouth" else 1.15
+		var side := -wide
+		for dx: int in [-1, 1]: if not m.blocked[m.idx(at.x + dx, at.y)] and not m.used(at.x + dx, at.y, 0): side = dx * wide; break
+		for q: String in ["dl_post", "dl_no_%d" % d.lv]: m.put(q, at.x + 0.5 + side, at.y + 0.75 + (wide - 1.15) * 0.8, -6.0 * signf(side))
 	var o: Vector2i = clear.call(m, 60, 71)
 	m.npc("dl_orla", o.x, o.y, 1)
 
