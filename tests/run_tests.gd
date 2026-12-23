@@ -282,7 +282,13 @@ func gather(o: WorldObject, opt: String, item: String, skill: String, most := 60
 	near(o)
 	var x: float = Game.xp[skill]
 	p.interact(o, opt)
-	check(until(func() -> bool: Game.hp = maxi(Game.hp, Game.max_hp()); return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
+	var idle := [0]
+	check(until(func() -> bool:
+		Game.hp = maxi(Game.hp, Game.max_hp())
+		# Something may have picked a fight in the middle of it. Anybody would go back to what they were doing.
+		idle[0] = idle[0] + 1 if p.target == null and not p.activity.is_valid() and not p.dying else 0
+		if idle[0] > 6 and not Game.has(item): idle[0] = 0; near(o); p.interact(o, opt)
+		return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
 	check(Game.xp[skill] > x or Game.xp[skill] >= 200000000.0, "%s trains %s" % [opt, skill])
 
 func test_skills() -> void:

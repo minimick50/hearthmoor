@@ -161,7 +161,7 @@ func test(t: Node) -> void:
 	for f: String in FAMILIES:
 		var n: Npc = Game.world._add_npc("la_ogre" if f != "spread" else "cow", Vector2i(63, 70), 0)
 		var pal: Npc = Game.world._add_npc("cow", Vector2i(64, 70), 0)
-		for q: Npc in [n, pal]: q.temp = true; q.max_hp = 5000; q.hp = 5000; q.awake = true; q.def = q.def.duplicate(); q.def["def"] = 1
+		for q: Npc in [n, pal]: q.temp = true; q.max_hp = 5000; q.hp = 5000; q.awake = true; q.def = q.def.duplicate(); q.def["def"] = 1; q.def["max"] = 1
 		Game.player.teleport(Vector2i(63, 73))
 		Game.hp = 20
 		var hp := n.hp

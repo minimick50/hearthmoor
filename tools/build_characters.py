@@ -198,6 +198,7 @@ if __name__ == "__main__":
     all_ = dict(human=human, skeleton=lambda: human(True), cow=cow, sheep=sheep, sheep_shorn=lambda: sheep(True), rat=rat, wolf=wolf, drake=drake, chicken=chicken, goose=goose, maud=maud, spider=spider, crawler=crawler, golem=golem, shade=shade_ghost, bird=bird, heron=heron, butterfly=butterfly, critter=critter, lynx=lynx, hopper=hopper, newt=newt, crab=crab, rocks=rocks)
     import glob, importlib.util
     for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
+        if os.path.basename(f_).startswith("items_"): continue      # those write a table when they are read, with the names from before tools/words.py
         sp=importlib.util.spec_from_file_location("pack_"+os.path.basename(f_)[:-3],f_); m_=importlib.util.module_from_spec(sp); sp.loader.exec_module(m_)
         if hasattr(m_,"chars"): m_.chars(all_,globals())
     if len(sys.argv)>1: all_ = {k: all_[k] for k in sys.argv[1].split(",")}

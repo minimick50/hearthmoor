@@ -577,6 +577,7 @@ import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""
     for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
+        if os.path.basename(f).startswith("items_"): continue      # those write a table when they are read, with the names from before tools/words.py
         sp=importlib.util.spec_from_file_location("pack_"+os.path.basename(f)[:-3],f); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
         if hasattr(m,kind): yield getattr(m,kind)
 for f_ in packs("props"): f_(P,globals())
