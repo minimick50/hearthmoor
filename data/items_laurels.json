@@ -182,7 +182,7 @@
   "heal": 23
  },
  "raw_regal": {
-  "name": "Raw regal salmon",
+  "name": "Raw regal copperside",
   "examine": "It has a small crown. That is just how they grow.",
   "value": 800,
   "model": "fish",
@@ -190,7 +190,7 @@
   "col2": "#6b4a2b"
  },
  "regal": {
-  "name": "Regal salmon",
+  "name": "Regal copperside",
   "examine": "You ought to stand up to eat it.",
   "value": 980,
   "model": "fish",
@@ -239,7 +239,7 @@
   "stack": true
  },
  "grimy_evenbell": {
-  "name": "Grimy evenbell",
+  "name": "Muddy evenbell",
   "examine": "It rings, but muddily.",
   "value": 760,
   "model": "herb",

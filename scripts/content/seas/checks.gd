@@ -178,7 +178,7 @@ static func _lorn(k: Pack, t: Node) -> void:
 	for i in 8: var g := w._add_npc("ghoul", k.spot("The King's Road", 40, 19), 2); g.temp = true; k.Ash.road_down(g); w.remove_npc(g)
 	k.Ash.coffer(); t.check(Game.free_slots() < Game.INV_SIZE and k.flag("road") == 0, "and then pays")
 	for r: String in DB.spell("ash_tele").runes: Game.give(r, 5)
-	Actions.cast_self("ash_tele"); t.ticks(8); t.check(p.tile == Vector2i(61, 25), "Ashfields Teleport")
+	Actions.cast_self("ash_tele"); t.ticks(8); t.check(p.tile == Vector2i(61, 25), "Road to the Ashfields")
 	Actions.toggle_prayer("second_wind")
 	Game.hp = 3; t.ticks(1); var up := Game.hp; Game.hp = 3; t.ticks(1)
 	t.check(up > 15 and Game.hp < 10, "a second wind, once: %d and then %d" % [up, Game.hp])
@@ -273,12 +273,12 @@ static func _trade(k: Pack, t: Node) -> void:
 	Game.hud.auto_talk = func(o: Array) -> int: return 0
 	k.Isles.window("Ask-about")
 	for i in 30: await t.get_tree().process_frame
-	t.check(not Game.has("bess_boot"), "Pike wants a shark for it")
+	t.check(not Game.has("bess_boot"), "Pike wants a grinner for it")
 	Game.give("raw_shark")
 	k.Isles.window("Ask-about")
 	for i in 30: await t.get_tree().process_frame
 	Game.hud.auto_talk = Callable()
-	t.check(Game.has("bess_boot") and not Game.has("raw_shark"), "one shark, one boot")
+	t.check(Game.has("bess_boot") and not Game.has("raw_shark"), "one grinner, one boot")
 	# Both ways: first the fight, then the boot.
 	_arm("sunsteel")
 	Game.xp.attack = float(DB.xp_for(60)); Game.xp.strength = float(DB.xp_for(60)); Game.xp.defence = float(DB.xp_for(60)); Game.xp.hitpoints = float(DB.xp_for(60))

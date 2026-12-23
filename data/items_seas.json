@@ -163,7 +163,7 @@
   "col2": "#6b4a2b"
  },
  "smoked_salmon": {
-  "name": "Smoked salmon",
+  "name": "Smoked copperside",
   "examine": "Keeps for ever. You will not let it.",
   "value": 90,
   "model": "fish",
@@ -172,7 +172,7 @@
   "col2": "#6b4a2b"
  },
  "smoked_tuna": {
-  "name": "Smoked tuna",
+  "name": "Smoked barrelfish",
   "examine": "Keeps for ever. You will not let it.",
   "value": 170,
   "model": "fish",
@@ -490,7 +490,7 @@
   }
  },
  "smoked_swordfish": {
-  "name": "Smoked swordfish",
+  "name": "Smoked needlenose",
   "examine": "Keeps for ever. You will not let it.",
   "value": 340,
   "model": "swordfish",
@@ -499,7 +499,7 @@
   "heal": 17
  },
  "smoked_shark": {
-  "name": "Smoked shark",
+  "name": "Smoked grinner",
   "examine": "Keeps for ever. You will not let it.",
   "value": 1000,
   "model": "fish",

@@ -374,7 +374,7 @@ static func _after(k: Pack, t: Node) -> void:
 	Game.give("law_rune", 5); Game.give("earth_rune", 5); Game.give("fire_rune", 5)
 	Actions.cast_self("wells_tele")
 	t.ticks(8)
-	t.check(w.is_in("Lantern Wells"), "Wells Teleport")
+	t.check(w.is_in("Lantern Wells"), "Road to the Wells")
 	# The run down, and the ride back up.
 	_use(t, _obj("glass_stairs_in"), "Climb-down", 2)
 	for n in range(1, 9):

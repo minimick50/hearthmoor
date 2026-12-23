@@ -155,7 +155,7 @@ static func _gather(k: Pack, t: Node) -> void:
 		return false
 	t.until(got, 900)
 	t.ticks(6)
-	t.check(Game.has("raw_hare"), "a box trap catches a hare")
+	t.check(Game.has("raw_hare"), "a crate trap catches a hare")
 	for o in Hunter.active_traps(): Game.world.remove_object(o)
 	Game.auto_retaliate = true
 

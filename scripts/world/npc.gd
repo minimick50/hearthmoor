@@ -43,7 +43,7 @@ func setup(npc_id: String, t: Vector2i, wander_r: int) -> void:
 	hiding = def.has("disguise")
 	shift = Game.world.map.below(t) - t
 	realm = Game.world._realm(t)
-	pick_height = {"chicken": 0.7, "goose": 1.1, "rat": 0.6, "sheep": 1.0, "cow": 1.4, "spider": 0.9, "crawler": 0.7, "wolf": 1.0, "drake": 2.2, "bird": 0.7, "heron": 1.4, "butterfly": 1.4, "critter": 0.6, "lynx": 1.0, "hopper": 0.8, "newt": 0.4, "crab": 0.75}.get(def.model, 1.85) * float(def.get("scale", 1.0))
+	pick_height = {"chicken": 0.65, "goose": 1.1, "rat": 0.6, "sheep": 1.0, "cow": 1.4, "spider": 0.9, "crawler": 0.7, "wolf": 1.0, "drake": 2.0, "bird": 0.7, "heron": 1.4, "butterfly": 1.4, "critter": 0.6, "lynx": 1.0, "hopper": 0.8, "newt": 0.4, "crab": 0.75, "crab_castle": 1.05, "crab_cairn": 1.05, "castle": 0.8, "cairn": 0.9, "frog": 0.55, "slime": 0.5, "mole": 0.55, "boar": 1.0, "barrow_hog": 1.35, "bear": 1.65, "snow_bear": 1.3, "attic_spider": 0.9, "ridge_drake": 2.0, "mammoth": 2.7, "auditor": 2.4, "waxman": 2.4, "bat": 1.3, "monkey": 1.1}.get(def.model, 1.85) * float(def.get("scale", 1.0))
 	place(t)
 	_facing = randf() * TAU
 	if wander == 0: _facing = {"banker": PI / 2, "trader": PI / 2, "clerk": 0.0}.get(id, 0.0)

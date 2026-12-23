@@ -22,6 +22,13 @@ PLAIN = [
     *[word(a + " potions", b + " potions") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"))],
     word("arrowtips", "arrowheads"), word("dart tips", "dart points"), word("potion", "draught"), word("potions", "draughts"),
     word("prayer points", "candlelight"), word("quest points", "favours"), word("quest point", "favour"), word("combat level", "renown"), word("combat levels", "renown"),
+    # The river and the sea have their own fish. Trout, herring and pike stay: there are jokes about them.
+    *[word(a, b) for a, b in (("shrimps", "mudlings"), ("shrimp", "mudling"), ("anchovies", "slivers"), ("sardines", "buttonfish"), ("sardine", "buttonfish"), ("salmon", "copperside"), ("tuna", "barrelfish"), ("lobster pots", "bellclaw pots"), ("lobster pot", "bellclaw pot"), ("lobsters", "bellclaws"), ("lobster", "bellclaw"),
+        ("swordfish", "needlenose"), ("sharks", "grinners"), ("shark", "grinner"), ("harpoons", "fish spears"), ("harpoon", "fish spear"), ("small fishing nets", "hand nets"), ("small fishing net", "hand net"), ("fly fishing rod", "feather rod"), ("fishing rod", "worm rod"), ("fishing bait", "worms"),
+        ("bird snares", "twig snares"), ("bird snare", "twig snare"), ("box traps", "crate traps"), ("box trap", "crate trap"), ("big bones", "long bones"), ("cowhides", "shaggy hides"), ("cowhide", "shaggy hide"), ("pay dirt", "lucky dirt"), ("seed dibber", "dibber"), ("headless arrow", "pointless arrow"), ("headless arrows", "pointless arrows"),
+        ("grimy", "muddy"), ("holy symbol", "promise knot"), ("robe top", "robe"), ("robe bottom", "skirts"))],
+    (re.compile(r"\b(Mine|Dock|House|Ashfields|Bandit Hollow|Last Straw|Laurels|Lighthouse|Wells|Verge) Teleport\b"), lambda m: "Road to " + {"Mine": "the Mine", "Dock": "the Docks", "House": "My Own Door", "Ashfields": "the Ashfields", "Last Straw": "the Last Straw", "Laurels": "the Laurels", "Lighthouse": "the Lighthouse", "Wells": "the Wells", "Verge": "the Verge"}.get(m.group(1), m.group(1))),
+    (re.compile(r"\b([A-Z][a-z]+) Teleport\b"), lambda m: "Road to " + m.group(1)), (re.compile(r"\bTeleports you\b"), lambda m: "Takes you straight"),
     (re.compile(r"\bGOBLIN\b"), lambda m: "SNIB"), word("goblins", "snibs"), word("goblin", "snib"), word("goblins'", "snibs'"),
     word("inventory", "satchel"), (re.compile(r"\byour bag\b"), lambda m: "your satchel"), (re.compile(r"\bYour bag\b"), lambda m: "Your satchel"),
     word("special attack", "flourish"), word("special attacks", "flourishes"), word("collection log", "keepsake book"), word("skillcape", "mantle"), word("cape of mastery", "mantle"), word("auto retaliate", "fight back")]
@@ -47,7 +54,10 @@ def prose(t):
 NOW = {"Good against swords, bad for conversation.": "It was a pot first, and it can be again.", "It turns a blade and holds a dent.": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
     "Stand behind it.": "Painted in quarters, with a flame on the boss. Stand behind it.", "The point is the point.": "You can read by it. Do not nod off."}
 LEFT = {2: ", 2 sips", 1: ", 1 sip"}
+# Only ever the name of a thing.
+THING = [(re.compile(r"^Uncut "), "Rough "), (re.compile(r"^Mystic "), "Owlfeather "), (re.compile(r"^Staff of air$"), "Breeze staff"), (re.compile(r"^Staff of water$"), "Rill staff"), (re.compile(r"^Staff of earth$"), "Loam staff"), (re.compile(r"^Staff of fire$"), "Ember staff")]
 def name(t):
+    for r, n in THING: t = r.sub(n, t)
     m = re.match(r"^(.*?)\s*\((\d)\)$", t)
     dose = ""
     if m: t = m.group(1); dose = LEFT.get(int(m.group(2)), "")
@@ -62,6 +72,7 @@ def name(t):
     return prose(t) + dose
 STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
 def script(line):
+    if "create_from_string" in line: return line      # the test that looks for the old words has to know them
     # One word on its own is mostly an id. These are names.
     line = re.sub(r'("(?:name|title)": ")(Goblins?)(")', lambda m: m.group(1) + prose(m.group(2)) + m.group(3), line)
     # Comments are for whoever reads the code. Only what is in quotes changes, and only if it is words and not the name of something.
@@ -81,7 +92,7 @@ for f in sorted(glob.glob(R + "data/items*.json")):
     if json.dumps(d) != was:
         n += 1
         if not DRY: json.dump(d, open(f, "w"), indent=1)
-files = sorted(glob.glob(R + "scripts/**/*.gd", recursive=True)) + sorted(glob.glob(R + "tests/*_test*.gd")) + [R + "tests/run_tests.gd"]
+files = [R + "data/adventurers.json", R + "tools/make_adventurers.py"] + sorted(glob.glob(R + "scripts/**/*.gd", recursive=True)) + sorted(glob.glob(R + "tests/*_test*.gd")) + [R + "tests/run_tests.gd"]
 for f in dict.fromkeys(files):
     s = open(f).read(); out = "\n".join(script(l) if not l.lstrip().startswith("#") else l for l in s.split("\n"))
     if out != s:

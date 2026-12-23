@@ -42,7 +42,7 @@
   "heal": 9
  },
  "grimy_moonfern": {
-  "name": "Grimy moonfern",
+  "name": "Muddy moonfern",
   "examine": "It only opens at night. You have a torch.",
   "value": 150,
   "model": "herb",

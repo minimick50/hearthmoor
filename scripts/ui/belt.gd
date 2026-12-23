@@ -28,16 +28,11 @@ class Loop extends Control:
 		if w.size() == 2:
 			match w[0]:
 				"item": tex = DB.icon(w[1]); n = Game.count(w[1]); dim = n == 0 and not (Game.equip.values().any(func(e: Dictionary) -> bool: return e.id == w[1]))
-				"spell": tex = DB.icon(DB.spell(w[1]).get("icon", "")) if DB.spell(w[1]).get("icon", "") != "" else null; on = belt.hud.sel_spell == w[1] or Game.autocast == w[1]; dim = not Actions.can_cast(w[1], true)
+				"spell": tex = DB.icon("charm_" + w[1]); on = belt.hud.sel_spell == w[1] or Game.autocast == w[1]; dim = not Actions.can_cast(w[1], true)
 				"vow": tex = DB.icon(DB.prayer(w[1]).icon); on = Game.active_prayers.has(w[1]); dim = Game.lvl("prayer") < int(DB.prayer(w[1]).level)
 				"move": tex = DB.icon(Game.equip.weapon.id) if Game.equip.has("weapon") else null; on = Game.special_on; dim = Combat.special().is_empty()
 		draw_circle(c, 21.0, Color("#1c1328"), true, -1, true)
 		draw_circle(c, 19.5, Color("#c98f2c") if on else (Color("#6b5488") if over else Color("#4b3963")), true, -1, true)
-		if w.size() == 2 and w[0] == "spell" and tex == null:
-			var col := Color(DB.spell(w[1]).col)
-			draw_circle(c, 10.0, col.darkened(0.5), true, -1, true)
-			draw_circle(c, 8.0, col if not dim else col.darkened(0.5), true, -1, true)
-			draw_circle(c - Vector2(2, 3), 2.5, col.lightened(0.6), true, -1, true)
 		if tex: draw_texture_rect(tex, Rect2(c - Vector2(15, 15), Vector2(30, 30)), false, Color(1, 1, 1, 0.35 if dim else 1.0))
 		if w.size() == 2 and w[0] == "move": draw_arc(c, 20.5, -PI / 2.0, -PI / 2.0 + TAU * Game.special_energy / 100.0, 32, Ui.ORANGE, 2.5, true)
 		if n > 1: Overlay.say(self, Vector2(26, 42), Ui.qty_text(n), Ui.CREAM, 15)

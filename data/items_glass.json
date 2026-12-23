@@ -106,7 +106,7 @@
   "col2": "#6b4a2b"
  },
  "uncut_starstone": {
-  "name": "Uncut starstone",
+  "name": "Rough starstone",
   "examine": "It is warm on one side.",
   "value": 600,
   "model": "uncut",
@@ -524,7 +524,7 @@
   }
  },
  "stargazer_robe_top": {
-  "name": "Stargazer's robe top",
+  "name": "Stargazer's robe",
   "examine": "The stars on it are not in the right places. Yet.",
   "value": 72000,
   "model": "robetop",
@@ -545,7 +545,7 @@
   }
  },
  "stargazer_robe_bottom": {
-  "name": "Stargazer's robe bottom",
+  "name": "Stargazer's skirts",
   "examine": "The stars on it are not in the right places. Yet.",
   "value": 54000,
   "model": "robeskirt",

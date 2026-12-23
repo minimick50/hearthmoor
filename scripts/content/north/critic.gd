@@ -88,10 +88,10 @@ static func _lay() -> void:
 	paint()
 	Sfx.play("cook", 0.5)
 	Game.player.model.play("use", 0.8)
-	Game.say("A potato in its coat. A lobster in its armour. Somebody else's birthday cake. You light the candle. It looks quite good, for a rock.")
+	Game.say("A potato in its coat. A bellclaw in its armour. Somebody else's birthday cake. You light the candle. It looks quite good, for a rock.")
 
 static func _eat(t: Talk) -> void:
-	await t.note("Grumbold sits down. He eats the potatoes. He eats the lobsters, bones first.")
+	await t.note("Grumbold sits down. He eats the potatoes. He eats the bellclaws, bones first.")
 	await t.note("He looks at the cake for a long time. Then he blows out the candle, and eats that too.")
 	await t.npc("FOOD WAS GOOD.")
 	await t.me("How many stars?")

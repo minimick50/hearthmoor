@@ -828,7 +828,7 @@
  },
  "tr_satchel": {
   "name": "Herb satchel",
-  "examine": "Grimy herbs go into it as you pick them. It holds 28.",
+  "examine": "Muddy herbs go into it as you pick them. It holds 28.",
   "value": 0,
   "model": "bag",
   "col": "#4a6a3a",
@@ -837,7 +837,7 @@
  },
  "tr_barrow": {
   "name": "Ore barrow",
-  "examine": "Ore and pay dirt go into it as you dig. It holds 28, and it squeaks. Coal has its own sack.",
+  "examine": "Ore and lucky dirt go into it as you dig. It holds 28, and it squeaks. Coal has its own sack.",
   "value": 0,
   "model": "tr_basket",
   "col": "#6a6a72",
@@ -1183,7 +1183,7 @@
   "col2": "#e8b04a"
  },
  "paydirt": {
-  "name": "Pay dirt",
+  "name": "Lucky dirt",
   "examine": "Mud with prospects. Wash it in a trough.",
   "value": 30,
   "model": "ore",

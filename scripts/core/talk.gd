@@ -103,7 +103,7 @@ func run(id: String, opt: String) -> void:
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("chandlery"); return
 		"islander":
 			await npc("You made it through the Strait! Help yourself to coconuts. Just don't stand under them.")
-			await npc("Grey hoppers live in the long grass. Box traps work best. The smugglers on the far beach are less friendly.")
+			await npc("Grey hoppers live in the long grass. Crate traps work best. The smugglers on the far beach are less friendly.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("key"); return
 		"furrier":
 			await npc("Close the door, you're letting the cold in! Oh, there is no door. That explains a lot.")
@@ -195,7 +195,7 @@ func trapper() -> void:
 	while true:
 		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "Goodbye."]):
 			0:
-				await npc("Start with a bird snare. Lay it on open ground near the red finches, just south of here, then step back and wait.")
+				await npc("Start with a twig snare. Lay it on open ground near the red finches, just south of here, then step back and wait.")
 				await npc("If the trap has caught something, check it. If it has fallen, reset it. Leave it too long and it falls apart.")
 				if not Game.tasks.has("trap") and not Game.owns("bird_snare") and Hunter.active_traps().is_empty():
 					Game.give("bird_snare")
@@ -236,7 +236,7 @@ func guide() -> void:
 					Game.hud.windows.open_next()
 					return
 				await npc("Open the Quests tab and look at the starter tasks. There's one for every skill, and each pays 100 coins.")
-				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some shrimps and cook them!")
+				await npc("You already have an axe, a pickaxe, a net and a tinderbox. Chop a tree, light the logs, catch some mudlings and cook them!")
 			1:
 				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
@@ -332,7 +332,7 @@ func wizard() -> void:
 	if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("magic")
 
 func tanner() -> void:
-	await npc("Hides, is it? One coin for cowhide, fifteen for wolf pelt, sixty for drake hide.")
+	await npc("Hides, is it? One coin for shaggy hide, fifteen for wolf pelt, sixty for drake hide.")
 	match await ask(["Tan my hides.", "Can I see your wares?", "Goodbye."]):
 		0: Actions.tan_hides()
 		1: Game.hud.open_shop("crafts")

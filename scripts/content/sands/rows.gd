@@ -40,7 +40,7 @@ static func tables(pack: Pack) -> Dictionary:
 			"salt": {"name": "The White Acre", "at": _on(141, 103), "price": 0, "needs": {"quests": ["camel"]}},
 			"dig": {"name": "The dig", "at": _on(158, 64), "price": 0, "needs": {"quests": ["camel"]}},
 			"canyon": {"name": "The Dry Throat", "at": _on(72, 34), "price": 0, "needs": {"quests": ["camel"]}}}}},
-	"SPELLS": [{"id": "tamarisk_tele", "name": "Tamarisk Teleport", "level": 57, "runes": {"law_rune": 2, "fire_rune": 5, "earth_rune": 2}, "xp": 80.0, "type": "teleport", "to": _on(66, 63), "icon": "cut_turquoise", "col": "#e0a236", "desc": "Takes you to the palace square in Tamarisk. Finish The Latecomer first.", "quest": "latecomer"}],
+	"SPELLS": [{"id": "tamarisk_tele", "name": "Road to Tamarisk", "level": 57, "runes": {"law_rune": 2, "fire_rune": 5, "earth_rune": 2}, "xp": 80.0, "type": "teleport", "to": _on(66, 63), "col": "#e0a236", "desc": "Takes you to the palace square in Tamarisk. Finish The Latecomer first.", "quest": "latecomer"}],
 	"SLAYER_TASKS": [["giant_scarab", 1, 24, "supper"], ["dune_skink", 1, 30, "supper"], ["dust_jackal", 1, 36, "supper"], ["dune_scorpion", 1, 48, "supper"], ["dust_devil", 42, 55, "supper"], ["clay_servant", 1, 52, "sunset"], ["waiting_courtier", 1, 60, "sunset"], ["salt_lurker", 50, 64, "supper"], ["clay_captain", 58, 72, "sunset"], ["sand_maw", 70, 80, "camel"]],
 	"SHOPS": {
 		"sands_general": {"name": "The Everything But Water", "stock": [["harpoon", 5], ["fishing_rod", 5], ["fishing_bait", 200], ["spade", 5], ["net", 10], ["rope", 20], ["tinderbox", 5], ["knife", 5], ["chisel", 5], ["needle", 5], ["thread", 500], ["leather", 20], ["rake", 5], ["seed_dibber", 5]]},
@@ -216,4 +216,4 @@ static func _quests() -> Dictionary:
 				3: "He never lost his temper. He kept it. It is behind him, it is very large, and it has just stood up. Water would cool it down.",
 				4: "The King is ready to come home, but he will not break the rule, because he wrote it. The rule at the west gate has to be changed first. The last word has worn away. A chisel would do it.",
 				5: "The rule is changed and the sun is going down. I should tell the King that the gate is open."},
-			"rewards": {"xp": {"prayer": 8000, "defence": 8000, "strength": 5000}, "text": ["Sunbaked armour, from level 64 Handcraft", "Tamarisk Teleport", "The King's Temper can be disturbed again"]}}}
+			"rewards": {"xp": {"prayer": 8000, "defence": 8000, "strength": 5000}, "text": ["Sunbaked armour, from level 64 Handcraft", "Road to Tamarisk", "The King's Temper can be disturbed again"]}}}

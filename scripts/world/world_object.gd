@@ -149,7 +149,7 @@ func options() -> Array:
 func display_name() -> String:
 	if id == "patch":
 		var p: Dictionary = Game.patches.get(data.pid, {})
-		if p.get("seed", "") != "": return DB.item_name(DB.CROPS[p.seed].gives).replace("Grimy ", "").capitalize() + " patch"
+		if p.get("seed", "") != "": return DB.item_name(DB.CROPS[p.seed].gives).replace("Muddy ", "").capitalize() + " patch"
 		return ("Herb" if data.kind == "herb" else "Allotment") + " patch"
 	if id == "house_spot": return House.spot_name(self)
 	if id == "chart_spot" and data.chart in Game.boat.chart: return "Charted spot"

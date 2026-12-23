@@ -230,7 +230,7 @@ static func run(t: Node, k: Pack) -> void:
 	began = Game.ticks
 	Actions.mine(seam)
 	t.until(func() -> bool: return p.activity.is_null(), 900)
-	t.check(Charms.full("tr_barrow") == 28 and Game.count("paydirt") >= 23, "the barrow and the bag fill with pay dirt: %d and %d" % [Charms.full("tr_barrow"), Game.count("paydirt")])
+	t.check(Charms.full("tr_barrow") == 28 and Game.count("paydirt") >= 23, "the barrow and the bag fill with lucky dirt: %d and %d" % [Charms.full("tr_barrow"), Game.count("paydirt")])
 	var trough: WorldObject = objs("tr_trough")[0]
 	t.near(trough)
 	k.act(trough, "Wash")

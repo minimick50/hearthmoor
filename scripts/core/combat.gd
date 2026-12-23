@@ -56,7 +56,7 @@ static func special() -> Dictionary: return DB.SPECIALS.get(Game.weapon().get("s
 static func arm() -> void:
 	var sp := special()
 	if sp.is_empty(): Game.say("There is nothing special about this weapon."); return
-	if not Game.special_on and Game.special_energy < int(sp.cost): Game.say("You need %d%% special energy for %s. You have %d%%." % [sp.cost, sp.name, int(Game.special_energy)]); return
+	if not Game.special_on and Game.special_energy < int(sp.cost): Game.say("You need a flourish of %d%% for %s, and you have %d%%." % [sp.cost, sp.name, int(Game.special_energy)]); return
 	Game.special_on = not Game.special_on
 	Game.stats_changed.emit()
 

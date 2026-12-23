@@ -10,8 +10,8 @@ var SKILL_COL := {"attack": "#9b2d1f", "hitpoints": "#c23b2e", "mining": "#6f8a9
 	"defence": "#6a82c4", "herblore": "#2c7a2c", "fishing": "#5a82a8", "ranged": "#4f7a1e", "thieving": "#7a4a78", "cooking": "#6e2f7a", "prayer": "#c9c4a0",
 	"crafting": "#8a6540", "firemaking": "#d0741e", "magic": "#3f4fb8", "fletching": "#1f6a6a", "woodcutting": "#4a7a3a", "runecraft": "#b8aa5a", "slayer": "#4a4444", "farming": "#5a8a3a", "construction": "#a07a4a", "hunter": "#7a6a3a", "sailing": "#2f7fa8"}
 var SKILL_ICON := {"attack": "steel_sword", "hitpoints": "", "mining": "iron_pickaxe", "strength": "steel_battleaxe", "agility": "leather_boots", "smithing": "hammer",
-	"defence": "steel_shield", "herblore": "mossleaf", "fishing": "raw_trout", "ranged": "willow_shortbow", "thieving": "silk", "cooking": "bread", "prayer": "holy_symbol",
-	"crafting": "needle", "firemaking": "tinderbox", "magic": "apprentice_hat", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
+	"defence": "steel_shield", "herblore": "mossleaf", "fishing": "raw_trout", "ranged": "willow_shortbow", "thieving": "silk", "cooking": "bread", "prayer": "vow_mystic_lore",
+	"crafting": "needle", "firemaking": "tinderbox", "magic": "charm_air_blast", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
 const TIERS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"]
 ## Axes and pickaxes go one better than armour does.
 const TOOLS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "gloam"]
@@ -77,12 +77,12 @@ var SPELLS := [
 	{"id": "air_bolt", "name": "Gust", "level": 16, "runes": {"chaos_rune": 1, "air_rune": 2}, "xp": 13.5, "type": "combat", "max": 9, "col": "#e8eef5"},
 	{"id": "low_alch", "name": "Lesser Gilding", "level": 18, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 26.0, "type": "item", "col": "#d0a030", "desc": "Turns an item into coins."},
 	{"id": "water_bolt", "name": "Jet", "level": 22, "runes": {"chaos_rune": 1, "water_rune": 2, "air_rune": 2}, "xp": 16.5, "type": "combat", "max": 10, "col": "#3f78e8"},
-	{"id": "mine_tele", "name": "Mine Teleport", "level": 25, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 35.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Teleports you to the Ironback Mine."},
+	{"id": "mine_tele", "name": "Road to the Mine", "level": 25, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 35.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Takes you straight to the Ironback Mine."},
 	{"id": "earth_bolt", "name": "Cobble", "level": 28, "runes": {"chaos_rune": 1, "earth_rune": 3, "air_rune": 2}, "xp": 19.5, "type": "combat", "max": 11, "col": "#8f6a32"},
-	{"id": "dock_tele", "name": "Dock Teleport", "level": 31, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 41.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Teleports you to Saltwhistle Docks."},
+	{"id": "dock_tele", "name": "Road to the Docks", "level": 31, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 41.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Takes you straight to Saltwhistle Docks."},
 	{"id": "fire_bolt", "name": "Flare", "level": 34, "runes": {"chaos_rune": 1, "fire_rune": 4, "air_rune": 3}, "xp": 22.5, "type": "combat", "max": 13, "col": "#f0501e"},
 	{"id": "air_blast", "name": "Squall", "level": 40, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 25.5, "type": "combat", "max": 15, "col": "#e8eef5"},
-	{"id": "house_tele", "name": "House Teleport", "level": 40, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 30.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Teleports you to your own front garden."},
+	{"id": "house_tele", "name": "Road to My Own Door", "level": 40, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 30.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Takes you straight to your own front garden."},
 	{"id": "superheat", "name": "Forge Breath", "level": 38, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 46.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
 	{"id": "water_blast", "name": "Breaker", "level": 46, "runes": {"death_rune": 1, "water_rune": 3, "air_rune": 3}, "xp": 28.5, "type": "combat", "max": 17, "col": "#3f78e8"},
 	{"id": "earth_blast", "name": "Boulder", "level": 52, "runes": {"death_rune": 1, "earth_rune": 4, "air_rune": 3}, "xp": 31.5, "type": "combat", "max": 18, "col": "#8f6a32"},
@@ -91,24 +91,24 @@ var SPELLS := [
 
 ## drain = prayer points lost per minute. group: only one prayer per group can be on.
 var PRAYERS := [
-	{"id": "stone_skin", "name": "Vow of Bark", "level": 1, "drain": 5.0, "defence": 1.05, "group": ["def"], "icon": "iron_shield"},
-	{"id": "burst_might", "name": "Vow of the Ox", "level": 3, "drain": 5.0, "strength": 1.05, "group": ["str"], "icon": "iron_battleaxe"},
-	{"id": "clear_mind", "name": "Vow of the Needle", "level": 6, "drain": 5.0, "attack": 1.05, "group": ["atk"], "icon": "iron_sword"},
-	{"id": "keen_eye", "name": "Vow of the Sparrow", "level": 9, "drain": 5.0, "ranged": 1.05, "group": ["atk", "str"], "icon": "normal_shortbow"},
-	{"id": "mystic_will", "name": "Vow of the Ember", "level": 8, "drain": 5.0, "magic": 1.05, "group": ["atk", "str"], "icon": "staff_air"},
-	{"id": "rock_skin", "name": "Vow of Stone", "level": 12, "drain": 10.0, "defence": 1.10, "group": ["def"], "icon": "cobalt_shield"},
-	{"id": "greater_might", "name": "Vow of the Bear", "level": 15, "drain": 10.0, "strength": 1.10, "group": ["str"], "icon": "cobalt_battleaxe"},
-	{"id": "sharp_reflex", "name": "Vow of the Thorn", "level": 17, "drain": 10.0, "attack": 1.10, "group": ["atk"], "icon": "cobalt_sword"},
-	{"id": "rapid_heal", "name": "Mending Vow", "level": 19, "drain": 3.3, "heal": 2.0, "group": ["heal"], "icon": "ruby"},
-	{"id": "protect_item", "name": "Keeper's Vow", "level": 33, "drain": 3.3, "group": ["item"], "icon": "diamond"},
-	{"id": "hawk_eye", "name": "Vow of the Kestrel", "level": 24, "drain": 10.0, "ranged": 1.10, "group": ["atk", "str"], "icon": "willow_shortbow"},
-	{"id": "mystic_lore", "name": "Vow of the Lantern", "level": 29, "drain": 10.0, "magic": 1.10, "group": ["atk", "str"], "icon": "staff_water"},
-	{"id": "steel_skin", "name": "Vow of Iron", "level": 30, "drain": 20.0, "defence": 1.15, "group": ["def"], "icon": "sunsteel_shield"},
-	{"id": "titan_might", "name": "Vow of the Giant", "level": 35, "drain": 20.0, "strength": 1.15, "group": ["str"], "icon": "sunsteel_battleaxe"},
-	{"id": "perfect_reflex", "name": "Vow of the Adder", "level": 36, "drain": 20.0, "attack": 1.15, "group": ["atk"], "icon": "sunsteel_sword"},
-	{"id": "ward_magic", "name": "Ward against Magic", "level": 39, "drain": 20.0, "ward": "magic", "group": ["ward"], "icon": "apprentice_hat"},
-	{"id": "ward_ranged", "name": "Ward against Arrows", "level": 42, "drain": 20.0, "ward": "ranged", "group": ["ward"], "icon": "steel_arrow"},
-	{"id": "ward_melee", "name": "Ward against Blades", "level": 45, "drain": 20.0, "ward": "melee", "group": ["ward"], "icon": "steel_battleaxe"}]
+	{"id": "stone_skin", "name": "Vow of Bark", "level": 1, "drain": 5.0, "defence": 1.05, "group": ["def"], "icon": "vow_stone_skin"},
+	{"id": "burst_might", "name": "Vow of the Ox", "level": 3, "drain": 5.0, "strength": 1.05, "group": ["str"], "icon": "vow_burst_might"},
+	{"id": "clear_mind", "name": "Vow of the Needle", "level": 6, "drain": 5.0, "attack": 1.05, "group": ["atk"], "icon": "vow_clear_mind"},
+	{"id": "keen_eye", "name": "Vow of the Sparrow", "level": 9, "drain": 5.0, "ranged": 1.05, "group": ["atk", "str"], "icon": "vow_keen_eye"},
+	{"id": "mystic_will", "name": "Vow of the Ember", "level": 8, "drain": 5.0, "magic": 1.05, "group": ["atk", "str"], "icon": "vow_mystic_will"},
+	{"id": "rock_skin", "name": "Vow of Stone", "level": 12, "drain": 10.0, "defence": 1.10, "group": ["def"], "icon": "vow_rock_skin"},
+	{"id": "greater_might", "name": "Vow of the Bear", "level": 15, "drain": 10.0, "strength": 1.10, "group": ["str"], "icon": "vow_greater_might"},
+	{"id": "sharp_reflex", "name": "Vow of the Thorn", "level": 17, "drain": 10.0, "attack": 1.10, "group": ["atk"], "icon": "vow_sharp_reflex"},
+	{"id": "rapid_heal", "name": "Mending Vow", "level": 19, "drain": 3.3, "heal": 2.0, "group": ["heal"], "icon": "vow_rapid_heal"},
+	{"id": "protect_item", "name": "Keeper's Vow", "level": 33, "drain": 3.3, "group": ["item"], "icon": "vow_protect_item"},
+	{"id": "hawk_eye", "name": "Vow of the Kestrel", "level": 24, "drain": 10.0, "ranged": 1.10, "group": ["atk", "str"], "icon": "vow_hawk_eye"},
+	{"id": "mystic_lore", "name": "Vow of the Lantern", "level": 29, "drain": 10.0, "magic": 1.10, "group": ["atk", "str"], "icon": "vow_mystic_lore"},
+	{"id": "steel_skin", "name": "Vow of Iron", "level": 30, "drain": 20.0, "defence": 1.15, "group": ["def"], "icon": "vow_steel_skin"},
+	{"id": "titan_might", "name": "Vow of the Giant", "level": 35, "drain": 20.0, "strength": 1.15, "group": ["str"], "icon": "vow_titan_might"},
+	{"id": "perfect_reflex", "name": "Vow of the Adder", "level": 36, "drain": 20.0, "attack": 1.15, "group": ["atk"], "icon": "vow_perfect_reflex"},
+	{"id": "ward_magic", "name": "Ward against Magic", "level": 39, "drain": 20.0, "ward": "magic", "group": ["ward"], "icon": "vow_ward_magic"},
+	{"id": "ward_ranged", "name": "Ward against Arrows", "level": 42, "drain": 20.0, "ward": "ranged", "group": ["ward"], "icon": "vow_ward_ranged"},
+	{"id": "ward_melee", "name": "Ward against Blades", "level": 45, "drain": 20.0, "ward": "melee", "group": ["ward"], "icon": "vow_ward_melee"}]
 
 var POTIONS := {"attack": ["attack"], "strength": ["strength"], "defence": ["defence"], "ranging": ["ranged"], "magic": ["magic"], "hunting": ["hunter"], "seafaring": ["sailing"]}
 
@@ -250,7 +250,7 @@ var QUESTS := {
 var TASKS := [
 	["chop", "Chop down a tree", "Woodcraft"], ["light", "Light a fire", "Kindling"], ["fish", "Catch a fish", "Angling"], ["cook", "Cook some food", "Cookery"], ["mine", "Mine some ore", "Delving"], ["smelt", "Smelt a bronze bar", "Forging"],
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
-	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a grimy herb", "Brewing"],
+	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
 	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a Lore assignment", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
 	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Set a trap", "Trapping"], ["hunt", "Catch an animal", "Trapping"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
 

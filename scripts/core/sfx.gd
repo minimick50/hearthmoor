@@ -129,7 +129,7 @@ func unlock(id: String) -> void:
 	if unlocked.has(id) or not TRACKS.has(id): return
 	unlocked[id] = true
 	track_unlocked.emit(id)
-	if Game.world and Game.hud and Game.hud.main.playing: Game.say("You have unlocked a new piece of music: %s." % TRACKS[id][0], Color("#7f0000"))
+	if Game.world and Game.hud and Game.hud.main.playing: Game.say("A new tune for the collection: %s." % TRACKS[id][0], Color("#7f0000"))
 
 ## Starts a track from the music tab and keeps to it.
 func choose(id: String) -> void:

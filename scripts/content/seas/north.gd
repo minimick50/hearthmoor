@@ -167,7 +167,7 @@ static func smoke(o: WorldObject) -> void:
 	if not Quest.done("jarl"): Game.say("The racks are frozen to the wall, and there is nobody here to light them."); return
 	var list: Array[Dictionary] = []
 	for r in DB.recipes_for_station("smokehouse"): if Actions.can_make(r): list.append(r)
-	if list.is_empty(): Game.say("Bring raw salmon, tuna, swordfish, sturgeon or shark, and a pinch of salt for each."); return
+	if list.is_empty(): Game.say("Bring raw copperside, barrelfish, needlenose, sturgeon or grinner, and a pinch of salt for each."); return
 	Game.hud.open_make(list, o)
 
 # ---------------------------------------------------------------- the lava tubes

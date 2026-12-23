@@ -119,7 +119,7 @@
   }
  },
  "silkweave_top": {
-  "name": "Silkweave robe top",
+  "name": "Silkweave robe",
   "examine": "Somebody knitted this in the dark. It shows, but only in the dark.",
   "value": 2400,
   "model": "robetop",
@@ -141,7 +141,7 @@
   }
  },
  "silkweave_skirt": {
-  "name": "Silkweave robe bottom",
+  "name": "Silkweave skirts",
   "examine": "It never creases. It does not know how.",
   "value": 1800,
   "model": "robeskirt",

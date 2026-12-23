@@ -4,8 +4,8 @@ extends RefCounted
 
 ## How each trap works. lay: item set down anywhere. needs: items used at a marked site. models: ready, set or full, sprung.
 const TRAPS := {
-	"snare": {"name": "Bird snare", "lay": "bird_snare", "needs": {"bird_snare": 1}, "models": ["trap_snare", "trap_snare_full", "trap_snare_down"]},
-	"box": {"name": "Box trap", "lay": "box_trap", "needs": {"box_trap": 1}, "models": ["trap_box", "trap_box_full", "trap_box_down"]},
+	"snare": {"name": "Twig snare", "lay": "bird_snare", "needs": {"bird_snare": 1}, "models": ["trap_snare", "trap_snare_full", "trap_snare_down"]},
+	"box": {"name": "Crate trap", "lay": "box_trap", "needs": {"box_trap": 1}, "models": ["trap_box", "trap_box_full", "trap_box_down"]},
 	"log": {"name": "Deadfall", "tool": "knife", "needs": {"logs": 1}, "models": ["trap_log_set", "trap_log_full", "trap_log"]},
 	"net": {"name": "Net trap", "needs": {"rope": 1, "net": 1}, "models": ["trap_net_set", "trap_net_full", "trap_net"]}}
 ## Animals: trap kind, level, XP and what you get. Butterflies are caught by hand.
@@ -102,7 +102,7 @@ static func set_site(o: WorldObject) -> void:
 	if k == "log":
 		if not Game.has_tool("knife"): Game.say("You need a knife to carve the trigger."); return
 		if _logs() == "": Game.say("You need a log to build the deadfall."); return
-	elif not Game.has("rope") or not Game.has("net"): Game.say("You need a rope and a small fishing net to set this trap."); return
+	elif not Game.has("rope") or not Game.has("net"): Game.say("You need a rope and a hand net to set this trap."); return
 	p.face_target = o
 	p.start("craft", 3, func() -> bool:
 		if o.trap != "": return false

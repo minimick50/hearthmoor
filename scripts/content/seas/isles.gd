@@ -173,9 +173,9 @@ static func window(opt: String) -> void:
 		if Quest.done("pike"):
 			await t.other("fisher", "...You caught the Duke. You found my ring. Go on, then. I've got a better story now.")
 		else:
-			await t.other("fisher", "It fought like a shark. I'd want a shark for it. A raw one. Fair's fair.")
-			if not Game.has("raw_shark"): await t.note("You do not have a raw shark."); return
-			if await t.ask(["Here. One shark.", "I'll think about it."]) != 0 or not Game.remove_item("raw_shark"): return
+			await t.other("fisher", "It fought like a grinner. I'd want a grinner for it. A raw one. Fair's fair.")
+			if not Game.has("raw_shark"): await t.note("You do not have a raw grinner."); return
+			if await t.ask(["Here. One grinner.", "I'll think about it."]) != 0 or not Game.remove_item("raw_shark"): return
 		Game.give("bess_boot")
 		await t.item("bess_boot", "He takes it off the stand with both hands, and does not quite let go for a moment."))
 

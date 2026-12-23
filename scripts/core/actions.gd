@@ -271,7 +271,7 @@ static func tan_hides() -> void:
 		Game.say("Hesk tans %d hide%s for you." % [done, "" if done == 1 else "s"])
 		Game.event("tan")
 		Sfx.play("craft")
-	else: Game.say("You need a hide and some coins. Cowhide costs 1 coin, wolf pelt 15 and drake hide 60.")
+	else: Game.say("You need a hide and some coins. Shaggy hide costs 1 coin, wolf pelt 15 and drake hide 60.")
 
 static func fill_all() -> void:
 	var n := 0
@@ -349,7 +349,7 @@ static func farm(o: WorldObject, opt: String) -> void:
 		"Inspect":
 			var c: Dictionary = DB.CROPS[p.seed]
 			var secs := maxf(0.0, float(c.stage) * 3.0 - (Game.clock - float(p.at)))
-			Game.say("The %s will be ready in about %d seconds." % [DB.item_name(c.gives).to_lower().replace("grimy ", ""), int(secs)])
+			Game.say("The %s will be ready in about %d seconds." % [DB.item_name(c.gives).to_lower().replace("muddy ", ""), int(secs)])
 		"Harvest":
 			if o.data.kind != "herb" and not Game.has_tool("spade"): Game.say("You need a spade to dig up the crop."); return
 			var c: Dictionary = DB.CROPS[p.seed]
@@ -379,7 +379,7 @@ static func farm(o: WorldObject, opt: String) -> void:
 static func plant(o: WorldObject, seed_id: String) -> void:
 	var c: Dictionary = DB.CROPS[seed_id]
 	if not need("farming", c.level, "plant that"): return
-	if not Game.has_tool("seed_dibber"): Game.say("You need a seed dibber to plant seeds."); return
+	if not Game.has_tool("seed_dibber"): Game.say("You need a dibber to plant seeds."); return
 	if c.type != o.data.kind: Game.say("That won't grow in this kind of patch."); return
 	if Farming.state(Game.patches.get(o.data.pid, {})) != "empty": Game.say("This patch isn't ready for planting."); return
 	if not Game.remove_item(seed_id, c.n): Game.say("You need %d of those seeds." % c.n); return

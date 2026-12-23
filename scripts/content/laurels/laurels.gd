@@ -222,8 +222,8 @@ func _matron(t: Talk) -> void:
 			await t.npc("I heard. The whole island heard. She's been humming. Now, I've a dinner for nine, and one of them eats like a dragon.")
 			if await t.take([["cake", 3], ["shark", 3]]):
 				Quest.to("laurels", 5)
-				await t.npc("Three cakes and three sharks. That's her starter. Give me a moment, and then come and tell me when you're ready to sit down.")
-			else: await t.npc("Three cakes and three cooked sharks, please. The onions I've got.")
+				await t.npc("Three cakes and three grinners. That's her starter. Give me a moment, and then come and tell me when you're ready to sit down.")
+			else: await t.npc("Three cakes and three cooked grinners, please. The onions I've got.")
 		5:
 			if await t.ask(["I'm ready.", "I need to wash my hands."]) != 0: return
 			await t.note("The clubhouse is full. Sir Barnaby is at one end of the table, and Dame Hesper is at the other. Old Nock has brought a fish. Then the floor shakes, and the door opens, and has to be opened again, wider.")
@@ -233,7 +233,7 @@ func _matron(t: Talk) -> void:
 			await t.other("la_grizelda", "The sword tickled. The word was kind. The arrow itched for a month. I went to sleep, because it was a Tuesday and I was tired, and when I woke up there was a SONG.")
 			await t.other("la_hesper", "Two songs.")
 			await t.other("la_nock", "...I've still got my bow. If you ever wanted. For old times.")
-			await t.other("la_grizelda", "Pass the shark, dear.")
+			await t.other("la_grizelda", "Pass the grinner, dear.")
 			await t.note("Later there is singing. They change the words.")
 			await t.npc("Nine sat down, and nine got up again. That's never happened before. They've had a whip-round. It's leaves, mostly, but they mean it.")
 			Quest.finish("laurels")

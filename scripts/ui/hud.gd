@@ -4,7 +4,7 @@ extends CanvasLayer
 
 const TABS := [["inv", "The Satchel"], ["quests", "The Journal"], ["stats", "What You Know"], ["worn", "What You Wear"], ["combat", "How You Fight"], ["prayer", "Vows"], ["magic", "Spells"], ["settings", "Settings"]]
 ## The patch and the picture on each ribbon.
-const RIBBONS := {"inv": ["ember", "carpet_bag"], "quests": ["heather", "stolen_ledger"], "stats": ["moss", "knots_book"], "worn": ["heather", "steel_helm"], "combat": ["ember", "steel_sword"], "prayer": ["gorse", "holy_symbol"], "magic": ["heather", "staff_water"], "settings": ["night", ""]}
+const RIBBONS := {"inv": ["ember", "carpet_bag"], "quests": ["heather", "stolen_ledger"], "stats": ["moss", "knots_book"], "worn": ["heather", "steel_helm"], "combat": ["ember", "steel_sword"], "prayer": ["gorse", "vow_mystic_lore"], "magic": ["heather", "charm_fire_blast"], "settings": ["night", ""]}
 const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"],
 	# What is carried. The words are parts of a person: see People.dressed().
 	"carry": ["", "scarf", "scarf lamp", "scarf pack", "scarf pack lamp", "pack", "lamp", "widehat", "widehat scarf", "widehat pack lamp"], "wool": ["#a8482a", "#3f7a5a", "#c8902a", "#5a4a8a", "#8a3a4a", "#d8c8a0", "#3a5a7a"]}

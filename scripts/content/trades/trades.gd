@@ -357,7 +357,7 @@ func _bench(o: WorldObject) -> void:
 	Game.hud.open_make(l, o)
 
 func _wash(o: WorldObject) -> void:
-	if not Game.has("paydirt") and Charms.inside("tr_barrow").get("paydirt", 0) == 0: Game.say("You have no pay dirt to wash. The seam is over there."); return
+	if not Game.has("paydirt") and Charms.inside("tr_barrow").get("paydirt", 0) == 0: Game.say("You have no lucky dirt to wash. The seam is over there."); return
 	Game.player.face_target = o
 	Game.player.start("bend", 2, func() -> bool:
 		var d := Charms.inside("tr_barrow")

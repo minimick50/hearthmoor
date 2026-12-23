@@ -205,7 +205,7 @@ func refresh_combat() -> void:
 	if Game.weapon().get("magic_staff", false):
 		var ac := Ui.button(c, "Autocast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 164, 212, 30), func() -> void:
 			if Game.autocast != "": Game.autocast = ""; refresh_combat()
-			else: hud.show_tab("magic"); Game.say("%s a combat spell and choose Autocast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
+			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 	var kind := Combat.style()
 	Ui.label(c, "Hits up to %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 196), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
@@ -328,7 +328,10 @@ func _prayer() -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
 				hud.open_menu(b.get_global_mouse_position(), [hud.windows.entry("Keep" if not Game.active_prayers.has(p.id) else "Let go of", p.name, func() -> void: Actions.toggle_prayer(p.id)), hud.windows.entry("Hang on belt", p.name, func() -> void: hud.belt.add("vow:" + p.id))]))
 		tabs["prayer"].add_child(b)
-		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(8, 4), 34)]
+		var lit := Ui.icon(b, DB.icon("vow_flame"), Vector2(32, -7), 22)
+		lit.visible = false
+		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(5, 1), 40), lit]
+		b.move_child(lit, -1)
 	info = Ui.label(tabs["prayer"], "", Vector2(0, 286), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	refresh_prayer()
 
@@ -336,8 +339,9 @@ func refresh_prayer() -> void:
 	for p: Dictionary in DB.PRAYERS:
 		var on := Game.active_prayers.has(p.id)
 		var ok := Game.lvl("prayer") >= int(p.level)
-		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8c078") if on else Color("#4d4335")))
-		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.25, 0.25, 0.25)
+		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8a848") if on else Color("#4d4335")))
+		prayer_cells[p.id][2].visible = on
+		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.42, 0.38, 0.5, 0.7)
 	info.text = "Candlelight: %d of %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 
 # ---------------------------------------------------------------- magic
@@ -397,6 +401,9 @@ func spell_entries(s: Dictionary) -> Array:
 ## Which list the journal shows: "quests", "tasks" or "log".
 var journal := "quests"
 
+## What is finished, and what has been begun.
+const DONE := Color("#9fd0b4")
+const SOME := Color("#ffd98a")
 func refresh_quests() -> void:
 	var c: Control = tabs["quests"]
 	if not c.visible: return
@@ -440,7 +447,9 @@ func refresh_quests() -> void:
 				if groups[k].is_empty(): continue
 				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())
 				for q: String in groups[k]:
-					row.call(DB.QUESTS[q].name, [Color.YELLOW, Color("#ff5040"), Color("#b06a60"), Color.GREEN][k], func() -> void: hud.windows.open_quest(q))
+					row.call(DB.QUESTS[q].name, [Color("#ffd98a"), Color("#f6ecd6"), Color("#a497c4"), Color("#c4b49a")][k], func() -> void: hud.windows.open_quest(q))
+					(last[0] as Button).icon = DB.icon(["quest_now", "quest_ready", "quest_wait", "quest_done"][k])
+					(last[0] as Button).add_theme_constant_override("icon_max_width", 15)
 					(last[0] as Button).tooltip_text = ", ".join(["level", "length", "region"].filter(func(f: String) -> bool: return DB.QUESTS[q].has(f)).map(func(f: String) -> String: return DB.QUESTS[q][f]))
 		"tasks":
 			head.text = "Starter tasks: %d of %d" % [Game.tasks.size(), DB.TASKS.size()]
@@ -451,11 +460,11 @@ func refresh_quests() -> void:
 					var list: Array = DB.DIARIES[d].tiers[tier].tasks
 					var n: int = list.filter(func(t: Array) -> bool: return Goals.is_done(t[0])).size()
 					var waiting: bool = n == list.size() and not Goals.claimed(d, tier)
-					row.call("%s  %d/%d%s" % [Goals.TIER_NAMES[tier], n, list.size(), "  Claim!" if waiting else ""], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
+					row.call("%s  %d/%d%s" % [Goals.TIER_NAMES[tier], n, list.size(), "  Claim!" if waiting else ""], DONE if n == list.size() else (SOME if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
 			row.call("- Starter tasks -", Ui.ORANGE, Callable())
 			for t: Array in DB.TASKS:
 				var ok: bool = Game.tasks.has(t[0])
-				row.call("%s" % t[1], Color.GREEN if ok else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if ok else ". Reward: 100 coins."]))
+				row.call("%s" % t[1], DONE if ok else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if ok else ". Reward: 100 coins."]))
 		"log":
 			row.call("The monster book  %d" % Beasts.total(), Color("#ffb0a0"), func() -> void: hud.windows.open_beasts())
 			var all := 0
@@ -465,7 +474,7 @@ func refresh_quests() -> void:
 				var n: int = list.filter(func(i: String) -> bool: return Game.found.has(i)).size()
 				all += list.size()
 				have += n
-				row.call("%s  %d/%d" % [s, n, list.size()], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_log(s))
+				row.call("%s  %d/%d" % [s, n, list.size()], DONE if n == list.size() else (SOME if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_log(s))
 			head.text = "Found %d of %d" % [have, all]
 
 # ---------------------------------------------------------------- settings

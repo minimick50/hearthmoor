@@ -1887,7 +1887,7 @@
   "stack": true
  },
  "headless_arrow": {
-  "name": "Headless arrow",
+  "name": "Pointless arrow",
   "examine": "A wooden arrow shaft with flights attached.",
   "value": 2,
   "model": "headless",
@@ -1921,7 +1921,7 @@
   "stack": true
  },
  "raw_shrimp": {
-  "name": "Raw shrimps",
+  "name": "Raw mudlings",
   "examine": "It is still looking at you.",
   "value": 5,
   "model": "shrimp",
@@ -1929,7 +1929,7 @@
   "col2": "#6b4a2b"
  },
  "shrimp": {
-  "name": "Shrimps",
+  "name": "Mudlings",
   "examine": "Done just right, for once.",
   "value": 7,
   "model": "shrimp",
@@ -1938,7 +1938,7 @@
   "heal": 3
  },
  "raw_anchovies": {
-  "name": "Raw anchovies",
+  "name": "Raw slivers",
   "examine": "It is still looking at you.",
   "value": 12,
   "model": "fish",
@@ -1946,7 +1946,7 @@
   "col2": "#6b4a2b"
  },
  "anchovies": {
-  "name": "Anchovies",
+  "name": "Slivers",
   "examine": "Done just right, for once.",
   "value": 16,
   "model": "fish",
@@ -1955,7 +1955,7 @@
   "heal": 2
  },
  "raw_sardine": {
-  "name": "Raw sardine",
+  "name": "Raw buttonfish",
   "examine": "It is still looking at you.",
   "value": 10,
   "model": "fish",
@@ -1963,7 +1963,7 @@
   "col2": "#6b4a2b"
  },
  "sardine": {
-  "name": "Sardine",
+  "name": "Buttonfish",
   "examine": "Done just right, for once.",
   "value": 14,
   "model": "fish",
@@ -2006,7 +2006,7 @@
   "heal": 7
  },
  "raw_salmon": {
-  "name": "Raw salmon",
+  "name": "Raw copperside",
   "examine": "It is still looking at you.",
   "value": 50,
   "model": "fish",
@@ -2014,7 +2014,7 @@
   "col2": "#6b4a2b"
  },
  "salmon": {
-  "name": "Salmon",
+  "name": "Copperside",
   "examine": "Done just right, for once.",
   "value": 66,
   "model": "fish",
@@ -2023,7 +2023,7 @@
   "heal": 9
  },
  "raw_tuna": {
-  "name": "Raw tuna",
+  "name": "Raw barrelfish",
   "examine": "It is still looking at you.",
   "value": 100,
   "model": "fish",
@@ -2031,7 +2031,7 @@
   "col2": "#6b4a2b"
  },
  "tuna": {
-  "name": "Tuna",
+  "name": "Barrelfish",
   "examine": "Done just right, for once.",
   "value": 131,
   "model": "fish",
@@ -2040,7 +2040,7 @@
   "heal": 10
  },
  "raw_lobster": {
-  "name": "Raw lobster",
+  "name": "Raw bellclaw",
   "examine": "It is still looking at you.",
   "value": 150,
   "model": "lobster",
@@ -2048,7 +2048,7 @@
   "col2": "#6b4a2b"
  },
  "lobster": {
-  "name": "Lobster",
+  "name": "Bellclaw",
   "examine": "Done just right, for once.",
   "value": 196,
   "model": "lobster",
@@ -2057,7 +2057,7 @@
   "heal": 12
  },
  "raw_swordfish": {
-  "name": "Raw swordfish",
+  "name": "Raw needlenose",
   "examine": "It is still looking at you.",
   "value": 220,
   "model": "swordfish",
@@ -2065,7 +2065,7 @@
   "col2": "#6b4a2b"
  },
  "swordfish": {
-  "name": "Swordfish",
+  "name": "Needlenose",
   "examine": "Done just right, for once.",
   "value": 287,
   "model": "swordfish",
@@ -2074,7 +2074,7 @@
   "heal": 14
  },
  "raw_shark": {
-  "name": "Raw shark",
+  "name": "Raw grinner",
   "examine": "It is still looking at you.",
   "value": 700,
   "model": "fish",
@@ -2082,7 +2082,7 @@
   "col2": "#6b4a2b"
  },
  "shark": {
-  "name": "Shark",
+  "name": "Grinner",
   "examine": "Done just right, for once.",
   "value": 911,
   "model": "fish",
@@ -2555,7 +2555,7 @@
   }
  },
  "cowhide": {
-  "name": "Cowhide",
+  "name": "Shaggy hide",
   "examine": "I should take this to the tannery.",
   "value": 6,
   "model": "hide",
@@ -2644,7 +2644,7 @@
   "col2": "#6b4a2b"
  },
  "net": {
-  "name": "Small fishing net",
+  "name": "Hand net",
   "examine": "Useful for catching small fish.",
   "value": 5,
   "model": "net",
@@ -2652,31 +2652,31 @@
   "col2": "#6b4a2b"
  },
  "fishing_rod": {
-  "name": "Fishing rod",
-  "examine": "Useful for catching sardine or herring.",
+  "name": "Worm rod",
+  "examine": "Useful for catching buttonfish or herring.",
   "value": 5,
   "model": "fishing_rod",
   "col": "#8a5f35",
   "col2": "#6b4a2b"
  },
  "fly_rod": {
-  "name": "Fly fishing rod",
-  "examine": "Useful for catching salmon or trout.",
+  "name": "Feather rod",
+  "examine": "Useful for catching copperside or trout.",
   "value": 5,
   "model": "fly_rod",
   "col": "#5f7a3c",
   "col2": "#6b4a2b"
  },
  "lobster_pot": {
-  "name": "Lobster pot",
-  "examine": "Useful for catching lobsters.",
+  "name": "Bellclaw pot",
+  "examine": "Useful for catching bellclaws.",
   "value": 20,
   "model": "lobster_pot",
   "col": "#9c7b4a",
   "col2": "#6b4a2b"
  },
  "harpoon": {
-  "name": "Harpoon",
+  "name": "Fish spear",
   "examine": "Useful for catching really big fish.",
   "value": 25,
   "model": "harpoon",
@@ -2700,7 +2700,7 @@
   "col2": "#6b4a2b"
  },
  "seed_dibber": {
-  "name": "Seed dibber",
+  "name": "Dibber",
   "examine": "Use this to plant seeds with.",
   "value": 6,
   "model": "seed_dibber",
@@ -2716,8 +2716,8 @@
   "col2": "#6b4a2b"
  },
  "fishing_bait": {
-  "name": "Fishing bait",
-  "examine": "For use with a fishing rod.",
+  "name": "Worms",
+  "examine": "For use with a worm rod.",
   "value": 3,
   "model": "seeds",
   "col": "#a86a5a",
@@ -2741,7 +2741,7 @@
   "col2": "#6b4a2b"
  },
  "uncut_sapphire": {
-  "name": "Uncut sapphire",
+  "name": "Rough sapphire",
   "examine": "An uncut gem.",
   "value": 125,
   "model": "uncut",
@@ -2773,7 +2773,7 @@
   }
  },
  "uncut_emerald": {
-  "name": "Uncut emerald",
+  "name": "Rough emerald",
   "examine": "An uncut gem.",
   "value": 250,
   "model": "uncut",
@@ -2806,7 +2806,7 @@
   }
  },
  "uncut_ruby": {
-  "name": "Uncut ruby",
+  "name": "Rough ruby",
   "examine": "An uncut gem.",
   "value": 500,
   "model": "uncut",
@@ -2838,7 +2838,7 @@
   }
  },
  "uncut_diamond": {
-  "name": "Uncut diamond",
+  "name": "Rough diamond",
   "examine": "An uncut gem.",
   "value": 1000,
   "model": "uncut",
@@ -2901,7 +2901,7 @@
   }
  },
  "holy_symbol": {
-  "name": "Holy symbol",
+  "name": "Promise knot",
   "examine": "A blessed silver symbol.",
   "value": 300,
   "model": "amulet",
@@ -3017,7 +3017,7 @@
   "magic_staff": true
  },
  "staff_air": {
-  "name": "Staff of air",
+  "name": "Breeze staff",
   "examine": "Supplies endless breeze motes.",
   "value": 1500,
   "model": "staff",
@@ -3039,7 +3039,7 @@
   "infinite": "air_rune"
  },
  "staff_water": {
-  "name": "Staff of water",
+  "name": "Rill staff",
   "examine": "Supplies endless rill motes.",
   "value": 1500,
   "model": "staff",
@@ -3061,7 +3061,7 @@
   "infinite": "water_rune"
  },
  "staff_earth": {
-  "name": "Staff of earth",
+  "name": "Loam staff",
   "examine": "Supplies endless loam motes.",
   "value": 1500,
   "model": "staff",
@@ -3083,7 +3083,7 @@
   "infinite": "earth_rune"
  },
  "staff_fire": {
-  "name": "Staff of fire",
+  "name": "Ember staff",
   "examine": "Supplies endless ember motes.",
   "value": 1500,
   "model": "staff",
@@ -3123,7 +3123,7 @@
   }
  },
  "apprentice_robe_top": {
-  "name": "Apprentice robe top",
+  "name": "Apprentice robe",
   "examine": "The sleeves are full of static.",
   "value": 60,
   "model": "robetop",
@@ -3141,7 +3141,7 @@
   }
  },
  "apprentice_robe_bottom": {
-  "name": "Apprentice robe bottom",
+  "name": "Apprentice skirts",
   "examine": "The sleeves are full of static.",
   "value": 45,
   "model": "robeskirt",
@@ -3159,7 +3159,7 @@
   }
  },
  "mystic_hat": {
-  "name": "Mystic hat",
+  "name": "Owlfeather hat",
   "examine": "You can read by it. Do not nod off.",
   "value": 3000,
   "model": "wizhat",
@@ -3178,7 +3178,7 @@
   }
  },
  "mystic_robe_top": {
-  "name": "Mystic robe top",
+  "name": "Owlfeather robe",
   "examine": "The sleeves are full of static.",
   "value": 12000,
   "model": "robetop",
@@ -3197,7 +3197,7 @@
   }
  },
  "mystic_robe_bottom": {
-  "name": "Mystic robe bottom",
+  "name": "Owlfeather skirts",
   "examine": "The sleeves are full of static.",
   "value": 9000,
   "model": "robeskirt",
@@ -3224,7 +3224,7 @@
   "col2": "#6b4a2b"
  },
  "big_bones": {
-  "name": "Big bones",
+  "name": "Long bones",
   "examine": "Whoever owned these was no dancer.",
   "value": 60,
   "model": "bigbone",
@@ -3240,7 +3240,7 @@
   "col2": "#6b4a2b"
  },
  "grimy_mossleaf": {
-  "name": "Grimy mossleaf",
+  "name": "Muddy mossleaf",
   "examine": "Mostly mud, so far.",
   "value": 10,
   "model": "herb",
@@ -3265,7 +3265,7 @@
   "stack": true
  },
  "grimy_bitterwort": {
-  "name": "Grimy bitterwort",
+  "name": "Muddy bitterwort",
   "examine": "Mostly mud, so far.",
   "value": 14,
   "model": "herb",
@@ -3290,7 +3290,7 @@
   "stack": true
  },
  "grimy_silverthyme": {
-  "name": "Grimy silverthyme",
+  "name": "Muddy silverthyme",
   "examine": "Mostly mud, so far.",
   "value": 30,
   "model": "herb",
@@ -3315,7 +3315,7 @@
   "stack": true
  },
  "grimy_emberroot": {
-  "name": "Grimy emberroot",
+  "name": "Muddy emberroot",
   "examine": "Mostly mud, so far.",
   "value": 50,
   "model": "herb",
@@ -3340,7 +3340,7 @@
   "stack": true
  },
  "grimy_dreamcap": {
-  "name": "Grimy dreamcap",
+  "name": "Muddy dreamcap",
   "examine": "Mostly mud, so far.",
   "value": 90,
   "model": "herb",
@@ -3365,7 +3365,7 @@
   "stack": true
  },
  "grimy_frostbloom": {
-  "name": "Grimy frostbloom",
+  "name": "Muddy frostbloom",
   "examine": "Mostly mud, so far.",
   "value": 160,
   "model": "herb",
@@ -4006,7 +4006,7 @@
   "col2": "#6b4a2b"
  },
  "bird_snare": {
-  "name": "Bird snare",
+  "name": "Twig snare",
   "examine": "Lay this on the ground to catch birds.",
   "value": 8,
   "model": "snare",
@@ -4014,7 +4014,7 @@
   "col2": "#6b4a2b"
  },
  "box_trap": {
-  "name": "Box trap",
+  "name": "Crate trap",
   "examine": "Lay this on the ground to catch small animals.",
   "value": 40,
   "model": "boxtrap",

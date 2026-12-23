@@ -16,7 +16,7 @@
   "col2": "#6b4a2b"
  },
  "turquoise": {
-  "name": "Uncut turquoise",
+  "name": "Rough turquoise",
   "examine": "A bit of sky that came down for a look.",
   "value": 260,
   "model": "uncut",
@@ -533,7 +533,7 @@
   }
  },
  "duskweave_top": {
-  "name": "Duskweave robe top",
+  "name": "Duskweave robe",
   "examine": "The colour of the hour when the gate shuts.",
   "value": 24000,
   "model": "robetop",
@@ -554,7 +554,7 @@
   }
  },
  "duskweave_bottom": {
-  "name": "Duskweave robe bottom",
+  "name": "Duskweave skirts",
   "examine": "The colour of the hour when the gate shuts.",
   "value": 18000,
   "model": "robeskirt",

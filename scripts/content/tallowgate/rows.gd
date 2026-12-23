@@ -74,7 +74,7 @@ static func tables(pack: Pack) -> Dictionary:
 			"hearthmoor": {"name": "Hearthmoor", "at": [66, 104], "price": 25, "needs": {"quests": ["low_road"]}},
 			"tallowgate": {"name": "Tallowgate", "at": [72, 165], "price": 25, "needs": {"quests": ["low_road"]}}}}},
 		"STALLS": {"stall_fruit": {"level": 12, "xp": 19.0, "loot": [["strawberry", 1, 1], ["cabbage", 1, 1], ["onion", 1, 1]], "respawn": 5}},
-		"SPELLS": [{"id": "tallow_tele", "name": "Tallowgate Teleport", "level": 34, "runes": {"law_rune": 1, "air_rune": 3, "fire_rune": 1}, "xp": 45.0, "type": "teleport", "to": [84, 183], "icon": "candle", "col": "#ffc060", "desc": "Takes you to the square in Tallowgate. Finish A Stick with Notches first.", "quest": "notches"}],
+		"SPELLS": [{"id": "tallow_tele", "name": "Road to Tallowgate", "level": 34, "runes": {"law_rune": 1, "air_rune": 3, "fire_rune": 1}, "xp": 45.0, "type": "teleport", "to": [84, 183], "col": "#ffc060", "desc": "Takes you to the square in Tallowgate. Finish A Stick with Notches first.", "quest": "notches"}],
 		"SITES": {"tg_canal": {"act": "fish", "what": "Net", "at": [109, 232], "r": 4, "low": 1, "high": 45, "cap": 2, "bank": "tallow", "quest": "low_road"}, "tg_oaks": {"act": "chop", "what": "oak", "at": [116, 244], "r": 12, "low": 15, "high": 60, "cap": 3, "bank": "tallow", "quest": "low_road"}, "tg_clay": {"act": "mine", "what": "iron", "at": [46, 187], "r": 6, "low": 15, "high": 70, "cap": 3, "bank": "tallow", "quest": "low_road"},
 			"tg_range": {"act": "cook", "what": "range", "at": [61, 218], "r": 5, "low": 1, "high": 99, "cap": 2, "bank": "tallow", "quest": "low_road"},
 			"bank_tallow": {"act": "bank", "at": [61, 179], "r": 3}, "tg_square": {"act": "rest", "say": "square", "at": [84, 193], "r": 5, "cap": 6, "w": 4.0}, "tg_market": {"act": "rest", "say": "market", "at": [90, 185], "r": 3, "cap": 4, "w": 3.0}},
@@ -106,6 +106,6 @@ static func tables(pack: Pack) -> Dictionary:
 				"rewards": {"xp": {"cooking": 4000}, "text": ["Shifts at Crumb's, for Cookery XP", "Oven mitts, one pair at a time"]}},
 			"notches": {"giver": "thackle", "name": "A Stick with Notches", "points": 2, "region": "Tallowgate", "level": "Medium", "length": "Short", "start": "Talk to Ambrose Thackle in the museum in Tallowgate.", "needs": {"quests": ["ledger", "low_road"]}, "icon": "notched_stick",
 				"stages": {1: "Somebody left half a tally stick on the museum step. The width of each notch is a number. I should read it.", 2: "Three notches as wide as a palm (100 each), two as wide as a thumb (20), one finger (5) and four barleycorns (1). The drawers at the back of the museum are in order of number.", 3: "The drawer holds the other half. The name on it is Osmund. A Mr. Quill is waiting in the museum, and he is very sorry to bother me.", 4: "That is done, one way or another. Provost Crisp likes people who can read small print. She is in the Moot."},
-				"rewards": {"xp": {"crafting": 1500, "magic": 1500}, "text": ["Tallowgate Teleport", "The odd-jobs board"]}}}}
+				"rewards": {"xp": {"crafting": 1500, "magic": 1500}, "text": ["Road to Tallowgate", "The odd-jobs board"]}}}}
 	preload("heist.gd").tables(all)
 	return all

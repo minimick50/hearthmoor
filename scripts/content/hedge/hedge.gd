@@ -2,10 +2,10 @@ extends Pack
 ## Hedge magic: the other book. Twelve spells that do something besides hurt, and the old woman in the hedge who will teach them.
 const TIERS := [[50, 0], [66, 1], [82, 2]]
 const FAMILIES := {
-	"burn": {"names": ["Nettle", "Nettlebed", "Stinging Acre"], "max": [12, 17, 23], "col": "#b8c83a", "icon": "hd_nettle", "runes": {"fire_rune": 3}, "text": "Goes on stinging, for nearly half as much again."},
-	"chill": {"names": ["Hoarfrost", "Hard Frost", "Long Winter"], "max": [12, 18, 25], "col": "#a8e0f4", "icon": "hd_frost", "runes": {"water_rune": 3}, "text": "Makes its next blow slower."},
-	"spread": {"names": ["Thistledown", "Bramble", "Hedgerow"], "max": [11, 17, 24], "col": "#d8b8e8", "icon": "hd_down", "runes": {"air_rune": 3}, "text": "Catches up to five of the same kind standing next to it."},
-	"drain": {"names": ["Dodder", "Mistletoe", "Old Ivy"], "max": [11, 17, 23], "col": "#5aa86a", "icon": "hd_ivy", "runes": {"earth_rune": 3}, "text": "A quarter of the damage comes back to you as Health."}}
+	"burn": {"names": ["Nettle", "Nettlebed", "Stinging Acre"], "max": [12, 17, 23], "col": "#b8c83a", "runes": {"fire_rune": 3}, "text": "Goes on stinging, for nearly half as much again."},
+	"chill": {"names": ["Hoarfrost", "Hard Frost", "Long Winter"], "max": [12, 18, 25], "col": "#a8e0f4", "runes": {"water_rune": 3}, "text": "Makes its next blow slower."},
+	"spread": {"names": ["Thistledown", "Bramble", "Hedgerow"], "max": [11, 17, 24], "col": "#d8b8e8", "runes": {"air_rune": 3}, "text": "Catches up to five of the same kind standing next to it."},
+	"drain": {"names": ["Dodder", "Mistletoe", "Old Ivy"], "max": [11, 17, 23], "col": "#5aa86a", "runes": {"earth_rune": 3}, "text": "A quarter of the damage comes back to you as Health."}}
 ## What grows where, what it takes to gather, and what is said about it: item, place on the map, what is needed, and the words.
 const PLANTS := {
 	"hd_nettle_bed": {"item": "hd_nettle", "place": "Millbrook Farm", "name": "Nettle bed", "model": "patch_weeds", "opt": "Pick", "ex": "They have been here longer than the farm has."},
@@ -23,7 +23,7 @@ func tables() -> Dictionary:
 			var d: Dictionary = FAMILIES[f]
 			var runes := {["chaos_rune", "death_rune", "death_rune"][k]: [1, 1, 2][k], "nature_rune": k + 1}
 			for r: String in d.runes: runes[r] = int(d.runes[r]) + k * 2
-			spells.append({"id": "hedge_%s_%d" % [f, k], "name": d.names[k], "level": TIERS[k][0] + FAMILIES.keys().find(f) * 2, "runes": runes, "xp": [30.0, 40.0, 50.0][k], "type": "combat", "max": d.max[k], "col": d.col, "icon": d.icon, "hedge": f, "text": d.text, "quest": "hedge"})
+			spells.append({"id": "hedge_%s_%d" % [f, k], "name": d.names[k], "level": TIERS[k][0] + FAMILIES.keys().find(f) * 2, "runes": runes, "xp": [30.0, 40.0, 50.0][k], "type": "combat", "max": d.max[k], "col": d.col, "hedge": f, "text": d.text, "quest": "hedge"})
 	var things := {}
 	for o: String in PLANTS: things[o] = {"name": PLANTS[o].name, "model": PLANTS[o].model, "opt": [PLANTS[o].opt, "Look-at"], "ex": PLANTS[o].ex, "h": 1.4}
 	return {

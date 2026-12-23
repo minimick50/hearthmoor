@@ -368,7 +368,7 @@ static func _demand(k: Pack, t: Node) -> void:
 				for n: Variant in Siege._w.live: if is_instance_valid(n) and not n.dead: p.interact(n, "Attack"); break
 			return int(Game.flags.get("gate", 0)) > g or p.dying, 1200)
 		t.check(int(Game.flags.get("gate", 0)) > g and not p.dying, "%s holds, after %d seconds" % [d.name, int((Game.ticks - from) * 0.6)])
-	print("    the night in Hearthmoor, combat %d: %d sharks" % [Game.combat_level(), ate[0]])
+	print("    the night in Hearthmoor, combat %d: %d grinners" % [Game.combat_level(), ate[0]])
 	t.check(Quest.at("demand", 3) and World.CLIMATES.mild[0] != "#0f1430", "morning comes")
 	t.check(not w.npcs.any(func(n: Npc) -> bool: return n.id == "town_bailiff"), "and the bailiffs are gone")
 	# Falling down only costs the wave.
@@ -470,7 +470,7 @@ static func _settle(k: Pack, t: Node) -> void:
 		var r := _bout(t, true, 17, true)
 		wins += 1 if r[0] else 0
 		left += r[1]
-		print("    the Tallyman, combat %d, careful: %s in %d seconds, %d of 17 sharks left" % [Game.combat_level(), "won" if r[0] else "lost", int(r[2] * 0.6), r[1]])
+		print("    the Tallyman, combat %d, careful: %s in %d seconds, %d of 17 grinners left" % [Game.combat_level(), "won" if r[0] else "lost", int(r[2] * 0.6), r[1]])
 		t.check(Game.equip.has("weapon"), "losing for the first time costs nothing")
 	t.check(wins >= 2, "a careful player at combat %d can win (%d of 6)" % [Game.combat_level(), wins])
 	var lost := 0
@@ -531,7 +531,7 @@ static func _dinner(k: Pack, t: Node) -> void:
 			return false, 2600)
 		Game.hud.auto_choose = -1
 		Game.active_prayers.clear()
-		print("    the Long Table, combat %d: %s, %d seconds, %d of 22 sharks left" % [Game.combat_level(), "all seven" if not p.dying else "fell at course %d" % last[0], int((Game.ticks - from) * 0.6), Game.count("shark")])
+		print("    the Long Table, combat %d: %s, %d seconds, %d of 22 grinners left" % [Game.combat_level(), "all seven" if not p.dying else "fell at course %d" % last[0], int((Game.ticks - from) * 0.6), Game.count("shark")])
 		if p.dying: t.ticks(8)
 	t.check(int(Game.flags.get("table_wins", 0)) == 1 and Game.owns("forfeit_crate") and Game.owns("place_card") and _obj("your_chair").visible, "seven courses, and a chair with your name on it")
 	# Every guest has manners of their own, and falling down only ends the dinner.

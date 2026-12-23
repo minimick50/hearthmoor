@@ -262,7 +262,7 @@ static func _nettie(t: Talk) -> void:
 	await t.npc("Glass is only sand that's had a talking-to. What can I do for you?")
 	match await t.ask(["What can I make?", "Can anything be made out of all this glass?", "What do you sell?", "Goodbye."]):
 		0: await t.npc("Melt sand in the kiln at level 40 Handcraft. Then use the pipe on it: vials, flasks at 45, jars at 50, lenses at 60 and orbs at 72."); await t.npc("A lens, two orbs and a pocketful of star dust makes a star orb. Wizards like them. They hold them out in front, like cake.")
-		1: await t.npc("Beetle plate, at 78. Sew it like leather and swear at it. Catch the small ones in a box trap, or break the big ones."); await t.npc("And mirror shards make arrow tips. Or a hammer. It was a joke. It's not a joke now.")
+		1: await t.npc("Beetle plate, at 78. Sew it like leather and swear at it. Catch the small ones in a crate trap, or break the big ones."); await t.npc("And mirror shards make arrow tips. Or a hammer. It was a joke. It's not a joke now.")
 		2: t.leave(); Game.hud.open_shop("glass_works")
 
 static func _moth(t: Talk) -> void:

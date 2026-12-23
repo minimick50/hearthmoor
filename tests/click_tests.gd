@@ -752,7 +752,7 @@ func market() -> void:
 	check(m.offer.get("id", "") == "shark" and not m.buying and int(m.offer.qty) == 4, "a click in the bag offers it")
 	await press_button("-1")
 	await click(mid(m._parts.go))
-	check(Game.offers[2] != null and int(Game.offers[2].qty) == 3 and Game.count("shark") == 1, "three of four sharks")
+	check(Game.offers[2] != null and int(Game.offers[2].qty) == 3 and Game.count("shark") == 1, "three of four grinners")
 	# Collecting, while things are being sold.
 	check(await until(func() -> bool: return not m._all.disabled, 20.0), "something sells")
 	await press_button("Collect all")

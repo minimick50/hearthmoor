@@ -38,7 +38,7 @@ static func talk(k: Pack, t: Talk, who: String) -> bool:
 		"hamm": await _shop(t, "sands_arms", ["Please be careful. I sell these, and then I lie awake.", "The curved one's a sabre. It's for people who are nearly sure."])
 		"dray": await _shop(t, "sands_gems", ["Dray and Nobody. It was Dray and Nephew. We don't talk about Nephew.", "Turquoise comes out of the Dry Throat. So do people, usually, in a hurry."])
 		"tibb": await _shop(t, "sands_pots", ["Clay's easy. You let it think that it's going round, and then you ask it for a jar.", "Throw it on the wheel, fire it in the kiln. If it says GOOD MORNING, put it back in."])
-		"wadi": await _shop(t, "sands_general", ["We have everything but water. The water's outside. It's quite large.", "Harpoons are for the sand carp. I know. I KNOW. Just try it."])
+		"wadi": await _shop(t, "sands_general", ["We have everything but water. The water's outside. It's quite large.", "Fish spears are for the sand carp. I know. I KNOW. Just try it."])
 		_: return false
 	return true
 
