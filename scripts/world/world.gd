@@ -80,6 +80,10 @@ func build() -> void:
 	player.setup()
 	if Game.saved_layout != map.layout(): Game.caves_moved()
 	player.place(Game.saved_tile if not is_blocked(Game.saved_tile) else Vector2i(63, 65))
+	if DisplayServer.get_name() != "headless":
+		var grass := Grass.new()
+		surface.add_child(grass)
+		grass.setup(self)
 	boat = Boat.new()
 	surface.add_child(boat)
 	surface.add_child(boat.marker)

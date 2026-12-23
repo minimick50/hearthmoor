@@ -69,10 +69,15 @@ func _ink() -> void:
 	ink.visible = Settings.read("ink", true)
 
 func _watch_speed(delta: float) -> void:
-	if ink == null or not ink.visible or Settings.read("ink_asked", false) or OS.has_feature("editor"): return
+	if ink == null or Settings.read("ink_asked", false) or OS.has_feature("editor") or not ink.visible and not Settings.read("grass"): return
 	# Ten seconds in a row under 24 pictures a second, not counting the odd hiccup.
 	_slow = _slow + delta if delta > 1.0 / 24.0 and delta < 0.5 else maxf(0.0, _slow - delta * 2.0)
 	if _slow > 10.0:
+		_slow = 0.0
+		if not ink.visible:
+			Settings.write("grass", false)
+			Game.say("The grass was slowing things down as well, so it has been mown. That is in the settings too.")
+			return
 		ink.visible = false
 		Settings.write("ink", false)
 		Game.say("The ink lines were slowing things down, so they have been put away. They are in the settings if you want them back.")

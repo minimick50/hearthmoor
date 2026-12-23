@@ -111,6 +111,18 @@ Once it is lit, everything you do feeds it. The first few turns at something mak
 
 The quest list shows how the fire is doing.
 
+## The hours and the weather
+
+A day lasts forty minutes, and most of them are spent in the hours that look best. The little sky at the end of the strip along the top shows where the sun is and what is coming down. Rest the mouse on it to see what the weather is good for: fish bite better in the rain, spells hit harder in a storm, and nobody sees your hands in the mist. It snows in the cold places, and the desert has its own ideas.
+
+Some things only happen at certain times:
+
+- **At first light** there is dew on the grass. Bring an empty vial. Drink it, or pour it over something that is growing.
+- **At dusk** people come out to sit by the Hearth.
+- **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Jory Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
+
+Day, night, weather and lightning can each be turned off in the settings. Whatever only happens after dark still happens, even if you never see the dark.
+
 ## Fighting
 
 You hit back by yourself, and that will do for small things. Anything bigger draws back now and then for a **heavy blow**. A ring closes round it, and you have time for one answer:
