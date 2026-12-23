@@ -129,7 +129,7 @@ func _move_on(t: Vector2i) -> void:
 	if Game.player.tile == t: Game.player.teleport(out.call(t))
 	for n in Game.world.npcs:
 		if n.spawn == t and not PLAYERS.has(n.id): n.spawn = out.call(t)
-		if n.tile == t and not PLAYERS.has(n.id): n.place(n.spawn)
+		if n.tile == t and not PLAYERS.has(n.id): n.place(n.spawn if n.spawn != t and not Game.world.is_blocked(n.spawn) else out.call(t))
 
 ## The fire itself: which model, and how much light it gives.
 func _flame() -> void:

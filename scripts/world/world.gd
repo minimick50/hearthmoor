@@ -585,9 +585,28 @@ var _conditional: Array[WorldObject] = []
 func refresh_conditions() -> void:
 	for o in _conditional:
 		if not is_instance_valid(o): continue
+		var was := o.visible
 		o.visible = WorldObject.row(o.id)["if"].call()
 		if WorldObject.row(o.id).get("gate", false):
 			for j in o.size.y: for i in o.size.x: set_open(o.tile + Vector2i(i, j), not o.visible)
+			if o.visible and not was: _step_out(o)
+
+## Whoever was standing where something has just been put up takes a step to the side.
+func _step_out(o: WorldObject) -> void:
+	var here := Rect2i(o.tile, o.size)
+	var who: Array[Mover] = []
+	for n in npcs: if here.has_point(n.tile): who.append(n)
+	if player != null and here.has_point(player.tile): who.append(player)
+	for e in who:
+		for r in range(1, 6):
+			var to := Vector2i(-1, -1)
+			for j in range(-r, r + 1): for i in range(-r, r + 1):
+				var t := e.tile + Vector2i(i, j)
+				if maxi(absi(i), absi(j)) == r and to.x < 0 and not here.has_point(t) and not is_blocked(t): to = t
+			if to.x < 0: continue
+			if e == player: player.teleport(to)
+			else: e.place(to)
+			break
 
 func object_at(t: Vector2i) -> WorldObject: return object_tiles.get(t)
 

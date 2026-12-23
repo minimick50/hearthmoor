@@ -102,6 +102,22 @@ static func run(t: Node, k: Pack) -> void:
 		if o.def.free: continue
 		var path := w.path_to_entity(hub, o, 1)
 		t.check(not path.is_empty() and o.beside(path[-1]) or o.beside(hub), "and can be reached: %s" % m)
+	# Somebody who was standing there when it went up takes a step to the side.
+	var oven: WorldObject = k._thing("oven")
+	var by: Npc = t.npc("ha_wilf"); var was_at := by.tile; var from := by.spawn
+	Hearth.all().made.erase("oven"); k.dress()
+	by.place(oven.tile); p.place(oven.tile); by.spawn = oven.tile + Vector2i(1, 0)
+	Hearth.all().made.append("oven"); k.dress()
+	t.check(oven.visible and by.tile != oven.tile and not w.is_blocked(by.tile) and not w.is_blocked(p.tile) and w.is_blocked(oven.tile), "nobody is walled in by the oven")
+	# And the same for things that come and go by themselves, such as the beehive.
+	var hive: WorldObject = null
+	for o in w.objects: if o.id == "ha_hive": hive = o
+	Hearth.all().made.erase("beds"); k.dress()
+	by.place(hive.tile); p.place(hive.tile)
+	t.check(not hive.visible and not w.is_blocked(hive.tile), "no beds, no bees")
+	Hearth.all().made.append("beds"); k.dress()
+	t.check(hive.visible and w.is_blocked(hive.tile) and by.tile != hive.tile and not w.is_blocked(by.tile) and not w.is_blocked(p.tile), "nor by the bees")
+	by.spawn = from; by.place(was_at)
 	for n in w.npcs:
 		if not Hearth.in_town(n.tile) or k.PLAYERS.has(n.id): continue
 		if n.id == "ha_ned" or n.max_hp <= 0 and n.present(): t.check(not w.is_blocked(n.tile), "%s is not built into anything" % n.def.name)
