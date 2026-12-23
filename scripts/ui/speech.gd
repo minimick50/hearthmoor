@@ -104,7 +104,7 @@ func _place() -> void:
 	if bubble != null:
 		var at := Vector2(room.get_center().x, top - 24.0)
 		var seen := false
-		if is_instance_valid(_over) and _over.is_visible_in_tree():
+		if is_instance_valid(_over) and _over.is_inside_tree() and _over.is_visible_in_tree():
 			var cam: Camera3D = hud.main.cam
 			var p := _over.global_position + Vector3(0, (_over.pick_height if _over.kind == "npc" else 1.95) + 0.12, 0)
 			if not cam.is_position_behind(p): at = cam.unproject_position(p); seen = Rect2(Vector2.ZERO, v).has_point(at)
