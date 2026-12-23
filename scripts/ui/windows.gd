@@ -10,16 +10,18 @@ var bank_search := ""
 var bank_info: Label
 var shop_id := ""
 var shop_grid: GridContainer
-var ge_slot := -1
-var ge := {"buy": true, "id": "", "qty": 1, "price": 1}
 var make_qty := 28
 
 func setup() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Game.bank_changed.connect(func() -> void: if win_name == "bank": _fill_bank())
-	Game.inv_changed.connect(func() -> void: if win_name == "shop": _fill_shop())
-	Game.offers_changed.connect(func() -> void: if win_name == "exchange": open_exchange())
+	Game.bank_changed.connect(func() -> void:
+		if win_name == "bank": _fill_bank()
+		elif win_name == "exchange": market.changed())
+	Game.inv_changed.connect(func() -> void:
+		if win_name == "shop": _fill_shop()
+		elif win_name == "exchange": market.changed())
+	Game.offers_changed.connect(func() -> void: if win_name == "exchange": market.refresh())
 
 func layout(v: Vector2) -> void: if win: win.position = _spot(v, win.size)
 func _spot(v: Vector2, s: Vector2) -> Vector2: return Vector2(maxf(4, (v.x - Hud.SIDE_W - s.x) / 2), maxf(4, (v.y - 168 - s.y) / 2)).floor()
@@ -273,94 +275,24 @@ func restock() -> void:
 	if win_name == "shop": _fill_shop()
 
 # ---------------------------------------------------------------- exchange
+var market: ExchangeView
+
 func open_exchange() -> void:
-	open("exchange", "Hearthmoor Exchange", Vector2(520, 430))
+	# As tall as there is room for above the chat box.
+	var high := clampf(get_viewport_rect().size.y - 176.0, 500.0, 640.0)
+	open("exchange", "Hearthmoor Exchange", Vector2(ExchangeView.WIDE, high))
 	hud.show_tab("inv")
 	hud.set_mode("exchange")
-	for i in 4:
-		var r := Rect2(16 + (i % 2) * 248, 50 + (i / 2) * 160, 240, 150)
-		var p := Ui.panel(win, r, "dark")
-		var o = Game.offers[i]
-		if o == null:
-			Ui.label(p, "Empty slot", Vector2(0, 20), Color("#e0d4b8"), 20, 240, HORIZONTAL_ALIGNMENT_CENTER)
-			Ui.button(p, "Buy", Rect2(24, 70, 90, 44), func() -> void: _search(i), 22)
-			Ui.button(p, "Sell", Rect2(126, 70, 90, 44), func() -> void: ge_slot = i; Game.say("Click an item in your inventory to sell it."), 22)
-		else:
-			Ui.label(p, "%s %s" % ["Buying" if o.buy else "Selling", DB.item_name(o.id)], Vector2(8, 8), Ui.ORANGE, 18, 224, HORIZONTAL_ALIGNMENT_CENTER)
-			Ui.icon(p, DB.icon(o.id), Vector2(14, 40), 44)
-			Ui.label(p, "%d / %d at %s each" % [o.done, o.qty, Ui.commas(o.price)], Vector2(66, 40), Color.WHITE, 17)
-			var bar := ColorRect.new()
-			bar.color = Color("#1c1710"); bar.position = Vector2(66, 66); bar.size = Vector2(160, 14)
-			p.add_child(bar)
-			var f := ColorRect.new()
-			f.color = Color("#2f9a2f") if int(o.done) >= int(o.qty) else Color("#c88a1e"); f.position = bar.position; f.size = Vector2(160.0 * int(o.done) / int(o.qty), 14)
-			p.add_child(f)
-			var have := int(o.gold) > 0 or int(o["items"]) > 0
-			var cb := Ui.button(p, "Collect", Rect2(20, 104, 96, 32), func() -> void: Exchange.collect(i))
-			cb.disabled = not have
-			if int(o.done) < int(o.qty): Ui.button(p, "Cancel", Rect2(124, 104, 96, 32), func() -> void: Exchange.cancel(i))
-	Ui.label(win, "Fair prices fill quickly. Offers carry on while you are away. Sales are taxed at 2%.", Vector2(16, 384), Color("#e0d4b8"), 18, 488, HORIZONTAL_ALIGNMENT_CENTER)
+	market = ExchangeView.new()
+	win.add_child(market)
+	market.setup(hud, high)
 
-func _search(slot: int) -> void:
-	ge_slot = slot
-	open("ge_search", "What would you like to buy?", Vector2(440, 440))
-	var s := LineEdit.new()
-	s.placeholder_text = "Type an item name"
-	s.position = Vector2(20, 50)
-	s.size = Vector2(400, 32)
-	win.add_child(s)
-	var v := Ui.scroll(win, Rect2(20, 92, 404, 330))
-	var fill := func(t: String) -> void:
-		Ui.clear(v)
-		var n := 0
-		for id: String in DB.items:
-			if n >= 40: break
-			if not Exchange.tradeable(id) or (t != "" and not DB.item_name(id).to_lower().contains(t.to_lower())): continue
-			n += 1
-			var b := Button.new()
-			b.text = "          %s   -   %s coins" % [DB.item_name(id), Ui.commas(Exchange.guide_price(id))]
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.custom_minimum_size.y = 40
-			b.focus_mode = Control.FOCUS_NONE
-			b.pressed.connect(func() -> void: ge = {"buy": true, "id": id, "qty": 1, "price": Exchange.guide_price(id)}; _offer())
-			v.add_child(b)
-			Ui.icon(b, DB.icon(id), Vector2(6, 2))
-	s.text_changed.connect(fill)
-	fill.call("")
-	s.grab_focus()
-
+## Something in the bag was clicked while the Exchange is open.
 func offer_sell(id: String) -> void:
 	if not Exchange.tradeable(id): Game.say("You can't sell that here."); return
-	if ge_slot < 0 or Game.offers[ge_slot] != null: ge_slot = Game.offers.find(null)
-	if ge_slot < 0: Game.say("All four offer slots are in use."); return
-	ge = {"buy": false, "id": id, "qty": Game.count(id), "price": Exchange.sell_price(id)}
-	_offer()
-
-func _offer() -> void:
-	open("ge_offer", ("Buy: " if ge.buy else "Sell: ") + DB.item_name(ge.id), Vector2(420, 330))
-	hud.set_mode("exchange")
-	Ui.icon(win, DB.icon(ge.id), Vector2(188, 44), 48)
-	var lq := Ui.label(win, "", Vector2(0, 100), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
-	var lp := Ui.label(win, "", Vector2(0, 172), Color.WHITE, 20, 420, HORIZONTAL_ALIGNMENT_CENTER)
-	var lt := Ui.label(win, "", Vector2(0, 236), Ui.YELLOW, 18, 420, HORIZONTAL_ALIGNMENT_CENTER)
-	var g := Exchange.guide_price(ge.id) if ge.buy else Exchange.sell_price(ge.id)
-	var up := func() -> void:
-		var top := Game.count(ge.id) if not ge.buy else 100000
-		ge.qty = clampi(ge.qty, 1, maxi(1, top))
-		ge.price = maxi(1, ge.price)
-		lq.text = "Quantity: %s" % Ui.commas(ge.qty)
-		lp.text = "Price each: %s   (guide %s)" % [Ui.commas(ge.price), Ui.commas(g)]
-		lt.text = "Total: %s coins\n%s" % [Ui.commas(ge.qty * ge.price), "You can buy %s more of these for now." % Ui.commas(Exchange.limit(ge.id) - Exchange.bought(ge.id)) if ge.buy else "After tax: %s" % Ui.commas(ge.qty * ge.price - Exchange.tax(ge.qty * ge.price))]
-	var qs := [[-10, "-10"], [-1, "-1"], [1, "+1"], [10, "+10"], [100, "+100"]]
-	for i in qs.size(): Ui.button(win, qs[i][1], Rect2(48 + i * 66, 130, 60, 30), func() -> void: ge.qty = (0 if ge.qty == 1 and qs[i][0] > 1 else ge.qty) + qs[i][0]; up.call())
-	var ps := [["-5%", 0.95], ["Guide", 0.0], ["+5%", 1.05]]
-	for i in ps.size(): Ui.button(win, ps[i][0], Rect2(108 + i * 70, 202, 64, 30), func() -> void:
-		var old: int = ge.price
-		ge.price = g if ps[i][1] == 0.0 else roundi(ge.price * ps[i][1])
-		if ge.price == old and ps[i][1] != 0.0: ge.price += 1 if ps[i][1] > 1.0 else -1
-		up.call())
-	Ui.button(win, "Confirm offer", Rect2(110, 284, 200, 36), func() -> void: if Exchange.place(ge_slot, ge.buy, ge.id, ge.qty, ge.price): ge_slot = -1; open_exchange(), 20)
-	up.call()
+	if win_name != "exchange": open_exchange()
+	market.buying = false
+	market.pick(id, Game.count(id))
 
 # ---------------------------------------------------------------- making things
 func open_make(list: Array[Dictionary], at: WorldObject) -> void:

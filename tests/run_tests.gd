@@ -87,7 +87,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1777,7 +1777,20 @@ func test_text() -> void:
 	win.open_settings(); await look.call("settings, by touch")
 	win.open_shop(DB.SHOPS.keys()[0]); await look.call("a shop, by touch")
 	Fingers.used = false
+	Game.offers[0] = {"buy": true, "id": "greater_ranging_potion_3", "qty": 12000, "price": 180, "done": 11999, "gold": 0, "items": 40}
+	Game.offers[1] = {"buy": false, "id": "tamarisk_shortbow_u", "qty": 90000, "price": 180, "done": 90000, "gold": 90000, "items": 0}
 	win.open_exchange(); await look.call("exchange")
+	for q: String in ["shrak", "zzzz", "potion"]: win.market.query = q; win.market.fill(); await look.call("exchange, " + q)
+	Game.bank_add("coins", 2000000000)
+	for buy: bool in [true, false]:
+		win.market.side(buy)
+		win.market.query = ""
+		win.market.fill()
+		await look.call("exchange, %s" % buy)
+		for q: String in ["greater_ranging_potion_3", "coal", "top_floor_key" if Exchange.tradeable("top_floor_key") else "la_toothpick"]: win.market.pick(q, 99999); await look.call("an offer of " + q)
+		win.market.show_list()
+	Game.offers.fill(null)
+	Game.bank.clear()
 	win.open_bank(); await look.call("bank")
 	Sailing.give_raft(); win.open_shipyard(); await look.call("shipyard")
 	for q: String in Sea.PORTS: win.open_port(q); await look.call("port " + q)
@@ -1963,3 +1976,50 @@ func test_clicks() -> void:
 	for l: String in lost: check(false, "the mouse finds " + l)
 	check(n > 900, "%d things were looked at, %d kinds" % [n, tried.size()])
 	fresh()
+
+## The Exchange: everything can be found, whatever is typed, and coins and goods in the bank count.
+func test_exchange() -> void:
+	fresh()
+	Game.offers.fill(null)
+	var all: Array = DB.items.keys().filter(func(i: String) -> bool: return Exchange.tradeable(i))
+	var got: Array = Exchange.search("").ids
+	check(got.size() == all.size() and all.size() > 800, "all %d things are in the list: %d" % [all.size(), got.size()])
+	var by_kind := 0
+	for k: String in Exchange.KINDS.slice(1):
+		var n: int = Exchange.search("", k).ids.size()
+		check(n > 10, "%d things under %s" % [n, k])
+		by_kind += n
+	check(by_kind == all.size(), "each thing is under one heading: %d of %d" % [by_kind, all.size()])
+	for id: String in all:
+		var nm := DB.item_name(id)
+		var r: Array = Exchange.search(nm).ids
+		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
+		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
+	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["death ru", "death_rune"], ["rune ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
+		var r: Array = Exchange.search(q[0]).ids
+		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
+	check(Exchange.search("armor").ids.size() > 100 and Exchange.search("helmet").ids.size() > 5, "other spellings work")
+	check(Exchange.search("zzzz").ids.is_empty() and Exchange.search("()'%-").ids.size() == all.size(), "nonsense finds nothing, and does no harm")
+	check(Exchange.search("greatsword", "Food").ids.is_empty(), "a heading keeps to its own")
+	for q: Array in [["12", 12], ["1,250", 1250], ["2k", 2000], ["1.5m", 1500000], ["", 0], ["abc", 0], ["-5", 0]]: check(Exchange.number(q[0]) == q[1], "\"%s\" is read as %d" % [q[0], Exchange.number(q[0])])
+	# The bank counts, and the bag goes first.
+	Game.add_item("coins", 100)
+	Game.bank_add("coins", 5000)
+	Game.add_item("shark", 3)
+	Game.bank_add("shark", 20)
+	check(Exchange.search("", "All", false).ids.has("shark") and not Exchange.search("", "All", false).ids.has("coins"), "what is in the bank can be sold")
+	check(not Exchange.place(0, true, "coal", 100, 52), "5,200 coins is more than there is")
+	check(Game.owned("coins") == 5100, "and nothing was taken")
+	check(Exchange.place(0, true, "coal", 100, 51), "5,100 is not")
+	check(Game.owned("coins") == 0 and Game.bank_index("coins") < 0, "and it all went")
+	check(Exchange.place(1, false, "shark", 10, 900) and Game.count("shark") == 0 and Game.owned("shark") == 13, "ten sharks go, from the bag first")
+	check(not Exchange.place(2, false, "shark", 14, 900) and Game.owned("shark") == 13, "more than there are cannot")
+	check(not Exchange.place(-1, false, "shark", 1, 900), "nor with no offer free")
+	Exchange.cancel(0)
+	check(Game.owned("coins") == 5100, "cancelling gives it all back")
+	Exchange.cancel(1)
+	check(Game.owned("shark") == 23, "and the sharks")
+	var g := Exchange.guide_price("shark")
+	check(Exchange.chance("shark", true, int(g * 0.9)) == 0.0 and Exchange.chance("shark", true, int(g * 1.2)) > 0.8, "a low price is refused, and a high one is quick")
+	fresh()
+	Game.offers.fill(null)

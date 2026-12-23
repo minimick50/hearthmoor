@@ -115,11 +115,13 @@ static func details(id: String) -> Array:
 	return out
 
 func _make_custom_tooltip(_t: String) -> Object:
-	if item == "" or not DB.items.has(item): return null
+	return null if item == "" or unknown or not DB.items.has(item) else card(item)
+
+## The yellow card with everything there is to know about an item.
+static func card(id: String) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", -2)
-	if unknown: return null
-	for l: Array in details(item):
+	for l: Array in details(id):
 		var b := Label.new()
 		b.text = l[0]
 		b.add_theme_color_override("font_color", l[1])

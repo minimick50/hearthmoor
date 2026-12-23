@@ -132,7 +132,7 @@ func run() -> void:
 	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--clicks")
-	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch"])
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market"])
 	await title()
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
@@ -553,8 +553,14 @@ func touch() -> void:
 		Settings.apply()
 		await frames(8)
 		await jump(Vector2i(63, 68))
-		var t := p.tile + Vector2i(-2, 1)
-		for go in 3:
+		var t := p.tile
+		for go in 5:
+			# People wander about here, and a tap on one of them is a word with them and not a walk.
+			hud.close_windows()
+			for d: Vector2i in [Vector2i(-2, 1), Vector2i(2, 1), Vector2i(-1, 2), Vector2i(1, 2), Vector2i(0, 2)]:
+				t = p.tile + d
+				var l: Array = main.menu_for(ground(t))
+				if not l.is_empty() and l[0].verb == "Walk here" and not main.world.is_blocked(t): break
 			await tap(ground(t))
 			if await until(func() -> bool: return p.tile == t, 4.0): break
 		check(p.tile == t, "a tap walks, at %d%%: %s not %s" % [scale, p.tile, t])
@@ -643,3 +649,91 @@ func drag(a: Vector2, b: Vector2) -> void:
 		await frames(2)
 	await press(b, MOUSE_BUTTON_LEFT, false)
 	await frames(3)
+
+func write(t: String) -> void: for ch in t: await key(OS.find_keycode_from_string(ch.to_upper()) if ch != " " else KEY_SPACE, ch.unicode_at(0))
+
+## The Exchange, with a real mouse, a real keyboard, and then a finger.
+func market() -> void:
+	var hud: Hud = main.hud
+	Game.offers.fill(null)
+	for i in Game.INV_SIZE: Game.inv[i] = null
+	Game.add_item("coins", 500)
+	Game.add_item("shark", 4)
+	Game.bank_add("coins", 900000)
+	Game.bank_add("coal", 77)
+	hud.open_exchange()
+	await frames(6)
+	var m: ExchangeView = hud.windows.market
+	var cell := func(i: int) -> Vector2: return m._cells.global_position + m._cells.spot(i).get_center()
+	check(m.found.size() > 800, "everything is there: %d" % m.found.size())
+	# The wheel, then the scroll bar to the very bottom, and the last thing in the list.
+	for k in 4: await press(mid(m._scroll), MOUSE_BUTTON_WHEEL_DOWN); await press(mid(m._scroll), MOUSE_BUTTON_WHEEL_DOWN, false)
+	check(m._scroll.scroll_vertical >= 500, "four turns of the wheel are a dozen rows: %d" % m._scroll.scroll_vertical)
+	m._scroll.scroll_vertical = 0
+	await frames(2)
+	var bar := m._scroll.get_v_scroll_bar().get_global_rect()
+	await drag(bar.position + Vector2(bar.size.x / 2.0, 6), bar.position + Vector2(bar.size.x / 2.0, bar.size.y + 20))
+	check(m._scroll.scroll_vertical + m._scroll.size.y >= m._cells.size.y - 1.0, "the scroll bar goes to the end: %d of %d" % [m._scroll.scroll_vertical, m._cells.size.y])
+	var last: String = m.found[-1]
+	await click(cell.call(m.found.size() - 1))
+	check(m.offer.get("id", "") == last, "the last of them can be clicked: %s, got %s" % [last, m.offer.get("id", "nothing")])
+	await press_button("Back to the list")
+	check(m.offer.is_empty() and m._browse.visible, "and back")
+	# Typing, clicking the first, typing how many.
+	await click(mid(m._box))
+	var yaw: float = main.yaw
+	await write("logs yew")
+	check(m._box.text == "logs yew" and m.found.size() > 0 and m.found[0] == "yew_logs", "typing finds it: \"%s\" %s" % [m._box.text, m.found.slice(0, 3)])
+	check(absf(main.yaw - yaw) < 0.01, "and does not turn the camera")
+	await click(cell.call(0))
+	check(m.offer.get("id", "") == "yew_logs", "a click picks it")
+	await write("250")
+	check(int(m.offer.get("qty", 0)) == 250, "how many can be typed straight away: %d" % m.offer.get("qty", 0))
+	await click(mid(m._parts.go))
+	check(Game.offers[0] != null and Game.offers[0].id == "yew_logs" and int(Game.offers[0].qty) == 250, "one click places it")
+	check(m._browse.visible and m._box.text == "logs yew", "and the list is back as it was")
+	# Enter takes the best match.
+	await click(mid(m._box))
+	for k in 12: await key(KEY_BACKSPACE)
+	await write("shrak")
+	await key(KEY_ENTER)
+	check(m.offer.get("id", "") == "shark", "Enter takes the best match, spelled badly: %s" % m.offer.get("id", "nothing"))
+	await press_button("Back to the list")
+	for k in 12: await key(KEY_BACKSPACE)
+	# Selling, out of the bank.
+	await press_button("Sell")
+	check(m.found.has("coal") and m.found.has("shark") and m.found.size() == 2, "what you have is listed: %s" % [m.found])
+	await click(cell.call(m.found.find("coal")))
+	check(int(m.offer.qty) == 77, "all of it to begin with")
+	await click(mid(m._parts.go))
+	check(Game.offers[1] != null and Game.offers[1].id == "coal" and Game.owned("coal") == 0, "coal sold out of the bank")
+	# Clicking something in the bag.
+	var at := -1
+	for i in Game.INV_SIZE: if Game.inv[i] != null and Game.inv[i].id == "shark": at = i; break
+	await click(mid(hud.panels.tabs["inv"].find_children("*", "ItemSlot", true, false).filter(func(s: ItemSlot) -> bool: return s.index == at)[0]))
+	check(m.offer.get("id", "") == "shark" and not m.buying and int(m.offer.qty) == 4, "a click in the bag offers it")
+	await press_button("-1")
+	await click(mid(m._parts.go))
+	check(Game.offers[2] != null and int(Game.offers[2].qty) == 3 and Game.count("shark") == 1, "three of four sharks")
+	# Collecting, while things are being sold.
+	check(await until(func() -> bool: return not m._all.disabled, 20.0), "something sells")
+	await press_button("Collect all")
+	check(Game.offers.all(func(o: Variant) -> bool: return o == null or (int(o.gold) == 0 and int(o["items"]) == 0) or int(o.done) < int(o.qty)), "and is collected")
+	# By touch.
+	await press_button("Buy")
+	m.query = ""
+	m._box.text = ""
+	m.fill()
+	await frames(3)
+	var c := mid(m._scroll)
+	await finger(0, c + Vector2(0, 80), true)
+	await frames(2)
+	await slide(0, c + Vector2(0, 80), c + Vector2(0, -80))
+	await finger(0, c + Vector2(0, -80), false)
+	check(m._scroll.scroll_vertical > 80 and m.offer.is_empty(), "a finger scrolls the list and picks nothing: %d" % m._scroll.scroll_vertical)
+	var row := int(m._scroll.scroll_vertical / ExchangeView.CELL.y) * 2 + 4
+	var want: String = m.found[row]
+	await tap(cell.call(row))
+	check(m.offer.get("id", "") == want, "and a tap picks one: %s, got %s" % [want, m.offer.get("id", "nothing")])
+	hud.close_windows()
+	Fingers.used = false

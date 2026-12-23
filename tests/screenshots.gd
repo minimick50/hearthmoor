@@ -53,6 +53,23 @@ func run() -> void:
 		Game.hud.windows.open_settings(); await snap("ph%s_settings" % tag, 0.6)
 		get_tree().quit()
 		return
+	if "exchange" in only:
+		go(63, 65)
+		Game.offers[0] = {"buy": true, "id": "yew_logs", "qty": 100, "price": 180, "done": 40, "gold": 0, "items": 40}
+		Game.offers[1] = {"buy": false, "id": "greater_ranging_potion_3", "qty": 12000, "price": 180, "done": 12000, "gold": 90000, "items": 0}
+		Game.add_item("shark", 5); Game.bank_add("coins", 1250000); Game.bank_add("yew_logs", 640); Game.bank_add("sapphire", 12)
+		Game.hud.open_exchange()
+		var m: ExchangeView = Game.hud.windows.market
+		await get_tree().create_timer(6.0).timeout
+		await snap("x_all", 0.4)
+		for q: Array in [["potion", "x_potion"], ["shrak", "x_typo"], ["logs yew", "x_words"]]:
+			m._box.text = q[0]; m.query = q[0]; m.fill()
+			await snap(q[1], 0.3)
+		m.pick("yew_logs", 250); await snap("x_buy", 0.3)
+		m.query = ""; m._box.text = ""; m.show_list(); m.side(false); await snap("x_sell", 0.3)
+		Game.hud.windows.offer_sell("shark"); await snap("x_shark", 0.3)
+		get_tree().quit()
+		return
 	if "tabs" in only:
 		for k: String in DB.SKILLS: Game.xp[k] = float(DB.xp_for(99))
 		for q: String in DB.QUESTS: Game.quests[q] = 100
@@ -149,7 +166,7 @@ func run() -> void:
 		Game.hud.open_shop("smithy"); await snap("w_shop", 0.2)
 		Game.offers[0] = {"buy": true, "id": "yew_logs", "qty": 100, "price": 180, "done": 40, "gold": 0, "items": 40}
 		Game.hud.open_exchange(); await snap("w_exchange", 0.2)
-		Game.hud.windows._search(1); await snap("w_search", 0.2)
+		Game.hud.windows.market.pick("yew_logs"); await snap("w_offer", 0.2)
 		Game.hud.windows.open_guide("smithing"); await snap("w_guide", 0.2)
 		Game.hud.windows.toggle_map(); await snap("w_map", 0.2); Game.hud.close_windows()
 		Game.give("bronze_bar", 10); Game.give("steel_bar", 8)

@@ -351,6 +351,22 @@ func bank_index(id: String) -> int:
 	for i in bank.size(): if bank[i].id == id: return i
 	return -1
 
+## How many there are in the bag and the bank together, and taking some of them, from the bag first.
+func owned(id: String) -> int:
+	var i := bank_index(id)
+	return count(id) + (int(bank[i].qty) if i >= 0 else 0)
+
+func take(id: String, n: int) -> bool:
+	if n < 0 or owned(id) < n: return false
+	var here := mini(n, count(id))
+	if here > 0: remove_item(id, here)
+	if n > here:
+		var i := bank_index(id)
+		bank[i].qty = int(bank[i].qty) - (n - here)
+		if bank[i].qty <= 0: bank.remove_at(i)
+		bank_changed.emit()
+	return true
+
 func bank_add(id: String, n: int) -> void:
 	find(id)
 	var i := bank_index(id)
