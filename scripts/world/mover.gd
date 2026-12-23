@@ -12,6 +12,10 @@ var overhead := ""
 var overhead_t := 0.0
 ## Where it is on the map, in tiles. `position` is the same place in the 3D world, which differs on upper floors.
 var flat := Vector2.ZERO
+## The shadow underneath, and where it was worked out for.
+var shade: Transform3D
+var shade_at := Vector2.INF
+var shade_wide := 0.0
 var _points: PackedVector2Array = []
 var _p := 1.0
 var _facing := 0.0

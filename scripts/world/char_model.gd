@@ -41,6 +41,10 @@ var shield_node: MeshInstance3D
 var root: Node3D
 # people only
 var sk: Skeleton3D
+## An animal is one mesh with a bone for each of its parts. frame holds the bones, and part_bone says which is which.
+var frame: Skeleton3D
+var part_bone: Dictionary = {}
+static var _joined: Dictionary = {}
 var body: MeshInstance3D
 var outfit: Array = []
 var bone: Dictionary = {}
@@ -69,12 +73,91 @@ func setup(model: String) -> void:
 		body.skeleton = NodePath("..")
 		humanoid = true
 		return
+	if model != "person":
+		_join(model)
+		humanoid = part_bone.has("hips")
+		if humanoid: People.ready()
+		return
 	root = Models.scene("res://assets/models/char_%s.glb" % model).instantiate()
 	add_child(root)
 	_index(root)
 	humanoid = parts.has("hips")
 	for o: String in OPTIONAL: if parts.has(o): parts[o].visible = false
 	if humanoid: People.ready()
+
+## The parts of an animal come as five to twenty small meshes. They are put together once for each kind, or each part would have to be drawn by itself.
+func _join(model: String) -> void:
+	if not _joined.has(model): _joined[model] = _plan(model)
+	var made: Dictionary = _joined[model]
+	frame = Skeleton3D.new()
+	for i in made.names.size():
+		frame.add_bone(made.names[i])
+		if made.up[i] >= 0: frame.set_bone_parent(i, made.up[i])
+		frame.set_bone_rest(i, made.rest[i])
+		frame.set_bone_pose(i, made.rest[i])
+		part_bone[made.names[i]] = i
+		rest[made.names[i]] = made.rest[i]
+	root = frame
+	add_child(frame)
+	body = MeshInstance3D.new()
+	body.mesh = made.mesh
+	body.skin = made.skin
+	frame.add_child(body)
+	body.skeleton = NodePath("..")
+	for i in made.mats.size():
+		var mn: String = made.mats[i]
+		surfaces[mn] = [[body, i]]
+		body.set_surface_override_material(i, Models.base_material() if mn == "vc" else (Models.tinted(Color.WHITE, true) if mn == "glow" else Models.tinted(Color(PAINT.get(mn, "#888888")))))
+
+static func _plan(model: String) -> Dictionary:
+	var top: Node = Models.scene("res://assets/models/char_%s.glb" % model).instantiate()
+	var out := {"names": [], "up": [], "rest": [], "mats": [], "skin": Skin.new(), "mesh": ArrayMesh.new()}
+	var heaps: Dictionary = {}
+	_gather(top, -1, Transform3D.IDENTITY, out, heaps)
+	for mn: String in heaps:
+		var a := []; a.resize(Mesh.ARRAY_MAX)
+		for k: int in heaps[mn]: a[k] = heaps[mn][k]
+		out.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		out.mats.append(mn)
+	top.free()
+	return out
+
+static func _gather(n: Node, up: int, at: Transform3D, out: Dictionary, heaps: Dictionary) -> void:
+	for c: Node in n.get_children():
+		if not c is Node3D: continue
+		var i: int = out.names.size()
+		var here: Transform3D = at * c.transform
+		out.names.append(String(c.name)); out.up.append(up); out.rest.append(c.transform)
+		out.skin.add_bind(i, here.affine_inverse())
+		if c is MeshInstance3D: for s in c.mesh.get_surface_count():
+			var m: Material = c.mesh.surface_get_material(s)
+			var mn := m.resource_name if m else "vc"
+			if not heaps.has(mn): heaps[mn] = {Mesh.ARRAY_VERTEX: PackedVector3Array(), Mesh.ARRAY_NORMAL: PackedVector3Array(), Mesh.ARRAY_COLOR: PackedColorArray(), Mesh.ARRAY_TEX_UV: PackedVector2Array(), Mesh.ARRAY_BONES: PackedInt32Array(), Mesh.ARRAY_WEIGHTS: PackedFloat32Array(), Mesh.ARRAY_INDEX: PackedInt32Array()}
+			var h: Dictionary = heaps[mn]
+			var a: Array = c.mesh.surface_get_arrays(s)
+			var from: int = h[Mesh.ARRAY_VERTEX].size()
+			var count: int = a[Mesh.ARRAY_VERTEX].size()
+			var paint := PackedColorArray(); var uv := PackedVector2Array()
+			if a[Mesh.ARRAY_COLOR] != null: paint = a[Mesh.ARRAY_COLOR]
+			else: paint.resize(count); paint.fill(Color.WHITE)
+			if a[Mesh.ARRAY_TEX_UV] != null: uv = a[Mesh.ARRAY_TEX_UV]
+			else: uv.resize(count)
+			var ix := PackedInt32Array(range(count)) if a[Mesh.ARRAY_INDEX] == null else (a[Mesh.ARRAY_INDEX] as PackedInt32Array).duplicate()
+			for k in ix.size(): ix[k] += from
+			var bones := PackedInt32Array(); bones.resize(count * 4)
+			var weights := PackedFloat32Array(); weights.resize(count * 4)
+			for k in count: bones[k * 4] = i; weights[k * 4] = 1.0
+			h[Mesh.ARRAY_VERTEX] += here * (a[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+			h[Mesh.ARRAY_NORMAL] += Transform3D(here.basis.orthonormalized(), Vector3.ZERO) * (a[Mesh.ARRAY_NORMAL] as PackedVector3Array)
+			h[Mesh.ARRAY_COLOR] += paint; h[Mesh.ARRAY_TEX_UV] += uv; h[Mesh.ARRAY_BONES] += bones; h[Mesh.ARRAY_WEIGHTS] += weights; h[Mesh.ARRAY_INDEX] += ix
+		_gather(c, i, here, out, heaps)
+
+## Turns one part of an animal away from how it was made.
+func _turn(part: String, b: Basis) -> void:
+	if frame != null: frame.set_bone_pose(part_bone[part], rest[part] * Transform3D(b, Vector3.ZERO))
+	else: parts[part].transform = rest[part] * Transform3D(b, Vector3.ZERO)
+
+func _has(part: String) -> bool: return part_bone.has(part) or parts.has(part)
 
 func _index(n: Node) -> void:
 	if n is Node3D and n != root:
@@ -128,14 +211,14 @@ func shape(b: Dictionary) -> void:
 func hold(weapon: String, shield: String) -> void:
 	held = [weapon, shield]
 	for n: Node in [weapon_node, shield_node]:
-		if n: (n.get_parent() if sk != null else n).queue_free()
+		if n: (n.get_parent() if sk != null or frame != null else n).queue_free()
 	weapon_node = null
 	shield_node = null
 	bow = false
 	weapon_kind = String(DB.items[weapon].model) if weapon != "" else ""
 	stance = CARRY.get(weapon_kind, ["one"])[0]
 	bow = weapon_kind.ends_with("bow")
-	if weapon != "" and (sk != null or parts.has("handR")):
+	if weapon != "" and (sk != null or _has("handR")):
 		weapon_node = MeshInstance3D.new()
 		weapon_node.mesh = Models.item(weapon)
 		_on_hand("handL" if bow else "handR").add_child(weapon_node)
@@ -144,7 +227,7 @@ func hold(weapon: String, shield: String) -> void:
 			weapon_node.basis = Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)) if bow else Basis(Vector3.RIGHT, deg_to_rad(CARRY.get(weapon_kind, ["", [], 80.0])[2]))
 		elif bow: weapon_node.transform.basis = Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0))
 		else: weapon_node.rotation.x = deg_to_rad(CARRY.get(weapon_kind, ["", [], 80.0])[2])
-	if shield != "" and (sk != null or parts.has("foreL")):
+	if shield != "" and (sk != null or _has("foreL")):
 		shield_node = MeshInstance3D.new()
 		shield_node.mesh = Models.item(shield)
 		_on_hand("foreL").add_child(shield_node)
@@ -159,9 +242,9 @@ func hold(weapon: String, shield: String) -> void:
 			shield_node.rotation.y = deg_to_rad(55)
 
 func _on_hand(at: String) -> Node3D:
-	if sk == null: return parts[at]
+	if sk == null and frame == null: return parts[at]
 	var b := BoneAttachment3D.new()
-	sk.add_child(b)
+	(sk if sk != null else frame).add_child(b)
 	b.bone_name = at
 	return b
 
@@ -192,9 +275,9 @@ func play(anim: String, length := 0.6) -> void:
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree(): return
-	# Far away people move in fewer steps. Nobody can see the difference, and it saves a lot of work in a browser.
+	# Whoever looks small moves in fewer steps, and whoever is out of the picture in fewer still. Nobody can see the difference, and it saves a lot of work in a browser.
 	lazy += delta
-	if Game.player != null and shot == "" and lazy < 0.12 and global_position.distance_squared_to(Game.player.position) > 400.0: return
+	if lazy < _step(): return
 	delta = lazy
 	lazy = 0.0
 	t += delta
@@ -203,6 +286,14 @@ func _process(delta: float) -> void:
 		if shot_t >= shot_len and shot != "death": shot = ""
 	if humanoid: _pose_person(delta)
 	else: _pose_animal(delta)
+
+func _step() -> float:
+	var cam: Camera3D = Game.hud.main.cam if Game.hud != null and Game.hud.main != null else null
+	if cam == null or not cam.is_inside_tree() or Game.player == null or Game.player.model == self: return 0.0
+	var d := global_position.distance_to(cam.global_position)
+	if d > 6.0 and not cam.is_position_in_frustum(global_position + Vector3.UP * 0.8): return 0.2
+	if shot != "": return 0.0 if d < 28.0 else 0.04
+	return 0.0 if d < 15.0 else (0.03 if d < 21.0 else (0.045 if d < 30.0 else 0.11))
 
 # ---------------------------------------------------------------- people
 static func sample(anim: Dictionary, k: float) -> Dictionary:
@@ -252,7 +343,7 @@ func _pose_person(delta: float) -> void:
 		v = (now.get(b, v) as Vector3).lerp(v, ease)
 		now[b] = v
 		if sk != null: sk.set_bone_pose_rotation(bone[b], Quaternion.from_euler(v * (PI / 180.0)))
-		else: parts[String(b)].transform = rest[b] * Transform3D(Basis.from_euler(v * (PI / 180.0)), Vector3.ZERO)
+		else: _turn(String(b), Basis.from_euler(v * (PI / 180.0)))
 	var at: Vector3 = (s.a.get(&"at", Vector3.ZERO) as Vector3).lerp(s.b.get(&"at", Vector3.ZERO), s.f)
 	var tilt := lerpf((s.a.get(&"tilt", Vector3.ZERO) as Vector3).x, (s.b.get(&"tilt", Vector3.ZERO) as Vector3).x, s.f)
 	if floaty: at.y += 0.12 + sin(t * 2.2) * 0.07
@@ -266,14 +357,14 @@ func _talk(b: StringName) -> Vector3:
 
 # ---------------------------------------------------------------- animals
 func _rot(part: String, x := 0.0, y := 0.0, z := 0.0) -> void:
-	if parts.has(part): parts[part].transform = rest[part] * Transform3D(Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))), Vector3.ZERO)
+	if _has(part): _turn(part, Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))))
 
 func _pose_animal(delta: float) -> void:
 	var y := 0.0
 	var beat := t * 8.5
 	var sw := 26.0 if moving else 0.0
 	for i in 8:
-		if parts.has("leg4"):
+		if _has("leg4"):
 			var ph := 1.0 if (i % 2 == 0) == (i < 4) else -1.0
 			_rot("leg%d" % i, sin(t * 10.0) * sw * 0.38 * ph, sin(t * 10.0) * sw * 0.64 * ph, 0.0)
 		elif i < 4:

@@ -179,6 +179,8 @@ func _mist() -> void:
 	if m != null and m.cam != null and m.cam.is_inside_tree(): _back = maxf(0.0, m.cam.position.distance_to(m.focus if m.scene_view.is_empty() else m.scene_view.at) - USUAL)
 	env.fog_depth_begin = _light_now[2] + _back
 	env.fog_depth_end = _light_now[3] + _back
+	# Nothing can be seen past the end of the mist, so nothing there is drawn.
+	if m != null and m.cam != null: m.cam.far = clampf(env.fog_depth_end + 1.0, 30.0, 90.0)
 	if m != null and m.ink != null and m.ink.visible: m.ink.material_override.set_shader_parameter("mist", Vector2(env.fog_depth_begin, env.fog_depth_end))
 
 ## The sun crosses from east to west by day, and the moon does the same by night.
@@ -462,7 +464,8 @@ func _shadows() -> void:
 		if n >= mm.instance_count: break
 		if not m.is_inside_tree() or not m.is_visible_in_tree() or m.position.distance_squared_to(player.position) > 1000.0 or (m == player and Game.aboard): continue
 		var r := 0.84 * maxf(1.0, m.size.x * 0.9) * (0.7 if m.pick_height < 0.9 else 1.0)
-		mm.set_instance_transform(n, _on_slope(m.flat.x, m.flat.y, r))
+		if m.shade_at != m.flat or m.shade_wide != r: m.shade = _on_slope(m.flat.x, m.flat.y, r); m.shade_at = m.flat; m.shade_wide = r
+		mm.set_instance_transform(n, m.shade)
 		mm.set_instance_color(n, Color(0, 0, 0, 0.55))
 		n += 1
 	mm.visible_instance_count = n

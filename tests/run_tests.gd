@@ -1792,6 +1792,24 @@ func test_together() -> void:
 	Game.message.disconnect(ear)
 	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there is a page for it"); hud.close_windows()
 
+## What keeps the game quick, in ways that nobody would see go wrong.
+func test_quick() -> void:
+	# An animal is one mesh. A new one that is not would be drawn in as many goes as it has parts.
+	for f in DirAccess.get_files_at("res://assets/models"):
+		if not f.begins_with("char_") or not f.ends_with(".glb") or "person" in f: continue
+		var c := CharModel.new(); main.add_child(c); c.setup(f.trim_prefix("char_").trim_suffix(".glb"))
+		var n := 0; for m: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false): n += m.mesh.get_surface_count()
+		check(n >= 1 and n <= 4 and c.body.mesh.get_aabb().size.length() > 0.2 and c.part_bone.size() == c.frame.get_bone_count(), "%s is drawn in %d" % [f, n])
+		if c.part_bone.has("head"):
+			var was := c.frame.get_bone_pose_rotation(c.part_bone.head)
+			c.t = 1.0; c.moving = true; c._pose_person(0.5) if c.humanoid else c._pose_animal(0.5)
+			check(not c.frame.get_bone_pose_rotation(c.part_bone.head).is_equal_approx(was), "and it moves its head: " + f)
+		c.free()
+	check(ProjectSettings.get_setting("rendering/driver/depth_prepass/enable") == false, "nothing is drawn twice")
+	# Everybody close by is posed in every picture, and so are you.
+	var hen: Npc = w.npcs.filter(func(n: Npc) -> bool: return n.model != null and n.model.frame != null)[0]
+	check(p.model._step() == 0.0 and hen.model._step() <= 0.2, "nobody stands still for long")
+
 func test_text() -> void:
 	# Nothing has quietly gone back to being called what it was called in version 2.
 	var old := RegEx.create_from_string("(?i)\\b(kiteshield|tall shield|platebody|breastplate|platelegs|full helm|runes?|battleaxe|greatsword|shortbow|longbow|vambraces|chaps|coif|potion|arrowtips|cape of|goblins?|shrimps?|anchov(y|ies)|sardines?|salmon|tuna|lobsters?|swordfish|sharks?|harpoon|fishing (net|rod|bait)|bird snare|box trap|big bones|cowhide|pay dirt|seed dibber|headless|grimy|uncut|mystic|staff of (air|water|earth|fire)|holy symbol|robe (top|bottom))\\b|\\(\\d\\)|\\(u\\)")

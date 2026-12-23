@@ -123,6 +123,12 @@ static func panel(parent: Node, r: Rect2, tex := "stone") -> Panel:
 	parent.add_child(p)
 	return p
 
+## A round spot. They are all the same little picture in different colours, so that a row of them is drawn in one go.
+static var _spot: Texture2D = load("res://assets/ui/spot.png")
+static func spot(on: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	var full := r * 32.0 / 31.0
+	on.draw_texture_rect(_spot, Rect2(c - Vector2(full, full), Vector2(full, full) * 2.0), false, col)
+
 ## A button made of a stitched patch.
 static func patch(parent: Node, text: String, r: Rect2, fn: Callable, cloth := "heather", sz := 18) -> Button:
 	var b := button(parent, text, r, fn, sz)

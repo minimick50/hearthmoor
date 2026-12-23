@@ -13,6 +13,7 @@ class Loop extends Control:
 	var i := 0
 	var belt: Belt
 	var over := false
+	var fill := Color("#4b3963")
 	func _init() -> void:
 		size = Vector2(46, 46)
 		mouse_entered.connect(func() -> void: over = true; queue_redraw())
@@ -31,12 +32,12 @@ class Loop extends Control:
 				"spell": tex = DB.icon("charm_" + w[1]); on = belt.hud.sel_spell == w[1] or Game.autocast == w[1]; dim = not Actions.can_cast(w[1], true)
 				"vow": tex = DB.icon(DB.prayer(w[1]).icon); on = Game.active_prayers.has(w[1]); dim = Game.lvl("prayer") < int(DB.prayer(w[1]).level)
 				"move": tex = DB.icon(Game.equip.weapon.id) if Game.equip.has("weapon") else null; on = Game.special_on; dim = Combat.special().is_empty()
-		draw_circle(c, 21.0, Color("#1c1328"), true, -1, true)
-		draw_circle(c, 19.5, Color("#c98f2c") if on else (Color("#6b5488") if over else Color("#4b3963")), true, -1, true)
+		# The round spots are drawn by the belt, and the numbers by the sheet over it, so that each kind is drawn all together.
+		var shade := Color("#c98f2c") if on else (Color("#6b5488") if over else Color("#4b3963"))
+		if shade != fill: fill = shade; belt.queue_redraw()
 		if tex: draw_texture_rect(tex, Rect2(c - Vector2(15, 15), Vector2(30, 30)), false, Color(1, 1, 1, 0.35 if dim else 1.0))
 		if w.size() == 2 and w[0] == "move": draw_arc(c, 20.5, -PI / 2.0, -PI / 2.0 + TAU * Game.special_energy / 100.0, 32, Ui.ORANGE, 2.5, true)
 		if n > 1: Overlay.say(self, Vector2(26, 42), Ui.qty_text(n), Ui.CREAM, 15)
-		Overlay.say(self, Vector2(2, 12), str(i + 1), Color("#a894c4"), 13)
 	func _entries() -> Array:
 		var w := what()
 		if w.size() < 2: return []
@@ -75,10 +76,16 @@ func setup(h: Hud) -> void:
 		l.position = Vector2(15 + i * STEP, 6)
 		add_child(l)
 		loops.append(l)
+	var keys := Control.new()
+	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	keys.draw.connect(func() -> void: for l in loops: Overlay.say(keys, l.position + Vector2(2, 12), str(l.i + 1), Color("#a894c4"), 13))
+	add_child(keys)
 	for s: Signal in [Game.inv_changed, Game.equip_changed, Game.prayers_changed, Game.stats_changed]: s.connect(refresh)
 
 func refresh() -> void: for l in loops: l.queue_redraw()
-func _draw() -> void: draw_style_box(_box, Rect2(Vector2.ZERO, Vector2(size.x, 56)))
+func _draw() -> void:
+	draw_style_box(_box, Rect2(Vector2.ZERO, Vector2(size.x, 56)))
+	for l in loops: Ui.spot(self, l.position + l.size / 2.0, 21.0, Color("#1c1328")); Ui.spot(self, l.position + l.size / 2.0, 19.5, l.fill)
 
 func title(i: int) -> String:
 	var w := loops[i].what()

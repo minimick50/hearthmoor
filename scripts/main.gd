@@ -70,7 +70,14 @@ func _ink() -> void:
 	cam.add_child(ink)
 	ink.visible = Settings.read("ink", true)
 
+var _heavy := 0.0
 func _watch_speed(delta: float) -> void:
+	# Four seconds in a row that are not smooth: paint fewer dots, if there are plenty.
+	if not OS.has_feature("editor"):
+		_heavy = _heavy + delta if delta > 1.0 / 44.0 and delta < 0.5 else maxf(0.0, _heavy - delta * 2.0)
+		if _heavy > 4.0:
+			_heavy = 0.0
+			if Settings.soften(): _slow = 0.0; return
 	if ink == null or Settings.read("ink_asked", false) or OS.has_feature("editor") or not ink.visible and not Settings.read("grass"): return
 	# Ten seconds in a row under 24 pictures a second, not counting the odd hiccup.
 	_slow = _slow + delta if delta > 1.0 / 24.0 and delta < 0.5 else maxf(0.0, _slow - delta * 2.0)
@@ -261,8 +268,15 @@ func tile_at(p: Vector3) -> Vector2i:
 	var up := world.map.lift(world.player.tile)
 	return Vector2i(floori(p.x - up.x), floori(p.z - up.z))
 
+var _hover_at := Vector2.INF
+var _hover_in := 0
 func _hover() -> void:
 	var m := get_viewport().get_mouse_position()
+	# What is under a mouse that has not moved is only looked at again now and then.
+	_hover_in -= 1
+	if m == _hover_at and _hover_in > 0: return
+	_hover_at = m
+	_hover_in = 5
 	if hud.mouse_over_ui(m) or hud.menu_open() or Scene.playing:
 		hover = []
 		if not hud.menu_open(): hud.set_action_text([])

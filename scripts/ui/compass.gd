@@ -66,7 +66,8 @@ func _title(m: Array) -> String:
 func _draw() -> void:
 	if hud == null or Game.player == null: return
 	draw_style_box(_box, Rect2(0, 0, size.x, 34))
-	for k in 16:
+	# All the notches, then all the small letters, then the big ones, so that each kind is drawn in one go.
+	for k: int in [1, 3, 5, 7, 9, 11, 13, 15, 2, 6, 10, 14, 0, 4, 8, 12]:
 		var rel := wrapf(k * 22.5 + hud.main.yaw, -180.0, 180.0)
 		if absf(rel) > SIGHT: continue
 		var x := _x(rel)
@@ -100,22 +101,22 @@ func _draw() -> void:
 
 ## The sky, pinned to the end of the strip: where the sun or the moon is, and what is coming down.
 func _dial(c: Vector2) -> void:
-	draw_circle(c, 17.0, Color("#1c1328"), true, -1, true)
+	Ui.spot(self, c, 17.0, Color("#1c1328"))
 	if Game.world.in_depths:
-		draw_circle(c, 14.5, Color("#2c2038"), true, -1, true)
+		Ui.spot(self, c, 14.5, Color("#2c2038"))
 		for i in 3: draw_colored_polygon(PackedVector2Array([c + Vector2(-8 + i * 6, -11 + absf(i - 1.0) * 2.0), c + Vector2(-3 + i * 6, -11 + absf(i - 1.0) * 2.0), c + Vector2(-5.5 + i * 6, -3 + (i % 2) * 5)]), Color("#6b5a80"))
 		return
 	var light := Hours.light()
 	var k := Weather.shown
 	var m := Weather.much
-	draw_circle(c, 14.5, Color(light[0]).lerp(Color("#5d5878"), 0.6 * m if k in ["rain", "storm", "mist"] else 0.0), true, -1, true)
+	Ui.spot(self, c, 14.5, Color(light[0]).lerp(Color("#5d5878"), 0.6 * m if k in ["rain", "storm", "mist"] else 0.0))
 	# The day runs from the first light at 0 to the edge of night at 0.7, and the moon has the rest.
 	var t := Hours.now()
 	var sun: bool = t < 0.70
 	var f := t / 0.70 if sun else (t - 0.70) / 0.30
 	var at := c + Vector2(lerpf(-9.0, 9.0, f), 5.0 - sin(f * PI) * 11.0)
-	if sun: draw_circle(at, 5.0, Color("#ffd27a").lerp(Color("#ff9a5a"), absf(f - 0.45) * 1.6), true, -1, true)
-	else: draw_circle(at, 4.6, Color("#efe8ff"), true, -1, true); draw_circle(at + Vector2(2.2, -1.2), 3.8, light[0], true, -1, true)
+	if sun: Ui.spot(self, at, 5.0, Color("#ffd27a").lerp(Color("#ff9a5a"), absf(f - 0.45) * 1.6))
+	else: Ui.spot(self, at, 4.6, Color("#efe8ff")); Ui.spot(self, at + Vector2(2.2, -1.2), 3.8, light[0])
 	if k != "fair" and m > 0.4:
 		var tm := Time.get_ticks_msec() / 1000.0
 		match k:
@@ -123,7 +124,7 @@ func _dial(c: Vector2) -> void:
 				for i in 4: var y := fposmod(tm * 14.0 + i * 5.3, 14.0) - 5.0; draw_line(c + Vector2(-7 + i * 4.6, y), c + Vector2(-8.4 + i * 4.6, y + 5.0), Color("#dfe4ff"), 1.6, true)
 				if k == "storm": draw_polyline(PackedVector2Array([c + Vector2(2, -9), c + Vector2(-2, 0), c + Vector2(2, 0), c + Vector2(-2, 9)]), Color("#ffe39a"), 2.2, true)
 			"mist": for i in 3: draw_line(c + Vector2(-9 + sin(tm + i) * 2.0, -2 + i * 5), c + Vector2(8 + sin(tm + i) * 2.0, -2 + i * 5), Color(0.95, 0.94, 1.0, 0.75), 2.4, true)
-			"snow": for i in 5: draw_circle(c + Vector2(-8 + i * 4, fposmod(tm * 5.0 + i * 6.1, 18.0) - 8.0), 1.5, Color.WHITE, true, -1, true)
+			"snow": for i in 5: Ui.spot(self, c + Vector2(-8 + i * 4, fposmod(tm * 5.0 + i * 6.1, 18.0) - 8.0), 1.5, Color.WHITE)
 			"dust": for i in 4: var x := fposmod(tm * 22.0 + i * 7.0, 20.0) - 11.0; draw_line(c + Vector2(x, -6 + i * 4), c + Vector2(x + 5, -7 + i * 4), Color("#ffd9a0"), 1.6, true)
 			"haze": draw_arc(at, 8.0, 0, TAU, 20, Color("#ffe0a0", 0.8), 1.6, true)
 	tooltip_text = "%s. %s\nClick to face north. Press M for the map" % [Hours.title(), "%s: %s" % [Weather.title(), Weather.KINDS[Weather.now()][2].left(1).to_lower() + Weather.KINDS[Weather.now()][2].substr(1)] if Weather.now() != "" else ""]
