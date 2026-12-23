@@ -55,6 +55,7 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] The last names that were the usual ones: fish, stones, staffs, robes, herbs, traps, and the roads that spells take
 - [x] Vows are wax seals, spells are paper charms and tickets, and quests have a candle each instead of three colours
 - [x] Coasts with headlands, where there were straight edges
+- [x] Seventeen shapes of fish, where there was one in seventeen colours
 - [ ] Look again at: the people (guards, bandits, ogres), ores and bars, and the first ten minutes
 
 ## Ideas for next, not started
