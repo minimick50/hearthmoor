@@ -8,7 +8,10 @@ const FILE := "res://assets/models/char_person.glb"
 const SKIN := ["face", "neck", "hands"]
 const HAIR := ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "hair_bald"]
 const COVERS_HAIR := ["helm", "helm_open", "hood"]
-const HATS := ["wizhat", "strawhat", "cook_hat", "crown"]
+const HATS := ["wizhat", "strawhat", "cook_hat", "crown", "widehat", "bicorne"]
+## Armour is iron underneath, whatever it is called. The colour of the metal is strongest in the trim and in the quilting.
+const IRON := Color("#94938f")
+static func metal(col: String) -> String: return "#" + Color(col).lerp(IRON, 0.68).to_html(false)
 
 static var bones: Array = []            # [name, parent index, rest transform]
 static var skin: Skin
@@ -94,7 +97,7 @@ static func compose(list: Array, cols: Dictionary) -> ArrayMesh:
 static func outfit(look: Dictionary) -> Array:
 	if look.has("parts"):
 		var own: Array = SKIN + Array(look.parts)
-		if "helm" in own or "goblin_face" in own: own.erase("face")
+		if "goblin_face" in own or look.get("empty", false): own.erase("face")
 		return own
 	var show: Array = look.get("show", [])
 	var out: Array = SKIN.duplicate()
@@ -106,13 +109,12 @@ static func outfit(look: Dictionary) -> Array:
 	for h: String in show: if h in ["helm", "wizhat", "crown"]: hat = h
 	if "coif" in show: hat = "hood"
 	if hat != "": out.append(hat)
-	if hat == "helm": out.erase("face")
 	if not hat in COVERS_HAIR:
 		var long := "hair_long" in show
 		if hat in HATS and hat != "crown": out.append("under_long" if long else "under")
 		elif long: out.append("hair_long")
 		elif "hair" in show: out.append(["hair", "hair_side", "hair_crop"][absi(hash(look.get("shirt", ""))) % 3])
-	if "beard" in show and hat != "helm": out.append("beard")
+	if "beard" in show: out.append("beard")
 	if plate: out.append_array(["plate", "plate_arms" if "pauldronR" in show else "sleeves"])
 	elif gown: out.append_array(["robe", "sleeves_wide"])
 	else: out.append_array(["tunic" if absi(hash(look.get("legs", ""))) % 2 else "shirt", "sleeves"])
@@ -130,32 +132,42 @@ static func dressed(equip: Dictionary, look: Dictionary) -> Array:
 	var hat: Dictionary = item.call("head")
 	var hair: String = look.get("style", "hair")
 	if hair == "bald": hair = "hair_bald" if look.get("tonsure", false) else ""
-	var hides_face := false
 	if not hat.is_empty():
 		# Every kind of hat is worn as one of the shapes that people have.
-		var kind: String = {"coif": "hood", "cap": "strawhat", "plume_hat": "strawhat", "society_hat": "strawhat", "woolly_hat": "coif", "nightcap": "coif", "s_nightcap": "coif", "la_wreath": "crown"}.get(hat.model, hat.model)
+		var kind: String = {"coif": "hood", "brimhat": "widehat", "cookhat": "cook_hat", "cap": "strawhat", "plume_hat": "strawhat", "society_hat": "strawhat", "woolly_hat": "coif", "nightcap": "coif", "s_nightcap": "coif", "la_wreath": "crown"}.get(hat.model, hat.model)
 		if hat.has("wear"): kind = hat.wear
 		out.append(kind)
-		cols["head"] = hat.col
-		hides_face = kind == "helm"
+		cols["head"] = metal(hat.col) if kind == "helm" else hat.col
+		if kind == "helm": cols["trim"] = hat.get("trim", hat.col)
 		hair = "" if kind in COVERS_HAIR else ("under_long" if hair in ["hair_long", "hair_tail"] else ("under" if hair != "" else ""))
-	if hides_face: out.erase("face")
 	if hair != "": out.append(hair)
-	if look.get("beard", false) and not hides_face: out.append(look.get("beard_style", "beard"))
+	if look.get("beard", false): out.append(look.get("beard_style", "beard"))
 	var body: Dictionary = item.call("body")
 	match body.get("model", ""):
-		"platebody": out.append_array(["plate", "plate_arms"]); cols["plate"] = body.col; cols["trim"] = body.get("trim", Color(body.col).darkened(0.35).to_html())
+		"platebody": out.append_array(["plate", "plate_arms"]); cols["plate"] = metal(body.col); cols["trim"] = body.get("trim", body.col)
 		"robetop": out.append_array(["robe", "sleeves_wide"]); cols["shirt"] = body.col; cols["trim"] = body.get("trim", "#d8b84a")
 		"leatherbody": out.append_array(["jerkin", "sleeves"]); cols["shirt"] = body.col; cols["trim"] = Color(body.col).darkened(0.4).to_html()
 		_: out.append_array([look.get("top", "tunic"), "sleeves"])
 	var legs: Dictionary = item.call("legs")
 	match legs.get("model", ""):
-		"platelegs": out.append("plate_legs"); cols["legs"] = legs.col; if not cols.has("plate"): cols["trim"] = Color(legs.col).darkened(0.35).to_html()
+		"platelegs": out.append("plate_legs"); cols["legs"] = metal(legs.col); if not cols.has("plate") and hat.is_empty(): cols["trim"] = legs.col
 		"robeskirt": out.append("skirt"); cols["legs"] = legs.col
 		"chaps": out.append("trousers"); cols["legs"] = legs.col
 		_: out.append("trousers")
 	if equip.has("hands"): out.append("gauntlets"); cols["hands"] = item.call("hands").col
 	out.append("boots"); if equip.has("feet"): cols["feet"] = item.call("feet").col
-	if equip.has("cape"): out.append("cape"); cols["cape"] = item.call("cape").col
+	if equip.has("cape"):
+		out.append("cape"); cols["cape"] = item.call("cape").col
+		if not "plate_arms" in out: out.append("mantle")
+	# What somebody has on to cross a moor, where there is room for it.
+	cols["scarf"] = look.get("scarf", "#a8482a")
+	for k: String in look.get("kit", []):
+		if k == "scarf" and (out.has("mantle") or out.has("hood") or out.has("plate")): continue
+		if k == "pack" and out.has("cape"): continue
+		if k == "widehat":
+			if not hat.is_empty(): continue
+			cols["head"] = look.get("hat", "#6a5238")
+			for h: String in HAIR: if out.has(h): out[out.find(h)] = "under_long" if h in ["hair_long", "hair_tail"] else "under"
+		out.append(k)
 	if equip.has("neck"): out.append("necklace"); cols["neck"] = item.call("neck").col; cols["gem"] = item.call("neck").get("col2", "#ffffff")
 	return [out, cols]

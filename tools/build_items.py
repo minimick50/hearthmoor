@@ -12,9 +12,13 @@ def it(*names, view=(62,0,25)):
         for n in names: F[n] = (f, view)
         return f
     return d
-LONG=(90,45,0); 
+LONG=(90,45,0)
+IRON="#94938f"
+def iron(c): return dye(mix(c,IRON,.68),"metal")      # the same rule as People.metal(): iron underneath, colour in the trim
+def edge(c): return dye(mix(c,"#c4c6c8",.52),"metal") # a blade or a tool: brighter, and still told apart at a glance
+def band(m,c,*zs): [m.cyl((0,0,z),.038,.038,.055,c,6) for z in zs]
 def blade(m,c,l,w,g=.2,grip=WD):
-    m.cyl((0,0,0),.03,.03,g,grip,5); m.box((0,0,g/2),(w*2.6,.06,.04),"#c9a23a"); m.ball((0,0,-g/2),.04,"#c9a23a"); m.box((0,0,g/2+l/2),(w,.035,l),c,top=.75); m.cyl((0,0,g/2+l),w*.53,0,w*1.4,c,4,base=True,scale=(1,.35,1))
+    m.cyl((0,0,0),.03,.03,g,grip,5); e=edge(c); [m.box((x*w*.75,0,g/2+.012),(w*1.6,.06,.045),c,(0,x*-16,0)) for x in(-1,1)]; m.ball((0,0,-g/2-.01),.045,c); m.box((0,0,g/2+l/2),(w*1.08,.035,l),e,top=.80); m.box((0,0,g/2+l*.42),(w*.26,.045,l*.80),shade(e,.72)); m.cyl((0,0,g/2+l),w*.61,0,w*1.5,e,4,base=True,scale=(1,.35,1))
 @it("dagger",view=LONG)
 def f(m,c,d): blade(m,c,.3,.075,.15)
 @it("sword",view=LONG)
@@ -23,13 +27,13 @@ def f(m,c,d): blade(m,c,.62,.085)
 def f(m,c,d): blade(m,c,.95,.13,.32)
 def haft(m,l,z=-.15): m.cyl((0,0,z),.028,.028,l,WD,5,base=True)
 @it("battleaxe",view=LONG)
-def f(m,c,d): haft(m,.95); [m.poly([(s*.03,.5),(s*.28,.4),(s*.33,.58),(s*.28,.76),(s*.03,.66)][::s],.04,c) for s in(1,-1)]
+def f(m,c,d): haft(m,.95); band(m,c,.36,.80); [(m.poly([(s*.03,.5),(s*.26,.38),(s*.34,.58),(s*.26,.78),(s*.03,.66)][::s],.04,edge(c)),m.poly([(s*.04,.53),(s*.17,.49),(s*.19,.58),(s*.17,.67),(s*.04,.63)][::s],.055,c)) for s in(1,-1)]
 @it("axe",view=LONG)
-def f(m,c,d): haft(m,.75); m.poly([(-.05,.42),(.2,.33),(.24,.46),(.2,.6),(-.05,.54)],.05,c)
+def f(m,c,d): haft(m,.75); band(m,c,.34,.60); m.poly([(-.05,.42),(.2,.31),(.25,.46),(.2,.62),(-.05,.54)],.05,edge(c)); m.poly([(-.06,.43),(.08,.40),(.08,.56),(-.06,.53)],.07,c)
 @it("pickaxe",view=LONG)
-def f(m,c,d): haft(m,.8); m.poly([(-.38,.42),(-.1,.53),(.1,.53),(.38,.42),(.12,.63),(-.12,.63)],.06,c)
+def f(m,c,d): haft(m,.8); band(m,c,.40); m.poly([(-.40,.40),(-.1,.53),(.1,.53),(.40,.40),(.13,.64),(-.13,.64)],.06,edge(c)); m.box((0,0,.585),(.13,.10,.14),c)
 @it("hammer",view=LONG)
-def f(m,c,d): haft(m,.5); m.box((0,0,.38),(.3,.12,.13),c)
+def f(m,c,d): haft(m,.5); band(m,c,.26); m.box((0,0,.38),(.3,.12,.13),edge(c)); m.box((0,0,.38),(.07,.13,.14),c)
 @it("staff",view=LONG)
 def f(m,c,d): m.cyl((0,0,-.6),.03,.035,1.35,c,6,base=True); m.ball((0,0,.85),.1,d); [m.box((x*.09,0,.8),(.03,.04,.18),c,(0,x*18,0)) for x in(-1,1)]
 @it("harpoon",view=LONG)
@@ -53,7 +57,7 @@ def f(m,c,d): m.box((0,0,0),(.62,.44,.03),c); m.box((0,.06,.02),(.5,.02,.012),sh
 @it("tally",view=LONG)
 def f(m,c,d): m.box((0,0,.2),(.09,.05,1.0),c); [m.box((.03,0,z),(.06,.07,w),"#3a2618") for z,w in ((-.18,.09),(-.02,.09),(.14,.09),(.3,.05),(.4,.05),(.5,.03),(.58,.012),(.62,.012),(.66,.012))]
 @it("maul",view=LONG)
-def f(m,c,d): haft(m,1.0,-.3); m.cyl((0,0,.72),.17,.2,.34,c,9); m.ring((0,0,.86),.18,.025,shade(c,1.2),9,4); m.ball((0,0,.93),.1,shade(c,.8))
+def f(m,c,d): haft(m,1.0,-.3); band(m,c,.46); m.cyl((0,0,.72),.17,.2,.34,edge(c),9); m.ring((0,0,.86),.19,.028,c,9,4); m.ring((0,0,.58),.17,.024,c,9,4); m.ball((0,0,.93),.1,shade(edge(c),.8))
 @it("hand_bell",view=(80,0,20))
 def f(m,c,d): m.lathe([(.26,-.2),(.22,-.1),(.15,.12),(.09,.2),(.02,.22)],c,10); m.ball((0,0,-.2),.06,shade(c,.7)); m.cyl((0,0,.22),.03,.035,.26,WD,6,base=True)
 @it("shears",view=LONG)
@@ -85,14 +89,32 @@ def f(m,c,d): [arrow1(m,c,x,0,0,z) for x,z in((-.12,0),(0,.06),(.12,0))]
 def f(m,c,d): [arrow1(m,c,x,0,1,z) for x,z in((-.14,0),(0,.06),(.14,0))]
 @it("arrowtips")
 def f(m,c,d): [m.cyl((x,y,.04),.08,0,.24,c,4,(90,0,a),scale=(1,.5,1)) for x,y,a in((-.15,.1,20),(.15,.12,-30),(0,-.12,60),(.2,-.1,140))]
-@it("helm",view=(78,0,28))
-def f(m,c,d): m.box((0,0,0),(.4,.42,.46),c,top=.8); m.box((0,-.215,.05),(.32,.04,.05),"#15120f"); m.box((0,-.22,-.1),(.04,.04,.22),shade(c,.8)); m.box((0,0,.28),(.06,.4,.12),"#b03030")
-@it("platebody",view=(82,0,20))
-def f(m,c,d): m.box((0,0,-.14),(.42,.26,.3),c,top=1.15); m.box((0,0,.16),(.56,.32,.32),c,top=.85); m.box((0,-.17,.05),(.05,.05,.5),shade(c,1.2)); [m.ball((x*.33,0,.22),.14,shade(c,.88),(1,1,.8)) for x in(-1,1)]
-@it("platelegs","chaps",view=(82,0,20))
+@it("helm",view=(68,0,22))
+def f(m,c,d):
+    k=iron(c); m.lathe([(.26,-.02),(.255,.08),(.205,.19),(.12,.27),(.02,.30)],k,14); m.lathe([(.25,-.01),(.40,-.10),(.47,-.17),(.455,-.185),(.24,-.04)],k,14); m.ring((0,0,-.175),.47,.026,c,16,4); m.lathe([(.272,-.02),(.268,.045)],c,14)
+    [m.ball((math.cos(a)*.27,math.sin(a)*.27,.012),.024,k) for a in [i*math.pi/4 for i in range(8)]]; m.lathe([(.035,.28),(.065,.34),(.045,.41),(.006,.50)],c,7)
+@it("platebody",view=(80,0,18))
+def f(m,c,d):
+    k=iron(c); m.lathe([(.235,-.16),(.27,-.02),(.30,.14),(.27,.27),(.14,.34)],k,14,scale=(1,.68,1)); m.lathe([(.245,-.14),(.29,-.26),(.33,-.40),(.31,-.40),(.23,-.14)],c,16,scale=(1,.72,1)); m.lathe([(.15,.31),(.125,.40),(.145,.45),(.11,.42)],c,12,scale=(1,.8,1))
+    m.lathe([(.25,-.17),(.262,-.12)],"#5a3b22",14,scale=(1,.72,1)); m.box((0,-.185,-.145),(.07,.03,.07),"#d8b84a")
+    m.box((0,-.205,.11),(.25,.04,.25),c); m.box((0,-.22,.11),(.19,.04,.19),"#17100e"); m.box((0,-.226,.055),(.17,.04,.08),"#ff7a20"); [m.ball((x,-.24,.085),.034,h,(1.2,.5,1)) for x,h in((-.04,"#ffb040"),(.045,"#ff9a30"))]; [m.box((x*.055,-.245,.11),(.018,.02,.20),c) for x in(-1,0,1)]
+    for x in(-1,1): m.lathe([(.005,.10),(.09,.085),(.17,.03),(.19,-.05),(.16,-.045)],k,12,pos=(x*.33,0,.22),rot=(0,x*34,0)); m.ring((x*.305,0,.18),.185,.018,c,12,4,(0,x*34,0)); m.ball((x*.39,0,.315),.038,c)
+@it("platelegs",view=(82,0,20))
+def f(m,c,d):
+    k=iron(c); m.box((0,0,.3),(.42,.26,.16),shade(k,.85)); m.box((0,0,.375),(.44,.28,.05),"#5a3b22"); m.box((0,-.145,.375),(.07,.02,.06),"#d8b84a")
+    for x in(-1,1): m.box((x*.12,0,.03),(.18,.2,.42),k); m.box((x*.12,0,-.36),(.15,.17,.38),shade(k,.92)); m.ball((x*.12,-.075,-.17),.105,c,(.95,.7,.8)); m.box((x*.12,0,-.54),(.165,.185,.04),c)
+@it("chaps",view=(82,0,20))
 def f(m,c,d): m.box((0,0,.3),(.42,.26,.16),shade(c,.85)); [(m.box((x*.12,0,.03),(.18,.2,.42),c),m.box((x*.12,0,-.36),(.15,.17,.38),shade(c,.92)),m.box((x*.12,-.08,-.17),(.18,.1,.13),shade(c,1.15))) for x in(-1,1)]
-@it("shield",view=(82,0,20))
-def f(m,c,d): m.poly([(0,-.5),(.3,-.05),(.32,.36),(0,.46),(-.32,.36),(-.3,-.05)],.07,c); m.poly([(0,-.38),(.2,-.03),(.22,.27),(0,.34),(-.22,.27),(-.2,-.03)],.05,shade(c,.72),pos=(0,-.03,0)); m.box((0,-.07,.02),(.07,.04,.6),shade(c,1.2)); m.box((0,-.07,.1),(.4,.04,.07),shade(c,1.2))
+@it("shield",view=(80,0,20))
+def f(m,c,d):
+    """Round, painted in quarters like a pie, with a boss that has a flame on it."""
+    n=16; R=.42; k=iron(c); q=[shade(c,.96),"#e6dcc2"]
+    for i in range(n):
+        a,b=(math.tau*(i+.5+t)/n for t in(0,1)); g=[(0,-.075,0),(math.cos(a)*R,-.01,math.sin(a)*R),(math.cos(b)*R,-.01,math.sin(b)*R)]; h=q[(i*4//n)%2]
+        m._add(g,[(0,1,2)],h,tex="grain"); m._add([(0,-.02,0),(math.cos(a)*R,.03,math.sin(a)*R),(math.cos(b)*R,.03,math.sin(b)*R)],[(2,1,0)],"#6a4a2e",tex="grain")
+    m.ring((0,.008,0),R,.034,k,16,5,(90,0,0)); [m.ball((math.cos(a)*R,-.03,math.sin(a)*R),.022,shade(k,1.2)) for a in[j*math.pi/4 for j in range(8)]]
+    m.lathe([(.15,0),(.135,.05),(.085,.10),(.02,.12)],k,12,pos=(0,-.05,0),rot=(90,0,0)); m.lathe([(.162,0),(.162,.022)],shade(k,.8),12,pos=(0,-.055,0),rot=(90,0,0))
+    m.poly([(-.045,-.06),(.045,-.06),(.062,-.005),(.03,.035),(.012,.09),(-.02,.045),(-.058,.0)],.03,"#ff8a30",pos=(0,-.165,0)); m.poly([(-.02,-.05),(.022,-.05),(.028,-.012),(.004,.035),(-.026,-.008)],.03,"#ffd060",pos=(0,-.176,0)); m.box((0,.06,0),(.34,.03,.05),"#5a3b22")
 @it("ore")
 def f(m,c,d): m.ball((0,0,0),.3,d,(1.1,1,.8),1,.12); [m.ball((math.cos(a)*.2,math.sin(a)*.2-.06,.14),.11,c,(1,1,.8),1,.15) for a in(0,1.3,2.6,3.9,5.2)]; m.ball((0,-.1,.23),.1,c)
 @it("essence")
@@ -146,8 +168,17 @@ def f(m,c,d): m.box((0,0,-.14),(.4,.24,.32),c,top=1.15); m.box((0,0,.16),(.52,.2
 def f(m,c,d): m.box((0,0,-.05),(.4,.24,.55),c,top=1.1); [m.box((x*.32,0,.05),(.17,.2,.46),shade(c,.88),(0,-x*28,0),top=.7) for x in(-1,1)]; m.box((0,-.13,0),(.07,.03,.55),"#d8b84a"); m.box((0,-.02,.24),(.2,.24,.06),"#d8b84a")
 @it("robeskirt",view=(82,0,20))
 def f(m,c,d): m.lathe([(.36,-.4),(.27,0),(.17,.35),(.12,.35)],[c,shade(c,1.1),c],9,scale=(1,.8,1)); m.lathe([(.37,-.42),(.36,-.34),(.3,-.34)],"#d8b84a",9,scale=(1,.8,1))
-@it("wizhat",view=(75,0,20))
-def f(m,c,d): m.cyl((0,0,-.2),.4,.4,.04,c,10); m.cyl((0,0,-.18),.22,.1,.38,c,8,base=True); m.cyl((0,0,.19),.1,0,.3,shade(c,.88),7,(0,28,0),base=True); m.cyl((0,0,-.13),.225,.205,.07,"#d8b84a",8)
+@it("wizhat",view=(64,0,22))
+def f(m,c,d):
+    if d=="#6b4a2b": d="#d8b84a"
+    m.lathe([(.30,.0),(.50,-.03),(.50,-.055),(.28,-.03)],c,16); m.lathe([(.255,-.03),(.25,.12),(.225,.24),(.165,.29),(.09,.25)],c,12,rot=(6,6,0)); m.lathe([(.264,-.01),(.262,.055)],d,12)
+    for a,h in((250,.15),(302,.10),(205,.09),(20,.16),(120,.07)): a=math.radians(a); x,y=math.cos(a)*.385,math.sin(a)*.385; m.cyl((x,y,-.03),.055,.046,.025,"#e8dcb8",7,base=True); m.cyl((x,y,-.02),.036,.032,h,"#f4ecd0",7,base=True); m.ball((x,y,h+.03),.030,"#ffb040",(1,1,1.8)); m.ball((x,y-.012,h+.022),.017,"#fff0a0",(1,1,1.6))
+@it("brimhat",view=(66,0,22))
+def f(m,c,d): m.lathe([(.26,.0),(.47,-.02),(.48,-.045),(.25,-.03)],c,16); m.lathe([(.25,-.03),(.235,.14),(.19,.23),(.03,.24)],c,14); m.lathe([(.262,-.01),(.258,.055)],"#8a3a30" if d=="#6b4a2b" else d,14)
+@it("cookhat",view=(76,0,20))
+def f(m,c,d): m.lathe([(.22,-.24),(.22,-.02),(.32,.06),(.33,.20),(.22,.30),(.02,.32)],c,12); m.lathe([(.228,-.24),(.228,-.16)],shade(c,.86),12)
+@it("bicorne",view=(76,0,16))
+def f(m,c,d): m.poly([(-.50,-.12),(.50,-.12),(.42,.02),(.20,.20),(0,.27),(-.20,.20),(-.42,.02)],.07,c,pos=(0,-.10,0)); m.poly([(-.44,-.12),(.44,-.12),(.34,.06),(0,.21),(-.34,.06)],.07,shade(c,.8),pos=(0,.10,0)); m.box((0,-.145,-.10),(.92,.02,.035),d); m.cyl((.18,-.15,.04),.055,.055,.02,"#b52a2a",9,(90,0,0)); m.ball((.18,-.165,.04),.024,d)
 @it("wool")
 def f(m,c,d): m.ball((0,0,0),.24,c,(1,1,1),1,.08); m.ball((.2,.05,-.03),.17,shade(c,.93),sub=1,rough=.08); m.ball((-.18,.08,-.04),.18,shade(c,.96),sub=1,rough=.08); m.ball((0,-.18,-.05),.16,c,sub=1,rough=.08)
 @it("tinderbox")
@@ -194,7 +225,12 @@ def f(m,c,d): [m.cyl((x,y,z),.13,.13,.045,shade(c,.9+.07*(i%3)),9) for i,(x,y,z)
 @it("boots",view=(65,0,50))
 def f(m,c,d): [(m.box((x*.15,.08,.08),(.16,.2,.36),c),m.box((x*.15,-.05,-.13),(.17,.42,.13),shade(c,.85),topy=.8),m.box((x*.15,.08,.24),(.19,.23,.07),shade(c,1.2))) for x in(-1,1)]
 @it("cape",view=(80,0,20))
-def f(m,c,d): m.poly([(-.16,.4),(-.34,-.4),(0,-.46),(.34,-.4),(.16,.4)],.06,c); m.box((0,-.05,.38),(.36,.08,.07),"#d8b84a")
+def f(m,c,d):
+    """A cloak with a hood, hung up by the neck, in folds."""
+    n=18; ring=lambda z,rx,ry,k: [(math.cos(math.tau*i/n)*rx*(1 if i%2 else 1-k),math.sin(math.tau*i/n)*ry*(1 if i%2 else 1-k),z+(.02*math.sin(i*2.1) if k>.08 else 0)) for i in range(n)]
+    R=[[Vector(p) for p in ring(*q)] for q in((.30,.10,.09,0),(.24,.20,.14,.02),(.13,.26,.17,.05),(-.12,.29,.18,.09),(-.44,.36,.21,.13))]; m.loft(R,lambda k,i: c if (i//2)%2 else shade(c,.86),tex="cloth",caps=(False,True))
+    H=[[Vector(p) for p in ring(*q)] for q in((.26,.13,.12,0),(.34,.17,.15,0),(.44,.155,.14,0),(.52,.09,.085,0),(.55,.02,.02,0))]; m.loft(H,shade(c,.94),tex="cloth"); m.ball((0,-.085,.385),.118,shade(c,.32),(1,.62,1.12),2)
+    M=[[Vector(p) for p in ring(*q)] for q in((.285,.15,.13,0),(.20,.27,.185,.02),(.09,.31,.205,.08))]; m.loft(M,lambda k,i: shade(c,1.12) if i%2 else shade(c,1.0),tex="cloth",caps=(False,False)); m.ball((0,-.165,.245),.042,"#d8b84a" if d=="#6b4a2b" else d,(1,.6,1)); m.ball((0,-.192,.245),.020,"#ff8a30")
 @it("book",view=(50,0,30))
 def f(m,c,d): m.box((0,0,0),(.42,.54,.14),"#efe6cf"); m.box((0,0,.08),(.46,.58,.03),c); m.box((0,0,-.08),(.46,.58,.03),c); m.box((-.23,0,0),(.03,.58,.18),c); m.box((0,0,.1),(.2,.05,.02),"#d8b84a")
 @it("key",view=LONG)
@@ -245,16 +281,23 @@ def render_setup(scene):
     if bg: bg.inputs[0].default_value=(1,1,1,1); bg.inputs[1].default_value=.55
     s=bpy.data.lights.new("s","SUN"); s.energy=2.6; so=bpy.data.objects.new("s",s); so.rotation_euler=(math.radians(35),math.radians(-30),0); scene.collection.objects.link(so)
     c=bpy.data.cameras.new("c"); c.type="ORTHO"; co=bpy.data.objects.new("c",c); co.location=(0,0,10); scene.collection.objects.link(co); scene.camera=co; return co
-RES=36
+RES=144; INK=(.115,.065,.155)
 def outline(path):
+    """Draws a line of ink round it, and makes it half the size, which leaves the edges smooth."""
     img=bpy.data.images.load(path,check_existing=False); a=np.array(img.pixels[:]).reshape(RES,RES,4); bpy.data.images.remove(img)
-    s=a[...,3]>.45; o=np.zeros_like(a); o[s]=a[s]; o[s,3]=1; e=np.zeros_like(s)
-    e[1:]|=s[:-1]; e[:-1]|=s[1:]; e[:,1:]|=s[:,:-1]; e[:,:-1]|=s[:,1:]; e&=~s; o[e]=(.03,.02,.01,1)
-    n=bpy.data.images.new("o",RES,RES,alpha=True); n.pixels=o.ravel().tolist(); n.filepath_raw=path; n.file_format="PNG"; n.save(); bpy.data.images.remove(n)
+    al=a[...,3]; ink=np.zeros_like(al)
+    for dy in range(-4,5):
+        for dx in range(-4,5):
+            if dx*dx+dy*dy>18: continue
+            q=np.zeros_like(al); q[max(0,dy):RES+min(0,dy),max(0,dx):RES+min(0,dx)]=al[max(0,-dy):RES+min(0,-dy),max(0,-dx):RES+min(0,-dx)]; ink=np.maximum(ink,q)
+    pre=a[...,:3]*al[...,None]+np.array(INK)*((1-al)*ink)[...,None]; A=al+(1-al)*ink; h=RES//2
+    pre=pre.reshape(h,2,h,2,3).mean((1,3)); A=A.reshape(h,2,h,2).mean((1,3)); o=np.zeros((h,h,4)); o[...,:3]=pre/np.maximum(A,1e-4)[...,None]; o[...,3]=A
+    n=bpy.data.images.new("o",h,h,alpha=True); n.pixels=o.ravel().tolist(); n.filepath_raw=path; n.file_format="PNG"; n.save(); bpy.data.images.remove(n)
 
 if __name__=="__main__":
     import glob, importlib.util
     for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
+        if "def items(" not in open(f_).read(): continue      # those that only write a table would do it four times at once
         sp=importlib.util.spec_from_file_location("pack_"+os.path.basename(f_)[:-3],f_); m_=importlib.util.module_from_spec(sp); sp.loader.exec_module(m_)
         if hasattr(m_,"items"): m_.items(F,globals())
     k,n=(int(x) for x in sys.argv[1].split("/")) if len(sys.argv)>1 else (0,1)
@@ -278,6 +321,6 @@ if __name__=="__main__":
         if view is LONG: R=Euler((0,0,math.radians(-40))).to_matrix() @ Euler((math.radians(-90),0,0)).to_matrix() @ Euler((0,0,math.radians(18))).to_matrix()
         o.rotation_mode="QUATERNION"; o.rotation_quaternion=R.to_quaternion()
         vs=[R@v.co for v in o.data.vertices]; lo=[min(v[a] for v in vs) for a in(0,1)]; hi=[max(v[a] for v in vs) for a in(0,1)]
-        o.location=(-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,0); cam.data.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1],.42)*1.12
+        o.location=(-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,0); cam.data.ortho_scale=max(hi[0]-lo[0],hi[1]-lo[1],.42)*1.10
         p=f"{ROOT}/assets/icons/{id}.png"; sc.render.filepath=p; bpy.ops.render.render(write_still=True); outline(p); bpy.data.objects.remove(o)
     print("ITEMS done",k)

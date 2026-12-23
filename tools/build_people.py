@@ -214,22 +214,30 @@ def hood(m):
     m.loft(R, fold, "head", tex="cloth", closed=False); m.loft([oval((0, .008, 1.445), .190, .125, 12, 2.2), oval((0, .008, 1.505), .150, .112, 12, 2.2), oval((0, .010, 1.56), .118, .100, 12)], G, "head", tex="cloth", bones=["chest", "chest", ("chest", "head", .5)], caps=(False, False))
 
 # ------------------------------------------------------------------ armour. "plate" is the metal, "trim" the edging
+def grate(m, z, y, w=.150, h=.150):
+    """The stove door: a frame, the dark, a coal that is still going, and bars."""
+    m.box((0, y, z), (w, .026, h), W, mat="trim", tex="metal"); m.box((0, y-.010, z), (w*.76, .022, h*.74), "#17100e"); m.box((0, y-.014, z-h*.22), (w*.68, .022, h*.30), "#ff7a20"); m.ball((-w*.12, y-.022, z-h*.12), h*.13, "#ffb040", (1.2, .5, 1)); m.ball((w*.14, y-.022, z-h*.14), h*.11, "#ff9a30", (1.2, .5, 1))
+    [m.box((x*w*.22, y-.026, z), (w*.075, .012, h*.80), W, mat="trim", tex="metal") for x in (-1, 0, 1)]; m.box((w*.52, y-.010, z), (.012, .022, .040), D, mat="trim")
+def quilt(m, rows, n=20):
+    """A padded skirt in the colour of the trim, sewn in upright rolls."""
+    m.loft([[p*1.0 if i % 2 else Vector((p.x*.935, p.y*.935, p.z)) for i, p in enumerate(oval((0, .004, z), rx, ry, n, 2.2))] for z, rx, ry in rows], lambda k, i: (W, G)[i % 2], "trim", tex="cloth", bones=["hips"]*len(rows), caps=(False, False))
 @part
 def plate(m):
+    """Hearthplate. There is a little grate over the heart, to put a coal in, because it is cold on the moor. Quilted underneath."""
     R = body(.026, 2, 8, 16, {2: (.0, .0), 3: (.004, .006), 4: (.008, .014), 5: (.010, .014), 6: (.006, .008), 7: (.004, .004)})
-    for k, r in enumerate(R):       # a ridge down the middle of the breastplate
-        for p in r:
-            if p.y < 0 and abs(p.x) < .05: p.y -= .016*math.sin(math.pi*min(1, (k+.6)/5))
-    m.loft(R, lambda k, i: (W, "#f4f4f4", "#e8e8e8")[(k+i//3) % 3], "plate", tex="metal", bones=TB[2:8])
-    for j, (z, g) in enumerate(((1.035, .032), (.975, .044), (.915, .056))): m.loft([oval((0, 0, z-.034), .160+g, .112+g, 16, 2.3), oval((0, 0, z+.030), .150+g-.010, .104+g-.010, 16, 2.3)], (W, G, D)[j], "plate", tex="metal", bones=["hips", "hips"], caps=(False, False))
-    m.loft([oval((0, 0, .868), .220, .172, 16, 2.3), oval((0, 0, .888), .218, .170, 16, 2.3)], W, "trim", bones=["hips"]*2, caps=(False, False))
-    m.loft([oval((0, .004, 1.488), .122, .098, 12), oval((0, .004, 1.548), .088, .086, 12), oval((0, .004, 1.562), .096, .094, 12)], [G, W], "plate", tex="metal", bones=["chest", ("chest", "head", .7), ("chest", "head", .7)], caps=(False, False)); belt(m, g=.046)
+    m.loft(R, lambda k, i: (W, "#f4f4f4", "#e8e8e8")[(k+i//3) % 3], "plate", tex="metal", bones=TB[2:8]); m.bone = "chest"
+    grate(m, 1.318, -.166)
+    for x in (-1, 1): [m.ball((x*.118, -.150+.02*abs(z-1.32), z), .011, W, (1, .6, 1), mat="trim") for z in (1.22, 1.42)]
+    m.loft([oval((0, 0, 1.000), .172, .124, 16, 2.3), oval((0, 0, 1.062), .158, .114, 16, 2.3)], W, "plate", tex="metal", bones=["hips", "hips"], caps=(False, False))
+    quilt(m, ((1.020, .162, .114), (.940, .184, .136), (.862, .204, .156), (.800, .214, .166)))
+    m.loft([oval((0, .004, 1.480), .126, .100, 12), oval((0, .004, 1.545), .092, .090, 12), oval((0, .004, 1.585), .102, .100, 12)], [G, W], "trim", tex="cloth", bones=["chest", ("chest", "head", .7), ("chest", "head", .6)], caps=(False, False)); belt(m, g=.034)
 @part
 def plate_arms(m):
+    """Quilted sleeves, a pot lid on each shoulder, and iron from the elbow down."""
     for s, x in SIDES:
-        a, f = "arm"+s, "fore"+s; m.loft(flip(arm(x, .016, 2, 6), x), G, "plate", tex="mail", bones=[a, a, (a, f, .85), (a, f, .5)])
-        for j, (dz, r, w) in enumerate(((0, .108, .65), (-.044, .100, .85), (-.082, .090, 1.0))): m.loft(flip(tube([(x*(.145+.018*j), 0, 1.522+dz), (x*(.198+.008*j), 0, 1.506+dz), (x*(.254-.002*j), 0, 1.448+dz), (x*(.268-.003*j), 0, 1.392+dz)], [r*.45, r*.90, r, r*1.0], 10, 2.0), x), (W, G, D)[j], "plate", tex="metal", bones=[(a, "chest", w*.8), (a, "chest", w), a, a], caps=(True, False))
-        m.loft(flip(tube([(x*.243, .006, 1.232), (x*.244, .006, 1.185), (x*.246, .004, 1.138)], [.054, .070, .058], 8), x), W, "trim", tex="metal", bones=[(a, f, .6), (a, f, .5), (a, f, .3)]); m.loft(flip(arm(x, .017, 6, 9, {6: .004, 8: .012}), x), W, "plate", tex="metal", bones=[f]*3)
+        a, f = "arm"+s, "fore"+s; m.loft(flip(arm(x, .018, 1, 6, {2: .010, 4: .008}), x), lambda k, i: (W, G)[(k+i) % 2], "trim", tex="cloth", bones=[("chest", a, .5), a, a, (a, f, .85), (a, f, .5)]); m.bone = a
+        m.lathe([(.004, .052), (.048, .046), (.094, .022), (.116, -.012), (.122, -.026), (.108, -.022)], W, 12, pos=(x*.222, 0, 1.492), rot=(0, x*38, 0), mat="plate", tex="metal"); m.ring((x*.206, 0, 1.471), .118, .011, W, 12, 4, (0, x*38, 0), mat="trim", tex="metal"); m.ball((x*.262, 0, 1.543), .024, W, mat="trim", tex="metal")
+        m.loft(flip(arm(x, .017, 6, 9, {6: .012, 8: .012}), x), W, "plate", tex="metal", bones=[f]*3); m.loft(flip(tube([(x*.2455, .002, 1.150), (x*.247, -.002, 1.122)], [.074, .070], 8), x), W, "trim", tex="metal", bones=[f]*2)
 @part
 def gauntlets(m):
     for s, x in SIDES:
@@ -246,13 +254,14 @@ def sabatons(m):
     for s, x in SIDES: foot(m, s, x, W, "feet", .008); [m.loft([[(x*.100+dx*(w+.012), y, z) for dx, z in ((1, .030), (.95, h*.6), (.55, h+.012), (-.55, h+.012), (-.95, h*.6), (-1, .030))] for y, w, h in ((y0, .055, h0), (y0-.045, .057, h0-.018))], G, "feet", tex="metal", bones=["foot"+s]*2, caps=(False, False)) for y0, h0 in ((-.02, .125), (-.065, .102), (-.11, .082))]; m.loft(flip(tube([(x*.098, .012, .10), (x*.098, .012, .165)], [(.056, .064), (.060, .066)], 8), x), W, "feet", tex="metal", bones=[("shin"+s, "foot"+s, .4)]*2)
 @part
 def helm(m):
-    """Closed helmet with a slit, a nose ridge and a crest."""
-    m.bone = "head"; n = 16; prof = [(1.540, .118, .112, .128), (1.575, .106, .112, .112), (1.640, .108, .122, .118), (1.700, .111, .126, .124), (1.722, .112, .124, .125), (1.750, .112, .122, .125), (1.800, .106, .110, .120), (1.850, .084, .084, .098), (1.888, .046, .044, .056), (1.902, .010, .010, .012)]; R = [oval((0, .004, z), rx, f, n, 2.2, back=b) for z, rx, f, b in prof]
-    for r in R[1:8]:
-        for p in r:
-            if p.y < 0 and abs(p.x) < .035: p.y -= .012
-    slit = lambda k, i: "#15120f" if k == 4 and 9 <= i <= 14 else (W if k != 0 else G); m.loft(R, slit, "head", tex="metal", caps=(False, True)); m.box((0, -.136, 1.690), (.020, .020, .165), W, (4, 0, 0), mat="trim", tex="metal"); m.loft([oval((0, .004, 1.532), .124, .118, 16, 2.2, back=.134), oval((0, .004, 1.552), .121, .115, 16, 2.2, back=.131)], W, "trim", caps=(False, False))
-    m.loft([[(-w, y, z), (w, y, z), (w*.4, y, z+h), (-w*.4, y, z+h)] for y, z, h, w in ((-.105, 1.800, .030, .010), (-.055, 1.868, .050, .013), (.010, 1.890, .055, .014), (.070, 1.868, .052, .013), (.120, 1.800, .030, .010))], W, "trim", tex="metal")
+    """A kettle hat: a pot with a brim, which it often is. The face shows. Mail behind, and a flame on the top."""
+    m.bone = "head"; at = lambda z, rx, f, b, n=16: oval((0, .006, z), rx, f, n, 2.1, back=b)
+    m.loft([at(1.782, .116, .126, .132), at(1.822, .114, .122, .130), at(1.866, .092, .096, .108), at(1.902, .052, .054, .064), at(1.916, .014, .014, .018)], lambda k, i: (W, "#f2f2f2", W, G)[k], "head", tex="metal", caps=(False, True))
+    m.loft([at(1.786, .112, .122, .128), at(1.760, .176, .188, .194), at(1.732, .206, .220, .226), at(1.726, .202, .216, .222), at(1.752, .172, .184, .190), at(1.776, .108, .118, .124)], lambda k, i: (W, G, W, D, D)[k], "head", tex="metal", caps=(False, False))
+    m.ring((0, .006, 1.730), .213, .009, W, 16, 4, scale=(1, 1.06, 1), mat="trim", tex="metal"); m.loft([at(1.784, .121, .131, .137), at(1.806, .119, .128, .135)], W, "trim", tex="metal", caps=(False, False))
+    [m.ball((math.cos(an)*.121, .006+math.sin(an)*.132, 1.795), .009, W, mat="head") for an in [k*math.pi/4 for k in range(8)]]
+    m.loft([oval((0, .006, z), r, r, 6) for z, r in ((1.908, .016), (1.932, .028), (1.962, .020), (2.000, .003))], [W, W, G], "trim", tex="metal")
+    P = [[(math.cos(math.radians(a))*(.102+g), .006+math.sin(math.radians(a))*(.120+g), z) for a in range(-24, 205, 19)] for z, g in ((1.50, .034), (1.57, .018), (1.66, .006), (1.775, .002))]; m.loft(P, G, "head", tex="mail", bones=["chest", ("chest", "head", .4), "head", "head"], closed=False)
 @part
 def helm_open(m):
     """Pointed helmet with a brim and a nose guard. The face shows."""
@@ -262,12 +271,23 @@ def helm_open(m):
 def coif(m): PARTS["hood"](m)
 @part
 def wizhat(m):
-    m.bone = "head"; tilt = (8, 0, 0); m.loft([oval((0, .010, 1.758), .212, .224, 14, 2, tilt), oval((0, .010, 1.774), .206, .218, 14, 2, tilt), oval((0, .010, 1.782), .118, .128, 14, 2, tilt)], [D, W], "head", tex="cloth"); m.loft([oval((0, .010, 1.775), .117, .126, 12, 2, tilt), oval((0, .018, 1.850), .100, .106, 12, 2, tilt), oval((.004, .032, 1.935), .072, .076, 12, 2, (14, 0, 0)), oval((.012, .062, 2.015), .046, .048, 12, 2, (30, 0, 0)), oval((.020, .112, 2.070), .024, .024, 12, 2, (60, 0, 0)), oval((.024, .150, 2.066), .004, .004, 12, 2, (90, 0, 0))], lambda k, i: (W, G, W, G, W)[k], "head", tex="cloth"); m.loft([oval((0, .010, 1.785), .121, .130, 12, 2, tilt), oval((0, .013, 1.815), .114, .122, 12, 2, tilt)], W, "trim", caps=(False, False)); m.box((0, -.121, 1.788), (.034, .012, .034), GOLD, (8, 0, 0))
+    """Felt, with candles round the brim. It is how you read in the dark, and how you can tell who is going to be a magician much longer."""
+    m.bone = "head"; tilt = (6, 0, 0); n = 16; wave = lambda i: .013*math.sin(i*2.4)+.008*math.sin(i*1.1)
+    ring = lambda z, rx, ry: [Vector((p.x, p.y, p.z+wave(i)*(1 if rx > .15 else 0))) for i, p in enumerate(oval((0, .010, z), rx, ry, n, 2, tilt))]
+    m.loft([ring(1.762, .232, .244), ring(1.774, .238, .250), ring(1.788, .170, .180), ring(1.792, .120, .130)], [D, W, W], "head", tex="cloth")
+    m.loft([oval((0, .010, 1.784), .119, .128, 12, 2, tilt), oval((.004, .016, 1.850), .116, .122, 12, 2, tilt), oval((.012, .030, 1.905), .104, .106, 12, 2, (12, 8, 0)), oval((.018, .040, 1.928), .076, .078, 12, 2, (14, 10, 0)), oval((.016, .040, 1.910), .040, .042, 12, 2, (14, 10, 0))], lambda k, i: ((W, G), (W, G), (W, W), (D, D))[k][i % 2], "head", tex="cloth")
+    m.loft([oval((0, .010, 1.790), .123, .132, 12, 2, tilt), oval((.001, .012, 1.820), .121, .129, 12, 2, tilt)], W, "trim", caps=(False, False))
+    for an, h in ((-58, .062), (-122, .040), (-12, .046), (195, .070), (100, .034)):
+        a = math.radians(an); x, y = math.cos(a)*.178, .010+math.sin(a)*.188; z = 1.786-.104*(y-.010); m.cyl((x, y, z-.006), .026, .022, .012, "#e8dcb8", 7, base=True); m.cyl((x, y, z), .0165, .0150, h, "#f4ecd0", 7, base=True); m.cyl((x, y, z+h), .003, .002, .010, "#2a2018", 4, base=True); m.ball((x, y, z+h+.022), .0125, "#ffb040", (1, 1, 1.9)); m.ball((x, y-.004, z+h+.018), .0075, "#fff0a0", (1, 1, 1.6))
 @part
 def strawhat(m): m.bone = "head"; m.loft([oval((0, .010, 1.782), .205, .215, 14, 2, (6, 0, 0)), oval((0, .010, 1.796), .200, .210, 14, 2, (6, 0, 0)), oval((0, .010, 1.812), .112, .122, 14, 2, (6, 0, 0)), oval((0, .014, 1.885), .094, .102, 14, 2, (6, 0, 0)), oval((0, .014, 1.905), .050, .056, 14, 2, (6, 0, 0))], [D, W, W, G], "head", tex="straw"); m.loft([oval((0, .010, 1.808), .117, .127, 14, 2, (6, 0, 0)), oval((0, .011, 1.836), .110, .120, 14, 2, (6, 0, 0))], W, "trim", caps=(False, False))
 @part
 def crown(m):
     m.bone = "head"; n = 16; a = oval((0, .006, 1.792), .102, .112, n, 2.1, back=.118); b = oval((0, .006, 1.838), .108, .118, n, 2.1, back=.124); c = [Vector((p.x*1.05, p.y*1.05, 1.905 if i % 4 == 1 else (1.852 if i % 4 != 3 else 1.872))) for i, p in enumerate(b)]; m.loft([a, b, c], [GOLD, "#f2d060"], tex="metal", caps=(False, False)); m.box((0, -.120, 1.822), (.030, .014, .036), "#7fe0d8", (0, 45, 0)); [m.box((x*.106, -.02, 1.820), (.014, .024, .024), "#c83040") for x in (-1, 1)]
+@part
+def bicorne(m):
+    m.bone = "head"; P = [(-.215, 1.742), (.215, 1.742), (.190, 1.800), (.095, 1.885), (0, 1.918), (-.095, 1.885), (-.190, 1.800)]
+    m.poly(P, .030, W, pos=(0, -.112, 0), rot=(8, 0, 0), mat="head", tex="cloth"); m.poly([(x*.9, z-.008) for x, z in P], .030, G, pos=(0, .100, 0), rot=(-6, 0, 0), mat="head", tex="cloth"); m.loft([oval((0, .006, z), rx, ry, 12, 2) for z, rx, ry in ((1.748, .108, .120), (1.830, .104, .112), (1.880, .070, .078))], G, "head", tex="cloth"); m.box((0, -.140, 1.762), (.400, .010, .014), GOLD, (8, 0, 0)); m.cyl((.085, -.128, 1.830), .026, .026, .012, "#b52a2a", 9, (98, 0, 0)); m.ball((.085, -.136, 1.830), .011, GOLD)
 @part
 def cook_hat(m): m.bone = "head"; m.loft([oval((0, .008, 1.775), .108, .118, 12), oval((0, .008, 1.830), .108, .118, 12), oval((0, .010, 1.850), .136, .146, 12), oval((0, .012, 1.915), .134, .142, 12), oval((0, .012, 1.950), .080, .086, 12)], [G, W, W, G], "head", tex="cloth")
 @part
@@ -283,6 +303,37 @@ def robe(m):
     R = [[(x*(.024+.05*max(0, z-1.30)), -(f+.024+.006), z) for x in (-1, 0, 1)] for z, rx, f, b in TORSO[:7]]; m.loft(R, W, "trim", bones=TB[:7], closed=False, ghost=True); collar(m); belt(m, "#4a3a2a", .018)
 @part
 def necklace(m): m.loft([[Vector((math.cos(math.radians(a))*(.098+g), .010+math.sin(math.radians(a))*(.088+g)-.045*max(0, -math.sin(math.radians(a))), 1.522-.085*max(0, -math.sin(math.radians(a)))+dz)) for a in range(0, 360, 24)] for g, dz in ((.016, -.008), (.020, .004), (.012, .008))], W, "neck", bones=["chest"]*3, caps=(False, False), ghost=True); m.bone = "chest"; m.ball((0, -.156, 1.418), .022, W, (1, .6, 1.2), mat="gem"); m.ring((0, -.152, 1.418), .024, .006, W, 8, 4, (90, 0, 0), mat="neck")
+
+# ------------------------------------------------------------------ what people wear to cross a moor. "scarf" is the wool
+@part
+def mantle(m):
+    """The shoulders of a cloak, with the hood lying down behind. It goes with the cape, unless there are pot lids in the way."""
+    n = 18; rows = []
+    for k, (z, rx, f, b) in enumerate(((1.560, .092, .086, .096), (1.515, .128, .100, .120), (1.465, .222, .126, .138), (1.395, .272, .150, .160), (1.315, .284, .164, .172))):
+        rows.append([Vector((p.x, p.y, p.z-(.030*abs(math.sin(i*1.7)) if k == 4 else 0)+(.05*max(0, -p.y/.16) if k == 4 else 0))) for i, p in enumerate(oval((0, .002, z), rx, f, n, 2.1, back=b))])
+    m.loft(rows, lambda k, i: (G, W, W, (G, W)[i % 2])[k], "cape", tex="cloth", bones=[("chest", "head", .8), "chest", "chest", "chest", "chest"], caps=(False, False)); m.bone = "chest"
+    m.loft([oval((0, .105+dy, z), rx, ry, 10, 2, (-24, 0, 0)) for z, rx, ry, dy in ((1.475, .030, .020, .060), (1.500, .096, .052, .036), (1.545, .118, .062, .020), (1.590, .112, .052, .012), (1.584, .086, .034, .010))], [D, G, W, G], "cape", tex="cloth"); m.ball((0, -.122, 1.476), .021, GOLD, (1, .6, 1)); m.ball((0, -.134, 1.476), .010, "#ff8a30")
+@part
+def scarf(m):
+    m.loft([oval((0, .004, z), rx, ry, 12, 2.1) for z, rx, ry in ((1.492, .100, .086), (1.505, .126, .112), (1.538, .124, .114), (1.566, .110, .104), (1.572, .086, .084))], lambda k, i: (G, W, (W, G)[i % 2], G)[k], "scarf", tex="cloth", bones=["chest", "chest", ("chest", "head", .8), ("chest", "head", .6), ("chest", "head", .6)], caps=(False, False)); m.bone = "chest"
+    m.loft([[(.050+dx*w, y, z) for dx, y in ((-1, y0), (1, y0), (1, y0-.018), (-1, y0-.018))] for z, y0, w in ((1.540, -.112, .024), (1.480, -.128, .034), (1.400, -.142, .036), (1.310, -.150, .038))], [W, G, W], "scarf", tex="cloth"); [m.box((.050+dx, -.158, 1.292), (.012, .010, .036), D, mat="scarf") for dx in (-.026, 0, .026)]
+@part
+def pack(m):
+    """A bedroll, a sack, and a pan that bangs."""
+    m.bone = "chest"; m.cyl((-.215, .205, 1.440), .074, .074, .430, W, 10, (0, 90, 0), mat="scarf", base=True, tex="cloth"); [m.cyl((x-.012, .205, 1.440), .079, .079, .024, LEATHER, 10, (0, 90, 0), base=True) for x in (-.12, .12)]
+    m.loft([oval((0, .190, z), rx, ry, 10, 2.6) for z, rx, ry in ((1.060, .110, .060), (1.080, .148, .084), (1.220, .152, .092), (1.340, .128, .078), (1.366, .060, .040))], lambda k, i: ("#a89470", "#b8a47c", "#b09a72", "#98845e")[k], tex="cloth"); m.box((0, .268, 1.200), (.150, .036, .120), "#8a7450"); m.box((0, .286, 1.246), (.160, .014, .050), LEATHER)
+    for x in (-1, 1): m.loft([[(x*(px-.016), py, pz), (x*(px+.016), py, pz), (x*(px+.016), py-.010, pz+.004), (x*(px-.016), py-.010, pz+.004)] for px, py, pz in ((.105, .120, 1.500), (.110, .010, 1.535), (.108, -.112, 1.440), (.118, -.146, 1.300), (.150, -.090, 1.170))], LEATHER)
+    m.cyl((.165, .200, 1.190), .066, .058, .022, "#3a3a42", 10, (0, 90, 12), base=True, tex="metal"); m.box((.182, .200, 1.300), (.012, .016, .110), "#3a3a42")
+@part
+def lamp(m):
+    """A lantern on the belt, and a pouch on the other side."""
+    m.bone = "hips"; m.box((-.176, -.030, .985), (.052, .086, .080), LEATHER); m.box((-.196, -.030, 1.006), (.020, .090, .040), "#4a3020"); x, y = .204, -.020; m.box((x, y, 1.004), (.010, .010, .050), "#3a3a42"); m.cyl((x, y, .962), .040, .012, .026, "#3a3a42", 6, base=True, tex="metal"); m.cyl((x, y, .894), .030, .034, .068, "#ffc860", 6, base=True); m.ball((x, y, .926), .020, "#fff0b0", (1, 1, 1.4)); m.cyl((x, y, .876), .042, .040, .020, "#3a3a42", 6, base=True, tex="metal"); [m.box((x+math.cos(a)*.034, y+math.sin(a)*.034, .928), (.008, .008, .072), "#3a3a42") for a in (0, 1.57, 3.14, 4.71)]
+@part
+def widehat(m):
+    """Felt, and a long time out in the rain, with something that was a feather."""
+    m.bone = "head"; n = 16; ring = lambda z, rx, ry: [Vector((p.x, p.y, p.z-.034*(rx > .15)*abs(math.cos(i/n*math.tau))**2*(1.4 if rx > .19 else .6))) for i, p in enumerate(oval((0, .012, z), rx, ry, n, 2, (4, 0, 0)))]
+    m.loft([ring(1.776, .208, .232), ring(1.786, .214, .238), ring(1.794, .160, .180), ring(1.796, .116, .126)], [D, W, W], "head", tex="cloth"); m.loft([oval((0, .010, 1.788), .116, .126, 12, 2), oval((0, .012, 1.850), .108, .116, 12, 2), oval((0, .014, 1.898), .088, .098, 12, 2), oval((0, .014, 1.882), .030, .070, 12, 2)], lambda k, i: (W, W, D)[k], "head", tex="cloth"); m.loft([oval((0, .010, 1.794), .120, .130, 12, 2), oval((0, .010, 1.822), .117, .127, 12, 2)], W, "trim", caps=(False, False))
+    m.loft([[(.118+dx, y-w, z), (.124+dx, y, z+.004), (.118+dx, y+w, z)] for dx, y, z, w in ((0, .030, 1.810, .006), (.012, .070, 1.860, .026), (.020, .120, 1.910, .030), (.020, .172, 1.944, .018), (.018, .205, 1.950, .003))], W, "scarf")
 
 # ------------------------------------------------------------------ monsters that share the body, so they get every animation and can wear anything
 @part

@@ -83,6 +83,8 @@ const LIKES := {"fighter": ["fight"], "archer": ["fight"], "mage": ["fight", "ru
 const SHIRTS := ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8", "#a85a2a", "#2f6a6a", "#7a2a4a", "#5a6a2a", "#9a9a9a", "#c0702a", "#284a7a", "#7a5a3a", "#b05a7a"]
 const LEGS := ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060", "#2f3f5a", "#6a5238", "#4a2a4a", "#8a8070", "#26262a"]
 const HAIR := ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a", "#2a2a2e", "#8a6a4a", "#e0d0a0"]
+const SCARVES := ["#a8482a", "#3f7a5a", "#c8902a", "#5a4a8a", "#8a3a4a", "#d8c8a0", "#3a5a7a", "#6a6a3a"]
+const FELT := ["#6a5238", "#4a4038", "#3f4a3a", "#7a4a32", "#50485a", "#8a7a5a"]
 const CAPES := ["#b52a2a", "#2a4ab5", "#2a7a3a", "#26262a", "#d8d0b8", "#7a3a9a", "#c8902a", "#2a8a8a"]
 
 static var data: Dictionary = {}
@@ -186,6 +188,7 @@ static func person(nm: String, grade: float) -> Dictionary:
 	var kind := _weighted(KINDS)
 	var m := {"name": nm, "kind": kind, "xp": {}, "coins": int(40 + grade * grade * 90000 * randf_range(0.2, 1.0)), "gear": {}, "goods": {"id": "", "n": 0}, "friend": false, "kin": 0, "voice": [0, 0, 0, 1, 1, 2, 3].pick_random(), "pace": randf_range(0.8, 1.3) if grade > 0.35 else randf_range(1.6, 2.6), "traded": -9999.0}
 	m["look"] = {"skin": Hud.LOOK_OPTIONS.skin.pick_random(), "hair": HAIR.pick_random(), "shirt": SHIRTS.pick_random(), "legs": LEGS.pick_random(), "feet": Hud.LOOK_OPTIONS.feet.pick_random(), "style": ["hair", "hair", "hair_long", "hair_long", "bald"].pick_random(), "beard": randf() < 0.25, "cape": CAPES.pick_random() if randf() < 0.3 else ""}
+	m.look.merge(kit(nm))
 	var base := 2.0 + grade * 86.0
 	for s: String in DB.SKILLS:
 		var f := randf_range(0.15, 0.6)
@@ -200,6 +203,16 @@ static func person(nm: String, grade: float) -> Dictionary:
 		m.xp[s] = float(DB.xp_for(lv)) + (0.0 if lv >= DB.TOP else randf() * (DB.xp_for(lv + 1) - DB.xp_for(lv)) * 0.9)
 	for sl: String in outfit(m): if randf() < 0.45 + grade * 0.5 or sl == "weapon": m.gear[sl] = outfit(m)[sl]
 	return m
+
+## What somebody carries across a moor. It comes from their name, so it is always the same, and nobody has to save it.
+static func kit(nm: String) -> Dictionary:
+	var h := absi(hash(nm + " kit"))
+	var l: Array = []
+	if h % 20 < 10: l.append("scarf")
+	if h / 20 % 20 < 9: l.append("pack")
+	if h / 400 % 20 < 11: l.append("lamp")
+	if h / 8000 % 20 < 9: l.append("widehat")
+	return {"kit": l, "scarf": SCARVES[h / 160000 % SCARVES.size()], "hat": FELT[h / 1280000 % FELT.size()]}
 
 ## The saved form is a short list for each person, about a fifth of the size of the full record.
 static func pack() -> Array:
@@ -218,6 +231,7 @@ static func unpack(l: Array) -> Array:
 	var o: Array = []
 	for q: Array in l:
 		var m := {"name": NOW_CALLED.get(q[0], q[0]), "kind": q[1], "look": {"skin": q[2][0], "hair": q[2][1], "shirt": q[2][2], "legs": q[2][3], "feet": q[2][4], "style": q[2][5], "beard": int(q[2][6]) == 1, "cape": q[2][7]}, "xp": {}, "coins": int(q[4]), "gear": q[5], "goods": {"id": q[6][0], "n": int(q[6][1])}, "friend": int(q[7]) == 1, "kin": int(q[8]), "voice": int(q[9]), "pace": float(q[10]), "traded": float(q[11])}
+		m.look.merge(kit(m.name))
 		for i in DB.SKILLS.size(): m.xp[DB.SKILLS[i]] = float(q[3][i]) if i < q[3].size() else 0.0
 		o.append(m)
 	return o

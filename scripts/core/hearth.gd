@@ -57,6 +57,10 @@ static func fed(skill: String) -> void:
 	var n := int(h.day.get(skill, 0))
 	h.day[skill] = n + 1
 	h.last[skill] = Game.clock
+	# Until it is lit, it keeps count for as long as it takes.
+	if not lit():
+		if not h.has("ever"): h["ever"] = h.day.duplicate()
+		else: h.ever[skill] = int(h.ever.get(skill, 0)) + 1
 	if lit(): warm(1.0 / (1.0 + n / 30.0))
 
 ## Larger things: a quest, a great creature, a new level.

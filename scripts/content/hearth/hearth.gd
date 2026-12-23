@@ -323,7 +323,9 @@ func arrive() -> void:
 	Scene.may_skip = true
 	var hint := Ui.label(Game.hud.root, "Click to skip", Vector2(18, 14), Color(Ui.CREAM, 0.7), 16)
 	Game.hud.fader.color.a = 1.0
-	p.place(Vector2i(47, 62))
+	# Only the people who live here. The rest of the world turns up afterwards.
+	Crowd.clear()
+	p.place(Vector2i(46, 62))
 	if wilf != null: wilf.place(Vector2i(64, 62)); wilf.scripted = true; wilf.face_target = hearth()
 	await Scene.look(Vector2i(62, 61), 62.0, 15.0, 9.0, 0.0)
 	Scene.look(Vector2i(62, 61), 24.0, 17.0, 7.5, 9.0)
@@ -331,7 +333,7 @@ func arrive() -> void:
 	await Scene.caption("There is a town on the moor that was named after its fire.", 3.8)
 	await Scene.caption("The fire has been out for eighty years.", 3.4)
 	Scene.walk(p, Vector2i(59, 62))
-	await Scene.look(Vector2i(55, 62), -52.0, 18.0, 10.0, 2.6)
+	await Scene.look(Vector2i(56, 62), 78.0, 13.0, 9.0, 3.0)
 	await Scene.caption("People come and go, and nobody does anything about it. Then, one evening, you turn up.", 4.0)
 	if wilf != null: wilf.face_target = p
 	await Scene.look(Vector2i(62, 61), -18.0, 20.0, 8.5, 1.8)
@@ -340,7 +342,10 @@ func arrive() -> void:
 		await Scene.say(wilf, "Evening. You've a look about you. As if you might DO something.", 3.8)
 		wilf.scripted = false
 	await Scene.look(Vector2i(59, 62), 0.0, 34.0, 11.5, 1.6)
+	await Scene.fade_out(0.4)
 	p.place(Vector2i(60, 63))
+	Crowd.start()
+	await Scene.fade_in(0.6)
 	Game.hud.main.focus = p.position + Vector3(0, 1, 0)
 	Scene.finish()
 	hint.queue_free()
@@ -360,9 +365,9 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 			await t.npc(Words.about() if evening() else Words.DAYTIME.pick_random())
 	return true
 
-## The three things that have been done most today, if they have been done enough.
+## The things that have been done enough since the game began, or since this began to be counted.
 static func three() -> Array:
-	var d: Dictionary = Hearth.all().day
+	var d: Dictionary = Hearth.all().get("ever", Hearth.all().day)
 	return d.keys().filter(func(s: String) -> bool: return int(d[s]) >= 10)
 
 func _wilf(t: Talk) -> void:

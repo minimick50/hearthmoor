@@ -569,7 +569,7 @@
   "name": "Digger's hat",
   "examine": "The Professor's second best. It has been sat on by history.",
   "value": 1200,
-  "model": "wizhat",
+  "model": "brimhat",
   "col": "#b89a6a",
   "col2": "#6b4a2b",
   "wear": "strawhat",

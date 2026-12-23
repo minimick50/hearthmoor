@@ -16,6 +16,10 @@ static func run(t: Node, k: Pack) -> void:
 	# ---------------- Keeping the Fire
 	Game.add_xp("mining", 10.0)
 	t.check(int(Hearth.all().day.mining) == 1 and Hearth.warmth() == 0.0, "the ashes keep count, but do not burn")
+	for i in 9: Game.add_xp("mining", 1.0)
+	Hearth.all().date = Hearth.today() - 1
+	Game.add_xp("fishing", 1.0)
+	t.check(int(Hearth.all().ever.mining) == 10, "and they still have it the day after")
 	t.near(k.hearth())
 	t.check(k.hearth().options() == ["Look-at"] and k.hearth().model_id == "ha_cold", "it is out")
 	await t.talk("ha_wilf", {"something to burn": 1})

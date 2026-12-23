@@ -83,6 +83,7 @@ func _tool() -> String:
 		"fish": return {"Lure": "fly_rod", "Harpoon": "harpoon"}.get(s.what, "none")
 		"smith": return "hammer"
 		"cook", "smelt", "burn", "rune", "lap": return "none"
+		"rest", "bank": return "rest"
 	return ""
 
 func dress() -> void:
@@ -91,7 +92,9 @@ func dress() -> void:
 	for sl: String in me.gear: e[sl] = {"id": me.gear[sl], "qty": 1}
 	var t := _tool()
 	if t != "": e.erase("shield"); e.erase("weapon")
-	if t != "" and t != "none": e["weapon"] = {"id": t, "qty": 1}
+	# Nobody stands about in a town with a sword out, and most of them would rather not wear the pot.
+	if t == "rest" and absi(hash(me.name)) % 3 > 0 and String(e.get("head", {}).get("id", "")).ends_with("_helm"): e.erase("head")
+	if not t in ["", "none", "rest"]: e["weapon"] = {"id": t, "qty": 1}
 	_holding = t
 	model.wear(e, me.look)
 

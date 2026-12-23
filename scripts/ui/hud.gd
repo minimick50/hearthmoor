@@ -89,10 +89,10 @@ func _layout() -> void:
 	var v := root.get_viewport_rect().size
 	belt.position = Vector2((v.x - belt.size.x) / 2.0, v.y - 64).floor()
 	beat.position = Vector2((v.x - beat.size.x) / 2.0, belt.position.y - 76).floor()
-	# On a wide screen the notes sit beside the belt, and on a narrow one above it.
+	# On a wide screen the notes sit beside the belt, on a narrow one above it, and on a tall one above the answers to a heavy blow as well.
 	var beside := belt.position.x > Notes.WIDE + 60.0
 	chat.size = Vector2(Notes.WIDE, 210)
-	chat.position = Vector2(52 if beside else 16, v.y - (20 if beside else 78) - chat.size.y)
+	chat.position = Vector2(52 if beside else 16, v.y - (20 if beside else (78 if beat.position.x > 16.0 + Notes.WIDE else 148)) - chat.size.y)
 	day_button.position = Vector2(10, v.y - 44)
 	side.position = Vector2(v.x - 52 - side.size.x, 12)
 	ribbons.position = Vector2(v.x - 44, 14)
