@@ -33,6 +33,10 @@ var thrifty := false
 var dead := false
 var bow := false
 var weapon_node: MeshInstance3D
+## What is in the hands, how many movements have been played, and which was the last.
+var held: Array = ["", ""]
+var plays := 0
+var played := ""
 var shield_node: MeshInstance3D
 var root: Node3D
 # people only
@@ -122,6 +126,7 @@ func shape(b: Dictionary) -> void:
 		sk.set_bone_pose_scale(i, Vector3(float(mine[0]) / float(par[0]), float(mine[1]) / float(par[1]), float(mine[2]) / float(par[2])))
 
 func hold(weapon: String, shield: String) -> void:
+	held = [weapon, shield]
 	for n: Node in [weapon_node, shield_node]:
 		if n: (n.get_parent() if sk != null else n).queue_free()
 	weapon_node = null
@@ -170,6 +175,8 @@ func wear(equip: Dictionary, look: Dictionary) -> void:
 	hold(equip.weapon.id if equip.has("weapon") else "", equip.shield.id if equip.has("shield") else "")
 
 func play(anim: String, length := 0.6) -> void:
+	plays += 1
+	played = anim
 	if humanoid:
 		var c: Array = CARRY.get(weapon_kind, ["one", ["slash"], 80.0])
 		if anim in ["slash", "stab", "attack"]:

@@ -60,6 +60,11 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] The first advice in the game is about the Hearth, and not about logs, fire and fish in that order
 - [ ] Look again at: ores and bars, the guards, and the first ten minutes as somebody new plays them
 
+## 5.0: friends
+- [x] Rooms with a code, up to eight people, on a small service of their own (service/)
+- [x] Friends walk, work, wave, sail and talk in your world, and cannot change anything in it
+- [ ] Doing things together: a dungeon or a giant with friends. One of the players would have to keep count for all of them
+
 ## Ideas for next, not started
 - [ ] Try it on a real phone, and watch somebody new play the first ten minutes
 - [ ] More for the Thing's old shapes to do in the world, and a second story about the Keepers

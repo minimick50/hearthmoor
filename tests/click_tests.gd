@@ -372,6 +372,8 @@ func save() -> void:
 	await frames(12)
 	main = get_tree().current_scene
 	check(main.hud.title != null and not main.playing, "quit to the title screen")
+	check(main.hud.title.find_children("*", "LineEdit", true, false).is_empty() and button(">") == null, "somebody who has a character is not asked to make one")
+	check(main.hud.title.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Wanda"), "they are shown the one that they have")
 	await press_button("Continue")
 	check(main.playing and Game.player_name == "Wanda" and Game.xp.woodcutting == xp and Game.count("bread") == bread, "Continue brings everything back")
 	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
@@ -393,8 +395,13 @@ func save() -> void:
 	await frames(12)
 	main = get_tree().current_scene
 	await press_button("New game")
+	check(not main.playing and button("Back to Wanda") != null, "New game makes somebody new, and there is a way back")
+	await press_button("Back to Wanda")
+	check(button("Continue") != null, "the way back works")
+	await press_button("New game")
+	await press_button("Play")
 	check(not main.playing, "New game asks first when there is a save")
-	await press_button("Click again to replace your saved game")
+	await press_button("Click again to replace Wanda")
 	check(main.playing and Game.xp.woodcutting == 0.0, "New game starts over")
 	# A damaged save must not crash or wipe anything.
 	main.playing = false

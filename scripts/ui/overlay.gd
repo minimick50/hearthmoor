@@ -72,15 +72,17 @@ func _draw() -> void:
 	if main == null or not main.playing: return
 	var cam: Camera3D = main.cam
 	var movers: Array = [Game.player]
+	movers.append_array(Game.world.friends)
 	movers.append_array(Game.world.npcs)
 	for e: Mover in movers:
 		var recent: bool = Game.ticks - e.last_hit_tick < 9
-		if (e.overhead == "" and not recent) or not e.is_visible_in_tree(): continue
-		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else 2.1, 0)
+		if (e.overhead == "" and not recent and not e is Friend) or not e.is_visible_in_tree(): continue
+		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else (2.1 if not e is Friend or not (e as Friend).aboard() else 3.1), 0)
 		if cam.is_position_behind(top) or e.position.distance_to(Game.player.position) > 25: continue
 		var p := cam.unproject_position(top)
 		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float((e as Npc).hp) / (e as Npc).max_hp, 0, 1))
-		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else 0), e.overhead)
+		if e is Friend: _mid(self, p + Vector2(0, 4), (e as Friend).called, Color("#a8f0d8"), 17)
+		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else (16 if e is Friend else 0)), e.overhead)
 	if not Game.active_prayers.is_empty():
 		for id: String in Game.active_prayers:
 			if DB.prayer(id).has("ward"):

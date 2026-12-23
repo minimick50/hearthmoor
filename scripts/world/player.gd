@@ -17,8 +17,8 @@ var dying := false
 var under_attack_by: Npc
 var eat_cd := 0
 var _ran := false
-## The adventurer the player is following.
-var trail: Adventurer
+## The adventurer or the friend that the player is following.
+var trail: Mover
 
 func setup() -> void:
 	kind = "player"

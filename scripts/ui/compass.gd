@@ -43,6 +43,7 @@ func _look() -> void:
 	for k: String in kinds:
 		kinds[k].sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 		_marks.append_array(kinds[k].slice(0, 4 if k == "quest" else 1))
+	for f in Game.world.friends: if f.tile.y < MapData.SURFACE_H and Game.player.tile.y < MapData.SURFACE_H: _marks.append([f.flat.distance_to(Game.player.flat), "friend", f.flat, f])
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or hud.main == null: return
@@ -59,6 +60,7 @@ func _title(m: Array) -> String:
 			return "%s, %s" % [who, paces]
 		"giant": return "Something enormous, %s" % paces
 		"boat": return "A mooring, %s" % paces
+		"friend": return "%s, %s" % [m[3].called if is_instance_valid(m[3]) else "A friend", paces]
 		_: return "%s, %s" % [MapView.NAMES.get(m[1], ""), paces]
 
 func _draw() -> void:
@@ -82,10 +84,10 @@ func _draw() -> void:
 		var rel := _bearing(m[2])
 		var x := _x(clampf(rel, -SIGHT, SIGHT))
 		var gone := absf(rel) > SIGHT
-		if gone and m[1] != "giant": continue
+		if gone and not m[1] in ["giant", "friend"]: continue
 		var r := lerpf(6.5, 4.0, clampf(m[0] / 70.0, 0.0, 1.0))
-		if m[1] in ["quest", "giant"]:
-			var c := Color("#ff7a50") if m[1] == "giant" else Ui.ORANGE
+		if m[1] in ["quest", "giant", "friend"]:
+			var c: Color = {"giant": Color("#ff7a50"), "friend": Color("#6ff0c8")}.get(m[1], Ui.ORANGE)
 			var p := Vector2(x, 32)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r - 1.5), p + Vector2(r + 1.5, 0), p + Vector2(0, r + 1.5), p + Vector2(-r - 1.5, 0)]), Color("#1a1024"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]), c)

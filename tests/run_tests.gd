@@ -1731,6 +1731,60 @@ func test_fuzz() -> void:
 	check(clicks > 100, "%d clicks" % clicks)
 
 ## Text that does not fit: too wide for its window, lying on other text, or more lines of speech than the box holds.
+## Playing with friends, without a service: what is made of the messages, and what is said about the player. service/test.js tests the rooms themselves.
+func test_together() -> void:
+	var t := Together.one
+	var tell := func(m: Dictionary) -> void: t.hear(JSON.parse_string(JSON.stringify(m)))
+	fresh(40)
+	p.teleport(Vector2i(60, 67)); ticks(2)
+	check(t.state == "off" and w.friends.is_empty() and Together.where() == Together.WHERE, "nobody is anywhere to begin with")
+	check(Together.tidy(" mvr-2 34\n") == "MVR234" and Together.tidy("O0I1!") == "" and Together.tidy("ABCDEFGHJ").length() == 6, "a code can be written in any way")
+	t.code = "MVR234"
+	var stood := w.map.blocked.duplicate()
+	var money: int = Game.count("coins"); var bag := JSON.stringify(Game.inv); var xp := JSON.stringify(Game.xp)
+	tell.call({"t": "you", "id": 1, "who": [{"id": 2, "name": "Tamsin", "rank": 12, "at": [55, 66], "look": {"skin": "#8a5a3a", "style": "hair_curly", "carry": "scarf pack"}, "gear": {"head": "steel_helm", "weapon": "steel_sword"}, "l": "chop", "w": ["bronze_axe", ""]}]})
+	check(t.here() and w.friends.size() == 1, "a room with somebody in it")
+	var f: Friend = w.friends[0]; ticks(1)
+	check(f.called == "Tamsin" and f.tile == Vector2i(55, 66) and f.visible and f.model != null and f.doing == "chop" and f.model.held[0] == "bronze_axe" and f.gear.head.id == "steel_helm", "they are where they are, wearing what they wear, doing what they do")
+	tell.call({"t": "s", "id": 2, "m": [[56, 66], [57, 66]], "l": ""}); tell.call({"t": "s", "id": 2, "m": [[58, 66]]}); ticks(1)
+	check(f.tile == Vector2i(57, 66), "one walk at a time: %s" % f.tile); ticks(1)
+	check(f.tile == Vector2i(58, 66) and f.doing == "", "and then the next")
+	check(w.map.blocked == stood, "a friend is not in anybody's way")
+	tell.call({"t": "say", "id": 2, "s": "Hello  there\nyou"}); check(f.overhead == "Hello there you", "what they say is over their head: " + f.overhead)
+	t.do(f, "Hush"); f.overhead = ""; tell.call({"t": "say", "id": 2, "s": "Again"}); check(f.overhead == "" and "Listen to" in f.options(), "unless you would rather not hear it")
+	t.do(f, "Listen to"); t.do(f, "Follow"); tell.call({"t": "s", "id": 2, "at": [50, 66]}); ticks(12)
+	check(p.tile.distance_to(Vector2i(50, 66)) < 3.0, "a friend can be followed, to %s" % p.tile); p.stop()
+	tell.call({"t": "emote", "id": 2, "a": "dance"}); check(f.model.played == "dance", "and seen dancing")
+	tell.call({"t": "s", "id": 2, "b": [2, 1, 800, 1240, 90]}); ticks(1); check(f.aboard() and f.tile == Vector2i(80, 124) and f.hull != null, "they can sail")
+	tell.call({"t": "s", "id": 2, "b": [], "at": [58, 66]}); ticks(1); check(not f.aboard() and f.tile == Vector2i(58, 66), "and come ashore")
+	tell.call({"t": "s", "id": 2, "at": [300, 200]}); ticks(1); check(not f.visible and f.model == null, "far away they cost nothing"); check(FriendsView.place_of(f) != "", "but it is still known where they are: " + FriendsView.place_of(f))
+	tell.call({"t": "s", "id": 2, "at": [58, 66]}); ticks(1)
+	# Somebody who means no good.
+	for m: Dictionary in [{"t": "s", "id": 2, "m": [[-5, 9e9], ["a", {}], null]}, {"t": "s", "id": 2, "m": "x", "at": [1], "l": "res://x", "a": 5, "w": ["no_such_axe", 7], "f": "north", "b": [1, 2]}, {"t": "s", "id": 2, "b": [-4, 999, 1e30, -1e30, "x"]}, {"t": "gear", "id": 2, "gear": {"head": "steel_sword", "weapon": "../../etc", "body": ["x"], "cape": null}, "look": {"skin": "javascript", "style": "no", "carry": 9, "hair": "#zzzzzz", "beard": "yes"}},
+		{"t": "say", "id": 2, "s": {"a": 1}}, {"t": "say", "id": "2", "s": "x"}, {"t": "emote", "id": 2, "a": "death"}, {"t": "in", "id": 3}, {"t": "in", "id": 3, "name": "\u200b", "at": [1, 1]}, {"t": "?"}, {"t": "out", "id": 99}, {}, {"t": ["s"]}]: tell.call(m)
+	ticks(3)
+	check(f.gear.is_empty() and f.look.skin == "#d9a679" and f.look.style == "hair" and w.friends.size() == 1, "nonsense is not worn, and nobody without a name comes in")
+	tell.call({"t": "s", "id": 2, "b": []}); tell.call({"t": "s", "id": 2, "at": [58, 66]}); ticks(2)
+	for i in 30: tell.call({"t": "s", "id": 2, "m": [[58 + i % 2, 66]]})
+	ticks(8); check(f.todo.is_empty(), "somebody who is behind catches up")
+	for i in range(3, 20): tell.call({"t": "in", "id": i, "name": "Tamsin", "at": [62, 66]})
+	check(w.friends.size() == 8 and t.names().size() == 8 and "Tamsin 2" in t.names(), "eight at most, and all told apart: %s" % [t.names()])
+	check(Game.count("coins") == money and JSON.stringify(Game.inv) == bag and JSON.stringify(Game.xp) == xp and Game.hp == Game.max_hp(), "and none of it has touched anything of yours")
+	tell.call({"t": "out", "id": 2}); check(w.friends.size() == 7 and p.trail == null, "people leave")
+	# What is said about you.
+	t._forget(); p.teleport(Vector2i(60, 67)); ticks(1); t._forget(); t.news(); check(t.news().size() == 1, "somebody who stands still says nothing")
+	p.walk_to(Vector2i(56, 67)); var walked: Array = []
+	for i in 6: p.tick(); var m := t.news(); if m.has("m"): walked.append_array(m.m)
+	check(walked.size() == 4 and int(walked[-1][0]) == 56, "each step is told once: %s" % [walked])
+	p.teleport(Vector2i(63, 66)); check(t.news().get("at") == [63, 66], "a jump is told as a jump")
+	p.model.loop_anim = "mine"; p.model.hold("iron_pickaxe", ""); p.model.play("wave"); var n := t.news()
+	check(n.l == "mine" and n.w == ["iron_pickaxe", ""] and n.a == "wave", "and what is being done: %s" % [n]); p.stop()
+	t.emote("sit"); check(t.news().get("l") == "sit", "sitting down"); p.walk_to(Vector2i(60, 66)); check(t.news().get("l") == "", "and getting up")
+	var h := t._hello(); check(JSON.stringify(h).length() < 1500 and h.name == Game.player_name and not "email" in JSON.stringify(h), "a hello is short")
+	t.state = "again"; t._shut(4007); check(t.state == "off" and w.friends.is_empty() and t.trouble != "", "when it is over, everybody is gone"); t.trouble = ""
+	t.state = "calling"; t._shut(1006); check(t.state == "off" and t.trouble != "", "rooms that cannot be reached are said to be so"); t.trouble = ""
+	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there is a page for it"); hud.close_windows()
+
 func test_text() -> void:
 	# Nothing has quietly gone back to being called what it was called in version 2.
 	var old := RegEx.create_from_string("(?i)\\b(kiteshield|tall shield|platebody|breastplate|platelegs|full helm|runes?|battleaxe|greatsword|shortbow|longbow|vambraces|chaps|coif|potion|arrowtips|cape of|goblins?|shrimps?|anchov(y|ies)|sardines?|salmon|tuna|lobsters?|swordfish|sharks?|harpoon|fishing (net|rod|bait)|bird snare|box trap|big bones|cowhide|pay dirt|seed dibber|headless|grimy|uncut|mystic|staff of (air|water|earth|fire)|holy symbol|robe (top|bottom))\\b|\\(\\d\\)|\\(u\\)")

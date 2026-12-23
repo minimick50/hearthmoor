@@ -10,7 +10,7 @@ const tile = (p) => Array.isArray(p) && p.length === 2 && whole(p[0], 0, 4095) &
 export function words(s, most) {
 	if (typeof s !== "string") return "";
 	// No control characters, nothing that turns the writing round, and no more than one space at a time.
-	return [...s.normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u2028\u2029]/gu, "").replace(/\p{M}{3,}/gu, "").replace(/\s+/g, " ").trim()].slice(0, most).join("");
+	return [...s.normalize("NFC").replace(/\s+/g, " ").replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u2028\u2029]/gu, "").replace(/\p{M}{3,}/gu, "").replace(/\s+/g, " ").trim()].slice(0, most).join("");
 }
 
 function look(l) {

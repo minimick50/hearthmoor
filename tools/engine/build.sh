@@ -1,11 +1,11 @@
 #!/bin/bash
 # Builds a smaller Godot for the finished game: the same engine and speed settings, without the parts that Hearthmoor never uses
-# (physics, navigation, networking, video, VR, Vulkan and so on). Editing and testing still use the ordinary Godot.
+# (physics, navigation, video, VR, Vulkan and so on). WebSockets and encryption stay, for playing with friends. Editing and testing still use the ordinary Godot.
 # Run: tools/engine/build.sh <godot source folder> linux|windows|web     Needs scons, the Python zstandard module, gcc, mingw-w64 (Windows), emscripten (web).
 # If the game starts to use something new (RigidBody3D, RegEx, HTTPRequest, mp3...), turn it on here first.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); SRC=$1; WHAT=$2; J=${J:-$(nproc)}
-KEEP="modules_enabled_by_default=no module_gdscript_enabled=yes module_freetype_enabled=yes module_text_server_fb_enabled=yes module_svg_enabled=yes module_webp_enabled=yes module_ogg_enabled=yes module_vorbis_enabled=yes module_noise_enabled=yes"
+KEEP="modules_enabled_by_default=no module_gdscript_enabled=yes module_freetype_enabled=yes module_text_server_fb_enabled=yes module_svg_enabled=yes module_webp_enabled=yes module_ogg_enabled=yes module_vorbis_enabled=yes module_noise_enabled=yes module_websocket_enabled=yes module_mbedtls_enabled=yes"
 OFF="deprecated=no minizip=no vulkan=no d3d12=no accesskit=no sdl=no graphite=no disable_physics_2d=yes disable_physics_3d=yes disable_navigation_2d=yes disable_navigation_3d=yes disable_xr=yes disable_overrides=yes builtin_certs=no"
 cd "$SRC"
 case $WHAT in

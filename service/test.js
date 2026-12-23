@@ -26,7 +26,7 @@ function come(room, how, { key = Math.random().toString(36).slice(2), v = 1, ori
 }
 // ---------------- what is let through
 check(words("  hello \u202e\u0007  there\n ", 40) === "hello there", "words are tidied: " + JSON.stringify(words("  hello \u202e\u0007  there\n ", 40)));
-check(words("x".repeat(500), 90).length === 90, "and cut short");
+check(words("one\ntwo", 90) === "one two", "a new line is a space"); check(words("x".repeat(500), 90).length === 90, "and cut short");
 check(cleanHello({ name: "\u200b", at: [1, 1] }) === null && cleanHello({ name: "A", at: [1, 9999999] }) === null, "no name, or nowhere, is no hello");
 check(clean({ t: "s", m: [[1, 2]], l: "../../x", a: "slash", z: 1 }).l === undefined && !("z" in clean({ t: "s", m: [[1, 2]], z: 1 })), "only what is known goes on");
 check(clean({ t: "drop_table" }) === null && clean(null) === null && clean([]) === null && clean({ t: "emote", a: "death" }) === null, "and only from the list");

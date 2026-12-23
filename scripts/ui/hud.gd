@@ -30,6 +30,7 @@ var card: NameCard
 var compass: Compass
 var belt: Belt
 var beat: BeatBar
+var strip: FriendsView.Strip
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
@@ -78,6 +79,10 @@ func setup(m: Node3D) -> void:
 	fader.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fader.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(fader)
+	strip = FriendsView.Strip.new()
+	strip.hud = self
+	root.add_child(strip)
+	strip.visible = false
 	menu = ContextMenu.new()
 	root.add_child(menu)
 	Game.message.connect(_on_message)
@@ -90,7 +95,8 @@ func setup(m: Node3D) -> void:
 func _layout() -> void:
 	var v := root.get_viewport_rect().size
 	belt.position = Vector2((v.x - belt.size.x) / 2.0, v.y - 64).floor()
-	beat.position = Vector2((v.x - beat.size.x) / 2.0, belt.position.y - 76).floor()
+	strip.position = Vector2((v.x - strip.size.x) / 2.0, belt.position.y - 40).floor()
+	beat.position = Vector2((v.x - beat.size.x) / 2.0, belt.position.y - (76 if not strip.visible else 116)).floor()
 	# On a wide screen the notes sit beside the belt, on a narrow one above it, and on a tall one above the answers to a heavy blow as well.
 	var beside := belt.position.x > Notes.WIDE + 60.0
 	chat.size = Vector2(Notes.WIDE, 210)
@@ -107,6 +113,7 @@ func _layout() -> void:
 func show_game_ui(on: bool) -> void:
 	for c: Control in [chat, ribbons, card, compass, map_button, belt, beat, day_button, overlay]: c.visible = on
 	side.visible = on and tab != ""
+	if Together.one != null: strip.refresh()
 	mini_root.visible = on and Settings.read("little_map", false)
 
 func skill_icon(s: String) -> Texture2D: return load("res://assets/ui/heart.png") if s == "hitpoints" else DB.icon(DB.SKILL_ICON[s])
@@ -114,7 +121,7 @@ func skill_icon(s: String) -> Texture2D: return load("res://assets/ui/heart.png"
 func typing() -> bool: return get_viewport().gui_get_focus_owner() is LineEdit
 
 func mouse_over_ui(m: Vector2) -> bool:
-	for c: Control in [side, card, compass, map_button, belt, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
+	for c: Control in [side, card, compass, map_button, belt, strip, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
 	if ribbons.visible: for b: Control in ribbons.get_children(): if b.get_global_rect().has_point(m): return true
 	return windows.covers(m) or chat_over.covers(m) or beat.covers(m) or title != null
 
@@ -199,6 +206,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_Q: Beat.answer("brace")
 		KEY_E: Beat.answer("step")
 		KEY_F: Beat.answer("strike")
+		KEY_G: if Together.offered(): FriendsView.open()
+		KEY_T, KEY_ENTER, KEY_KP_ENTER: if strip.visible and not windows.any_open() and talk_state == "": strip.talk(); get_viewport().set_input_as_handled()
 		KEY_N: little_map(not mini_root.visible)
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			var i: int = ev.keycode - KEY_1
@@ -406,7 +415,44 @@ func show_title() -> void:
 	var under := Ui.label(title, "A small town on a wide moor. Somebody has to keep the fire in.", Vector2(52, top + (82 if low else 104)), Ui.CREAM, 22)
 	under.add_theme_color_override("font_outline_color", Color("#1c1328"))
 	under.add_theme_constant_override("outline_size", 8)
-	var box := Ui.panel(title, Rect2(44, top + (118 if low else 148), 452, 416))
+	var at := Rect2(44, top + (118 if low else 148), 452, 416)
+	if Game.has_save(): _title_home(at)
+	else: _title_maker(at)
+
+var _title_box: Panel
+func _title_page(at: Rect2) -> Panel:
+	if _title_box != null and is_instance_valid(_title_box): title.remove_child(_title_box); _title_box.queue_free()
+	_title_box = Ui.panel(title, at)
+	return _title_box
+
+## For somebody who has played before: the character that they left, as they left them.
+func _title_home(at: Rect2) -> void:
+	var box := _title_page(at)
+	var fine := Game.load_game()
+	if fine:
+		var cm := _figure(box, Rect2(22, 22, 186, 268))
+		cm.wear(Game.equip, Game.look)
+		Ui.label(box, "Welcome back", Vector2(220, 40), Ui.CREAM, 18)
+		var nm := Ui.label(box, Game.player_name, Vector2(220, 60), Ui.ORANGE, 34)
+		nm.add_theme_font_override("font", Ui.font_big)
+		while nm.get_theme_font_size("font_size") > 18 and Ui.font_big.get_string_size(Game.player_name, HORIZONTAL_ALIGNMENT_LEFT, -1, nm.get_theme_font_size("font_size")).x > 208.0: nm.add_theme_font_size_override("font_size", nm.get_theme_font_size("font_size") - 2)
+		var done: int = DB.QUESTS.keys().filter(func(q: String) -> bool: return Quest.done(q)).size()
+		var y := 112.0
+		for l: String in ["Renown %d" % Game.combat_level(), "All levels: %s" % Ui.commas(Game.total_level()), "%d of %d quests done" % [done, DB.QUESTS.size()], "The Hearth is %s" % ("lit" if Hearth.lit() else "cold")]:
+			Ui.label(box, l, Vector2(220, y), Ui.CREAM, 18, 216)
+			y += 26.0
+	else: Ui.label(box, "This save file could not be read.", Vector2(20, 120), Color("#ff8a60"), 20, 412, HORIZONTAL_ALIGNMENT_CENTER)
+	var room := Together.invited() if Together.offered() else ""
+	if room != "": Ui.label(box, "Somebody has asked you to room %s %s. You can go there once you are in." % [room.left(3), room.right(3)], Vector2(220, 226), Color("#a8f0d8"), 16, 212)
+	Ui.patch(box, "Continue", Rect2(24, 300, 404, 60), func() -> void:
+		if not Game.load_game(): _title_home(at); return
+		_enter(true), "ember", 30)
+	Ui.button(box, "New game", Rect2(136, 370, 180, 30), func() -> void: _title_maker(at), 18)
+
+## For somebody new, or for starting again.
+func _title_maker(at: Rect2) -> void:
+	var box := _title_page(at)
+	var old := Game.player_name if Game.has_save() else ""
 	Ui.label(box, "Your name", Vector2(28, 26), Ui.CREAM)
 	var nm := LineEdit.new()
 	nm.position = Vector2(132, 21)
@@ -415,46 +461,47 @@ func show_title() -> void:
 	nm.placeholder_text = "Adventurer"
 	box.add_child(nm)
 	look_editor(box, 66.0, false)
-	var go := func(load_it: bool) -> void:
-		if load_it:
-			if not Game.load_game():
-				Ui.label(box, "This save file could not be read.", Vector2(0, 392), Color("#ff8a60"), 17, 452, HORIZONTAL_ALIGNMENT_CENTER)
-				return
-		else:
-			var l: Dictionary = Game.look
-			# The old character is kept beside the new one, in case that was a mistake.
-			if Game.has_save(): DirAccess.copy_absolute(Game.SAVE_PATH, Game.SAVE_PATH + ".old")
-			Game.new_game()
-			Game.look = l
-			Game.player_name = nm.text.strip_edges() if nm.text.strip_edges() != "" else "Adventurer"
+	var go := func() -> void:
+		var l: Dictionary = Game.look
+		# The old character is kept beside the new one, in case that was a mistake.
+		if Game.has_save(): DirAccess.copy_absolute(Game.SAVE_PATH, Game.SAVE_PATH + ".old")
+		Game.new_game()
+		Game.look = l
+		Game.player_name = nm.text.strip_edges() if nm.text.strip_edges() != "" else "Adventurer"
 		nm.release_focus()
-		title.queue_free()
-		title = null
-		Hours.held = -1.0
-		show_game_ui(true)
-		chat.clear()
-		main.begin()
-		Game.save_game()
-		# The tests press Play as well, and have no time for stories.
-		if not load_it and OS.get_cmdline_user_args().is_empty(): await Packs.named("hearth").call("arrive")
-		Game.say("Welcome to Hearthmoor, %s." % Game.player_name)
-		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
-	if Game.has_save():
-		Ui.patch(box, "Continue", Rect2(24, 306, 404, 50), func() -> void: go.call(true), "ember", 26)
-		var nb := [null, false]
-		nb[0] = Ui.button(box, "New game", Rect2(28, 361, 396, 30), func() -> void:
-			if nb[1]: go.call(false)
-			else: nb[1] = true; nb[0].text = "Click again to replace your saved game", 20)
-	else: Ui.patch(box, "Play", Rect2(24, 318, 404, 64), func() -> void: go.call(false), "ember", 30)
+		_enter(false)
+	if old == "": Ui.patch(box, "Play", Rect2(24, 318, 404, 64), go, "ember", 30); return
+	var asked := [false]
+	var b := [null]
+	b[0] = Ui.patch(box, "Play", Rect2(24, 308, 404, 52), func() -> void:
+		if asked[0]: go.call(); return
+		asked[0] = true
+		b[0].text = "Click again to replace %s" % old, "ember", 24)
+	Ui.button(box, "Back to %s" % old, Rect2(116, 370, 220, 30), func() -> void: _title_home(at), 18)
 
-## Hair, skin and clothes, with a preview. Used on the title screen and at the wardrobe.
-func look_editor(box: Panel, top: float, current: bool) -> void:
+func _enter(before: bool) -> void:
+	title.queue_free()
+	title = null
+	Hours.held = -1.0
+	show_game_ui(true)
+	chat.clear()
+	main.begin()
+	Game.save_game()
+	# The tests press Play as well, and have no time for stories.
+	if not before and OS.get_cmdline_user_args().is_empty(): await Packs.named("hearth").call("arrive")
+	Game.say(("Welcome back, %s." if before else "Welcome to Hearthmoor, %s.") % Game.player_name)
+	if not before: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
+	# Somebody sent them a link. Nobody is taken anywhere without being asked.
+	if Together.offered() and Together.invited() != "" and Together.one.state == "off": FriendsView._code = Together.invited(); FriendsView.open()
+
+## Somebody to look at, in a window of their own.
+func _figure(box: Panel, at: Rect2) -> CharModel:
 	var preview := SubViewportContainer.new()
-	preview.position = Vector2(286, top)
-	preview.size = Vector2(136, 204)
+	preview.position = at.position
+	preview.size = at.size
 	box.add_child(preview)
 	var sv := SubViewport.new()
-	sv.size = Vector2i(136, 204)
+	sv.size = Vector2i(at.size)
 	sv.msaa_3d = Viewport.MSAA_4X
 	sv.own_world_3d = true
 	sv.transparent_bg = true
@@ -475,6 +522,11 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 	en.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	en.environment.ambient_light_color = Color("#a89ac4")
 	sv.add_child(en)
+	return cm
+
+## Hair, skin and clothes, with a preview. Used on the title screen and at the wardrobe.
+func look_editor(box: Panel, top: float, current: bool) -> void:
+	var cm := _figure(box, Rect2(286, top, 136, 204))
 	var look: Dictionary = {"skin": 1, "style": 0, "hair": 2, "shirt": 0, "legs": 1, "feet": 0, "carry": 3, "wool": 0}
 	if current:
 		for k: String in LOOK_OPTIONS:

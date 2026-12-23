@@ -24,6 +24,7 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	Game.hud = hud
+	add_child(Together.new())
 	world.build()
 	hud.setup(self)
 	add_child(Fingers.new(self))
@@ -105,6 +106,7 @@ func begin() -> void:
 	Belt.fill()
 	hud.card.dress()
 	hud.belt.refresh()
+	hud.strip.refresh()
 	for r: Array in Game.remains: world.drop_item(r[0], int(r[1]), Vector2i(int(r[2]), int(r[3])), int(r[4]), true)
 	Game.remains = []
 	Game.inv_changed.emit(); Game.equip_changed.emit(); Game.stats_changed.emit(); Game.quests_changed.emit(); Game.prayers_changed.emit(); Game.bank_changed.emit()
@@ -194,6 +196,7 @@ func pick(mouse: Vector2) -> Dictionary:
 			hits.append([from.distance_to(h) + pr, e])
 	var here := world.player.tile
 	for n in world.npcs: if n.awake and not n.dead and world.same_floor(n.tile, here): test.call(n)
+	for f in world.friends: test.call(f)
 	for i in world.ground_items: if world.same_floor(i.tile, here): test.call(i)
 	for o in world.near_objects(): test.call(o)
 	test.call(world.boat)
@@ -211,6 +214,9 @@ func menu_for(mouse: Vector2) -> Array:
 	# Other adventurers never get in the way of a left-click: what they offer comes after "Walk here".
 	var others: Array = []
 	for e: Entity in r.ents:
+		if e is Friend:
+			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
+			continue
 		if e is Adventurer:
 			var lv := Crowd.combat_level(e.me) - Game.combat_level()
 			var c := "#ffff00" if lv == 0 else (Color("#ffff00").lerp(Color("#ff3020"), clampf(lv / 10.0, 0, 1)) if lv > 0 else Color("#ffff00").lerp(Color("#30ff30"), clampf(-lv / 10.0, 0, 1))).to_html(false)
@@ -241,7 +247,7 @@ func menu_for(mouse: Vector2) -> Array:
 	out.append_array(risky)
 	for e: Entity in r.ents:
 		var ex := e.examine()
-		if ex != "": out.append({"verb": "Examine", "target": e.display_name(), "col": "#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff"), "fn": func() -> void: Game.say(ex)})
+		if ex != "": out.append({"verb": "Examine", "target": e.display_name(), "col": "#8fe0c8" if e is Friend else ("#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")), "fn": func() -> void: Game.say(ex)})
 	return out
 
 ## Turns the camera north the short way round.

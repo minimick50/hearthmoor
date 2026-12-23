@@ -20,6 +20,8 @@ var sea := Paths.new()
 var boat: Boat
 var objects: Array[WorldObject] = []
 var npcs: Array[Npc] = []
+## The other real people in the room, if there is one.
+var friends: Array[Friend] = []
 var ground_items: Array[GroundItem] = []
 var player: Player
 var object_tiles: Dictionary = {}
@@ -441,6 +443,7 @@ func _shadows() -> void:
 	var n := 0
 	var mm := blobs.multimesh
 	var list: Array = [player]
+	list.append_array(friends)
 	list.append_array(npcs)
 	for m: Mover in list:
 		if n >= mm.instance_count: break
@@ -844,6 +847,7 @@ func tick() -> void:
 	Hazard.tick()
 	Packs.tick()
 	Crowd.tick()
+	Together.one.tick()
 	_player_upkeep()
 	region_check()
 	if Game.ticks % 50 == 0 and Game.hud.main.playing: Game.save_game()
