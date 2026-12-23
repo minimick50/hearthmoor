@@ -504,4 +504,4 @@ func _settings() -> void:
 	Ui.button(c, "More settings", Rect2(14, y + 104, 122, 30), func() -> void: hud.windows.open_settings())
 	Ui.button(c, "Music", Rect2(140, y + 104, 82, 30), func() -> void: hud.windows.open_music())
 	if Together.offered(): Ui.patch(c, "Play with friends", Rect2(14, y + 146, 208, 38), FriendsView.open, "ember", 19)
-	Ui.label(c, "Look round: arrow keys or WASD\nMap: M    Little map: N    Run: R\nPages: F1 to F8    Belt: 1 to 8\nSaves itself every 30 seconds", Vector2(6, y + 140), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Look round: arrow keys or WASD\nMap: M    Little map: N    Run: R\nPages: F1 to F8    Belt: 1 to 8\nTalk: Enter    Friends: G\nSaves itself every 30 seconds", Vector2(6, y + (194 if Together.offered() else 140)), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
