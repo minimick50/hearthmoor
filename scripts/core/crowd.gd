@@ -211,10 +211,13 @@ static func pack() -> Array:
 		l.append([m.name, m.kind, [k.skin, k.hair, k.shirt, k.legs, k.feet, k.style, int(k.beard), k.cape], x, int(m.coins), m.gear, [m.goods.id, int(m.goods.n)], int(m.friend), int(m.kin), int(m.voice), snappedf(m.pace, 0.01), int(m.traded)])
 	return l
 
+## People who used to go by something else, for games that were saved then.
+const NOW_CALLED := {"Kestrel": "Kestra", "Salt n Soot": "Peg Hollis", "Ore Else": "Bartle Stoop", "Ore Not": "Agnes Rook", "Oresome Dan": "Tam Quarrel", "Vein Glory": "Wat Sallow", "Pick Me": "Old Mabbit", "Axe Politely": "Hester Lum", "Log Jammer": "Dob Fallow", "Tree Fella": "Jenny Wether", "Would Cutter": "Crispin Ley", "Leaf Me Be": "Ada Thrup", "Knot Today": "Hal Bracken", "Oakley Dokey": "Ma Teasel", "Yew Again": "Ned Furlong", "Yew n Me": "Isa Whin", "Maple Syd": "Col Barley", "Fish n Chops": "Sukey Marl", "Eel Be Back": "Gib Harrier", "Reel Deal": "Fen Alder", "Net Prophet": "Dorcas Pell", "Bait n Wait": "Rafe Sedge", "Sofishticate": "Lame Watkin", "Lobstar": "Bess Yarrow", "Trout Pout": "Olly Drake", "Herring Aid": "Kit Hawthorn", "Whelk Come": "Ambry Coil", "Clam Jam": "Tib Larkin", "Kelp Wanted": "Joss Heath", "Oar Else": "Nan Culver", "Not A Sailor": "Abel Stile", "Mast Appeal": "Merry Coot", "Gull Able": "Simon Ditch", "Hob42": "Hob Lantern", "Tamsyn88": "Tamsyn Rye", "Jorvik7": "Jorvik Kell", "Moss99": "Moss Ferrier", "Fenrat12": "Perkin Fold", "Kip2001": "Kip Dunnock", "Nell 64": "Nell Tarn", "Dax 3": "Dax Ember", "Old Ned 1": "Noll Ridley", "Bex404": "Bex Harrow", "Wulf77": "Wulf Garth", "Pip300": "Pippa Loam", "Grub5": "Grub Hodge", "Zed Ninety": "Zeb Orchard", "xBramblex": "Bram Tansley", "xXThornXx": "Thorn Avery", "iTinker": "Tinker Jess", "iFish4Fun": "Ferry Moll", "NotAGoblin": "Odo Thatch", "DefNotLost": "Ivy Lost", "AlmostMaxed": "Gil Farthing", "LvlThree": "Mungo Reed", "SwordLater": "Tilda Bray", "NoQuiver": "Cuddy Nock", "OutOfRunes": "Una Motley", "SoldMyAxe": "Hew Coppice", "ForgotFood": "Sal Crockett", "AteMyBait": "Dickon Vole", "WhereIsBank": "Wynn Tarry", "LostAgain": "Lob Hollow", "BrbKettle": "Ketty Sands", "TeaFirst": "Elias Fogg", "JustOneMore": "Mabel Tew", "NapTime": "Rufus Bell", "LateForWork": "Wren Attwood", "MumsLaptop": "Rob Dawdle", "DadSwings": "Phoebe Knapp", "BigSisBea": "Jem Lockett", "Gran Smash": "Gaffer Low", "Nan Of Steel": "Bea Strand", "Twin One": "Gran Oakes", "Twin Two": "Nan Ferrous", "Team Wilf": "Will Pease", "Mild Peril": "Watt Pease", "Minor Injury": "Tess Collier", "Shield Maid": "Mild Percy", "Quiverin": "Ellis Bruise", "Arrow Dynamo": "Maid Marrow", "Fletch Harp": "Quin Arrowby", "Hat Trick": "Fletch Reeve", "Robe Warrior": "Harp Annis", "Staff Room": "Trudy Hatch", "Spell Check": "Robin Weft", "Hex Appeal": "Staffa Lowe", "Vial Habits": "Bella Scrive", "Chive Turkey": "Hex Mallory", "Weed Killer": "Violet Phial", "Beet Boxer": "Chivers Tun", "Ram Raid": "Will Docken", "Ewe Turn": "Beetie Clamp", "Shear Luck": "Rab Tupper", "Moo Point": "Ewan Shaw", "Pie Rat": "Shep Lucken", "Cake Or Dirt": "Marigold Bo", "Scone Alone": "Pie Hannah", "Nail Polish": "Magnus Cake", "Saw Point": "Scone Annie", "Door Jam": "Polly Nayler"}
+
 static func unpack(l: Array) -> Array:
 	var o: Array = []
 	for q: Array in l:
-		var m := {"name": q[0], "kind": q[1], "look": {"skin": q[2][0], "hair": q[2][1], "shirt": q[2][2], "legs": q[2][3], "feet": q[2][4], "style": q[2][5], "beard": int(q[2][6]) == 1, "cape": q[2][7]}, "xp": {}, "coins": int(q[4]), "gear": q[5], "goods": {"id": q[6][0], "n": int(q[6][1])}, "friend": int(q[7]) == 1, "kin": int(q[8]), "voice": int(q[9]), "pace": float(q[10]), "traded": float(q[11])}
+		var m := {"name": NOW_CALLED.get(q[0], q[0]), "kind": q[1], "look": {"skin": q[2][0], "hair": q[2][1], "shirt": q[2][2], "legs": q[2][3], "feet": q[2][4], "style": q[2][5], "beard": int(q[2][6]) == 1, "cape": q[2][7]}, "xp": {}, "coins": int(q[4]), "gear": q[5], "goods": {"id": q[6][0], "n": int(q[6][1])}, "friend": int(q[7]) == 1, "kin": int(q[8]), "voice": int(q[9]), "pace": float(q[10]), "traded": float(q[11])}
 		for i in DB.SKILLS.size(): m.xp[DB.SKILLS[i]] = float(q[3][i]) if i < q[3].size() else 0.0
 		o.append(m)
 	return o
@@ -651,10 +654,10 @@ static func text(a: Adventurer, topic: String, v := {}) -> String:
 
 static func _fill(a: Adventurer, s: String, v: Dictionary) -> String:
 	var m := a.me
-	# People type differently: as written, lower case, lazy, or loud.
+	# People talk differently: plainly, trailing off, after a think, or loudly.
 	match int(m.voice):
-		1: s = s.to_lower().trim_suffix(".")
-		2: s = s.to_lower().replace("'", "").replace(",", "").replace(".", "")
+		1: s = s.trim_suffix(".") + ("..." if s.ends_with(".") else "")
+		2: s = "Mm. " + s if s.length() < 60 and s.ends_with(".") else s
 		3: s = s.trim_suffix(".") + ("!" if not s[-1] in ["!", "?"] else "")
 	var sk: String = v.get("skill", SKILL.get(SITES.get(a.job, {}).get("act", ""), style(m)))
 	var lv := int(v.get("level", lvl(m, sk)))
@@ -663,7 +666,7 @@ static func _fill(a: Adventurer, s: String, v: Dictionary) -> String:
 	all.merge(v, true)
 	all.skill = DB.skill_name(String(all.skill).to_lower()).to_lower()
 	for k: String in all: s = s.replace("{%s}" % k, str(all[k]))
-	return s[0].to_upper() + s.substr(1) if int(m.voice) in [0, 3] else s
+	return s[0].to_upper() + s.substr(1)
 
 static func speak(a: Adventurer, topic: String, v := {}) -> void: utter(a, text(a, topic, v))
 

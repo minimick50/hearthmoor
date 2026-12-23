@@ -29,4 +29,5 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Weather, and things that only happen at certain hours (moths, the Moth Market, dew, the evening round the Hearth)
 - [x] Good strokes: the rhythm of a fight, in every skill
 - [x] Walls under the ground that suit the place: dressed stone, brick, panelling, sandstone, roots, basalt
+- [x] A painted sky, an opening scene, and travellers who talk like people
 - [ ] The weakest-looking places, one by one, from pictures

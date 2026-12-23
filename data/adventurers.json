@@ -2,7 +2,7 @@
 "names": [
 	"Aldwen", "Corrin Vale", "Brindle", "Tamsin Fen", "Orlaith", "Hob Nettle", "Wilmot", "Sefa", "Petrok", "Ysolt",
 	"Garrow", "Fennimore", "Idris Oak", "Maewyn", "Tolliver", "Quill", "Rosamund", "Dunstan", "Elspet", "Percy Ash",
-	"Kestrel", "Linnet", "Merrick", "Nessa Reed", "Osric", "Pim", "Ragna", "Sorrel", "Thistlewood", "Ulf Tanner",
+	"Kestra", "Linnet", "Merrick", "Nessa Reed", "Osric", "Pim", "Ragna", "Sorrel", "Thistlewood", "Ulf Tanner",
 	"Vesper", "Winna", "Yannick", "Ansel Crow", "Birch Lowe", "Cass Harrow", "Dilys", "Edda Stone", "Faron", "Greta Moss",
 	"Hale", "Isolde Wyn", "Jory", "Kerensa", "Lowen", "Morwenna", "Nye", "Ottoline", "Pascoe", "Rowan Tice",
 	"Saskia", "Tegan", "Ursa Lane", "Vaughn", "Wystan", "Denzil", "Eartha", "Jago", "Loveday", "Silas Mott",
@@ -11,24 +11,24 @@
 	"Count Turnip", "Dr Bramble", "Capt Puddle", "Baron Crumb", "Miss Flint", "Lord Oats", "Unc Haddock", "Aunt Pebble", "Big Radish", "Tiny Anvil",
 	"Loud Heron", "Shy Badger", "Odd Parsnip", "Grim Muffin", "Brave Leek", "Slow Otter", "Fast Snail", "Angry Goose", "Calm Hornet", "Lost Compass",
 	"Half Loaf", "Left Boot", "Third Sock", "Last Candle", "First Frost", "Cold Pie", "Warm Cider", "Burnt Toast", "Stale Bun", "Hot Cobbles",
-	"Salt n Soot", "Moon Barrow", "Star Thimble", "Rain Barrel", "Fog Lantern", "Dusk Weaver", "Dawn Plough", "Stormcrumb", "Thunderpear", "Snowdrift",
+	"Peg Hollis", "Moon Barrow", "Star Thimble", "Rain Barrel", "Fog Lantern", "Dusk Weaver", "Dawn Plough", "Stormcrumb", "Thunderpear", "Snowdrift",
 	"Frostfern", "Emberly", "Cinderpaw", "Ashbucket", "Smokejack", "Kilnheart", "Forgeworn", "Anvilina", "Hammerdown", "Nailbiter",
-	"Bellows", "Tongs", "Ingot Jones", "Ore Else", "Ore Not", "Oresome Dan", "Vein Glory", "Pick Me", "Pickled Axe", "Axe Kindly",
-	"Axe Politely", "Log Jammer", "Tree Fella", "Would Cutter", "Barking Mad", "Twiggy Stu", "Splinters", "Sapling Sue", "Stumped", "Leaf Me Be",
-	"Knot Today", "Oakley Dokey", "Willow Wisp", "Yew Again", "Yew n Me", "Maple Syd", "Elder Berry", "Fish n Chops", "Codswallop", "Eel Be Back",
-	"Reel Deal", "Net Prophet", "Hook Line", "Bait n Wait", "Sofishticate", "Shrimply", "Lobstar", "Crabapple", "Gilly Wet", "Tackle Box",
-	"Trout Pout", "Herring Aid", "Whelk Come", "Clam Jam", "Barnacle Bea", "Kelp Wanted", "Ship Biscuit", "Oar Else", "Not A Sailor", "Bilge Rat",
-	"Mast Appeal", "Gull Able", "Tidewrack", "Saltmarsh", "Driftwood", "Harbour Hal", "Hob42", "Tamsyn88", "Jorvik7", "Moss99",
-	"Fenrat12", "Kip2001", "Nell 64", "Dax 3", "Old Ned 1", "Bex404", "Wulf77", "Pip300", "Grub5", "Zed Ninety",
-	"xBramblex", "xXThornXx", "iTinker", "iFish4Fun", "NotAGoblin", "DefNotLost", "AlmostMaxed", "LvlThree", "SwordLater", "NoQuiver",
-	"OutOfRunes", "SoldMyAxe", "ForgotFood", "AteMyBait", "WhereIsBank", "LostAgain", "BrbKettle", "TeaFirst", "JustOneMore", "NapTime",
-	"LateForWork", "MumsLaptop", "DadSwings", "BigSisBea", "Gran Smash", "Nan Of Steel", "Grandad Al", "Twin One", "Twin Two", "Team Wilf",
-	"Solo Sal", "Quiet Kim", "Mild Peril", "Minor Injury", "Sword Fern", "Shield Maid", "Bo Fletcher", "Quiverin", "Arrow Dynamo", "Fletch Harp",
-	"String Bean", "Feather Dan", "Wanderlass", "Hat Trick", "Robe Warrior", "Staff Room", "Spell Check", "Hex Appeal", "Potion Pete", "Vial Habits",
-	"Herb Garden", "Basil Thyme", "Dill Pickle", "Parsley Ann", "Chive Turkey", "Weed Killer", "Compost Ron", "Turnip Time", "Beet Boxer", "Spud Muffin",
-	"Leek Week", "Cowbell Cora", "Hen Party", "Ram Raid", "Woolly Jim", "Ewe Turn", "Shear Luck", "Moo Point", "Pie Rat", "Crumbs",
-	"Upper Crust", "Bread Winner", "Rolling Pin", "Doughy Joey", "Half Baked", "Cake Or Dirt", "Scone Alone", "Jam First", "Cream First", "Butter Side",
-	"Brick Layla", "Nail Polish", "Saw Point", "Loose Hinge", "Door Jam", "Chisel Chin", "Gemma Stone", "Jade Vine"
+	"Bellows", "Tongs", "Ingot Jones", "Bartle Stoop", "Agnes Rook", "Tam Quarrel", "Wat Sallow", "Old Mabbit", "Pickled Axe", "Axe Kindly",
+	"Hester Lum", "Dob Fallow", "Jenny Wether", "Crispin Ley", "Barking Mad", "Twiggy Stu", "Splinters", "Sapling Sue", "Stumped", "Ada Thrup",
+	"Hal Bracken", "Ma Teasel", "Willow Wisp", "Ned Furlong", "Isa Whin", "Col Barley", "Elder Berry", "Sukey Marl", "Codswallop", "Gib Harrier",
+	"Fen Alder", "Dorcas Pell", "Hook Line", "Rafe Sedge", "Lame Watkin", "Shrimply", "Bess Yarrow", "Crabapple", "Gilly Wet", "Tackle Box",
+	"Olly Drake", "Kit Hawthorn", "Ambry Coil", "Tib Larkin", "Barnacle Bea", "Joss Heath", "Ship Biscuit", "Nan Culver", "Abel Stile", "Bilge Rat",
+	"Merry Coot", "Simon Ditch", "Tidewrack", "Saltmarsh", "Driftwood", "Harbour Hal", "Hob Lantern", "Tamsyn Rye", "Jorvik Kell", "Moss Ferrier",
+	"Perkin Fold", "Kip Dunnock", "Nell Tarn", "Dax Ember", "Noll Ridley", "Bex Harrow", "Wulf Garth", "Pippa Loam", "Grub Hodge", "Zeb Orchard",
+	"Bram Tansley", "Thorn Avery", "Tinker Jess", "Ferry Moll", "Odo Thatch", "Ivy Lost", "Gil Farthing", "Mungo Reed", "Tilda Bray", "Cuddy Nock",
+	"Una Motley", "Hew Coppice", "Sal Crockett", "Dickon Vole", "Wynn Tarry", "Lob Hollow", "Ketty Sands", "Elias Fogg", "Mabel Tew", "Rufus Bell",
+	"Wren Attwood", "Rob Dawdle", "Phoebe Knapp", "Jem Lockett", "Gaffer Low", "Bea Strand", "Grandad Al", "Gran Oakes", "Nan Ferrous", "Will Pease",
+	"Solo Sal", "Quiet Kim", "Watt Pease", "Tess Collier", "Sword Fern", "Mild Percy", "Bo Fletcher", "Ellis Bruise", "Maid Marrow", "Quin Arrowby",
+	"String Bean", "Feather Dan", "Wanderlass", "Fletch Reeve", "Harp Annis", "Trudy Hatch", "Robin Weft", "Staffa Lowe", "Potion Pete", "Bella Scrive",
+	"Herb Garden", "Basil Thyme", "Dill Pickle", "Parsley Ann", "Hex Mallory", "Violet Phial", "Compost Ron", "Turnip Time", "Chivers Tun", "Spud Muffin",
+	"Leek Week", "Cowbell Cora", "Hen Party", "Will Docken", "Woolly Jim", "Beetie Clamp", "Rab Tupper", "Ewan Shaw", "Shep Lucken", "Crumbs",
+	"Upper Crust", "Bread Winner", "Rolling Pin", "Doughy Joey", "Half Baked", "Marigold Bo", "Pie Hannah", "Jam First", "Cream First", "Butter Side",
+	"Brick Layla", "Magnus Cake", "Scone Annie", "Loose Hinge", "Polly Nayler", "Chisel Chin", "Gemma Stone", "Jade Vine"
 ],
 "lines": {
 	"chop": [
@@ -152,12 +152,12 @@
 	"rune": [
 		"The stones hum if you stand still.",
 		"Do your teeth itch here, or just mine?",
-		"In with the rocks, out with the runes.",
+		"In with the rocks, out with the motes.",
 		"Maelis made it look easy. Maelis lied.",
 		"Long walk, short spell. Story of my life.",
 		"I felt that one in my elbows.",
 		"{level} runecraft. My hair won't lie flat.",
-		"Carry essence, they said. See the world, they said."
+		"Carry rocks, they said. See the world, they said."
 	],
 	"pray": [
 		"Just topping up.",
@@ -171,7 +171,7 @@
 		"That's me, off to the bank.",
 		"Can't carry another thing. Not even a grudge.",
 		"Save my spot.",
-		"Twenty-eight of everything, as usual.",
+		"Thirty of everything, as usual.",
 		"Bank run. Nobody touch my things.",
 		"My bag has a bag in it now.",
 		"Full up. Why do I always work so far from the bank?",
@@ -315,13 +315,13 @@
 		"My {skill} went up. I went up with it."
 	],
 	"grats": [
-		"Grats {name}!",
+		"Good for you, {name}!",
 		"Well done {name}.",
 		"Nice one!",
 		"Good work {name}.",
 		"Took you long enough, {name}.",
 		"Look at you go.",
-		"Grats! What's next?",
+		"Ha! What's next?",
 		"About time!",
 		"Hear hear.",
 		"Onwards!",
@@ -379,7 +379,7 @@
 		"Have to go, someone wants the table.",
 		"Back after dinner.",
 		"Work in the morning. Bye all.",
-		"Logging off before I fall asleep on the keyboard."
+		"Off to bed, before I fall asleep standing up."
 	],
 	"greet": [
 		"Hello there.",
@@ -406,19 +406,19 @@
 		"Need a hand with anything?"
 	],
 	"you_level": [
-		"Grats {you}!",
+		"Good for you, {you}!",
 		"Nice, {level} {skill}!",
 		"Well done {you}!",
 		"{level} already? I've been at that for weeks.",
 		"Good going, {you}.",
-		"Saw the sparkles. Grats!",
+		"I saw the sparkles from here!",
 		"{you} is on a roll.",
 		"Keep that up and you'll pass me.",
 		"Lovely. What's next, {you}?",
 		"Somebody's been busy.",
 		"I remember {level} {skill}. Good times. Sore hands.",
-		"There goes my place in the rankings.",
-		"Grats! Don't stop now.",
+		"There goes my place at the top.",
+		"Don't stop now, {you}!",
 		"Go on, {you}!"
 	],
 	"you_gear": [
@@ -467,7 +467,7 @@
 		"You awake, {you}?",
 		"Deep in thought, that one.",
 		"I do that too. Just stand and think about soup.",
-		"Blink twice if you're banking.",
+		"Blink twice if you're listening.",
 		"Gone to make tea, I expect.",
 		"Has {you} moved? I haven't seen {you} move.",
 		"Statue. Very lifelike.",
@@ -505,7 +505,7 @@
 		"Too tough for me, sorry.",
 		"Can't, I'm on a roll here.",
 		"Maybe later. My feet hurt.",
-		"I need a few more levels for that.",
+		"I need a bit more practice for that.",
 		"Not with these boots.",
 		"Ask me when my bag's empty."
 	],
@@ -597,7 +597,7 @@
 },
 "pairs": [
 	["How far to the mine from here?", "North-east, over the bridge. Follow the noise."],
-	["Is it worth training agility?", "Ask my knees.", "Your knees don't look happy."],
+	["Is it worth running up all those walls?", "Ask my knees.", "Your knees don't look happy."],
 	["Have you seen my bucket?", "Which one?", "The sad one."],
 	["What's the most useful skill?", "Cooking.", "Everyone says that until the ogres come."],
 	["You're still here?", "You're still here.", "Fair."],
@@ -612,7 +612,7 @@
 	["How do you get your armour so shiny?", "I never use it."],
 	["I've got a plan.", "Is it the same plan as yesterday?", "It's louder."],
 	["Do goblins have kings?", "They have a chair and an argument."],
-	["What level are you now?", "Higher than you.", "You didn't even ask mine."],
+	["How good are you now?", "Better than you.", "You haven't even asked me yet."],
 	["Who taught you to fish?", "The fish.", "They did a poor job."],
 	["I'm thinking of buying that big house.", "With what?", "Thinking is free."],
 	["That's my spot.", "It's a public spot.", "It has my elbow marks in it."],
@@ -625,7 +625,7 @@
 	["I could beat a wolf.", "One wolf?", "A small one. Asleep."],
 	["Did you bury the bones?", "I thought you did.", "Run."],
 	["Race you to the well.", "I'm at the well.", "Rats."],
-	["Nice helm.", "Thanks, I can't see a thing."],
+	["Nice helmet.", "Thanks, I can't see a thing."],
 	["Is it always this busy?", "This is quiet. You should see cake day."],
 	["How many onions is too many?", "How many have you got?", "Never mind."],
 	["I'm retiring.", "You said that last week.", "I was practising."],
@@ -681,16 +681,16 @@
 	],
 	"fletching": [
 		[1, "A knife and some logs. Arrow shafts first."],
-		[20, "Oak shortbows. String them with spun flax."]
+		[20, "Oak hunting bows. String them with spun flax."]
 	],
 	"crafting": [
 		[1, "Kill cows, get the hides tanned by Hesk, sew them up."],
 		[20, "Cut gems, if you can find them. It pays."]
 	],
 	"runecraft": [
-		[1, "Mine essence, then run it to the air altar in the south-west."],
-		[9, "The earth altar's just over the bridge, south of the road."],
-		[14, "The fire altar, past Fenn's course."]
+		[1, "Dig motestone, then run it to the breeze altar in the south-west."],
+		[9, "The loam altar's just over the bridge, south of the road."],
+		[14, "The ember altar, past Fenn's course."]
 	],
 	"agility": [
 		[1, "Fenn's course, over the bridge to the east. Full laps pay best."]
@@ -705,7 +705,7 @@
 	],
 	"herblore": [
 		[1, "Mossleaf and a spider fang. Yarrow will show you."],
-		[38, "Prayer potions. They need grave dust from the skeletons."]
+		[38, "Candle draughts. They need grave dust from the skeletons."]
 	],
 	"farming": [
 		[1, "Tansy's patches at Millbrook. Potatoes first."],
@@ -738,9 +738,9 @@
 		[20, "Wolves in the Ashfields, from a distance."]
 	],
 	"magic": [
-		[1, "Strike spells on cows. Maelis sells the runes."],
-		[21, "Low Alchemy turns junk into coins."],
-		[55, "High Alchemy. You'll never sell a battleaxe again."]
+		[1, "The first few spells, on cows. Maelis sells the motes."],
+		[21, "There's a spell that turns junk into coins."],
+		[55, "A better one. You'll never sell a war axe again."]
 	]
 }
 }
