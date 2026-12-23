@@ -1,6 +1,6 @@
 # Old School RuneScape: the big topics, and what Hearthmoor does with them
 
-Numbers for Hearthmoor were counted from the game itself at version 2.1. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
+Numbers for Hearthmoor were counted from the game itself at version 2.2. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
 
 | Topic | In Old School RuneScape | In Hearthmoor |
 |---|---|---|

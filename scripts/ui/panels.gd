@@ -142,7 +142,7 @@ func refresh_combat() -> void:
 	if Game.weapon().get("magic_staff", false):
 		var ac := Ui.button(c, "Autocast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 184, 212, 32), func() -> void:
 			if Game.autocast != "": Game.autocast = ""; refresh_combat()
-			else: hud.show_tab("magic"); Game.say("Right-click a combat spell and choose Autocast."), 17)
+			else: hud.show_tab("magic"); Game.say("%s a combat spell and choose Autocast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 	var kind := Combat.style()
 	Ui.label(c, "Max hit: %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 218), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)

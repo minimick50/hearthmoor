@@ -186,7 +186,7 @@ func open_shop(id: String) -> void:
 	shop_grid.add_theme_constant_override("h_separation", 14)
 	shop_grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(shop_grid)
-	Ui.label(win, "Left-click for the price, right-click to buy or sell. Amount:", Vector2(16, 344), Color("#e0d4b8"), 17)
+	Ui.label(win, "%s for the price, %s to buy or sell. Amount:" % [Fingers.tap(), Fingers.hold()], Vector2(16, 344), Color("#e0d4b8"), 17)
 	var x := LineEdit.new()
 	x.placeholder_text = "X"
 	x.position = Vector2(410, 338)
@@ -729,7 +729,7 @@ func open_settings() -> void:
 	toggle.call("hide_roofs", "Always hide roofs", "Roofs are never drawn, so you can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
 	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click an item in your bag.")
-	toggle.call("danger_click", "Left-click attacks stronger monsters", "If off, you must right-click a monster above your level.")
+	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "Left-click"), "If off, you must %s a monster above your level." % Fingers.hold())
 	toggle.call("far_view", "See further", "Draws more of the world. Turn it off if the game is slow.")
 	var y: float = at[0]
 	# The other adventurers: how many there are, and how much they say.

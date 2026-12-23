@@ -41,7 +41,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Tabs | F1 to F8 |
 | Close a window | Escape |
 
-On a phone or tablet, turn it sideways. Tap to walk or use something, press and hold for the menu that a right-click gives, drag to turn the camera, and pinch to zoom. Items, lists and the map can be dragged with one finger. If the writing is small, *More settings* makes everything bigger.
+On a phone or tablet, turn it sideways. Tap to walk or use something, press and hold for the menu that a right-click gives, drag to turn the camera, and pinch to zoom. Items, lists and the map can be dragged with one finger. The writing starts out bigger on a phone, and *More settings* can change that.
 
 The game saves every 30 seconds, when you quit, and when the window loses focus.
 

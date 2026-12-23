@@ -71,7 +71,7 @@ func started() -> void:
 
 func tick() -> void:
 	if _now == "":
-		if Game.ticks % 10 == 0 and Game.clock >= flag("gi_next") and not Game.aboard: call_out(choices().pick_random())
+		if Game.ticks % 10 == 0 and Game.clock >= flag("gi_next") and not Game.aboard and not _busy(): call_out(choices().pick_random())
 		return
 	if is_instance_valid(_boss): _battle(); return
 	_left -= DB.TICK
@@ -81,6 +81,9 @@ func tick() -> void:
 		return
 	var here: Vector2i = Game.player.tile
 	if here.y < MapData.SURFACE_H and maxi(absi(here.x - at(_now).x), absi(here.y - at(_now).y)) < 24: _arrive()
+
+## Nobody wants to be shouted at in the middle of Number Thirteen, or while Old Jack is sitting down.
+func _busy() -> bool: return not Packs.named("night").r.is_empty() or Packs.named("frost")._on
 
 func call_out(k: String) -> void:
 	_end()

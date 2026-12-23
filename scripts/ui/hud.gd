@@ -426,7 +426,7 @@ func show_title() -> void:
 		main.begin()
 		Game.save_game()
 		Game.say("Welcome to Hearthmoor, %s." % Game.player_name)
-		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if DisplayServer.is_touchscreen_available() else "Left-click to act, right-click for more options."), Color("#000080"))
+		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
 	if Game.has_save():
 		Ui.button(box, "Continue", Rect2(60, 386, 340, 40), func() -> void: go.call(true), 24)
 		var nb := [null, false]

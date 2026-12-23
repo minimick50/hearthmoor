@@ -42,7 +42,11 @@ func _ready() -> void:
 			t.main = self
 			get_tree().root.add_child.call_deferred(t)
 			if flag != "--clicks": return
+	Settings.fit()
+	get_window().size_changed.connect(_fit)
 	hud.show_title()
+
+func _fit() -> void: Settings.fit()
 
 func begin() -> void:
 	playing = true

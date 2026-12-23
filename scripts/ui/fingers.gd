@@ -10,6 +10,12 @@ const FRAMES := 7
 const SLIP := 12.0
 
 var main: Node3D
+## True once somebody has touched the screen. Laptops can have a touch screen that nobody uses.
+static var used := false
+## The word for each kind of click, for the hand that is doing it.
+static func tap() -> String: return "Tap" if used else "Left-click"
+static func hold() -> String: return "press and hold" if used else "right-click"
+
 var _at: Dictionary = {}
 var _start := Vector2.ZERO
 var _since := 0
@@ -23,6 +29,7 @@ func _ready() -> void: Input.emulate_mouse_from_touch = false
 
 func _input(ev: InputEvent) -> void:
 	if ev is InputEventScreenTouch:
+		used = true
 		get_viewport().set_input_as_handled()
 		if ev.pressed: _down(ev.index, ev.position)
 		else: _up(ev.index, ev.position)

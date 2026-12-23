@@ -38,6 +38,21 @@ func run() -> void:
 	if "cost" in only: await cost(); get_tree().quit(); return
 	Game.world.npcs.map(func(n): n.def = n.def)
 	say_all()
+	# SIZE=125 --resolution 1500x684 is a phone on its side.
+	if "phone" in only:
+		Settings.write("ui_size", int(OS.get_environment("SIZE")))
+		Settings.apply()
+		var tag := OS.get_environment("SIZE")
+		for i in ["iron_ore", "coal", "oak_logs", "shark", "sunsteel_platebody", "law_rune", "cake", "emerald_amulet"]: Game.bank_add(i, randi_range(1, 200000))
+		await snap("ph%s_world" % tag, 1.5)
+		Game.hud.open_bank(); await snap("ph%s_bank" % tag, 0.6)
+		Game.hud.windows.open_quest("goose"); await snap("ph%s_quest" % tag, 0.6)
+		Game.hud.windows.open_next(); await snap("ph%s_next" % tag, 0.6)
+		Game.kills["drake"] = 200
+		Game.hud.windows.open_beasts("drake"); await snap("ph%s_book" % tag, 0.6)
+		Game.hud.windows.open_settings(); await snap("ph%s_settings" % tag, 0.6)
+		get_tree().quit()
+		return
 	if "next" in only:
 		for lv: int in [1, 45, 88]:
 			for k: String in DB.SKILLS: Game.xp[k] = float(DB.xp_for(maxi(1, lv - absi(hash(k)) % 12)))

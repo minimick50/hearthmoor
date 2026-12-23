@@ -13,12 +13,15 @@ html,body{margin:0;height:100%;background:#120e0a;overflow:hidden}
 #bar{height:22px;margin-top:10px;border:2px solid #1d1812;outline:2px solid #6b5d49;background:#2a231b}
 #fill{height:100%;width:0;background:#a8321c}
 #msg{text-shadow:0 2px 3px #000}
+#turn{display:none;position:fixed;left:0;right:0;top:42%;padding:14px;background:#120e0ae6;color:#f0e2c0;font:17px/1.4 Verdana,sans-serif;text-align:center;pointer-events:none}
+@media(orientation:portrait) and (pointer:coarse) and (max-width:600px){#turn{display:block}}
 </style>
 $GODOT_HEAD_INCLUDE
 </head>
 <body>
 <canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
 <div id="load" role="status"><div id="box"><div id="msg">Loading Hearthmoor</div><div id="bar"><div id="fill"></div></div></div></div>
+<div id="turn">Turn your phone on its side to play.</div>
 <script src="$GODOT_URL"></script>
 <script>
 {

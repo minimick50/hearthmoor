@@ -119,6 +119,19 @@ func _enter() -> void:
 	Game.world._wake()
 	Game.say("Old Jack is about to sit down. Chop the roots, carve them, and keep the braziers fed.", Color("#2050a0"))
 
+## Jack never meant anybody any harm. Whoever falls over in his yard is carried out by Nan, and keeps everything.
+func rescued() -> bool:
+	if not _on: return false
+	var p: Player = Game.player
+	Game.hp = Game.max_hp()
+	p.dying = false
+	p.model.shot = ""
+	_leave()
+	for o in Game.world.objects: if o.id == "jk_gate": p.teleport(o.tile + Vector2i(0, 1)); break
+	Game.say("You wake up outside the gate, in a blanket. Nan has gone back in for the others.", Color("#7f0000"))
+	Game.stats_changed.emit()
+	return true
+
 func _reset() -> void:
 	_fires.clear()
 	for i in FIRES.size(): _fires.append({"st": "cold", "fuel": 0}); _paint(i)

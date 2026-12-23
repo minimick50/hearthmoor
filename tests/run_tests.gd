@@ -1745,6 +1745,10 @@ func test_text() -> void:
 	for s: String in ["attack", "construction", "sailing"]: win.open_rankings(s); await look.call("rankings " + s)
 	win.open_music(); await look.call("music")
 	win.open_settings(); await look.call("settings")
+	Fingers.used = true
+	win.open_settings(); await look.call("settings, by touch")
+	win.open_shop(DB.SHOPS.keys()[0]); await look.call("a shop, by touch")
+	Fingers.used = false
 	win.open_exchange(); await look.call("exchange")
 	win.open_bank(); await look.call("bank")
 	Sailing.give_raft(); win.open_shipyard(); await look.call("shipyard")

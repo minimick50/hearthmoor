@@ -98,7 +98,7 @@ const BOSSES := {
 	25: ["The Regent", "She is only looking after the throne. She has been looking after it for a while.", "beetle", {"size": 2, "hp": 58, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
 	30: ["Aldous the Elder", "The eldest. He will tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
 	35: ["The Mintmaster", "The real one. Probably.", "human", {"look": "dl_mint", "scale": 1.15}],
-	40: ["Dame Oriole", "She holds the top note. She has been holding it since the flood.", "human", {"look": "dl_oriole", "hp": 102, "scale": 1.25, "style": "magic", "range": 6}],
+	40: ["Dame Oriole", "She holds the top note. She has been holding it since the flood.", "human", {"look": "dl_oriole", "hp": 102, "max": 3, "speed": 6, "scale": 1.25, "style": "magic", "range": 6}],
 	45: ["The Foreman", "Under all that iron there is a man who has never once been wrong.", "golem", {"size": 2, "tint": {"vc": "#b0a8a0", "glow": "#ffb040"}, "scale": 1.1}],
 	50: ["Mr. Suds", "He knows how you like your bath, and does not care.", "potman", {"size": 2, "scale": 1.2}],
 	55: ["The Prism", "White light goes in. You do not want to know what comes out.", "glass_sentinel", {"size": 2, "tint": {"flame": "#ffffff"}, "scale": 1.3}],
