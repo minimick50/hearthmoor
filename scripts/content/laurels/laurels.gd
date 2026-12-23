@@ -185,7 +185,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 				await t.npc("Barnaby was behind a rock at the time. Nock had shot the rock. I will not sit between them and be told about helmets.")
 				_heard(2)
 			elif Quest.done("laurels"): await t.npc("We compared notes. It turns out that my word means \"bless you\" in Dragon. She had been about to sneeze.")
-			else: await t.npc("The altar behind me does dusk motes, if you have the level. It has never been known to do anything in a hurry.")
+			else: await t.npc("The well behind me does dusk motes, if you have the level. It has never been known to do anything in a hurry.")
 		"la_nock":
 			if Quest.at("laurels", 1):
 				await t.npc("One arrow. Four hundred paces, into the wind. She dropped like a sack. Then THEY turn up, shouting, and stab a thing that's already lying down.")

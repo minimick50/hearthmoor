@@ -245,7 +245,7 @@ var QUESTS := {
 var TASKS := [
 	["chop", "Chop down a tree", "Woodcraft"], ["light", "Light a fire", "Kindling"], ["fish", "Catch a fish", "Angling"], ["cook", "Cook some food", "Cookery"], ["mine", "Mine some ore", "Delving"], ["smelt", "Smelt a bronze bar", "Forging"],
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
-	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at an altar", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a grimy herb", "Brewing"],
+	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a grimy herb", "Brewing"],
 	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a Lore assignment", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
 	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Set a trap", "Trapping"], ["hunt", "Catch an animal", "Trapping"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
 

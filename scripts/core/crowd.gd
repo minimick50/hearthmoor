@@ -891,7 +891,7 @@ static func _race() -> void:
 				Game.lap_step = 0
 				a.stage = 0
 				a.cool = 2
-				Game.say("One full lap, starting with the log. Go!", Color("#7f0000"))
+				Game.say("One full lap, starting with the long table. Go!", Color("#7f0000"))
 		"run":
 			if Game.laps > int(race.laps):
 				Game.give("coins", STAKE)

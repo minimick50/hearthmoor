@@ -688,9 +688,9 @@
 		[20, "Cut gems, if you can find them. It pays."]
 	],
 	"runecraft": [
-		[1, "Dig motestone, then run it to the breeze altar in the south-west."],
+		[1, "Dig motestone, then run it to the breeze well in the south-west."],
 		[9, "The loam altar's just over the bridge, south of the road."],
-		[14, "The ember altar, past Fenn's course."]
+		[14, "The ember well, past Fenn's course."]
 	],
 	"agility": [
 		[1, "Fenn's course, over the bridge to the east. Full laps pay best."]

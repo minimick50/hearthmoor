@@ -333,7 +333,7 @@ func _town() -> void:
 	for z in range(44, 82): for x in range(44, 82): flat[idx(x, z)] = 1
 	obj("fountain", 61, 67)
 	building(46, 52, 8, 7, [[53, 55, E]], "stonewall", T.STONE, "#5a6a7a")
-	for i in 4: obj("bank_booth", 48, 53 + i, 3)
+	for i in 4: obj("bank_booth", 48, 53 + i, 1)
 	for i in 5:
 		wall(48, 53 + i, WW)
 	npc("banker", 47, 53, 0); npc("banker", 47, 55, 0)
@@ -513,13 +513,13 @@ func _east() -> void:
 	npc("coach", 99, 57, 1)
 	obj("ag_log", 102, 57, 1, {"step": 0, "to": [108, 57]})
 	rect(103, 55, 5, 5, T.WATER)
-	for i in 5: put("log_balance", 103.5 + i, 57.5, 0, 1, 0.62)
-	obj("ag_net", 111, 57, 1, {"step": 1, "to": [113, 57]})
+	for i in 5: put("fc_table", 103.5 + i, 57.5, 0, 1, 0.62)
+	obj("ag_net", 111, 57, 3, {"step": 1, "to": [113, 57]})
 	obj("ag_hurdle", 113, 60, 0, {"step": 2, "to": [113, 62]})
 	obj("ag_rope", 111, 66, 1, {"step": 3, "to": [106, 66]})
 	rect(107, 64, 4, 5, T.WATER)
 	obj("ag_pipe", 103, 66, 1, {"step": 4, "to": [100, 66]})
-	put("pipe", 102.5, 66.5, 90); put("pipe", 101.5, 66.5, 90); blocked[idx(102, 66)] = 1; blocked[idx(101, 66)] = 1
+	put("fc_carpet", 102.5, 66.5, 90); put("fc_carpet", 101.5, 66.5, 90); blocked[idx(102, 66)] = 1; blocked[idx(101, 66)] = 1
 	obj("ag_hurdle", 99, 63, 0, {"step": 5, "to": [99, 61]})
 	# Shortcut over the river
 	obj("ag_stones", 84, 78, 1, {"to": [94, 78], "level": 15})
@@ -539,7 +539,7 @@ func _altars() -> void:
 		obj("rune_altar", a[1], a[2], 0, {"rune": a[0]})
 		for k in 5:
 			var an := k * TAU / 5.0 + 0.6
-			put("standing_stone", a[1] + 1.5 + cos(an) * 3.2, a[2] + 1.5 + sin(an) * 3.2, 90 - rad_to_deg(an), 0.8, 0, true)
+			put("mote_post", a[1] + 1.5 + cos(an) * 3.2, a[2] + 1.5 + sin(an) * 3.2, 180 - rad_to_deg(an), 0.9, 0, true)
 
 func _scenery() -> void:
 	# Ground cover. Each kind of ground has its own mix, and things grow in patches and not evenly.
@@ -743,6 +743,8 @@ func _settle() -> void:
 		var low := here
 		for i in 8: low = minf(low, height(x + cos(i * PI / 4.0) * f[0] * k, z + sin(i * PI / 4.0) * f[0] * k))
 		return 0.0 if here - low < 0.10 else -minf((here - low) * 0.9, f[1] * k * 0.22)
+	# The long table is level, whatever the pond does under it.
+	for d: Array in decor.get("fc_table", []): d[4] = -height(d[0], d[1])
 	for id: String in decor: for d: Array in decor[id]: if d[4] == 0.0: d[4] = sink.call(id, d[0], d[1], d[3])
 	for o in objects:
 		if o.z >= SURFACE_H or o.has("sea"): continue

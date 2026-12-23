@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://xin66v7hpbpn"
-path="res://.godot/imported/log_balance.glb-d8c1c4a960800d449f0803c335d3035d.scn"
+uid="uid://pnqteacdd6su"
+path="res://.godot/imported/fc_dresser.glb-a2e30f34dc72734677c7b8f509c4db36.scn"
 
 [deps]
 
-source_file="res://assets/models/log_balance.glb"
-dest_files=["res://.godot/imported/log_balance.glb-d8c1c4a960800d449f0803c335d3035d.scn"]
+source_file="res://assets/models/fc_dresser.glb"
+dest_files=["res://.godot/imported/fc_dresser.glb-a2e30f34dc72734677c7b8f509c4db36.scn"]
 
 [params]
 

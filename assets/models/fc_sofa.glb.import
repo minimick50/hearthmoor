@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cfdot0x6jaq5t"
-path="res://.godot/imported/rope_swing.glb-7eec783387cb82b12799a1b8c7ebe4ba.scn"
+uid="uid://dci5ytx3hghkb"
+path="res://.godot/imported/fc_sofa.glb-087fa307fc5009d5bd2bf7a224066f0a.scn"
 
 [deps]
 
-source_file="res://assets/models/rope_swing.glb"
-dest_files=["res://.godot/imported/rope_swing.glb-7eec783387cb82b12799a1b8c7ebe4ba.scn"]
+source_file="res://assets/models/fc_sofa.glb"
+dest_files=["res://.godot/imported/fc_sofa.glb-087fa307fc5009d5bd2bf7a224066f0a.scn"]
 
 [params]
 

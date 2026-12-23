@@ -113,7 +113,7 @@ func run(id: String, opt: String) -> void:
 			await npc("I moved to a volcano to get away from visitors. And yet, here you are.")
 			await npc("Newts to the west, red hoppers to the east, and rocks nobody else is mad enough to mine. Take what you like. Quietly.")
 		"coach":
-			await npc("Six obstacles, one lap. Start with the log, then follow the course round. Finish a full lap for a big bonus!")
+			await npc("Six obstacles, one lap. Start with the long table, then follow the course round. Yes, it's my furniture. Finish a full lap for a big bonus!")
 			await npc("Better agility brings your run energy back faster. There's a shortcut over the river to the south, too, at level 15.")
 		"villager": await npc(["Lovely weather today.", "Have you seen the Exchange? You can buy nearly anything.", "I heard howling in the Ashfields last night.", "Don't go into the crypt. Nobody comes back.", "Mind your purse. There are thieves about."].pick_random())
 		"adventurer": await adventurer(who as Adventurer, opt)
@@ -143,7 +143,7 @@ func adventurer(a: Adventurer, opt: String) -> void:
 				if not racing: await _team(a); return
 				await npc(Crowd.text(a, "race_yes"))
 				Crowd.challenge(a)
-				Game.say("Race %s for %d coins. Meet by the log at the start of the course." % [a.me.name, Crowd.STAKE], Color("#7f0000"))
+				Game.say("Race %s for %d coins. Meet by the long table at the start of the course." % [a.me.name, Crowd.STAKE], Color("#7f0000"))
 				return
 			_: return
 
@@ -256,7 +256,7 @@ func guide() -> void:
 				else: await npc("Nothing that you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
 			4:
 				await npc("Go down the steps on the west side of the square. That's the Trades Cellar. Bettany has orders for sixteen trades, and she pays for all of them.")
-				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla by the silk stall knows a dungeon for everybody.")
+				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla by the bread wagon knows a dungeon for everybody.")
 			_: return
 
 func trader() -> void:
@@ -327,8 +327,8 @@ func wizard() -> void:
 		else: await npc("I need 5 grave dust. You have %d." % Game.count("grave_dust"))
 		return
 	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It will open for you.")
-	await npc("Motes are power, you know. Mine motestone at the Ironback Mine, then carry it to a mote altar.")
-	await npc("The air altar is south-west, near the coast. The mind altar is in the trees north-west of town.")
+	await npc("Motes are power, you know. Mine motestone at the Ironback Mine, then carry it to a mote well.")
+	await npc("The breeze well is south-west, near the coast. The thought well is in the trees north-west of town.")
 	if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("magic")
 
 func tanner() -> void:

@@ -109,7 +109,7 @@ TIPS = {
 "firemaking": [[1, "Light logs anywhere flat. Burn the best your level allows."]],
 "fletching": [[1, "A knife and some logs. Arrow shafts first."], [20, "Oak hunting bows. String them with spun flax."]],
 "crafting": [[1, "Kill cows, get the hides tanned by Hesk, sew them up."], [20, "Cut gems, if you can find them. It pays."]],
-"runecraft": [[1, "Dig motestone, then run it to the breeze altar in the south-west."], [9, "The loam altar's just over the bridge, south of the road."], [14, "The ember altar, past Fenn's course."]],
+"runecraft": [[1, "Dig motestone, then run it to the breeze well in the south-west."], [9, "The loam altar's just over the bridge, south of the road."], [14, "The ember well, past Fenn's course."]],
 "agility": [[1, "Fenn's course, over the bridge to the east. Full laps pay best."]],
 "thieving": [[1, "Villagers won't miss three coins. Much."], [5, "The baker's stall, when the guards look away."], [40, "Guards carry more, and hit harder."]],
 "prayer": [[1, "Bury every bone you see. Ogres leave big ones."]],

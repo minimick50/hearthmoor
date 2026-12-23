@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c5jmfns046782"
-path="res://.godot/imported/climb_net.glb-55bff39738fcf1fa933de35dfcd44b14.scn"
+uid="uid://gmqonpssuiyt"
+path="res://.godot/imported/fc_carpet.glb-d557e1ad0ccb35856a585dbb8b2887c9.scn"
 
 [deps]
 
-source_file="res://assets/models/climb_net.glb"
-dest_files=["res://.godot/imported/climb_net.glb-55bff39738fcf1fa933de35dfcd44b14.scn"]
+source_file="res://assets/models/fc_carpet.glb"
+dest_files=["res://.godot/imported/fc_carpet.glb-d557e1ad0ccb35856a585dbb8b2887c9.scn"]
 
 [params]
 

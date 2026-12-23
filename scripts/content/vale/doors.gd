@@ -158,7 +158,7 @@ static func maelis(t: Talk) -> bool:
 		await t.npc("Good. You start on Monday.")
 		await t.me("Start what?")
 		await t.npc("I have been trying to find an assistant who doesn't follow instructions. Nineteen people read that note and walked away. One of them dusted it.")
-		await t.npc("The doors go to the altars. Use them. Mind the paper.")
+		await t.npc("The doors go to the mote wells. Use them. Mind the paper.")
 		Quest.finish("cupboard")
 		_paint()
 		return true
