@@ -163,7 +163,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_helm": {
-  "name": "Bellmetal helmet",
+  "name": "Bellmetal kettle hat",
   "examine": "It rings if you fall over.",
   "value": 26000,
   "model": "helm",
@@ -185,7 +185,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_platebody": {
-  "name": "Bellmetal breastplate",
+  "name": "Bellmetal hearthplate",
   "examine": "It rings if you fall over.",
   "value": 93600,
   "model": "platebody",
@@ -229,7 +229,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_shield": {
-  "name": "Bellmetal tall shield",
+  "name": "Bellmetal round shield",
   "examine": "It rings if you fall over.",
   "value": 41600,
   "model": "shield",

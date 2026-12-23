@@ -245,7 +245,7 @@ func pour() -> void:
 	if not Quest.done("pressure"): Game.say("\"Baths first,\" says somebody. \"Umber's not speaking to any of us.\""); return
 	if is_instance_valid(panel): return
 	var names: Array = METALS.map(func(m: Array) -> String: return "%s: %d bars and %d coal (level %d%s)" % [String(m[0]).capitalize(), BARS, COAL, m[1], ", after A Watched Kettle" if m[2] and not Quest.done("kettle") else ""])
-	Game.hud.choose("Two breastplates to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:
+	Game.hud.choose("Two hearthplates to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:
 		if i >= METALS.size(): return
 		pour_metal(METALS[i][0]))
 
@@ -281,7 +281,7 @@ func poured(metal: String, how: String) -> void:
 	Game.note("smith", "casting")
 	if how == "perfect": Game.note("smith", "casting_perfect"); Game.note("smith", "casting_perfect_" + metal)
 	Sfx.play("smith")
-	Game.say("Two %s breastplates, with no waste at all. Gerda nods. It is a small nod, and it is yours." % metal if how == "perfect" else "Two %s breastplates come out of the mould, only slightly lumpy." % metal)
+	Game.say("Two %s hearthplates, with no waste at all. Gerda nods. It is a small nod, and it is yours." % metal if how == "perfect" else "Two %s hearthplates come out of the mould, only slightly lumpy." % metal)
 	if back > 0: Game.say("%s left over." % ("One bar is" if back == 1 else "Two bars are"))
 
 # ---------------------------------------------------------------- the geyser steps

@@ -29,14 +29,15 @@ func put(id: String, n: int) -> void:
 
 func _draw() -> void:
 	if frame: draw_style_box(Ui.box(Color("#33264a"), Color("#1c1328"), 2), Rect2(Vector2.ZERO, size))
-	var p := ((size - Vector2(36, 36)) / 2.0).floor()
+	var big := Vector2.ONE * clampf(minf(size.x, size.y), 36.0, 40.0)
+	var p := ((size - big) / 2.0).floor()
 	if item == "":
-		if back != "": draw_texture_rect(DB.icon(back), Rect2(p, Vector2(36, 36)), false, Color(0, 0, 0, 0.35))
+		if back != "": draw_texture_rect(DB.icon(back), Rect2(p, big), false, Color(0, 0, 0, 0.35))
 		return
 	if selected:
 		var ring := Ui.box(Color(0.96, 0.74, 0.33, 0.25), Ui.ORANGE, 2)
 		draw_style_box(ring, Rect2(Vector2.ONE, size - Vector2(2, 2)))
-	draw_texture_rect(DB.icon(item), Rect2(p, Vector2(36, 36)), false, Color(0, 0, 0, 0.55) if unknown else Color(1, 1, 1, 0.35 if dim else 1.0))
+	draw_texture_rect(DB.icon(item), Rect2(p, big), false, Color(0, 0, 0, 0.55) if unknown else Color(1, 1, 1, 0.35 if dim else 1.0))
 	if DB.stackable(item) or qty != 1:
 		var t := Ui.qty_text(qty)
 		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
@@ -69,12 +70,8 @@ func _notification(what: int) -> void:
 func _get_drag_data(_at: Vector2) -> Variant:
 	if item == "" or (bank == "" and (index < 0 or Game.hud.mode != "")): return null
 	_down = false
-	var t := TextureRect.new()
-	t.texture = DB.icon(item)
-	t.modulate.a = 0.8
-	t.position = Vector2(-18, -18)
 	var c := Control.new()
-	c.add_child(t)
+	Ui.icon(c, DB.icon(item), Vector2(-20, -20), 40).modulate.a = 0.8
 	set_drag_preview(c)
 	return {"bank": bank} if bank != "" else {"slot": index}
 
@@ -90,7 +87,7 @@ func _drop_data(_at: Vector2, d: Variant) -> void:
 	Game.inv[index] = t
 	Game.inv_changed.emit()
 
-const STATS := [["atk_melee", "Melee attack"], ["atk_ranged", "Archery attack"], ["atk_magic", "Magic attack"], ["def_melee", "Melee defence"], ["def_ranged", "Archery defence"], ["def_magic", "Magic defence"], ["str", "Melee strength"], ["rstr", "Archery strength"], ["mdmg", "Spell damage %"], ["prayer", "Prayer"]]
+const STATS := [["atk_melee", "Melee attack"], ["atk_ranged", "Archery attack"], ["atk_magic", "Spellwork attack"], ["def_melee", "Melee defence"], ["def_ranged", "Archery defence"], ["def_magic", "Spellwork defence"], ["str", "Melee strength"], ["rstr", "Archery strength"], ["mdmg", "Spell damage %"], ["prayer", "Vows"]]
 
 ## What an item does, one line each: [text, colour].
 static func details(id: String) -> Array:

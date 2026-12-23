@@ -292,7 +292,7 @@ func collection() -> Dictionary:
 	for c: String in CROPS: add.call("Crops and herbs", CROPS[c].gives)
 	for p: String in Hunter.PREY: for l: Array in Hunter.PREY[p].loot: if not l[0] in ["bones", "feather", "raw_bird"]: add.call("Hunting", l[0])
 	for k: String in Sea.SALVAGE: add.call("The sea", k + "_salvage")
-	for a: String in ALTARS: add.call("Runes", a + "_rune")
+	for a: String in ALTARS: add.call("Motes", a + "_rune")
 	return COLLECTION
 
 func is_collected(id: String) -> bool:

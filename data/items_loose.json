@@ -1,6 +1,6 @@
 {
  "rhea_helm": {
-  "name": "Rhea's helm",
+  "name": "Rhea's kettle hat",
   "examine": "It has twenty years of looking the wrong way in it.",
   "value": 60000,
   "model": "helm",

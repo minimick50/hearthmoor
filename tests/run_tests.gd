@@ -157,7 +157,7 @@ func test_rules() -> void:
 		if DB.items[id].get("equip", {}).get("slot", "") == "head":
 			People.ready()
 			var on: Array = People.dressed({"head": {"id": id, "qty": 1}}, Game.look)[0]
-			check(on.any(func(q: String) -> bool: return q in ["helm", "hood", "wizhat", "strawhat", "cook_hat", "crown", "coif"] and People.parts.has(q)), "%s shows when it is worn: %s" % [id, on])
+			check(on.any(func(q: String) -> bool: return (q in People.HATS or q in People.COVERS_HAIR or q == "coif") and People.parts.has(q)), "%s shows when it is worn: %s" % [id, on])
 		check(ResourceLoader.exists("res://assets/icons/%s.png" % id) and ResourceLoader.exists("res://assets/items/%s.glb" % id), "item has icon and model: " + id)
 	# Every item can be obtained somewhere.
 	var src := {"coins": 1, "burnt_food": 1, "weeds": 1, "crypt_key": 1, "hollow_crown": 1, "stolen_ledger": 1, "champion_cape": 1, "wheat": 1, "flax": 1, "wool": 1, "bucket_water": 1, "bucket_milk": 1, "leather": 1, "wolfhide": 1, "drakehide": 1}
@@ -687,6 +687,9 @@ func test_systems() -> void:
 		check(Game.has(it) and Game.count("coins") == 100000 - hud.windows.buy_price(it), "buy from " + sid)
 		hud.windows.shop_sell(it, 1)
 		check(not Game.has(it), "sell to " + sid)
+		hud.windows.take_back()
+		check(Game.has(it) and hud.windows.sold.is_empty() and Game.count("coins") == 100000 - hud.windows.buy_price(it), "and think better of it at " + sid)
+		hud.windows.shop_sell(it, 1)
 		check(hud.windows.sell_price(it) < hud.windows.buy_price(it), "no profit loop at " + sid)
 	hud.close_windows()
 	# Exchange
@@ -1723,6 +1726,10 @@ func test_fuzz() -> void:
 
 ## Text that does not fit: too wide for its window, lying on other text, or more lines of speech than the box holds.
 func test_text() -> void:
+	# Nothing has quietly gone back to being called what it was called in version 2.
+	var old := RegEx.create_from_string("(?i)\\b(kiteshield|tall shield|platebody|breastplate|platelegs|full helm|runes?|battleaxe|greatsword|shortbow|longbow|vambraces|chaps|coif|potion|arrowtips|cape of)\\b|\\(\\d\\)|\\(u\\)")
+	var back := DB.items.values().filter(func(d: Dictionary) -> bool: return old.search(d.name) != null).map(func(d: Dictionary) -> String: return d.name)
+	check(back.is_empty(), "everything goes by its own name: %s" % [back.slice(0, 8)])
 	var hud: Hud = main.hud
 	var win: Windows = hud.windows
 	fresh(99)
@@ -2008,7 +2015,7 @@ func test_exchange() -> void:
 		var r: Array = Exchange.search(nm).ids
 		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
 		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
-	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["death rune", "death_rune"], ["steel platebody", "steel_platebody"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
+	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel breastplate", "steel_platebody"], ["steel kiteshield", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
 		var r: Array = Exchange.search(q[0]).ids
 		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
 	check(Exchange.search("armor").ids.size() > 100 and Exchange.search("helmet").ids.size() > 5, "other spellings work")

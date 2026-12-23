@@ -188,33 +188,49 @@ func stock(id: String) -> Dictionary:
 
 func open_shop(id: String) -> void:
 	shop_id = id
-	open("shop", DB.SHOPS[id].name, Vector2(480, 380))
+	open("shop", DB.SHOPS[id].name, Vector2(500, 424))
 	hud.show_tab("inv")
 	hud.set_mode("shop")
-	var v := Ui.scroll(win, Rect2(16, 50, 450, 280))
+	shop_x = 1
+	sold = []
+	var v := Ui.scroll(win, Rect2(16, 52, 470, 286))
 	shop_grid = GridContainer.new()
-	shop_grid.columns = 7
-	shop_grid.add_theme_constant_override("h_separation", 14)
-	shop_grid.add_theme_constant_override("v_separation", 8)
+	shop_grid.columns = 2
+	shop_grid.add_theme_constant_override("h_separation", 4)
+	shop_grid.add_theme_constant_override("v_separation", 4)
 	v.add_child(shop_grid)
-	Ui.label(win, "%s for the price, %s to buy or sell. Amount:" % [Fingers.tap(), Fingers.hold()], Vector2(16, 344), Color("#e0d4b8"), 17)
-	var x := LineEdit.new()
-	x.placeholder_text = "X"
-	x.position = Vector2(410, 338)
-	x.size = Vector2(54, 30)
-	x.max_length = 6
-	x.text = str(shop_x) if shop_x > 0 else ""
-	x.text_changed.connect(func(t: String) -> void: shop_x = maxi(0, t.to_int()))
-	x.text_submitted.connect(func(_t: String) -> void: x.release_focus())
-	win.add_child(x)
+	_amounts(win, Vector2(20, 354), [1, 5, 10, 50], shop_x, func(n: int) -> void: shop_x = n; _fill_shop())
+	Ui.icon(win, DB.icon("coins"), Vector2(452, 348), 28)
+	_purse = Ui.label(win, "", Vector2(330, 353), Color("#f2c14e"), 19, 118, HORIZONTAL_ALIGNMENT_RIGHT)
+	Ui.label(win, "%s something in your satchel to sell it." % Fingers.tap(), Vector2(20, 390), Color("#e0d4b8"), 17)
+	_back = Ui.button(win, "Take it back", Rect2(336, 384, 148, 28), take_back, 17)
 	_fill_shop()
 
-## An amount typed in the shop, or 0.
-var shop_x := 0
+## How many are bought or sold with one click.
+var shop_x := 1
+## The last thing sold on this visit: [item, how many, what was paid for each].
+var sold: Array = []
+var _purse: Label
+var _back: Button
+
 func _counts() -> Array:
 	var l := [1, 5, 10, 50]
-	if shop_x > 0 and not shop_x in l: l.push_front(shop_x)
+	l.erase(shop_x)
+	l.push_front(shop_x)
 	return l
+
+## It was a mistake. The shop does not mind.
+func take_back() -> void:
+	if sold.is_empty(): return
+	var cost: int = int(sold[1]) * int(sold[2])
+	var st := stock(shop_id)
+	if Game.count("coins") < cost: Game.say("You have already spent some of what they gave you for that."); return
+	if cost > 0: Game.remove_item("coins", cost)
+	st[sold[0]] = maxi(0, int(st.get(sold[0], 0)) - int(sold[1]))
+	Game.give(sold[0], sold[1])
+	sold = []
+	Sfx.play("coins", 0.6)
+	_fill_shop()
 
 func buy_price(id: String) -> int: return maxi(1, int(DB.items[id].value))
 func sell_price(id: String) -> int: return int(DB.worth(id) * 0.4 * Knacks.more("crafting"))
@@ -222,14 +238,18 @@ func sell_price(id: String) -> int: return int(DB.worth(id) * 0.4 * Knacks.more(
 func _fill_shop() -> void:
 	Ui.clear(shop_grid)
 	var st := stock(shop_id)
+	_purse.text = Ui.commas(Game.count("coins"))
+	_back.visible = not sold.is_empty()
+	if not sold.is_empty(): _back.tooltip_text = "%d x %s, for %s coins" % [sold[1], DB.item_name(sold[0]), Ui.commas(int(sold[1]) * int(sold[2]))]
 	for id: String in st:
-		var s := ItemSlot.new()
+		var s := PriceTag.new()
+		s.price = buy_price(id)
+		s.can_pay = Game.has("coins", s.price)
 		s.put(id, int(st[id]))
-		s.dim = int(st[id]) <= 0
 		s.entries = func() -> Array:
 			var nm := DB.item_name(id)
-			var l: Array = [entry("Value", "%s  (%s coins)" % [nm, Ui.commas(buy_price(id))], func() -> void: Game.say("%s: costs %s coins." % [nm, Ui.commas(buy_price(id))]))]
-			for n: int in _counts(): l.append(entry("Buy %d" % n, nm, func() -> void: shop_buy(id, n)))
+			var l: Array = []
+			for n: int in _counts(): l.append(entry("Buy %d" % n, "%s for %s coins" % [nm, Ui.commas(buy_price(id) * n)], func() -> void: shop_buy(id, n)))
 			l.append(entry("Examine", nm, func() -> void: Game.say(DB.items[id].examine)))
 			return l
 		shop_grid.add_child(s)
@@ -269,6 +289,7 @@ func shop_sell(id: String, n: int) -> void:
 	if sell_price(id) * n > 0: Game.give("coins", sell_price(id) * n)
 	st[id] = int(st.get(id, 0)) + n
 	if n > 0: Game.note("sell", id, n)
+	if n > 0: sold = [id, n, sell_price(id)]
 	Sfx.play("coins", 0.6)
 	_fill_shop()
 

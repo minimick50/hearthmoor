@@ -234,7 +234,7 @@ static func net(n: Npc) -> void:
 		Game.add_xp("hunter", q.xp)
 		Game.event("hunt")
 		Game.note("hunt", n.id)
-		Game.say("You catch the %s%s" % [n.def.name.to_lower(), " and put it in a jar." if not q.get("shake", false) else ", shake it over your bag, and let it go. It gives you a look."])
+		Game.say("You catch the %s%s" % [n.def.name.to_lower(), " and put it in a jar." if not q.get("shake", false) else ", shake it over your satchel, and let it go. It gives you a look."])
 		vanish(n)
 	else: Game.say("The %s flutters out of reach." % n.def.name.to_lower())
 

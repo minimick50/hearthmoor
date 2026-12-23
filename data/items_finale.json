@@ -152,7 +152,7 @@
   "name": "Paperweight",
   "examine": "A door-sized iron book. It is all bad news, and none of it gets through.",
   "value": 190000,
-  "model": "shield",
+  "model": "slab",
   "col": "#5a5a62",
   "col2": "#c8a13b",
   "equip": {

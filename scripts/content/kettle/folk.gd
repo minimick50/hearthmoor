@@ -187,7 +187,7 @@ static func _gerda(t: Talk) -> void:
 
 static func _pouring(t: Talk) -> void:
 	await t.npc("Ten bars and five coal, on the floor in front of the Kettle. Keep the heat between the marks until the moulds are full.")
-	await t.npc("Coal puts it up. Water pulls it down. Both take a moment, so don't panic twice. You get two breastplates, sooner than you could hammer one.")
+	await t.npc("Coal puts it up. Water pulls it down. Both take a moment, so don't panic twice. You get two hearthplates, sooner than you could hammer one.")
 	await t.npc("Hardly ever out of the marks, and a bar comes back. Out of them too long, and it cracks, and we all look at our boots.")
 
 static func _ember(t: Talk) -> void:

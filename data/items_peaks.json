@@ -70,7 +70,7 @@
   }
  },
  "hoarsteel_helm": {
-  "name": "Hoarsteel helmet",
+  "name": "Hoarsteel kettle hat",
   "examine": "Your ears will never be warm again.",
   "value": 16000,
   "model": "helm",
@@ -91,7 +91,7 @@
   }
  },
  "hoarsteel_platebody": {
-  "name": "Hoarsteel breastplate",
+  "name": "Hoarsteel hearthplate",
   "examine": "You can see your breath on it.",
   "value": 56000,
   "model": "platebody",
@@ -133,7 +133,7 @@
   }
  },
  "hoarsteel_shield": {
-  "name": "Hoarsteel tall shield",
+  "name": "Hoarsteel round shield",
   "examine": "It frosts over, and then you can write rude words on it.",
   "value": 24000,
   "model": "shield",

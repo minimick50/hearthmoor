@@ -77,8 +77,8 @@
   "two_handed": true
  },
  "bronze_helm": {
-  "name": "Bronze helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Bronze kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 44,
   "model": "helm",
   "col": "#a8703a",
@@ -97,8 +97,8 @@
   }
  },
  "bronze_platebody": {
-  "name": "Bronze breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Bronze hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 160,
   "model": "platebody",
   "col": "#a8703a",
@@ -139,8 +139,8 @@
   }
  },
  "bronze_shield": {
-  "name": "Bronze tall shield",
-  "examine": "Stand behind it.",
+  "name": "Bronze round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 68,
   "model": "shield",
   "col": "#a8703a",
@@ -309,8 +309,8 @@
   "two_handed": true
  },
  "iron_helm": {
-  "name": "Iron helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Iron kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 132,
   "model": "helm",
   "col": "#8d8986",
@@ -329,8 +329,8 @@
   }
  },
  "iron_platebody": {
-  "name": "Iron breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Iron hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 480,
   "model": "platebody",
   "col": "#8d8986",
@@ -371,8 +371,8 @@
   }
  },
  "iron_shield": {
-  "name": "Iron tall shield",
-  "examine": "Stand behind it.",
+  "name": "Iron round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 204,
   "model": "shield",
   "col": "#8d8986",
@@ -541,8 +541,8 @@
   "two_handed": true
  },
  "steel_helm": {
-  "name": "Steel helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Steel kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 352,
   "model": "helm",
   "col": "#c3c8cc",
@@ -561,8 +561,8 @@
   }
  },
  "steel_platebody": {
-  "name": "Steel breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Steel hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 1280,
   "model": "platebody",
   "col": "#c3c8cc",
@@ -603,8 +603,8 @@
   }
  },
  "steel_shield": {
-  "name": "Steel tall shield",
-  "examine": "Stand behind it.",
+  "name": "Steel round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 544,
   "model": "shield",
   "col": "#c3c8cc",
@@ -774,8 +774,8 @@
   "two_handed": true
  },
  "cobalt_helm": {
-  "name": "Cobalt helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Cobalt kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 968,
   "model": "helm",
   "col": "#4a62c4",
@@ -794,8 +794,8 @@
   }
  },
  "cobalt_platebody": {
-  "name": "Cobalt breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Cobalt hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 3520,
   "model": "platebody",
   "col": "#4a62c4",
@@ -836,8 +836,8 @@
   }
  },
  "cobalt_shield": {
-  "name": "Cobalt tall shield",
-  "examine": "Stand behind it.",
+  "name": "Cobalt round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 1496,
   "model": "shield",
   "col": "#4a62c4",
@@ -1008,8 +1008,8 @@
   "special": "reap"
  },
  "verdite_helm": {
-  "name": "Verdite helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Verdite kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 2640,
   "model": "helm",
   "col": "#4f9a5c",
@@ -1028,8 +1028,8 @@
   }
  },
  "verdite_platebody": {
-  "name": "Verdite breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Verdite hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 9600,
   "model": "platebody",
   "col": "#4f9a5c",
@@ -1070,8 +1070,8 @@
   }
  },
  "verdite_shield": {
-  "name": "Verdite tall shield",
-  "examine": "Stand behind it.",
+  "name": "Verdite round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 4080,
   "model": "shield",
   "col": "#4f9a5c",
@@ -1243,8 +1243,8 @@
   "special": "reap"
  },
  "sunsteel_helm": {
-  "name": "Sunsteel helmet",
-  "examine": "Good against swords, bad for conversation.",
+  "name": "Sunsteel kettle hat",
+  "examine": "It was a pot first, and it can be again.",
   "value": 8800,
   "model": "helm",
   "col": "#e8a33a",
@@ -1263,8 +1263,8 @@
   }
  },
  "sunsteel_platebody": {
-  "name": "Sunsteel breastplate",
-  "examine": "It turns a blade and holds a dent.",
+  "name": "Sunsteel hearthplate",
+  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
   "value": 32000,
   "model": "platebody",
   "col": "#e8a33a",
@@ -1305,8 +1305,8 @@
   }
  },
  "sunsteel_shield": {
-  "name": "Sunsteel tall shield",
-  "examine": "Stand behind it.",
+  "name": "Sunsteel round shield",
+  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 13600,
   "model": "shield",
   "col": "#e8a33a",
@@ -3106,7 +3106,7 @@
  },
  "apprentice_hat": {
   "name": "Apprentice hat",
-  "examine": "The point is the point.",
+  "examine": "You can read by it. Do not nod off.",
   "value": 15,
   "model": "wizhat",
   "col": "#3c55a8",
@@ -3160,7 +3160,7 @@
  },
  "mystic_hat": {
   "name": "Mystic hat",
-  "examine": "The point is the point.",
+  "examine": "You can read by it. Do not nod off.",
   "value": 3000,
   "model": "wizhat",
   "col": "#5a3a86",

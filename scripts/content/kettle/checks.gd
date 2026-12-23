@@ -311,7 +311,7 @@ static func _works(k: Pack, t: Node) -> void:
 		_use(t, _obj("casting"), "x")
 		k.pour_metal(metal[0])
 		var secs := _pour(k.panel, true)
-		t.check(Game.count(metal[0] + "_platebody") == 2 and not Game.has("coal"), "pour two %s breastplates in %d seconds" % [metal[0], int(secs)])
+		t.check(Game.count(metal[0] + "_platebody") == 2 and not Game.has("coal"), "pour two %s hearthplates in %d seconds" % [metal[0], int(secs)])
 	Game.inv.fill(null)
 	Game.give("steel_bar", 10); Game.give("coal", 5)
 	k.pour_metal("steel")

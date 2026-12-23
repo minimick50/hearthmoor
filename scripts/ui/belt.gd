@@ -56,8 +56,8 @@ class Loop extends Control:
 	func _get_tooltip(_p: Vector2) -> String: return belt.title(i) if what().size() == 2 else "Drag something here from your satchel"
 	func _get_drag_data(_p: Vector2) -> Variant:
 		if what().size() < 2: return null
-		var t := TextureRect.new()
-		t.texture = DB.icon(what()[1]) if what()[0] == "item" else null
+		var t := Control.new()
+		if what()[0] == "item": Ui.icon(t, DB.icon(what()[1]), Vector2(-20, -20), 40)
 		set_drag_preview(t)
 		return {"loop": i}
 	func _can_drop_data(_p: Vector2, d: Variant) -> bool: return d is Dictionary and (d.has("loop") or d.has("belt") or (d.has("slot") and Game.inv[d.slot] != null))

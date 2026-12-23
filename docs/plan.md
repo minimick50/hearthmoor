@@ -32,4 +32,8 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] A painted sky, an opening scene, and travellers who talk like people
 - [x] Who Ate the Fire?, and Home Fires joined up with the fires that the player has lit
 - [x] Candles and lamplight indoors, and furniture in the bare shops
+- [x] Clothes of the game's own: kettle hats, hearthplate with a coal in it, candle hats, round shields, and packs, scarves and lanterns for travellers
+- [x] Every item picture redrawn, smooth and inked, in place of the 36 pixel ones
+- [x] Shops as a counter of price tags, and a way to take back what was sold by mistake
+- [x] The opening without a crowd in it
 - [ ] The weakest-looking places, one by one, from pictures

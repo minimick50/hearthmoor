@@ -117,8 +117,7 @@ func inv_entries(i: int) -> Array:
 			list.push_front(list.pop_at(first))
 			for l: Array in list: add.call(l[0], func() -> void: Game.deposit(id, l[1]))
 		"shop":
-			add.call("Value", func() -> void: Game.say("%s: the shop will pay %s coins." % [nm, Ui.commas(hud.windows.sell_price(id))]))
-			for n: int in [1, 5, 10, 50]: add.call("Sell %d" % n, func() -> void: hud.windows.shop_sell(id, n))
+			for n: int in hud.windows._counts(): e.append({"verb": "Sell %d" % n, "target": "%s for %s coins" % [nm, Ui.commas(hud.windows.sell_price(id) * mini(n, Game.count(id)))], "col": "#ff9040", "fn": func() -> void: hud.windows.shop_sell(id, n), "ui": true})
 		"exchange": add.call("Offer", func() -> void: hud.windows.offer_sell(id))
 		_:
 			var on_belt := "item:" + id in Game.belt

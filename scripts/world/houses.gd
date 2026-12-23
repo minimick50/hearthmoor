@@ -358,8 +358,8 @@ static func sign_node(d: Dictionary) -> Node3D:
 	for e: float in [-1.0, 1.0]:
 		var sp := Sprite3D.new()
 		sp.texture = DB.icon(d.icon)
-		sp.pixel_size = 0.0145
-		sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sp.pixel_size = 0.00725
+		sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 		sp.position = Vector3(e * 0.042, -0.12, 0.48)
 		sp.rotation.y = PI / 2.0 * e
 		node.add_child(sp)

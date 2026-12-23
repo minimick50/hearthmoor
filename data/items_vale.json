@@ -441,7 +441,7 @@
   "untradeable": true
  },
  "gilded_helm": {
-  "name": "Gilded helmet",
+  "name": "Gilded kettle hat",
   "examine": "It is gold on the outside. Do not ask about the inside.",
   "value": 42000,
   "model": "helm",
@@ -460,7 +460,7 @@
   }
  },
  "kingdom_helm": {
-  "name": "First Kingdom helmet",
+  "name": "First Kingdom kettle hat",
   "examine": "Somebody wore this before there were kings to wear it for.",
   "value": 240000,
   "model": "helm",
@@ -480,7 +480,7 @@
   }
  },
  "gilded_platebody": {
-  "name": "Gilded breastplate",
+  "name": "Gilded hearthplate",
   "examine": "It is gold on the outside. Do not ask about the inside.",
   "value": 42000,
   "model": "platebody",
@@ -499,7 +499,7 @@
   }
  },
  "kingdom_platebody": {
-  "name": "First Kingdom breastplate",
+  "name": "First Kingdom hearthplate",
   "examine": "Somebody wore this before there were kings to wear it for.",
   "value": 240000,
   "model": "platebody",
@@ -558,7 +558,7 @@
   }
  },
  "gilded_shield": {
-  "name": "Gilded tall shield",
+  "name": "Gilded round shield",
   "examine": "It is gold on the outside. Do not ask about the inside.",
   "value": 42000,
   "model": "shield",
@@ -577,7 +577,7 @@
   }
  },
  "kingdom_shield": {
-  "name": "First Kingdom tall shield",
+  "name": "First Kingdom round shield",
   "examine": "Somebody wore this before there were kings to wear it for.",
   "value": 240000,
   "model": "shield",

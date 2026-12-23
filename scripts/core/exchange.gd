@@ -61,9 +61,9 @@ static func speed(id: String, buy: bool, price: int) -> String:
 	return "That should be slow." if c < 0.15 else ("That should go steadily." if c < 0.45 else "That should be quick.")
 
 # ---------------------------------------------------------------- finding things
-const KINDS := ["All", "Weapons", "Armour", "Runes", "Food", "Potions", "Seeds", "Materials", "Other"]
+const KINDS := ["All", "Weapons", "Armour", "Motes", "Food", "Draughts", "Seeds", "Materials", "Other"]
 ## Other words that people use for things.
-const ALSO := {"armor": "armour", "helmet": "helm", "necklace": "amulet", "jewelry": "jewellery", "xbow": "crossbow"}
+const ALSO := {"armor": "armour", "helmet": "helm", "necklace": "amulet", "jewelry": "jewellery", "xbow": "crossbow", "breastplate": "platebody", "kiteshield": "shield", "runes": "motes", "potions": "draughts"}
 ## What is known about each item for searching: {id: [name, words in the name, other words for it, kind, what to sort it by]}.
 static var _known: Dictionary = {}
 static var _words: Dictionary = {}
@@ -95,8 +95,8 @@ static func _learn() -> void:
 			for s: String in it.equip.req: more.append(s)
 			if it.equip.slot in ["neck", "ring"]: more.append("jewellery")
 		elif id == "cannonball": k = "Weapons"
-		elif id.ends_with("_rune") or id.ends_with("essence"): k = "Runes"
-		elif it.has("potion") or model == "herb" or id.ends_with("_unf") or id.begins_with("vial") or id.ends_with("_drops"): k = "Potions"
+		elif id.ends_with("_rune") or id.ends_with("essence"): k = "Motes"
+		elif it.has("potion") or model == "herb" or id.ends_with("_unf") or id.begins_with("vial") or id.ends_with("_drops"): k = "Draughts"
 		elif id.ends_with("_seed") or model == "seeds" and ["_pip", "_stone", "_acorn", "_cutting"].any(func(e: String) -> bool: return id.ends_with(e)): k = "Seeds"
 		elif it.has("heal") or id.begins_with("raw_") or cooked.has(id): k = "Food"
 		elif used.has(id) or model in ["hide", "bone", "bigbone"]: k = "Materials"

@@ -15,8 +15,8 @@ PLAIN = [
     (re.compile(r"\b(%s) (rune)(s?)\b" % "|".join(MOTES), re.I), lambda m: like(MOTES[m.group(1).lower()], m.group(1)) + " mote" + m.group(3)),
     word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), (re.compile(r"(?<=[a-z] )essence\b(?! of)"), lambda m: "motestone"),
     word("rune bench", "charm bench"), word("runes", "motes"), word("rune", "mote"), word("runecrafting", "motecraft"),
-    word("platebody", "breastplate"), word("platebodies", "breastplates"), word("platelegs", "greaves"), word("full helm", "helmet"), word("full helms", "helmets"),
-    word("kiteshield", "tall shield"), word("kiteshields", "tall shields"), word("battleaxe", "war axe"), word("battleaxes", "war axes"), word("greatsword", "longblade"), word("greatswords", "longblades"),
+    word("platebody", "hearthplate"), word("platebodies", "hearthplates"), word("breastplate", "hearthplate"), word("breastplates", "hearthplates"), word("platelegs", "greaves"), word("full helm", "kettle hat"), word("full helms", "kettle hats"),
+    word("kiteshield", "round shield"), word("kiteshields", "round shields"), word("tall shield", "round shield"), word("tall shields", "round shields"), word("battleaxe", "war axe"), word("battleaxes", "war axes"), word("greatsword", "longblade"), word("greatswords", "longblades"),
     word("shortbow", "hunting bow"), word("shortbows", "hunting bows"), word("longbow", "war bow"), word("longbows", "war bows"), word("vambraces", "bracers"), word("chaps", "leggings"), word("coif", "hood"),
     *[word(a + " potion", b + " potion") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"), ("hunting", "trapper's"), ("climbing", "climber's"), ("seafaring", "sailor's"), ("felling", "feller's"))],
     *[word(a + " potions", b + " potions") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"))],
@@ -42,6 +42,9 @@ def prose(t):
     # What is left of "Hitpoints" is how well somebody is, and not how good they are at it.
     t = re.sub(r"\bHitpoints\b", "Health", t); t = re.sub(r"\bhitpoints\b(?= )", "health", t)
     return t
+# What things look like now: helmets are pots with a brim, armour has a grate over the heart, and magicians read by the candles on their hats.
+NOW = {"Good against swords, bad for conversation.": "It was a pot first, and it can be again.", "It turns a blade and holds a dent.": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+    "Stand behind it.": "Painted in quarters, with a flame on the boss. Stand behind it.", "The point is the point.": "You can read by it. Do not nod off."}
 LEFT = {2: ", 2 sips", 1: ", 1 sip"}
 def name(t):
     m = re.match(r"^(.*?)\s*\((\d)\)$", t)
@@ -71,7 +74,7 @@ n = 0
 for f in sorted(glob.glob(R + "data/items*.json")):
     d = json.load(open(f)); was = json.dumps(d)
     for v in d.values():
-        a = v["name"]; v["name"] = name(a); note(a, v["name"]); v["examine"] = prose(v["examine"])
+        a = v["name"]; v["name"] = name(a) if v.get("model") != "helm" else re.sub(r"\b(helmet|helm)$", "kettle hat", name(a)); note(a, v["name"]); v["examine"] = NOW.get(v["examine"], prose(v["examine"]))
     if json.dumps(d) != was:
         n += 1
         if not DRY: json.dump(d, open(f, "w"), indent=1)

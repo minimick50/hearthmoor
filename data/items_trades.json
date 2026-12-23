@@ -249,7 +249,7 @@
   "col2": "#ffd040"
  },
  "tr_bronze_tips": {
-  "name": "Bronze dart tips",
+  "name": "Bronze dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 2,
   "model": "arrowtips",
@@ -280,7 +280,7 @@
   }
  },
  "tr_iron_tips": {
-  "name": "Iron dart tips",
+  "name": "Iron dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 5,
   "model": "arrowtips",
@@ -311,7 +311,7 @@
   }
  },
  "tr_steel_tips": {
-  "name": "Steel dart tips",
+  "name": "Steel dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 14,
   "model": "arrowtips",
@@ -342,7 +342,7 @@
   }
  },
  "tr_cobalt_tips": {
-  "name": "Cobalt dart tips",
+  "name": "Cobalt dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 40,
   "model": "arrowtips",
@@ -373,7 +373,7 @@
   }
  },
  "tr_verdite_tips": {
-  "name": "Verdite dart tips",
+  "name": "Verdite dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 90,
   "model": "arrowtips",
@@ -404,7 +404,7 @@
   }
  },
  "tr_sunsteel_tips": {
-  "name": "Sunsteel dart tips",
+  "name": "Sunsteel dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 220,
   "model": "arrowtips",
@@ -491,7 +491,7 @@
   "col2": "#4a2f1c"
  },
  "angler_potion_3": {
-  "name": "Angler's potion(3)",
+  "name": "Angler's draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 64,
   "model": "potion3",
@@ -501,7 +501,7 @@
   "dose": 3
  },
  "angler_potion_2": {
-  "name": "Angler's potion(2)",
+  "name": "Angler's draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 44,
   "model": "potion2",
@@ -511,7 +511,7 @@
   "dose": 2
  },
  "angler_potion_1": {
-  "name": "Angler's potion(1)",
+  "name": "Angler's draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 24,
   "model": "potion1",
@@ -521,7 +521,7 @@
   "dose": 1
  },
  "sneaking_potion_3": {
-  "name": "Sneaking potion(3)",
+  "name": "Sneaking draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 84,
   "model": "potion3",
@@ -531,7 +531,7 @@
   "dose": 3
  },
  "sneaking_potion_2": {
-  "name": "Sneaking potion(2)",
+  "name": "Sneaking draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 57,
   "model": "potion2",
@@ -541,7 +541,7 @@
   "dose": 2
  },
  "sneaking_potion_1": {
-  "name": "Sneaking potion(1)",
+  "name": "Sneaking draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 30,
   "model": "potion1",
@@ -551,7 +551,7 @@
   "dose": 1
  },
  "workshop_potion_3": {
-  "name": "Workshop potion(3)",
+  "name": "Workshop draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 164,
   "model": "potion3",
@@ -561,7 +561,7 @@
   "dose": 3
  },
  "workshop_potion_2": {
-  "name": "Workshop potion(2)",
+  "name": "Workshop draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 110,
   "model": "potion2",
@@ -571,7 +571,7 @@
   "dose": 2
  },
  "workshop_potion_1": {
-  "name": "Workshop potion(1)",
+  "name": "Workshop draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 57,
   "model": "potion1",
@@ -581,7 +581,7 @@
   "dose": 1
  },
  "greater_energy_potion_3": {
-  "name": "Greater energy potion(3)",
+  "name": "Strong energy draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 344,
   "model": "potion3",
@@ -591,7 +591,7 @@
   "dose": 3
  },
  "greater_energy_potion_2": {
-  "name": "Greater energy potion(2)",
+  "name": "Strong energy draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 230,
   "model": "potion2",
@@ -601,7 +601,7 @@
   "dose": 2
  },
  "greater_energy_potion_1": {
-  "name": "Greater energy potion(1)",
+  "name": "Strong energy draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 117,
   "model": "potion1",
@@ -611,7 +611,7 @@
   "dose": 1
  },
  "greater_prayer_potion_3": {
-  "name": "Greater prayer potion(3)",
+  "name": "Strong candle draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 524,
   "model": "potion3",
@@ -621,7 +621,7 @@
   "dose": 3
  },
  "greater_prayer_potion_2": {
-  "name": "Greater prayer potion(2)",
+  "name": "Strong candle draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 350,
   "model": "potion2",
@@ -631,7 +631,7 @@
   "dose": 2
  },
  "greater_prayer_potion_1": {
-  "name": "Greater prayer potion(1)",
+  "name": "Strong candle draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 177,
   "model": "potion1",
@@ -641,7 +641,7 @@
   "dose": 1
  },
  "greater_battle_potion_3": {
-  "name": "Battle potion(3)",
+  "name": "Battle draught",
   "examine": "3 doses. It smells like hard work.",
   "value": 1404,
   "model": "potion3",
@@ -651,7 +651,7 @@
   "dose": 3
  },
  "greater_battle_potion_2": {
-  "name": "Battle potion(2)",
+  "name": "Battle draught, 2 sips",
   "examine": "2 doses. It smells like hard work.",
   "value": 937,
   "model": "potion2",
@@ -661,7 +661,7 @@
   "dose": 2
  },
  "greater_battle_potion_1": {
-  "name": "Battle potion(1)",
+  "name": "Battle draught, 1 sip",
   "examine": "1 dose. It smells like hard work.",
   "value": 470,
   "model": "potion1",
@@ -671,8 +671,8 @@
   "dose": 1
  },
  "tr_mist_rune": {
-  "name": "Mist rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Mist mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#a8c4d8",
@@ -680,8 +680,8 @@
   "stack": true
  },
  "tr_dust_rune": {
-  "name": "Dust rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Dust mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#c8b48a",
@@ -689,8 +689,8 @@
   "stack": true
  },
  "tr_mud_rune": {
-  "name": "Mud rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Mud mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#6a4a2e",
@@ -698,8 +698,8 @@
   "stack": true
  },
  "tr_smoke_rune": {
-  "name": "Smoke rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Smoke mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#6a6a72",
@@ -707,8 +707,8 @@
   "stack": true
  },
  "tr_steam_rune": {
-  "name": "Steam rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Steam mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#d8dce4",
@@ -716,8 +716,8 @@
   "stack": true
  },
  "tr_lava_rune": {
-  "name": "Lava rune",
-  "examine": "Two runes that have agreed to share.",
+  "name": "Lava mote",
+  "examine": "Two motes that have agreed to share.",
   "value": 11,
   "model": "rune",
   "col": "#8a3018",
@@ -1067,7 +1067,7 @@
   }
  },
  "tr_riveted_vambraces": {
-  "name": "Riveted vambraces",
+  "name": "Riveted bracers",
   "examine": "Leather, but with an opinion about arrows.",
   "value": 60,
   "model": "gloves",
@@ -1088,7 +1088,7 @@
   }
  },
  "tr_riveted_coif": {
-  "name": "Riveted coif",
+  "name": "Riveted hood",
   "examine": "Leather, but with an opinion about arrows.",
   "value": 60,
   "model": "coif",
@@ -1109,7 +1109,7 @@
   }
  },
  "tr_riveted_chaps": {
-  "name": "Riveted chaps",
+  "name": "Riveted leggings",
   "examine": "Leather, but with an opinion about arrows.",
   "value": 110,
   "model": "chaps",

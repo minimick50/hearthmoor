@@ -21,7 +21,7 @@
   "special": "boil"
  },
  "clinker_helm": {
-  "name": "Clinker helmet",
+  "name": "Clinker kettle hat",
   "examine": "It is like wearing a chimney.",
   "value": 36000,
   "model": "helm",
@@ -43,7 +43,7 @@
   "col2": "#d8501e"
  },
  "clinker_platebody": {
-  "name": "Clinker breastplate",
+  "name": "Clinker hearthplate",
   "examine": "Cracked, black and still a little warm.",
   "value": 129600,
   "model": "platebody",
@@ -87,7 +87,7 @@
   "col2": "#d8501e"
  },
  "clinker_shield": {
-  "name": "Clinker tall shield",
+  "name": "Clinker round shield",
   "examine": "Somebody could toast bread on this.",
   "value": 57600,
   "model": "shield",
