@@ -313,7 +313,7 @@ static func _gather(k: Pack, t: Node, w: World, p: Player) -> void:
 	t.ticks(6)
 	var before := Game.cur("ranged")
 	Actions.drink(t.slot("greater_ranging_potion_3"), DB.items["greater_ranging_potion_3"])
-	t.check(Game.cur("ranged") - before == 5 + 11, "a greater ranging potion gives %d levels" % (Game.cur("ranged") - before))
+	t.check(Game.cur("ranged") - before == 5 + 11, "a greater archer's draught gives %d levels" % (Game.cur("ranged") - before))
 	Game.inv.fill(null)
 	Game.energy = 10.0
 	p.eat_cd = 0

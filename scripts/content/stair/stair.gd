@@ -175,7 +175,7 @@ static func chance(s: String, f: int) -> float: return clampf(0.6 + (Game.lvl(s)
 func _door() -> void:
 	if not _open: Game.say("It does not open while there is somebody behind you."); return
 	if _ways.is_empty(): _ways = DB.SKILLS.duplicate(); _ways.shuffle(); _ways = _ways.slice(0, 3); Game.say("You look at the door again. It looks at you again.")
-	Game.hud.pick("The door is shut. It could be persuaded.", _ways.map(func(s: String) -> String: return "%s (%s, %d%%)" % [WAYS[s], s.capitalize(), roundi(chance(s, _floor) * 100)]), func(i: int) -> void: attempt(_ways[i]))
+	Game.hud.pick("The door is shut. It could be persuaded.", _ways.map(func(s: String) -> String: return "%s (%s, %d%%)" % [WAYS[s], DB.skill_name(s), roundi(chance(s, _floor) * 100)]), func(i: int) -> void: attempt(_ways[i]))
 
 func attempt(s: String) -> void:
 	if not _open or not s in _ways: return

@@ -229,7 +229,7 @@ static func _bramble(t: Talk) -> void:
 		1:
 			if not Quest.done("verge_feet"): await t.npc("I'll tell you when you've learned to wipe your feet. No, don't look down. I mean in general."); return
 			await t.npc("Moonfern in a vial, then a knucklefruit for climbing, or a bark grub for felling trees. The grubs come out of ants. Don't ask how.")
-			await t.npc("Put a painted newt and some spore dust in a hunting potion, and you'll smell of nothing at all. My husband won't let me wear it.")
+			await t.npc("Put a painted newt and some spore dust in a trapper's draught, and you'll smell of nothing at all. My husband won't let me wear it.")
 
 static func _thimble(t: Talk) -> void:
 	if Quest.done("verge_king"): await t.npc("It wasn't me that did it, then? With the water? Thank goodness. I've been watering that corner for sixty years and worrying."); await _shards(t); return

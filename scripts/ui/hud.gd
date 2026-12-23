@@ -27,6 +27,7 @@ var chat_over: Speech
 var card: NameCard
 var compass: Compass
 var belt: Belt
+var beat: BeatBar
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
@@ -87,6 +88,7 @@ func setup(m: Node3D) -> void:
 func _layout() -> void:
 	var v := root.get_viewport_rect().size
 	belt.position = Vector2((v.x - belt.size.x) / 2.0, v.y - 64).floor()
+	beat.position = Vector2((v.x - beat.size.x) / 2.0, belt.position.y - 76).floor()
 	# On a wide screen the notes sit beside the belt, and on a narrow one above it.
 	var beside := belt.position.x > Notes.WIDE + 60.0
 	chat.size = Vector2(Notes.WIDE, 210)
@@ -101,7 +103,7 @@ func _layout() -> void:
 	sea_panel.position = Vector2(12, 110)
 
 func show_game_ui(on: bool) -> void:
-	for c: Control in [chat, ribbons, card, compass, map_button, belt, day_button, overlay]: c.visible = on
+	for c: Control in [chat, ribbons, card, compass, map_button, belt, beat, day_button, overlay]: c.visible = on
 	side.visible = on and tab != ""
 	mini_root.visible = on and Settings.read("little_map", false)
 
@@ -112,7 +114,7 @@ func typing() -> bool: return get_viewport().gui_get_focus_owner() is LineEdit
 func mouse_over_ui(m: Vector2) -> bool:
 	for c: Control in [side, card, compass, map_button, belt, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
 	if ribbons.visible: for b: Control in ribbons.get_children(): if b.get_global_rect().has_point(m): return true
-	return windows.covers(m) or chat_over.covers(m) or title != null
+	return windows.covers(m) or chat_over.covers(m) or beat.covers(m) or title != null
 
 func menu_open() -> bool: return menu.visible
 func open_menu(at: Vector2, list: Array) -> void: if not list.is_empty(): menu.open(at, list)
@@ -134,7 +136,7 @@ func fade() -> void:
 
 ## Hides the interface while a scene plays. The chat box stays for conversations.
 func scene_mode(on: bool) -> void:
-	for c: Control in [ribbons, card, compass, map_button, belt, day_button, chat]: c.visible = not on
+	for c: Control in [ribbons, card, compass, map_button, belt, beat, day_button, chat]: c.visible = not on
 	side.visible = not on and tab != ""
 	mini_root.visible = not on and Settings.read("little_map", false)
 	if on: menu.visible = false
@@ -191,6 +193,9 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_SPACE:
 			if talk_state == "say": advance(0)
 			elif Game.aboard: Game.world.boat.trim()
+		KEY_Q: Beat.answer("brace")
+		KEY_E: Beat.answer("step")
+		KEY_F: Beat.answer("strike")
 		KEY_N: little_map(not mini_root.visible)
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			var i: int = ev.keycode - KEY_1
@@ -223,7 +228,7 @@ func close_over() -> void:
 	cur_talk = null
 
 func _on_level(skill: String, level: int) -> void:
-	Sfx.jingle("level_99" if level >= 99 else "level_%s%s" % [skill, "_new" if not Windows.unlocks_at(skill, level).is_empty() else ""])
+	Sfx.jingle("level_99" if level >= DB.TOP else "level_%s%s" % [skill, "_new" if not Windows.unlocks_at(skill, level).is_empty() else ""])
 	if Game.world and DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, Game.player.position, Color(DB.SKILL_COL[skill]).lightened(0.3)); Game.world.burst(Game.player.position + Vector3(0, 2.2, 0), Color(DB.SKILL_COL[skill]).lightened(0.3), 40)
 	if Game.player and not main.playing: return
 	var new := Windows.unlocks_at(skill, level)
@@ -350,6 +355,9 @@ func _build_top() -> void:
 	belt = Belt.new()
 	root.add_child(belt)
 	belt.setup(self)
+	beat = BeatBar.new()
+	root.add_child(beat)
+	beat.setup(self)
 
 func update_orbs() -> void:
 	if orbs.is_empty(): return

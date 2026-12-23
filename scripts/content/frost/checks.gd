@@ -18,7 +18,7 @@ static func run(t: Node, k: Pack) -> void:
 		var began := Game.ticks
 		var r := _play(t, k, 1100)
 		var took := Game.ticks - began
-		print("    level %2d: %d s, %d points, %s Firemaking XP an hour" % [lv, took * 0.6, r, Ui.commas(int((float(Game.xp.firemaking) - had) / (took * 0.6) * 3600.0))])
+		print("    level %2d: %d s, %d points, %s Kindling XP an hour" % [lv, took * 0.6, r, Ui.commas(int((float(Game.xp.firemaking) - had) / (took * 0.6) * 3600.0))])
 		t.check(k._wait > 0 and took > 200, "he goes in the end, after %d ticks" % took)
 		t.check(r >= k.WANT and Game.owns("jk_parcel") and k.flag("jk_wins") == 1, "and there is a parcel, with %d points" % r)
 		k.item_act("jk_parcel", t.slot("jk_parcel"), "Open")

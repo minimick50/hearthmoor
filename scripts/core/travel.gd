@@ -7,8 +7,8 @@ extends RefCounted
 static func can_go(stop: Dictionary) -> String:
 	var n: Dictionary = stop.get("needs", {})
 	for q: String in n.get("quests", []): if not Quest.done(q): return "Finish %s first" % DB.QUESTS[q].name
-	for s: String in n.get("skills", {}): if Game.lvl(s) < int(n.skills[s]): return "Needs level %d %s" % [n.skills[s], s.capitalize()]
-	if Game.quest_points() < int(n.get("points", 0)): return "Needs %d quest points" % n.points
+	for s: String in n.get("skills", {}): if Game.lvl(s) < int(n.skills[s]): return "Needs level %d %s" % [n.skills[s], DB.skill_name(s)]
+	if Game.quest_points() < int(n.get("points", 0)): return "Needs %d favours" % n.points
 	return ""
 
 ## Asks where to go, then takes the player there.

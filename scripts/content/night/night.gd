@@ -35,7 +35,7 @@ func tier() -> int: return int(r.tier)
 
 # ---------------------------------------------------------------- going in and coming out
 func ask() -> void:
-	Game.hud.pick("How much of the night?", R.TIERS.map(func(t: Array) -> String: return "%s (combat level %d or so)" % t), func(i: int) -> void:
+	Game.hud.pick("How much of the night?", R.TIERS.map(func(t: Array) -> String: return "%s (renown %d or so)" % t), func(i: int) -> void:
 		if Game.combat_level() < int(R.TIERS[i][1]) - 12: Game.hud.choose("That is for about level %d, and you are level %d. All the same?" % [R.TIERS[i][1], Game.combat_level()], ["Not yet.", "All the same."], func(k: int) -> void: if k == 1: enter(i))
 		else: enter(i))
 

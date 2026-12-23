@@ -1,10 +1,10 @@
 class_name Knacks
 extends RefCounted
 ## Things the player has simply got better at. Every skill has one knack with three ranks, bought with points that come from levels.
-## Also mastery: levels 100 to 120, for skills that are past 99, and the skill capes, which raise a knack while they are worn.
+## Also mastery: twenty steps past level 100, which are kept here as levels 101 to 120, and the skill capes, which raise a knack while they are worn.
 
 ## A point for each of these levels, in every skill. The last five are mastery levels.
-const MARKS := [20, 40, 60, 80, 99, 105, 110, 115, 120]
+const MARKS := [20, 40, 60, 80, 100, 105, 110, 115, 120]
 const COST := [1, 2, 4]
 ## The level in its own skill that each rank asks for.
 const NEEDS := [10, 40, 70]
@@ -18,13 +18,13 @@ const ROWS := {
 	"defence": ["Thick Skin", "%s%% chance that a monster's hit does nothing.", 2], "herblore": ["Small Sips", "%s%% chance that a swig does not use a dose.", 6], "fishing": ["Patient Hook", "%s%% chance of a second fish.", 4],
 	"ranged": ["Frugal Quiver", "%s%% chance that a shot does not use anything up.", 7], "thieving": ["Light Fingers", "Pockets are %s%% easier to pick.", 2], "cooking": ["Steady Flame", "You burn food %s%% less often.", 12],
 	"prayer": ["Quiet Mind", "Prayers drain %s%% slower.", 6], "crafting": ["Good Eye", "Shops pay you %s%% more.", 5], "firemaking": ["Warm Boots", "Run energy comes back %s%% faster.", 9],
-	"magic": ["Loose Change", "%s%% chance that a spell costs no runes.", 5], "fletching": ["Straight Grain", "%s%% chance to keep the materials when you fletch.", 4], "woodcutting": ["Clean Cut", "%s%% chance of a second log.", 4],
-	"runecraft": ["Full Measure", "%s%% more runes from every altar.", 5], "slayer": ["Paperwork", "%s extra Slayer points for every job.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
+	"magic": ["Loose Change", "%s%% chance that a spell costs no motes.", 5], "fletching": ["Straight Grain", "%s%% chance to keep the materials when you fletch.", 4], "woodcutting": ["Clean Cut", "%s%% chance of a second log.", 4],
+	"runecraft": ["Full Measure", "%s%% more motes from every altar.", 5], "slayer": ["Paperwork", "%s extra Lore points for every job.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
 	"construction": ["Measure Twice", "%s%% chance to keep the materials when you build.", 5], "hunter": ["Soft Tread", "Animals are %s%% easier to catch.", 2], "sailing": ["Sea Legs", "Your boat is %s%% faster.", 3]}
 
 static func mastery(skill: String) -> int:
 	var lv := Game.lvl(skill)
-	while lv >= 99 and lv < TOP and float(Game.xp[skill]) >= float(DB.xp_table[lv + 1]): lv += 1
+	while lv >= DB.TOP and lv < TOP and float(Game.xp[skill]) >= float(DB.xp_table[lv + 1]): lv += 1
 	return lv
 
 static func earned() -> int:
@@ -59,7 +59,7 @@ static func text(skill: String, r := -1) -> String: return String(ROWS[skill][1]
 static func why_not(skill: String) -> String:
 	var r := bought(skill)
 	if r >= 3: return "Nothing more to learn"
-	if Game.lvl(skill) < NEEDS[r]: return "Needs level %d %s" % [NEEDS[r], skill.capitalize()]
+	if Game.lvl(skill) < NEEDS[r]: return "Needs level %d %s" % [NEEDS[r], DB.skill_name(skill)]
 	if points() < COST[r]: return "Needs %d points" % COST[r] if COST[r] > 1 else "Needs a point"
 	return ""
 
@@ -87,10 +87,10 @@ static func noted(kind: String, what: String) -> void:
 	Game.add_item(what)
 	Game.say("%s: you get a second one." % ROWS[GATHER[kind]][0])
 
-## A skill has gone up past 99.
+## A skill has gone up past the top level.
 static func went_up(skill: String, from: int, to: int) -> void:
 	if to <= from: return
-	Game.say("%s mastery: level %d." % [skill.capitalize(), to], Color("#7f0000"))
+	Game.say("%s mastery: %d of %d." % [DB.skill_name(skill), to - DB.TOP, TOP - DB.TOP], Color("#7f0000"))
 	Game.note("mastery", skill)
 	Sfx.jingle("level_99" if to == TOP else "rare_drop")
-	if to == TOP: Game.say("There is nothing left for %s to teach you. It would like some tips." % skill, Color("#7f0000"))
+	if to == TOP: Game.say("There is nothing left for %s to teach you. It would like some tips." % DB.skill_name(skill), Color("#7f0000"))

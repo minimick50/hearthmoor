@@ -108,7 +108,7 @@ func _captain(t: Talk) -> void:
 			await t.npc("We'll want bait. A great anchor, eight steel bars, big as you can lift. And a deck gun, in case it's not a talker. Six bars and two oak planks. Any anvil will do.")
 			Quest.to("anchors", 3)
 		3:
-			if flag("gun") == 0: await t.npc("No gun on that boat. Six steel bars and two oak planks at an anvil, then fit it. Press the thing in your bag. It isn't complicated."); return
+			if flag("gun") == 0: await t.npc("No gun on that boat. Six steel bars and two oak planks at an anvil, then fit it. Press the thing in your satchel. It isn't complicated."); return
 			if not Game.has("great_anchor"): await t.npc("You need an anchor to give it. Eight steel bars. It has to be a good one. It has taste."); return
 			await t.npc("That'd hold a cathedral. Right. Here.")
 			await t.note("He draws a spiral in the middle of the Southern Deep, where the chart has no numbers.")
@@ -160,7 +160,7 @@ func sea_act(e: Entity, opt: String) -> bool:
 		return true
 	if not e is WorldObject: return false
 	if e.id.begins_with("shoal_"):
-		if opt == "Look-at": var s: Dictionary = Rows.SHOALS[e.id.trim_prefix("shoal_")]; Game.say("%s. It needs level %d Sailing and level %d Fishing, and a trawl net." % [s.name, s.sailing, s.fishing]); return true
+		if opt == "Look-at": var s: Dictionary = Rows.SHOALS[e.id.trim_prefix("shoal_")]; Game.say("%s. It needs level %d Seafaring and level %d Angling, and a trawl net." % [s.name, s.sailing, s.fishing]); return true
 	elif not e.id in ["flotsam", "loose_rope", "whirlpool"]: return false
 	if e.id == "whirlpool" and opt == "Look-at": Game.say("It goes round, and down. Far below, something is humming."); return true
 	if Sailing.locked(e.tile): return true
@@ -274,7 +274,7 @@ func _trawl(o: WorldObject) -> void:
 	var s: Dictionary = Rows.SHOALS[k]
 	if not Game.has("trawl_net"): Game.say("You need a trawl net. Three ropes and two threads make one, if you know your knots."); return
 	if not Actions.need("sailing", s.sailing, "trawl here") or not Actions.need("fishing", s.fishing, "trawl here"): return
-	if Game.free_slots() == 0 and _hold_free() <= 0: Game.say("Your bag and the hold are both full."); return
+	if Game.free_slots() == 0 and _hold_free() <= 0: Game.say("Your satchel and the hold are both full."); return
 	Game.say("You let the net out behind the boat.")
 	Game.player.start("fish", 5, func() -> bool:
 		if not is_instance_valid(o) or o.is_queued_for_deletion() or not Game.aboard or o.dist(boat().tile) > 7: return false

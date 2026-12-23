@@ -280,7 +280,7 @@ static func _gather(k: Pack, t: Node) -> void:
 	Game.inv.fill(null)
 	Game.give("rune_essence", 5)
 	for o in w.objects: if o.id == "rune_altar" and o.data.rune == "bond": k.act(o, "Craft-rune")
-	t.check(Game.count("bond_rune") == 5 and not w.is_blocked(_obj("altar_gate").tile), "the bond altar signs for five runes")
+	t.check(Game.count("bond_rune") == 5 and not w.is_blocked(_obj("altar_gate").tile), "the bond altar signs for five motes")
 	# Gear that does something
 	Game.equip = {"weapon": {"id": "quill", "qty": 1}}
 	t.check(Combat.max_hit("magic", "foreclose") == int(32 * 1.16), "Foreclose hits %d with the Quill" % Combat.max_hit("magic", "foreclose"))
@@ -292,7 +292,7 @@ static func _gather(k: Pack, t: Node) -> void:
 	t.ticks(1)
 	t.check(not Game.active_prayers.has("open_account"), "nor is there an account to open")
 	Game.quests["settle"] = 100
-	for s: String in ["final_notice", "last_word"]: t.check(DB.SPECIALS.has(DB.items[s].special), "%s has a special attack" % s)
+	for s: String in ["final_notice", "last_word"]: t.check(DB.SPECIALS.has(DB.items[s].special), "%s has a flourish" % s)
 	Game.equip.clear()
 	# A monster of each kind can be fought and beaten.
 	for id: String in Rent.LOCAL + ["final_reminder"]:
@@ -321,7 +321,7 @@ static func _demand(k: Pack, t: Node) -> void:
 	t.fresh(75)
 	for q: String in BEFORE: Game.quests[q] = 100
 	k.started()
-	t.check(Quest.needs("demand").size() >= 5 and int(DB.QUESTS.demand.needs.points) >= 20, "Final Demand asks for %d quest points" % int(DB.QUESTS.demand.needs.points))
+	t.check(Quest.needs("demand").size() >= 5 and int(DB.QUESTS.demand.needs.points) >= 20, "Final Demand asks for %d favours" % int(DB.QUESTS.demand.needs.points))
 	t.check(Siege.friends().size() >= 6, "%d friends come with only the quests that you must have done" % (Siege.friends().size() + 1))
 	Game.quests["straw"] = 100
 	var few := Siege.friends().size()

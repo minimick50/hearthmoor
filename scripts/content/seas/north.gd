@@ -94,7 +94,7 @@ static func fight() -> void:
 	if Quest.stage("jarl") < 3: return
 	Bosses.rise("jarl", "The Quiet Hall", 11, 7, "WHO. IS. MAKING. THAT. NOISE.")
 	Game.world.refresh_conditions()
-	Game.say("Spells, special attacks and eating make noise. When he has had enough, stand on a frosted board: it keeps the sound out.", Color("#7f0000"))
+	Game.say("Spells, flourishes and eating make noise. When he has had enough, stand on a frosted board: it keeps the sound out.", Color("#7f0000"))
 
 static func gong() -> void:
 	if not Quest.done("jarl"): Game.say("Oh, you would like to. Not today."); return

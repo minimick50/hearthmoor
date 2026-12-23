@@ -216,4 +216,4 @@ static func _quests() -> Dictionary:
 				3: "He never lost his temper. He kept it. It is behind him, it is very large, and it has just stood up. Water would cool it down.",
 				4: "The King is ready to come home, but he will not break the rule, because he wrote it. The rule at the west gate has to be changed first. The last word has worn away. A chisel would do it.",
 				5: "The rule is changed and the sun is going down. I should tell the King that the gate is open."},
-			"rewards": {"xp": {"prayer": 8000, "defence": 8000, "strength": 5000}, "text": ["Sunbaked armour, from level 64 Crafting", "Tamarisk Teleport", "The King's Temper can be disturbed again"]}}}
+			"rewards": {"xp": {"prayer": 8000, "defence": 8000, "strength": 5000}, "text": ["Sunbaked armour, from level 64 Handcraft", "Tamarisk Teleport", "The King's Temper can be disturbed again"]}}}

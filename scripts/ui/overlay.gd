@@ -39,6 +39,14 @@ func _bar(p: Vector2, w: float, f: float) -> void:
 	draw_style_box(_trough, Rect2(p.x - w / 2.0 - 2.0, p.y - 8.0, w + 4.0, 9.0))
 	if f > 0.0: _wool.bg_color = Color("#d4563a").lerp(Color("#8fbf6a"), clampf(f * 1.4 - 0.2, 0.0, 1.0)); draw_style_box(_wool, Rect2(p.x - w / 2.0, p.y - 6.0, maxf(4.0, w * f), 5.0))
 
+func _hoop(cam: Camera3D, at: Vector3, r: float, col: Color, w: float) -> void:
+	var pts := PackedVector2Array()
+	for i in 33:
+		var q := at + Vector3(cos(i * TAU / 32.0) * r, 0.06, sin(i * TAU / 32.0) * r)
+		if cam.is_position_behind(q): return
+		pts.append(cam.unproject_position(q))
+	draw_polyline(pts, col, w, true)
+
 ## What somebody in the world says in passing, in a small bubble of its own.
 func _bubble(p: Vector2, t: String) -> void:
 	var w := minf(Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 210.0)
@@ -78,6 +86,24 @@ func _draw() -> void:
 				draw_circle(p, 17.0, Color("#1c1328"), true, -1, true)
 				draw_circle(p, 15.0, Color("#c98f2c"), true, -1, true)
 				draw_texture_rect(DB.icon(DB.prayer(id).icon), Rect2(p - Vector2(12, 12), Vector2(24, 24)), false)
+	# A heavy blow on its way: a ring on the ground that closes on the one inside it. When they touch, it lands.
+	for n in Game.world.npcs:
+		if n.awake and not n.dead and n.open >= Game.ticks and n.tell.is_empty(): _mid(self, cam.unproject_position(n.position + Vector3(0, n.pick_height + 0.7, 0)), "open", Ui.ORANGE, 19, Ui.font_big)
+		if n.tell.is_empty() or not n.awake or n.dead or cam.is_position_behind(n.position): continue
+		var secs: float = int(n.tell.of) * DB.TICK
+		var f := clampf(Beat.left(n) / secs, 0.0, 1.0)
+		var base := maxf(0.62, n.size.x * 0.62)
+		var col: Color = {"melee": Color("#ff7a45"), "ranged": Color("#a9d06a"), "magic": Color("#c39bff")}[n.tell.kind]
+		if n.tell.answer != "": col = col.lerp(Color("#8a7c9c"), 0.6)
+		var just: bool = Beat.left(n) <= Beat.LATE
+		_hoop(cam, n.position, base, Color("#1c1328"), 7.0)
+		_hoop(cam, n.position, base, Color("#ffe39a") if just else col, 4.0)
+		_hoop(cam, n.position, base + 1.7 * f, Color(col, 0.35 + 0.65 * (1.0 - f)), 3.0)
+		var p := cam.unproject_position(n.position + Vector3(0, n.pick_height + 0.55, 0))
+		draw_circle(p, 17.0, Color("#1c1328"), true, -1, true)
+		draw_circle(p, 15.0, col, true, -1, true)
+		draw_arc(p, 16.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - f), 30, Color("#ffe39a"), 3.0, true)
+		draw_texture_rect(DB.icon({"melee": "steel_sword", "ranged": "steel_arrow", "magic": "staff_water"}[n.tell.kind]), Rect2(p - Vector2(11, 11), Vector2(22, 22)), false)
 	# Blows: a figure that jumps up and shrinks away. A miss is only a word.
 	for s: Array in splats:
 		var e: Mover = s[0]
@@ -107,7 +133,8 @@ func _draw() -> void:
 	var top: Array = action_ui if not action_ui.is_empty() else action
 	if top.is_empty() or Fingers.used or Game.hud.menu_open(): return
 	var a: Dictionary = top[0]
-	var words: String = String(a.verb) + ((" " + a.target) if a.get("target", "") != "" else "")
+	var deed := Ui.deed(a.verb)
+	var words: String = deed + ((" " + a.target) if a.get("target", "") != "" else "")
 	# Nothing is said about bare ground. Over the pages and windows it is written just above the belt, out of the way of the item's own card.
 	if action_ui.is_empty() and a.has("walk") and top.size() < 2: return
 	var w := Ui.font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
@@ -117,6 +144,6 @@ func _draw() -> void:
 	if not action_ui.is_empty(): at = Vector2((size.x - w - w2) / 2.0, size.y - 78.0)
 	at = at.clamp(Vector2(10, 24), size - Vector2(w + w2 + 14, 12)).floor()
 	draw_style_box(_tag, Rect2(at - Vector2(9, 17), Vector2(w + w2 + 18, 24)))
-	draw_string(Ui.font, at, a.verb, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
-	if a.get("target", "") != "": draw_string(Ui.font, at + Vector2(Ui.font.get_string_size(a.verb + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, 0), a.target, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.bright(Color(a.get("col", "#ffffff"))))
+	draw_string(Ui.font, at, deed, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
+	if a.get("target", "") != "": draw_string(Ui.font, at + Vector2(Ui.font.get_string_size(deed + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, 0), a.target, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.bright(Color(a.get("col", "#ffffff"))))
 	if more != "": draw_string(Ui.font, at + Vector2(w, 0), more, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#a894c4"))

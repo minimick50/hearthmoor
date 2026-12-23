@@ -91,16 +91,16 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 
 ## One star rune in ten is two, for those who have finished every area task here.
 func _star(o: WorldObject) -> void:
-	if not Actions.need("runecraft", 75, "craft star runes"): return
+	if not Actions.need("runecraft", 75, "craft star motes"): return
 	var n := Game.count("rune_essence")
-	if n == 0: Game.say("You need rune essence. It can be mined at the Ironback Mine."); return
+	if n == 0: Game.say("You need raw motestone. It can be mined at the Ironback Mine."); return
 	Game.remove_item("rune_essence", n)
-	var made := n * (1 + Game.lvl("runecraft") / 99)
+	var made := n * (1 + Game.lvl("runecraft") / DB.TOP)
 	if Goals.claimed("glass", "elite"): for i in made: if randf() < 0.1: made += 1
 	Game.give("star_rune", made)
 	Game.add_xp("runecraft", n * 14.0)
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d star runes settle in your hands. They all point the same way, and it is not down." % made)
+	Game.say("%d star motes settle in your hands. They all point the same way, and it is not down." % made)
 	Game.event("essence")
 	Game.note("rune", "star_rune", made)
 	Sfx.play("magic")
@@ -224,7 +224,7 @@ func _oriel(t: Talk) -> void:
 			var best := flag("glass_oriel_best")
 			match await t.ask(["How is the lens?", "What do the great spells need?", "Goodbye."]):
 				0: await t.npc("Cross. Look into it, if you like, and it'll look back. It still does it through me, but I don't mind. I read.%s" % (" You did it in %d:%02d, once." % [best / 60, best % 60] if best > 0 else ""))
-				1: await t.npc("One star rune each, and a handful of the plain sort. Gale at 62, Torrent at 68, Landslip at 74 and Wildfire at 80. Mind your eyebrows.")
+				1: await t.npc("One star mote each, and a handful of the plain sort. Gale at 62, Torrent at 68, Landslip at 74 and Wildfire at 80. Mind your eyebrows.")
 
 func gaffer() -> Array: return [["water", "I hear that you got the wells going, out on the Glassmoor. Went there once. Had to be turned round and led home."], ["oriel", "A woman at the bottom of a tower, reading the last page. I always read it first. Saves time."], ["other", "There were two of you, last week. I liked the other one. No offence. It said good morning."]]
 

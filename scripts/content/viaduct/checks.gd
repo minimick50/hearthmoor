@@ -50,7 +50,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.near(_obj("vd_mark"))
 	k.act(_obj("vd_mark"), "Carve")
 	t.ticks(8)
-	t.check(Game.has("vd_key"), "a block and twenty runes make a keystone")
+	t.check(Game.has("vd_key"), "a block and twenty motes make a keystone")
 	t.near(arch)
 	t.check(not "Set-keystone" in arch.options(), "which does not go in first")
 	k.act(arch, "Build")

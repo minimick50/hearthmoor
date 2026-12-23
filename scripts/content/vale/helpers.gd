@@ -50,7 +50,7 @@ static func _pip(t: Talk) -> void:
 			await t.npc("A spoon, some tongs and a bell. And Rhea says nothing? She always says nothing. She says it very loudly.")
 			await t.npc("Duchess doesn't tell me where she puts things. She leaves me scraps. Here, this one's a drawing. It's the well, and a cross five steps south.")
 			if not Game.has_tool("spade"): Game.give("spade"); await t.item("spade", "Pip gives you a spade that is taller than Pip.")
-			await t.npc("Stand on the spot and dig with the spade. It's in your bag. She'll have left another scrap with it. She likes things done properly.")
+			await t.npc("Stand on the spot and dig with the spade. It's in your satchel. She'll have left another scrap with it. She likes things done properly.")
 			Quest.to("magpie", 3)
 		3: await t.npc("Five steps south of the well. Then choose Dig on your spade. Your steps, not mine. Mine are smaller.")
 		4: await t.npc("\"I turn all day and never travel. I eat wheat and never grow.\" I know this one! No. I don't.")

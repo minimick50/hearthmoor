@@ -72,7 +72,7 @@ func _board() -> void:
 		c = fresh()
 		if c.is_empty(): Game.say("Every card on it says the same thing: COME BACK WHEN YOU HAVE BEATEN SOMEBODY."); return
 		var p := pay(c)
-		Game.hud.choose("Contract: %s." % words(c), ["I'll do it. (%s coins, %d Slayer points, seals: %d)" % [Ui.commas(p[0]), p[1], p[2]], "Show me another.", "Not today."], func(i: int) -> void:
+		Game.hud.choose("Contract: %s." % words(c), ["I'll do it. (%s coins, %d Lore points, seals: %d)" % [Ui.commas(p[0]), p[1], p[2]], "Show me another.", "Not today."], func(i: int) -> void:
 			if i == 0:
 				Game.flags["contract"] = c
 				Game.say("Contract: %s. They are at: %s." % [words(c), BOSSES[c.boss][1]], Color("#7f0000"))
@@ -80,9 +80,9 @@ func _board() -> void:
 				Game.flags["contract_last"] = c.boss
 				_board())
 		return
-	Game.hud.choose("Your contract: %s." % words(c), ["I'm on my way. (%s)" % BOSSES[c.boss][1], "Tear it up. (3 Slayer points)"], func(i: int) -> void:
+	Game.hud.choose("Your contract: %s." % words(c), ["I'm on my way. (%s)" % BOSSES[c.boss][1], "Tear it up. (3 Lore points)"], func(i: int) -> void:
 		if i != 1: return
-		if Game.slayer.points < 3: Game.say("You need 3 Slayer points for that. She counts paper."); return
+		if Game.slayer.points < 3: Game.say("You need 3 Lore points for that. She counts paper."); return
 		Game.slayer.points -= 3
 		Game.flags.erase("contract")
 		Game.say("You tear it up. Somewhere, Captain Rhea looks round."))
@@ -135,7 +135,7 @@ func noted(kind: String, what: String, _n: int) -> void:
 	Game.flags["contracts"] = flag("contracts") + 1
 	Game.note("contract", c.term)
 	Sfx.jingle("slayer_done")
-	Game.say("Contract finished: %s coins, %d Slayer points and %d seals. That makes %d." % [Ui.commas(p[0]), p[1], p[2], flag("contracts")], Color("#7f0000"))
+	Game.say("Contract finished: %s coins, %d Lore points and %d seals. That makes %d." % [Ui.commas(p[0]), p[1], p[2], flag("contracts")], Color("#7f0000"))
 
 # ---------------------------------------------------------------- seals
 func _trade() -> void:

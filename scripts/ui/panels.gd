@@ -152,7 +152,7 @@ class Ring extends Control:
 		draw_arc(c, 17.5, 0, TAU, 40, Color("#1c1328"), 3.5, true)
 		if f > 0.01: draw_arc(c, 17.5, -PI / 2.0, -PI / 2.0 + TAU * f, 40, Ui.ORANGE if lv < DB.TOP else Color("#ff8a50"), 3.5, true)
 		draw_texture_rect(Game.hud.skill_icon(skill), Rect2(c - Vector2(12, 12), Vector2(24, 24)), false)
-		var t := str(m if m > DB.TOP else lv)
+		var t := "+%d" % (m - DB.TOP) if m > DB.TOP else str(lv)
 		var now := Game.cur(skill)
 		if now != lv and m <= DB.TOP: t = str(now)
 		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
@@ -182,7 +182,7 @@ func refresh_stats() -> void:
 	for s: String in skill_cells:
 		var lv := Game.lvl(s)
 		var m := Knacks.mastery(s)
-		var next := ("Mastered" if m >= Knacks.TOP else "Mastery %d at %s" % [m + 1, Ui.commas(DB.xp_for(m + 1))]) if lv >= DB.TOP else "%s more for level %d" % [Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s])), lv + 1]
+		var next := ("Mastered" if m >= Knacks.TOP else "Mastery %d at %s" % [m + 1 - DB.TOP, Ui.commas(DB.xp_for(m + 1))]) if lv >= DB.TOP else "%s more for level %d" % [Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s])), lv + 1]
 		skill_cells[s][0].tooltip_text = "%s %d%s\n%s so far\n%s" % [DB.skill_name(s), lv, "" if Game.cur(s) == lv else " (%d just now)" % Game.cur(s), Ui.commas(int(Game.xp[s])), next]
 		skill_cells[s][0].queue_redraw()
 	total_label.text = "All: %d" % Game.total_level()
@@ -197,10 +197,10 @@ func refresh_combat() -> void:
 	var c: Control = tabs["combat"]
 	Ui.clear(c)
 	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 6), Ui.CREAM, 22, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(c, "Combat level: %d" % Game.combat_level(), Vector2(0, 40), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Renown %d" % Game.combat_level(), Vector2(0, 40), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var st := Combat.styles()
 	for i in st.size():
-		var trains: String = {"shared": "Shared XP"}.get(st[i][1], String(st[i][1]).capitalize() + " XP")
+		var trains: String = "a bit of each" if st[i][1] == "shared" else DB.skill_name(st[i][1])
 		var b := Ui.button(c, "%s\n%s" % [st[i][0], trains], Rect2(12 + (i % 2) * 108, 66 + (i / 2) * 58, 102, 52), func() -> void: Game.combat_style = i; Game.autocast = ""; refresh_combat(), 17)
 		if Game.combat_style == i and Game.autocast == "": b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 	if Game.weapon().get("magic_staff", false):
@@ -209,13 +209,13 @@ func refresh_combat() -> void:
 			else: hud.show_tab("magic"); Game.say("%s a combat spell and choose Autocast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 	var kind := Combat.style()
-	Ui.label(c, "Max hit: %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 218), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Hits up to %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 218), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var sp := Combat.special()
 	if not sp.is_empty():
 		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(12, 284, 212, 34), func() -> void: Combat.arm(); refresh_combat())
-		b.tooltip_text = "Special attack. %s\nKey: X" % sp.text
+		b.tooltip_text = "%s\nKey: X" % sp.text
 		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
-	Ui.button(c, "Auto retaliate: %s" % ("On" if Game.auto_retaliate else "Off"), Rect2(12, 246, 212, 32), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
+	Ui.button(c, "Hit back when hit: %s" % ("yes" if Game.auto_retaliate else "no"), Rect2(12, 246, 212, 32), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
 
 # ---------------------------------------------------------------- worn things
 ## You, in the middle, with a loop for everything you can put on down both sides.
@@ -312,10 +312,10 @@ func _prayer() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		var what: Array = []
 		var up: Array = []
-		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): up.append("%s by %d%%" % [k.capitalize(), roundi((p[k] - 1.0) * 100)])
+		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): up.append("%s by %d%%" % [DB.skill_name(k), roundi((p[k] - 1.0) * 100)])
 		if not up.is_empty(): what.append("Raises %s." % ", ".join(up))
 		if p.has("ward"): what.append("Blocks %s attacks from monsters." % p.ward)
-		if p.id == "rapid_heal": what.append("Hitpoints come back twice as fast.")
+		if p.id == "rapid_heal": what.append("Health come back twice as fast.")
 		if p.id == "protect_item": what.append("Keep one extra item if you die.")
 		if p.has("desc"): what.append(p.desc)
 		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
@@ -334,7 +334,7 @@ func refresh_prayer() -> void:
 		var ok := Game.lvl("prayer") >= int(p.level)
 		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8c078") if on else Color("#4d4335")))
 		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.25, 0.25, 0.25)
-	info.text = "Prayer points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
+	info.text = "Candlelight: %d of %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 
 # ---------------------------------------------------------------- magic
 ## The book has a section for each use, so that every spell can be seen at once.
@@ -430,7 +430,7 @@ func refresh_quests() -> void:
 			for g: Array in groups: g.sort_custom(func(a: String, b: String) -> bool: return Quest.weight(a) < Quest.weight(b))
 			head.text = "%d of %d done, %d points" % [done, DB.QUESTS.size(), Game.quest_points()]
 			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
-			if Game.slayer.left > 0: row.call("Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
+			if Game.slayer.left > 0: row.call("Lore: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
 			for k in 4:
 				if groups[k].is_empty(): continue
 				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())
@@ -446,7 +446,7 @@ func refresh_quests() -> void:
 					var list: Array = DB.DIARIES[d].tiers[tier].tasks
 					var n: int = list.filter(func(t: Array) -> bool: return Goals.is_done(t[0])).size()
 					var waiting: bool = n == list.size() and not Goals.claimed(d, tier)
-					row.call("%s  %d/%d%s" % [tier.capitalize(), n, list.size(), "  Claim!" if waiting else ""], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
+					row.call("%s  %d/%d%s" % [Goals.TIER_NAMES[tier], n, list.size(), "  Claim!" if waiting else ""], Color.GREEN if n == list.size() else (Color.YELLOW if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
 			row.call("- Starter tasks -", Ui.ORANGE, Callable())
 			for t: Array in DB.TASKS:
 				var ok: bool = Game.tasks.has(t[0])

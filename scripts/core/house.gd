@@ -22,7 +22,7 @@ const MAT_XP := {"kingswood_plank": 205.0, "laurel_plank": 270.0, "normal_plank"
 const BUILDS := {
 	"chair": [["Crude chair", 1, {"normal_plank": 2, "nails": 2}, "Somewhere to sit. Rests your legs."], ["Cushioned chair", 14, {"oak_plank": 2, "cloth": 1}, "Rests your legs faster."], ["Rocking chair", 38, {"maple_plank": 3, "cloth": 1}, "Rests your legs very fast."], ["Moonwood throne", 78, {"elder_plank": 5, "cloth": 2, "gold_bar": 2}, "Fit for a king. Restores all your energy."]],
 	"bookcase": [["Plain bookcase", 4, {"normal_plank": 4, "nails": 4}, "Holds a few useful books."], ["Willow bookcase", 29, {"willow_plank": 4}, "Holds more useful books."], ["Yew bookcase", 60, {"yew_plank": 5}, "Holds every book worth reading."]],
-	"trophy": [["Stoat trophy", 24, {"oak_plank": 2, "stoat_fur": 2}, "Admire it for +1 Hunter."], ["Badger trophy", 42, {"maple_plank": 2, "badger_fur": 2}, "Admire it for +2 Hunter."], ["Lynx trophy", 64, {"yew_plank": 3, "lynx_fur": 2}, "Admire it for +4 Hunter."]],
+	"trophy": [["Stoat trophy", 24, {"oak_plank": 2, "stoat_fur": 2}, "Admire it for +1 Trapping."], ["Badger trophy", 42, {"maple_plank": 2, "badger_fur": 2}, "Admire it for +2 Trapping."], ["Lynx trophy", 64, {"yew_plank": 3, "lynx_fur": 2}, "Admire it for +4 Trapping."]],
 	"fireplace": [["Stone fireplace", 3, {"stone_brick": 4}, "Cook over it."], ["Brick fireplace", 33, {"stone_brick": 8, "gold_bar": 1}, "Cook over it. Burns less food."]],
 	"stove": [["Firepit", 5, {"stone_brick": 4, "iron_bar": 1}, "A range for cooking and baking."], ["Clay oven", 26, {"stone_brick": 8, "iron_bar": 2}, "Burns less food."], ["Steel range", 46, {"stone_brick": 6, "steel_bar": 4}, "Burns much less food."]],
 	"sink": [["Pump and tub", 7, {"normal_plank": 3, "iron_bar": 1}, "Fills buckets and vials."], ["Stone sink", 32, {"stone_brick": 6, "steel_bar": 1}, "Fills vials and washes grimy herbs."]],
@@ -30,14 +30,14 @@ const BUILDS := {
 	"tools": [["Tool rack", 15, {"oak_plank": 3}, "Lends you basic tools."], ["Full tool rack", 40, {"maple_plank": 3, "steel_bar": 1}, "Lends you every tool."]],
 	"anvil": [["Home anvil", 35, {"oak_plank": 2, "iron_bar": 6}, "Smith bars at home."]],
 	"wheel": [["Spinning wheel", 18, {"oak_plank": 3, "nails": 6}, "Spin wool and flax at home."]],
-	"bed": [["Straw bed", 20, {"oak_plank": 3, "cloth": 2}, "Sleep to restore Hitpoints and energy."], ["Oak bed", 34, {"oak_plank": 5, "cloth": 3}, "Restores Prayer points as well."], ["Four-poster bed", 62, {"yew_plank": 5, "cloth": 4}, "Restores everything, with a few extra Hitpoints."]],
+	"bed": [["Straw bed", 20, {"oak_plank": 3, "cloth": 2}, "Sleep to restore Health and energy."], ["Oak bed", 34, {"oak_plank": 5, "cloth": 3}, "Restores Candlelight as well."], ["Four-poster bed", 62, {"yew_plank": 5, "cloth": 4}, "Restores everything, with a few extra Health."]],
 	"wardrobe": [["Oak wardrobe", 22, {"oak_plank": 4, "cloth": 1}, "Change your hair and clothes."]],
 	"strongbox": [["Strongbox", 50, {"maple_plank": 4, "steel_bar": 3, "nails": 20}, "Your bank, at home."]],
-	"globe": [["Sea globe", 36, {"maple_plank": 3, "gold_bar": 1}, "Shows the sea, and lifts Sailing by 2."]],
+	"globe": [["Sea globe", 36, {"maple_plank": 3, "gold_bar": 1}, "Shows the sea, and lifts Seafaring by 2."]],
 	"portal": [["Maple portal", 50, {"maple_plank": 4, "law_rune": 20}, "Teleports you round the island."], ["Moonwood portal", 76, {"elder_plank": 5, "law_rune": 50}, "Reaches every port you can sail to as well."]],
 	"altar": [["Oak altar", 45, {"oak_plank": 5, "cloth": 2}, "Pray here, or offer bones for 1.5 times the XP."], ["Stone altar", 58, {"stone_brick": 12, "cloth": 3, "yew_plank": 2}, "Bones offered here give twice the XP."], ["Gilded altar", 75, {"stone_brick": 12, "gold_bar": 6, "elder_plank": 3, "cloth": 4}, "Bones offered here give 2.5 times the XP."]],
 	"lamp": [["Steel lamp", 47, {"steel_bar": 2, "maple_plank": 1}, "Each lamp adds to your altar's power."], ["Golden lamp", 66, {"gold_bar": 3, "yew_plank": 2}, "Adds even more to your altar's power."]],
-	"garden": [["Flower bed", 10, {"normal_plank": 4, "compost": 1}, "Tend it now and then for Farming XP."], ["Lily pond", 36, {"stone_brick": 10, "bucket_water": 2}, "Fills buckets and vials. Newts love it."], ["Marble fountain", 70, {"stone_brick": 16, "gold_bar": 2, "bucket_water": 4}, "Drink from it to restore your stats."]]}
+	"garden": [["Flower bed", 10, {"normal_plank": 4, "compost": 1}, "Tend it now and then for Growing XP."], ["Lily pond", 36, {"stone_brick": 10, "bucket_water": 2}, "Fills buckets and vials. Newts love it."], ["Marble fountain", 70, {"stone_brick": 16, "gold_bar": 2, "bucket_water": 4}, "Drink from it to restore your stats."]]}
 const USES := {"chair": ["Sit-in"], "bookcase": ["Read"], "trophy": ["Admire"], "fireplace": ["Cook"], "stove": ["Cook"], "sink": ["Fill"], "larder": ["Take-food"], "tools": ["Take-tool"], "anvil": ["Smith"], "wheel": ["Spin"], "bed": ["Sleep-in"], "wardrobe": ["Change-clothes"], "strongbox": ["Bank"], "globe": ["Study"], "portal": ["Enter"], "altar": ["Pray-at"], "lamp": ["Light-lamp"], "garden": []}
 const STATIONS := {"fireplace": "fire", "stove": "range", "anvil": "anvil", "wheel": "spinning_wheel"}
 const BASIC_TOOLS := ["hammer", "saw", "knife", "chisel", "tinderbox"]

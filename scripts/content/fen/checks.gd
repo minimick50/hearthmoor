@@ -65,7 +65,7 @@ static func run(k: Pack, t: Node) -> void:
 	Game.give("attack_potion_3"); Game.give("hag_hair", 2)
 	Actions.produce(DB.recipes_for_items("attack_potion_3", "hag_hair")[0], 1)
 	t.ticks(6)
-	t.check(Game.has("greater_attack_potion_3"), "mix a greater attack potion")
+	t.check(Game.has("greater_attack_potion_3"), "mix a greater swordplay draught")
 	var before := Game.cur("attack")
 	Actions.drink(t.slot("greater_attack_potion_3"), DB.items["greater_attack_potion_3"])
 	t.check(Game.cur("attack") - before == 5 + 11 and Game.has("greater_attack_potion_2"), "it gives %d levels" % (Game.cur("attack") - before))

@@ -21,7 +21,7 @@
   "special": "boil"
  },
  "clinker_helm": {
-  "name": "Clinker full helm",
+  "name": "Clinker helmet",
   "examine": "It is like wearing a chimney.",
   "value": 36000,
   "model": "helm",
@@ -43,7 +43,7 @@
   "col2": "#d8501e"
  },
  "clinker_platebody": {
-  "name": "Clinker platebody",
+  "name": "Clinker breastplate",
   "examine": "Cracked, black and still a little warm.",
   "value": 129600,
   "model": "platebody",
@@ -65,7 +65,7 @@
   "col2": "#d8501e"
  },
  "clinker_platelegs": {
-  "name": "Clinker platelegs",
+  "name": "Clinker greaves",
   "examine": "You will never have cold knees again.",
   "value": 64800,
   "model": "platelegs",
@@ -87,7 +87,7 @@
   "col2": "#d8501e"
  },
  "clinker_shield": {
-  "name": "Clinker kiteshield",
+  "name": "Clinker tall shield",
   "examine": "Somebody could toast bread on this.",
   "value": 57600,
   "model": "shield",

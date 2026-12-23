@@ -82,8 +82,8 @@ static func questions() -> Array:
 	var done := 0
 	for q: String in Game.quests: if int(Game.quests[q]) >= 100: done += 1
 	var out: Array = [["How many chickens have you killed?", [str(hens), str(hens + 1), str(hens * 2 + 7)]]]
-	if low.size() >= 2: out.append(["What are you best at?", [top.capitalize(), String(low[0]).capitalize(), String(low[1]).capitalize()]])
-	else: out.append(["What is your combat level?", [str(Game.combat_level()), str(Game.combat_level() - 1), str(Game.combat_level() + 3)]])
+	if low.size() >= 2: out.append(["What are you best at?", [DB.skill_name(top), DB.skill_name(low[0]), DB.skill_name(low[1])]])
+	else: out.append(["What is your renown?", [str(Game.combat_level()), str(Game.combat_level() - 1), str(Game.combat_level() + 3)]])
 	out.append(["How many quests have you finished?", [str(done), str(done + 1), str(maxi(0, done - 2))]])
 	return out
 

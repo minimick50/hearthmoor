@@ -106,7 +106,7 @@ static func _fell(o: WorldObject) -> void:
 	# It is your own tree, so it comes down more easily than a wild one.
 	p.start("chop", 4, func() -> bool:
 		if state(o) != "ready": return Actions._end_gather()
-		if not Game.room_for(q[5]): Game.say("Your bag won't take another log."); return Actions._end_gather()
+		if not Game.room_for(q[5]): Game.say("Your satchel won't take another log."); return Actions._end_gather()
 		Sfx.play("chop", 0.8)
 		if randf() > clampf((Game.cur("woodcutting") + axe * 8 + 45) / (70.0 * float(tr.hard)), 0.05, 0.95): return true
 		Game.gather(q[5])
@@ -135,7 +135,7 @@ static func act_perch(o: WorldObject, opt: String) -> void:
 		"Look-at": Game.say("There is a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [DB.item_name(b[0]).to_lower(), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
 		"Hang-birdhouse":
 			var l: Array = R.HOUSES.keys().filter(func(h: String) -> bool: return Game.has(h) and Game.lvl("hunter") >= int(R.HOUSES[h][0]))
-			if l.is_empty(): Game.say("You need a birdhouse that your Hunter level is good enough for. Logs, nails, a hammer and a knife."); return
+			if l.is_empty(): Game.say("You need a birdhouse that your Trapping level is good enough for. Logs, nails, a hammer and a knife."); return
 			hang(o, l[-1])
 		"Take-down": all("tr_perches").erase(key); Game.give(b[0]); refresh_perch(o)
 		"Empty":

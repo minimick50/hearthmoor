@@ -31,7 +31,7 @@ static func tables(t: Dictionary) -> void:
 		"wall_safe": {"name": "Wall safe", "model": "painting", "opt": ["Crack"], "ex": "A painting of a safe. No. A safe.", "h": 1.8}})
 	t.QUESTS["heist"] = {"giver": "harriet", "name": "One Careful Owner", "points": 2, "region": "Tallowgate", "level": "Medium", "length": "Medium", "start": "Talk to Silk Harriet in the Snuff, the dark house by the Pit in Tallowgate. She only comes out for people who have met the Evening Staff.", "needs": {"quests": ["night"], "skills": {"thieving": 38, "agility": 25, "crafting": 20}}, "icon": "wax_candle",
 		"stages": {1: "The Evening Staff want the First Candle: three hundred years old, never lit, on the top floor of the museum. First I should ask the two guards about their rounds. They stand outside the museum by day.", 2: "Bartram takes twelve steps and turns. Osgood says eight. I need a candle to leave in its place: honey, for the wax, and thread. Honey comes from the hives at Millbrook, or a greengrocer. Then I should tell Harriet that I am ready.", 3: "It is night in the museum. The case is at the far end of the top floor. Guards see five paces in front of them, and nothing behind. I can hide behind a curtain. If I am seen I will be shown to the door, politely.", 4: "I have the First Candle. I should take it to Harriet.", 5: "It is a fake. So is everything else in the museum. I should have a word with Mr. Thackle."},
-		"rewards": {"xp": {"thieving": 5000, "agility": 2500}, "text": ["The night market", "Wall safes in eight houses, from level 50 Thieving", "The museum shows what you have found, and pays you for it"]}}
+		"rewards": {"xp": {"thieving": 5000, "agility": 2500}, "text": ["The night market", "Wall safes in eight houses, from level 50 Sleight", "The museum shows what you have found, and pays you for it"]}}
 	t.DIARIES.tallowgate.tiers.medium.tasks.append(["tg_m7", "Finish One Careful Owner", {"do": ["quest", "heist"]}])
 	t.DIARIES.tallowgate.tiers.hard.tasks.append_array([["tg_h6", "Crack 50 wall safes", {"do": ["steal", "wall_safe"], "n": 50}], ["tg_h7", "Reach wave 15 in the Pit", {"do": ["kill", "pit_wave_15"]}]])
 
@@ -162,7 +162,7 @@ static func _crack(o: WorldObject) -> void:
 			return
 		Game.add_xp("thieving", 78.0)
 		var l: Array = [["coins", 60, 240], ["coins", 60, 240], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["silk", 1, 3], ["law_rune", 1, 3], ["gold_bar", 1, 1], ["uncut_ruby", 1, 1]].pick_random()
-		if not Game.can_hold(l[0]): Game.say("It opens, but your bag is full. You close it again. It feels rude."); return
+		if not Game.can_hold(l[0]): Game.say("It opens, but your satchel is full. You close it again. It feels rude."); return
 		Game.give(l[0], randi_range(l[1], l[2]))
 		Game.note("steal", "wall_safe")
 		Sfx.play("coins")

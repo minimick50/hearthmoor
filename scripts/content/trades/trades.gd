@@ -17,7 +17,7 @@ func tables() -> Dictionary: return {
 	"ROCKS": {"paydirt": {"level": 25, "xp": 29.0, "ore": "paydirt", "hard": 2.2, "respawn": 0, "grows": 0.022}},
 	"BONES": {"tr_old_bones": 34.0},
 	"POTIONS": {"angler": ["fishing", "cooking"], "sneaking": ["thieving", "agility"], "workshop": ["smithing", "crafting", "fletching", "construction"], "greater_battle": ["attack", "strength", "defence", "ranged"], "greater_prayer": [], "greater_energy": []},
-	"SPELLS": [{"id": "loafcraft", "name": "Loafcraft", "level": 15, "runes": {"nature_rune": 1, "earth_rune": 2, "water_rune": 2}, "xp": 25.0, "type": "item", "col": "#d8a860", "desc": "Turns all the bones in your bag into bread."},
+	"SPELLS": [{"id": "loafcraft", "name": "Loafcraft", "level": 15, "runes": {"nature_rune": 1, "earth_rune": 2, "water_rune": 2}, "xp": 25.0, "type": "item", "col": "#d8a860", "desc": "Turns all the bones in your satchel into bread."},
 		{"id": "straighten", "name": "Straighten", "level": 43, "runes": {"nature_rune": 1, "air_rune": 4, "earth_rune": 4}, "xp": 52.0, "type": "item", "col": "#a87840", "desc": "Turns a log into a plank, without a sawmill or a fee."}],
 	"COLLECTION": {"The Trades": Charms.LASTS.keys() + Charms.CARRIERS.keys() + Charms.OUTFIT + R.FIREWORKS.keys() + R.BOXES.keys()}}
 
@@ -332,14 +332,14 @@ func _combine(o: WorldObject) -> void:
 	var here: String = String(o.data.rune) + "_rune"
 	var l: Array = Charms.PAIRS.keys().filter(func(q: String) -> bool: return here in Charms.PAIRS[q])
 	if l.is_empty(): Game.say("Only air, water, earth and fire will share a stone."); return
-	Game.hud.pick("Join it to what? You need the other rune, and essence.", l.map(func(q: String) -> String: return "%s (level %d)" % [DB.item_name(q), _pair_level(q)]), func(i: int) -> void: join(here, l[i]))
+	Game.hud.pick("Join it to what? You need the other mote, and motestone.", l.map(func(q: String) -> String: return "%s (level %d)" % [DB.item_name(q), _pair_level(q)]), func(i: int) -> void: join(here, l[i]))
 
 static func _pair_level(q: String) -> int: return 6 + Charms.PAIRS.keys().find(q) * 4
 func join(here: String, q: String) -> int:
 	if not Actions.need("runecraft", _pair_level(q), "make those"): return 0
 	var other: String = Charms.PAIRS[q][0] if Charms.PAIRS[q][1] == here else Charms.PAIRS[q][1]
 	var n := mini(Game.count("rune_essence"), Game.count(other))
-	if n == 0: Game.say("You need rune essence, and as many %ss." % DB.item_name(other).to_lower()); return 0
+	if n == 0: Game.say("You need raw motestone, and as many %ss." % DB.item_name(other).to_lower()); return 0
 	Game.remove_item("rune_essence", n)
 	Game.remove_item(other, n)
 	var made := int(n * (1 + Game.lvl("runecraft") / 45) * Knacks.more("runecraft"))
@@ -543,7 +543,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 				2: await _advise(t)
 				3:
 					await t.npc("Hob mends things all over the place, and pays people to do it for him. The Serjeant runs the drill floor.")
-					await t.npc("The posts on the left are the Rungs: touch the one that lights. The bench is for putting runes into jewellery. The rest is workshop.")
+					await t.npc("The posts on the left are the Rungs: touch the one that lights. The bench is for putting motes into jewellery. The rest is workshop.")
 		"tr_hob":
 			await t.npc("Everything's broken, everywhere, all the time. It's wonderful. There's three things wants doing in every town, if you've planks and nails.")
 			if await t.ask(["Give me a job.", "Another time."]) == 0: t.leave(); _job()
@@ -561,7 +561,7 @@ func _advise(t: Talk) -> void:
 		var ways: Array = R.WAYS[s].filter(func(q: Array) -> bool: return int(q[0]) <= Game.lvl(s))
 		ways.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) > int(b[0]))
 		var q: Array = ways[0] if not ways.is_empty() else R.WAYS[s][0]
-		await t.npc("Your %s is only %d. You could try this: %s (%s)." % [s.capitalize(), Game.lvl(s), String(q[1]).to_lower(), q[2]])
+		await t.npc("Your %s is only %d. You could try this: %s (%s)." % [DB.skill_name(s), Game.lvl(s), String(q[1]).to_lower(), q[2]])
 	await t.npc("It's all written down, mind. Click any skill on the page of what you know, then press Where to train.")
 
 func shots(t: Node) -> void: await load("res://scripts/content/trades/shots.gd").run(t, self)

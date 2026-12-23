@@ -42,7 +42,7 @@ static func corner(t: Vector2i, k: int) -> bool:
 
 static func menu() -> void:
 	if racing(): return
-	var names: Array = CUPS.map(func(c: Array) -> String: return "%s (Agility %d, %d coins)" % [c[0], c[1], FEE])
+	var names: Array = CUPS.map(func(c: Array) -> String: return "%s (Footwork %d, %d coins)" % [c[0], c[1], FEE])
 	Game.hud.choose("Two laps, four camels. Which race?", names + ["Not today."], func(i: int) -> void: if i < CUPS.size(): begin(i))
 
 static func begin(cup: int) -> bool:

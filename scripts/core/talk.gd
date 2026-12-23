@@ -84,9 +84,9 @@ func run(id: String, opt: String) -> void:
 				await npc("Never mixed anything? Hold this. Smell it. No, don't drink it. Good, that's most of what they teach at the academy.")
 				Game.add_xp("herblore", 180.0)
 				Game.give("mossleaf"); Game.give("vial_water"); Game.give("spider_fang")
-				await npc("Put the mossleaf in the vial, then add the spider fang. That's an Attack potion, and that's you a herbalist.")
-			await npc("Potions, is it? Clean a herb, put it in a vial of water, then add a second ingredient.")
-			await npc("Mossleaf and spider fang make an Attack potion. Spiders live in Greyoak Forest.")
+				await npc("Put the mossleaf in the vial, then add the spider fang. That's an Swordplay draught, and that's you a herbalist.")
+			await npc("Draughts, is it? Clean a herb, put it in a vial of water, then add a second ingredient.")
+			await npc("Mossleaf and spider fang make an Swordplay draught. Spiders live in Greyoak Forest.")
 			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("herbs"); return
 		"sawyer":
 			await sawyer()
@@ -136,7 +136,7 @@ func adventurer(a: Adventurer, opt: String) -> void:
 			2:
 				var l: Array = data_skills()
 				var names: Array = []
-				for s: String in l: names.append(s.capitalize())
+				for s: String in l: names.append(DB.skill_name(s))
 				var i := await ask(names)
 				await npc(Crowd.tip(l[i]))
 			3:
@@ -185,7 +185,7 @@ func sawyer() -> void:
 				else:
 					var next := ""
 					for r: String in House.ROOMS: if next == "" and not House.owned(r): next = r
-					if next != "": await npc("The %s is next. You'll need Construction level %d and %s coins." % [next, House.ROOMS[next][0], Ui.commas(House.ROOMS[next][1])])
+					if next != "": await npc("The %s is next. You'll need Building level %d and %s coins." % [next, House.ROOMS[next][0], Ui.commas(House.ROOMS[next][1])])
 					else: await npc("Every room is open! Work on that altar. Bones offered at home are worth far more than bones in the ground.")
 			2: talk_done = true; Game.hud.open_shop("timber"); return
 			_: return
@@ -218,7 +218,7 @@ func shipwright() -> void:
 		await npc("The task board by the bank chest pays you to carry cargo. When you've earned it, I'll build you something better.")
 		return
 	await npc("How's she handling?")
-	match await ask(["Show me the shipyard.", "How do I train Sailing?", "Goodbye."]):
+	match await ask(["Show me the shipyard.", "How do I learn to sail?", "Goodbye."]):
 		0: talk_done = true; Game.hud.open_shipyard()
 		1:
 			await npc("Port tasks pay best to begin with. Take cargo from one board and hand it in at the next.")
@@ -244,7 +244,7 @@ func guide() -> void:
 				await npc("There's a map beside the compass if you get lost.")
 			2:
 				await npc("Click a monster to attack it. Your weapon and combat style decide which skill you train. Chickens and rats are a good start.")
-				await npc("Eat food when your Hitpoints run low. If you die, you keep your three most valuable items and must fetch the rest.")
+				await npc("Eat food when your Health run low. If you die, you keep your three most valuable items and must fetch the rest.")
 			3:
 				var q := Quest.suggested()
 				if not Quest.done("cake") and not Quest.done("ledger"): await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")
@@ -325,7 +325,7 @@ func wizard() -> void:
 		else: await npc("I need 5 grave dust. You have %d." % Game.count("grave_dust"))
 		return
 	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It will open for you.")
-	await npc("Runes are power, you know. Mine essence at the Ironback Mine, then carry it to a rune altar.")
+	await npc("Motes are power, you know. Mine motestone at the Ironback Mine, then carry it to a mote altar.")
 	await npc("The air altar is south-west, near the coast. The mind altar is in the trees north-west of town.")
 	if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("magic")
 
@@ -350,7 +350,7 @@ func slayer(quick: bool) -> void:
 	if not quick: await npc("I'm Captain Rhea. I pay in experience. You kill what I tell you to kill.")
 	if Game.slayer.left > 0:
 		await npc("You still have %d x %s to kill." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
-		match await ask(["On it.", "Cancel my assignment (10 points)", "Slayer rewards"]):
+		match await ask(["On it.", "Cancel my assignment (10 points)", "Lore rewards"]):
 			1:
 				if Game.slayer.points < 10: await npc("You don't have 10 points.")
 				else:
@@ -359,7 +359,7 @@ func slayer(quick: bool) -> void:
 					await npc("Fine. Kill %d x %s instead." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
 			2: await rewards()
 	else:
-		match await ask(["I need an assignment.", "Slayer rewards", "Goodbye."]):
+		match await ask(["I need an assignment.", "Lore rewards", "Goodbye."]):
 			0:
 				assign()
 				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the goblin camp", "goblin_brute": "the goblin camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
@@ -368,8 +368,8 @@ func slayer(quick: bool) -> void:
 			1: await rewards()
 
 func rewards() -> void:
-	await npc("You have %d Slayer points." % Game.slayer.points)
-	var list := [["1,000 Slayer XP (25 points)", 25], ["5 drake scales (40 points)", 40], ["Mystic hat (60 points)", 60]]
+	await npc("You have %d Lore points." % Game.slayer.points)
+	var list := [["1,000 Lore XP (25 points)", 25], ["5 drake scales (40 points)", 40], ["Mystic hat (60 points)", 60]]
 	var names: Array = []
 	for l in list: names.append(l[0])
 	names.append("Nothing.")

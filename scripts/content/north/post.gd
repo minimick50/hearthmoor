@@ -155,7 +155,7 @@ static func _grubble(t: Talk) -> void:
 			await t.npc("These six Grubble cannot do. The outside has words. Words do not smell of anything.")
 			give()
 			Quest.to("post", 3)
-			await t.item("mail_marla", "Grubble gives you six muddy letters. Read them in your bag. Each says who it is for, in a way.")
+			await t.item("mail_marla", "Grubble gives you six muddy letters. Read them in your satchel. Each says who it is for, in a way.")
 			await t.npc("And this one. Grubble does not like this one. It came by itself. Nobody carried it.")
 			await t.item("mail_reeve", "It has a black seal and perfect handwriting. It is for the Reeve, in the shuttered house by the farm.")
 			await t.npc("Give it to him, or open it. Grubble will not have it in the shed. It makes the other letters go quiet.")
@@ -220,7 +220,7 @@ static func send_one(item: String) -> void:
 	_ship([item])
 
 static func _ship(list: Array) -> bool:
-	if list.is_empty(): Game.say("There is nothing in your bag that you would want to post."); return false
+	if list.is_empty(): Game.say("There is nothing in your satchel that you would want to post."); return false
 	if not Game.remove_item("coins", price()): Game.say("It is %d coins. The hand comes out and waits." % price()); return false
 	var n := 0
 	for id: String in list:

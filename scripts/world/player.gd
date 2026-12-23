@@ -75,6 +75,16 @@ func start(anim: String, delay: int, fn: Callable, first := -1) -> void:
 	act_timer = delay if first < 0 else first
 	model.loop_anim = anim
 
+## A quick hop out of the way and back again. The tile stays the same.
+func sidestep() -> void:
+	if model == null or DisplayServer.get_name() == "headless": return
+	var side := model.transform.basis.x.normalized() * (0.75 if randf() < 0.5 else -0.75)
+	var tw := model.create_tween()
+	tw.tween_property(model, "position", side + Vector3(0, 0.18, 0), 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(model, "position", side, 0.10)
+	tw.tween_interval(0.25)
+	tw.tween_property(model, "position", Vector3.ZERO, 0.22).set_trans(Tween.TRANS_SINE)
+
 func attack_range() -> int:
 	if spell != "" or Game.autocast != "": return 9
 	var w := Game.weapon()

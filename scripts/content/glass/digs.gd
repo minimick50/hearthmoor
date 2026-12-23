@@ -33,7 +33,7 @@ static func dig(o: WorldObject) -> void:
 	if not Actions.need("mining", 60, "dig here without breaking history"): return
 	var pick := Game.best_tool("pickaxe", "mining")
 	if pick < 0: Game.say("You need a pickaxe. The students have the brushes, and they are not sharing."); return
-	if Game.free_slots() == 0: Game.say("There is no room in your bag for the past."); return
+	if Game.free_slots() == 0: Game.say("There is no room in your satchel for the past."); return
 	var p: Player = Game.player
 	Game.say("You start to dig, politely.")
 	p.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
@@ -48,7 +48,7 @@ static func dig(o: WorldObject) -> void:
 				o.deplete(50)
 				Game.say("That square is finished. It was a very good square.")
 				return Actions._end_gather()
-			if Game.free_slots() == 0: Game.say("There is no room in your bag for the past."); return Actions._end_gather()
+			if Game.free_slots() == 0: Game.say("There is no room in your satchel for the past."); return Actions._end_gather()
 		return true)
 
 static func _turn_up() -> void:

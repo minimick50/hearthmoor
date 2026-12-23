@@ -5,6 +5,7 @@ extends RefCounted
 ## check: {do: [kind, what], n: how many, in: place name}. what can be "" for anything, or a list. See Game.note for the kinds.
 
 const TIERS := ["easy", "medium", "hard", "elite"]
+const TIER_NAMES := {"easy": "Small things", "medium": "Middling things", "hard": "Big things", "elite": "Grand things"}
 
 static func note(kind: String, what: String, n: int) -> void:
 	if _by_kind.is_empty(): _sort()

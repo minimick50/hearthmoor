@@ -3,7 +3,7 @@ extends RefCounted
 const Rent := preload("arrears.gd")
 const Settle := preload("settle.gd")
 
-const TWISTS := [["Sharper knives.", "The next guest hits a quarter harder.", "max"], ["Faster service.", "The next guest's marks land a moment sooner.", "quick"], ["A larger helping.", "The next guest has a third more Hitpoints.", "hp"]]
+const TWISTS := [["Sharper knives.", "The next guest hits a quarter harder.", "max"], ["Faster service.", "The next guest's marks land a moment sooner.", "quick"], ["A larger helping.", "The next guest has a third more Health.", "hp"]]
 const LOOT := [["coins", 3000, 8000, 24], ["bond_rune", 8, 26, 16], ["sunsteel_bar", 1, 2, 12], ["iron_ledger", 1, 1, 9], ["uncut_starstone", 1, 2, 10], ["prayer_potion_3", 2, 4, 14], ["black_cutting", 3, 7, 10], ["elder_plank", 6, 14, 12], ["drake_bones", 3, 7, 14], ["bellmetal_bar", 2, 5, 10], ["frostbloom_seed", 2, 5, 8]]
 
 ## The dinner going on now: i (course), stars, ate, n (guest), twist, wait.
@@ -82,7 +82,7 @@ static func _between() -> void:
 	if not dining(): return
 	var w: Array = TWISTS.pick_random()
 	_d["asked"] = Game.ticks
-	Game.hud.choose("%d down, %d to go. What will you have?" % [int(_d.i), 7 - int(_d.i)], ["The meal. (Half your Hitpoints and a third of your Prayer)", "%s %s (One more star)" % [w[0], w[1]], "Nothing, thank you."], func(i: int) -> void: chosen(i, w))
+	Game.hud.choose("%d down, %d to go. What will you have?" % [int(_d.i), 7 - int(_d.i)], ["The meal. (Half your Health and a third of your candlelight)", "%s %s (One more star)" % [w[0], w[1]], "Nothing, thank you."], func(i: int) -> void: chosen(i, w))
 
 static func chosen(i: int, w: Array) -> void:
 	if not dining(): return
@@ -172,7 +172,7 @@ static func brain(n: Npc) -> bool:
 		var up := int(n.max_hp * 0.4)
 		n.hp += up
 		n.say("I PAID.", 3.0)
-		Game.say("He remembers that he cannot die, and gets %d of his Hitpoints back. It only works once." % up, Color("#7f0000"))
+		Game.say("He remembers that he cannot die, and gets %d of his Health back. It only works once." % up, Color("#7f0000"))
 		return true
 	if Game.ticks < int(_d.mark): return false
 	n.attack_cd = maxi(n.attack_cd, 3)

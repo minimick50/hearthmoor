@@ -60,7 +60,7 @@ static func near_port(reach := 9.0) -> String:
 static func locked(t: Vector2i) -> bool:
 	var z := Sea.zone(t.x, t.y)
 	if Game.lvl("sailing") >= int(z[1]): return false
-	Game.say("You need a Sailing level of %d to enter the %s." % [z[1], z[0]])
+	Game.say("You need a Seafaring level of %d to enter the %s." % [z[1], z[0]])
 	return true
 
 static func sail_to(t: Vector2i) -> void:

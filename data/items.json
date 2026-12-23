@@ -38,7 +38,7 @@
   "speed": 4
  },
  "bronze_battleaxe": {
-  "name": "Bronze battleaxe",
+  "name": "Bronze war axe",
   "examine": "It was never meant for trees.",
   "value": 52,
   "model": "battleaxe",
@@ -57,7 +57,7 @@
   "speed": 6
  },
  "bronze_greatsword": {
-  "name": "Bronze greatsword",
+  "name": "Bronze longblade",
   "examine": "It needs both hands and some room.",
   "value": 80,
   "model": "greatsword",
@@ -77,7 +77,7 @@
   "two_handed": true
  },
  "bronze_helm": {
-  "name": "Bronze full helm",
+  "name": "Bronze helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 44,
   "model": "helm",
@@ -97,7 +97,7 @@
   }
  },
  "bronze_platebody": {
-  "name": "Bronze platebody",
+  "name": "Bronze breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 160,
   "model": "platebody",
@@ -118,7 +118,7 @@
   }
  },
  "bronze_platelegs": {
-  "name": "Bronze platelegs",
+  "name": "Bronze greaves",
   "examine": "You will hear yourself coming.",
   "value": 80,
   "model": "platelegs",
@@ -139,7 +139,7 @@
   }
  },
  "bronze_shield": {
-  "name": "Bronze kiteshield",
+  "name": "Bronze tall shield",
   "examine": "Stand behind it.",
   "value": 68,
   "model": "shield",
@@ -197,7 +197,7 @@
   "speed": 5
  },
  "bronze_arrowtips": {
-  "name": "Bronze arrowtips",
+  "name": "Bronze arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 2,
   "model": "arrowtips",
@@ -270,7 +270,7 @@
   "speed": 4
  },
  "iron_battleaxe": {
-  "name": "Iron battleaxe",
+  "name": "Iron war axe",
   "examine": "It was never meant for trees.",
   "value": 156,
   "model": "battleaxe",
@@ -289,7 +289,7 @@
   "speed": 6
  },
  "iron_greatsword": {
-  "name": "Iron greatsword",
+  "name": "Iron longblade",
   "examine": "It needs both hands and some room.",
   "value": 240,
   "model": "greatsword",
@@ -309,7 +309,7 @@
   "two_handed": true
  },
  "iron_helm": {
-  "name": "Iron full helm",
+  "name": "Iron helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 132,
   "model": "helm",
@@ -329,7 +329,7 @@
   }
  },
  "iron_platebody": {
-  "name": "Iron platebody",
+  "name": "Iron breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 480,
   "model": "platebody",
@@ -350,7 +350,7 @@
   }
  },
  "iron_platelegs": {
-  "name": "Iron platelegs",
+  "name": "Iron greaves",
   "examine": "You will hear yourself coming.",
   "value": 240,
   "model": "platelegs",
@@ -371,7 +371,7 @@
   }
  },
  "iron_shield": {
-  "name": "Iron kiteshield",
+  "name": "Iron tall shield",
   "examine": "Stand behind it.",
   "value": 204,
   "model": "shield",
@@ -429,7 +429,7 @@
   "speed": 5
  },
  "iron_arrowtips": {
-  "name": "Iron arrowtips",
+  "name": "Iron arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 4,
   "model": "arrowtips",
@@ -502,7 +502,7 @@
   "speed": 4
  },
  "steel_battleaxe": {
-  "name": "Steel battleaxe",
+  "name": "Steel war axe",
   "examine": "It was never meant for trees.",
   "value": 416,
   "model": "battleaxe",
@@ -521,7 +521,7 @@
   "speed": 6
  },
  "steel_greatsword": {
-  "name": "Steel greatsword",
+  "name": "Steel longblade",
   "examine": "It needs both hands and some room.",
   "value": 640,
   "model": "greatsword",
@@ -541,7 +541,7 @@
   "two_handed": true
  },
  "steel_helm": {
-  "name": "Steel full helm",
+  "name": "Steel helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 352,
   "model": "helm",
@@ -561,7 +561,7 @@
   }
  },
  "steel_platebody": {
-  "name": "Steel platebody",
+  "name": "Steel breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 1280,
   "model": "platebody",
@@ -582,7 +582,7 @@
   }
  },
  "steel_platelegs": {
-  "name": "Steel platelegs",
+  "name": "Steel greaves",
   "examine": "You will hear yourself coming.",
   "value": 640,
   "model": "platelegs",
@@ -603,7 +603,7 @@
   }
  },
  "steel_shield": {
-  "name": "Steel kiteshield",
+  "name": "Steel tall shield",
   "examine": "Stand behind it.",
   "value": 544,
   "model": "shield",
@@ -661,7 +661,7 @@
   "speed": 5
  },
  "steel_arrowtips": {
-  "name": "Steel arrowtips",
+  "name": "Steel arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 9,
   "model": "arrowtips",
@@ -735,7 +735,7 @@
   "speed": 4
  },
  "cobalt_battleaxe": {
-  "name": "Cobalt battleaxe",
+  "name": "Cobalt war axe",
   "examine": "It was never meant for trees.",
   "value": 1144,
   "model": "battleaxe",
@@ -754,7 +754,7 @@
   "speed": 6
  },
  "cobalt_greatsword": {
-  "name": "Cobalt greatsword",
+  "name": "Cobalt longblade",
   "examine": "It needs both hands and some room.",
   "value": 1760,
   "model": "greatsword",
@@ -774,7 +774,7 @@
   "two_handed": true
  },
  "cobalt_helm": {
-  "name": "Cobalt full helm",
+  "name": "Cobalt helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 968,
   "model": "helm",
@@ -794,7 +794,7 @@
   }
  },
  "cobalt_platebody": {
-  "name": "Cobalt platebody",
+  "name": "Cobalt breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 3520,
   "model": "platebody",
@@ -815,7 +815,7 @@
   }
  },
  "cobalt_platelegs": {
-  "name": "Cobalt platelegs",
+  "name": "Cobalt greaves",
   "examine": "You will hear yourself coming.",
   "value": 1760,
   "model": "platelegs",
@@ -836,7 +836,7 @@
   }
  },
  "cobalt_shield": {
-  "name": "Cobalt kiteshield",
+  "name": "Cobalt tall shield",
   "examine": "Stand behind it.",
   "value": 1496,
   "model": "shield",
@@ -894,7 +894,7 @@
   "speed": 5
  },
  "cobalt_arrowtips": {
-  "name": "Cobalt arrowtips",
+  "name": "Cobalt arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 23,
   "model": "arrowtips",
@@ -968,7 +968,7 @@
   "speed": 4
  },
  "verdite_battleaxe": {
-  "name": "Verdite battleaxe",
+  "name": "Verdite war axe",
   "examine": "It was never meant for trees.",
   "value": 3120,
   "model": "battleaxe",
@@ -987,7 +987,7 @@
   "speed": 6
  },
  "verdite_greatsword": {
-  "name": "Verdite greatsword",
+  "name": "Verdite longblade",
   "examine": "It needs both hands and some room.",
   "value": 4800,
   "model": "greatsword",
@@ -1008,7 +1008,7 @@
   "special": "reap"
  },
  "verdite_helm": {
-  "name": "Verdite full helm",
+  "name": "Verdite helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 2640,
   "model": "helm",
@@ -1028,7 +1028,7 @@
   }
  },
  "verdite_platebody": {
-  "name": "Verdite platebody",
+  "name": "Verdite breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 9600,
   "model": "platebody",
@@ -1049,7 +1049,7 @@
   }
  },
  "verdite_platelegs": {
-  "name": "Verdite platelegs",
+  "name": "Verdite greaves",
   "examine": "You will hear yourself coming.",
   "value": 4800,
   "model": "platelegs",
@@ -1070,7 +1070,7 @@
   }
  },
  "verdite_shield": {
-  "name": "Verdite kiteshield",
+  "name": "Verdite tall shield",
   "examine": "Stand behind it.",
   "value": 4080,
   "model": "shield",
@@ -1128,7 +1128,7 @@
   "speed": 5
  },
  "verdite_arrowtips": {
-  "name": "Verdite arrowtips",
+  "name": "Verdite arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 61,
   "model": "arrowtips",
@@ -1202,7 +1202,7 @@
   "speed": 4
  },
  "sunsteel_battleaxe": {
-  "name": "Sunsteel battleaxe",
+  "name": "Sunsteel war axe",
   "examine": "It was never meant for trees.",
   "value": 10400,
   "model": "battleaxe",
@@ -1222,7 +1222,7 @@
   "special": "sunburst"
  },
  "sunsteel_greatsword": {
-  "name": "Sunsteel greatsword",
+  "name": "Sunsteel longblade",
   "examine": "It needs both hands and some room.",
   "value": 16000,
   "model": "greatsword",
@@ -1243,7 +1243,7 @@
   "special": "reap"
  },
  "sunsteel_helm": {
-  "name": "Sunsteel full helm",
+  "name": "Sunsteel helmet",
   "examine": "Good against swords, bad for conversation.",
   "value": 8800,
   "model": "helm",
@@ -1263,7 +1263,7 @@
   }
  },
  "sunsteel_platebody": {
-  "name": "Sunsteel platebody",
+  "name": "Sunsteel breastplate",
   "examine": "It turns a blade and holds a dent.",
   "value": 32000,
   "model": "platebody",
@@ -1284,7 +1284,7 @@
   }
  },
  "sunsteel_platelegs": {
-  "name": "Sunsteel platelegs",
+  "name": "Sunsteel greaves",
   "examine": "You will hear yourself coming.",
   "value": 16000,
   "model": "platelegs",
@@ -1305,7 +1305,7 @@
   }
  },
  "sunsteel_shield": {
-  "name": "Sunsteel kiteshield",
+  "name": "Sunsteel tall shield",
   "examine": "Stand behind it.",
   "value": 13600,
   "model": "shield",
@@ -1363,7 +1363,7 @@
   "speed": 5
  },
  "sunsteel_arrowtips": {
-  "name": "Sunsteel arrowtips",
+  "name": "Sunsteel arrowheads",
   "examine": "I can make some arrows with these.",
   "value": 201,
   "model": "arrowtips",
@@ -1486,8 +1486,8 @@
   "col2": "#6d665e"
  },
  "rune_essence": {
-  "name": "Rune essence",
-  "examine": "Uncharged stone for making runes.",
+  "name": "Raw motestone",
+  "examine": "Uncharged stone for making motes.",
   "value": 4,
   "model": "essence",
   "col": "#c9ccd6",
@@ -1502,7 +1502,7 @@
   "col2": "#6b4a2b"
  },
  "normal_shortbow_u": {
-  "name": "Shortbow (u)",
+  "name": "Unstrung hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 12,
   "model": "shortbow_u",
@@ -1510,7 +1510,7 @@
   "col2": "#6b4a2b"
  },
  "normal_shortbow": {
-  "name": "Shortbow",
+  "name": "Hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 36,
   "model": "shortbow",
@@ -1530,7 +1530,7 @@
   "range": 7
  },
  "normal_longbow_u": {
-  "name": "Longbow (u)",
+  "name": "Unstrung war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 12,
   "model": "longbow_u",
@@ -1538,7 +1538,7 @@
   "col2": "#6b4a2b"
  },
  "normal_longbow": {
-  "name": "Longbow",
+  "name": "War bow",
   "examine": "A bow made for shooting arrows.",
   "value": 36,
   "model": "longbow",
@@ -1566,7 +1566,7 @@
   "col2": "#6b4a2b"
  },
  "oak_shortbow_u": {
-  "name": "Oak shortbow (u)",
+  "name": "Unstrung oak hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 34,
   "model": "shortbow_u",
@@ -1574,7 +1574,7 @@
   "col2": "#6b4a2b"
  },
  "oak_shortbow": {
-  "name": "Oak shortbow",
+  "name": "Oak hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 80,
   "model": "shortbow",
@@ -1594,7 +1594,7 @@
   "range": 7
  },
  "oak_longbow_u": {
-  "name": "Oak longbow (u)",
+  "name": "Unstrung oak war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 34,
   "model": "longbow_u",
@@ -1602,7 +1602,7 @@
   "col2": "#6b4a2b"
  },
  "oak_longbow": {
-  "name": "Oak longbow",
+  "name": "Oak war bow",
   "examine": "A bow made for shooting arrows.",
   "value": 80,
   "model": "longbow",
@@ -1630,7 +1630,7 @@
   "col2": "#6b4a2b"
  },
  "willow_shortbow_u": {
-  "name": "Willow shortbow (u)",
+  "name": "Unstrung willow hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 64,
   "model": "shortbow_u",
@@ -1638,7 +1638,7 @@
   "col2": "#6b4a2b"
  },
  "willow_shortbow": {
-  "name": "Willow shortbow",
+  "name": "Willow hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 140,
   "model": "shortbow",
@@ -1658,7 +1658,7 @@
   "range": 7
  },
  "willow_longbow_u": {
-  "name": "Willow longbow (u)",
+  "name": "Unstrung willow war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 64,
   "model": "longbow_u",
@@ -1666,7 +1666,7 @@
   "col2": "#6b4a2b"
  },
  "willow_longbow": {
-  "name": "Willow longbow",
+  "name": "Willow war bow",
   "examine": "A bow made for shooting arrows.",
   "value": 140,
   "model": "longbow",
@@ -1694,7 +1694,7 @@
   "col2": "#6b4a2b"
  },
  "maple_shortbow_u": {
-  "name": "Maple shortbow (u)",
+  "name": "Unstrung maple hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 124,
   "model": "shortbow_u",
@@ -1702,7 +1702,7 @@
   "col2": "#6b4a2b"
  },
  "maple_shortbow": {
-  "name": "Maple shortbow",
+  "name": "Maple hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 260,
   "model": "shortbow",
@@ -1722,7 +1722,7 @@
   "range": 7
  },
  "maple_longbow_u": {
-  "name": "Maple longbow (u)",
+  "name": "Unstrung maple war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 124,
   "model": "longbow_u",
@@ -1730,7 +1730,7 @@
   "col2": "#6b4a2b"
  },
  "maple_longbow": {
-  "name": "Maple longbow",
+  "name": "Maple war bow",
   "examine": "A bow made for shooting arrows.",
   "value": 260,
   "model": "longbow",
@@ -1758,7 +1758,7 @@
   "col2": "#6b4a2b"
  },
  "yew_shortbow_u": {
-  "name": "Yew shortbow (u)",
+  "name": "Unstrung yew hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 324,
   "model": "shortbow_u",
@@ -1766,7 +1766,7 @@
   "col2": "#6b4a2b"
  },
  "yew_shortbow": {
-  "name": "Yew shortbow",
+  "name": "Yew hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 660,
   "model": "shortbow",
@@ -1786,7 +1786,7 @@
   "range": 7
  },
  "yew_longbow_u": {
-  "name": "Yew longbow (u)",
+  "name": "Unstrung yew war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 324,
   "model": "longbow_u",
@@ -1794,7 +1794,7 @@
   "col2": "#6b4a2b"
  },
  "yew_longbow": {
-  "name": "Yew longbow",
+  "name": "Yew war bow",
   "examine": "A bow made for shooting arrows.",
   "value": 660,
   "model": "longbow",
@@ -1822,7 +1822,7 @@
   "col2": "#6b4a2b"
  },
  "elder_shortbow_u": {
-  "name": "Elder shortbow (u)",
+  "name": "Unstrung elder hunting bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 1004,
   "model": "shortbow_u",
@@ -1830,7 +1830,7 @@
   "col2": "#6b4a2b"
  },
  "elder_shortbow": {
-  "name": "Elder shortbow",
+  "name": "Elder hunting bow",
   "examine": "A bow made for shooting arrows.",
   "value": 2020,
   "model": "shortbow",
@@ -1850,7 +1850,7 @@
   "range": 7
  },
  "elder_longbow_u": {
-  "name": "Elder longbow (u)",
+  "name": "Unstrung elder war bow",
   "examine": "An unstrung bow. I need a bowstring for this.",
   "value": 1004,
   "model": "longbow_u",
@@ -1858,7 +1858,7 @@
   "col2": "#6b4a2b"
  },
  "elder_longbow": {
-  "name": "Elder longbow",
+  "name": "Elder war bow",
   "examine": "A bow made for shooting arrows.",
   "value": 2020,
   "model": "longbow",
@@ -2293,7 +2293,7 @@
   "col2": "#6b4a2b"
  },
  "leather_vambraces": {
-  "name": "Leather vambraces",
+  "name": "Leather bracers",
   "examine": "It creaks when you bend.",
   "value": 20,
   "model": "gloves",
@@ -2313,7 +2313,7 @@
   }
  },
  "leather_coif": {
-  "name": "Leather coif",
+  "name": "Leather hood",
   "examine": "Keeps the rain off, and most arrows.",
   "value": 20,
   "model": "coif",
@@ -2353,7 +2353,7 @@
   }
  },
  "leather_chaps": {
-  "name": "Leather chaps",
+  "name": "Leather leggings",
   "examine": "It creaks when you bend.",
   "value": 40,
   "model": "chaps",
@@ -2381,7 +2381,7 @@
   "col2": "#6b4a2b"
  },
  "wolfhide_vambraces": {
-  "name": "Wolfhide vambraces",
+  "name": "Wolfhide bracers",
   "examine": "It creaks when you bend.",
   "value": 120,
   "model": "gloves",
@@ -2401,7 +2401,7 @@
   }
  },
  "wolfhide_coif": {
-  "name": "Wolfhide coif",
+  "name": "Wolfhide hood",
   "examine": "Keeps the rain off, and most arrows.",
   "value": 120,
   "model": "coif",
@@ -2443,7 +2443,7 @@
   }
  },
  "wolfhide_chaps": {
-  "name": "Wolfhide chaps",
+  "name": "Wolfhide leggings",
   "examine": "It creaks when you bend.",
   "value": 240,
   "model": "chaps",
@@ -2472,7 +2472,7 @@
   "col2": "#6b4a2b"
  },
  "drakehide_vambraces": {
-  "name": "Drakehide vambraces",
+  "name": "Drakehide bracers",
   "examine": "It creaks when you bend.",
   "value": 520,
   "model": "gloves",
@@ -2492,7 +2492,7 @@
   }
  },
  "drakehide_coif": {
-  "name": "Drakehide coif",
+  "name": "Drakehide hood",
   "examine": "Keeps the rain off, and most arrows.",
   "value": 520,
   "model": "coif",
@@ -2534,7 +2534,7 @@
   }
  },
  "drakehide_chaps": {
-  "name": "Drakehide chaps",
+  "name": "Drakehide leggings",
   "examine": "It creaks when you bend.",
   "value": 1040,
   "model": "chaps",
@@ -2917,7 +2917,7 @@
   }
  },
  "air_rune": {
-  "name": "Air rune",
+  "name": "Breeze mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 4,
   "model": "rune",
@@ -2926,7 +2926,7 @@
   "stack": true
  },
  "mind_rune": {
-  "name": "Mind rune",
+  "name": "Thought mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 4,
   "model": "rune",
@@ -2935,7 +2935,7 @@
   "stack": true
  },
  "water_rune": {
-  "name": "Water rune",
+  "name": "Rill mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 5,
   "model": "rune",
@@ -2944,7 +2944,7 @@
   "stack": true
  },
  "earth_rune": {
-  "name": "Earth rune",
+  "name": "Loam mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 5,
   "model": "rune",
@@ -2953,7 +2953,7 @@
   "stack": true
  },
  "fire_rune": {
-  "name": "Fire rune",
+  "name": "Ember mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 5,
   "model": "rune",
@@ -2962,7 +2962,7 @@
   "stack": true
  },
  "chaos_rune": {
-  "name": "Chaos rune",
+  "name": "Tangle mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 70,
   "model": "rune",
@@ -2971,7 +2971,7 @@
   "stack": true
  },
  "nature_rune": {
-  "name": "Nature rune",
+  "name": "Moss mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 120,
   "model": "rune",
@@ -2980,7 +2980,7 @@
   "stack": true
  },
  "law_rune": {
-  "name": "Law rune",
+  "name": "Oath mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 160,
   "model": "rune",
@@ -2989,7 +2989,7 @@
   "stack": true
  },
  "death_rune": {
-  "name": "Death rune",
+  "name": "Hush mote",
   "examine": "It buzzes faintly in your palm.",
   "value": 190,
   "model": "rune",
@@ -3018,7 +3018,7 @@
  },
  "staff_air": {
   "name": "Staff of air",
-  "examine": "Supplies endless air runes.",
+  "examine": "Supplies endless breeze motes.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3040,7 +3040,7 @@
  },
  "staff_water": {
   "name": "Staff of water",
-  "examine": "Supplies endless water runes.",
+  "examine": "Supplies endless rill motes.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3062,7 +3062,7 @@
  },
  "staff_earth": {
   "name": "Staff of earth",
-  "examine": "Supplies endless earth runes.",
+  "examine": "Supplies endless loam motes.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3084,7 +3084,7 @@
  },
  "staff_fire": {
   "name": "Staff of fire",
-  "examine": "Supplies endless fire runes.",
+  "examine": "Supplies endless ember motes.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3443,7 +3443,7 @@
  },
  "spider_fang": {
   "name": "Spider fang",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 5,
   "model": "fang",
   "col": "#d9d4c0",
@@ -3451,7 +3451,7 @@
  },
  "goblin_tooth": {
   "name": "Goblin tooth",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 8,
   "model": "fang",
   "col": "#d9c98a",
@@ -3459,7 +3459,7 @@
  },
  "wolf_claw": {
   "name": "Wolf claw",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 20,
   "model": "fang",
   "col": "#4a4540",
@@ -3467,7 +3467,7 @@
  },
  "cave_mushroom": {
   "name": "Cave mushroom",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 30,
   "model": "mushroom",
   "col": "#9a7ac0",
@@ -3475,7 +3475,7 @@
  },
  "grave_dust": {
   "name": "Grave dust",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 60,
   "model": "seeds",
   "col": "#a8a89a",
@@ -3483,14 +3483,14 @@
  },
  "drake_scale": {
   "name": "Drake scale",
-  "examine": "An ingredient for potions.",
+  "examine": "An ingredient for draughts.",
   "value": 150,
   "model": "fang",
   "col": "#b0403a",
   "col2": "#6b4a2b"
  },
  "attack_unf": {
-  "name": "Attack potion (unf)",
+  "name": "Half-made swordplay draught",
   "examine": "I need another ingredient.",
   "value": 13,
   "model": "potion3",
@@ -3498,8 +3498,8 @@
   "col2": "#6b4a2b"
  },
  "attack_potion_3": {
-  "name": "Attack potion(3)",
-  "examine": "3 doses of attack potion.",
+  "name": "Swordplay draught",
+  "examine": "3 doses of swordplay draught.",
   "value": 40,
   "model": "potion3",
   "col": "#38b8c8",
@@ -3508,8 +3508,8 @@
   "dose": 3
  },
  "attack_potion_2": {
-  "name": "Attack potion(2)",
-  "examine": "2 doses of attack potion.",
+  "name": "Swordplay draught, 2 sips",
+  "examine": "2 doses of swordplay draught.",
   "value": 26,
   "model": "potion2",
   "col": "#38b8c8",
@@ -3518,8 +3518,8 @@
   "dose": 2
  },
  "attack_potion_1": {
-  "name": "Attack potion(1)",
-  "examine": "1 dose of attack potion.",
+  "name": "Swordplay draught, 1 sip",
+  "examine": "1 dose of swordplay draught.",
   "value": 13,
   "model": "potion1",
   "col": "#38b8c8",
@@ -3528,7 +3528,7 @@
   "dose": 1
  },
  "strength_unf": {
-  "name": "Strength potion (unf)",
+  "name": "Half-made brawn draught",
   "examine": "I need another ingredient.",
   "value": 20,
   "model": "potion3",
@@ -3536,8 +3536,8 @@
   "col2": "#6b4a2b"
  },
  "strength_potion_3": {
-  "name": "Strength potion(3)",
-  "examine": "3 doses of strength potion.",
+  "name": "Brawn draught",
+  "examine": "3 doses of brawn draught.",
   "value": 60,
   "model": "potion3",
   "col": "#d8c23a",
@@ -3546,8 +3546,8 @@
   "dose": 3
  },
  "strength_potion_2": {
-  "name": "Strength potion(2)",
-  "examine": "2 doses of strength potion.",
+  "name": "Brawn draught, 2 sips",
+  "examine": "2 doses of brawn draught.",
   "value": 40,
   "model": "potion2",
   "col": "#d8c23a",
@@ -3556,8 +3556,8 @@
   "dose": 2
  },
  "strength_potion_1": {
-  "name": "Strength potion(1)",
-  "examine": "1 dose of strength potion.",
+  "name": "Brawn draught, 1 sip",
+  "examine": "1 dose of brawn draught.",
   "value": 20,
   "model": "potion1",
   "col": "#d8c23a",
@@ -3566,8 +3566,8 @@
   "dose": 1
  },
  "defence_potion_3": {
-  "name": "Defence potion(3)",
-  "examine": "3 doses of defence potion.",
+  "name": "Guard draught",
+  "examine": "3 doses of guard draught.",
   "value": 90,
   "model": "potion3",
   "col": "#48a84a",
@@ -3576,8 +3576,8 @@
   "dose": 3
  },
  "defence_potion_2": {
-  "name": "Defence potion(2)",
-  "examine": "2 doses of defence potion.",
+  "name": "Guard draught, 2 sips",
+  "examine": "2 doses of guard draught.",
   "value": 60,
   "model": "potion2",
   "col": "#48a84a",
@@ -3586,8 +3586,8 @@
   "dose": 2
  },
  "defence_potion_1": {
-  "name": "Defence potion(1)",
-  "examine": "1 dose of defence potion.",
+  "name": "Guard draught, 1 sip",
+  "examine": "1 dose of guard draught.",
   "value": 30,
   "model": "potion1",
   "col": "#48a84a",
@@ -3596,7 +3596,7 @@
   "dose": 1
  },
  "energy_unf": {
-  "name": "Energy potion (unf)",
+  "name": "Half-made energy draught",
   "examine": "I need another ingredient.",
   "value": 30,
   "model": "potion3",
@@ -3604,8 +3604,8 @@
   "col2": "#6b4a2b"
  },
  "energy_potion_3": {
-  "name": "Energy potion(3)",
-  "examine": "3 doses of energy potion.",
+  "name": "Energy draught",
+  "examine": "3 doses of energy draught.",
   "value": 90,
   "model": "potion3",
   "col": "#c86ab8",
@@ -3614,8 +3614,8 @@
   "dose": 3
  },
  "energy_potion_2": {
-  "name": "Energy potion(2)",
-  "examine": "2 doses of energy potion.",
+  "name": "Energy draught, 2 sips",
+  "examine": "2 doses of energy draught.",
   "value": 60,
   "model": "potion2",
   "col": "#c86ab8",
@@ -3624,8 +3624,8 @@
   "dose": 2
  },
  "energy_potion_1": {
-  "name": "Energy potion(1)",
-  "examine": "1 dose of energy potion.",
+  "name": "Energy draught, 1 sip",
+  "examine": "1 dose of energy draught.",
   "value": 30,
   "model": "potion1",
   "col": "#c86ab8",
@@ -3634,8 +3634,8 @@
   "dose": 1
  },
  "prayer_potion_3": {
-  "name": "Prayer potion(3)",
-  "examine": "3 doses of prayer potion.",
+  "name": "Candle draught",
+  "examine": "3 doses of candle draught.",
   "value": 250,
   "model": "potion3",
   "col": "#3ac8a0",
@@ -3644,8 +3644,8 @@
   "dose": 3
  },
  "prayer_potion_2": {
-  "name": "Prayer potion(2)",
-  "examine": "2 doses of prayer potion.",
+  "name": "Candle draught, 2 sips",
+  "examine": "2 doses of candle draught.",
   "value": 166,
   "model": "potion2",
   "col": "#3ac8a0",
@@ -3654,8 +3654,8 @@
   "dose": 2
  },
  "prayer_potion_1": {
-  "name": "Prayer potion(1)",
-  "examine": "1 dose of prayer potion.",
+  "name": "Candle draught, 1 sip",
+  "examine": "1 dose of candle draught.",
   "value": 83,
   "model": "potion1",
   "col": "#3ac8a0",
@@ -3664,7 +3664,7 @@
   "dose": 1
  },
  "hunting_unf": {
-  "name": "Hunting potion (unf)",
+  "name": "Half-made trapper's draught",
   "examine": "I need another ingredient.",
   "value": 36,
   "model": "potion3",
@@ -3672,8 +3672,8 @@
   "col2": "#6b4a2b"
  },
  "hunting_potion_3": {
-  "name": "Hunting potion(3)",
-  "examine": "3 doses of hunting potion.",
+  "name": "Trapper's draught",
+  "examine": "3 doses of trapper's draught.",
   "value": 110,
   "model": "potion3",
   "col": "#b8783a",
@@ -3682,8 +3682,8 @@
   "dose": 3
  },
  "hunting_potion_2": {
-  "name": "Hunting potion(2)",
-  "examine": "2 doses of hunting potion.",
+  "name": "Trapper's draught, 2 sips",
+  "examine": "2 doses of trapper's draught.",
   "value": 73,
   "model": "potion2",
   "col": "#b8783a",
@@ -3692,8 +3692,8 @@
   "dose": 2
  },
  "hunting_potion_1": {
-  "name": "Hunting potion(1)",
-  "examine": "1 dose of hunting potion.",
+  "name": "Trapper's draught, 1 sip",
+  "examine": "1 dose of trapper's draught.",
   "value": 36,
   "model": "potion1",
   "col": "#b8783a",
@@ -3702,8 +3702,8 @@
   "dose": 1
  },
  "seafaring_potion_3": {
-  "name": "Seafaring potion(3)",
-  "examine": "3 doses of seafaring potion.",
+  "name": "Sailor's draught",
+  "examine": "3 doses of sailor's draught.",
   "value": 220,
   "model": "potion3",
   "col": "#3a78c8",
@@ -3712,8 +3712,8 @@
   "dose": 3
  },
  "seafaring_potion_2": {
-  "name": "Seafaring potion(2)",
-  "examine": "2 doses of seafaring potion.",
+  "name": "Sailor's draught, 2 sips",
+  "examine": "2 doses of sailor's draught.",
   "value": 146,
   "model": "potion2",
   "col": "#3a78c8",
@@ -3722,8 +3722,8 @@
   "dose": 2
  },
  "seafaring_potion_1": {
-  "name": "Seafaring potion(1)",
-  "examine": "1 dose of seafaring potion.",
+  "name": "Sailor's draught, 1 sip",
+  "examine": "1 dose of sailor's draught.",
   "value": 73,
   "model": "potion1",
   "col": "#3a78c8",
@@ -3732,7 +3732,7 @@
   "dose": 1
  },
  "ranging_unf": {
-  "name": "Ranging potion (unf)",
+  "name": "Half-made archer's draught",
   "examine": "I need another ingredient.",
   "value": 100,
   "model": "potion3",
@@ -3740,8 +3740,8 @@
   "col2": "#6b4a2b"
  },
  "ranging_potion_3": {
-  "name": "Ranging potion(3)",
-  "examine": "3 doses of ranging potion.",
+  "name": "Archer's draught",
+  "examine": "3 doses of archer's draught.",
   "value": 300,
   "model": "potion3",
   "col": "#58a0e8",
@@ -3750,8 +3750,8 @@
   "dose": 3
  },
  "ranging_potion_2": {
-  "name": "Ranging potion(2)",
-  "examine": "2 doses of ranging potion.",
+  "name": "Archer's draught, 2 sips",
+  "examine": "2 doses of archer's draught.",
   "value": 200,
   "model": "potion2",
   "col": "#58a0e8",
@@ -3760,8 +3760,8 @@
   "dose": 2
  },
  "ranging_potion_1": {
-  "name": "Ranging potion(1)",
-  "examine": "1 dose of ranging potion.",
+  "name": "Archer's draught, 1 sip",
+  "examine": "1 dose of archer's draught.",
   "value": 100,
   "model": "potion1",
   "col": "#58a0e8",
@@ -3770,7 +3770,7 @@
   "dose": 1
  },
  "magic_unf": {
-  "name": "Magic potion (unf)",
+  "name": "Half-made spellwork draught",
   "examine": "I need another ingredient.",
   "value": 106,
   "model": "potion3",
@@ -3778,8 +3778,8 @@
   "col2": "#6b4a2b"
  },
  "magic_potion_3": {
-  "name": "Magic potion(3)",
-  "examine": "3 doses of magic potion.",
+  "name": "Spellwork draught",
+  "examine": "3 doses of spellwork draught.",
   "value": 320,
   "model": "potion3",
   "col": "#e8b0a0",
@@ -3788,8 +3788,8 @@
   "dose": 3
  },
  "magic_potion_2": {
-  "name": "Magic potion(2)",
-  "examine": "2 doses of magic potion.",
+  "name": "Spellwork draught, 2 sips",
+  "examine": "2 doses of spellwork draught.",
   "value": 213,
   "model": "potion2",
   "col": "#e8b0a0",
@@ -3798,8 +3798,8 @@
   "dose": 2
  },
  "magic_potion_1": {
-  "name": "Magic potion(1)",
-  "examine": "1 dose of magic potion.",
+  "name": "Spellwork draught, 1 sip",
+  "examine": "1 dose of spellwork draught.",
   "value": 106,
   "model": "potion1",
   "col": "#e8b0a0",
@@ -4048,7 +4048,7 @@
  },
  "ember_wing": {
   "name": "Emberwing (jar)",
-  "examine": "Release it to lift your Attack and Strength.",
+  "examine": "Release it to lift your Swordplay and Brawn.",
   "value": 40,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4056,7 +4056,7 @@
  },
  "azure_wing": {
   "name": "Azurewing (jar)",
-  "examine": "Release it to lift your Defence.",
+  "examine": "Release it to lift your Guard.",
   "value": 80,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4064,7 +4064,7 @@
  },
  "frost_wing": {
   "name": "Frostwing (jar)",
-  "examine": "Release it to lift your Magic.",
+  "examine": "Release it to lift your Spellwork.",
   "value": 140,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4184,7 +4184,7 @@
  },
  "marsh_newt": {
   "name": "Marsh newt",
-  "examine": "Slippery, and useful in potions.",
+  "examine": "Slippery, and useful in draughts.",
   "value": 45,
   "model": "newt",
   "col": "#5f8a4a",

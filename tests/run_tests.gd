@@ -25,7 +25,9 @@ func until(cond: Callable, most := 400) -> bool:
 		w.tick()
 	return cond.call()
 
-func fresh(level := 99) -> void:
+func fresh(level := 100) -> void:
+	# 99 is what the top level used to be. Checks that ask for it want somebody who can do everything.
+	if level == 99: level = DB.TOP
 	p.stop()
 	p.busy = 0; p.stunned = 0; p.dying = false; p.attack_cd = 0; p.eat_cd = 0; p.under_attack_by = null
 	w.timers.clear()
@@ -87,7 +89,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -98,6 +100,17 @@ func run() -> void:
 	get_tree().quit(1 if failed.size() > 0 else 0)
 
 func test_rules() -> void:
+	# Somebody who played before version 3.1 keeps every level, and as much of the next one.
+	var last := -1.0
+	for lv in range(1, 120):
+		for f: float in [0.0, 0.5, 0.98]:
+			var had: float = DB._old_table[lv] + f * (DB._old_table[lv + 1] - DB._old_table[lv])
+			var now := DB.carried(had)
+			var want := lv if lv < 99 else DB.TOP
+			if DB.level_for(now) != want or now <= last: check(false, "level %d and %.2f became %d" % [lv, f, DB.level_for(now)])
+			last = now
+	check(last > 0.0 and DB.level_for(DB.carried(13034431.0)) == DB.TOP, "old levels are carried over, and the old top one is the new top one")
+	for lv in range(1, 121): check(DB.xp_table[lv + 1] > DB.xp_table[lv], "level %d asks for more than %d" % [lv + 1, lv])
 	# Every quest can be started by somebody who has finished only quests that could be started before it.
 	fresh(99)
 	var open_now: Array = DB.QUESTS.keys()
@@ -112,16 +125,14 @@ func test_rules() -> void:
 	# A few begin by walking into something instead, and say so.
 	for q: String in DB.QUESTS: if DB.QUESTS[q].has("giver") or String(DB.QUESTS[q].get("start", "")).length() < 12: check(w.npcs.any(func(n: Npc) -> bool: return n.id == DB.QUESTS[q].get("giver", "")) or w.objects.any(func(o: WorldObject) -> bool: return o.id == DB.QUESTS[q].get("giver", "")), "%s has somebody to give it: %s" % [q, DB.QUESTS[q].get("giver", "nobody")])
 	fresh()
-	check(DB.xp_for(2) == 83, "level 2 is 83 xp")
-	check(DB.xp_for(50) == 101333, "level 50 is 101,333 xp")
-	check(DB.xp_for(92) == 6517253, "level 92 is 6,517,253 xp")
-	check(DB.xp_for(99) == 13034431, "level 99 is 13,034,431 xp")
-	check(DB.level_for(82.9) == 1 and DB.level_for(83) == 2, "level boundary")
+	check(DB.xp_for(2) == 85, "level 2 takes 85, not %d" % DB.xp_for(2))
+	check(absi(DB.xp_for(50) - 109000) < 20000 and absi(DB.xp_for(100) - 3400000) < 200000, "level 50 takes %d in all, and level 100 %d" % [DB.xp_for(50), DB.xp_for(100)])
+	check(DB.level_for(84.9) == 1 and DB.level_for(85) == 2 and DB.level_for(9.0e9) == DB.TOP, "level boundary")
 	fresh(1)
 	Game.xp["hitpoints"] = float(DB.xp_for(10))
 	check(Game.combat_level() == 3, "new character is combat 3, got %d" % Game.combat_level())
 	fresh(99)
-	check(Game.combat_level() == 126, "max combat is 126, got %d" % Game.combat_level())
+	check(Game.combat_level() in [118, 119, 120], "the most renown there is is about 120, got %d" % Game.combat_level())
 	check(DB.SKILLS.size() == 24, "24 skills")
 	Game.combat_style = 1
 	check(Combat.max_hit("melee") == int(((99 + 3 + 8) * 64 + 320) / 640.0), "max hit formula")
@@ -138,7 +149,7 @@ func test_rules() -> void:
 			for k in ["weapon", "shield"]: check(l.get(k, "") == "" or DB.items.has(l[k]), "%s holds a real item" % n)
 	for l: String in DB.DROP_TABLES: for d: Array in DB.DROP_TABLES[l]: check(DB.items.has(d[0]), "shared drop exists: %s" % d[0])
 	for s: String in DB.SHOPS: for i: Array in DB.SHOPS[s].stock: check(DB.items.has(i[0]), "shop item exists: " + i[0])
-	for s: Dictionary in DB.SPELLS: for r: String in s.runes: check(DB.items.has(r), "rune exists: " + r)
+	for s: Dictionary in DB.SPELLS: for r: String in s.runes: check(DB.items.has(r), "mote exists: " + r)
 	for s: String in DB.SKILLS: check(not Windows.unlocks(s).is_empty() or s == "hitpoints", "skill guide has entries: " + s)
 	for id: String in DB.items:
 		# Whatever is worn has to be seen.
@@ -283,7 +294,7 @@ func test_skills() -> void:
 	var fires := w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size()
 	Actions.item_action(slot("normal_logs"), "Light")
 	check(until(func() -> bool: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size() > fires, 100), "a new player can light a fire")
-	check(Game.xp.firemaking == 40.0, "normal logs give 40 Firemaking xp")
+	check(Game.xp.firemaking == 40.0, "normal logs give 40 Kindling xp")
 	var fire := obj("fire")
 	Game.add_item("raw_shrimp", 5)
 	p.interact(fire, "Cook")
@@ -322,7 +333,7 @@ func test_skills() -> void:
 	fresh(1)
 	Game.add_item("bronze_axe")
 	near(obj("yew")); p.interact(obj("yew"), "Chop down"); ticks(8)
-	check(not p.activity.is_valid() and "need a Woodcutting level of 60" in log_lines[-1], "low level can't chop yew")
+	check(not p.activity.is_valid() and "need a Woodcraft level of 60" in log_lines[-1], "low level can't chop yew")
 	fresh()
 	near(obj("tree")); p.interact(obj("tree"), "Chop down"); ticks(5)
 	check("need an axe" in log_lines[-1], "no axe, no chopping")
@@ -332,7 +343,7 @@ func test_skills() -> void:
 		Game.add_item("rune_essence", 20)
 		var al: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "rune_altar" and o.data.rune == a)[0]
 		near(al); p.interact(al, "Craft-rune"); ticks(3)
-		check(Game.count(a + "_rune") >= 20 and not Game.has("rune_essence"), "craft %s runes" % a)
+		check(Game.count(a + "_rune") >= 20 and not Game.has("rune_essence"), "craft %s motes" % a)
 	# Agility
 	fresh(1)
 	for lap in 2:
@@ -354,7 +365,7 @@ func test_skills() -> void:
 			var t := npc(n)
 			near(t); p.interact(t, "Pickpocket"); ticks(4)
 			Game.hp = 99
-			if Game.free_slots() < 28: got = true; break
+			if Game.free_slots() < Game.INV_SIZE: got = true; break
 			p.stunned = 0; p.busy = 0
 		check(got, "pickpocket " + n)
 	for st: String in DB.STALLS:
@@ -362,7 +373,7 @@ func test_skills() -> void:
 		for g in w.npcs: if g.id == "guard": g.place(Vector2i(45, 60))
 		var ob := obj(st)
 		near(ob); p.interact(ob, "Steal-from"); ticks(2)
-		check(Game.free_slots() < 28, "steal from " + st)
+		check(Game.free_slots() < Game.INV_SIZE, "steal from " + st)
 	for g in w.npcs: if g.id == "guard": g.place(g.spawn)
 	fresh()
 	var ch := obj("treasure_chest"); near(ch); p.interact(ch, "Pick-lock"); ticks(2)
@@ -464,7 +475,7 @@ func test_combat() -> void:
 	check(until(func() -> bool:
 		if p.target == null and not ck.dead: p.interact(ck, "Attack")
 		return ck.dead, 300) and not p.dying, "a new player can kill a chicken")
-	check(Game.xp.attack > 0 and Game.xp.hitpoints > DB.xp_for(10), "melee trains Attack and Hitpoints")
+	check(Game.xp.attack > 0 and Game.xp.hitpoints > DB.xp_for(10), "melee trains Swordplay and Heart")
 	check(w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "raw_chicken"), "chicken drops meat")
 	var drop: GroundItem = w.ground_items.filter(func(g: GroundItem) -> bool: return g.id == "raw_chicken")[0]
 	p.interact(drop, "Take")
@@ -486,12 +497,12 @@ func test_combat() -> void:
 	Game.equip = {"weapon": {"id": "maple_shortbow", "qty": 1}, "ammo": {"id": "steel_arrow", "qty": 200}}
 	var rx: float = Game.xp.ranged
 	check(fight("cow") and Game.xp.ranged > rx and int(Game.equip.ammo.qty) < 200, "bow kills from range and uses arrows")
-	check(Game.tasks.has("shoot"), "bow kill ticks the Ranged task")
+	check(Game.tasks.has("shoot"), "bow kill ticks the Archery task")
 	fresh(60)
 	Game.equip = {"weapon": {"id": "staff_air", "qty": 1}}
 	Game.autocast = "fire_blast"; Game.add_item("fire_rune", 900); Game.add_item("death_rune", 200)
 	var mx: float = Game.xp.magic
-	check(fight("cow") and Game.xp.magic > mx and Game.count("death_rune") < 200, "autocast kills and spends runes")
+	check(fight("cow") and Game.xp.magic > mx and Game.count("death_rune") < 200, "autocast kills and spends motes")
 	for s: Dictionary in DB.SPELLS:
 		if s.type != "combat": continue
 		fresh()
@@ -511,8 +522,8 @@ func test_combat() -> void:
 	fresh(1)
 	Game.hp = 10
 	var cr := npc("crawler"); near(cr); p.interact(cr, "Attack")
-	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "Slayer level of 10" in l), 8)
-	check(log_lines.any(func(l: String) -> bool: return "Slayer level of 10" in l), "slayer monsters need the level")
+	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "Lore level of 10" in l), 8)
+	check(log_lines.any(func(l: String) -> bool: return "Lore level of 10" in l), "slayer monsters need the level")
 	fresh()
 	Game.slayer = {"npc": "cow", "left": 1, "points": 0, "streak": 0}
 	var sx: float = Game.xp.slayer
@@ -615,12 +626,12 @@ func test_systems() -> void:
 	var hud := Game.hud
 	fresh()
 	# Inventory and bank
-	check(Game.add_item("normal_logs", 30) == 2 and Game.free_slots() == 0, "inventory holds 28")
-	check(Game.add_item("coins", 5) == 5, "full inventory refuses a new stack")
+	check(Game.add_item("normal_logs", 32) == 2 and Game.free_slots() == 0, "the satchel holds 30")
+	check(Game.add_item("coins", 5) == 5, "full satchel refuses a new stack")
 	Game.deposit("normal_logs", 1 << 30)
-	check(Game.free_slots() == 28 and Game.bank[0].qty == 28, "bank deposit all")
+	check(Game.free_slots() == Game.INV_SIZE and Game.bank[0].qty == Game.INV_SIZE, "bank deposit all")
 	Game.withdraw("normal_logs", 5)
-	check(Game.count("normal_logs") == 5 and Game.bank[0].qty == 23, "bank withdraw 5")
+	check(Game.count("normal_logs") == 5 and Game.bank[0].qty == Game.INV_SIZE - 5, "bank withdraw 5")
 	near(obj("bank_booth")); p.interact(obj("bank_booth"), "Bank"); ticks(3)
 	check(hud.windows.win_name == "bank" and hud.mode == "bank", "bank booth opens the bank")
 	hud.panels.inv_entries(slot("normal_logs"))[0].fn.call()
@@ -629,7 +640,7 @@ func test_systems() -> void:
 	# Equipment
 	fresh(1)
 	Game.add_item("steel_sword"); Actions.item_action(0, "Wield")
-	check(not Game.equip.has("weapon"), "steel needs level 5 Attack")
+	check(not Game.equip.has("weapon"), "steel needs level 5 Swordplay")
 	fresh()
 	for i in ["steel_sword", "steel_shield", "maple_longbow"]: Game.add_item(i)
 	Actions.item_action(0, "Wield"); Actions.item_action(1, "Wield"); Actions.item_action(2, "Wield")
@@ -642,11 +653,11 @@ func test_systems() -> void:
 			check(Game.equip.has(DB.items[id].equip.slot), "equip " + id)
 	# Food and potions
 	fresh(); Game.hp = 50; Game.add_item("shark"); Actions.item_action(0, "Eat")
-	check(Game.hp == 70 and Game.free_slots() == 28, "shark heals 20")
+	check(Game.hp == 70 and Game.free_slots() == Game.INV_SIZE, "shark heals 20")
 	fresh(50); Game.add_item("strength_potion_3"); Actions.item_action(0, "Drink")
-	check(Game.cur("strength") == 58 and Game.has("strength_potion_2"), "strength potion boosts and loses a dose")
+	check(Game.cur("strength") == 58 and Game.has("strength_potion_2"), "brawn draught boosts and loses a dose")
 	fresh(50); Game.prayer_points = 1; Game.add_item("prayer_potion_1"); Actions.item_action(0, "Drink")
-	check(Game.prayer_points > 15 and Game.has("vial"), "prayer potion restores")
+	check(Game.prayer_points > 15 and Game.has("vial"), "candle draught restores")
 	# Prayer
 	Actions.toggle_prayer("stone_skin"); Actions.toggle_prayer("steel_skin")
 	check(Game.active_prayers.size() == 1 and Game.active_prayers.has("steel_skin"), "stronger skin prayer replaces the weaker one")
@@ -771,7 +782,7 @@ func test_house() -> void:
 			Game.inv.fill(null)
 			Game.add_item("hammer"); Game.add_item("saw")
 			for i: String in House.BUILDS[k][t - 1][2]: Game.add_item(i, House.BUILDS[k][t - 1][2][i])
-			check(House.missing(House.BUILDS[k][t - 1][2]).is_empty(), "%s fits in one inventory" % House.BUILDS[k][t - 1][0])
+			check(House.missing(House.BUILDS[k][t - 1][2]).is_empty(), "%s fits in one satchel" % House.BUILDS[k][t - 1][0])
 			near(o); ticks(1)
 			p.interact(o, "x"); check(p.in_reach(), "can stand at " + pid)
 			House.build(o, t); ticks(6)
@@ -900,7 +911,7 @@ func test_hunter() -> void:
 	for n in w.npcs: if Hunter.PREY.has(n.id): n.lure = null
 	Game.add_item("box_trap", 5)
 	for i in 5: p.teleport(Vector2i(50 + i * 2, 30)); Actions.item_action(slot("box_trap"), "Lay"); ticks(5)
-	check(Hunter.active_traps().size() == 5 and not Game.has("box_trap"), "five traps at level 99")
+	check(Hunter.active_traps().size() == 5 and not Game.has("box_trap"), "five traps at level 100")
 	var one := Hunter.active_traps()[0]
 	near(one); p.interact(one, "Dismantle"); ticks(4)
 	check(Game.has("box_trap"), "take a trap back")
@@ -970,7 +981,7 @@ func test_sailing() -> void:
 	# Seas above your level are closed.
 	Sailing.board("gull"); w.open_sea()
 	p.walk_to(Vector2i(200, 124)); ticks(120)
-	check(int(Sea.zone(b.tile.x, b.tile.y)[1]) == 1 and log_lines.any(func(l: String) -> bool: return "Sailing level of 15" in l), "the Palm Strait is closed at level 1, at %s" % b.tile)
+	check(int(Sea.zone(b.tile.x, b.tile.y)[1]) == 1 and log_lines.any(func(l: String) -> bool: return "Seafaring level of 15" in l), "the Palm Strait is closed at level 1, at %s" % b.tile)
 	b.halt(); p.interact(npc("wagtail"), "x"); check(p.target == null, "no walking off the boat")
 	# Dropping things, teleporting and saving at sea.
 	Game.add_item("shark"); Actions.item_action(slot("shark"), "Drop"); check(Game.has("shark"), "nothing goes overboard")
@@ -1066,7 +1077,7 @@ func test_sailing() -> void:
 		for i in range(int(Game.boat[k]) + 1, l.size()):
 			Game.inv.fill(null)
 			Sailing.upgrade(k); check(int(Game.boat[k]) == i - 1, "parts are not free: " + l[i].name)
-			for it: String in l[i].needs: check(Game.add_item(it, l[i].needs[it]) == 0, "%s for a %s fits in one inventory" % [it, l[i].name])
+			for it: String in l[i].needs: check(Game.add_item(it, l[i].needs[it]) == 0, "%s for a %s fits in one satchel" % [it, l[i].name])
 			check(Game.add_item("coins", maxi(1, l[i].coins)) == 0, "coins fit too")
 			Sailing.upgrade(k)
 			check(int(Game.boat[k]) == i, "build " + l[i].name)
@@ -1103,7 +1114,7 @@ func test_fixes() -> void:
 	check(Sailing.owned(), "walking off from Merrin still leaves you with a raft")
 	# A full bag never loses a reward.
 	fresh(50)
-	Game.add_item("bread", 28)
+	Game.add_item("bread", Game.INV_SIZE)
 	Game.give("champion_cape"); Game.give("coins", 5000)
 	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to your bank" in log_lines[-1], "what does not fit goes to the bank, with a message")
 	fresh(70); Game.quests.king = 100
@@ -1122,7 +1133,7 @@ func test_fixes() -> void:
 	wolf.awake = true
 	for i in 200: wolf.tick()
 	check(far > wolf.wander and wolf._away() <= wolf.wander, "a wolf led %d tiles away walks home again, now %d" % [far, wolf._away()])
-	check(wolf.hp > 5, "it gets Hitpoints back, %d" % wolf.hp)
+	check(wolf.hp > 5, "it gets Health back, %d" % wolf.hp)
 	# Things left at death are saved, and quitting does not undo a death.
 	fresh(50)
 	for i in ["sunsteel_sword", "steel_helm", "bread", "bronze_sword", "cobalt_shield"]: Game.add_item(i)
@@ -1143,7 +1154,7 @@ func test_fixes() -> void:
 		for i in ["sunsteel_sword", "cobalt_shield", "steel_helm", "iron_helm", "bread"]: Game.add_item(i)
 		if on: Actions.toggle_prayer("protect_item")
 		p.hurt(999); ticks(8)
-		check(28 - Game.free_slots() == (4 if on else 3), "you keep %d items with Protect Item %s" % [28 - Game.free_slots(), "on" if on else "off"])
+		check(Game.INV_SIZE - Game.free_slots() == (4 if on else 3), "you keep %d items with Protect Item %s" % [Game.INV_SIZE - Game.free_slots(), "on" if on else "off"])
 	for g in w.ground_items.duplicate(): w.remove_ground(g)
 	# The Exchange: no endless money, offers go on while away.
 	fresh(50); Game.add_item("coins", 100000)
@@ -1235,7 +1246,7 @@ func test_crabs() -> void:
 		Game.auto_retaliate = false
 		p.stop()
 		ticks(120)
-		check(Game.hp < 20 and Game.hp > 0, "%ss hit softly but often, hitpoints now %d" % [id, Game.hp])
+		check(Game.hp < 20 and Game.hp > 0, "%ss hit softly but often, health now %d" % [id, Game.hp])
 		p.teleport(mid + Vector2i(0, 25) if id == "rock_crab" and not w.is_blocked(mid + Vector2i(0, 25)) else Vector2i(63, 65)); ticks(30)
 		check(four.all(func(n: Npc) -> bool: return n.hiding and n.tile == n.spawn), id + " turns back into rocks when you leave")
 		fresh(99)
@@ -1259,7 +1270,7 @@ func test_crabs() -> void:
 	p.teleport(c.spawn - Vector2i(1, 0))
 	var x: float = Game.xp.attack
 	for i in 1000: Game.hp = 25; w.tick()
-	print("    sand crabs at level 20 with a steel sword: %d Attack XP an hour" % int((Game.xp.attack - x) * 6))
+	print("    sand crabs at level 20 with a steel sword: %d Swordplay XP an hour" % int((Game.xp.attack - x) * 6))
 
 ## Every pack's own checks, or only those of one pack.
 ## Every sound and tune the game asks for has a file, and music follows the place without starting again at every border.
@@ -1311,7 +1322,7 @@ func test_ui() -> void:
 	for i in ["coins", "bronze_sword", "shark", "law_rune"]: Game.add_item(i, 3)
 	hud.open_bank()
 	Game.deposit_all()
-	check(Game.bank.size() == 4 and Game.free_slots() == 28, "deposit everything")
+	check(Game.bank.size() == 4 and Game.free_slots() == Game.INV_SIZE, "deposit everything")
 	hud.windows.bank_move("shark", 1); hud.windows.bank_move("law_rune", 2); hud.windows.bank_move("coins", 3)
 	hud.windows.bank_tab = 2; Game.bank_tab = 2; hud.windows._fill_bank()
 	check(hud.windows.bank_grid.get_child_count() == 1, "a tab shows only its own items")
@@ -1343,7 +1354,7 @@ func test_ui() -> void:
 	for c: String in DB.collection():
 		hud.windows.open_log(c)
 		for id: String in DB.COLLECTION[c]: total += 1; check(DB.items.has(id), "log item exists: " + id)
-	check(total > 100, "the collection log has %d items" % total)
+	check(total > 100, "the keepsake book has %d items" % total)
 	for i: Array in w.map.icons: check(i[0] == "quest" or MapView.SYMBOLS.has(i[0]), "the map has a symbol for " + i[0])
 	for k: String in MapView.SYMBOLS: check(ResourceLoader.exists("res://assets/icons/%s.png" % MapView.SYMBOLS[k]), "picture for the map symbol " + k)
 	for id: String in DB.items: ItemSlot.details(id)
@@ -1994,8 +2005,8 @@ func test_exchange() -> void:
 		var nm := DB.item_name(id)
 		var r: Array = Exchange.search(nm).ids
 		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
-		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
-	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["death ru", "death_rune"], ["rune ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
+		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
+	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["death rune", "death_rune"], ["steel platebody", "steel_platebody"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
 		var r: Array = Exchange.search(q[0]).ids
 		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
 	check(Exchange.search("armor").ids.size() > 100 and Exchange.search("helmet").ids.size() > 5, "other spellings work")
@@ -2023,3 +2034,80 @@ func test_exchange() -> void:
 	check(Exchange.chance("shark", true, int(g * 0.9)) == 0.0 and Exchange.chance("shark", true, int(g * 1.2)) > 0.8, "a low price is refused, and a high one is quick")
 	fresh()
 	Game.offers.fill(null)
+
+## The rhythm of a fight: heavy blows that can be answered, and no harder than before for somebody who does not.
+func test_beat() -> void:
+	fresh(70)
+	Game.auto_retaliate = false
+	p.teleport(Vector2i(63, 73))
+	var n: Npc = w._add_npc("la_ogre", Vector2i(63, 72), 0)
+	n.temp = true
+	n.max_hp = 100000; n.hp = 100000; n.awake = true
+	n.def = n.def.duplicate()
+	n.def["atk"] = 200; n.def["max"] = 20
+	check(Beat.fights(n), "an ogre is enough of a fighter")
+	# Damage for the same number of blows, with nobody answering, against what it would be if every blow were an ordinary one.
+	var took := 0.0
+	var plain := 0.0
+	for i in 900:
+		Game.hp = 5000
+		if Beat.due(n): n.tell = {"kind": "melee", "lands": Game.ticks, "of": 2, "answer": "", "good": 0.0}; Beat.lands(n, p)
+		else: Combat.npc_attack(n, p, "melee", Beat.LIGHT)
+		took += 5000 - Game.hp
+		Game.hp = 5000
+		Combat.npc_attack(n, p, "melee")
+		plain += 5000 - Game.hp
+	check(absf(took / plain - 1.0) < 0.12, "a fight is as hard as it was for somebody who answers nothing: %.2f" % (took / plain))
+	# Each answer, by what is coming.
+	var cost := func(kind: String, how: String, good: float) -> float:
+		var sum := 0.0
+		for i in 150:
+			Game.hp = 5000; Game.energy = 100.0; p.stunned = 0; n.stun = 0
+			n.tell = {"kind": kind, "lands": Game.ticks + 2, "of": 2, "answer": "", "good": 0.0}
+			if how != "":
+				Beat.answer(how)
+				n.tell.good = good
+			Beat.lands(n, p)
+			for k in w.timers.duplicate(): if k is Array and k[-1] is Callable: k[-1].call()
+			w.timers.clear()
+			sum += 5000 - Game.hp
+		return sum / 150.0
+	var all: float = cost.call("melee", "", 0.0)
+	check(cost.call("melee", "brace", 1.0) == 0.0 and cost.call("melee", "brace", 0.0) < all * 0.5, "bracing takes most of a blade, and all of it when it is just in time")
+	check(cost.call("melee", "step", 1.0) == 0.0, "so does stepping aside, just in time")
+	Game.energy = 3.0
+	n.tell = {"kind": "melee", "lands": Game.ticks + 2, "of": 2, "answer": "", "good": 0.0}
+	Beat.answer("step")
+	check(n.tell.answer == "", "nobody steps aside without any breath")
+	Beat.answer("brace")
+	Beat.answer("strike")
+	check(n.tell.answer == "brace", "there is one answer to each blow")
+	n.tell = {}
+	# The swing of it, and an opening.
+	Beat.reset()
+	for i in 3:
+		n.tell = {"kind": "melee", "lands": Game.ticks, "of": 2, "answer": "brace", "good": 1.0}
+		Beat.lands(n, p)
+	check(Beat.swing == Beat.FULL and n.open > Game.ticks, "three good answers put you in the swing of it: %d" % Beat.swing)
+	var r := Beat.reward(n)
+	check(r[1] and r[0] > 2.0 and Beat.swing == 2 and Beat.reward(n)[0] < 1.2, "and that is worth one very good blow: %.2f" % r[0])
+	for i in 60: Beat.tick(); Game.ticks += 1
+	check(Beat.swing == 0, "it fades")
+	n.tell = {"kind": "melee", "lands": Game.ticks, "of": 2, "answer": "", "good": 0.0}
+	p.teleport(Vector2i(63, 80))
+	Game.hp = 50
+	Beat.lands(n, p)
+	check(Game.hp == 50, "whoever has walked off is not hit")
+	# In a real fight, by the clock.
+	p.teleport(Vector2i(63, 73))
+	n.target = p
+	n.attack_cd = 0
+	var seen := 0
+	for i in 60:
+		Game.hp = 5000
+		w.tick()
+		if not n.tell.is_empty() and n.tell.answer == "": seen += 1; Beat.answer("brace")
+	check(seen >= 2 and seen <= 5, "it draws back %d times in 60 ticks" % seen)
+	check(not Beat.fights(npc("chicken")), "chickens do not go in for that")
+	w.remove_npc(n)
+	fresh()

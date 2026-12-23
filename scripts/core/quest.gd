@@ -19,9 +19,9 @@ static func needs(id: String) -> Array:
 	for q: String in n.get("quests", []): out.append(["Finish %s" % DB.QUESTS[q].name, done(q)])
 	# "also": quests from other packs. They only count once they are in the game.
 	for q: String in n.get("also", []): if DB.QUESTS.has(q): out.append(["Finish %s" % DB.QUESTS[q].name, done(q)])
-	for s: String in n.get("skills", {}): out.append(["Level %d %s" % [n.skills[s], s.capitalize()], Game.lvl(s) >= int(n.skills[s])])
-	if n.has("points"): out.append(["%d quest points" % n.points, Game.quest_points() >= int(n.points)])
-	if n.has("combat"): out.append(["Combat level %d" % n.combat, Game.combat_level() >= int(n.combat)])
+	for s: String in n.get("skills", {}): out.append(["Level %d %s" % [n.skills[s], DB.skill_name(s)], Game.lvl(s) >= int(n.skills[s])])
+	if n.has("points"): out.append(["%d favours" % n.points, Game.quest_points() >= int(n.points)])
+	if n.has("combat"): out.append(["Renown %d" % n.combat, Game.combat_level() >= int(n.combat)])
 	return out
 
 static func can_start(id: String) -> bool: return needs(id).all(func(r: Array) -> bool: return r[1])
@@ -73,8 +73,8 @@ static func reward_lines(id: String) -> Array:
 	var d: Dictionary = DB.QUESTS[id]
 	if d.has("reward"): return Array(String(d.reward).split(", "))
 	var r: Dictionary = d.get("rewards", {})
-	var out: Array = ["%d quest point%s" % [d.points, "" if int(d.points) == 1 else "s"]]
-	for s: String in r.get("xp", {}): out.append("%s %s XP" % [Ui.commas(int(r.xp[s])), s.capitalize()])
+	var out: Array = ["%d favour%s" % [d.points, "" if int(d.points) == 1 else "s"]]
+	for s: String in r.get("xp", {}): out.append("%s %s XP" % [Ui.commas(int(r.xp[s])), DB.skill_name(s)])
 	for i: Array in r.get("items", []): out.append("%s%s" % ["%s x " % Ui.commas(i[1]) if int(i[1]) > 1 else "", DB.item_name(i[0])])
 	out.append_array(r.get("text", []))
 	return out

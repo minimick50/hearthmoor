@@ -84,6 +84,10 @@ func _dress() -> void:
 
 func pick_box() -> AABB: return AABB(position - Vector3(size.x * 0.45, 0.05, size.y * 0.45), Vector3(size.x * 0.9, pick_height, size.y * 0.9))
 func center() -> Vector3: return position
+## The heavy blow it is drawing back for, how many blows it has struck, and until when it is open to a good one.
+var tell: Dictionary = {}
+var blows := 1
+var open := -1
 func attackable() -> bool: return max_hp > 0 and not hiding
 func examine() -> String: return def.disguise.examine if hiding else def.get("examine", "")
 
@@ -101,7 +105,17 @@ func options() -> Array:
 		o.insert(0, "Talk-to")
 	return o
 
-func display_name() -> String: return def.disguise.name if hiding else "%s%s" % [def.name, "  (level-%d)" % def.level if attackable() else ""]
+func display_name() -> String: return def.disguise.name if hiding else (def.name + ", " + measure() if attackable() else def.name)
+## How it looks to somebody like you. The figures are in the monster book.
+func measure() -> String:
+	var lv := int(def.level)
+	var d := lv - Game.combat_level()
+	if lv <= 3: return "harmless"
+	if d <= -40: return "beneath you"
+	if d <= -12: return "easy going"
+	if d <= 8: return "a fair match"
+	if d <= 25: return "a hard fight"
+	return "well beyond you" if d <= 60 else "not to be trifled with"
 
 func tick() -> void:
 	if attack_cd > 0: attack_cd -= 1
@@ -214,6 +228,8 @@ func _fight() -> void:
 		face_target = null
 		if p.under_attack_by == self: p.under_attack_by = null
 		return
+	# Drawing back for a heavy blow, it stands its ground.
+	if not tell.is_empty(): return
 	# A boss can have a "brain": a function that is asked every tick and returns true if it did something instead of a normal attack.
 	if def.has("brain") and def.brain.call(self): return
 	var style: String = def.get("style", "melee")
@@ -229,7 +245,8 @@ func _fight() -> void:
 			if mate != null:
 				play("slash", 0.6)
 				mate.wounded(randi_range(0, int(def.max)))
-			else: Combat.npc_attack(self, p, use)
+			elif Beat.due(self): Beat.wind(self, p, use)
+			else: Combat.npc_attack(self, p, use, Beat.LIGHT if Beat.fights(self) else 1.0)
 		if melee_ok or style != "melee": return
 	_chase(p.tile)
 
@@ -280,6 +297,9 @@ func die() -> void:
 
 func _respawn() -> void:
 	dead = false
+	tell = {}
+	blows = 1
+	open = -1
 	visible = true
 	hp = max_hp
 	if def.has("disguise"): hiding = true; _idle = 0; refresh()

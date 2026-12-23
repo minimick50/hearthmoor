@@ -68,7 +68,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	await t.talk("snib", {})
 	t.check(Quest.at("post", 2), "Big Snib explains")
 	await t.talk("grubble", {})
-	t.check(Quest.at("post", 3) and Game.has("mail_reeve") and Game.free_slots() == 21, "Grubble hands over seven letters")
+	t.check(Quest.at("post", 3) and Game.has("mail_reeve") and Game.free_slots() == Game.INV_SIZE - 7, "Grubble hands over seven letters")
 	Game.remove_item("mail_wren")
 	await t.talk("grubble", {})
 	t.check(Game.has("mail_wren"), "a lost letter can be fetched again")
@@ -147,7 +147,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	var x: float = Game.xp.firemaking
 	k.act(_obj("kiln"), "Stack")
 	_tend(k)
-	t.check(Game.has("charcoal", 8) and Game.xp.firemaking > x, "and again whenever you like: %d Firemaking XP" % int(Game.xp.firemaking - x))
+	t.check(Game.has("charcoal", 8) and Game.xp.firemaking > x, "and again whenever you like: %d Kindling XP" % int(Game.xp.firemaking - x))
 	# Away from the forest first: something there may pick a fight in the middle of the smelting.
 	t.p.teleport(Vector2i(63, 65))
 	Game.give("iron_ore")
@@ -366,7 +366,7 @@ static func _eastbank(k: Pack, t: Node) -> void:
 	Game.give("fine_essence", 10); Game.give("rune_essence", 2)
 	var alt := _obj("rune_altar", "rune", "air")
 	t.near(alt); p.interact(alt, "Craft-rune"); t.ticks(3)
-	t.check(not Game.has("fine_essence") and not Game.has("rune_essence") and Game.has("air_rune", 12), "both kinds of essence make runes")
+	t.check(not Game.has("fine_essence") and not Game.has("rune_essence") and Game.has("air_rune", 12), "both kinds of motestone make motes")
 	# Dinner for One Ogre
 	t.fresh(35); k.started()
 	t.check(DB.NPCS.ogre.has("aggro"), "ogres are fierce at first")
@@ -384,7 +384,7 @@ static func _eastbank(k: Pack, t: Node) -> void:
 	t.check(Quest.at("ogre", 2) and Game.has("lobster", 2) and "two of the three" in t.log_lines[-1], "two courses are not enough")
 	Game.give("cake", 2)
 	k.act(_obj("ogre_table"), "Lay-table")
-	t.check(Quest.at("ogre", 3) and Game.free_slots() == 28, "the table is laid")
+	t.check(Quest.at("ogre", 3) and Game.free_slots() == Game.INV_SIZE, "the table is laid")
 	await t.talk("grumbold", {})
 	t.check(Quest.done("ogre"), "Dinner for One Ogre is finished")
 	var cooked := 0
@@ -450,7 +450,7 @@ static func _vault(k: Pack, t: Node) -> void:
 	t.near(down); p.interact(down, "Climb-down"); t.ticks(3)
 	t.check(p.tile.y < MapData.SURFACE_H, "staff only")
 	Game.give("bandit_coif"); Game.equip_slot(t.slot("bandit_coif")); t.ticks(6)
-	t.check(Quest.at("thieves", 2) and not DB.NPCS.bandit.has("aggro") and not DB.NPCS.cutthroat.has("aggro"), "the coif is the interview")
+	t.check(Quest.at("thieves", 2) and not DB.NPCS.bandit.has("aggro") and not DB.NPCS.cutthroat.has("aggro"), "the hood is the interview")
 	t.near(down); p.interact(down, "Climb-down"); t.ticks(3)
 	t.check(V.box().has_point(p.tile), "down to the vault")
 	path_check(t, w, p.tile, V.hall(), "the vault door can be reached")

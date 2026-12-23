@@ -100,7 +100,7 @@
  },
  "pet_ember": {
   "name": "Ember",
-  "examine": "A small warm newt. Do not let it sleep in your bag.",
+  "examine": "A small warm newt. Do not let it sleep in your satchel.",
   "value": 0,
   "model": "newt",
   "col": "#e8682a",

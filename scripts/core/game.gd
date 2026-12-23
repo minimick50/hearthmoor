@@ -13,7 +13,7 @@ signal prayers_changed
 signal offers_changed
 
 const SAVE_PATH := "user://hearthmoor_save.json"
-const INV_SIZE := 28
+const INV_SIZE := 30
 
 var world: World
 var hud: Hud
@@ -126,6 +126,7 @@ func new_game() -> void:
 	auto_retaliate = true
 	special_energy = 100.0
 	special_on = false
+	Beat.reset()
 	belt = []
 	lap_step = 0
 	laps = 0
@@ -162,7 +163,7 @@ func add_xp(skill: String, amount: float) -> void:
 	if after > before:
 		if skill == "hitpoints": hp += after - before
 		if skill == "prayer": prayer_points += after - before
-		say("%s is now level %d." % [skill.capitalize(), after], Color("#000080"))
+		say("%s is now level %d." % [DB.skill_name(skill), after], Color("#000080"))
 		leveled.emit(skill, after)
 		note("level", skill, after - before)
 		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. It is on the page of what you know."); break
@@ -174,12 +175,10 @@ func total_level() -> int:
 	for s: String in DB.SKILLS: t += lvl(s)
 	return t
 
-func combat_level() -> int:
-	var base := 0.25 * (lvl("defence") + lvl("hitpoints") + floorf(lvl("prayer") / 2.0))
-	var melee := 0.325 * (lvl("attack") + lvl("strength"))
-	var rng_l := 0.325 * floorf(lvl("ranged") * 1.5)
-	var mag := 0.325 * floorf(lvl("magic") * 1.5)
-	return int(floorf(base + maxf(melee, maxf(rng_l, mag))))
+## Renown: how much of a fighter somebody is, from 3 to 120. Whatever they fight with best counts for half of it, and staying upright for the other half.
+static func renown(l: Callable) -> int:
+	return maxi(1, int(0.3 * (l.call("defence") + l.call("hitpoints")) + 0.3 * maxf(l.call("attack") + l.call("strength"), 2.0 * maxf(l.call("ranged"), l.call("magic")))))
+func combat_level() -> int: return renown(lvl)
 
 func boost(skill: String, amount: int) -> void:
 	boosts[skill] = maxi(int(boosts[skill]), amount) if amount > 0 else int(boosts[skill]) + amount
@@ -260,9 +259,9 @@ func find(id: String) -> void:
 	if found.has(id) or not DB.is_collected(id): return
 	found[id] = true
 	if player == null or hud == null or hud.main == null or not hud.main.playing: return
-	say("New in your collection log: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
+	say("New in your keepsake book: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
 	note("log", id)
-	hud.toast("Collection log", DB.item_name(id))
+	hud.toast("Keepsake book", DB.item_name(id))
 	Sfx.jingle("log_entry")
 
 ## True if the player has one anywhere: in the bag, worn or in the bank.
@@ -303,7 +302,7 @@ func equip_slot(i: int) -> void:
 	if not it.has("equip"): return
 	for r: String in it.equip.req:
 		if lvl(r) < int(it.equip.req[r]):
-			say("You need %s level of %d to wear or wield that." % [Ui.an(r.capitalize()), it.equip.req[r]])
+			say("You need %s level of %d to wear or wield that." % [Ui.an(DB.skill_name(r)), it.equip.req[r]])
 			return
 	var slot: String = it.equip.slot
 	var off: Array = []
@@ -312,7 +311,7 @@ func equip_slot(i: int) -> void:
 	if it.get("two_handed", false) and equip.has("shield"): off.append("shield")
 	if slot == "shield" and equip.has("weapon") and DB.items[equip.weapon.id].get("two_handed", false): off.append("weapon")
 	if off.size() > free_slots() + 1:
-		say("There's no room in your bag for that.")
+		say("There's no room in your satchel for that.")
 		return
 	var ranged_before: bool = weapon().has("range")
 	inv[i] = null
@@ -339,7 +338,7 @@ func unequip(slot: String) -> void:
 	if not equip.has(slot): return
 	var e: Dictionary = equip[slot]
 	if not can_hold(e.id, 1):
-		say("There's no room in your bag for that.")
+		say("There's no room in your satchel for that.")
 		return
 	equip.erase(slot)
 	add_item(e.id, e.qty)
@@ -462,6 +461,7 @@ func caves_moved() -> void:
 
 func to_dict() -> Dictionary:
 	var d := {"version": 1, "time": Time.get_unix_time_from_system(), "sound": Sfx.to_dict()}
+	d["rules"] = 2
 	for k: String in SAVED: d[k] = get(k)
 	d["folk"] = Crowd.pack()
 	if player != null:
@@ -478,6 +478,9 @@ func from_dict(d: Dictionary) -> void:
 	new_game()
 	for k: String in SAVED:
 		if d.has(k): set(k, _ints(d[k]) if not k in ["xp", "prayer_points", "energy", "clock", "special_energy"] else d[k])
+	# Before version 3.1 a level asked for something else. Everybody keeps the levels that they had.
+	if int(d.get("rules", 1)) < 2: for s: String in xp: xp[s] = DB.carried(float(xp[s]))
+	inv.resize(INV_SIZE)
 	for s: String in DB.SKILLS:
 		if not xp.has(s): xp[s] = 0.0
 		if not boosts.has(s): boosts[s] = 0
@@ -485,6 +488,7 @@ func from_dict(d: Dictionary) -> void:
 	house.merge(House.fresh())
 	boat.merge(Sailing.fresh())
 	folk = Crowd.unpack(d.get("folk", []))
+	if int(d.get("rules", 1)) < 2: for m: Dictionary in folk: for s: String in m.xp: m.xp[s] = DB.carried(float(m.xp[s]))
 	if not folk.is_empty(): Crowd.catch_up(Time.get_unix_time_from_system() - float(d.get("time", 0)))
 	hp = maxi(1, int(hp))
 	# Crops keep growing while the game is closed.

@@ -80,7 +80,7 @@ static func run(k: Pack, t: Node) -> void:
 		steer(k, b)
 		if Game.hp < 40 and Game.has("shark") and t.p.eat_cd == 0: Actions.item_action(t.slot("shark"), "Eat"); ate += 1
 		t.ticks(1)
-	print("    Old Ninefingers: %d ticks, %d cannonballs, %d sharks, %d hitpoints left" % [Game.ticks - began, shots - Game.count("cannonball"), ate, Game.hp])
+	print("    Old Ninefingers: %d ticks, %d cannonballs, %d sharks, %d health left" % [Game.ticks - began, shots - Game.count("cannonball"), ate, Game.hp])
 	t.check(Quest.at("anchors", 5) and int(Game.kills.get("ninefingers", 0)) == 1, "Old Ninefingers goes back to her nest")
 	Sailing.leave()
 	t.p.teleport(Sailing.land("saltwhistle"))

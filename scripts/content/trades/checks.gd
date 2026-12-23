@@ -52,7 +52,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(Charms.full("tr_log_carrier") == 0 and Game.bank[Game.bank_index("oak_logs")].qty == 28, "it tips out at a bank")
 	Game.inv.fill(null)
 	Game.give("tr_barrow"); Game.give("sunsteel_pickaxe")
-	for i in 26: Game.give("bread")
+	for i in Game.INV_SIZE - 2: Game.give("bread")
 	t.check(Game.free_slots() == 0 and Game.room_for("iron_ore") and not Game.room_for("coal"), "a full bag can still mine into a barrow")
 	Game.gather("iron_ore")
 	Game.remove_item("bread", 3)
@@ -71,10 +71,10 @@ static func run(t: Node, k: Pack) -> void:
 	Game.give("tr_dust_rune", 5)
 	t.check(Charms.pay({"air_rune": 2, "earth_rune": 2}, true) == "" and Charms.pay({"air_rune": 6}, true) == "air_rune", "dust pays for air and earth")
 	Charms.pay({"air_rune": 2, "earth_rune": 2})
-	t.check(Game.count("tr_dust_rune") == 3, "one rune for one of each: %d left" % Game.count("tr_dust_rune"))
+	t.check(Game.count("tr_dust_rune") == 3, "one mote for one of each: %d left" % Game.count("tr_dust_rune"))
 	Game.give("air_rune", 10)
 	Charms.pay({"air_rune": 4, "earth_rune": 1})
-	t.check(Game.count("tr_dust_rune") == 2 and Game.count("air_rune") == 7, "plain runes make up the rest")
+	t.check(Game.count("tr_dust_rune") == 2 and Game.count("air_rune") == 7, "plain motes make up the rest")
 	Game.inv.fill(null)
 	Game.give("rune_essence", 20); Game.give("water_rune", 30)
 	var alt: WorldObject = null
@@ -84,7 +84,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.hud.auto_choose = 0
 	k.act(alt, "Combine")
 	Game.hud.auto_choose = -1
-	t.check(Game.count("tr_mist_rune") == 20 and Game.count("water_rune") == 10, "mist runes")
+	t.check(Game.count("tr_mist_rune") == 20 and Game.count("water_rune") == 10, "mist motes")
 	# Charms at the bench
 	t.fresh(80)
 	for q: Array in [["gold_ring", 3], ["emerald_amulet", 1], ["diamond_amulet", 1], ["ruby", 1], ["fire_rune", 500], ["earth_rune", 500], ["air_rune", 500], ["law_rune", 10], ["nature_rune", 50], ["water_rune", 100], ["chaos_rune", 50], ["death_rune", 40], ["mind_rune", 200]]: Game.give(q[0], q[1])

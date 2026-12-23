@@ -51,7 +51,7 @@
   }
  },
  "hoarsteel_battleaxe": {
-  "name": "Hoarsteel battleaxe",
+  "name": "Hoarsteel war axe",
   "examine": "For chopping, and for chilling drinks.",
   "value": 34000,
   "model": "battleaxe",
@@ -70,7 +70,7 @@
   }
  },
  "hoarsteel_helm": {
-  "name": "Hoarsteel full helm",
+  "name": "Hoarsteel helmet",
   "examine": "Your ears will never be warm again.",
   "value": 16000,
   "model": "helm",
@@ -91,7 +91,7 @@
   }
  },
  "hoarsteel_platebody": {
-  "name": "Hoarsteel platebody",
+  "name": "Hoarsteel breastplate",
   "examine": "You can see your breath on it.",
   "value": 56000,
   "model": "platebody",
@@ -112,7 +112,7 @@
   }
  },
  "hoarsteel_platelegs": {
-  "name": "Hoarsteel platelegs",
+  "name": "Hoarsteel greaves",
   "examine": "Put them on quickly.",
   "value": 28000,
   "model": "platelegs",
@@ -133,7 +133,7 @@
   }
  },
  "hoarsteel_shield": {
-  "name": "Hoarsteel kiteshield",
+  "name": "Hoarsteel tall shield",
   "examine": "It frosts over, and then you can write rude words on it.",
   "value": 24000,
   "model": "shield",
@@ -188,7 +188,7 @@
   "col2": "#6b4a2b"
  },
  "ibex_coif": {
-  "name": "Ibex coif",
+  "name": "Ibex hood",
   "examine": "The ears are for show.",
   "value": 3200,
   "model": "coif",
@@ -230,7 +230,7 @@
   }
  },
  "ibex_chaps": {
-  "name": "Ibex chaps",
+  "name": "Ibex leggings",
   "examine": "Good for kneeling in snow, which happens more than you would think.",
   "value": 6400,
   "model": "chaps",

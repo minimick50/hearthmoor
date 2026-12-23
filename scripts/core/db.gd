@@ -20,6 +20,8 @@ const WOODS := ["normal", "oak", "willow", "maple", "yew", "elder"]
 var items: Dictionary = {}
 var icons: Dictionary = {}
 var xp_table: Array[int] = [0, 0]
+## What levels used to ask for, before version 3.1. Older saves are carried over with it.
+var _old_table: Array[int] = [0, 0]
 var recipes: Array[Dictionary] = []
 
 var TREES := {
@@ -236,16 +238,16 @@ var SHOPS := {
 
 var QUESTS := {
 	"cake": {"name": "A Cake for the Reeve", "points": 1, "start": "Talk to Baker Marla in the bakery, east of the town square.", "stages": {1: "Marla needs butter, sugar and two eggs.\n\n- Butter: fill a bucket at the dairy cow in the sheep pen, south of town, and use the churn beside the pen.\n- Sugar: pick two beets from the patch east of the farm and boil them on a range or a fire.\n- Eggs: the chicken pen south of town.", 2: "I must take the cake to the Reeve while it is warm. He lives in the shuttered house by the river, east of the farm."}, "rewards": {"xp": {"cooking": 300}, "items": [["coins", 200]], "text": ["Food burns far less on Marla's ranges"]}, "giver": "baker", "level": "Easy", "length": "Short", "icon": "reeve_cake"},
-	"ledger": {"name": "The Lost Ledger", "points": 1, "start": "Talk to Odile in the general store. A combat level of about 10 helps.", "stages": {1: "Goblins stole Odile's ledger. Kill goblins at their camp in the north-west until one drops it. The brutes at the back are much stronger than the rest.", 2: "I have the ledger. I should return it to Odile."}, "rewards": {"xp": {"attack": 250, "strength": 250, "defence": 250}, "items": [["coins", 500]]}, "giver": "trader", "level": "Easy", "length": "Short", "icon": "stolen_ledger"},
-	"king": {"name": "The Hollow King", "points": 3, "start": "Talk to Father Aldous in the chapel. A combat level of about 40 helps.", "stages": {1: "Father Aldous fears the Hollow King has woken. Maelis the wizard may know how to open the crypt.", 2: "Maelis needs 5 grave dust to make a key. Skeletons in the northern graveyard drop it.", 3: "I have the crypt key. The Hollow Crypt is deep in the dungeon under the graveyard. I should bring food and good armour.", 4: "The Hollow King is dead. I should take his crown to Father Aldous."}, "rewards": {"xp": {"hitpoints": 3000, "prayer": 3000}, "items": [["champion_cape", 1], ["coins", 5000]]}, "needs": {"quests": ["cake", "ledger"]}, "giver": "priest", "level": "Medium", "length": "Medium", "icon": "hollow_crown"}}
+	"ledger": {"name": "The Lost Ledger", "points": 1, "start": "Talk to Odile in the general store. A renown of about 10 helps.", "stages": {1: "Goblins stole Odile's ledger. Kill goblins at their camp in the north-west until one drops it. The brutes at the back are much stronger than the rest.", 2: "I have the ledger. I should return it to Odile."}, "rewards": {"xp": {"attack": 250, "strength": 250, "defence": 250}, "items": [["coins", 500]]}, "giver": "trader", "level": "Easy", "length": "Short", "icon": "stolen_ledger"},
+	"king": {"name": "The Hollow King", "points": 3, "start": "Talk to Father Aldous in the chapel. A renown of about 40 helps.", "stages": {1: "Father Aldous fears the Hollow King has woken. Maelis the wizard may know how to open the crypt.", 2: "Maelis needs 5 grave dust to make a key. Skeletons in the northern graveyard drop it.", 3: "I have the crypt key. The Hollow Crypt is deep in the dungeon under the graveyard. I should bring food and good armour.", 4: "The Hollow King is dead. I should take his crown to Father Aldous."}, "rewards": {"xp": {"hitpoints": 3000, "prayer": 3000}, "items": [["champion_cape", 1], ["coins", 5000]]}, "needs": {"quests": ["cake", "ledger"]}, "giver": "priest", "level": "Medium", "length": "Medium", "icon": "hollow_crown"}}
 
 ## Starter tasks teach every skill. Each is completed by an event the game sends.
 var TASKS := [
-	["chop", "Chop down a tree", "Woodcutting"], ["light", "Light a fire", "Firemaking"], ["fish", "Catch a fish", "Fishing"], ["cook", "Cook some food", "Cooking"], ["mine", "Mine some ore", "Mining"], ["smelt", "Smelt a bronze bar", "Smithing"],
-	["smith", "Smith something at an anvil", "Smithing"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Prayer"], ["shoot", "Defeat a monster with a bow", "Ranged"], ["cast", "Defeat a monster with magic", "Magic"], ["tan", "Get a hide tanned by Hesk", "Crafting"],
-	["craft", "Craft a piece of leather armour", "Crafting"], ["fletch", "Fletch some arrow shafts", "Fletching"], ["essence", "Craft some runes at an altar", "Runecraft"], ["lap", "Finish a lap of the agility course", "Agility"], ["steal", "Pickpocket a villager", "Thieving"], ["clean", "Clean a grimy herb", "Herblore"],
-	["brew", "Mix a potion", "Herblore"], ["plant", "Plant a seed", "Farming"], ["harvest", "Harvest a crop", "Farming"], ["slay", "Finish a Slayer assignment", "Slayer"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
-	["saw", "Saw some planks", "Construction"], ["build", "Build furniture in your house", "Construction"], ["trap", "Set a trap", "Hunter"], ["hunt", "Catch an animal", "Hunter"], ["sail", "Sail out to sea", "Sailing"], ["port", "Finish a port task", "Sailing"]]
+	["chop", "Chop down a tree", "Woodcraft"], ["light", "Light a fire", "Kindling"], ["fish", "Catch a fish", "Angling"], ["cook", "Cook some food", "Cookery"], ["mine", "Mine some ore", "Delving"], ["smelt", "Smelt a bronze bar", "Forging"],
+	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
+	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at an altar", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a grimy herb", "Brewing"],
+	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a Lore assignment", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
+	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Set a trap", "Trapping"], ["hunt", "Catch an animal", "Trapping"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
 
 ## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
 var DROP_TABLES := {
@@ -313,10 +315,14 @@ func _ready() -> void:
 		if it.has("equip"):
 			for b: String in it.equip.bonus: it.equip.bonus[b] = int(it.equip.bonus[b])
 			for r: String in it.equip.req: it.equip.req[r] = int(it.equip.req[r])
+	# Each level asks for a little more than the last: about two minutes' work at level 20, ten at 50, half an hour at 80 and an hour at 100.
 	var pts := 0.0
+	var old := 0.0
 	for lv in range(1, 127):
-		pts += floor(lv + 300.0 * pow(2.0, lv / 7.0))
-		xp_table.append(int(floor(pts / 4.0)))
+		pts += roundf(60.0 + 25.0 * lv + 9000.0 * pow(lv / 50.0, 4.26))
+		xp_table.append(int(pts))
+		old += floor(lv + 300.0 * pow(2.0, lv / 7.0))
+		_old_table.append(int(floor(old / 4.0)))
 	for e: String in WEAK: for i: String in WEAK[e]: if NPCS.has(i) and not NPCS[i].has("element"): NPCS[i]["element"] = e
 	_build_recipes()
 	for p in Packs.all: p.recipes()
@@ -374,18 +380,31 @@ func icon(id: String) -> Texture2D:
 func item_name(id: String) -> String: return items[id].name
 func stackable(id: String) -> bool: return items[id].get("stack", false)
 ## The highest level.
-const TOP := 99
+const TOP := 100
 const SKILL_GROUPS := {"Holding your own": ["attack", "strength", "defence", "hitpoints", "ranged", "magic", "prayer", "slayer"], "Out and about": ["woodcutting", "mining", "fishing", "hunter", "farming"],
 	"With your hands": ["smithing", "crafting", "fletching", "cooking", "herblore", "firemaking", "construction", "runecraft"], "On your feet": ["agility", "thieving", "sailing"]}
 ## Things that are carried to be used and not used up. They go in the tool pocket.
 const HAND_TOOLS := ["hammer", "knife", "saw", "chisel", "needle", "tinderbox", "net", "fishing_rod", "fly_rod", "lobster_pot", "harpoon", "rake", "spade", "seed_dibber", "shears", "butterfly_net", "trawl_net", "glass_pipe", "lantern", "bucket", "wcan", "bird_snare", "box_trap", "rope", "vd_level"]
 ## What a skill is called in the game.
-func skill_name(s: String) -> String: return s.capitalize()
+const SKILL_NAMES := {"attack": "Swordplay", "strength": "Brawn", "defence": "Guard", "hitpoints": "Heart", "ranged": "Archery", "magic": "Spellwork", "prayer": "Vows", "slayer": "Lore", "woodcutting": "Woodcraft", "mining": "Delving", "fishing": "Angling", "hunter": "Trapping", "farming": "Growing", "smithing": "Forging", "crafting": "Handcraft", "fletching": "Whittling", "cooking": "Cookery", "herblore": "Brewing", "firemaking": "Kindling", "construction": "Building", "runecraft": "Motecraft", "agility": "Footwork", "thieving": "Sleight", "sailing": "Seafaring"}
+func skill_name(s: String) -> String: return SKILL_NAMES.get(s, s.capitalize())
 func xp_for(level: int) -> int: return xp_table[level]
 func level_for(xp: float) -> int:
+	# Halving finds it in seven steps.
+	var lo := 1
+	var hi := TOP
+	while lo < hi:
+		var mid := (lo + hi + 1) / 2
+		if xp >= xp_table[mid]: lo = mid
+		else: hi = mid - 1
+	return lo
+## What somebody knew under the old table, as the same level, and as far towards the next one, under this one. The old top level becomes the new one.
+func carried(xp: float) -> float:
 	var lv := 1
-	while lv < 99 and xp >= xp_table[lv + 1]: lv += 1
-	return lv
+	while lv < 119 and xp >= _old_table[lv + 1]: lv += 1
+	var f := clampf((xp - _old_table[lv]) / float(_old_table[lv + 1] - _old_table[lv]), 0.0, 0.999)
+	var to := lv + 1 if lv >= 99 else lv
+	return xp_table[to] + f * (xp_table[to + 1] - xp_table[to])
 func spell(id: String) -> Dictionary:
 	for s in SPELLS: if s.id == id: return s
 	return {}

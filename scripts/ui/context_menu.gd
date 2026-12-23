@@ -50,7 +50,7 @@ func _lay(rows: Array) -> Array:
 	var row := 0.0
 	for i in rows.size():
 		var e: Dictionary = rows[i]
-		row = _wide(e.verb) if i == 0 or rows[i - 1].get("target", "") != e.get("target", "") else row + GAP + _wide(e.verb)
+		row = _wide(Ui.deed(e.verb)) if i == 0 or rows[i - 1].get("target", "") != e.get("target", "") else row + GAP + _wide(Ui.deed(e.verb))
 		most = maxf(most, maxf(row, _wide(e.get("target", "")) - 14.0))
 	_w = clampf(most + 28.0, 110.0, WIDE)
 	var y := 14.0
@@ -59,7 +59,7 @@ func _lay(rows: Array) -> Array:
 	for i in rows.size():
 		var e: Dictionary = rows[i]
 		var n: String = e.get("target", "")
-		var w := _wide(e.verb)
+		var w := _wide(Ui.deed(e.verb))
 		if last == null or n != last:
 			if last != null: y += PATCH + 8.0
 			x = 14.0
@@ -94,7 +94,7 @@ func _draw() -> void:
 	for i in list.size():
 		var r := _spots[i]
 		draw_style_box(Ui.button_box(Color("#c98f2c") if i == hot else (Color("#b9522f") if i == 0 else Color("#574271"))), r)
-		draw_string(Ui.font, r.position + Vector2(11, 18), list[i].verb, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 16.0, 17, Color.WHITE if i in [hot, 0] else Ui.CREAM)
+		draw_string(Ui.font, r.position + Vector2(11, 18), Ui.deed(list[i].verb), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 16.0, 17, Color.WHITE if i in [hot, 0] else Ui.CREAM)
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:

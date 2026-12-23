@@ -162,8 +162,8 @@ func act(o: WorldObject, opt: String) -> bool:
 	if o.id.begins_with("dl_in_"):
 		var lv := int(o.id.trim_prefix("dl_in_"))
 		var d := R.spec(lv)
-		if opt == "Look-at": Game.say("%s, for about combat level %d. You are level %d. %s" % [d.name, lv, Game.combat_level(), "You have beaten it %d times." % cleared(lv) if cleared(lv) > 0 else "You have not beaten it."]); return true
-		if Game.combat_level() < lv - 7: Game.hud.choose("This is for about combat level %d, and you are level %d. Go in anyway?" % [lv, Game.combat_level()], ["Not yet.", "Go in."], func(i: int) -> void: if i == 1: enter(lv))
+		if opt == "Look-at": Game.say("%s, for about renown %d. You are level %d. %s" % [d.name, lv, Game.combat_level(), "You have beaten it %d times." % cleared(lv) if cleared(lv) > 0 else "You have not beaten it."]); return true
+		if Game.combat_level() < lv - 7: Game.hud.choose("This is for about renown %d, and you are level %d. Go in anyway?" % [lv, Game.combat_level()], ["Not yet.", "Go in."], func(i: int) -> void: if i == 1: enter(lv))
 		else: enter(lv)
 	elif o.id.begins_with("dl_gate_"): Game.say("It is shut, and it has no keyhole. It wants something done in this room.")
 	elif o.id == "dl_out": leave()
@@ -316,7 +316,7 @@ func buy(i: int) -> bool:
 func window() -> void:
 	Game.hud.close_windows()
 	var win: Panel = Game.hud.windows.open("unders", "The Unders", Vector2(560, 480), "parchment")
-	Ui.label(win, "Beaten: %d of 18    Marks: %s    Your combat level: %d" % [total(), Ui.commas(flag("dl_marks")), Game.combat_level()], Vector2(0, 42), Color("#000080"), 18, 560, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Beaten: %d of 18    Marks: %s    Your renown: %d" % [total(), Ui.commas(flag("dl_marks")), Game.combat_level()], Vector2(0, 42), Color("#000080"), 18, 560, HORIZONTAL_ALIGNMENT_CENTER)
 	for q: Array in [["Level", 20], ["Dungeon", 74], ["Beaten", 266], ["The way in", 330]]: Ui.label(win, q[0], Vector2(q[1], 66), Color("#7f0000"), 17)
 	var v := Ui.scroll(win, Rect2(14, 88, 532, 380))
 	v.add_theme_constant_override("separation", 0)

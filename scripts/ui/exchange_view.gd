@@ -41,6 +41,9 @@ class Cells extends Control:
 		var i := int(p.y / CELL.y) * COLS + int(p.x / CELL.x)
 		return i if i < view.found.size() else -1
 
+	## A long name is written a little smaller.
+	static func size_for(t: String) -> int: return 17 if Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x <= CELL.x - 50 else 15
+
 	func spot(i: int) -> Rect2: return Rect2(Vector2(i % COLS, i / COLS) * CELL, CELL - Vector2(3, 3))
 
 	func _draw() -> void:
@@ -51,7 +54,7 @@ class Cells extends Control:
 			draw_style_box(Ui.button_box(Color("#75654f") if i == over else Color("#4d4335")), r)
 			draw_texture_rect(DB.icon(id), Rect2(r.position + Vector2(3, 3), Vector2(34, 34)), false)
 			var x := r.position.x + 42.0
-			draw_string(Ui.font, Vector2(x, r.position.y + 16), DB.item_name(id), HORIZONTAL_ALIGNMENT_LEFT, CELL.x - 48, 17, Color.WHITE if i == over else Ui.ORANGE)
+			draw_string(Ui.font, Vector2(x, r.position.y + 16), DB.item_name(id), HORIZONTAL_ALIGNMENT_LEFT, CELL.x - 48, size_for(DB.item_name(id)), Color.WHITE if i == over else Ui.ORANGE)
 			draw_string(Ui.font, Vector2(x, r.position.y + 33), "%s coins" % Ui.commas(view.price_of(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Ui.YELLOW)
 			var have := Game.owned(id)
 			if have > 0: draw_string(Ui.font, Vector2(x, r.position.y + 33), "have %s" % Ui.qty_text(have), HORIZONTAL_ALIGNMENT_RIGHT, CELL.x - 54, 16, Color("#c8bca0"))
@@ -207,7 +210,7 @@ func fill(keep := false) -> void:
 	var n := found.size()
 	if n == 0: _foot.text = ("You have nothing to sell." if not buying and query == "" and kind == "All" else "Nothing here matches that.%s" % (" Try All." if kind != "All" else ""))
 	elif r.meant != "": _foot.text = "Nothing is called that. Showing \"%s\" instead: %d found." % [r.meant, n]
-	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", "Click one to buy it." if buying else "From your bag and your bank. Sales are taxed at 2%."]
+	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", "Click one to buy it." if buying else "From your satchel and your bank. Sales are taxed at 2%."]
 
 func show_list() -> void:
 	offer = {}

@@ -20,7 +20,7 @@ func tables() -> Dictionary: return {
 		"tl_hearth": {"name": "Cold hearth", "model": "tl_hearth", "opt": ["Light", "Look-at"], "ex": "It ought to be lit. Everybody is standing round it, waiting.", "h": 1.2}},
 	"QUESTS": {
 		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Bettany Tull in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
-			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Bettany.", 2: "My form has five signatures on it. There were only four to get. Bettany wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the rune bench, and then tell her."},
+			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Bettany.", 2: "My form has five signatures on it. There were only four to get. Bettany wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
 			"rewards": {"xp": {"construction": 400, "agility": 400, "crafting": 400}, "items": [["tr_guild_hat", 1], ["tr_acorn", 2]], "text": ["Membership of the guild, and 20 chits"]}},
 		"tench": {"giver": "dl_orla", "name": "Down and Out", "points": 2, "region": "The Unders", "level": "Medium", "length": "Medium", "start": "Talk to Orla Tench, by the silk stall in Hearthmoor.", "needs": {"combat": 15}, "bring": ["trout"], "icon": "dl_lamp",
 			"stages": {1: "Orla's brother Perkin went into the Unders three weeks ago with a sandwich and a ball of string. He always leaves notes. I should look near the ropes in the Wax Cellar, the Snib Drains and the Honey Vaults.", 2: "Perkin has gone to settle an argument between three people, east of the bees. That will be the Brothers' Barrow, in the ogre hills. I should find him there.", 3: "He is stuck behind the brothers, and they will not stop until somebody makes them. I should beat all three, and then tell Perkin that it is over.", 4: "Perkin is on his way home. I should go and tell Orla."},
@@ -84,7 +84,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"tr_bench":
 			if not Quest.at("ropes", 2) or flag("tl_clues") & 4 != 0: return false
 			_clue(4)
-			Game.say("There are three candle stubs on the rune bench, and one slipper under it. It has a T sewn into the heel.", Color("#7f0000"))
+			Game.say("There are three candle stubs on the charm bench, and one slipper under it. It has a T sewn into the heel.", Color("#7f0000"))
 		"fountain":
 			if opt != "Fill" or not Quest.at("stairs", 3) or not Game.has("tl_plumb"): return false
 			_listen()
@@ -195,7 +195,7 @@ func _bettany(t: Talk) -> bool:
 				return false
 			await t.npc("One, two, three, four... five.")
 			await t.npc("There are five signatures on this. There are only four people. That's... I can't stamp that. Somebody has been signing guild forms, and I'd like to know who.")
-			await t.npc("Ask Hob. Ask the Serjeant. Have a look round the rune bench. Then come and tell me, and I'll have it out with them.")
+			await t.npc("Ask Hob. Ask the Serjeant. Have a look round the charm bench. Then come and tell me, and I'll have it out with them.")
 			Quest.to("ropes", 2)
 			return true
 		2:
@@ -203,7 +203,7 @@ func _bettany(t: Talk) -> bool:
 			match await t.ask(["Hob.", "The Serjeant.", "You did. In your sleep.", "A mouse."]):
 				2:
 					if flag("tl_clues") != 7: await t.npc("That's a serious thing to say to a clerk. Have you asked everybody? Have you looked at the bench?"); return true
-					await t.me("It's in guild pencil. The Serjeant saw you, at midnight, with your eyes shut. And there's one slipper under the rune bench.")
+					await t.me("It's in guild pencil. The Serjeant saw you, at midnight, with your eyes shut. And there's one slipper under the charm bench.")
 					await t.npc("...I wondered where that had got to.")
 					await t.npc("I've been doing paperwork in my sleep. I've been doing it BETTER. Look at that loop on the T.")
 					await t.npc("Well. It's a genuine signature of the guild clerk. Two of them. You're in twice. Welcome to the guild.")

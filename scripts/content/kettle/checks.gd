@@ -277,7 +277,7 @@ static func _works(k: Pack, t: Node) -> void:
 		_make(t, i)
 	var before := Game.cur("strength")
 	k.item_act("stout", t.slot("stout"), "Sup")
-	t.check(Game.cur("strength") - before == 9 and Game.cur("attack") == 73, "stout: %d Strength, %d Attack" % [Game.cur("strength") - before, Game.cur("attack") - 75])
+	t.check(Game.cur("strength") - before == 9 and Game.cur("attack") == 73, "stout: %d Brawn, %d Swordplay" % [Game.cur("strength") - before, Game.cur("attack") - 75])
 	Game.auto_retaliate = false
 	for q: Array in [["rock_limestone", "Mine", "limestone"], ["rock_verdite", "Mine", "verdite_ore"], ["kettle_pine", "Chop down", "maple_logs"], ["fish_poach", "Dip-net", "poached_perch"]]:
 		Game.inv.fill(null)
@@ -311,7 +311,7 @@ static func _works(k: Pack, t: Node) -> void:
 		_use(t, _obj("casting"), "x")
 		k.pour_metal(metal[0])
 		var secs := _pour(k.panel, true)
-		t.check(Game.count(metal[0] + "_platebody") == 2 and not Game.has("coal"), "pour two %s platebodies in %d seconds" % [metal[0], int(secs)])
+		t.check(Game.count(metal[0] + "_platebody") == 2 and not Game.has("coal"), "pour two %s breastplates in %d seconds" % [metal[0], int(secs)])
 	Game.inv.fill(null)
 	Game.give("steel_bar", 10); Game.give("coal", 5)
 	k.pour_metal("steel")

@@ -55,4 +55,4 @@ func test(t: Node) -> void:
 	Game.hud.close_windows()
 	for lv: int in [1, 50, 99]:
 		t.fresh(lv)
-		t.check(Beasts.slayer_xp(100) >= 300.0 and Beasts.slayer_xp(100) < 1000.0, "slayer pays %d for a hundred Hitpoints at level %d" % [Beasts.slayer_xp(100), lv])
+		t.check(Beasts.slayer_xp(100) >= 300.0 and Beasts.slayer_xp(100) < 1000.0, "slayer pays %d for a hundred Health at level %d" % [Beasts.slayer_xp(100), lv])

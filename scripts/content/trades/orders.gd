@@ -72,7 +72,7 @@ static func open() -> void:
 static func offer(skill: String) -> void:
 	var o := fresh(skill)
 	if o.is_empty(): Game.say("There is nothing on the board for that today."); return
-	Game.hud.choose("%s." % words(o), ["I'll do it. (%s %s XP, %d chits)" % [Ui.commas(o.xp), String(o.skill).capitalize(), reward(o)], "Another one.", "Not now."], func(i: int) -> void:
+	Game.hud.choose("%s." % words(o), ["I'll do it. (%s %s XP, %d chits)" % [Ui.commas(o.xp), DB.skill_name(o.skill), reward(o)], "Another one.", "Not now."], func(i: int) -> void:
 		if i == 0: take(o)
 		elif i == 1: Game.flags["tr_last"] = o.what; offer(skill))
 

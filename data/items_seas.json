@@ -115,7 +115,7 @@
   "col2": "#6b4a2b"
  },
  "cooling_potion_3": {
-  "name": "Cooling draught(3)",
+  "name": "Cooling draught",
   "examine": "3 doses.",
   "value": 280,
   "model": "potion3",
@@ -125,7 +125,7 @@
   "col2": "#6b4a2b"
  },
  "cooling_potion_2": {
-  "name": "Cooling draught(2)",
+  "name": "Cooling draught, 2 sips",
   "examine": "2 doses.",
   "value": 186,
   "model": "potion2",
@@ -135,7 +135,7 @@
   "col2": "#6b4a2b"
  },
  "cooling_potion_1": {
-  "name": "Cooling draught(1)",
+  "name": "Cooling draught, 1 sip",
   "examine": "1 dose.",
   "value": 93,
   "model": "potion1",

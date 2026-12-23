@@ -12,7 +12,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.fresh(99)
 	# Getting there
 	Game.quests.king = 100
-	t.check(Travel.can_go(DB.TRAVEL.ship.stops.laurels) != "", "the ship wants 15 quest points")
+	t.check(Travel.can_go(DB.TRAVEL.ship.stops.laurels) != "", "the ship wants 15 favours")
 	for q: String in ["cake", "ledger", "bell", "kettle", "water", "straw"]: Game.quests[q] = 100
 	Game.give("coins", 1000)
 	t.check(Travel.go("ship", "laurels") and w.map.zone_at(p.tile).is_empty() and Rect2i(Map.AT, Vector2i(Map.W, Map.H)).has_point(p.tile) and Game.count("coins") == 600, "the ship goes there")
@@ -46,7 +46,7 @@ static func run(t: Node, k: Pack) -> void:
 	var alt: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "rune_altar" and o.data.rune == "dusk")[0]
 	t.near(alt)
 	Actions.perform(alt, "Craft-rune")
-	t.check(Game.count("dusk_rune") == 40, "dusk runes, %d" % Game.count("dusk_rune"))
+	t.check(Game.count("dusk_rune") == 40, "dusk motes, %d" % Game.count("dusk_rune"))
 	for r: Array in [["death_rune", 9], ["earth_rune", 50], ["water_rune", 50], ["air_rune", 50]]: Game.give(r[0], r[1])
 	t.check(Actions.can_cast("eventide", true) and Actions.can_cast("nightfall", true) and Combat.max_hit("magic", "nightfall") >= 30, "eventide and nightfall")
 	# The course

@@ -5,7 +5,7 @@ const FAMILIES := {
 	"burn": {"names": ["Nettle", "Nettlebed", "Stinging Acre"], "max": [12, 17, 23], "col": "#b8c83a", "icon": "hd_nettle", "runes": {"fire_rune": 3}, "text": "Goes on stinging, for nearly half as much again."},
 	"chill": {"names": ["Hoarfrost", "Hard Frost", "Long Winter"], "max": [12, 18, 25], "col": "#a8e0f4", "icon": "hd_frost", "runes": {"water_rune": 3}, "text": "Makes its next blow slower."},
 	"spread": {"names": ["Thistledown", "Bramble", "Hedgerow"], "max": [11, 17, 24], "col": "#d8b8e8", "icon": "hd_down", "runes": {"air_rune": 3}, "text": "Catches up to five of the same kind standing next to it."},
-	"drain": {"names": ["Dodder", "Mistletoe", "Old Ivy"], "max": [11, 17, 23], "col": "#5aa86a", "icon": "hd_ivy", "runes": {"earth_rune": 3}, "text": "A quarter of the damage comes back to you as Hitpoints."}}
+	"drain": {"names": ["Dodder", "Mistletoe", "Old Ivy"], "max": [11, 17, 23], "col": "#5aa86a", "icon": "hd_ivy", "runes": {"earth_rune": 3}, "text": "A quarter of the damage comes back to you as Health."}}
 ## What grows where, what it takes to gather, and what is said about it: item, place on the map, what is needed, and the words.
 const PLANTS := {
 	"hd_nettle_bed": {"item": "hd_nettle", "place": "Millbrook Farm", "name": "Nettle bed", "model": "patch_weeds", "opt": "Pick", "ex": "They have been here longer than the farm has."},

@@ -747,6 +747,7 @@ func later(ticks: int, fn: Callable) -> void: timers.append([Game.ticks + ticks,
 
 func tick() -> void:
 	Game.ticks += 1
+	Beat.tick()
 	Game.clock += DB.TICK
 	var due: Array = []
 	for t: Array in timers: if t[0] <= Game.ticks: due.append(t)
@@ -796,7 +797,7 @@ func _player_upkeep() -> void:
 		Game.prayer_points = maxf(0.0, Game.prayer_points - d / 100.0 / (1.0 + Game.bonus("prayer") / 30.0) * Knacks.less("prayer") * Charms.calm())
 		if Game.prayer_points <= 0.0:
 			Game.active_prayers.clear()
-			Game.say("Your prayers falter. An altar will set you right.")
+			Game.say("Your candle is out. An altar will set you right.")
 			Sfx.play("prayer_off")
 			Game.prayers_changed.emit()
 		Game.stats_changed.emit()

@@ -4,7 +4,7 @@ extends RefCounted
 
 static func need(skill: String, level: int, what: String) -> bool:
 	if Game.lvl(skill) >= level: return true
-	Game.say("You need %s level of %d to %s." % [Ui.an(skill.capitalize()), level, what])
+	Game.say("You need %s level of %d to %s." % [Ui.an(DB.skill_name(skill)), level, what])
 	return false
 
 static func perform(e: Entity, opt: String) -> void:
@@ -29,7 +29,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Mine": mine(o)
 		"Prospect":
 			var r: Dictionary = DB.ROCKS[o.id.substr(5)]
-			Game.say("This rock contains %s. You need level %d Mining." % [DB.item_name(r.ore).to_lower() if r.ore != "" else "gems", r.level])
+			Game.say("This rock contains %s. You need level %d Delving." % [DB.item_name(r.ore).to_lower() if r.ore != "" else "gems", r.level])
 		"Net", "Bait", "Lure", "Cage", "Harpoon": fish(o, opt)
 		"Bank":
 			Game.hud.open_bank()
@@ -46,7 +46,7 @@ static func perform(e: Entity, opt: String) -> void:
 			if Game.prayer_points >= Game.lvl("prayer"): Game.say("You are as prayerful as you get.")
 			else:
 				Game.prayer_points = Game.lvl("prayer")
-				Game.say("The quiet does you good. Prayer restored.")
+				Game.say("The quiet does you good. Your candle burns tall again.")
 				Sfx.play("prayer")
 				Game.stats_changed.emit()
 		"Fill":
@@ -90,7 +90,7 @@ static func chop(o: WorldObject) -> void:
 	if not need("woodcutting", tr.level, "chop down this tree"): return
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe for that."); return
-	if not Game.room_for(tr.log): Game.say("Your bag won't take another log."); return
+	if not Game.room_for(tr.log): Game.say("Your satchel won't take another log."); return
 	Game.say("You set to work on the tree.")
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[axe] + "_axe", "")
@@ -100,7 +100,7 @@ static func chop(o: WorldObject) -> void:
 		Sfx.play("chop", 0.8)
 		if randf() < clampf((Game.cur("woodcutting") + Crowd.company("chop") + axe * 8 + 25) / (70.0 * float(tr.hard)), 0.03, 0.95):
 			Game.gather(tr.log)
-			Game.say("You stack some %s in your bag." % DB.item_name(tr.log).to_lower())
+			Game.say("You stack some %s in your satchel." % DB.item_name(tr.log).to_lower())
 			Game.add_xp("woodcutting", tr.xp)
 			Game.event("chop")
 			Game.note("chop", tr.log)
@@ -108,7 +108,7 @@ static func chop(o: WorldObject) -> void:
 				o.deplete(int(tr.respawn))
 				return _end_gather()
 			if not Game.room_for(tr.log):
-				Game.say("Your bag won't take another log.")
+				Game.say("Your satchel won't take another log.")
 				return _end_gather()
 		return true)
 
@@ -122,7 +122,7 @@ static func mine(o: WorldObject) -> void:
 	var pick_t := Game.best_tool("pickaxe", "mining")
 	if pick_t < 0: Game.say("You need a pickaxe for that."); return
 	# Gem rocks do not say beforehand what will come out.
-	if not Game.room_for(r.ore if r.ore != "" else "uncut_ruby"): Game.say("Your bag won't take another lump."); return
+	if not Game.room_for(r.ore if r.ore != "" else "uncut_ruby"): Game.say("Your satchel won't take another lump."); return
 	Game.say("You start on the rock.")
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[pick_t] + "_pickaxe", "")
@@ -145,7 +145,7 @@ static func mine(o: WorldObject) -> void:
 				o.deplete(int(r.respawn))
 				return _end_gather()
 			if not Game.room_for(ore):
-				Game.say("Your bag won't take another lump.")
+				Game.say("Your satchel won't take another lump.")
 				return _end_gather()
 		return true)
 
@@ -467,16 +467,16 @@ static func treasure(o: WorldObject) -> void:
 static func runecraft(o: WorldObject) -> void:
 	var r: String = o.data.rune
 	var a: Array = DB.ALTARS[r]
-	if not need("runecraft", a[0], "craft %s runes" % r): return
+	if not need("runecraft", a[0], "craft %s motes" % r): return
 	var n := Game.count("rune_essence")
-	if n == 0: Game.say("You need rune essence. It can be mined at the Ironback Mine."); return
+	if n == 0: Game.say("You need raw motestone. It can be mined at the Ironback Mine."); return
 	var mult := 1 + Game.lvl("runecraft") / int(a[2])
 	Game.remove_item("rune_essence", n)
 	var made := int(n * mult * Knacks.more("runecraft"))
 	Game.give(r + "_rune", made)
 	Game.add_xp("runecraft", n * float(a[1]))
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d %s runes settle in your hands, still warm." % [made, r])
+	Game.say("%d %s motes settle in your hands, still warm." % [made, r])
 	Game.event("essence")
 	Game.note("rune", r + "_rune", made)
 	Sfx.play("magic")
@@ -867,7 +867,7 @@ static func toggle_prayer(id: String) -> void:
 	else:
 		if not need("prayer", d.level, "use %s" % d.name): return
 		if d.has("quest") and not Quest.done(d.quest): Game.say("You need to finish %s before you can use this prayer." % DB.QUESTS[d.quest].name); return
-		if Game.prayer_points <= 0.0: Game.say("Your prayers falter. An altar will set you right."); return
+		if Game.prayer_points <= 0.0: Game.say("Your candle is out. An altar will set you right."); return
 		for o: String in Game.active_prayers.keys():
 			for g: String in DB.prayer(o).group: if g in d.group: Game.active_prayers.erase(o); break
 		Game.active_prayers[id] = true

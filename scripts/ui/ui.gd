@@ -208,3 +208,16 @@ static func clear(n: Node) -> void:
 	for c in n.get_children():
 		n.remove_child(c)
 		c.queue_free()
+
+# ---------------------------------------------------------------- what a deed is called
+## The scripts know each deed by one name. This is what it says on the card.
+const DEEDS := {"Talk-to": "Talk", "Walk here": "Walk", "Sail here": "Sail", "Examine": "Look closely", "Attack": "Fight", "Chop down": "Fell", "Chop": "Fell", "Mine": "Dig", "Prospect": "Look over", "Pickpocket": "Pick a pocket",
+	"Wield": "Take in hand", "Wear": "Put on", "Take": "Pick up", "Look-up": "In the monster book", "Look-at": "Look at", "Autocast": "Always cast", "Trade": "See what's for sale", "Bank": "Open the bank", "Offer": "Sell", "Value": "Ask the price",
+	"Bury": "Lay to rest", "Pray-at": "Rest at", "Climb-up": "Climb up", "Climb-down": "Climb down", "Pick-lock": "Pick the lock", "Drink": "Have a sip", "Empty": "Empty out", "Net": "Fish with a net", "Bait": "Fish with bait", "Lure": "Fish with a fly", "Cage": "Fish with a pot", "Harpoon": "Fish with a harpoon"}
+static func deed(v: String) -> String:
+	if DEEDS.has(v): return DEEDS[v]
+	if v.begins_with("Withdraw-"): return "Take " + v.substr(9).to_lower()
+	if v.begins_with("Deposit-"): return "Put away " + v.substr(8).to_lower()
+	if v.begins_with("Use ") and v.ends_with("->"): return "Use the %s on it" % v.substr(4, v.length() - 7).to_lower()
+	if v.ends_with("->"): return v.trim_suffix("->") + "at it"
+	return v.replace("-", " ") if v.length() < 24 and not " " in v else v

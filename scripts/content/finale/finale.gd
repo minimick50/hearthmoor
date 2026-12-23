@@ -73,7 +73,7 @@ func rescued() -> bool:
 	Rent.death()
 	return true
 
-## Open Account: a tenth of the damage that you deal comes back as Prayer.
+## Open Account: a tenth of the damage that you deal comes back as candlelight.
 static var _foe: Npc
 static var _foe_hp := 0
 func _account() -> void:
@@ -229,9 +229,9 @@ func _apple(o: WorldObject, opt: String) -> void:
 
 ## The bond altar, which asks you to sign.
 func _sign(o: WorldObject) -> void:
-	if not Actions.need("runecraft", 88, "craft bond runes"): return
+	if not Actions.need("runecraft", 88, "craft bond motes"): return
 	var n := Game.count("rune_essence")
-	if n == 0: Game.say("You need rune essence. It can be mined at the Ironback Mine."); return
+	if n == 0: Game.say("You need raw motestone. It can be mined at the Ironback Mine."); return
 	if flag("bond_signed") == 0:
 		Game.flags["bond_signed"] = 1
 		Game.say("The altar holds out a contract. You read all of it, twice, and cross out the last line. The altar respects that.")
@@ -239,7 +239,7 @@ func _sign(o: WorldObject) -> void:
 	Game.give("bond_rune", n)
 	Game.add_xp("runecraft", n * 18.0)
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d bond runes settle in your hands. They are a little heavier than they should be." % n)
+	Game.say("%d bond motes settle in your hands. They are a little heavier than they should be." % n)
 	Game.event("essence")
 	Game.note("rune", "bond_rune", n)
 	Sfx.play("magic")

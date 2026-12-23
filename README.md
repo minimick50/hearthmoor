@@ -36,7 +36,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Which way is what | The strip along the top. Click it to face north |
 | Steer your boat | Left-click the water or the sea chart |
 | Trim the sails in a gust | Space, or the button in the sailing panel |
-| Special attack, if your weapon has one | X |
+| Flourish, if your weapon has one | X |
 | The map | M. Drag it to move, use the wheel to zoom. N puts a little one under your name |
 | Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
 | What an item does | Rest the mouse on it |
@@ -58,8 +58,8 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
 5. Ask Baker Marla about her cake. That is the first quest.
 6. Find Pip by the fountain, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
-7. With 2 quest points, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
-8. South of Tallowgate is the Sallowfen. It wants level 20 Construction and Woodcutting to get in, and there is something under the water.
+7. With 2 favours, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
+8. South of Tallowgate is the Sallowfen. It wants level 20 Building and Woodcraft to get in, and there is something under the water.
 
 After that the world opens up in several directions, and you can take them in any order your levels allow:
 
@@ -73,26 +73,26 @@ After that the world opens up in several directions, and you can take them in an
 | The Glassmoor and the Inverted Tower | South of the Kettle Hills, or a causeway from the Sallowfen | Level 60 |
 | The Roof, snowy mountains | On foot from the south of the jungle, or by ship | Level 40 |
 | The Forfeit, where the story ends | South-east of the Kettle Hills, or Crispin's coach from Tallowgate | Level 80 |
-| The Southern Deep | Your own boat, and a deck gun | Level 55 Sailing |
+| The Southern Deep | Your own boat, and a deck gun | Level 55 Seafaring |
 | The Laurels, where heroes retire | Crabtree's mate, on Saltwhistle Docks, your own boat, or the Viaduct once you have built it | Level 75 and up |
 
 The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.
 
 ### The Unders
 
-Eighteen dungeons, one for every five combat levels from 15 to 100. Each has its own monsters, a puzzle that opens the last door, a boss with a trick, and something to keep. Orla Tench, by the silk stall in Hearthmoor, has the list, knows which one suits you next and gives advice about it. The level is on every door. Once you have beaten a boss, its puzzle stays solved.
+Eighteen dungeons, one for every five renown from 15 to 100. Each has its own monsters, a puzzle that opens the last door, a boss with a trick, and something to keep. Orla Tench, by the silk stall in Hearthmoor, has the list, knows which one suits you next and gives advice about it. The level is on every door. Once you have beaten a boss, its puzzle stays solved.
 
 Four quests go with them. Orla has lost her brother down there, and when he is back he has something to say about the stairs. After the last dungeon, talk to him again.
 
 ### Old Jack's Yard
 
-Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcutting, Fletching, Firemaking and Construction. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
+Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcraft, Whittling, Kindling and Building. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
 
 The journal lists 30 starter tasks that lead you through most of the skills.
 
 ### Number Thirteen
 
-In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Pym, the lodger, stands outside it. You go in with three adventurers, for combat levels of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
+In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Pym, the lodger, stands outside it. You go in with three adventurers, for renown of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
 
 ### The Big Ones
 
@@ -103,11 +103,11 @@ Every half an hour or so something enormous turns up somewhere: a goose, a crab,
 - **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
-- **Things to do in the Cellar.** The Rungs train Agility and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The rune bench turns jewellery into charms (Runecraft).
+- **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The charm bench turns jewellery into charms (Motecraft).
 - **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
-- **The monster book.** In the journal's log, on the Slayer page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Slayer experience, presents, and a little more damage against that creature. Kills from older saves count.
-- **The Viaduct.** From level 60 in Mining, Firemaking and Construction (and 50 in Agility, Runecraft and Prayer), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
-- **Hedge magic.** From level 45 Magic, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Hitpoints. The magic tab has a page for them, and one each for fighting, travelling and everything else.
+- **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
+- **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
+- **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The magic tab has a page for them, and one each for fighting, travelling and everything else.
 - **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate fire, drakes and golems hate water, skeletons hate earth, and crabs hate air. The right spell hits more often, and harder.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
 - **Mastery.** Past 99, a skill goes on to 120, with more points on the way.
@@ -120,7 +120,7 @@ Every half an hour or so something enormous turns up somewhere: a goose, a crab,
 
 Hearthmoor is a single-player game. The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
 
-## Construction, Hunter and Sailing
+## Building, Trapping and Seafaring
 
 **Construction**
 1. Take logs and some coins to the Timber Yard, north of the chapel. Click the sawmill to make planks.
@@ -143,7 +143,7 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 
 - **Sand crabs** live on Pincer Beach, south of Willow Pond. **Rock crabs** live on the shore east of the mine and on Gull Rock.
 - They look like rocks until you stand next to them. Stand in the middle of four and they all attack.
-- They hit softly and have plenty of Hitpoints, so they are good for training. After ten minutes they get used to you. Walk well away and come back to stir them up again.
+- They hit softly and have plenty of Health, so they are good for training. After ten minutes they get used to you. Walk well away and come back to stir them up again.
 
 ## Where things are
 

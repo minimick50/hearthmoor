@@ -64,7 +64,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"founder_stone": Game.say("...CAPPED IN THE YEAR 9, BY ORDER, AS IT KEPT PUTTING PEOPLE OFF. The rest is moss.")
 		"tor_view": Game.say("You can see the whole town steaming, the sea on two sides, and Tallowgate's candle a long way off. It looks like a match.")
 		"geyser_step": _hop(o)
-		"geyser_board": Game.say("THE GEYSER STEPS. Eight jumps, level 52 Agility. Go when it is quiet. Laps done: %d." % int(Game.record.get("lap", {}).get("geyser", 0)))
+		"geyser_board": Game.say("THE GEYSER STEPS. Eight jumps, level 52 Footwork. Go when it is quiet. Laps done: %d." % int(Game.record.get("lap", {}).get("geyser", 0)))
 		"fish_poach": Actions.fish(o, opt)
 		"pipe_board": _pipes()
 		"coffee": _coffee()
@@ -220,7 +220,7 @@ func _salts(o: WorldObject) -> void:
 	Game.remove_item("bath_salts")
 	bathe(o)
 	for s: String in ["attack", "strength", "defence"]: Game.boost(s, 4 + int(Game.lvl(s) * 0.12))
-	Game.say("The water goes green and fizzes. So do you. Attack, Strength and Defence are all well up.")
+	Game.say("The water goes green and fizzes. So do you. Swordplay, Brawn and Guard are all well up.")
 
 # ---------------------------------------------------------------- the pouring floor
 ## metal, level, whether it needs the fire to have been dealt with
@@ -245,7 +245,7 @@ func pour() -> void:
 	if not Quest.done("pressure"): Game.say("\"Baths first,\" says somebody. \"Umber's not speaking to any of us.\""); return
 	if is_instance_valid(panel): return
 	var names: Array = METALS.map(func(m: Array) -> String: return "%s: %d bars and %d coal (level %d%s)" % [String(m[0]).capitalize(), BARS, COAL, m[1], ", after A Watched Kettle" if m[2] and not Quest.done("kettle") else ""])
-	Game.hud.choose("Two platebodies to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:
+	Game.hud.choose("Two breastplates to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:
 		if i >= METALS.size(): return
 		pour_metal(METALS[i][0]))
 
@@ -281,7 +281,7 @@ func poured(metal: String, how: String) -> void:
 	Game.note("smith", "casting")
 	if how == "perfect": Game.note("smith", "casting_perfect"); Game.note("smith", "casting_perfect_" + metal)
 	Sfx.play("smith")
-	Game.say("Two %s platebodies, with no waste at all. Gerda nods. It is a small nod, and it is yours." % metal if how == "perfect" else "Two %s platebodies come out of the mould, only slightly lumpy." % metal)
+	Game.say("Two %s breastplates, with no waste at all. Gerda nods. It is a small nod, and it is yours." % metal if how == "perfect" else "Two %s breastplates come out of the mould, only slightly lumpy." % metal)
 	if back > 0: Game.say("%s left over." % ("One bar is" if back == 1 else "Two bars are"))
 
 # ---------------------------------------------------------------- the geyser steps
@@ -329,7 +329,7 @@ func _lift(o: WorldObject) -> void:
 		Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "The wheel turns, the platform thinks about it, and up you go." if o.data.end == "low" else "Down is faster. Down has always been faster.")
 		Game.note("travel", "tor_lift")
 		return
-	Game.hud.choose("The lift has been broken since spring. It wants 6 boiler plates, 4 sprockets and 2 ropes.", ["Mend it. (Level 50 Construction)", "Leave it."], func(i: int) -> void: if i == 0: mend_lift())
+	Game.hud.choose("The lift has been broken since spring. It wants 6 boiler plates, 4 sprockets and 2 ropes.", ["Mend it. (Level 50 Building)", "Leave it."], func(i: int) -> void: if i == 0: mend_lift())
 
 func mend_lift() -> void:
 	if not Actions.need("construction", 50, "mend the lift"): return
@@ -352,7 +352,7 @@ func _dress() -> void:
 # ---------------------------------------------------------------- Model Nine
 func _letters() -> void:
 	if Quest.at("suitor", 1):
-		if not Game.can_hold("love_letters"): Game.say("There is a great deal of paper in here. You will need a space in your bag."); return
+		if not Game.can_hold("love_letters"): Game.say("There is a great deal of paper in here. You will need a space in your satchel."); return
 		Game.give("love_letters")
 		Quest.to("suitor", 2)
 		Game.say("You open the hatch and are hit by four hundred letters. They all begin DEAR GERDA. None of them says who from.", Color("#7f0000"))

@@ -13,7 +13,7 @@ static func run(k: Pack, t: Node) -> void:
 	t.check(inside.is_empty() or inside.back() != city.call(52, 47), "there is no other way into the city")
 	Game.quests["cake"] = 100
 	await t.talk("guide", {"past the beach": 1, "Start quest": 1})
-	t.check(not Quest.started("low_road"), "the Low Road needs 2 quest points")
+	t.check(not Quest.started("low_road"), "the Low Road needs 2 favours")
 	Game.quests["ledger"] = 100
 	await t.talk("guide", {"past the beach": 1, "Start quest": 1})
 	t.check(Quest.at("low_road", 1), "Tobin starts the Low Road")

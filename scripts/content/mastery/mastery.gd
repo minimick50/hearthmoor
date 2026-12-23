@@ -25,9 +25,9 @@ func npc_act(n: Npc, opt: String) -> bool:
 	return true
 
 func _sell() -> void:
-	var l: Array = DB.SKILLS.filter(func(s: String) -> bool: return Game.lvl(s) >= 99 and not Game.owns("cape_" + s)).map(func(s: String) -> String: return "cape_" + s)
-	if Game.total_level() >= 99 * DB.SKILLS.size() and not Game.owns("cape_max"): l.push_front("cape_max")
-	if l.is_empty(): Game.say("She has nothing for you today. A cape is for somebody who has reached level 99."); return
+	var l: Array = DB.SKILLS.filter(func(s: String) -> bool: return Game.lvl(s) >= DB.TOP and not Game.owns("cape_" + s)).map(func(s: String) -> String: return "cape_" + s)
+	if Game.total_level() >= DB.TOP * DB.SKILLS.size() and not Game.owns("cape_max"): l.push_front("cape_max")
+	if l.is_empty(): Game.say("She has nothing for you today. A cape is for somebody who has reached level 100."); return
 	Game.hud.pick("Which one?", l.map(func(c: String) -> String: return "%s - %s coins" % [DB.item_name(c), Ui.commas(int(DB.items[c].value))]), func(i: int) -> void: buy(l[i]))
 
 func buy(c: String) -> bool:
@@ -40,12 +40,12 @@ func buy(c: String) -> bool:
 
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	if who != "selvedge": return false
-	var done: Array = DB.SKILLS.filter(func(s: String) -> bool: return Game.lvl(s) >= 99)
+	var done: Array = DB.SKILLS.filter(func(s: String) -> bool: return Game.lvl(s) >= DB.TOP)
 	if done.is_empty():
 		await t.npc("Stand still. Hm. No. Not yet.")
 		await t.me("Not yet what?")
 		await t.npc("I make capes for people who have finished something. Properly finished. Ninety-nine levels of it. You're all beginnings.")
-	else: await t.npc("There you are. %s. I cut the cloth last spring. I could see that it was going to happen." % String(done[0]).capitalize())
+	else: await t.npc("There you are. %s. I cut the cloth last spring. I could see that it was going to happen." % DB.skill_name(done[0]))
 	while true:
 		match await t.ask(["Show me the capes.", "What is a knack?", "What comes after ninety-nine?", "Goodbye."]):
 			0: t.leave(); _sell(); return true
@@ -59,7 +59,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 	return true
 
 func shots(t: Node) -> void:
-	for s: String in DB.SKILLS: Game.xp[s] = float(DB.xp_for([99, 85, 62][DB.SKILLS.find(s) % 3]))
+	for s: String in DB.SKILLS: Game.xp[s] = float(DB.xp_for([DB.TOP, 85, 62][DB.SKILLS.find(s) % 3]))
 	Game.xp.fishing = 30000000.0
 	Game.knacks = {"attack": 2, "mining": 1, "fishing": 3}
 	Game.equip["cape"] = {"id": "cape_fishing", "qty": 1}
@@ -80,7 +80,7 @@ func test(t: Node) -> void:
 	t.check(Knacks.points() == 1 and Knacks.buy("mining") and Knacks.points() == 0 and Knacks.percent("mining") == 4, "level 20 pays for the first rank")
 	t.check(not Knacks.buy("mining"), "the second one costs two")
 	t.fresh(99)
-	t.check(Knacks.earned() == 5 * DB.SKILLS.size(), "five points for each skill at 99")
+	t.check(Knacks.earned() == 5 * DB.SKILLS.size(), "five points for each skill at the top")
 	for s: String in DB.SKILLS:
 		t.check(Knacks.ROWS.has(s) and DB.items.has("cape_" + s) , "%s has a knack and a cape" % s)
 		t.check(not "%s" in Knacks.text(s, 2), "%s reads well: %s" % [s, Knacks.text(s, 2)])
@@ -94,9 +94,9 @@ func test(t: Node) -> void:
 	t.check(Knacks.rank("fishing") == 1, "the Long Cape is worth one of each")
 	Game.equip.clear()
 	# Mastery
-	Game.xp.fishing = float(DB.xp_for(99))
-	Game.add_xp("fishing", float(DB.xp_table[105]) - float(DB.xp_for(99)))
-	t.check(Knacks.mastery("fishing") == 105 and Game.lvl("fishing") == 99 and Knacks.earned() == 5 * DB.SKILLS.size() + 1, "mastery 105, and another point")
+	Game.xp.fishing = float(DB.xp_for(DB.TOP))
+	Game.add_xp("fishing", float(DB.xp_table[105]) - float(DB.xp_for(DB.TOP)))
+	t.check(Knacks.mastery("fishing") == 105 and Game.lvl("fishing") == DB.TOP and Knacks.earned() == 5 * DB.SKILLS.size() + 1, "mastery 105, and another point")
 	Game.xp.fishing = 200000000.0
 	t.check(Knacks.mastery("fishing") == 120, "mastery stops at 120")
 	# More from the ground

@@ -716,7 +716,7 @@ func _perrin(t: Talk) -> void:
 func _ashpan(t: Talk) -> void:
 	if not Quest.done("peaks_smoke"): await t.npc("Oh! A visitor! Don't touch anything. If you touch it I'll have to clean it. ...Go on, then."); return
 	await t.npc("I do the ash. Somebody has to. You may use the herb bed by the wall. I've done the weeds. I've done them alphabetically.")
-	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Firemaking. Burn it, and your prayers come back while you work.")
+	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Kindling. Burn it, and your prayers come back while you work.")
 	else: await t.npc("The altar makes blessed ash. I've a use for it, but the Prior says that I'm not to tell anybody until things settle down upstairs.")
 
 func shots(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").shots(self, t)

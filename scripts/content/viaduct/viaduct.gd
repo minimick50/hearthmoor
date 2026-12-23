@@ -19,7 +19,7 @@ func tables() -> Dictionary:
 		"vd_face": {"name": "Quarry face", "model": "limestone_block", "opt": ["Cut", "Look-at"], "ex": "Good stone. It comes out square, if you ask it properly.", "h": 1.8},
 		"vd_kiln": {"name": "Lime kiln", "model": "kiln_lit", "opt": ["Burn", "Look-at"], "ex": "Stone goes in the top, mortar comes out of the bottom, and nobody asks what happens in the middle.", "h": 2.4},
 		"vd_trestle": {"name": "Carpenter's trestle", "model": "workbench", "opt": ["Shape", "Look-at"], "ex": "It has been sawn nearly through in four places.", "h": 1.2},
-		"vd_mark": {"name": "Mason's bench", "model": "tr_bench", "opt": ["Carve", "Look-at"], "ex": "For keystones. The rune goes underneath, where only the bridge can read it.", "h": 1.4},
+		"vd_mark": {"name": "Mason's bench", "model": "tr_bench", "opt": ["Carve", "Look-at"], "ex": "For keystones. The mote goes underneath, where only the bridge can read it.", "h": 1.4},
 		"vd_sign": {"name": "Works notice", "model": "notice_board", "opt": ["Read"], "ex": "OPENING IN THE SPRING, it says. The year has been changed thirty-one times.", "h": 1.8},
 		"vd_arch": {"name": "Unbuilt arch", "model": "vd_stub", "opt": ["Build", "Look-at"], "ex": "There is a good deal of sea in it.", "size": [3, 2], "h": 1.0}}
 	return {
@@ -196,13 +196,13 @@ func _shape() -> void:
 func _carve() -> void:
 	if not Actions.need("runecraft", 50, "carve a keystone"): return
 	if Game.has("vd_key"): Game.say("One is enough. There is only ever one middle."); return
-	if not Game.has("vd_block") or Game.count("earth_rune") < 20: Game.say("A keystone takes one cut block and 20 earth runes."); return
+	if not Game.has("vd_block") or Game.count("earth_rune") < 20: Game.say("A keystone takes one cut block and 20 loam motes."); return
 	Game.player.start("craft", 5, func() -> bool:
 		if not Game.has("vd_block") or not Game.remove_item("earth_rune", 20): return false
 		Game.remove_item("vd_block")
 		Game.add_item("vd_key")
 		Game.add_xp("runecraft", 700.0 + Game.lvl("runecraft") * 16.0)
-		Game.say("The rune goes in upside down, and glows once, and goes to sleep.")
+		Game.say("The mote goes in upside down, and glows once, and goes to sleep.")
 		Sfx.play("magic", 0.5)
 		return false)
 
@@ -294,7 +294,7 @@ func _isolde(t: Talk) -> void:
 			await t.npc("There's a lot of sea in it AT THE MOMENT. It was going to be the wonder of the coast. Two crews, one from each side, meeting in the middle.")
 			await t.npc("Then there was a disagreement, and the other crew went home, and that was thirty-one years ago. I've got three men, a kiln and a very good pencil. What I haven't got is anybody who can do the work.")
 			if await Quest.offer(t, "arches", "I'll build your bridge.", "It looks finished to me."):
-				await t.npc("Eight arches. Stone from the face, mortar from the kiln, beams from the trestle. Bring logs and planks, and a saw. When it's all in, carve a keystone at the bench. That wants twenty earth runes.")
+				await t.npc("Eight arches. Stone from the face, mortar from the kiln, beams from the trestle. Bring logs and planks, and a saw. When it's all in, carve a keystone at the bench. That wants twenty loam motes.")
 				await t.npc("And then you say something to it. Doesn't matter what. A bridge that's never been spoken to doesn't know what it's for.")
 		1: await t.npc("%d of eight. This one wants %s. My lot will do some of it, if you stand where they can see you." % [built(), _tell(built()) if _tell(built()) != "" else "its keystone, or a kind word"])
 		2: await t.npc("It's up. It's... there's somebody at the other end. I can't see who from here. I don't want to know who. Go and see who.")

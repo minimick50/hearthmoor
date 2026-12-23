@@ -59,12 +59,12 @@ func npc_act(n: Npc, opt: String) -> bool:
 		n.play("attack", 0.6)
 		if line.begins_with(n.def.name): Game.say(line)
 		else: n.say(line)
-	elif not Game.can_hold(n.id): Game.say("There is no room in your bag, and it is not going in on top of the fish.")
+	elif not Game.can_hold(n.id): Game.say("There is no room in your satchel, and it is not going in on top of the fish.")
 	else:
 		Game.flags.erase("pet")
 		Game.give(n.id)
 		_gone()
-		Game.say("%s climbs into your bag." % DB.item_name(n.id))
+		Game.say("%s climbs into your satchel." % DB.item_name(n.id))
 	return true
 
 static var _out: Npc
@@ -110,7 +110,7 @@ func _meet(id: String) -> void:
 		Game.say("You have a funny feeling that you are being followed. It is %s." % DB.item_name(id), Color("#7f0000"))
 	else:
 		Game.give(id)
-		Game.say("Something climbs into your bag and makes itself at home. It is %s." % DB.item_name(id), Color("#7f0000"))
+		Game.say("Something climbs into your satchel and makes itself at home. It is %s." % DB.item_name(id), Color("#7f0000"))
 	Sfx.jingle("rare_drop")
 
 func killed(n: Npc) -> void:
@@ -172,7 +172,7 @@ func test(t: Node) -> void:
 	var cow: Npc = t.npc("cow")
 	t.near(cow)
 	Combat.arm()
-	t.check(Game.special_on, "the special attack is armed")
+	t.check(Game.special_on, "the flourish is armed")
 	p.interact(cow, "Attack")
 	t.until(func() -> bool: return not Game.special_on, 20)
 	t.check(int(Game.special_energy) <= 51 and (cow.hp < cow.max_hp or cow.dead), "Toll costs half the energy and cannot miss")
@@ -180,5 +180,5 @@ func test(t: Node) -> void:
 	t.check(not Game.special_on, "and needs enough energy")
 	t.ticks(50)
 	t.check(Game.special_energy > 28.0, "which comes back")
-	for i: String in DB.items: if DB.items[i].has("special"): t.check(DB.SPECIALS.has(DB.items[i].special), "%s has a special attack that exists" % i)
+	for i: String in DB.items: if DB.items[i].has("special"): t.check(DB.SPECIALS.has(DB.items[i].special), "%s has a flourish that exists" % i)
 	Game.equip.clear()

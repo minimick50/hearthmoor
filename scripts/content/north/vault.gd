@@ -27,7 +27,7 @@ static func act(o: Entity, opt: String) -> bool:
 	match o.id:
 		"vault_stairs":
 			if staff(): return false
-			Game.say("Nan looks up. \"Staff only, love.\" She goes on looking up until you have gone away from it." if not Quest.active("thieves") else "Nan looks up. Without the coif, you are not staff.")
+			Game.say("Nan looks up. \"Staff only, love.\" She goes on looking up until you have gone away from it." if not Quest.active("thieves") else "Nan looks up. Without the hood, you are not staff.")
 		"vault_door":
 			if opt == "Open": _door(); return true
 			for s: String in SCRATCHES: Game.say(s, Color("#5a3a1a"))
@@ -44,7 +44,7 @@ static func _door() -> void:
 		3: Game.say("Forty receipts' worth of nothing. Nan ought to see them.")
 		4, 6: Game.say("The vault is empty. It echoes. There is a smaller door at the back, with a light under it.")
 		5: Game.hud.choose("Nan is waiting in the back room.", ["Go in.", "Not yet."], func(i: int) -> void: if i == 0: fight())
-		_: Game.hud.choose("Nan's vault. (Best so far: %d of 4 boxes)" % flag("vault_best"), ["Rob it. (Level 38 Thieving)", "Fight Red Nan. (One vault token)", "How does this work?", "Leave it."], _picked)
+		_: Game.hud.choose("Nan's vault. (Best so far: %d of 4 boxes)" % flag("vault_best"), ["Rob it. (Level 38 Sleight)", "Fight Red Nan. (One vault token)", "How does this work?", "Leave it."], _picked)
 
 static func _picked(i: int) -> void:
 	match i:
@@ -356,8 +356,8 @@ static func _colm(t: Talk, who: String) -> void:
 			await t.me("Why?")
 			await t.npc("I only joined for the hats. Everyone has the same hat.")
 			await t.npc("I want to leave, but my share's in Nan's vault. She keeps it there so that nobody leaves.")
-			if await Quest.offer(t, "thieves", "I'll get your share."): await t.npc("You'll need a hat. If you've got the coif on, they'll take you for new staff. The cutthroats all have one. Ask one. Firmly.")
-		1: await t.npc("Get a coif and put it on. Any cutthroat has one. They'll nod at you. You nod back. That's the whole interview.")
+			if await Quest.offer(t, "thieves", "I'll get your share."): await t.npc("You'll need a hat. If you've got the hood on, they'll take you for new staff. The cutthroats all have one. Ask one. Firmly.")
+		1: await t.npc("Get a hood and put it on. Any cutthroat has one. They'll nod at you. You nod back. That's the whole interview.")
 		2: await t.npc("The trapdoor's in her house. Don't run. Nobody on the staff runs. The lock takes three numbers. There are guesses scratched on the door.")
 		3: await t.npc("Empty? What do you mean, empty? ...Does SHE know?")
 		4: await t.npc("You showed her? What did she say? Did she say my name? Did she say it slowly?")

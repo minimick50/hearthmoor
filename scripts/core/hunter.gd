@@ -53,7 +53,7 @@ static func _logs() -> String:
 
 static func _may_set(k: String) -> bool:
 	if active_traps().size() >= limit():
-		Game.say("You can only have %d trap%s set at your Hunter level." % [limit(), "" if limit() == 1 else "s"])
+		Game.say("You can only have %d trap%s set at your Trapping level." % [limit(), "" if limit() == 1 else "s"])
 		return false
 	var low := 99
 	for p: String in PREY: if PREY[p].trap == k: low = mini(low, int(PREY[p].level))

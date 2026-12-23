@@ -35,7 +35,7 @@
   "col2": "#6b4a2b"
  },
  "bond_rune": {
-  "name": "Bond rune",
+  "name": "Bond mote",
   "examine": "Read it before you use it.",
   "value": 420,
   "model": "rune",

@@ -257,7 +257,7 @@ func _frog(t: Talk) -> void:
 	await t.note("Everything gets very tall. For a minute you are a frog. You go under the hut, because it seems important, and come back with a pair of spectacles.")
 	await t.other("hesper", "Thank you. I dropped those in March. I couldn't get under there, and I couldn't say why.")
 	await t.me("You could have warned me.")
-	await t.other("hesper", "I did. I said \"ribbit\". The two beds by the hut are yours to use, and I'll show you what hair and leeches do to a potion.")
+	await t.other("hesper", "I did. I said \"ribbit\". The two beds by the hut are yours to use, and I'll show you what hair and leeches do to a draught.")
 	Game.world.refresh_conditions()
 
 func _tam(t: Talk) -> void:

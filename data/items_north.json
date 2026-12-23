@@ -400,7 +400,7 @@
   "untradeable": true
  },
  "fine_essence": {
-  "name": "Fine rune essence",
+  "name": "Fine raw motestone",
   "examine": "It is quietly pleased with itself.",
   "value": 22,
   "model": "essence",
@@ -444,8 +444,8 @@
   "col2": "#6b4a2b"
  },
  "mining_potion_3": {
-  "name": "Mining potion(3)",
-  "examine": "3 doses of mining potion. It smells of underground.",
+  "name": "Delver's draught",
+  "examine": "3 doses of mining draught. It smells of underground.",
   "value": 90,
   "model": "potion3",
   "col": "#8a7a9a",
@@ -454,8 +454,8 @@
   "dose": 3
  },
  "mining_potion_2": {
-  "name": "Mining potion(2)",
-  "examine": "2 doses of mining potion. It smells of underground.",
+  "name": "Delver's draught, 2 sips",
+  "examine": "2 doses of mining draught. It smells of underground.",
   "value": 60,
   "model": "potion2",
   "col": "#8a7a9a",
@@ -464,8 +464,8 @@
   "dose": 2
  },
  "mining_potion_1": {
-  "name": "Mining potion(1)",
-  "examine": "1 dose of mining potion. It smells of underground.",
+  "name": "Delver's draught, 1 sip",
+  "examine": "1 dose of mining draught. It smells of underground.",
   "value": 30,
   "model": "potion1",
   "col": "#8a7a9a",
@@ -528,7 +528,7 @@
   "untradeable": true
  },
  "bandit_coif": {
-  "name": "Bandit's coif",
+  "name": "Bandit's hood",
   "examine": "It says: I work here.",
   "value": 45,
   "model": "coif",

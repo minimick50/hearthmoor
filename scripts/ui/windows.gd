@@ -10,7 +10,7 @@ var bank_search := ""
 var bank_info: Label
 var shop_id := ""
 var shop_grid: GridContainer
-var make_qty := 28
+var make_qty := Game.INV_SIZE
 
 func setup() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -95,7 +95,7 @@ func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable)
 		for j in list.size(): btns[j].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if list[j] == n else Color("#5d5040")))
 	for i in list.size():
 		var n: int = list[i]
-		btns.append(Ui.button(parent, "All" if n > 1000 or (i == list.size() - 1 and n == 28) else str(n), Rect2(at.x + 66 + i * 40, at.y - 4, 37, 30), func() -> void: x.text = ""; mark.call(n); cb.call(n)))
+		btns.append(Ui.button(parent, "All" if n > 1000 or (i == list.size() - 1 and n == Game.INV_SIZE) else str(n), Rect2(at.x + 66 + i * 40, at.y - 4, 37, 30), func() -> void: x.text = ""; mark.call(n); cb.call(n)))
 	x.placeholder_text = "X"
 	x.position = Vector2(at.x + 66 + list.size() * 40, at.y - 4)
 	x.size = Vector2(54, 30)
@@ -322,14 +322,14 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 		var ok := Game.lvl(r.skill) >= int(r.level) and Actions.can_make(r)
 		var needs := ""
 		for i: String in r["in"]: needs += "\n%d x %s" % [r["in"][i], DB.item_name(i)]
-		b.tooltip_text = "%s\n%s level %d, %s XP%s" % [DB.item_name(r.out), String(r.skill).capitalize(), r.level, str(r.xp).trim_suffix(".0"), needs]
+		b.tooltip_text = "%s\n%s level %d, %s XP%s" % [DB.item_name(r.out), DB.skill_name(r.skill), r.level, str(r.xp).trim_suffix(".0"), needs]
 		b.pressed.connect(func() -> void: var q := make_qty; hud.close_windows(); Actions.produce(r, q, at))
 		g.add_child(b)
 		var ic := Ui.icon(b, DB.icon(r.out), Vector2(20, 4), 40)
 		if not ok: ic.modulate = Color(0.3, 0.3, 0.3)
 		Ui.label(b, DB.item_name(r.out), Vector2(2, 44), Color.WHITE if ok else Color("#a09080"), 15, 76, HORIZONTAL_ALIGNMENT_CENTER)
 		if r.qty > 1: Ui.label(b, "x%d" % r.qty, Vector2(4, 0), Ui.YELLOW, 15)
-	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, 28], make_qty, func(n: int) -> void: make_qty = n)
+	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, Game.INV_SIZE], make_qty, func(n: int) -> void: make_qty = n)
 
 # ---------------------------------------------------------------- skill guides
 ## Things to do that are not in any table: courses, locks, altars and the like.
@@ -359,7 +359,7 @@ static func unlocks(skill: String) -> Array:
 		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
 		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + DB.item_name(g).to_lower(), g])
 		"runecraft":
-			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s runes" % a, a + "_rune"])
+			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s motes" % a, a + "_rune"])
 			for i in Charms.PAIRS.size(): l.append([6 + i * 4, "Combine: " + DB.item_name(Charms.PAIRS.keys()[i]).to_lower(), Charms.PAIRS.keys()[i]])
 		"farming":
 			for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + DB.item_name(DB.CROPS[c].gives).to_lower().replace("grimy ", ""), c])
@@ -398,15 +398,15 @@ static func unlocks_at(skill: String, level: int) -> Array:
 	for u: Array in unlocks(skill): if int(u[0]) == level and o.size() < 3: o.append(u[1])
 	return o
 
-const HOW := {"attack": "Fight with the Accurate style.", "strength": "Fight with the Aggressive style.", "defence": "Fight with the Defensive style.", "hitpoints": "Rises whenever you deal damage. Each level gives one more Hitpoint.", "ranged": "Fight with a bow and arrows.", "magic": "Cast spells with runes.", "prayer": "Bury bones. Recharge at the chapel altar.",
+const HOW := {"attack": "Fight with the Accurate style.", "strength": "Fight with the Aggressive style.", "defence": "Fight with the Defensive style.", "hitpoints": "Rises whenever you deal damage. Each level gives one more Hitpoint.", "ranged": "Fight with a bow and arrows.", "magic": "Cast spells with motes.", "prayer": "Bury bones. Recharge at the chapel altar.",
 	"mining": "Mine rocks at the Ironback Mine.", "smithing": "Smelt ore in a furnace, then hammer bars at an anvil.", "fishing": "Fish at the docks, the river and Willow Pond.", "cooking": "Cook food on a range or a fire.", "woodcutting": "Chop trees with an axe.", "firemaking": "Use a tinderbox on logs.", "crafting": "Sew leather, spin wool, cut gems and make jewellery.", "fletching": "Use a knife on logs to make bows and arrows.",
-	"runecraft": "Carry rune essence to a rune altar.", "agility": "Run the course east of the river.", "thieving": "Pickpocket people and steal from stalls.", "herblore": "Clean herbs and mix potions.", "farming": "Rake, plant and harvest patches at Millbrook Farm.", "slayer": "Get assignments from Captain Rhea, north-west of the square.",
+	"runecraft": "Carry raw motestone to a mote altar.", "agility": "Run the course east of the river.", "thieving": "Pickpocket people and steal from stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and harvest patches at Millbrook Farm.", "slayer": "Get assignments from Captain Rhea, north-west of the square.",
 	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Set traps near animals and check them, or net butterflies. Start at the Trapper's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
 
 func open_guide(skill: String, ways := false) -> void:
-	open("guide", skill.capitalize(), Vector2(440, 470), "parchment")
+	open("guide", DB.skill_name(skill), Vector2(440, 470), "parchment")
 	Ui.label(win, HOW[skill], Vector2(24, 42), Color.BLACK, 18, 392, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(win, "Level %d%s    XP %s" % [Game.lvl(skill), "    Mastery %d" % Knacks.mastery(skill) if Knacks.mastery(skill) > 99 else "", Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 262, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Level %d%s    XP %s" % [Game.lvl(skill), "    Mastery %d" % (Knacks.mastery(skill) - DB.TOP) if Knacks.mastery(skill) > DB.TOP else "", Ui.commas(int(Game.xp[skill]))], Vector2(24, 84), Color("#000080"), 18, 262, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(20, 110, 404, 344))
 	v.add_theme_constant_override("separation", 0)
 	Ui.button(win, "What it unlocks" if ways else "Where to train", Rect2(292, 80, 132, 26), func() -> void: open_guide(skill, not ways), 16)
@@ -458,7 +458,7 @@ func open_beasts(id := "") -> void:
 	open("beasts", "The monster book", Vector2(640, 480), "parchment")
 	var ink := Color("#4a3f2c")
 	var next: Array = Beasts.GIFTS.filter(func(g: Array) -> bool: return Beasts.total() < int(g[0]))
-	Ui.label(win, "Ranks: %d%s%s" % [Beasts.total(), "   Next present at %d" % next[0][0] if not next.is_empty() else "", "   Written up: %s Slayer XP" % Ui.commas(xp) if xp > 0 else ""], Vector2(20, 40), Color.BLACK, 17)
+	Ui.label(win, "Ranks: %d%s%s" % [Beasts.total(), "   Next present at %d" % next[0][0] if not next.is_empty() else "", "   Written up: %s Lore XP" % Ui.commas(xp) if xp > 0 else ""], Vector2(20, 40), Color.BLACK, 17)
 	var v := Ui.scroll(win, Rect2(14, 66, 236, 400))
 	v.add_theme_constant_override("separation", 0)
 	var l := Beasts.list()
@@ -489,9 +489,9 @@ func open_beasts(id := "") -> void:
 	if k == 0:
 		Ui.label(win, "%s\n\nBeat %s to fill in this page." % [d.get("examine", ""), "it once" if now.boss else "%d of them" % Beasts.needs(now)[0]], Vector2(262, 222), ink, 17, 360)
 		return
-	var text := "Hitpoints %d, hits up to %d, attacks with %s%s.\nWeak to %s.%s" % [d.hp, d.get("max", 0), {"melee": "claws and blades", "ranged": "missiles", "magic": "magic"}[d.get("style", "melee")], " and magic" if d.get("alt", "") == "magic" else "", Beasts.weakness(d), " Shrugs off %s." % Beasts.strength(d) if Beasts.strength(d) != "" else ""]
+	var text := "Health %d, hits up to %d, attacks with %s%s.\nWeak to %s.%s" % [d.hp, d.get("max", 0), {"melee": "claws and blades", "ranged": "missiles", "magic": "magic"}[d.get("style", "melee")], " and magic" if d.get("alt", "") == "magic" else "", Beasts.weakness(d), " Shrugs off %s." % Beasts.strength(d) if Beasts.strength(d) != "" else ""]
 	if d.has("where"): text += "\nLives in %s." % d.where
-	if d.has("slayer"): text += " Needs level %d Slayer." % d.slayer
+	if d.has("slayer"): text += " Needs level %d Lore." % d.slayer
 	Ui.label(win, text, Vector2(262, 216), ink, 16, 364)
 	var c := Ui.scroll(win, Rect2(260, 300, 368, 166))
 	c.add_theme_constant_override("separation", 0)
@@ -508,7 +508,7 @@ func open_knacks() -> void:
 	hud.close_windows()
 	open("knacks", "Knacks", Vector2(520, 500), "parchment")
 	Ui.label(win, "Points to spend: %d" % Knacks.points(), Vector2(20, 42), Color("#a01818"), 20)
-	Ui.label(win, "One for level 20, 40, 60, 80 and 99 in each skill, and for mastery 105, 110, 115 and 120.", Vector2(20, 64), Color.BLACK, 15)
+	Ui.label(win, "One for level 20, 40, 60, 80 and 100 in each skill, and for mastery 5, 10, 15 and 20.", Vector2(20, 64), Color.BLACK, 15)
 	var v := Ui.scroll(win, Rect2(14, 88, 492, 362))
 	v.add_theme_constant_override("separation", 2)
 	for s: String in DB.SKILLS:
@@ -530,7 +530,7 @@ func open_knacks() -> void:
 ## Where the player stands among everybody, overall or in one skill.
 func open_rankings(skill: String) -> void:
 	hud.close_windows()
-	open("rankings", "Rankings: %s" % ("Overall" if skill == "" else skill.capitalize()), Vector2(500, 470), "parchment")
+	open("rankings", "Rankings: %s" % ("Overall" if skill == "" else DB.skill_name(skill)), Vector2(500, 470), "parchment")
 	var l := Crowd.rankings(skill)
 	var mine := 0
 	for i in l.size(): if l[i][4]: mine = i
@@ -552,7 +552,7 @@ func open_rankings(skill: String) -> void:
 		b.position = Vector2(356 + (i % 4) * 33, 50 + (i / 4) * 36)
 		b.size = Vector2(31, 34)
 		b.focus_mode = Control.FOCUS_NONE
-		b.tooltip_text = "Overall" if s == "" else s.capitalize()
+		b.tooltip_text = "Overall" if s == "" else DB.skill_name(s)
 		b.pressed.connect(func() -> void: open_rankings(s))
 		win.add_child(b)
 		Ui.icon(b, load("res://assets/ui/stats.png") if s == "" else hud.skill_icon(s), Vector2(3, 5), 25)
@@ -563,7 +563,7 @@ func open_quest(q: String) -> void:
 	open("quest", d.name, Vector2(460, 470), "parchment")
 	var info: Array = []
 	for k: String in ["level", "length", "region"]: if d.has(k): info.append(d[k])
-	info.append("%d quest point%s" % [d.points, "" if int(d.points) == 1 else "s"])
+	info.append("%d favour%s" % [d.points, "" if int(d.points) == 1 else "s"])
 	Ui.label(win, ",  ".join(info), Vector2(20, 42), Color("#5a4a30"), 17, 420, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(26, 72, 416, 296))
 	v.add_theme_constant_override("separation", 8)
@@ -600,7 +600,7 @@ func open_tasks(id: String) -> void:
 	for tier: String in Goals.TIERS:
 		if not d.tiers.has(tier): continue
 		var row: Dictionary = d.tiers[tier]
-		line.call(tier.capitalize(), Color("#7f0000"), 22)
+		line.call(Goals.TIER_NAMES[tier], Color("#7f0000"), 22)
 		for t: Array in row.tasks: line.call("%s %s%s" % ["+" if Goals.is_done(t[0]) else "-", t[1], Goals.progress(t)], Color("#005f00") if Goals.is_done(t[0]) else Color.BLACK)
 		var pay: Array = []
 		for i: Array in row.rewards.get("items", []): pay.append("%s x %s" % [Ui.commas(i[1]), DB.item_name(i[0]).to_lower()] if int(i[1]) > 1 else DB.item_name(i[0]))
@@ -727,7 +727,7 @@ func open_map(which: String) -> void:
 	Ui.button(win, "Me", Rect2(s.x - 96, 13, 44, 28), func() -> void: m.middle = Game.player.flat)
 	if sea:
 		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, s.y - 74), Color("#e0d4b8"), 16, s.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
-		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, s.y - 48), Ui.YELLOW, 18, s.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
+		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Seafaring level needed."], Vector2(16, s.y - 48), Ui.YELLOW, 18, s.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
 
 # ---------------------------------------------------------------- building
 ## "3 / 5 Oak plank" for each material, green when you have enough.
@@ -793,7 +793,7 @@ func open_shipyard() -> void:
 		Ui.label(p, u.name, Vector2(84, 5), Ui.ORANGE, 20)
 		var what: String = {"hull": "%.1f knots, carries %d cargo" % [float(u.get("speed", 0)) * 4.0, u.get("cargo", 0)], "sail": "%.1f knots faster" % ((float(u.get("speed", 0)) - float(list[n].get("speed", 0))) * 4.0), "hook": "Hauls salvage from wrecks" if n == 0 else "Hauls salvage faster"}[kind]
 		var ok: bool = Game.lvl("sailing") >= int(u.level) and Game.lvl("construction") >= int(u.get("build", 1))
-		Ui.label(p, "%s.  Needs Sailing %d%s" % [what, u.level, ", Construction %d" % u.build if u.has("build") else ""], Vector2(84, 29), Color("#e0d4b8") if ok else Color("#ff7050"), 16)
+		Ui.label(p, "%s.  Needs Seafaring %d%s" % [what, u.level, ", Building %d" % u.build if u.has("build") else ""], Vector2(84, 29), Color("#e0d4b8") if ok else Color("#ff7050"), 16)
 		_needs(p, u.needs, Vector2(84, 56), u.coins)
 		var bt := Ui.button(p, "Build", Rect2(416, 50, 66, 34), func() -> void: Sailing.upgrade(kind); open_shipyard(), 18)
 		bt.disabled = not ok
@@ -827,5 +827,5 @@ func open_port(port: String) -> void:
 		else:
 			Ui.icon(p, DB.icon(j.item), Vector2(8, 8), 46)
 			Ui.label(p, "Wanted here: %d x %s" % [j.n, DB.item_name(j.item)], Vector2(64, 8), Ui.ORANGE, 19)
-		Ui.label(p, "%s Sailing XP, %s coins" % [Ui.commas(int(j.xp)), Ui.commas(int(j.coins))], Vector2(64, 34), Color("#e0d4b8"), 17)
+		Ui.label(p, "%s Seafaring XP, %s coins" % [Ui.commas(int(j.xp)), Ui.commas(int(j.coins))], Vector2(64, 34), Color("#e0d4b8"), 17)
 		Ui.button(p, "Accept" if j.kind == "courier" else "Hand in", Rect2(396, 15, 84, 34), func() -> void: Sailing.accept(port, i); open_port(port))

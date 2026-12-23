@@ -11,7 +11,7 @@ const PAID := ["OSMUND. He wanted never to die. The two halves burn blue, and so
 	"HROALD. He wanted some peace and quiet. It burns without a sound.",
 	"ORIEL. She wanted to see everything. The smoke goes straight up, and does not look round.",
 	"ORRIN PELL, REEVE. One good harvest. It smells of bread."]
-const CLAUSE := ["The borrower shall not stand there.", "See overleaf.", "Time is of the essence.", "The borrower waives his feet.", "Including, but not limited to, you.", "Without prejudice.", "The floor is security for the loan.", "As initialled below. Well below.", "The party of the first part. Duck.", "Terms may go down as well as up.", "Subject to status. Yours is falling.", "Hereinafter called The Late."]
+const CLAUSE := ["The borrower shall not stand there.", "See overleaf.", "Time is of the motestone.", "The borrower waives his feet.", "Including, but not limited to, you.", "Without prejudice.", "The floor is security for the loan.", "As initialled below. Well below.", "The party of the first part. Duck.", "Terms may go down as well as up.", "Subject to status. Yours is falling.", "Hereinafter called The Late."]
 
 static func _flag(k: String) -> int: return int(Game.flags.get(k, 0))
 static func zone(name: String) -> Rect2i:

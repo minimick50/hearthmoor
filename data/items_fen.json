@@ -163,7 +163,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_helm": {
-  "name": "Bellmetal full helm",
+  "name": "Bellmetal helmet",
   "examine": "It rings if you fall over.",
   "value": 26000,
   "model": "helm",
@@ -185,7 +185,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_platebody": {
-  "name": "Bellmetal platebody",
+  "name": "Bellmetal breastplate",
   "examine": "It rings if you fall over.",
   "value": 93600,
   "model": "platebody",
@@ -207,7 +207,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_platelegs": {
-  "name": "Bellmetal platelegs",
+  "name": "Bellmetal greaves",
   "examine": "It rings if you fall over.",
   "value": 46800,
   "model": "platelegs",
@@ -229,7 +229,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_shield": {
-  "name": "Bellmetal kiteshield",
+  "name": "Bellmetal tall shield",
   "examine": "It rings if you fall over.",
   "value": 41600,
   "model": "shield",
@@ -269,7 +269,7 @@
   "col2": "#6b4a2b"
  },
  "greater_attack_potion_3": {
-  "name": "Greater attack potion(3)",
+  "name": "Strong swordplay draught",
   "examine": "3 doses. It is still moving.",
   "value": 330,
   "model": "potion3",
@@ -279,7 +279,7 @@
   "dose": 3
  },
  "greater_attack_potion_2": {
-  "name": "Greater attack potion(2)",
+  "name": "Strong swordplay draught, 2 sips",
   "examine": "2 doses. It is still moving.",
   "value": 220,
   "model": "potion2",
@@ -289,7 +289,7 @@
   "dose": 2
  },
  "greater_attack_potion_1": {
-  "name": "Greater attack potion(1)",
+  "name": "Strong swordplay draught, 1 sip",
   "examine": "1 dose. It is still moving.",
   "value": 110,
   "model": "potion1",
@@ -299,7 +299,7 @@
   "dose": 1
  },
  "greater_strength_potion_3": {
-  "name": "Greater strength potion(3)",
+  "name": "Strong brawn draught",
   "examine": "3 doses. It is still moving.",
   "value": 330,
   "model": "potion3",
@@ -309,7 +309,7 @@
   "dose": 3
  },
  "greater_strength_potion_2": {
-  "name": "Greater strength potion(2)",
+  "name": "Strong brawn draught, 2 sips",
   "examine": "2 doses. It is still moving.",
   "value": 220,
   "model": "potion2",
@@ -319,7 +319,7 @@
   "dose": 2
  },
  "greater_strength_potion_1": {
-  "name": "Greater strength potion(1)",
+  "name": "Strong brawn draught, 1 sip",
   "examine": "1 dose. It is still moving.",
   "value": 110,
   "model": "potion1",
@@ -329,7 +329,7 @@
   "dose": 1
  },
  "greater_defence_potion_3": {
-  "name": "Greater defence potion(3)",
+  "name": "Strong guard draught",
   "examine": "3 doses. It is still moving.",
   "value": 330,
   "model": "potion3",
@@ -339,7 +339,7 @@
   "dose": 3
  },
  "greater_defence_potion_2": {
-  "name": "Greater defence potion(2)",
+  "name": "Strong guard draught, 2 sips",
   "examine": "2 doses. It is still moving.",
   "value": 220,
   "model": "potion2",
@@ -349,7 +349,7 @@
   "dose": 2
  },
  "greater_defence_potion_1": {
-  "name": "Greater defence potion(1)",
+  "name": "Strong guard draught, 1 sip",
   "examine": "1 dose. It is still moving.",
   "value": 110,
   "model": "potion1",

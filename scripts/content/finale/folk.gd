@@ -428,5 +428,5 @@ static func _go() -> void:
 		leaving = false
 		Game.world.refresh_conditions()
 		Game.world._wake())
-	Game.world.later(16, func() -> void: Game.say("The bench is empty. The letter is in your bag. Somewhere not very far away a watch has stopped, exactly on time.", Color("#5a3a1a")))
+	Game.world.later(16, func() -> void: Game.say("The bench is empty. The letter is in your satchel. Somewhere not very far away a watch has stopped, exactly on time.", Color("#5a3a1a")))
 	Game.world.later(26, func() -> void: if Game.hud.main != null and Game.hud.main.playing: Game.hud.show_quest_complete("letter"))

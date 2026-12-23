@@ -40,10 +40,10 @@ func tables() -> Dictionary: return {
 			"rewards": {"xp": {"construction": 3500}, "text": ["The upstairs of your house: a trophy wall, a greenhouse with two herb patches, and somewhere for your pets to walk about"]}},
 		"rhea": {"giver": "slayer_master", "name": "Rhea's Last Contract", "points": 3, "region": "Hearthmoor", "level": "Hard", "length": "Medium", "start": "Talk to Captain Rhea.", "needs": {"quests": ["magpie"], "skills": {"slayer": 35}, "combat": 55}, "bring": ["wheat"], "icon": "bronze_sword",
 			"stages": {1: "Captain Rhea has hunted the Beast of Greyoak for twenty years. Now her knee has gone, and it is my job. The trail goes from the middle of Greyoak to the ogre hills, then the Ashfields, then back to the north of Greyoak. I should look at the scratched ground in each place, in that order.", 2: "It scratches backwards. It is up before the sun. It leaves the bread and eats the seeds. There is a tall oak by the last tracks. I should lay the right bait, at the right time, and wait in it. Wheat grows at Millbrook.", 3: "The Beast of Greyoak is three metres tall. It is a chicken. It saluted. I should tell Captain Rhea."},
-			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against your Slayer assignment", "Up to two creatures that she will never send you after again"]}},
+			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against your Lore assignment", "Up to two creatures that she will never send you after again"]}},
 		"wisp": {"giver": "tam", "name": "Will and the Wisp", "points": 2, "region": "The Sallowfen", "level": "Medium", "length": "Medium", "start": "Talk to Tam Founder in Stiltwick. Bring the lantern with the light in it.", "needs": {"quests": ["gap", "charcoal"], "skills": {"magic": 42}}, "icon": "wisp_lantern",
 			"stages": {1: "A boy called Will has been in the fog for four days. The light in my lantern gets excited when I say his name. I should take it to the edge of the fog, east of Stiltwick, and let it out.", 2: "Two more lights have joined it, and at every fork the three of them disagree. A light that is always wrong is as good as a map.", 3: "I have found Will. He has a tent, a week of biscuits and no intention of being found. I should talk to him.", 4: "It is the light that is lost, not Will. Home is the lamp by the drowned abbey, which has been out for three hundred years. I should light it.", 5: "The lamp is lit, and there is somebody in it. I should tell Will."},
-			"rewards": {"xp": {"magic": 7000, "agility": 3000}, "text": ["Rootsnare, a spell that holds a monster still", "Wisps to catch in jars, from level 52 Hunter", "The lantern staff, from level 60 Crafting"]}}},
+			"rewards": {"xp": {"magic": 7000, "agility": 3000}, "text": ["Rootsnare, a spell that holds a monster still", "Wisps to catch in jars, from level 52 Trapping", "The lantern staff, from level 60 Handcraft"]}}},
 	"COLLECTION": {"Loose ends": ["rhea_helm", "wisp_jar", "lantern_staff"]}}
 
 func recipes() -> void:
@@ -518,7 +518,7 @@ func test(t: Node) -> void:
 	t.check(Quest.at("wisp", 5) and not Game.has("wisp_lantern"), "somebody is home")
 	await t.talk("will", {})
 	t.check(Quest.done("wisp"), "Will and the Wisp is finished")
-	Game.xp.hunter = float(DB.xp_for(99))
+	Game.xp.hunter = float(DB.xp_for(DB.TOP))
 	var got := false
 	for i in 14:
 		Game.inv.fill(null); Game.give("vial"); p.busy = 0
@@ -529,7 +529,7 @@ func test(t: Node) -> void:
 		t.ticks(5)
 		got = got or Game.has("wisp_jar")
 	t.check(got, "a wisp in a jar")
-	Game.xp.magic = float(DB.xp_for(99))
+	Game.xp.magic = float(DB.xp_for(DB.TOP))
 	for r: String in DB.spell("rootsnare").runes: Game.give(r, 200)
 	var ogre: Npc = t.npc("ogre")
 	t.near(ogre)

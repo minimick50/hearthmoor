@@ -1,6 +1,6 @@
 {
  "cape_attack": {
-  "name": "Attack cape",
+  "name": "Swordplay mantle",
   "examine": "It hangs very straight.",
   "value": 99000,
   "model": "cape",
@@ -21,7 +21,7 @@
   }
  },
  "cape_hitpoints": {
-  "name": "Hitpoints cape",
+  "name": "Heart mantle",
   "examine": "It has been mended, and mended, and mended.",
   "value": 99000,
   "model": "cape",
@@ -42,7 +42,7 @@
   }
  },
  "cape_mining": {
-  "name": "Mining cape",
+  "name": "Delving mantle",
   "examine": "It will never be clean again.",
   "value": 99000,
   "model": "cape",
@@ -63,7 +63,7 @@
   }
  },
  "cape_strength": {
-  "name": "Strength cape",
+  "name": "Brawn mantle",
   "examine": "The clasp has been bent back into shape.",
   "value": 99000,
   "model": "cape",
@@ -84,7 +84,7 @@
   }
  },
  "cape_agility": {
-  "name": "Agility cape",
+  "name": "Footwork mantle",
   "examine": "It has never once caught on anything.",
   "value": 99000,
   "model": "cape",
@@ -105,7 +105,7 @@
   }
  },
  "cape_smithing": {
-  "name": "Smithing cape",
+  "name": "Forging mantle",
   "examine": "Only slightly on fire.",
   "value": 99000,
   "model": "cape",
@@ -126,7 +126,7 @@
   }
  },
  "cape_defence": {
-  "name": "Defence cape",
+  "name": "Guard mantle",
   "examine": "Somebody has written THIS WAY UP on the inside.",
   "value": 99000,
   "model": "cape",
@@ -147,7 +147,7 @@
   }
  },
  "cape_herblore": {
-  "name": "Herblore cape",
+  "name": "Brewing mantle",
   "examine": "It smells of nine different things.",
   "value": 99000,
   "model": "cape",
@@ -168,7 +168,7 @@
   }
  },
  "cape_fishing": {
-  "name": "Fishing cape",
+  "name": "Angling mantle",
   "examine": "It is dry. It is suspicious about that.",
   "value": 99000,
   "model": "cape",
@@ -189,7 +189,7 @@
   }
  },
  "cape_ranged": {
-  "name": "Ranged cape",
+  "name": "Archery mantle",
   "examine": "There is one small hole in it. That was the first day.",
   "value": 99000,
   "model": "cape",
@@ -210,7 +210,7 @@
   }
  },
  "cape_thieving": {
-  "name": "Thieving cape",
+  "name": "Sleight mantle",
   "examine": "You did pay for it. Everybody asks.",
   "value": 99000,
   "model": "cape",
@@ -231,7 +231,7 @@
   }
  },
  "cape_cooking": {
-  "name": "Cooking cape",
+  "name": "Cookery mantle",
   "examine": "It has gravy on it, in the pattern of a map.",
   "value": 99000,
   "model": "cape",
@@ -252,7 +252,7 @@
   }
  },
  "cape_prayer": {
-  "name": "Prayer cape",
+  "name": "Vows mantle",
   "examine": "It is very quiet.",
   "value": 99000,
   "model": "cape",
@@ -273,7 +273,7 @@
   }
  },
  "cape_crafting": {
-  "name": "Crafting cape",
+  "name": "Handcraft mantle",
   "examine": "You could have made it better yourself.",
   "value": 99000,
   "model": "cape",
@@ -294,7 +294,7 @@
   }
  },
  "cape_firemaking": {
-  "name": "Firemaking cape",
+  "name": "Kindling mantle",
   "examine": "The hem is brown at the edges.",
   "value": 99000,
   "model": "cape",
@@ -315,7 +315,7 @@
   }
  },
  "cape_magic": {
-  "name": "Magic cape",
+  "name": "Spellwork mantle",
   "examine": "It moves before the wind does.",
   "value": 99000,
   "model": "cape",
@@ -336,7 +336,7 @@
   }
  },
  "cape_fletching": {
-  "name": "Fletching cape",
+  "name": "Whittling mantle",
   "examine": "Feathers. So many feathers.",
   "value": 99000,
   "model": "cape",
@@ -357,7 +357,7 @@
   }
  },
  "cape_woodcutting": {
-  "name": "Woodcutting cape",
+  "name": "Woodcraft mantle",
   "examine": "There are splinters in it, and they are staying.",
   "value": 99000,
   "model": "cape",
@@ -378,7 +378,7 @@
   }
  },
  "cape_runecraft": {
-  "name": "Runecraft cape",
+  "name": "Motecraft mantle",
   "examine": "It hums at the corners.",
   "value": 99000,
   "model": "cape",
@@ -399,7 +399,7 @@
   }
  },
  "cape_slayer": {
-  "name": "Slayer cape",
+  "name": "Lore mantle",
   "examine": "There is a list on the inside.",
   "value": 99000,
   "model": "cape",
@@ -420,7 +420,7 @@
   }
  },
  "cape_farming": {
-  "name": "Farming cape",
+  "name": "Growing mantle",
   "examine": "Something is growing in the pocket.",
   "value": 99000,
   "model": "cape",
@@ -441,7 +441,7 @@
   }
  },
  "cape_construction": {
-  "name": "Construction cape",
+  "name": "Building mantle",
   "examine": "It has a pocket for a pencil, and a pencil.",
   "value": 99000,
   "model": "cape",
@@ -462,7 +462,7 @@
   }
  },
  "cape_hunter": {
-  "name": "Hunter cape",
+  "name": "Trapping mantle",
   "examine": "It is the colour of whatever is behind you.",
   "value": 99000,
   "model": "cape",
@@ -483,7 +483,7 @@
   }
  },
  "cape_sailing": {
-  "name": "Sailing cape",
+  "name": "Seafaring mantle",
   "examine": "It has been round the world and back, and so have you.",
   "value": 99000,
   "model": "cape",

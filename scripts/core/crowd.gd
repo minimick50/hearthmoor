@@ -197,7 +197,7 @@ static func person(nm: String, grade: float) -> Dictionary:
 		if s in ["woodcutting", "mining", "fishing"]: f = randf_range(0.8, 1.1) if kind == "gatherer" else randf_range(0.3, 0.8)
 		if s in ["smithing", "cooking", "firemaking", "crafting"]: f = randf_range(0.8, 1.1) if kind == "maker" else randf_range(0.25, 0.7)
 		var lv := clampi(int(base * f + randf_range(-2.0, 2.0)), 10 if s == "hitpoints" else 1, 99)
-		m.xp[s] = float(DB.xp_for(lv)) + (0.0 if lv >= 99 else randf() * (DB.xp_for(lv + 1) - DB.xp_for(lv)) * 0.9)
+		m.xp[s] = float(DB.xp_for(lv)) + (0.0 if lv >= DB.TOP else randf() * (DB.xp_for(lv + 1) - DB.xp_for(lv)) * 0.9)
 	for sl: String in outfit(m): if randf() < 0.45 + grade * 0.5 or sl == "weapon": m.gear[sl] = outfit(m)[sl]
 	return m
 
@@ -230,9 +230,7 @@ static func _weighted(d: Dictionary) -> String:
 
 static func lvl(m: Dictionary, s: String) -> int: return DB.level_for(float(m.xp.get(s, 0.0)))
 
-static func combat_level(m: Dictionary) -> int:
-	var base := 0.25 * (lvl(m, "defence") + lvl(m, "hitpoints") + floorf(lvl(m, "prayer") / 2.0))
-	return int(base + 0.325 * maxf(lvl(m, "attack") + lvl(m, "strength"), maxf(floorf(lvl(m, "ranged") * 1.5), floorf(lvl(m, "magic") * 1.5))))
+static func combat_level(m: Dictionary) -> int: return Game.renown(func(s: String) -> int: return lvl(m, s))
 
 static func total_level(m: Dictionary) -> int:
 	var t := 0

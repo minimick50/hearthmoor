@@ -1,9 +1,9 @@
 class_name Combat
 extends RefCounted
-## Old-school combat maths. An attack roll is compared with a defence roll, then damage is random up to a max hit.
+## How a blow is worked out: how good the attacker is against how good the defender is, and then how hard it lands. The rhythm is in beat.gd.
 
-const MELEE_STYLES := [["Accurate", "attack"], ["Aggressive", "strength"], ["Defensive", "defence"], ["Controlled", "shared"]]
-const RANGED_STYLES := [["Accurate", "ranged"], ["Rapid", "ranged"], ["Longrange", "shared"]]
+const MELEE_STYLES := [["Steady", "attack"], ["Heavy", "strength"], ["Guarded", "defence"], ["Even", "shared"]]
+const RANGED_STYLES := [["Steady", "ranged"], ["Quick", "ranged"], ["Long shot", "shared"]]
 
 static func prayer_mult(stat: String) -> float:
 	var m := 1.0
@@ -67,7 +67,7 @@ static func hunting(n: Npc) -> float: return (1.15 if n.id == Game.slayer.npc an
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	if n.def.has("slayer") and Game.lvl("slayer") < int(n.def.slayer):
-		Game.say("You need a Slayer level of %d to harm this creature." % n.def.slayer)
+		Game.say("You need a Lore level of %d to harm this creature." % n.def.slayer)
 		return false
 	if n.id == "hollow_king" and Game.quests.king < 3:
 		Game.say("A cold force holds you back.")
@@ -107,9 +107,10 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		Game.stats_changed.emit()
 	var dmg := 0
 	var weak := weak_to(n, spell)
+	var beat := Beat.reward(n)
 	var after := hunting(n)
-	var hit: bool = randf() < hit_chance(attack_roll(kind) * after * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false)
-	var top := ceili(max_hit(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)))
+	var hit: bool = randf() < hit_chance(attack_roll(kind) * after * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false) or beat[1]
+	var top := ceili(max_hit(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)) * float(beat[0]))
 	if hit: dmg = randi_range(1 if top > 0 else 0, top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0
@@ -193,11 +194,13 @@ static func give_xp(dmg: int, kind: String) -> void:
 			if st == 3: for s: String in ["attack", "strength", "defence"]: Game.add_xp(s, dmg * 1.33)
 			else: Game.add_xp(MELEE_STYLES[st][1], dmg * 4.0)
 
-static func npc_attack(n: Npc, p: Player, kind: String) -> void:
+static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	# acc is the monster's accuracy. Weak ones have a large minus, so they mostly miss.
 	var roll := (int(n.def.atk) + 9) * maxi(8, 64 + int(n.def.get("acc", 0)))
 	var hit := randf() < hit_chance(roll, defence_roll(kind))
-	var dmg := randi_range(0, int(n.def.max)) if hit else 0
+	# A light or a heavy blow is rounded by chance, so that it comes out right on the whole.
+	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force
+	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
 	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = 0
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
@@ -240,7 +243,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			var pts: int = 10 + mini(10, int(DB.NPCS[n.id].level) / 5) + Knacks.percent("slayer")
 			Game.slayer.points += pts
 			Game.slayer.npc = ""
-			Game.say("That was the last of them. You earn %d Slayer points. Captain Rhea will have another job." % pts, Color("#7f0000"))
+			Game.say("That was the last of them. You earn %d Lore points. Captain Rhea will have another job." % pts, Color("#7f0000"))
 			Game.event("slay")
 			Game.note("slay", n.id)
 			Sfx.jingle("slayer_done")

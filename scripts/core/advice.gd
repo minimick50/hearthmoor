@@ -22,8 +22,8 @@ static func list() -> Array:
 		if ready: var r := _place(o.tile); ripe[r] = int(ripe.get(r, 0)) + 1
 	if not ripe.is_empty(): out.append(["potato", "Something is ready to pick", ", ".join(ripe.keys().slice(0, 4)) + ("" if ripe.size() <= 4 else ", and %d more places" % (ripe.size() - 4)), Callable()])
 	# ---------------- already begun
-	if int(Game.slayer.left) > 0: out.append(["rhea_helm", "Slayer: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], _up(DB.NPCS[Game.slayer.npc].get("where", "Captain Rhea is waiting to hear how it went")) + ".", func() -> void: win.open_beasts(Game.slayer.npc)])
-	elif cb >= 8: out.append(["steel_sword", "Ask Captain Rhea for an assignment", "Hearthmoor. Slayer experience, and points to spend.", Callable()])
+	if int(Game.slayer.left) > 0: out.append(["rhea_helm", "Lore: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], _up(DB.NPCS[Game.slayer.npc].get("where", "Captain Rhea is waiting to hear how it went")) + ".", func() -> void: win.open_beasts(Game.slayer.npc)])
+	elif cb >= 8: out.append(["steel_sword", "Ask Captain Rhea for an assignment", "Hearthmoor. Lore experience, and points to spend.", Callable()])
 	var order: Dictionary = Orders.now()
 	if not order.is_empty(): out.append(["tr_guild_hat", "Finish your order", "%s: %d to go. Any orders board." % [Orders.words(order), order.left], Callable()])
 	var going: Array = DB.QUESTS.keys().filter(func(q: String) -> bool: return Quest.active(q))
@@ -48,9 +48,9 @@ static func list() -> Array:
 	low.erase("hitpoints")
 	low.sort_custom(func(a: String, b: String) -> bool: return float(Game.xp[a]) < float(Game.xp[b]))
 	for s: String in low.slice(0, 3):
-		if Game.lvl(s) >= 99: continue
+		if Game.lvl(s) >= DB.TOP: continue
 		var way := best_way(s)
-		out.append([_picture(s), "%s, level %d: %s" % [s.capitalize(), Game.lvl(s), way[1]], _up(way[2]) + ".", func() -> void: win.open_guide(s, true)])
+		out.append([_picture(s), "%s, level %d: %s" % [DB.skill_name(s), Game.lvl(s), way[1]], _up(way[2]) + ".", func() -> void: win.open_guide(s, true)])
 	return out
 
 ## The most advanced way to train a skill that the player is ready for. Things done "anywhere" are kept for when there is nothing better.

@@ -90,7 +90,7 @@ static func _water(k: Pack, t: Node) -> void:
 	Game.flags["glass_sip"] = 0
 	Game.hp = 50
 	t.ticks(52)
-	t.check(Game.hp in [42, 43, 44, 45], "the glare costs 6 Hitpoints in half a minute, left with %d" % Game.hp)
+	t.check(Game.hp in [42, 43, 44, 45], "the glare costs 6 Health in half a minute, left with %d" % Game.hp)
 	Game.flags["glass_sips"] = 2
 	Game.hp = 50
 	t.ticks(60)
@@ -165,7 +165,7 @@ static func _gathering(k: Pack, t: Node) -> void:
 	t.fresh(90)
 	Game.give("greater_magic_potion_3")
 	Actions.drink(t.slot("greater_magic_potion_3"), DB.items["greater_magic_potion_3"])
-	t.check(Game.cur("magic") == 90 + 18, "a greater magic potion gives 18 levels at 90")
+	t.check(Game.cur("magic") == 90 + 18, "a greater spellwork draught gives 18 levels at 90")
 	Game.give("glare_drops")
 	Actions.item_action(t.slot("glare_drops"), "Blink-in")
 	p.teleport(k.at(62, 32))
@@ -365,12 +365,12 @@ static func _after(k: Pack, t: Node) -> void:
 	var altar := _obj("rune_altar", "rune", "star")
 	for x: String in ["runecraft", "magic", "agility"]: Game.xp[x] = float(DB.xp_for(90))
 	_use(t, altar, "Craft-rune")
-	t.check(Game.count("star_rune") == 20 and Game.xp.runecraft > DB.xp_for(90) + 270.0, "star runes")
+	t.check(Game.count("star_rune") == 20 and Game.xp.runecraft > DB.xp_for(90) + 270.0, "star motes")
 	for s: String in ["great_gale", "great_torrent", "great_landslip", "great_wildfire"]:
 		for r: String in DB.spell(s).runes: Game.give(r, 20)
 		t.check(Actions.can_cast(s, true), "can cast " + s)
 	Game.equip = {"weapon": {"id": "lens_staff", "qty": 1}}
-	t.check(Actions.rune_free("star_rune"), "the lens staff saves star runes")
+	t.check(Actions.rune_free("star_rune"), "the lens staff saves star motes")
 	Game.give("law_rune", 5); Game.give("earth_rune", 5); Game.give("fire_rune", 5)
 	Actions.cast_self("wells_tele")
 	t.ticks(8)

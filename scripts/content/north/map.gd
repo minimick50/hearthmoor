@@ -257,7 +257,7 @@ static func _deep(m: MapData) -> void:
 	for n: Array in [[20, 13], [26, 10], [24, 29], [34, 21], [36, 36], [43, 35], [40, 14], [51, 22], [52, 27]]: a.npc("pit_mole", n[0], n[1], 3)
 	# Level 2
 	for r: Array in [["cobalt", 20, 13], ["cobalt", 24, 9], ["cobalt", 44, 16], ["cobalt", 45, 24], ["gem", 31, 7], ["gem", 42, 33], ["gem", 21, 30], ["coal", 28, 16], ["coal", 35, 24], ["coal", 28, 25], ["coal", 36, 33], ["coal", 30, 34], ["coal", 19, 25], ["gold", 34, 17], ["gold", 46, 20]]: _rock(b, r)
-	for r: Array in [[25, 33], [27, 34], [24, 35 - 3], [39, 31]]: _rock(b, ["fine", r[0], r[1]], {"name": "Fine rune essence"})
+	for r: Array in [[25, 33], [27, 34], [24, 35 - 3], [39, 31]]: _rock(b, ["fine", r[0], r[1]], {"name": "Fine raw motestone"})
 	_put(b, [["torch", 23.5, 18.4], ["torch", 32.5, 24.4], ["torch", 44.5, 29.4], ["torch", 28.5, 8.5], ["mine_cart", 26.5, 22.5, 60], ["ore_heap", 35.5, 28.5], ["glow_shroom", 34.4, 12.4], ["glow_shroom", 41.6, 9.6], ["stalagmite", 26.5, 12.5], ["stalagmite", 40.5, 19.5], ["stalagmite", 33.5, 31.5]])
 	for n: Array in [[24, 16], [34, 9], [40, 22], [36, 28], [28, 30], [21, 21]]: b.npc("rock_biter", n[0], n[1], 3)
 	b.npc("miner_top", 11, 24, 2)

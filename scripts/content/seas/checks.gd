@@ -82,7 +82,7 @@ static func _pieces(k: Pack, t: Node) -> void:
 	var p: Player = Game.player
 	t.fresh(14)
 	await t.talk("mabry", {"sort them out": 1})
-	t.check(not Quest.started("pieces"), "Mabry wants somebody with a little Prayer")
+	t.check(not Quest.started("pieces"), "Mabry wants somebody with a little candlelight")
 	t.fresh(50)
 	k.refresh()
 	await t.talk("mabry", {"sort them out": 1})
@@ -174,9 +174,9 @@ static func _lorn(k: Pack, t: Node) -> void:
 	var way: Array = w.find_path(k.spot("The King's Road", 18, 20), k.spot("The King's Road", 68, 19))
 	t.check(not way.is_empty() and way.back() == k.spot("The King's Road", 68, 19), "the King's Road is open from end to end")
 	Game.inv.fill(null)
-	k.Ash.coffer(); t.check(Game.free_slots() == 28, "the coffer waits for quiet")
+	k.Ash.coffer(); t.check(Game.free_slots() == Game.INV_SIZE, "the coffer waits for quiet")
 	for i in 8: var g := w._add_npc("ghoul", k.spot("The King's Road", 40, 19), 2); g.temp = true; k.Ash.road_down(g); w.remove_npc(g)
-	k.Ash.coffer(); t.check(Game.free_slots() < 28 and k.flag("road") == 0, "and then pays")
+	k.Ash.coffer(); t.check(Game.free_slots() < Game.INV_SIZE and k.flag("road") == 0, "and then pays")
 	for r: String in DB.spell("ash_tele").runes: Game.give(r, 5)
 	Actions.cast_self("ash_tele"); t.ticks(8); t.check(p.tile == Vector2i(61, 25), "Ashfields Teleport")
 	Actions.toggle_prayer("second_wind")
@@ -241,7 +241,7 @@ static func _light(k: Pack, t: Node) -> void:
 	t.ticks(4)
 	t.check(Game.world.is_in("The Long Shoal"), "the far end comes out on the Long Shoal, at %s" % p.tile)
 	Game.inv.fill(null)
-	var fl := _obj("washed_up"); t.near(fl); p.interact(fl, "Search"); t.ticks(5); t.check(Game.free_slots() < 28 and fl.depleted, "wreckage")
+	var fl := _obj("washed_up"); t.near(fl); p.interact(fl, "Search"); t.ticks(5); t.check(Game.free_slots() < Game.INV_SIZE and fl.depleted, "wreckage")
 	# The signal lamp
 	Sailing.give_raft(); Game.boat.port = "gull"; Game.world.boat.moor(); Sailing.board("gull"); Game.world.open_sea()
 	p.walk_to(Vector2i(100, 122)); t.ticks(40)
@@ -437,7 +437,7 @@ static func _cole(k: Pack, t: Node) -> void:
 	var east: Array = w.find_path(far, k.spot("The Lava Tubes", 49, 33)); t.check(not east.is_empty() and east.back() == k.spot("The Lava Tubes", 49, 33), "the way to the Clinker")
 	_arm("sunsteel")
 	Game.equip.weapon.id = "sunsteel_sword"
-	Game.xp.slayer = float(DB.xp_for(60)); p.teleport(k.spot("The Lava Tubes", 14, 14)); k.North.challenge(); t.check(not k.Bosses.busy(), "she needs level 70 Slayer")
+	Game.xp.slayer = float(DB.xp_for(60)); p.teleport(k.spot("The Lava Tubes", 14, 14)); k.North.challenge(); t.check(not k.Bosses.busy(), "she needs level 70 Lore")
 	Game.xp.slayer = float(DB.xp_for(82))
 	for dodge: bool in [true, false]:
 		p.teleport(k.spot("The Lava Tubes", 14, 14))
@@ -463,7 +463,7 @@ static func _gather(k: Pack, t: Node) -> void:
 	p.stop(); Sailing.dock("cinder")
 	for r: Array in [["crab", "fire", {"raw_crab": 1}, []], ["squid", "fire", {"raw_squid": 1}, []], ["sturgeon", "fire", {"raw_sturgeon": 1}, []], ["moonfish", "fire", {"raw_moonfish": 1}, []], ["captains_curry", "fire", {"squid": 1, "baked_potato": 1, "spice": 1}, []], ["butterfly_jar", "furnace", {"molten_glass": 1}, []], ["lantern_glass", "furnace", {"molten_glass": 1}, []], ["storm_lantern", "", {"lantern_glass": 1, "cobalt_bar": 1, "wax_candle": 1}, ["hammer"]], ["shell_shield", "", {"crab_shell": 6, "rope": 1}, ["hammer"]], ["mammoth_cloak", "", {"mammoth_hide": 3, "thread": 3}, ["needle"]], ["tusk_spear", "", {"mammoth_tusk": 1, "elder_plank": 1}, ["knife"]]]: _make(t, r[0], r[1], r[2], r[3])
 	Game.equip = {"weapon": {"id": "tusk_spear", "qty": 1}}
-	t.check(Combat.special().get("name", "") == "Skewer", "the tusk spear has a special attack")
+	t.check(Combat.special().get("name", "") == "Skewer", "the tusk spear has a flourish")
 	for m: String in ["gull", "reef_crab", "ghoul", "bone_hound", "hollow_guard", "rimeling", "snow_ogre", "mammoth", "ember_hound"]: t.check(t.fight(m, 900), "defeat a " + m); p.stop()
 
 static func _extras(k: Pack, t: Node) -> void:
@@ -474,7 +474,7 @@ static func _extras(k: Pack, t: Node) -> void:
 	t.check(DB.NPCS.ghoul.has("aggro"), "the dead bite first")
 	for d: String in ["ashfields", "isles"]: for tier: String in ["easy", "medium", "hard"]: Game.goals["claim_%s_%s" % [d, tier]] = true
 	k.Ash.peace(); t.check(not DB.NPCS.ghoul.has("aggro") and k.Ash.power() == 3.25, "until they know you")
-	_arm("sunsteel"); t.fight("ghoul"); t.ticks(3); t.check(Game.has("bones"), "bones walk into your bag")
+	_arm("sunsteel"); t.fight("ghoul"); t.ticks(3); t.check(Game.has("bones"), "bones walk into your satchel")
 	Sailing.give_raft(); Game.inv.fill(null); k.act(_obj("mooring", "port", "gull"), "Board"); t.check(Game.boat.port == "gull", "the boat is brought for nothing")
 	var salt := 0
 	for i in 10: Game.inv.fill(null); k.noted("cook", "smoked_tuna", 1); salt += Game.count("salt")

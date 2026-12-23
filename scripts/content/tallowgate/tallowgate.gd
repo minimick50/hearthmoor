@@ -176,7 +176,7 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 			Game.hud.open_bank()
 		"advice_1", "advice_2":
 			var worth := 500 if item == "advice_1" else 2500
-			var names: Array = DB.SKILLS.map(func(s: String) -> String: return s.capitalize())
+			var names: Array = DB.SKILLS.map(func(s: String) -> String: return DB.skill_name(s))
 			Game.hud.pick("%s XP in which skill?" % Ui.commas(worth), names, func(i: int) -> void:
 				if Game.remove_item(item): Game.add_xp(DB.SKILLS[i], worth); Game.say("You read it twice. It was good advice."))
 		"notched_stick": Game.say("Three notches as wide as your palm, two as wide as your thumb, one as wide as a finger, and four like barleycorns.")
@@ -425,7 +425,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"holt": await _holt(t)
 		"crumb": await Kitchen.talk(t)
 		"loam":
-			await t.npc("Staves, runes, and one eyebrow that glows. I don't sell the eyebrow.")
+			await t.npc("Staves, motes, and one eyebrow that glows. I don't sell the eyebrow.")
 			if await t.ask(["Show me the rest.", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("loam")
 		"wick":
 			await t.npc("Melt the fat for tallow, wind the thread, dip it twice. That's a candle. That's the whole city, really.")
@@ -637,7 +637,7 @@ func _quill(t: Talk) -> void:
 	await t.npc("I only need it for my records.")
 	await t.me("Whose records?")
 	await t.npc("That is a very good question. Would you sign for it?")
-	var kept := await t.ask(["Give him the stick.", "Give him a copy. (Crafting 15)", "Keep the stick."])
+	var kept := await t.ask(["Give him the stick.", "Give him a copy. (Handcraft 15)", "Keep the stick."])
 	if kept == 1 and Game.lvl("crafting") < 15: await t.npc("That is a pencil with a line drawn on it. I'll make a note that you were helpful."); kept = 2
 	elif kept == 1: await t.npc("How very well made. Nearly the same weight. I'll file it with the others that are nearly the same.")
 	elif kept == 0: Game.remove_item("notched_stick"); await t.npc("Thank you. You have no idea how rarely people simply hand things over.")
@@ -654,7 +654,7 @@ func _quill(t: Talk) -> void:
 		await t.npc("I see. I'm sure we'll meet again, and you can show me how you say it.")
 	Quest.to("notches", 4)
 
-const GOODS := [["Pit wraps", "pit_wraps", 25], ["Pit boots", "pit_boots", 60], ["Strength potion", "strength_potion_3", 3], ["Page of advice", "advice_1", 8]]
+const GOODS := [["Pit wraps", "pit_wraps", 25], ["Pit boots", "pit_boots", 60], ["Brawn draught", "strength_potion_3", 3], ["Page of advice", "advice_1", 8]]
 func _holt(t: Talk) -> void:
 	await t.npc("This is the Pit. Ten fighters, one at a time. Bleed on the sand, not the steps.")
 	while true:

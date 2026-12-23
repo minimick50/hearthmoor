@@ -193,13 +193,13 @@ func _fine_runes(o: WorldObject) -> bool:
 	var r: String = o.data.rune
 	var a: Array = DB.ALTARS[r]
 	if n == 0: return false
-	if not Actions.need("runecraft", a[0], "craft %s runes" % r): return true
+	if not Actions.need("runecraft", a[0], "craft %s motes" % r): return true
 	Game.remove_item("fine_essence", n)
 	var made := n * (1 + Game.lvl("runecraft") / int(a[2]))
 	Game.give(r + "_rune", made)
 	Game.add_xp("runecraft", n * float(a[1]) * 1.6)
 	Game.player.model.play("pray", 1.0)
-	Game.say("The fine essence hums in tune. %d %s runes settle in your hands." % [made, r])
+	Game.say("The fine motestone hums in tune. %d %s motes settle in your hands." % [made, r])
 	Game.event("essence")
 	Game.note("rune", r + "_rune", made)
 	Sfx.play("magic")
@@ -220,7 +220,7 @@ func noted(kind: String, what: String, n: int) -> void:
 		"lap": Eastbank.lap()
 		"buy":
 			if what == "pickett_pie" and Goals.claimed("eastbank", "easy"): Game.give("coins", int(DB.items.pickett_pie.value) / 2 * maxi(1, n)); Game.say("\"Half price for you, love,\" says Ma Pickett.")
-		"equip": if what == "bandit_coif" and Quest.at("thieves", 1): Quest.to("thieves", 2); Game.say("You pull on the coif. A bandit nods at you. You nod back. That was the interview.")
+		"equip": if what == "bandit_coif" and Quest.at("thieves", 1): Quest.to("thieves", 2); Game.say("You pull on the hood. A bandit nods at you. You nod back. That was the interview.")
 		"quest", "open", "talk": calm(); paint()
 
 func _ate(what: String) -> void:
