@@ -140,7 +140,7 @@ func build_late(m: MapData) -> void:
 		m.icons.append(["dungeon", at.x + big[0] / 2, at.y])
 		# Orla has been here with her chalk. Her board goes on whichever side there is room.
 		var right: bool = not d.get("left", false) and not m.blocked[m.idx(at.x + big[0], at.y + big[1] - 1)] and not m.walls[m.idx(at.x + big[0], at.y + big[1] - 1)]
-		var bx: float = at.x + big[0] + 0.45 if right else at.x - 0.45
+		var bx: float = at.x + big[0] + 0.65 if right else at.x - 0.65
 		for q: String in ["dl_post", "dl_no_%d" % d.lv]: m.put(q, bx, at.y + big[1] - 0.25, -6.0 if right else 6.0)
 	var o: Vector2i = clear.call(m, 60, 71)
 	m.npc("dl_orla", o.x, o.y, 1)

@@ -46,7 +46,7 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] Hills for the caves to go into, and nine doors that each still have a little of their house
 - [x] Inside: Orla's rope in the daylight, a floor for every boss, and lights that belong there
 - [x] Stalls, the Kettle, the furnace, the bank counter, the candle altar, the mote wells, garden beds that were beds, and Fenn's furniture in place of the usual log, net, rope and pipe
-- [x] A tool that lists whatever floats, is buried, or sticks into something else. Buildings stand level, and trees go down into the slope
+- [x] tests/odd_ones_out.gd lists whatever floats, is buried, or sticks into something else. Buildings stand level, trees go down into the slope, and loose things do not stand inside fixed ones
 - [x] The frozen village dug out as far as the eaves
 
 ## Ideas for next, not started

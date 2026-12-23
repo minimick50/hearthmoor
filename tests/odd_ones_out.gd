@@ -37,7 +37,11 @@ func run() -> void:
 		for a: float in [-0.7, 0.0, 0.7]: for b: float in [-0.7, 0.0, 0.7]:
 			var g := m.height(x + c2.x + bx * a / 0.7, z + c2.z + bz * b / 0.7); g0 = minf(g0, g); g1 = maxf(g1, g)
 		all.append([nm, x + c.x, z + c.z, hx, hz, base + bb.position.y * sc, base + bb.end.y * sc, g0, g1, isobj])
-	for k: String in m.decor: for d: Array in m.decor[k]: add.call(k, d[0], d[1], deg_to_rad(d[2]), d[3], d[4], false)
+	for key: int in m.chunks:
+		if key >= 1 << 20: continue
+		for k: String in m.chunks[key]:
+			var r: PackedFloat32Array = m.chunks[key][k]
+			for i in range(0, r.size(), 5): add.call(k, r[i], r[i + 2], r[i + 3], r[i + 4], r[i + 1] - m.height(r[i], r[i + 2]), false)
 	for o: WorldObject in w.objects:
 		if o.model_id == "" or o.tile.y >= MapData.SURFACE_H: continue
 		if o.data.has("sea") or o.def.get("sea", false): continue

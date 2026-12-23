@@ -235,6 +235,7 @@ func build() -> void:
 	_heights()
 	_finish()
 	_settle()
+	_sort_decor()
 
 ## A piece of the map with its own coordinates.
 func plot(name: String, x: int, z: int, w: int, h: int) -> Plot:
@@ -713,7 +714,7 @@ func hill(x: float, z: float, rx: float, rz: float, by: float) -> void: hills.ap
 
 ## These stand on level ground, and the hill goes round them: what they are called, or the start of it.
 const LEVELS := ["dl_in_", "old_door", "sold_door", "jk_gate", "haulage_door", "steam_gate", "glass_burrow", "snow_ho", "gap_gate", "glass_gate", "undertow", "cove_mouth", "ice_", "tube_mouth", "clinker_ladder", "shoal_ladder", "long_stair", "crypt_stairs", "em_stone", "mushroom_ring", "haze_gate", "punt_stop", "kiln", "tr_clamp", "cold_spring", "ag_"]
-const LEVEL_DECOR := ["glass_statue_man", "glass_statue_goat", "glass_statue_sheep"]
+const LEVEL_DECOR := ["glass_statue_man", "glass_statue_goat", "glass_statue_sheep", "boat_brig", "boat_cutter", "lighthouse", "bench", "crate_stack", "crate", "barrel_group", "tent", "bed", "limestone_block", "table", "ab_window"]
 func _level_out() -> void:
 	for o in objects:
 		if o.z >= SURFACE_H or not LEVELS.any(func(k: String) -> bool: return o.id.begins_with(k)): continue
@@ -721,7 +722,9 @@ func _level_out() -> void:
 		var e := 2 if WorldObject.row(o.id).get("model", "") == "gate_bar" else 1
 		for j in range(-1, f.y + 1): for i in range(-e, f.x + e): if inside(o.x + i, o.z + j) and not g(o.x + i, o.z + j) in [T.WATER, T.DOCK]: flat[idx(o.x + i, o.z + j)] = 1
 	for k: String in LEVEL_DECOR:
-		for d: Array in decor.get(k, []): for j in range(-1, 2): for i in range(-1, 2): if inside(int(d[0]) + i, int(d[1]) + j) and not g(int(d[0]) + i, int(d[1]) + j) in [T.WATER, T.DOCK]: flat[idx(int(d[0]) + i, int(d[1]) + j)] = 1
+		for d: Array in decor.get(k, []):
+			var e := {"boat_brig": 4, "lighthouse": 2, "tent": 2, "boat_cutter": 3}.get(k, 1) as int
+			for j in range(-e, e + 1): for i in range(-e, e + 1): if inside(int(d[0]) + i, int(d[1]) + j) and not g(int(d[0]) + i, int(d[1]) + j) in [T.WATER, T.DOCK]: flat[idx(int(d[0]) + i, int(d[1]) + j)] = 1
 
 ## A tree on a slope goes down into it, and does not stand on tiptoe. Only what is tall is moved, and only by what its foot needs.
 func _settle() -> void:
@@ -913,7 +916,29 @@ func _heath() -> void:
 const BEHIND := [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]]
 const BESIDE := [[-1, 0], [1, 0]]
 const SOLID := {"cove_mouth": BEHIND, "ice_mouth": BEHIND, "ice_exit": BEHIND, "tube_mouth": BEHIND, "clinker_ladder": BEHIND, "undertow": BEHIND, "shoal_ladder": BEHIND, "old_door": BESIDE, "jk_gate": BESIDE, "punt_stop": [[-1, 0], [1, 0], [0, -1]]}
+## Things that can be picked up and put somewhere else do not stand inside things that cannot. A boulder does not lie in the middle of a woodpile.
+const LOOSE := ["planter", "bollard", "bench", "barrel", "barrel_group", "crate", "crate_stack", "haybale", "sacks", "basket", "boulder", "boulder_snow", "bush", "stump_big", "stump_small", "basalt"]
+const HEAPS := ["lumber_pile", "ore_heap", "woodpile", "plank_pile", "hay_cart", "wreck_small", "wreck_merchant"]
+func _tidy() -> void:
+	var there := {}
+	var big := {}
+	for o in objects:
+		var f: Vector2i = WorldObject.footprint(o)[0]
+		if o.id in ["tree", "fire"] or WorldObject.row(o.id).get("free", false): continue
+		for j in f.y: for i in f.x: there[Vector2i(o.x + i, o.z + j)] = true; if f.x * f.y > 1: big[Vector2i(o.x + i, o.z + j)] = true
+	for k: String in LOOSE:
+		if not decor.has(k): continue
+		decor[k] = decor[k].filter(func(d: Array) -> bool:
+			var t := Vector2i(int(d[0]), int(d[1]))
+			if there.has(t): blocked[idx(t.x, t.y)] = 0; return false
+			for c: Vector2 in [Vector2(-0.4, -0.4), Vector2(0.4, -0.4), Vector2(-0.4, 0.4), Vector2(0.4, 0.4)]: if big.has(Vector2i(int(d[0] + c.x), int(d[1] + c.y))): blocked[idx(t.x, t.y)] = 0; return false
+			if k in ["boulder", "boulder_snow", "bush", "stump_big", "stump_small"]:
+				for h: String in HEAPS: for q: Array in decor.get(h, []):
+					if Vector2(q[0] - d[0], q[1] - d[1]).length() < 1.3: blocked[idx(t.x, t.y)] = 0; return false
+			return true)
+
 func _solid() -> void:
+	_tidy()
 	# Nothing grows inside the great hollow tree.
 	for h in objects.filter(func(o: Dictionary) -> bool: return o.id == "elder_hollow"):
 		objects = objects.filter(func(o: Dictionary) -> bool: return not (o.id in ["tree", "oak", "maple"] and Vector2(o.x - h.x - 1.0, o.z - h.z - 1.0).length() < 3.4))
