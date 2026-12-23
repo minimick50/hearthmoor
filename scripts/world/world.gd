@@ -453,7 +453,9 @@ func _shadows() -> void:
 
 # ---------------------------------------------------------------- firelight
 ## what gives light: height, reach, strength, colour. Only the nearest few are switched on, because every light costs time.
-static var GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"], "great_candle": [12.6, 22.0, 1.6, "#ffc060"]}
+static var GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 2.0, "#ff8a3a"], "furnace": [0.8, 5.0, 1.6, "#ff7a2a"], "range": [0.7, 3.5, 0.9, "#ff8a3a"], "candle_stand": [1.4, 4.5, 0.9, "#ffc070"], "lava_pool": [0.5, 5.0, 1.8, "#ff5a1a"], "lamp_post": [2.0, 5.5, 0.35, "#ffd080"], "great_candle": [12.6, 22.0, 1.6, "#ffc060"],
+	# Daylight at the bottom of a ladder.
+	"ladder_up": [2.2, 6.5, 1.6, "#ffe9b8"], "hollow_out": [2.2, 6.5, 1.6, "#ffe9b8"], "jk_out": [2.2, 6.5, 1.6, "#ffe9b8"], "ladder_out": [2.2, 6.5, 1.6, "#ffe9b8"], "spring_way": [2.2, 6.0, 1.2, "#ffe0a0"], "vault_out": [2.2, 6.0, 1.2, "#ffe0a0"], "stair_out": [2.2, 6.5, 1.6, "#ffe9b8"]}
 const LAMPS := 6
 var fires: Array = []
 var lamps: Array[OmniLight3D] = []

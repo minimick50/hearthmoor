@@ -256,7 +256,7 @@ func guide() -> void:
 				else: await npc("Nothing that you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
 			4:
 				await npc("Go down the steps on the west side of the square. That's the Trades Cellar. Bettany has orders for sixteen trades, and she pays for all of them.")
-				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla by the bread wagon knows a dungeon for everybody.")
+				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla, by Patch and Thread, knows a dungeon for everybody.")
 			_: return
 
 func trader() -> void:

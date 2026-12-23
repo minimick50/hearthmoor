@@ -23,7 +23,7 @@ func tables() -> Dictionary: return {
 	"OBJECTS": {
 		"long_stair": {"name": "The Long Stair", "model": "way_long", "opt": ["Climb-down", "Look-at"], "ex": "It goes down. Then it goes on going down.", "h": 1.2},
 		"stair_door": {"name": "Stair door", "model": "shut_door", "opt": ["Open"], "ex": "It leads down. They all lead down.", "h": 2.4},
-		"stair_out": {"name": "Rope", "model": "ladder", "opt": ["Climb-out"], "ex": "Somebody at the top is holding the other end. Probably.", "h": 2.4}},
+		"stair_out": {"name": "Rope", "model": "dl_rope", "opt": ["Climb-out"], "ex": "Somebody at the top is holding the other end. Probably.", "h": 2.4}},
 	"DIARIES": {"stair": {"name": "The Long Stair", "giver": "low", "tiers": {
 		"easy": {"tasks": [["ls_e1", "Clear a floor of the Long Stair", {"do": ["stair", ""]}], ["ls_e2", "Reach floor 10", {"do": ["stair", "10"]}]], "rewards": {"items": [["advice_1", 2], ["coins", 2000]]}},
 		"medium": {"tasks": [["ls_m1", "Reach floor 20", {"do": ["stair", "20"]}], ["ls_m2", "Clear 100 floors", {"do": ["stair", ""], "n": 100}]], "rewards": {"items": [["advice_2", 2], ["coins", 15000]]}},

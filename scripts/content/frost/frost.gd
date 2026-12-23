@@ -26,7 +26,7 @@ func tables() -> Dictionary: return {
 		"jk_helper": {"skin": "#d8a880", "hair": "#4a3424", "shirt": "#3f6a8a", "legs": "#3a3a42", "feet": "#2a231c", "trim": "#d8d0b8", "show": [], "parts": ["hood", "tunic", "sleeves", "gauntlets", "trousers", "boots"], "head": "#3f6a8a", "variants": [{"shirt": "#8a3a30", "head": "#8a3a30"}, {"shirt": "#4a7a3a", "head": "#4a7a3a", "skin": "#8a5a3a"}, {"shirt": "#6a4a8a", "head": "#6a4a8a"}, {"shirt": "#b08a3a", "head": "#b08a3a", "skin": "#5f3d28"}, {"shirt": "#3f6a8a"}]}},
 	"OBJECTS": {
 		"jk_gate": {"name": "Frozen gate", "model": "way_frost", "opt": ["Go-through", "Look-at"], "ex": "Cold comes out of it like water. Somebody has written BRING AN AXE.", "h": 2.4},
-		"jk_out": {"name": "Way out", "model": "ladder", "opt": ["Climb-out"], "ex": "It is warmer up there. It is warmer everywhere.", "h": 2.4},
+		"jk_out": {"name": "Way out", "model": "way_up", "opt": ["Climb-out"], "ex": "It is warmer up there. It is warmer everywhere.", "h": 2.4},
 		"jk_fire": {"name": "Brazier", "model": "jk_brazier_cold", "opt": ["Light"], "ex": "One of four.", "h": 1.6},
 		"jk_roots": {"name": "Frozen roots", "model": "big_root", "opt": ["Chop"], "ex": "Dead wood, and a lot of it.", "h": 1.4}},
 	"CLIMATES": {"jk_yard": ["#8aa8c8", "#c8dcec", 14.0, 44.0, "#b0c4dc", 0.74, "#e8f0ff", 0.60]},

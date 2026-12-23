@@ -10,6 +10,8 @@ func _init() -> void: id = "delves"
 
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 ## How much ground each way in stands on, and how tall it is for the mouse. The rest are three by two.
+## What each boss room is lit by.
+const LIGHT := {15: "candle_stand", 20: "glow_shroom", 25: "lt_honey", 30: "brazier", 35: "gas_lamp", 40: "lt_drowned", 45: "hang_lamp", 50: "gas_lamp", 55: "glass_lantern", 60: "sands_brazier", 65: "ruin_lantern", 70: "lt_ice", 75: "brazier", 80: "candle_stand", 85: "lt_star", 90: "hang_lamp", 95: "gas_lamp", 100: "brazier"}
 const WIDE := {"dm_wax": [2, 2], "dm_clock": [2, 2], "dm_barrow": [3, 3], "dm_hull": [4, 2]}
 const TALL := {"dm_wax": 1.4, "dm_clock": 4.4, "dm_star": 1.2, "dm_hearth": 4.4, "dm_barrow": 2.0, "dm_glacier": 2.4, "dm_hull": 2.2, "dm_choir": 2.2, "dm_baths": 2.3, "dm_kilns": 2.3, "dm_garden": 2.2, "dl_sandmouth": 2.2, "dm_court": 1.6}
 
@@ -20,7 +22,7 @@ static func shut(lv: int) -> bool: return cleared(lv) == 0 and not (Tricks.lv ==
 
 func tables() -> Dictionary:
 	var things := {
-		"dl_out": {"name": "Rope", "model": "ladder", "opt": ["Climb-out"], "ex": "Orla's rope. It has knots in it, and a biscuit.", "h": 2.4},
+		"dl_out": {"name": "Rope", "model": "dl_rope", "opt": ["Climb-out"], "ex": "Orla's rope. It has knots in it, and a biscuit.", "h": 2.4},
 		"dl_chest": {"name": "Heavy chest", "model": "strongbox", "opt": ["Open"], "ex": "It opens for whoever beat the last person to say that it was theirs.", "h": 1.0},
 		"dl_cache": {"name": "Delver's cache", "model": "crate", "opt": ["Search"], "ex": "Somebody left this for the next person, and then did not come back.", "h": 0.9}}
 	things.merge(Tricks.OBJECTS)
@@ -30,6 +32,7 @@ func tables() -> Dictionary:
 		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It is waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
 	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % d.name, {"do": ["delve", str(d.lv)]}])
 	return {"NPCS": R.npcs(Bosses.brain), "LOOKS": R.LOOKS, "OBJECTS": things,
+		"GLOW": {"dl_out": [2.2, 7.0, 1.7, "#ffe9b8"], "lt_honey": [1.4, 6.5, 2.2, "#ffb040"], "lt_drowned": [1.4, 6.5, 2.0, "#8fe8d8"], "lt_star": [0.9, 6.0, 1.9, "#c8b0ff"], "lt_ice": [0.9, 6.0, 1.6, "#a8e0ff"]},
 		"TRACKS": {"under": ["Candle, String, Biscuit", "The Unders, near the top."], "under_deep": ["No Candle", "The Unders, further down."]},
 		"CLIMATES": {"dl_honey": ["#0a0602", "#140c04", 13.0, 36.0, "#c0a070", 0.62, "#ffd080", 0.40], "dl_choir": ["#040c0c", "#081616", 13.0, 36.0, "#88b0a8", 0.62, "#b8f0e0", 0.34], "dl_hearth": ["#0c0604", "#1a0c06", 15.0, 42.0, "#c0a090", 0.66, "#ffc080", 0.44]},
 		"COLLECTION": {"The Unders": R.ALL.map(func(d: Dictionary) -> String: return d.item) + ["dl_lamp", "dl_hat", "dl_coat", "dl_trews"]},
@@ -88,7 +91,8 @@ func _dig(m: MapData, d: Dictionary) -> void:
 	for r: Rect2i in halls + [first]:
 		_dress(p, r, d.props, road, kept, 7, true)
 		_dress(p, r, d.small, road, kept, 8, false)
-	if not lv in [70]: _dress(p, to, ["torch"], road, kept, 6, true)
+	p.put("dl_floor_%d" % lv, mid.x + 0.5, mid.y + 0.5)
+	_dress(p, to, [LIGHT[lv]], road, kept, 6, true)
 	_dress(p, to, d.props, road, kept, 5, true)
 	for i in halls.size():
 		var r: Rect2i = halls[i]

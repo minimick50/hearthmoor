@@ -74,7 +74,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"pickett": _look("#f0c8a0", "#c8c4bc", "#a85a4a", "#6a3a34", "#efe6cf", ["hair_bun", "bodice", "apron", "sleeves_short", "forearms", "skirt", "shoes"], {"build": {"chest": [1.0, 1, 1.05], "torso": [1.1, 1, 1.15]}})},
 	"OBJECTS": {
 		"elder_hollow": {"name": "The Elder Hollow", "model": "elder_hollow", "opt": ["Enter", "Look-up"], "ex": "It has been dead for four hundred years, and has not noticed.", "size": [4, 4], "h": 3.4, "icon": "dungeon"},
-		"hollow_out": {"name": "Way up", "model": "ladder", "opt": ["Climb-up"], "ex": "Roots, daylight and the smell of rain.", "h": 2.4},
+		"hollow_out": {"name": "Way up", "model": "way_up", "opt": ["Climb-up"], "ex": "Roots, daylight and the smell of rain.", "h": 2.4},
 		"web_wall_1": {"name": "Wall of web", "model": "web_wall", "opt": ["Burn", "Look-at"], "ex": "It would hold a cart. It has held several.", "size": [3, 1], "h": 2.4, "gate": true, "if": web(0)},
 		"web_wall_2": {"name": "Wall of web", "model": "web_wall", "opt": ["Burn", "Look-at"], "ex": "This one has buttons in it.", "size": [3, 1], "h": 2.4, "gate": true, "if": web(1)},
 		"web_wall_3": {"name": "Wall of web", "model": "web_wall", "opt": ["Burn", "Look-at"], "ex": "Somebody has knitted a neat hem along the bottom.", "size": [3, 1], "h": 2.4, "gate": true, "if": web(2)},
@@ -104,7 +104,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"pie_cart": {"name": "Ma Pickett's cart", "model": "pie_cart", "opt": ["Browse"], "ex": "The pies are hot. The questions are not welcome.", "size": [2, 1], "h": 1.9},
 		"haulage_door": {"name": "Old haulage way", "model": "haulage_door", "opt": ["Go-in"], "ex": "They took ore out this way before there was a lift. The ogres like the quiet.", "size": [3, 1], "h": 2.6, "icon": "dungeon"},
 		"vault_stairs": {"name": "Trapdoor", "model": "way_vault", "opt": ["Climb-down"], "ex": "It says PRIVATE. Under that it says WE MEAN IT.", "h": 0.4},
-		"vault_out": {"name": "Ladder", "model": "ladder", "opt": ["Climb-up"], "ex": "Back to Nan's front room.", "h": 2.4},
+		"vault_out": {"name": "Ladder", "model": "way_up", "opt": ["Climb-up"], "ex": "Back to Nan's front room.", "h": 2.4},
 		"vault_door": {"name": "Vault door", "model": "vault_door", "opt": ["Open", "Read-scratches"], "ex": "Three numbers, one wheel and a great many scratches.", "size": [3, 1], "h": 2.6},
 		"strongbox": {"name": "Strongbox", "model": "strongbox", "opt": ["Crack"], "ex": "The lock is good. It is not that good.", "h": 0.9},
 		"rope_out": {"name": "Rope", "model": "rope_out", "opt": ["Leave"], "ex": "Up, out, and nobody the wiser.", "h": 2.6},

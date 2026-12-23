@@ -83,7 +83,9 @@ The journal puts quests in order of difficulty, and Warden Tobin will suggest on
 
 ### The Unders
 
-Eighteen dungeons, one for every five renown from 15 to 100. Each has its own monsters, a puzzle that opens the last door, a boss with a trick, and something to keep. Orla Tench, by the silk stall in Hearthmoor, has the list, knows which one suits you next and gives advice about it. The level is on every door. Once you have beaten a boss, its puzzle stays solved.
+Eighteen dungeons, one for every five renown from 15 to 100. Each has its own monsters, a puzzle that opens the last door, a boss with a trick, and something to keep. Orla Tench, by Patch and Thread in Hearthmoor, has the list, knows which one suits you next and gives advice about it. The level is on every door. Once you have beaten a boss, its puzzle stays solved.
+
+Each has its own way in, which says something about what is under it, and Orla's board beside it with the number on. The last one is the door with eighteen lamps, behind the houses south of the square. A lamp lights for every dungeon that you have beaten.
 
 Four quests go with them. Orla has lost her brother down there, and when he is back he has something to say about the stairs. After the last dungeon, talk to him again.
 

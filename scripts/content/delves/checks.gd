@@ -44,6 +44,8 @@ static func run(t: Node, pack: Pack) -> void:
 			t.check(Game.owns(d.item) and pack.cleared(lv) >= 1 and pack.flag("dl_marks") >= lv / 5, "%s: the chest pays" % d.name)
 		pack.leave()
 		t.check(R.which(p.tile) == 0 and Tricks.lv == 0 and not Bosses.going() and Hazard.live.is_empty(), "%s: leaving puts everything away" % d.name)
+		var lit: Node = t.obj("dl_in_100").get_node_or_null("lit")
+		t.check(lit != null and lit.get_child_count() == R.ALL.filter(func(q: Dictionary) -> bool: return int(Game.flags.get("dl_%d" % q.lv, 0)) > 0).size(), "%s: a lamp for every one that has been beaten" % d.name)
 		pack.enter(lv)
 		t.check(not w.is_blocked(R.gate(lv)) or won == 0, "%s: the door knows you the next time" % d.name)
 		pack.leave()

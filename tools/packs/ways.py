@@ -23,7 +23,7 @@ def props(P, g):
         boulders(m, col, [(p+(r*1.1,)) if len(p) == 3 else p for p in pts])
     def candle(m, x, y, z, h, r=.045, lit=True):
         m.cyl((x, y, z), r*1.5, r*1.2, .03, shade(WAX, .92), 8, base=True); m.cyl((x, y, z), r, r*.88, h, WAX, 8, base=True)
-        if lit: m.flame((x, y, z+h), r*.75, r*4.2)
+        if lit: m.box((x, y, z+h+r*1.0), (r*1.0, r*1.0, r*2.4), "#ffb040", (0, 0, 45), top=.12, mat="glow")
     def lamp(m, x, y, z, lit=True): m.cyl((x, y, z+.13), .075, .02, .07, IR, 6, base=True); m.cyl((x, y, z-.09), .055, .065, .21, "#ffcf70" if lit else "#5a6068", 6, base=True, mat="glow" if lit else "vc"); m.cyl((x, y, z-.12), .075, .07, .035, IR, 6, base=True)
     def board(m, x, y, z, w, h, lines, tilt=0, face="#c9a878", ink="#3a2a20", post=True):
         if post: m.box((x, y+.03, z/2), (.07, .07, z), DW, (0, tilt*.4, 0))
@@ -38,7 +38,7 @@ def props(P, g):
         a = 18.4
         m.box((-.42, .02, .74), (.80, 1.86, .06), WO, (a, 0, 0)); [m.box((-.42, y, .775+y*.333), (.80, .10, .03), IR, (a, 0, 0)) for y in (-.6, .6)]; m.ring((-.12, -.2, .74), .07, .014, IR, 8, 4)
         m.box((1.22, .05, .62), (.06, 1.80, .80), WO, (0, 26, 0)); [m.box((1.17, y, .62), (.04, .10, .78), IR, (0, 26, 0)) for y in (-.6, .6)]
-        for x, y, z, r, s in ((.02, -.98, .30, .15, (1.3, .7, 1.6)), (.30, -1.02, .16, .19, (1.5, .9, .9)), (-.20, -1.00, .12, .16, (1.4, .9, .8)), (.62, -1.0, .24, .12, (1, .7, 1.7)), (.10, -1.16, .02, .30, (1.8, 1, .3)), (.0, .55, 1.0, .22, (1.8, 1, .5)), (-.55, .70, 1.02, .20, (1.5, 1, .5))): m.ball((x, y, z), r, shade(WAX, .93+.04*((x*10) % 2)), s, 2)
+        for x, y, z, r, s in ((.02, -.98, .30, .15, (1.3, .7, 1.6)), (.30, -1.02, .16, .19, (1.5, .9, .9)), (-.20, -1.00, .12, .16, (1.4, .9, .8)), (.62, -1.0, .24, .12, (1, .7, 1.7)), (.10, -1.16, .02, .30, (1.8, 1, .3)), (.0, .55, 1.0, .22, (1.8, 1, .5)), (-.55, .70, 1.02, .20, (1.5, 1, .5))): m.ball((x, y, z), r, shade(WAX, .93+.04*((x*10) % 2)), s, 1)
         for x, y, z, h in ((-.92, .80, 1.10, .34), (-.70, .92, 1.05, .22), (-.45, .90, 1.06, .46), (-.20, .93, 1.05, .18), (.05, .90, 1.06, .30), (.92, .80, 1.10, .20), (.92, -.80, .46, .26), (-.92, -.80, .46, .16), (.45, -1.10, .05, .20), (-.30, -1.16, .04, .30)): candle(m, x, y, z, h, .05)
         m.cyl((1.05, .92, 0), .05, .045, 2.35, DW, 6, base=True); m.box((.72, .92, 2.25), (.80, .06, .06), DW); m.box((.60, .92, 1.90), (.50, .05, .46), "#574271"); m.cyl((.60, .87, 1.78), .055, .05, .20, WAX, 8, base=True); m.ball((.60, .87, 2.04), .045, "#ffb040", (1, .7, 1.8), mat="glow"); [m.box((x, .92, 2.17), (.02, .02, .10), IR) for x in (.42, .78)]
     P["dm_wax"] = wax
@@ -292,7 +292,7 @@ def props(P, g):
     P["way_hole"] = hole
     def worm(m):
         """Something long came out of it."""
-        for i in range(12): a = math.tau*i/12; f = math.sin(a) < -.75; m.ball((math.cos(a)*.88, .10+math.sin(a)*.74, .02 if f else .10), .36 if f else .50, shade(SAND, .97+.04*(i % 3)), (1, 1, .42 if f else .75), 2, .05)
+        for i in range(12): a = math.tau*i/12; f = math.sin(a) < -.75; m.ball((math.cos(a)*.88, .10+math.sin(a)*.74, .02 if f else .10), .36 if f else .50, shade(SAND, .97+.04*(i % 3)), (1, 1, .42 if f else .75), 1, .05)
         for k, (r, c) in enumerate(((.66, "#a8845a"), (.54, "#6a5038"), (.42, "#3a2c22"), (.30, DK))): m.cyl((0, .06, .06+k*.012), r, r, .02, c, 16, scale=(1, .84, 1))
         for i, a in enumerate((.5, 1.5, 2.5, 3.6, 5.5)): m.box((math.cos(a)*.66, .08+math.sin(a)*.56, .26), (.10, .05, .46), "#b8e8ec", (18*math.sin(a), -22*math.cos(a), i*40), top=.2)
         for k in range(6): m.ball((-.10+.16*math.sin(k*1.1), -.95-k*.20, -.02), .16-.012*k, shade(SAND, .92), (1.5, .8, .35), 1)
@@ -355,3 +355,100 @@ def props(P, g):
     def d_cinder(m):
         door(m, "#6a2a24", "#2f2a30", "#4a4246"); [m.cyl((s*x, y, 0), .17, .16, h, ("#3a3438", "#464046")[i % 2], 6, base=True) for i, (s, x, y, h) in enumerate(((-1, .82, .05, 1.6), (-1, 1.10, .10, 1.05), (-1, 1.36, -.02, .55), (1, .82, .08, 1.15), (1, 1.12, .0, 1.75), (1, 1.42, .10, .70)))]; m.box((0, .075, .16), (.90, .02, .10), "#ffa030", mat="glow"); [m.box((x, -.62, .03), (.36, .06, .04), "#e8581a", (0, 0, a), mat="glow") for x, a in ((-.6, 18), (.7, -24))]
     for n, f in dict(vale=d_vale, tallow=d_tallow, greyoak=d_greyoak, east=d_east, ash=d_ash, gull=d_gull, key=d_key, frost=d_frost, cinder=d_cinder).items(): P["old_door_"+n] = f
+    # ---------------------------------------------------------------- the way out of the Unders, what they are lit by, and what is on the floor by the boss
+    def rope(m):
+        """Orla's rope, with knots in it, in the daylight from a hole that she will have made. And a biscuit."""
+        n = 20; m.loft([[(math.cos(math.tau*i/n)*r, .10+math.sin(math.tau*i/n)*r, z) for i in range(n)] for r, z in ((.98, .03), (.72, 2.2), (.50, 4.7))], "#ffffff", mat="beam", caps=(False, False))
+        pts = [(.05*math.sin(k*.9), .10+.04*math.cos(k*1.3), .12+k*.24) for k in range(20)]; m.loft([oval(p, .030, .030, 6) for p in pts], "#c8a870"); [m.ball((p[0], p[1], p[2]), .062, "#b59458", (1, 1, .85), 1) for p in pts[2:20:3]]
+        [m.ring((.16+.03*k, .02, .05+k*.05), .22-.02*k, .030, ("#c8a870", "#b59458")[k % 2], 14, 4) for k in range(3)]
+        for i, (x, y, r) in enumerate(((-.82, .30, .20), (-.62, .62, .15), (.70, .66, .22), (.95, .28, .13), (-.95, -.12, .11), (.40, .86, .12))): m.ball((x, y, r*.45), r, shade("#8f8b84", .9+.08*(i % 3)), (1, 1, .75), 1, .18)
+        m.cyl((-.52, -.42, 0), .17, .17, .22, "#a83a3a", 14, base=True); m.ring((-.52, -.42, .21), .17, .014, GOLD, 14, 4); m.cyl((-.52, -.42, .03), .175, .175, .05, "#e8d8b0", 14, base=True); m.cyl((-.30, -.62, .10), .175, .175, .045, "#a83a3a", 14, (64, 0, 24)); m.cyl((-.50, -.44, .205), .075, .075, .025, "#c98d48", 12, (14, 6, 0), base=True); [m.ball((-.50+dx, -.44+dy, .238), .012, "#4a2a18", sub=1) for dx, dy in ((-.03, .01), (.02, .03), (.01, -.03))]
+        lamp(m, .52, -.40, .16)
+    P["dl_rope"] = rope
+    def way_up(m):
+        """A ladder, and at the top of it, weather."""
+        n = 20; m.loft([[(math.cos(math.tau*i/n)*r, .16+math.sin(math.tau*i/n)*r, z) for i in range(n)] for r, z in ((.94, .03), (.70, 2.2), (.48, 4.7))], "#ffffff", mat="beam", caps=(False, False))
+        [m.box((x, .16, 1.55), (.08, .08, 3.2), WO, (-9, 0, 0)) for x in (-.27, .27)]; [m.box((0, -.07+k*.055, .22+k*.36), (.52, .06, .06), DW) for k in range(9)]; [m.ring((x, -.02, .52), .055, .018, "#c8a870", 8, 4, (0, 90, 0)) for x in (-.27, .27)]
+        for i, (x, y, r) in enumerate(((-.78, .40, .20), (.72, .52, .22), (.88, .05, .13), (-.90, -.02, .12), (-.40, .86, .15), (.30, .92, .12))): m.ball((x, y, r*.45), r, shade("#8f8b84", .9+.08*(i % 3)), (1, 1, .75), 1, .18)
+        for x, y, h in ((-.60, .10, .26), (.56, .20, .22), (-.48, .52, .30), (.44, .70, .24)): [m.box((x+math.sin(math.radians(q))*.07, y, h*.5), (.03, .05, h), ("#5a8a3a", "#6f9a44")[(q//10) % 2], (0, q, q*3), top=.2) for q in (-30, 0, 26)]
+    P["way_up"] = way_up
+    def light(stand, shell, core, kind):
+        def f(m):
+            if kind == "jar":
+                m.cyl((0, 0, 0), .22, .16, .08, stand, 8, base=True); m.cyl((0, 0, .08), .045, .04, 1.05, stand, 7, base=True); m.cyl((0, 0, 1.13), .17, .19, .05, stand, 8, base=True); m.lathe([(.13, 0), (.19, .05), (.20, .26), (.13, .34), (.14, .38)], core, 12, pos=(0, 0, 1.18), mat="glow"); m.cyl((0, 0, 1.55), .16, .13, .06, stand, 9, base=True); m.ring((0, 0, 1.70), .09, .014, stand, 10, 4, (90, 0, 0)); [m.box((math.cos(a)*.20, math.sin(a)*.20, 1.36), (.02, .02, .36), shell) for a in (0, 1.57, 3.14, 4.71)]
+            else:
+                for i, (x, y, h, rx, ry) in enumerate(((0, 0, 1.35, 0, 3), (.20, .05, .85, -6, 20), (-.20, .06, .95, -5, -18), (.05, -.18, .60, 18, 4), (-.10, .22, .70, -20, -6))): m.box((x, y, h/2-.03), (.22-.02*i, .19-.02*i, h), (core, shell)[i % 2], (rx, ry, i*40), top=.12, mat="glow" if i % 2 == 0 else "vc")
+                [m.ball((math.cos(a)*.34, math.sin(a)*.30, .04), .13, stand, (1, 1, .7), 1, .15) for a in (.4, 1.7, 3.0, 4.4, 5.5)]
+        return f
+    P["lt_honey"] = light("#6a4a2c", "#8a5a24", "#ffb030", "jar"); P["lt_drowned"] = light("#4a5a5a", "#2f4a4a", "#7fe8d8", "jar"); P["lt_star"] = light("#2c2834", "#a890e0", "#e0d0ff", "crystal"); P["lt_ice"] = light("#cfe0ea", "#9cc8e4", "#d8f4ff", "crystal")
+    # Floors. Flat, under everybody's feet, about six tiles across. Each layer is a little higher than the one before.
+    def floor(draw):
+        def f(m):
+            m.ao = 0; m.smooth = 0; m.grad = (1, 1); st = [0.006, None]; m.hold = False
+            def up(c=None):
+                if not m.hold and (c is None or c != st[1]): st[0] += .0014
+                st[1] = c; return st[0]
+            def shape(pts, c): z = up(c); m._add([(x, y, z) for x, y in pts], [tuple(range(len(pts)))], c)
+            def disc(r, c, n=28, x=0, y=0, k=1.0): shape([(x+math.cos(math.tau*i/n)*r, y+math.sin(math.tau*i/n)*r*k) for i in range(n)], c)
+            def ring(r0, r1, c, n=36, cut=0):
+                z = up()
+                for i in range(n):
+                    if cut and i % cut == 0: continue
+                    a, b = math.tau*i/n, math.tau*(i+1)/n; m._add([(math.cos(a)*r0, math.sin(a)*r0, z), (math.cos(a)*r1, math.sin(a)*r1, z), (math.cos(b)*r1, math.sin(b)*r1, z), (math.cos(b)*r0, math.sin(b)*r0, z)], [(0, 1, 2, 3)], c if isinstance(c, str) else c[i % len(c)])
+            def bar(x0, y0, x1, y1, w, c, w1=None):
+                l = math.hypot(x1-x0, y1-y0) or 1; nx, ny = -(y1-y0)/l, (x1-x0)/l; e = w if w1 is None else w1; shape([(x0-nx*w/2, y0-ny*w/2), (x0+nx*w/2, y0+ny*w/2), (x1+nx*e/2, y1+ny*e/2), (x1-nx*e/2, y1-ny*e/2)][::-1], c)
+            def spoke(a, r0, r1, w, c, w1=None): bar(math.cos(a)*r0, math.sin(a)*r0, math.cos(a)*r1, math.sin(a)*r1, w, c, w1)
+            def star(n, r0, r1, c, turn=0.0): shape([(math.cos(turn+math.pi*i/n)*(r1 if i % 2 == 0 else r0), math.sin(turn+math.pi*i/n)*(r1 if i % 2 == 0 else r0)) for i in range(2*n)], c)
+            draw(m, shape, disc, ring, bar, spoke, star)
+        return f
+    T_ = math.tau; UP = math.pi/2
+    def f15(m, shape, disc, ring, bar, spoke, star): ring(2.75, 3.05, "#d8c8a0", 40); [spoke(T_*k/18, 1.75, 2.65 if k % 2 else 2.35, .16, "#c8a860", .03) for k in range(18)]; disc(1.6, "#8a6a50"); disc(1.5, "#e8dcb8"); shape([(0, 1.25), (-.42, .45), (-.62, -.25), (-.40, -.90), (0, -1.12), (.40, -.90), (.62, -.25), (.42, .45)], "#e08a34"); shape([(0, .72), (-.24, .12), (-.32, -.36), (0, -.88), (.32, -.36), (.24, .12)], "#f8d060")
+    def f20(m, shape, disc, ring, bar, spoke, star): [spoke(T_*k/4+.78, 1.2, 3.1, .55, "#4f6a30", .34) for k in range(4)]; [spoke(T_*k/4+.78, 1.2, 3.0, .30, "#7fae48", .16) for k in range(4)]; disc(1.75, "#4a4842"); disc(1.55, "#7a766c"); disc(1.35, "#14100e"); [bar(-math.sqrt(1.82-x*x), x, math.sqrt(1.82-x*x), x, .13, "#6a665e") for x in (-.95, -.57, -.19, .19, .57, .95)]; bar(0, -1.34, 0, 1.34, .16, "#7a766c"); disc(.30, "#6f9a3e", 12, .5, -.4); disc(.20, "#6f9a3e", 12, -.6, .5)
+    def f25(m, shape, disc, ring, bar, spoke, star):
+        m.hold = True; C = ("#d8932a", "#b8741c", "#e8ac40", "#8a5414", "#f0c050")
+        for q in range(-4, 5):
+            for r in range(-4, 5):
+                if abs(q+r) > 4 or (q*3+r*5) % 11 == 0 and abs(q)+abs(r) > 3: continue
+                x, y = .58*math.sqrt(3)*(q+r/2)*.78, .58*1.5*r*.78; shape([(x+math.cos(T_*k/6+UP)*.41, y+math.sin(T_*k/6+UP)*.41) for k in range(6)], C[(q*2+r*3) % 5])
+        m.hold = False; shape([(math.cos(T_*k/6+UP)*.26, math.sin(T_*k/6+UP)*.26) for k in range(6)], "#fff0b0")
+    def f30(m, shape, disc, ring, bar, spoke, star):
+        ring(2.85, 3.05, "#8d8b84", 40, 5)
+        for arm in range(3):
+            for k in range(26): m.hold = True; a = arm*T_/3+k*.34; r = .25+k*.045; cx, cy = math.cos(arm*T_/3+UP)*1.32, math.sin(arm*T_/3+UP)*1.32; shape([(cx+math.cos(a)*r+math.cos(q)*.085, cy+math.sin(a)*r+math.sin(q)*.085) for q in (0, 1.26, 2.51, 3.77, 5.03)], "#c8c4b8" if k % 2 else "#a8a498")
+        disc(.24, "#d8d4c8", 12)
+    def f35(m, shape, disc, ring, bar, spoke, star): disc(2.95, "#8a6a1c", 40); ring(2.55, 2.90, ("#e8c040", "#b8902c"), 60); disc(2.45, "#d8ac34", 36); ring(2.05, 2.14, "#a87c20", 36); star(5, .62, 1.55, "#a87c20", UP); star(5, .54, 1.38, "#f0d060", UP); disc(.34, "#a87c20", 14); [spoke(T_*k/12+.13, 2.20, 2.38, .10, "#a87c20") for k in range(12)]; bar(-2.6, 1.2, -.9, .35, .10, "#5a4410", .02); bar(-.9, .35, -1.1, -.4, .07, "#5a4410", .02)
+    def f40(m, shape, disc, ring, bar, spoke, star): ring(2.75, 3.0, "#3f7a78", 40, 7); ring(2.15, 2.32, "#5a9a94", 36, 6); ring(1.62, 1.74, "#7fbab0", 30, 5); shape([(-.95, -.70), (.95, -.70), (.78, -.45), (.62, .35), (.36, .85), (0, 1.02), (-.36, .85), (-.62, .35), (-.78, -.45)], "#c8a850"); shape([(-.82, -.62), (.82, -.62), (.66, -.40), (-.66, -.40)], "#8a6a24"); disc(.20, "#8a6a24", 12, 0, -.86); disc(.15, "#c8a850", 12, 0, 1.12); [bar(-1.5+k*.05, .9-k*.5, -1.15, 1.0-k*.5, .06, "#d8f0ea") for k in range(2)]
+    def f45(m, shape, disc, ring, bar, spoke, star): [spoke(T_*k/30, 2.02, 3.02, .20, "#5a3d26") for k in range(30)]; ring(2.22, 2.32, "#8a8e94", 48); ring(2.72, 2.82, "#8a8e94", 48); disc(.95, "#4a3a2c", 20); star(8, .55, .82, "#8a8e94"); disc(.42, "#5a5c62", 16); disc(.16, "#2a2420", 10)
+    def f50(m, shape, disc, ring, bar, spoke, star):
+        for k, (r0, r1) in enumerate(((2.75, 3.0), (2.48, 2.72), (2.21, 2.45), (1.94, 2.18))): ring(r0, r1, ("#3f8f98", "#e8e4d6") if k % 2 else ("#e8e4d6", "#3f8f98"), 48-k*4)
+        disc(1.88, "#6fb3b0", 30); disc(1.80, "#a8d8d0", 30); disc(.78, "#f0c84a", 18, -.12, -.12, .72); disc(.42, "#f0c84a", 16, .58, .48); shape([(.94, .42), (1.32, .36), (1.28, .52), (.94, .60)], "#e87a2a"); disc(.07, "#2a2018", 8, .70, .58); shape([(-.86, -.02), (-1.20, .34), (-.70, .22)], "#d8a830"); [ring(1.05+k*.26, 1.10+k*.26, "#e8f6f2", 28, 4) for k in range(3)]
+    def f55(m, shape, disc, ring, bar, spoke, star): ring(2.80, 3.05, "#b06a3c", 40); C = ("#c84a5a", "#e08a3a", "#e8d050", "#5ab05a", "#4a8ad0", "#8a5ac8"); setattr(m, 'hold', True); [spoke(T_*k/24, 1.45, 2.70, .34, C[k % 6], .10) for k in range(24)]; setattr(m, 'hold', False); disc(1.42, "#5a8a94", 28); disc(1.18, "#8cc4cc", 28); disc(.80, "#c4e8e6", 24); disc(.40, "#ffffff", 18); bar(-.75, .62, -.35, .95, .12, "#ffffff")
+    def f60(m, shape, disc, ring, bar, spoke, star): ring(2.75, 3.0, ("#4f9a8a", "#d8b04a", "#c8683a", "#e8dcc0"), 48); [spoke(T_*k/16, 1.30, 2.55 if k % 2 == 0 else 2.0, .30, "#d8a83a", .06) for k in range(16)]; disc(1.25, "#c8683a", 24); disc(1.08, "#e8b84a", 24); bar(-.62, .28, .62, .28, .12, "#5a3a1c"); bar(-.62, .28, -.30, .10, .10, "#5a3a1c"); bar(.62, .28, .30, .10, .10, "#5a3a1c"); disc(.12, "#5a3a1c", 10, -.36, .12); disc(.12, "#5a3a1c", 10, .36, .12); bar(-.30, -.42, .30, -.42, .08, "#5a3a1c"); shape([(1.55, -1.75), (2.05, -1.55), (2.2, -1.95), (1.95, -2.3), (1.5, -2.15)], "#2a2a4a"); disc(.16, "#2a2a4a", 10, 2.4, -1.5)
+    def f65(m, shape, disc, ring, bar, spoke, star):
+        for k in range(9): a = T_*k/9; shape([(math.cos(a+d)*r, math.sin(a+d)*r) for d, r in ((-.10, .9), (-.26, 1.9), (0, 2.95), (.26, 1.9), (.10, .9))][::1], ("#4a7a3a", "#5a8a44")[k % 2])
+        for k in range(8): a = T_*k/8+.2; shape([(math.cos(a+d)*r, math.sin(a+d)*r) for d, r in ((-.16, .5), (-.36, 1.15), (0, 2.05), (.36, 1.15), (.16, .5))], ("#d87aa0", "#e898b8")[k % 2])
+        for k in range(6): a = T_*k/6+.5; shape([(math.cos(a+d)*r, math.sin(a+d)*r) for d, r in ((-.2, .2), (-.42, .70), (0, 1.25), (.42, .70), (.2, .2))], ("#f0b8d0", "#f8d0e0")[k % 2])
+        disc(.36, "#f0c850", 14); [disc(.05, "#b8802a", 7, math.cos(a)*.2, math.sin(a)*.2) for a in (0, 1.05, 2.1, 3.15, 4.2, 5.25)]
+    def f70(m, shape, disc, ring, bar, spoke, star):
+        C = "#6aa8d4"; D = "#a4d0ec"
+        for k in range(6):
+            a = T_*k/6+UP; spoke(a, .3, 2.95, .20, C, .10); spoke(a, .3, 2.75, .08, "#e8f6ff", .04)
+            for r, l in ((1.05, .55), (1.65, .75), (2.25, .55)): [bar(math.cos(a)*r, math.sin(a)*r, math.cos(a)*r+math.cos(a+s*1.05)*l, math.sin(a)*r+math.sin(a+s*1.05)*l, .14, C, .05) for s in (-1, 1)]
+        shape([(math.cos(T_*k/6)*.62, math.sin(T_*k/6)*.62) for k in range(6)], D); shape([(math.cos(T_*k/6)*.36, math.sin(T_*k/6)*.36) for k in range(6)], "#ffffff")
+    def f75(m, shape, disc, ring, bar, spoke, star):
+        r = m.rng; disc(2.6, "#3a2824", 22); disc(1.9, "#2a1c1a", 20); hot = []
+        for k in range(9):
+            a = T_*k/9+r.uniform(-.15, .15); x, y = math.cos(a)*.35, math.sin(a)*.35; w = .24
+            for q in range(4): a += r.uniform(-.35, .35); l = r.uniform(.5, .85); nx, ny = x+math.cos(a)*l, y+math.sin(a)*l; bar(x, y, nx, ny, w, "#e8581a", w*.72); hot.append((x, y, nx, ny, w*.45, "#ffb840", w*.30)); x, y = nx, ny; w *= .72
+        [bar(*q) for q in hot]
+        disc(.62, "#e8581a", 14); disc(.40, "#ffc850", 12)
+    def f80(m, shape, disc, ring, bar, spoke, star): disc(3.05, "#c8983a", 44); disc(2.88, "#efe6cc", 44); ring(2.45, 2.52, "#8a6a3a", 44); [spoke(T_*k/60, 2.56, 2.72, .05, "#4a3222") for k in range(60)]; [spoke(T_*k/12, 1.85, 2.38, .22 if k % 3 == 0 else .12, "#4a2a30") for k in range(12)]; ring(1.05, 1.12, "#c8983a", 30); star(8, .40, .95, "#d8b866"); bar(0, 0, -.95, 1.25, .20, "#2a1a20", .05); bar(0, 0, -.10, 2.15, .15, "#2a1a20", .04); disc(.20, "#c8983a", 14)
+    def f85(m, shape, disc, ring, bar, spoke, star): star(8, 1.0, 3.05, "#4a3a70", UP); star(8, .85, 2.35, "#7a62b0", UP+T_/16); star(8, .72, 2.0, "#a890e0", UP); star(4, .42, 1.55, "#d8c8f8", UP); disc(.42, "#fff8dc", 16); [disc(s, "#e8dcff", 6, math.cos(a)*r, math.sin(a)*r) for a, r, s in ((.5, 2.4, .06), (1.2, 2.7, .05), (2.5, 2.5, .07), (3.6, 2.7, .05), (4.4, 2.3, .06), (5.7, 2.6, .05))]
+    def f90(m, shape, disc, ring, bar, spoke, star):
+        ring(2.72, 2.98, ("#2f4a6a", "#d8cca8"), 32); ring(2.10, 2.16, "#c8a040", 40)
+        for k in range(8):
+            a = UP+T_*k/8; l = 2.55 if k % 2 == 0 else 1.75; [shape([(0, 0), (math.cos(a+s*.36)*.55, math.sin(a+s*.36)*.55), (math.cos(a)*l, math.sin(a)*l)][::s], ("#a83a3a" if k == 0 else "#2f4a6a") if s > 0 else "#e8dcc0") for s in (-1, 1)]
+        disc(.24, "#c8a040", 14)
+    def f95(m, shape, disc, ring, bar, spoke, star): ring(2.70, 2.95, "#d8b04a", 44); ring(2.50, 2.58, "#d8b04a", 44); [disc(.10, "#d8b04a", 8, math.cos(T_*k/20)*2.32, math.sin(T_*k/20)*2.32) for k in range(20)]; bar(0, -1.35, 0, 1.15, .14, "#d8b04a"); bar(-1.35, .80, 1.35, 1.06, .12, "#d8b04a"); bar(-.55, -1.40, .55, -1.40, .18, "#d8b04a"); disc(.16, "#d8b04a", 10, 0, 1.24); [(bar(x, y, x-.42, y-.95, .04, "#d8b04a"), bar(x, y, x+.42, y-.95, .04, "#d8b04a"), shape([(x-.52, y-.95), (x-.34, y-1.22), (x+.34, y-1.22), (x+.52, y-.95)], "#d8b04a")) for x, y in ((-1.28, .80), (1.28, 1.04))]
+    def f100(m, shape, disc, ring, bar, spoke, star): ring(2.72, 2.95, "#8a5a34", 44); [disc(.15, "#e8a040", 10, math.cos(UP+T_*k/18)*2.83, math.sin(UP+T_*k/18)*2.83) for k in range(18)]; shape([(0, 2.35), (-.72, 1.15), (-1.45, .30), (-1.62, -.62), (-1.05, -1.52), (0, -1.85), (1.05, -1.52), (1.62, -.62), (1.30, .22), (.95, .72), (.62, .38), (.40, 1.25)], "#b8481c"); shape([(0, 1.35), (-.55, .50), (-1.02, -.35), (-.78, -1.18), (0, -1.55), (.78, -1.18), (1.02, -.40), (.55, .02), (.28, .55)], "#e8842c"); shape([(0, .45), (-.42, -.25), (-.55, -.80), (0, -1.28), (.55, -.80), (.40, -.30)], "#f8d060")
+    for lv, f in {15: f15, 20: f20, 25: f25, 30: f30, 35: f35, 40: f40, 45: f45, 50: f50, 55: f55, 60: f60, 65: f65, 70: f70, 75: f75, 80: f80, 85: f85, 90: f90, 95: f95, 100: f100}.items(): P["dl_floor_%d" % lv] = floor(f)
