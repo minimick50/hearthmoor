@@ -10,7 +10,7 @@ Somebody makes a room and gets a code of six letters and numbers. Whoever has th
 
 ## Putting it on Cloudflare
 
-In the Cloudflare dashboard, under Workers & Pages, create an application from this repository, with `service` as the root directory. It is put up again whenever `main` changes. The free plan is enough: Durable Objects of this kind are on it.
+GitHub does it, whenever `main` changes (`.github/workflows/rooms.yml` and `put_up.js`). It needs a Cloudflare API token that may edit Workers scripts and read the account, kept in the repository's secrets as `CLOUDFLARE_API_TOKEN`. The free plan is enough: Durable Objects of this kind are on it.
 
 The address that Cloudflare gives it goes into `WHERE` in `scripts/core/together.gd`, with `wss://` in front. Until there is one, the game does not mention friends at all.
 

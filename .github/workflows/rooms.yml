@@ -1,0 +1,33 @@
+# Puts the rooms for friends (service/) on Cloudflare whenever they change. It needs one secret, CLOUDFLARE_API_TOKEN, and does nothing without it.
+name: Rooms
+on:
+  push:
+    branches: [main]
+    paths: ["service/**", ".github/workflows/rooms.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: rooms
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: service
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look for the key
+        id: key
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "there=yes" >> "$GITHUB_OUTPUT"; else echo "There is no key yet, so nothing has been put up."; fi
+      - if: steps.key.outputs.there == 'yes'
+        run: npm ci --no-fund --no-audit
+      - if: steps.key.outputs.there == 'yes'
+        run: node put_up.js
