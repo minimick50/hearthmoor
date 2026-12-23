@@ -1,0 +1,47 @@
+{
+ "vd_block": {
+  "name": "Cut block",
+  "examine": "Square on five sides. The sixth is having a think.",
+  "model": "cube",
+  "col": "#c4bda9",
+  "col2": "#8f8878",
+  "untradeable": true,
+  "value": 0
+ },
+ "vd_lime": {
+  "name": "Bag of mortar",
+  "examine": "It is soft now, and will be hard later. It is the opposite of most things.",
+  "model": "sack",
+  "col": "#d8d2c4",
+  "col2": "#8a7a5a",
+  "untradeable": true,
+  "value": 0
+ },
+ "vd_beam": {
+  "name": "Shaped beam",
+  "examine": "It used to be a plank. It has been promoted.",
+  "model": "plank",
+  "col": "#8a6338",
+  "col2": "#5f4226",
+  "untradeable": true,
+  "value": 0
+ },
+ "vd_key": {
+  "name": "Keystone",
+  "examine": "Everything leans on it. It has not been told.",
+  "model": "essence",
+  "col": "#e8dcb0",
+  "col2": "#7a6a3a",
+  "untradeable": true,
+  "value": 0
+ },
+ "vd_level": {
+  "name": "Edmund's spirit level",
+  "examine": "The bubble has been slightly to one side for thirty-one years. With this in your bag you never slip on the scaffolding, and sometimes you save a piece.",
+  "model": "plank",
+  "col": "#c8a040",
+  "col2": "#6fd8a0",
+  "untradeable": true,
+  "value": 0
+ }
+}

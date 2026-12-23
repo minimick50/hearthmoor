@@ -228,7 +228,7 @@ static func _country(m: MapData, p: Plot) -> void:
 		p.obj("geyser_step", vent(i).x, vent(i).y, 0, {"step": i, "from": p.to(a[0], a[1]), "to": p.to(b[0], b[1])})
 	p.obj("geyser_board", 73, 74)
 	for a: Array in [[71, 65], [75, 61], [86, 59], [99, 61], [72, 86], [89, 91], [103, 84]]: p.put("geyser_cone", a[0] + 0.5, a[1] + 0.5, a[0] * 30, 1, 0, true)
-	for a: Array in [[70, 61, 3], [68, 70, 3], [70, 80, 3], [80, 88, 3], [95, 90, 3], [102, 88, 3], [92, 60, 3], [104, 66, 3]]: p.npc("geyser_lizard", a[0], a[1], a[2])
+	for a: Array in [[70, 61, 3], [68, 70, 3], [70, 80, 3], [80, 88, 3], [95, 90, 3], [102, 88, 3], [92, 60, 3], [107, 75, 3]]: p.npc("geyser_lizard", a[0], a[1], a[2])
 	p.obj("hot_spring", 66, 88)
 	for a: Array in [[78, 77], [82, 83], [80, 64], [101, 83]]: _water(p, "fish_poach", a[0], a[1])
 	# The quarry

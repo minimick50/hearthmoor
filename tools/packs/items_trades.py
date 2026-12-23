@@ -51,6 +51,9 @@ for t, n, wood, c, lv, m, d, v in (("sapphire", "Sapphire staff", "#9a7040", "#3
     it("tr_staff_" + t, n, "The stone does the thinking. The stick does the pointing.", v, "staff", wood, c, speed=5, magic_staff=True, equip=eq("weapon", {"magic": lv}, atk_magic=m, atk_melee=4 + lv // 12, str=5 + lv // 12, **({"mdmg": d} if d else {})))
 it("tr_primer", "Primer of small spells", "Chapter one: doors. Chapter two: getting out from under doors.", 700, "book", "#3c55a8", "#e8dcc0", equip=eq("shield", {"magic": 20}, atk_magic=5, def_magic=7, def_melee=2, def_ranged=2))
 it("tr_grimoire", "Middling grimoire", "It is trying to be ominous. It is doing its best.", 5200, "book", "#5a2a3a", "#c8a040", equip=eq("shield", {"magic": 42}, atk_magic=9, def_magic=12, def_melee=4, def_ranged=4, prayer=1))
+# ---- between plain leather and wolfhide
+for p, n, sl, mod, at, de, v in (("vambraces", "Riveted vambraces", "hands", "gloves", 5, 5, 60), ("coif", "Riveted coif", "head", "coif", 5, 7, 60), ("chaps", "Riveted chaps", "legs", "chaps", 7, 10, 110), ("body", "Riveted leather body", "body", "leatherbody", 10, 14, 150)):
+    it("tr_riveted_" + p, n, "Leather, but with an opinion about arrows.", v, mod, "#7a4a28", "#c4c8cc", equip=eq(sl, {"ranged": 10, "defence": 10}, atk_ranged=at, def_melee=de, def_ranged=de, def_magic=de))
 # ---- odds and ends
 for k, n, ex, v, c, c2 in ((0, "Small locked tin", "It rattles.", 60, "#8a8f96", "#c08a4a"), (1, "Locked tin", "It rattles in a more expensive way.", 300, "#6a7a8a", "#c0c4c8"), (2, "Battered strongbox", "Somebody has tried to open it with a horse.", 1400, "#5a4a3a", "#4a6fc8"), (3, "Banded strongbox", "It does not rattle. It is too full.", 5200, "#3a3a44", "#e8b04a")): it("tr_box_%d" % k, n, ex, v, "tr_lockbox", c, c2)
 it("paydirt", "Pay dirt", "Mud with prospects. Wash it in a trough.", 30, "ore", "#6a5236", "#c8a040")

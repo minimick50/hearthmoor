@@ -44,6 +44,7 @@ func recipes() -> void:
 	DB.recipe("fletching", 89, 290.0, {"kingswood_logs": 2, "nails": 2}, "tr_house_kingswood", 1, "", ["hammer", "knife"], {"event": "fletch", "verb": "build"})
 	var stones := [["sapphire", "oak", 24, 90.0], ["emerald", "willow", 34, 140.0], ["ruby", "maple", 48, 210.0], ["diamond", "yew", 63, 300.0], ["starstone", "elder", 79, 420.0]]
 	for q: Array in stones: DB.recipe("fletching", q[2], q[3], {q[1] + "_logs": 2, q[0]: 1, "nature_rune": 5}, "tr_staff_" + q[0], 1, "", ["knife"], {"event": "fletch", "verb": "carve"})
+	for q: Array in [["vambraces", 10, 24.0, 4], ["coif", 11, 26.0, 4], ["chaps", 13, 34.0, 8], ["body", 16, 48.0, 12]]: DB.recipe("crafting", q[1], q[2], {"leather_" + q[0]: 1, "nails": q[3]}, "tr_riveted_" + q[0], 1, "", ["hammer"], {"event": "craft", "verb": "rivet"})
 	DB.recipe("crafting", 26, 84.0, {"leather": 1, "cloth": 1, "mind_rune": 30, "thread": 1}, "tr_primer", 1, "", ["needle"], {"event": "craft", "verb": "bind"})
 	DB.recipe("crafting", 49, 190.0, {"tr_primer": 1, "wolfhide": 1, "chaos_rune": 25, "thread": 1}, "tr_grimoire", 1, "", ["needle"], {"event": "craft", "verb": "bind"})
 	var bake := {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook"}

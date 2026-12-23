@@ -1066,6 +1066,90 @@
    }
   }
  },
+ "tr_riveted_vambraces": {
+  "name": "Riveted vambraces",
+  "examine": "Leather, but with an opinion about arrows.",
+  "value": 60,
+  "model": "gloves",
+  "col": "#7a4a28",
+  "col2": "#c4c8cc",
+  "equip": {
+   "slot": "hands",
+   "req": {
+    "ranged": 10,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_ranged": 5,
+    "def_melee": 5,
+    "def_ranged": 5,
+    "def_magic": 5
+   }
+  }
+ },
+ "tr_riveted_coif": {
+  "name": "Riveted coif",
+  "examine": "Leather, but with an opinion about arrows.",
+  "value": 60,
+  "model": "coif",
+  "col": "#7a4a28",
+  "col2": "#c4c8cc",
+  "equip": {
+   "slot": "head",
+   "req": {
+    "ranged": 10,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_ranged": 5,
+    "def_melee": 7,
+    "def_ranged": 7,
+    "def_magic": 7
+   }
+  }
+ },
+ "tr_riveted_chaps": {
+  "name": "Riveted chaps",
+  "examine": "Leather, but with an opinion about arrows.",
+  "value": 110,
+  "model": "chaps",
+  "col": "#7a4a28",
+  "col2": "#c4c8cc",
+  "equip": {
+   "slot": "legs",
+   "req": {
+    "ranged": 10,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_ranged": 7,
+    "def_melee": 10,
+    "def_ranged": 10,
+    "def_magic": 10
+   }
+  }
+ },
+ "tr_riveted_body": {
+  "name": "Riveted leather body",
+  "examine": "Leather, but with an opinion about arrows.",
+  "value": 150,
+  "model": "leatherbody",
+  "col": "#7a4a28",
+  "col2": "#c4c8cc",
+  "equip": {
+   "slot": "body",
+   "req": {
+    "ranged": 10,
+    "defence": 10
+   },
+   "bonus": {
+    "atk_ranged": 10,
+    "def_melee": 14,
+    "def_ranged": 14,
+    "def_magic": 14
+   }
+  }
+ },
  "tr_box_0": {
   "name": "Small locked tin",
   "examine": "It rattles.",

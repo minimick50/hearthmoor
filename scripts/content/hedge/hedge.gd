@@ -167,6 +167,8 @@ func test(t: Node) -> void:
 		var hp := n.hp
 		var slow := 0
 		for i in 12:
+			# They stay side by side, as they would around somebody that they are all hitting.
+			for q: Array in [[n, 63], [pal, 64]]: q[0].tile = Vector2i(q[1], 70); q[0].target = null; q[0].hp = maxi(q[0].hp, 2000)
 			n.attack_cd = 0
 			Combat.player_attack(Game.player, n, "hedge_%s_2" % f)
 			slow = maxi(slow, n.attack_cd)

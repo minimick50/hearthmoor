@@ -87,7 +87,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -232,7 +232,12 @@ func test_reach() -> void:
 	fresh()
 	Game.house.rooms = House.ROOMS.keys()
 	House.refresh()
+	# The Viaduct is built from one end, so it is looked at with one arch to go.
+	var bridge: Pack = Packs.all.filter(func(q: Pack) -> bool: return q.id == "viaduct")[0]
+	bridge.all().k = bridge.ARCHES - 1
+	bridge.started()
 	var seen := lands()
+	Game.flags.erase("vd")
 	for e: Entity in (w.objects as Array) + (w.npcs as Array):
 		if e.def.get("sea", false): continue
 		if e is Npc: check(not w.is_blocked(e.tile), "%s stands on open ground at %s" % [e.id, e.tile])
@@ -1921,3 +1926,40 @@ func _promise(i: String, kind: String) -> float:
 		"melee": return (b.get("atk_melee", 0) + 40.0) * (b.get("str", 0) + 40.0) / sp
 		"ranged": return (b.get("atk_ranged", 0) + 40.0) * (b.get("rstr", 0) + 60.0) / sp
 	return b.get("atk_magic", 0) + b.get("mdmg", 0) * 4.0
+
+## Everything in the world, looked at from beside it: can the mouse pick it out? Three of each kind are tried, from four sides.
+func test_clicks() -> void:
+	var tried := {}
+	var lost: Array = []
+	var n := 0
+	fresh(99)
+	for q: String in DB.QUESTS: Game.quests[q] = 100
+	w.refresh_conditions()
+	w._wake()
+	for e: Entity in w.objects + w.npcs:
+		if int(tried.get(e.id, 0)) >= 3 or not e.active() or e is Adventurer: continue
+		if e is Npc and not (e as Npc).present(): continue
+		if e.options().is_empty() or e.def.get("sea", false) or e.id.begins_with("house_"): continue
+		near(e)
+		if e.dist(p.tile) > maxi(1, int(e.def.get("far", 1))): continue
+		tried[e.id] = int(tried.get(e.id, 0)) + 1
+		n += 1
+		p.stop()
+		w._wake()
+		main.focus = p.position
+		var seen := false
+		for turn in 4:
+			main.yaw = turn * 90.0
+			main.pitch = 45.0
+			main.zoom = 13.0
+			main._aim(p.position, main.yaw, main.pitch, main.zoom)
+			var b: AABB = e.pick_box()
+			for q: Vector3 in [Vector3(0.5, 0.5, 0.5), Vector3(0.5, 0.85, 0.5), Vector3(0.5, 0.2, 0.5), Vector3(0.2, 0.6, 0.5), Vector3(0.8, 0.6, 0.5), Vector3(0.5, 0.6, 0.2), Vector3(0.5, 0.6, 0.8)]:
+				var at: Vector2 = main.cam.unproject_position(b.position + b.size * q)
+				if not main.get_viewport().get_visible_rect().has_point(at): continue
+				if e in main.pick(at).ents: seen = true; break
+			if seen: break
+		if not seen: lost.append("%s at %s, from %s" % [e.id, e.tile, p.tile])
+	for l: String in lost: check(false, "the mouse finds " + l)
+	check(n > 900, "%d things were looked at, %d kinds" % [n, tried.size()])
+	fresh()

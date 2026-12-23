@@ -57,6 +57,8 @@ var zone_ids := PackedByteArray()
 var plots: Dictionary = {}
 ## Rocks and icebergs that boats steer round: x, z, radius.
 var sea_rocks: Array[Array] = []
+## Planks that are not down at the water: how high they are at their west and east ends, by tile.
+var decks := {}
 ## Hills: x, z, radius x, radius z, height.
 var hills: Array[Array] = []
 ## Coloured water: x, z, radius, colour.
@@ -937,7 +939,7 @@ func _sort_decor() -> void:
 			chunks[key][model] = rows
 
 # ---------------------------------------------------------------- the saved copy
-const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "water_tints", "steps", "area_ids", "sea_steps", "sea_areas", "chunks"]
+const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "decks", "water_tints", "steps", "area_ids", "sea_steps", "sea_areas", "chunks"]
 
 ## A fingerprint of everything that shapes the map. Empty in an exported game, where the scripts are not readable as text.
 ## A number that changes when the caves and upper floors are laid out differently, as they are in most new versions.
@@ -999,11 +1001,14 @@ func store(sign: String) -> void:
 	var pic := FileAccess.open(PICTURE, FileAccess.WRITE)
 	if pic: pic.store_buffer(Minimap.paint(self, 4).save_png_to_buffer())
 
+const FLAT := [0.05, 0.05]
 func height(x: float, z: float) -> float:
 	var ix := clampi(int(x), 0, W - 1)
 	var iz := clampi(int(z), 0, H - 1)
-	if ground[iz * W + ix] == T.DOCK: return 0.05
 	var fx := clampf(x - ix, 0.0, 1.0)
+	if ground[iz * W + ix] == T.DOCK:
+		var d: Array = decks.get(iz * W + ix, FLAT)
+		return lerpf(d[0], d[1], fx)
 	var fz := clampf(z - iz, 0.0, 1.0)
 	var vw := W + 1
 	var a := lerpf(heights[iz * vw + ix], heights[iz * vw + ix + 1], fx)

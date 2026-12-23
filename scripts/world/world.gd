@@ -369,7 +369,7 @@ static var PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "
 func _still_shadows(node: Node3D, key: int) -> void:
 	var spots: Array = []
 	for o: WorldObject in _by_chunk.get(key, []):
-		if o.id.begins_with("fish_") or o.id.begins_with("wreck_") or o.id in ["house_door", "chart_spot", "race_start", "patch", "wheat", "mooring", "house_spot", "trap", "fire"] or o.def.sea: continue
+		if o.id.begins_with("fish_") or o.id.begins_with("wreck_") or o.id in ["house_door", "chart_spot", "race_start", "vd_arch", "patch", "wheat", "mooring", "house_spot", "trap", "fire"] or o.def.sea: continue
 		var kind: String = o.def.get("as", o.id)
 		spots.append([_on_slope(o.position.x, o.position.z, 2.0 * float(TREE_SHADE.get(o.id, TREE_SHADE.get(kind, 0.62 * maxf(o.size.x, o.size.y))))), 0.5 if TREE_SHADE.has(kind) else 0.42])
 	var lists: Dictionary = map.chunks.get(key, {})

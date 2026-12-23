@@ -69,7 +69,7 @@ After that the world opens up in several directions, and you can take them in an
 | The Roof, snowy mountains | On foot from the south of the jungle, or by ship | Level 40 |
 | The Forfeit, where the story ends | South-east of the Kettle Hills, or Crispin's coach from Tallowgate | Level 80 |
 | The Southern Deep | Your own boat, and a deck gun | Level 55 Sailing |
-| The Laurels, where heroes retire | Crabtree's mate, on Saltwhistle Docks, or your own boat | Level 75 and up |
+| The Laurels, where heroes retire | Crabtree's mate, on Saltwhistle Docks, your own boat, or the Viaduct once you have built it | Level 75 and up |
 
 The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.
 
@@ -101,6 +101,7 @@ Every half an hour or so something enormous turns up somewhere: a goose, a crab,
 - **Things to do in the Cellar.** The Rungs train Agility and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Construction). The rune bench turns jewellery into charms (Runecraft).
 - **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the Log tab, on the Slayer page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Slayer experience, presents, and a little more damage against that creature. Kills from older saves count.
+- **The Viaduct.** From level 60 in Mining, Firemaking and Construction (and 50 in Agility, Runecraft and Prayer), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Magic, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Hitpoints. The magic tab has a page for them, and one each for fighting, travelling and everything else.
 - **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate fire, drakes and golems hate water, skeletons hate earth, and crabs hate air. The right spell hits more often, and harder.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 99 in each skill. The button is at the bottom of the skills tab.
