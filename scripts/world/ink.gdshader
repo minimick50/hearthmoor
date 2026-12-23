@@ -6,6 +6,8 @@ uniform sampler2D dep : hint_depth_texture, repeat_disable, filter_nearest;
 uniform float line = 1.0;
 uniform float split = 0.3;
 uniform float far = 30.0;
+// Where the mist begins and ends. A thing that has gone into it has no outline either.
+uniform vec2 mist = vec2(500.0, 600.0);
 uniform vec3 ink = vec3(0.105, 0.065, 0.155);
 
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
@@ -24,7 +26,7 @@ void fragment() {
 	float d = deep(SCREEN_UV + vec2(0.0, px.y), INV_PROJECTION_MATRIX);
 	// The second difference is nothing on a flat floor, however steeply it runs away, and large at an edge.
 	float e = max(abs(l + r - 2.0 * c), abs(u + d - 2.0 * c)) / c;
-	float mark = smoothstep(0.013, 0.05, e) * smoothstep(far * 1.7, far * 0.6, c);
+	float mark = smoothstep(0.013, 0.05, e) * smoothstep(far * 1.7, far * 0.6, c) * (1.0 - smoothstep(mist.x, mist.y, c));
 	vec3 col = texture(scr, SCREEN_UV).rgb;
 	float g = dot(col, vec3(0.30, 0.55, 0.15));
 	// Two dyes: whatever is dim leans to heather, and whatever is bright to firelight.

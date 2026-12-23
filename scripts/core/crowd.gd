@@ -688,7 +688,8 @@ static func utter(a: Adventurer, s: String) -> void:
 	if not is_instance_valid(a) or not a.awake or Game.crowd_chat == "Off": return
 	a.say(s, 2.6 + s.length() * 0.045)
 	a.said = Game.ticks
-	if a.dist(Game.player.tile) <= EARSHOT: Game.say("%s: %s" % [a.me.name, s], Color("#1c1ca8"))
+	# With real people in the room, only they are written down. The rest still talk out loud.
+	if a.dist(Game.player.tile) <= EARSHOT and Game.world.friends.is_empty(): Game.say("%s: %s" % [a.me.name, s], Color("#1c1ca8"))
 
 ## People close enough to be heard, who have not spoken for a while.
 static func hearers(gap := 45) -> Array[Adventurer]:

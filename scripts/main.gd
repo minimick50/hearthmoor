@@ -27,6 +27,7 @@ func _ready() -> void:
 	add_child(Together.new())
 	world.build()
 	hud.setup(self)
+	Together.one.changed.connect(FriendsView.refresh)
 	add_child(Fingers.new(self))
 	cam = Camera3D.new()
 	cam.fov = 46
@@ -276,7 +277,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 		if ev.button_index == MOUSE_BUTTON_MIDDLE: dragging = ev.pressed
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP and ev.pressed: zoom = maxf(5.0, zoom - 1.0)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN and ev.pressed: zoom = minf(30.0 if Game.aboard else 24.0, zoom + 1.0)
+		# On a phone the keyboard comes up in the middle of a tap on a box for typing, and the same tap then arrives here as well.
+		elif ev.pressed and hud.mouse_over_ui(ev.position): return
 		elif ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			hud.line.leave()
 			var list := menu_for(ev.position)
 			if not list.is_empty():
 				hud.close_windows()

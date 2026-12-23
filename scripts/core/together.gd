@@ -10,6 +10,9 @@ const VERSION := 1
 const LETTERS := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 const EMOTES := {"wave": "Wave", "cheer": "Cheer", "clap": "Clap", "bow_low": "Bow", "dance": "Dance", "sit": "Sit down", "nod": "Nod", "shake": "Shake no", "shrug": "Shrug", "think": "Think"}
 const SLOTS := ["head", "body", "legs", "weapon", "shield", "cape", "feet", "hands", "neck", "ring", "ammo"]
+## How long a thing can be said in one go, and the colour of everything that real people say.
+const MOST := 90
+const VOICE := Color("#0f7a5c")
 const WHY := {4001: "There is nobody in that room. Check the code, or ask them to make a new one.", 4002: "That room is full. Eight is the most.", 4003: "", 4004: "Your game and theirs are not the same version. Refresh the page, or get the newest download.",
 	4005: "The room could not keep up with you.", 4006: "The room could not make sense of that.", 4007: "You came into the room from somewhere else."}
 ## How long to wait before trying a line that has gone dead again.
@@ -38,6 +41,7 @@ var _plays := 0
 var _turn := 999
 var _boat: Array = []
 var _worn := ""
+var _alone := -100.0
 var _said: Array[float] = []
 
 func _init() -> void: one = self
@@ -162,7 +166,7 @@ func hear(m: Dictionary) -> void:
 			_forget()
 			for id: int in friends.keys(): _gone(id, true)
 			if m.get("who") is Array: for w: Variant in (m.who as Array).slice(0, 8): if w is Dictionary: _come(w, true)
-			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], Color("#0f7a5c"))
+			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], VOICE)
 			changed.emit()
 		"in": _come(m, false); changed.emit()
 		"out": _gone(_int(m.get("id"), -1), false); changed.emit()
@@ -173,10 +177,10 @@ func hear(m: Dictionary) -> void:
 				"s": f.hear(m)
 				"gear": f.wear(clean_gear(m.get("gear")), clean_look(m.get("look")))
 				"say":
-					var s := clean_words(m.get("s"), 90)
+					var s := clean_words(m.get("s"), MOST)
 					if s == "" or hushed.has(f.called): return
 					f.say(s, 3.0 + s.length() * 0.06)
-					Game.say("%s: %s" % [f.called, s], Color("#0f7a5c"))
+					Game.say("%s: %s" % [f.called, s], VOICE)
 					Sfx.play("click", 0.4)
 				"emote": if EMOTES.has(m.get("a")): f.emote(m.a)
 
@@ -198,7 +202,7 @@ func _come(m: Dictionary, quiet: bool) -> void:
 	friends[id] = f
 	Game.world.friends.append(f)
 	f.hear(m)
-	if not quiet: Game.say("%s has come into the room." % called, Color("#0f7a5c")); Sfx.play("bell", 0.5)
+	if not quiet: Game.say("%s has come into the room." % called, VOICE); Sfx.play("bell", 0.5)
 
 func _gone(id: int, quiet: bool) -> void:
 	var f: Friend = friends.get(id)
@@ -206,7 +210,7 @@ func _gone(id: int, quiet: bool) -> void:
 	friends.erase(id)
 	Game.world.friends.erase(f)
 	if Game.player.trail == f: Game.player.trail = null
-	if not quiet: Game.say("%s has left the room." % f.called, Color("#0f7a5c"))
+	if not quiet: Game.say("%s has left the room." % f.called, VOICE)
 	f.leave()
 
 static func _int(v: Variant, other: int) -> int: return int(v) if (v is float or v is int) and absf(float(v)) < 1.0e6 else other
@@ -316,15 +320,23 @@ func news() -> Dictionary:
 
 ## Says something to everybody in the room. Six things in ten seconds is plenty.
 func speak(text: String) -> void:
-	var s := clean_words(text, 90)
-	if s == "" or state != "in": return
+	var s := clean_words(text, MOST)
+	if s == "": return
 	var now := Time.get_ticks_msec() / 1000.0
 	_said = _said.filter(func(t: float) -> bool: return now - t < 10.0)
 	if _said.size() >= 6: Game.say("Let somebody else get a word in."); return
 	_said.append(now)
-	_send({"t": "say", "s": s})
 	Game.player.say(s, 3.0 + s.length() * 0.06)
-	Game.say("%s: %s" % [Game.player_name, s], Color("#0f7a5c"))
+	Game.say("%s: %s" % [Game.player_name, s], VOICE)
+	if state == "in": _send({"t": "say", "s": s})
+	if state == "in" and not friends.is_empty(): return
+	# Nobody should think that they are being ignored, when there is nobody to hear.
+	if now - _alone < 40.0: return
+	_alone = now
+	var how := "press Play with friends in the settings" if Fingers.used else "press G"
+	if state in ["calling", "again"]: Game.say("The room cannot hear you just now. It is being called again.")
+	elif state == "in": Game.say("Nobody else is in the room yet. To send somebody the code, %s." % how)
+	elif offered(): Game.say("Nobody is with you to hear that. To play with a friend, %s." % how)
 
 func emote(a: String) -> void:
 	var p: Player = Game.player

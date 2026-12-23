@@ -31,6 +31,7 @@ var compass: Compass
 var belt: Belt
 var beat: BeatBar
 var strip: FriendsView.Strip
+var line: ChatLine
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
@@ -83,6 +84,11 @@ func setup(m: Node3D) -> void:
 	strip.hud = self
 	root.add_child(strip)
 	strip.visible = false
+	line = ChatLine.new()
+	line.hud = self
+	root.add_child(line)
+	# Under the windows, like the notes.
+	root.move_child(line, chat.get_index() + 1)
 	menu = ContextMenu.new()
 	root.add_child(menu)
 	Game.message.connect(_on_message)
@@ -99,8 +105,12 @@ func _layout() -> void:
 	beat.position = Vector2((v.x - beat.size.x) / 2.0, belt.position.y - (76 if not strip.visible else 116)).floor()
 	# On a wide screen the notes sit beside the belt, on a narrow one above it, and on a tall one above the answers to a heavy blow as well.
 	var beside := belt.position.x > Notes.WIDE + 60.0
-	chat.size = Vector2(Notes.WIDE, 210)
-	chat.position = Vector2(52 if beside else 16, v.y - (20 if beside else (78 if beat.position.x > 16.0 + Notes.WIDE else 148)) - chat.size.y)
+	var low := 10.0
+	if not beside: low = 72.0 if beat.position.x > 18.0 + Notes.WIDE and (not strip.visible or strip.position.x > 18.0 + Notes.WIDE) else (188.0 if strip.visible else 148.0)
+	var left := 52.0 if beside else 16.0
+	line.home(Vector2(left, v.y - low - line.size.y).floor())
+	chat.size = Vector2(Notes.WIDE, clampf(v.y - low - line.size.y - 126.0, 90.0, 210.0))
+	chat.position = Vector2(left + 2.0, v.y - low - line.size.y - 6.0 - chat.size.y).floor()
 	day_button.position = Vector2(10, v.y - 44)
 	side.position = Vector2(v.x - 52 - side.size.x, 12)
 	ribbons.position = Vector2(v.x - 44, 14)
@@ -111,7 +121,7 @@ func _layout() -> void:
 	sea_panel.position = Vector2(12, 110)
 
 func show_game_ui(on: bool) -> void:
-	for c: Control in [chat, ribbons, card, compass, map_button, belt, beat, day_button, overlay]: c.visible = on
+	for c: Control in [chat, line, ribbons, card, compass, map_button, belt, beat, day_button, overlay]: c.visible = on
 	side.visible = on and tab != ""
 	if Together.one != null: strip.refresh()
 	mini_root.visible = on and Settings.read("little_map", false)
@@ -121,7 +131,7 @@ func skill_icon(s: String) -> Texture2D: return load("res://assets/ui/heart.png"
 func typing() -> bool: return get_viewport().gui_get_focus_owner() is LineEdit
 
 func mouse_over_ui(m: Vector2) -> bool:
-	for c: Control in [side, card, compass, map_button, belt, strip, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
+	for c: Control in [side, card, compass, map_button, belt, strip, line, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
 	if ribbons.visible: for b: Control in ribbons.get_children(): if b.get_global_rect().has_point(m): return true
 	return windows.covers(m) or chat_over.covers(m) or beat.covers(m) or title != null
 
@@ -207,7 +217,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_E: Beat.answer("step")
 		KEY_F: Beat.answer("strike")
 		KEY_G: if Together.offered(): FriendsView.open()
-		KEY_T, KEY_ENTER, KEY_KP_ENTER: if strip.visible and not windows.any_open() and talk_state == "": strip.talk(); get_viewport().set_input_as_handled()
+		KEY_T, KEY_ENTER, KEY_KP_ENTER: if not windows.any_open() and talk_state == "": line.talk(); get_viewport().set_input_as_handled()
 		KEY_N: little_map(not mini_root.visible)
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			var i: int = ev.keycode - KEY_1

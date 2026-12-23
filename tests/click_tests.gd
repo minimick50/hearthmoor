@@ -132,7 +132,7 @@ func run() -> void:
 	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--clicks")
-	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market"])
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market", "talk"])
 	await title()
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
@@ -451,6 +451,44 @@ func build() -> void:
 	hud.close_windows()
 
 ## Lays a snare from the bag, then checks it, and nets a butterfly.
+## Talking: with the keyboard, with the mouse, and with a finger.
+func talk() -> void:
+	var p: Player = Game.player
+	var l: ChatLine = main.hud.line
+	check(l.is_visible_in_tree() and not l.busy() and l.box.placeholder_text == "Press Enter to talk", "there is somewhere to talk")
+	await key(KEY_ENTER); check(l.busy() and main.hud.typing() and l.box.text == "", "Enter begins")
+	var yaw: float = main.yaw; await write("wad g 12")
+	check(l.box.text == "wad g 12" and main.yaw == yaw and not main.hud.windows.any_open(), "letters are only letters: '%s'" % l.box.text)
+	await key(KEY_ENTER); check(p.overhead == "wad g 12" and not l.busy() and l.box.text == "", "Enter says it, and gives the keys back")
+	await key(KEY_T); check(l.busy() and l.box.text == "", "T begins as well")
+	await write("no"); await key(KEY_ESCAPE); check(not l.busy() and l.box.text == "" and p.overhead != "no", "Escape thinks better of it")
+	await click(mid(l)); check(l.busy() and l._send.visible, "a click begins")
+	await write("by mouse"); await click(mid(l._send)); check(p.overhead == "by mouse" and not l.busy(), "Send says it: %s" % p.overhead)
+	await click(mid(l)); await write("half"); var from := p.tile; await click(ground(p.tile + Vector2i(-3, 1)))
+	check(not l.busy() and await until(func() -> bool: return p.tile != from, 4.0), "a click on the world gives the keys back, and walks")
+	p.stop(); l.box.clear()
+	# A room with somebody in it, without a line to anywhere.
+	var t := Together.one
+	t.state = "in"; t.code = "MVR234"
+	t.hear({"t": "you", "id": 1, "who": [{"id": 2, "name": "Tamsin", "at": [p.tile.x + 1, p.tile.y], "look": {}, "gear": {}}]})
+	await frames(4); check(main.hud.strip.visible and not main.hud.strip.get_global_rect().intersects(l.get_global_rect()), "the friends' buttons and the talking line are beside each other")
+	FriendsView.open(); await frames(3); await press_button("Say something"); check(l.busy() and not main.hud.windows.any_open(), "the talking line does not lie on top of a page"); await key(KEY_ESCAPE)
+	await press_button("Say"); check(l.busy(), "the Say button begins"); await write("hi tamsin"); await key(KEY_ENTER)
+	check(p.overhead == "hi tamsin" and not main.hud.chat.lines.any(func(x: Array) -> bool: return "Nobody" in x[0] and x[2] < 1.0), "and is heard")
+	var n: int = main.hud.chat.lines.size(); t.hear({"t": "say", "id": 2, "s": "Hello"}); check(main.hud.chat.lines[-1][0] == "Tamsin: Hello" and main.hud.chat.lines.size() == n + 1, "what a friend says is in the notes")
+	t.leave(); await frames(4)
+	await tap(mid(l)); check(l.busy() and l.global_position.y < 120.0, "on a phone it goes to the top, out from under the keyboard: %s" % l.global_position)
+	await write("thumbs"); await tap(mid(l._send)); await frames(3); check(p.overhead == "thumbs" and not l.busy() and l.global_position.y > 400.0, "and comes back: %s" % l.global_position)
+	# The keyboard of a phone makes a tap on a box arrive twice: once in the box, and once in the world behind it.
+	p.stop(); await frames(3); from = p.tile
+	var twice := func(at: Vector2) -> void:
+		var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; e.position = at; main._unhandled_input(e)
+	await tap(mid(l)); twice.call(mid(l)); await frames(20); check(l.busy() and p.path.is_empty() and p.tile == from, "a tap on the talking line does not walk"); l.leave(); await frames(3)
+	FriendsView.open(); await frames(3)
+	var code: LineEdit = main.hud.windows.find_children("*", "LineEdit", true, false)[0]
+	await tap(mid(code)); twice.call(mid(code)); await frames(3); check(main.hud.windows.any_open() and code.has_focus(), "a tap on the box for the code does not shut the page")
+	main.hud.close_windows(); Fingers.used = false
+
 func hunt() -> void:
 	Game.inv.fill(null)
 	Game.add_item("bird_snare"); Game.add_item("butterfly_net"); Game.add_item("butterfly_jar", 9)

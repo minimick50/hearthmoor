@@ -49,10 +49,9 @@ static func ahead(n: int) -> Array: return range(1, n + 1).map(func(i: int) -> S
 static func _at(l: String, clock: float) -> String:
 	if clock < 720.0: return "fair"
 	var roll := absi(hash("sky%d" % int(clock / SPELL))) % 100
-	# Mist belongs to the early morning and the night.
 	for k: Array in ODDS[l]:
 		roll -= int(k[1])
-		if roll < 0: return k[0] if k[0] != "haze" or Hours.dark() < 0.5 else ("mist" if l == "wet" else "fair")
+		if roll < 0: return "fair" if k[0] == "haze" and Hours.dark() >= 0.5 else k[0]
 	return "fair"
 
 static func help(what: String) -> float: return float(HELP.get(now(), {}).get(what, 1.0))
@@ -76,8 +75,8 @@ static func tint(want: Array) -> void:
 	if much <= 0.0 or shown == "fair": return
 	var sky := Color("#6a6684")
 	var row: Array = {
-		"rain": [sky, 0.62, 0.72, 0.80, 0.72], "storm": [Color("#4a4468"), 0.85, 0.42, 0.62, 0.60], "mist": [Color("#b4b0c4"), 0.66, 0.60, 0.16, 0.42], "haze": [Color("#f0c890"), 0.55, 1.12, 0.55, 0.80],
-		"snow": [Color("#b8c4dc"), 0.60, 0.70, 0.60, 0.72], "dust": [Color("#d8a870"), 0.72, 0.80, 0.30, 0.55]}[shown]
+		"rain": [sky, 0.62, 0.72, 0.80, 0.72], "storm": [Color("#4a4468"), 0.85, 0.42, 0.62, 0.72], "mist": [Color("#b4b0c4"), 0.66, 0.66, 0.32, 0.66], "haze": [Color("#f0c890"), 0.55, 1.12, 0.60, 0.86],
+		"snow": [Color("#b8c4dc"), 0.60, 0.70, 0.60, 0.72], "dust": [Color("#d8a870"), 0.72, 0.80, 0.40, 0.66]}[shown]
 	var dim := Color(1, 1, 1).lerp(Color("#5a5480"), Hours.dark() * 0.75)
 	var c: Color = row[0] * dim
 	var k: float = row[1] * much

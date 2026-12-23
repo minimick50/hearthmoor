@@ -1783,6 +1783,13 @@ func test_together() -> void:
 	var h := t._hello(); check(JSON.stringify(h).length() < 1500 and h.name == Game.player_name and not "email" in JSON.stringify(h), "a hello is short")
 	t.state = "again"; t._shut(4007); check(t.state == "off" and w.friends.is_empty() and t.trouble != "", "when it is over, everybody is gone"); t.trouble = ""
 	t.state = "calling"; t._shut(1006); check(t.state == "off" and t.trouble != "", "rooms that cannot be reached are said to be so"); t.trouble = ""
+	# Talking works with nobody there, and says so.
+	var told: Array = []; var ear := func(s: String, _c: Color) -> void: told.append(s)
+	Game.message.connect(ear); t._said = []; t._alone = -100.0; p.overhead = ""
+	t.speak("  Is anybody\nthere?  "); check(p.overhead == "Is anybody there?" and told.size() == 2 and told[0].ends_with(": Is anybody there?") and "Nobody is with you" in told[1], "talking alone is said out loud: %s" % [told])
+	t.speak("Hello?"); check(told.size() == 3, "and it is not explained every time")
+	t.speak("   "); check(told.size() == 3, "nothing at all is not said")
+	Game.message.disconnect(ear)
 	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there is a page for it"); hud.close_windows()
 
 func test_text() -> void:
@@ -2220,6 +2227,21 @@ func test_weather() -> void:
 	Weather.held = "storm"
 	Weather.shown = "storm"; Weather.much = 1.0
 	check(Weather.sound("loop_rain") > 0.5 and Weather.sound("loop_wind") > 0.5, "a storm is loud")
+	# However far the lens is drawn back, and whatever the weather, the player can be seen.
+	var was: String = w.climate
+	var thick: Array = []
+	for c: String in w.CLIMATES:
+		# Under the ground, and in a few places with a mood of their own, there is no weather.
+		for k: String in ["fair", "mist", "haze", "storm", "dust", "snow"] if c in Weather.WET + Weather.COLD + Weather.DRY else ["fair"]:
+			for far: float in [11.5, 24.0]:
+				Weather.held = k; Weather.shown = k; Weather.much = 1.0
+				main.focus = p.position
+				main._aim(p.position, 0.0, 34.0, far)
+				w.set_climate(c, true)
+				var f := smoothstep(w.env.fog_depth_begin, w.env.fog_depth_end, far)
+				if f > 0.15: thick.append("%s in %s at %d: %.2f" % [k, c, int(far), f])
+	check(thick.is_empty(), "the mist never swallows the player: %s" % [thick.slice(0, 5)])
+	w.set_climate(was, true)
 	Weather.much = 0.0; Weather.shown = "fair"
 	Weather.held = "fair"
 	fresh()

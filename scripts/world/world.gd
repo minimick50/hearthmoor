@@ -150,6 +150,7 @@ func _light(delta: float) -> void:
 		Weather.tint(want)
 	if absf(sun.rotation_degrees.x - lean) > 0.2: sun.rotation_degrees.x = lean
 	_paint_sky(delta)
+	_mist()
 	if _light_now == want: return
 	if _light_now.is_empty(): _light_now = want
 	else:
@@ -165,8 +166,20 @@ func _light(delta: float) -> void:
 	var tone: Color = _light_now[4] * _light_now[5] + _light_now[6] * (_light_now[7] * 0.5)
 	if sea_paint: sea_paint.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
 	Models.windows(dark)
-	env.fog_light_color = _light_now[1]; env.fog_depth_begin = _light_now[2]; env.fog_depth_end = _light_now[3]
+	env.fog_light_color = _light_now[1]
+	_mist()
 	env.ambient_light_color = _light_now[4]; env.ambient_light_energy = _light_now[5]; sun.light_color = _light_now[6]; sun.light_energy = _light_now[7]
+
+## The mist is laid out for a lens at its usual distance. When the lens is drawn back the mist goes back with it, or it would swallow the player.
+const USUAL := 11.5
+var _back := 0.0
+func _mist() -> void:
+	if _light_now.is_empty(): return
+	var m: Node3D = Game.hud.main if Game.hud != null else null
+	if m != null and m.cam != null and m.cam.is_inside_tree(): _back = maxf(0.0, m.cam.position.distance_to(m.focus if m.scene_view.is_empty() else m.scene_view.at) - USUAL)
+	env.fog_depth_begin = _light_now[2] + _back
+	env.fog_depth_end = _light_now[3] + _back
+	if m != null and m.ink != null and m.ink.visible: m.ink.material_override.set_shader_parameter("mist", Vector2(env.fog_depth_begin, env.fog_depth_end))
 
 ## The sun crosses from east to west by day, and the moon does the same by night.
 var _cover := 0.35

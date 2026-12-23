@@ -9,7 +9,6 @@ static func open() -> void:
 	var t := Together.one
 	var in_room := t.state in ["in", "again"]
 	win.open("friends", "Friends", Vector2(520, 470 if in_room else 440), "parchment")
-	if not t.changed.is_connected(refresh): t.changed.connect(refresh)
 	if in_room: _room(win.win, t)
 	else: _door(win.win, t)
 
@@ -73,7 +72,7 @@ static func _room(w: Panel, t: Together) -> void:
 	for a: String in Together.EMOTES:
 		Ui.button(w, Together.EMOTES[a], Rect2(28 + (k % 5) * 93, y + (k / 5) * 34, 89, 30), func() -> void: Game.hud.close_windows(); t.emote(a), 14)
 		k += 1
-	Ui.patch(w, "Say something", Rect2(28, 418, 170, 36), func() -> void: Game.hud.close_windows(); Game.hud.strip.talk(), "heather", 18)
+	Ui.patch(w, "Say something", Rect2(28, 418, 170, 36), func() -> void: Game.hud.close_windows(); Game.hud.line.talk(), "heather", 18)
 	Ui.patch(w, "Leave the room", Rect2(322, 418, 164, 36), func() -> void: t.leave(), "ember", 18)
 
 static func place_of(f: Friend) -> String:
@@ -90,7 +89,6 @@ static func place_of(f: Friend) -> String:
 ## Sits over the belt while you are in a room: who is here, something to say, and a wave.
 class Strip extends Control:
 	var hud: Hud
-	var box: LineEdit
 	var _bar: Control
 	func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE; size = Vector2(300, 34)
 	func refresh() -> void:
@@ -98,7 +96,7 @@ class Strip extends Control:
 		var t := Together.one
 		visible = t != null and t.state in ["in", "again"] and hud.belt.visible
 		hud._layout()
-		if not visible: close(); return
+		if not visible: return
 		_bar = Control.new()
 		_bar.size = size
 		_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -106,25 +104,5 @@ class Strip extends Control:
 		var n := t.friends.size()
 		var who := Ui.button(_bar, "Trying again..." if t.state == "again" else ("%d friend%s here" % [n, "" if n == 1 else "s"] if n > 0 else "Room %s %s" % [t.code.left(3), t.code.right(3)]), Rect2(0, 0, 148, 32), FriendsView.open, 16)
 		who.tooltip_text = "Who is here, and the code (G)"
-		Ui.button(_bar, "Say", Rect2(154, 0, 66, 32), talk, 16).tooltip_text = "Say something to everybody in the room (T)"
+		Ui.button(_bar, "Say", Rect2(154, 0, 66, 32), hud.line.talk, 16).tooltip_text = "Say something to everybody in the room (T)"
 		Ui.button(_bar, "Wave", Rect2(226, 0, 74, 32), func() -> void: t.emote("wave"), 16)
-		if box != null: move_child(box, -1); _bar.visible = false
-	func talk() -> void:
-		if not visible or box != null: return
-		box = LineEdit.new()
-		box.size = Vector2(300, 34)
-		box.max_length = 90
-		box.placeholder_text = "Say something, then Enter"
-		add_child(box)
-		_bar.visible = false
-		box.grab_focus()
-		box.text_submitted.connect(func(s: String) -> void: Together.one.speak(s); close())
-		box.focus_exited.connect(close)
-		box.gui_input.connect(func(ev: InputEvent) -> void: if ev is InputEventKey and ev.pressed and ev.keycode == KEY_ESCAPE: close(); get_viewport().set_input_as_handled())
-	func close() -> void:
-		if box == null: return
-		var b := box
-		box = null
-		b.release_focus()
-		b.queue_free()
-		if _bar != null: _bar.visible = true
