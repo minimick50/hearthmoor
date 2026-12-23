@@ -157,6 +157,8 @@ func walk() -> void:
 	await until(func() -> bool: return main.focus.distance_to(p.position) < 1.3, 3.0)
 	# Somebody can step into the way just as the click lands.
 	for go in 3:
+		# Or somebody can have lit a fire on it.
+		for o: WorldObject in main.world.objects.duplicate(): if o.id == "fire" and o.dist(t) <= 1: main.world.remove_object(o)
 		await click(main.cam.unproject_position(Vector3(t.x + 0.5, main.world.map.height(t.x + 0.5, t.y + 0.5), t.y + 0.5)))
 		if await until(func() -> bool: return p.tile == t, 5.0): break
 	check(p.tile == t, "click the ground to walk, at %s not %s" % [p.tile, t])

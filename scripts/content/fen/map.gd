@@ -3,7 +3,7 @@ extends RefCounted
 const T := MapData.T
 const AT := Vector2i(8, 252)
 ## Where the punts stop: id, name, tile in the fen.
-const LANDINGS := [["village", "Stiltwick", 58, 45], ["boards", "The boards", 81, 16], ["abbey", "The drowned abbey", 21, 74], ["hesper", "Hesper's hut", 77, 62], ["south", "The south pools", 62, 103]]
+const LANDINGS := [["village", "Stiltwick", 58, 45], ["boards", "The boards", 81, 16], ["abbey", "The drowned abbey", 21, 74], ["hesper", "Hesper's hut", 74, 60], ["south", "The south pools", 62, 103]]
 
 static func build(m: MapData) -> void:
 	var p := m.plot("The Sallowfen", AT.x, AT.y, 96, 112)

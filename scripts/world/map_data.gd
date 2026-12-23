@@ -712,8 +712,8 @@ func _dungeon() -> void:
 func hill(x: float, z: float, rx: float, rz: float, by: float) -> void: hills.append([x, z, rx, rz, by])
 
 ## These stand on level ground, and the hill goes round them: what they are called, or the start of it.
-const LEVELS := ["dl_in_", "old_door", "sold_door", "jk_gate", "haulage_door", "steam_gate", "glass_burrow", "snow_ho", "gap_gate", "glass_gate", "undertow", "cove_mouth", "ice_", "tube_mouth", "clinker_ladder", "shoal_ladder", "long_stair", "crypt_stairs", "em_stone", "mushroom_ring", "haze_gate", "punt_stop"]
-const LEVEL_DECOR := ["snow_hall", "kiln", "kiln_lit", "tr_clamp", "cold_spring", "punt", "glass_statue_man", "glass_statue_goat", "glass_statue_sheep"]
+const LEVELS := ["dl_in_", "old_door", "sold_door", "jk_gate", "haulage_door", "steam_gate", "glass_burrow", "snow_ho", "gap_gate", "glass_gate", "undertow", "cove_mouth", "ice_", "tube_mouth", "clinker_ladder", "shoal_ladder", "long_stair", "crypt_stairs", "em_stone", "mushroom_ring", "haze_gate", "punt_stop", "kiln", "tr_clamp", "cold_spring", "ag_"]
+const LEVEL_DECOR := ["glass_statue_man", "glass_statue_goat", "glass_statue_sheep"]
 func _level_out() -> void:
 	for o in objects:
 		if o.z >= SURFACE_H or not LEVELS.any(func(k: String) -> bool: return o.id.begins_with(k)): continue
@@ -914,6 +914,9 @@ const BEHIND := [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]]
 const BESIDE := [[-1, 0], [1, 0]]
 const SOLID := {"cove_mouth": BEHIND, "ice_mouth": BEHIND, "ice_exit": BEHIND, "tube_mouth": BEHIND, "clinker_ladder": BEHIND, "undertow": BEHIND, "shoal_ladder": BEHIND, "old_door": BESIDE, "jk_gate": BESIDE, "punt_stop": [[-1, 0], [1, 0], [0, -1]]}
 func _solid() -> void:
+	# Nothing grows inside the great hollow tree.
+	for h in objects.filter(func(o: Dictionary) -> bool: return o.id == "elder_hollow"):
+		objects = objects.filter(func(o: Dictionary) -> bool: return not (o.id in ["tree", "oak", "maple"] and Vector2(o.x - h.x - 1.0, o.z - h.z - 1.0).length() < 3.4))
 	for o in objects:
 		for d: Array in SOLID.get(o.id, []): if inside(o.x + d[0], o.z + d[1]): blocked[idx(o.x + d[0], o.z + d[1])] = 1
 
