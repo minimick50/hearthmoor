@@ -5,7 +5,9 @@ extends CanvasLayer
 const TABS := [["inv", "The Satchel"], ["quests", "The Journal"], ["stats", "What You Know"], ["worn", "What You Wear"], ["combat", "How You Fight"], ["prayer", "Vows"], ["magic", "Spells"], ["settings", "Settings"]]
 ## The patch and the picture on each ribbon.
 const RIBBONS := {"inv": ["ember", "carpet_bag"], "quests": ["heather", "stolen_ledger"], "stats": ["moss", "knots_book"], "worn": ["heather", "steel_helm"], "combat": ["ember", "steel_sword"], "prayer": ["gorse", "holy_symbol"], "magic": ["heather", "staff_water"], "settings": ["night", ""]}
-const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"]}
+const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"],
+	# What is carried. The words are parts of a person: see People.dressed().
+	"carry": ["", "scarf", "scarf lamp", "scarf pack", "scarf pack lamp", "pack", "lamp", "widehat", "widehat scarf", "widehat pack lamp"], "wool": ["#a8482a", "#3f7a5a", "#c8902a", "#5a4a8a", "#8a3a4a", "#d8c8a0", "#3a5a7a"]}
 ## The room inside the open pages at the side, and how much of the screen they and the ribbons take up.
 const SIDE_W := 236.0
 const SIDE_H := 396.0
@@ -404,7 +406,7 @@ func show_title() -> void:
 	var under := Ui.label(title, "A small town on a wide moor. Somebody has to keep the fire in.", Vector2(52, top + (82 if low else 104)), Ui.CREAM, 22)
 	under.add_theme_color_override("font_outline_color", Color("#1c1328"))
 	under.add_theme_constant_override("outline_size", 8)
-	var box := Ui.panel(title, Rect2(44, top + (118 if low else 148), 452, 392))
+	var box := Ui.panel(title, Rect2(44, top + (118 if low else 148), 452, 416))
 	Ui.label(box, "Your name", Vector2(28, 26), Ui.CREAM)
 	var nm := LineEdit.new()
 	nm.position = Vector2(132, 21)
@@ -416,7 +418,7 @@ func show_title() -> void:
 	var go := func(load_it: bool) -> void:
 		if load_it:
 			if not Game.load_game():
-				Ui.label(box, "This save file could not be read.", Vector2(0, 364), Color("#ff8a60"), 17, 452, HORIZONTAL_ALIGNMENT_CENTER)
+				Ui.label(box, "This save file could not be read.", Vector2(0, 392), Color("#ff8a60"), 17, 452, HORIZONTAL_ALIGNMENT_CENTER)
 				return
 		else:
 			var l: Dictionary = Game.look
@@ -438,12 +440,12 @@ func show_title() -> void:
 		Game.say("Welcome to Hearthmoor, %s." % Game.player_name)
 		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
 	if Game.has_save():
-		Ui.patch(box, "Continue", Rect2(24, 274, 404, 52), func() -> void: go.call(true), "ember", 26)
+		Ui.patch(box, "Continue", Rect2(24, 306, 404, 50), func() -> void: go.call(true), "ember", 26)
 		var nb := [null, false]
-		nb[0] = Ui.button(box, "New game", Rect2(28, 334, 396, 32), func() -> void:
+		nb[0] = Ui.button(box, "New game", Rect2(28, 361, 396, 30), func() -> void:
 			if nb[1]: go.call(false)
 			else: nb[1] = true; nb[0].text = "Click again to replace your saved game", 20)
-	else: Ui.patch(box, "Play", Rect2(24, 288, 404, 60), func() -> void: go.call(false), "ember", 30)
+	else: Ui.patch(box, "Play", Rect2(24, 318, 404, 64), func() -> void: go.call(false), "ember", 30)
 
 ## Hair, skin and clothes, with a preview. Used on the title screen and at the wardrobe.
 func look_editor(box: Panel, top: float, current: bool) -> void:
@@ -473,10 +475,10 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 	en.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	en.environment.ambient_light_color = Color("#a89ac4")
 	sv.add_child(en)
-	var look: Dictionary = {"skin": 1, "style": 0, "hair": 2, "shirt": 0, "legs": 1, "feet": 0}
+	var look: Dictionary = {"skin": 1, "style": 0, "hair": 2, "shirt": 0, "legs": 1, "feet": 0, "carry": 3, "wool": 0}
 	if current:
 		for k: String in LOOK_OPTIONS:
-			var v: String = "beard" if k == "style" and Game.look.get("beard", false) else Game.look[k]
+			var v: String = "beard" if k == "style" and Game.look.get("beard", false) else Game.look.get(k, "")
 			look[k] = maxi(0, LOOK_OPTIONS[k].find(v))
 	var apply := func() -> void:
 		var l := {}
@@ -485,11 +487,11 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 		if l.style == "beard": l.style = "hair"
 		Game.look = l
 		cm.wear({}, l)
-	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots"}
+	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots", "carry": "To travel in", "wool": "Wool"}
 	var y := top + 4.0
 	for k: String in LOOK_OPTIONS:
-		Ui.label(box, names[k], Vector2(28, y + 3), Ui.CREAM)
-		Ui.button(box, "<", Rect2(150, y, 40, 27), func() -> void: look[k] = posmod(look[k] - 1, LOOK_OPTIONS[k].size()); apply.call())
-		Ui.button(box, ">", Rect2(196, y, 40, 27), func() -> void: look[k] = (look[k] + 1) % LOOK_OPTIONS[k].size(); apply.call())
-		y += 32
+		Ui.label(box, names[k], Vector2(28, y + 1), Ui.CREAM)
+		Ui.button(box, "<", Rect2(150, y, 40, 25), func() -> void: look[k] = posmod(look[k] - 1, LOOK_OPTIONS[k].size()); apply.call())
+		Ui.button(box, ">", Rect2(196, y, 40, 25), func() -> void: look[k] = (look[k] + 1) % LOOK_OPTIONS[k].size(); apply.call())
+		y += 28
 	apply.call()

@@ -42,6 +42,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | The map | M. Drag it to move, use the wheel to zoom. N puts a little one under your name |
 | Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
 | What an item does | Rest the mouse on it |
+| Buy and sell | Click a price tag in a shop, or something in your satchel while the shop is open. *Take it back* undoes the last sale |
 | Bank tabs | Drag an item on to a tab, or right-click it |
 | Bigger writing, no ink lines, no night | The last ribbon, then *More settings* |
 | The pages at the side | The ribbons on the right, or F1 to F8. The same ribbon again shuts it |

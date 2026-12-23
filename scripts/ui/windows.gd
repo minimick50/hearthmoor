@@ -797,7 +797,7 @@ func open_book(title: String, text: String) -> void:
 	Ui.label(v, text, Vector2.ZERO, Color.BLACK, 20, 372, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_wardrobe() -> void:
-	open("wardrobe", "Wardrobe", Vector2(460, 270))
+	open("wardrobe", "Wardrobe", Vector2(460, 300))
 	hud.look_editor(win, 52.0, true)
 
 # ---------------------------------------------------------------- shipyard and port tasks

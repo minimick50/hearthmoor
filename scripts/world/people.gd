@@ -160,8 +160,8 @@ static func dressed(equip: Dictionary, look: Dictionary) -> Array:
 		out.append("cape"); cols["cape"] = item.call("cape").col
 		if not "plate_arms" in out: out.append("mantle")
 	# What somebody has on to cross a moor, where there is room for it.
-	cols["scarf"] = look.get("scarf", "#a8482a")
-	for k: String in look.get("kit", []):
+	cols["scarf"] = look.get("scarf", look.get("wool", "#a8482a"))
+	for k: String in look.get("kit", Array(String(look.get("carry", "")).split(" ", false))):
 		if k == "scarf" and (out.has("mantle") or out.has("hood") or out.has("plate")): continue
 		if k == "pack" and out.has("cape"): continue
 		if k == "widehat":
