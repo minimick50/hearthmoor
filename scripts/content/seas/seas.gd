@@ -98,7 +98,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			if Quest.stage("trade") < 2: Game.say("The lookout stands in the way, looking the other way. \"There is no cove,\" he says."); return true
 			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You go down into the cove that is not there.")
 		"boot_case": Isles.window(opt)
-		"snow_house": Game.say("Snow, right up to the chimney. Somebody in there has left a lamp on." if not Quest.done("jarl") else "")
+		"snow_house": Game.say("Snow, right up to the eaves. Somebody in there has left a lamp on." if not Quest.done("jarl") else "")
 		"snow_hall": Game.say("It has drifted right over the roof. The door and the chimney are the only parts that show.")
 		"hall_door", "hall_chimney": North.into_hall(o)
 		"hall_out": Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You close the door behind you, carefully.")

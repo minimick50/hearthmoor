@@ -560,7 +560,7 @@ func _show_platforms(b: Dictionary, upstairs: bool, cam: Vector3, p: Vector3) ->
 func _add_object(d: Dictionary) -> WorldObject:
 	var o := WorldObject.new()
 	o.setup(d)
-	o.position = map.world_pos(o.tile.x + o.size.x / 2.0, o.tile.y + o.size.y / 2.0)
+	o.position = map.world_pos(o.tile.x + o.size.x / 2.0, o.tile.y + o.size.y / 2.0) + Vector3(0, float(d.get("dy", 0.0)), 0)
 	if o.id.begins_with("fish_"): o.position.y = -0.7
 	if o.def.sea: o.position.y = -0.32
 	objects.append(o)

@@ -25,7 +25,7 @@ const ALL: Array[Dictionary] = [
 	{"lv": 40, "name": "The Drowned Choir", "where": "The Sallowfen", "at": [54, 320], "mouth": ["dm_choir", "Sunken vestry"], "plan": [0, true, false], "round": true, "floor": T.SLATE, "hall": T.BOG, "wall": "cavewall", "climate": "dl_choir", "track": "under",
 		"props": ["bench", "candle_ring", "ruin_column"], "small": ["reeds", "candle_stand"], "trick": "bells", "skill": "crafting", "item": "dl_choir_hood", "boss": "dl_b40",
 		"hint": "They kept singing when the water came in. Listen to the hymn, then ring it back. When she calls a colour, go and stand in it."},
-	{"lv": 45, "name": "The Runaway", "where": "Ironback Mine", "at": [110, 28], "mouth": ["dl_heading", "Closed heading"], "plan": [1, true, false], "round": false, "floor": T.GRAVEL, "hall": T.ROCKY, "wall": "cavewall", "climate": "minedark", "track": "under",
+	{"lv": 45, "name": "The Runaway", "where": "Ironback Mine", "at": [109, 30], "mouth": ["dl_heading", "Closed heading"], "plan": [1, true, false], "round": false, "floor": T.GRAVEL, "hall": T.ROCKY, "wall": "cavewall", "climate": "minedark", "track": "under",
 		"props": ["pit_prop", "ore_heap", "ore_cart"], "small": ["pebbles", "canary_post"], "trick": "points", "skill": "mining", "item": "dl_gauntlets", "boss": "dl_b45",
 		"hint": "There is a cart down there that has been going round since the mine shut. Throw the points when it reaches them. The Foreman's armour has never met that cart."},
 	{"lv": 50, "name": "The Sunken Baths", "where": "The Geyser Field, Kettle Hills", "at": [232, 214], "mouth": ["dm_baths", "Bathhouse steps"], "plan": [2, true, false], "round": false, "floor": T.TILES, "hall": T.MARBLE, "wall": "cavewall", "climate": "works", "track": "under",

@@ -112,12 +112,26 @@ def props(P, g):
         for j in range(ny):
             for i in range(nx): q = j*(nx+1)+i; F.append((q, q+1, q+nx+2, q+nx+1))
         m._add(V, F, SNOW, tex="snow")
+    def snowbank(m, way, seed, top=2.1, wide=1.7):
+        """One long drift along a wall: way is a list of [x, y, outward x, outward y, how much of the height]. Wind has been at the top of it."""
+        r = R(seed); rings = []; pts = []
+        for (a, b) in zip(way, way[1:]):
+            n = max(1, round(math.hypot(b[0]-a[0], b[1]-a[1])/.55)); pts += [[a[q]+(b[q]-a[q])*t/n for q in range(5)] for t in range(n)]
+        pts.append(way[-1])
+        for k, (x, y, ox, oy, f) in enumerate(pts):
+            h = top*f*(1+.10*math.sin(k*1.3+seed)+.07*math.sin(k*2.9)); w = wide*(.45+.55*f)*(1+.14*math.sin(k*.9+seed*2)); l = math.hypot(ox, oy) or 1
+            rings.append([(x+ox/l*w*d, y+oy/l*w*d, max(-.08, h*z)) for d, z in ((-.14, .86), (.05, 1.0), (.22, .93), (.40, .66), (.60, .36), (.80, .15), (1.0, -.04))])
+        m.loft(rings, lambda k, i: ("#f4f8fb", "#eef3f8", "#e4ecf4", "#eaf0f6")[(i+k//3) % 4], tex="snow", closed=False)
     def snow_house(m):
-        """Snow over a whole house. It stands on the tile in front of the door, so everything is behind it."""
-        r = R(3); drift(m, 0, 2.7, 4.2, 4.6, 5.6, 5); m.box((1.3, 2.9, 5.6), (.7, .7, .9), STONE); m.box((1.3, 2.9, 6.05), (.84, .84, .12), DSTONE); m.ball((1.3, 2.9, 6.1), .36, SNOW, (1, 1, .4), 1, .05); [m.cyl((r.uniform(-1.6, 1.6), -1.3+r.uniform(-.2, .3), 0), .1, 0, r.uniform(.3, .6), ICE, 5, base=True) for i in range(4)]
+        """Snow up to the eaves of a real house. It stands on the tile in front of the door, so everything is behind it. Somebody has dug as far as the window."""
+        snowbank(m, [[-1.25, .42, 0, -1, .30], [-.80, .42, 0, -1, .85], [.4, .42, 0, -1, .98], [1.6, .42, 0, -1, .86], [2.45, .42, .1, -1, 1.12], [2.62, .75, 1, -.6, 1.15], [2.62, 2.6, 1, 0, .92], [2.62, 4.4, 1, 0, 1.1], [2.5, 5.6, .7, .7, 1.0], [0, 5.7, 0, 1, .88], [-2.5, 5.6, -.7, .7, 1.08], [-2.62, 4.0, -1, 0, .9], [-2.62, 1.6, -1, 0, 1.12], [-2.62, .75, -1, -.6, 1.1], [-2.45, .42, -.1, -1, .95], [-2.2, .42, 0, -1, .42]], 3)
+        m.box((-1.72, .34, 1.40), (.92, .22, .98), DWOOD); m.box((-1.72, .26, 1.40), (.74, .12, .80), "#ffc65a", mat="glow"); m.box((-1.72, .19, 1.40), (.05, .05, .82), DWOOD); m.box((-1.72, .19, 1.40), (.76, .05, .05), DWOOD); m.ball((-1.72, .10, 0), 1, "#eef3f8", (.75, .62, .82), 2, .03, tex="snow")
+        [m.cyl((x, .13, 2.10), 0, .050+.02*(i % 2), .30+.09*(i*7 % 4), ICE, 5, base=False) for i, x in enumerate([-2.3+k*.42 for k in range(12)])]
+        m.box((-1.02, -.95, .60), (.05, .05, 1.20), DWOOD, (0, 12, 0)); m.box((-1.15, -.95, .06), (.30, .05, .34), IRON, (0, 12, 0)); m.box((-.90, -.95, 1.20), (.24, .05, .05), DWOOD, (0, 12, 0))
     def snow_hall(m):
-        """This one stands two tiles in front, and leaves the door clear."""
-        drift(m, 0, 4.9, 5.4, 5.2, 7.2, 9, door=1.2); m.box((2.0, 5.2, 7.2), (.9, .9, 1.1), STONE); m.box((2.0, 5.2, 7.75), (1.06, 1.06, .14), DSTONE); m.ball((2.0, 5.2, 7.8), .46, SNOW, (1, 1, .4), 1, .05)
+        """This one stands two tiles in front, and leaves the door clear. The path to it has been dug, daily, by somebody who sighs."""
+        for s_ in (-1, 1): snowbank(m, [[s_*1.45, -.35, s_, -.4, .12], [s_*1.50, .55, s_*.8, -.7, .34], [s_*1.75, 1.35, s_*.15, -1, .72], [s_*2.9, 1.40, 0, -1, 1.0], [s_*4.3, 1.40, s_*.1, -1, 1.12], [s_*4.65, 1.8, s_, -.6, 1.15], [s_*4.65, 4.0, s_, 0, .9], [s_*4.65, 6.4, s_, 0, 1.08], [s_*4.5, 8.6, s_*.7, .7, 1.0], [s_*2.2, 8.7, 0, 1, .85], [0, 8.7, 0, 1, .98]][::s_], 5 if s_ > 0 else 8, 2.7, 2.1)
+        [m.cyl((s_*x, 1.13, 2.08), 0, .06, .34+.12*(i % 3), ICE, 5) for s_ in (-1, 1) for i, x in enumerate((1.35, 1.75, 2.2, 2.6, 3.0, 3.5, 3.9))]
     def hall_door(m): m.box((0, .36, 1.25), (1.7, .16, 2.5), "#3a4a5a"); [m.box((s*.95, .34, 1.35), (.24, .34, 2.7), DWOOD) for s in (-1, 1)]; m.box((0, .34, 2.75), (2.3, .4, .26), DWOOD); [m.box((0, .26, z), (1.5, .04, .1), IRON) for z in (.6, 1.9)]; m.ring((.25, .24, 1.2), .12, .025, GOLD, 9, 4, (90, 0, 0)); m.poly([(-.5, 2.9), (0, 3.3), (.5, 2.9)][::-1], .12, WOOD, pos=(0, .3, 0))
     def hall_chimney(m): m.ball((0, .5, 0), 1, SNOW, (1.0, 1.2, 1.3), 2, .04, tex="snow"); [m.box((-.0, -.42+i*.24, .22+i*.26), (.8, .3, .1), DWOOD) for i in range(5)]
     def jarl_throne(m): m.box((0, 0, .15), (2.0, 1.6, .3), DSTONE); m.box((0, .1, .7), (1.4, 1.0, .8), WOOD); m.box((0, .55, 1.9), (1.5, .2, 2.4), DWOOD); [m.box((s*.75, .05, 1.1), (.2, 1.0, .5), DWOOD) for s in (-1, 1)]; [m.loft(g["tube"]([(s*.7, .5, 3.0), (s*1.2, .4, 3.3), (s*1.4, .2, 3.8)], [.13, .1, .02], 6), BONE, tex="flat") for s in (-1, 1)]; m.box((0, .43, 2.2), (.9, .04, 1.3), "#2a3f5a", tex="cloth"); [m.cyl((x, -.5, .5), .06, 0, h, ICE, 5, (180, 0, 0), base=True) for x, h in ((-.5, .3), (-.2, .45), (.3, .35), (.55, .25))]

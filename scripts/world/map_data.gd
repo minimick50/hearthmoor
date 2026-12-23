@@ -231,8 +231,10 @@ func build() -> void:
 	Packs.load_all()
 	for p in Packs.all: p.build(self)
 	for p in Packs.all: p.build_late(self)
+	_level_out()
 	_heights()
 	_finish()
+	_settle()
 
 ## A piece of the map with its own coordinates.
 func plot(name: String, x: int, z: int, w: int, h: int) -> Plot:
@@ -709,6 +711,45 @@ func _dungeon() -> void:
 ## Raises a smooth hill. Buildings, squares and roads on it stay level.
 func hill(x: float, z: float, rx: float, rz: float, by: float) -> void: hills.append([x, z, rx, rz, by])
 
+## These stand on level ground, and the hill goes round them: what they are called, or the start of it.
+const LEVELS := ["dl_in_", "old_door", "sold_door", "jk_gate", "haulage_door", "steam_gate", "glass_burrow", "snow_ho", "gap_gate", "glass_gate", "undertow", "cove_mouth", "ice_", "tube_mouth", "clinker_ladder", "shoal_ladder", "long_stair", "crypt_stairs", "em_stone", "mushroom_ring", "haze_gate", "punt_stop"]
+const LEVEL_DECOR := ["snow_hall", "kiln", "kiln_lit", "tr_clamp", "cold_spring", "punt", "glass_statue_man", "glass_statue_goat", "glass_statue_sheep"]
+func _level_out() -> void:
+	for o in objects:
+		if o.z >= SURFACE_H or not LEVELS.any(func(k: String) -> bool: return o.id.begins_with(k)): continue
+		var f: Vector2i = WorldObject.footprint(o)[0]
+		var e := 2 if WorldObject.row(o.id).get("model", "") == "gate_bar" else 1
+		for j in range(-1, f.y + 1): for i in range(-e, f.x + e): if inside(o.x + i, o.z + j) and not g(o.x + i, o.z + j) in [T.WATER, T.DOCK]: flat[idx(o.x + i, o.z + j)] = 1
+	for k: String in LEVEL_DECOR:
+		for d: Array in decor.get(k, []): for j in range(-1, 2): for i in range(-1, 2): if inside(int(d[0]) + i, int(d[1]) + j) and not g(int(d[0]) + i, int(d[1]) + j) in [T.WATER, T.DOCK]: flat[idx(int(d[0]) + i, int(d[1]) + j)] = 1
+
+## A tree on a slope goes down into it, and does not stand on tiptoe. Only what is tall is moved, and only by what its foot needs.
+func _settle() -> void:
+	var feet := {}
+	var foot := func(id: String) -> Array:
+		if feet.has(id): return feet[id]
+		var mesh := Models.prop(id) if id != "" and ResourceLoader.exists("res://assets/models/%s.glb" % id) else null
+		var r := 0.0
+		if mesh != null and mesh.get_aabb().size.y > 1.4:
+			var lo := mesh.get_aabb().position.y
+			for s in mesh.get_surface_count(): for v: Vector3 in mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]: if v.y < lo + 0.25: r = maxf(r, Vector2(v.x, v.z).length())
+			feet[id] = [r, mesh.get_aabb().size.y]
+		else: feet[id] = [0.0, 0.0]
+		return feet[id]
+	var sink := func(id: String, x: float, z: float, k: float) -> float:
+		var f: Array = foot.call(id)
+		if f[0] <= 0.0 or z >= SURFACE_H or g(int(x), int(z)) in [T.WATER, T.DOCK] or flat[idx(int(x), int(z))]: return 0.0
+		var here := height(x, z)
+		var low := here
+		for i in 8: low = minf(low, height(x + cos(i * PI / 4.0) * f[0] * k, z + sin(i * PI / 4.0) * f[0] * k))
+		return 0.0 if here - low < 0.10 else -minf((here - low) * 0.9, f[1] * k * 0.22)
+	for id: String in decor: for d: Array in decor[id]: if d[4] == 0.0: d[4] = sink.call(id, d[0], d[1], d[3])
+	for o in objects:
+		if o.z >= SURFACE_H or o.has("sea"): continue
+		var row := WorldObject.row(o.id)
+		var dy: float = sink.call(o.get("model", row.get("model", "")), o.x + 0.5, o.z + 0.5, 1.0)
+		if dy < 0.0: o["dy"] = dy
+
 func _heights() -> void:
 	var noise := FastNoiseLite.new()
 	noise.seed = 7
@@ -869,7 +910,7 @@ func _heath() -> void:
 ## Hills behind caves, and what is left of the walls beside doors, stand on ground that nobody can walk through: [x, z] from the thing itself.
 const BEHIND := [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]]
 const BESIDE := [[-1, 0], [1, 0]]
-const SOLID := {"cove_mouth": BEHIND, "ice_mouth": BEHIND, "ice_exit": BEHIND, "tube_mouth": BEHIND, "clinker_ladder": BEHIND, "undertow": BEHIND, "shoal_ladder": BEHIND, "old_door": BESIDE, "jk_gate": BESIDE}
+const SOLID := {"cove_mouth": BEHIND, "ice_mouth": BEHIND, "ice_exit": BEHIND, "tube_mouth": BEHIND, "clinker_ladder": BEHIND, "undertow": BEHIND, "shoal_ladder": BEHIND, "old_door": BESIDE, "jk_gate": BESIDE, "punt_stop": [[-1, 0], [1, 0], [0, -1]]}
 func _solid() -> void:
 	for o in objects:
 		for d: Array in SOLID.get(o.id, []): if inside(o.x + d[0], o.z + d[1]): blocked[idx(o.x + d[0], o.z + d[1])] = 1

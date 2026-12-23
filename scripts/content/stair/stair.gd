@@ -46,7 +46,7 @@ func build(m: MapData) -> void:
 		p.cave_walls()
 
 func build_late(m: MapData) -> void:
-	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 70, 46)
+	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 69, 52)
 	m.obj("long_stair", at.x, at.y)
 	m.npc("low", at.x + 1, at.y + 1, 0)
 

@@ -68,7 +68,7 @@ static func tables(_k: Pack) -> Dictionary:
 		"cove_mouth": {"name": "Smugglers' Cove", "model": "cove_mouth", "opt": ["Climb-down"], "ex": "There is a sign. It says THERE IS NO COVE.", "h": 1.8, "icon": "dungeon"},
 		"boot_case": {"name": "Old Pike's window", "model": "boot_case", "opt": ["Look-at", "Ask-about"], "ex": "One boot, left. It has been here for years.", "h": 1.6},
 		# Frostholm
-		"snow_house": {"name": "Buried house", "model": "snow_house", "opt": ["Look-at"], "ex": "There is a chimney. There ought to be a house under it.", "h": 1.6, "gate": true, "if": func() -> bool: return not Quest.done("jarl")},
+		"snow_house": {"name": "Buried house", "model": "snow_house", "opt": ["Look-at"], "ex": "Snow, up to the eaves. Somebody has dug as far as the window, and given up.", "h": 1.6, "gate": true, "if": func() -> bool: return not Quest.done("jarl")},
 		"snow_hall": {"name": "Snow", "model": "snow_hall", "opt": ["Look-at"], "ex": "It is deepest over the hall.", "h": 0.2, "free": true, "if": func() -> bool: return not Quest.done("jarl")},
 		"hall_door": {"name": "The Jarl's hall", "model": "hall_door", "opt": ["Go-in"], "ex": "The door has a notice: WIPE YOUR FEET. QUIETLY.", "h": 2.6, "icon": "door"},
 		"hall_chimney": {"name": "Way up to the chimney", "model": "hall_chimney", "opt": ["Climb-in"], "ex": "Steep, sooty and just about your size.", "h": 1.6},

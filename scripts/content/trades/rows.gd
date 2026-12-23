@@ -30,7 +30,7 @@ const PERCHES := [[20, 50, "Greyoak Forest"], [38, 86, "Millbrook Farm"], [98, 6
 const NESTING := 600.0
 
 # ---------------------------------------------------------------- shrines
-const SHRINES := [[86, 58, "the Bridge Road"], [15, 66, "Greyoak"], [37, 141, "the Low Road"], [41, 305, "the Sallowfen"], [195, 213, "the Kettle Hills"], [147, 298, "Lantern Wells"], [401, 92, "the Long Dry"], [447, 266, "the Verge"]]
+const SHRINES := [[86, 58, "the Bridge Road"], [15, 66, "Greyoak"], [37, 141, "the Low Road"], [41, 305, "the Sallowfen"], [198, 209, "the Kettle Hills"], [147, 298, "Lantern Wells"], [401, 92, "the Long Dry"], [447, 266, "the Verge"]]
 ## What can be left at one, best first, and how much it is worth.
 const OFFERINGS := {"ash_incense": 2.6, "honey": 1.8, "wax_candle": 1.5, "cherries": 1.5, "candle": 1.0, "apple": 1.0}
 const TENDED := 480.0

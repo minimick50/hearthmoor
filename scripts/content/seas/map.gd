@@ -248,7 +248,7 @@ static func _frost(m: MapData, p: Plot) -> void:
 	# A pool that is frozen until the village wakes up
 	p.blob(207.5, 41.5, 3.2, 2.4, T.WATER, 0.05)
 	m.obj("fish_sturgeon", 207, 41); m.obj("pool_ice", 210, 42)
-	near(m, "ice_mouth", 239, 30, 0, {"to": Caves.at(m, "Under the Ice", 5, 9)})
+	near(m, "ice_mouth", 238, 35, 0, {"to": Caves.at(m, "Under the Ice", 5, 9)})
 	stand(m, [["woodpile", 212.5, 48.5, 90], ["barrel", 218.5, 49.5], ["lamp_post", 222.5, 49.5], ["lamp_post", 219.5, 52.5], ["bench", 224.5, 47.5, 90], ["signpost", 224.5, 50.5]])
 	p.scatter("pine", 205, 20, 34, 34, 12, 3, [T.SNOW])
 	p.dress(["ice_shard", "boulder_snow", "boulder_snow"], 204, 18, 38, 38, 30, [T.SNOW], true, 0.6, 1.1)
