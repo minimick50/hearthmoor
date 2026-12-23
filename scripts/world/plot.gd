@@ -48,8 +48,31 @@ func cave_walls(model := "cavewall", lo := 1.0, hi := 1.25) -> void:
 		if g(x, z) != T.VOID: continue
 		for d: Vector2i in Paths.STEPS:
 			if not g(x + d.x, z + d.y) in [T.VOID, T.WATER]:
-				put(model, x + 0.5, z + 0.5, rng.randf_range(0, 360), rng.randf_range(lo, hi))
+				var turn := rng.randf_range(0, 360)
+				var big := rng.randf_range(lo, hi)
+				if model != "cavewall": put(model, x + 0.5, z + 0.5, turn, big); break
+				# What people have built is square and stands in line. Rock lies as it likes.
+				var kind := _wall_for(x, z)
+				var pick := absi(hash(Vector2i(x0 + x, z0 + z)))
+				if kind == "": put(["cavewall", "cavewall", "cavewall_2", "cavewall_2", "cavewall_3"][pick % 5], x + 0.5, z + 0.5, turn, big)
+				elif kind in ["root", "slag"]: put("cw_%s_%d" % [kind, 1 + pick % 3], x + 0.5, z + 0.5, turn, big * 0.95)
+				elif kind == "panel": put("cw_panel_%d" % (1 + absi(hash(Vector2i(x0, z0))) % 3), x + 0.5, z + 0.5, (pick / 7 % 4) * 90.0)
+				else: put("cw_%s_%d" % [kind, [1, 1, 1, 2, 3][pick % 5]], x + 0.5, z + 0.5, (pick / 7 % 4) * 90.0)
 				break
+## The kind of wall that goes with the floor beside it.
+const WALLS := {T.STONE: "ashlar", T.MARBLE: "ashlar", T.SLATE: "ashlar", T.PATH: "ashlar", T.COBBLE: "brick", T.TILES: "brick", T.CLAY: "brick", T.WOOD: "panel", T.DARKWOOD: "panel", T.CARPET: "panel", T.BLUECARPET: "panel",
+	T.SAND: "sand", T.DESERT: "sand", T.JUNGLE: "root", T.MOSS: "root", T.GRASS: "root", T.DARKGRASS: "root", T.MUD: "root", T.BOG: "root", T.SCORCHED: "slag", T.LAVA: "slag"}
+func _wall_for(x: int, z: int) -> String:
+	var votes := {}
+	for j in range(-1, 2): for i in range(-1, 2):
+		var t := g(x + i, z + j)
+		if t in [T.VOID, T.WATER]: continue
+		var k: String = WALLS.get(t, "")
+		votes[k] = int(votes.get(k, 0)) + 1
+	var best := ""
+	for k: String in votes: if votes[k] > int(votes.get(best, 0)): best = k
+	return best
+
 ## Fills the whole plot.
 func fill(t: int) -> void: rect(0, 0, w, h, t)
 func hill(cx: float, cz: float, rx: float, rz: float, by: float) -> void: m.hill(x0 + cx, z0 + cz, rx, rz, by)

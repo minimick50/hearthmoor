@@ -40,11 +40,23 @@ static func wind(n: Npc, p: Player, kind: String) -> void:
 	n.face_target = p
 	n.play("cast" if kind == "magic" else ("bow" if kind == "ranged" else ("slash" if n.def.get("look", "") != "" else "attack")), 0.6)
 	Sfx.play("wind", 0.35)
+	_gather(n, t * DB.TICK)
 	if Game.flags.get("shrug", false): n.tell.answer = "shrug"
 	elif int(Game.flags.get("beats", 0)) < 3:
 		Game.flags["beats"] = int(Game.flags.get("beats", 0)) + 1
 		Game.say("%s draws back for a heavy blow. %s" % [n.def.name, "Q to brace, E to step aside, F to strike first." if not Fingers.used else "Tap an answer before the ring closes."], Color("#7f0000"))
 	Game.world.later(t, func() -> void: if is_instance_valid(n): lands(n, p))
+
+## It sinks back, and then comes up on its toes.
+static func _gather(n: Npc, secs: float) -> void:
+	if n.model == null or DisplayServer.get_name() == "headless": return
+	var full := Vector3.ONE * float(n.def.get("scale", 1.0))
+	var tw := n.model.create_tween()
+	tw.tween_property(n.model, "scale", full * Vector3(1.09, 0.86, 1.09), secs * 0.72).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(n.model, "scale", full * Vector3(0.93, 1.17, 0.93), secs * 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(n.model, "scale", full, 0.22)
+
+static func _word(e: Mover, what: String, col := Color("#ffe39a")) -> void: Game.hud.overlay.shout(e, what, col)
 
 ## Seconds until it lands.
 static func left(n: Npc) -> float:
@@ -97,10 +109,14 @@ static func lands(n: Npc, p: Player) -> void:
 		"strike": takes = 0.0 if t.get("spoiled", false) else 1.0
 		"shrug": takes = 0.8
 	var well: bool = t.answer in ["brace", "step"] and takes <= 0.3 or t.answer == "strike" and takes == 0.0
-	if takes > 0.0: Combat.npc_attack(n, p, kind, HEAVY * takes)
-	else:
-		n.last_hit_tick = Game.ticks
-		Game.world.hitsplat(p, 0)
+	if takes > 0.0:
+		Combat.npc_attack(n, p, kind, HEAVY * takes)
+		if t.answer in ["", "strike"]: Game.hud.main.jolt(0.8 if n.def.get("boss", false) else 0.55)
+	else: n.last_hit_tick = Game.ticks
+	match t.answer:
+		"brace": _word(p, "Just in time!" if just and takes == 0.0 else "Braced")
+		"step": _word(p, "Just in time!" if just else ("Gone!" if takes == 0.0 else "Nearly"))
+		"strike": if takes == 0.0: _word(n, "Spoiled!")
 	if well:
 		_go(2 if just else 1)
 		if just or t.answer == "strike":
@@ -126,6 +142,8 @@ static func reward(n: Npc) -> Array:
 	if n.open >= Game.ticks: more *= 1.3; sure = true; n.open = -1
 	if swing >= FULL:
 		more *= 1.35
+		_word(Game.player, "Now!", Color("#ffb050"))
+		Game.hud.main.jolt(0.35)
 		sure = true
 		swing = 2
 		Game.world.burst(Game.player.position + Vector3(0, 1.3, 0), Color("#ffb050"), 12)

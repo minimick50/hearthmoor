@@ -121,7 +121,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"roof_larches": {"act": "chop", "what": "larch", "at": _at(70, 113), "r": 16, "low": 50, "high": 90, "cap": 3, "bank": "eaves", "quest": "peaks_lift"},
 		"roof_ibex": {"act": "fight", "what": "ibex", "at": _at(84, 108), "r": 10, "low": 36, "high": 75, "cap": 2, "bank": "eaves", "quest": "peaks_lift"},
 		"roof_forge": {"act": "smith", "what": "anvil", "at": _at(26, 76), "r": 4, "low": 30, "high": 99, "cap": 2, "bank": "eaves", "quest": "peaks_lift"},
-		"bank_eaves": {"act": "bank", "at": _at(46, 72), "r": 3}, "eaves_green": {"act": "rest", "say": "square", "at": _at(42, 87), "r": 4, "cap": 5, "w": 3.0}, "eaves_inn": {"act": "rest", "say": "rumour", "at": _at(22, 87), "r": 3, "cap": 4, "w": 2.0}},
+		"bank_eaves": {"act": "bank", "at": _at(46, 72), "r": 3}, "eaves_green": {"act": "rest", "say": "square", "at": _at(42, 90), "r": 4, "cap": 5, "w": 3.0}, "eaves_inn": {"act": "rest", "say": "rumour", "at": _at(22, 87), "r": 3, "cap": 4, "w": 2.0}},
 	"RESTS": {"eaves": ["eaves_green", "eaves_inn"]},
 	"COLLECTION": {"The Roof": ["larch_logs", "hoarstone", "icicle", "goat_horn", "ibex_pelt", "snowbear_pelt", "horn_bow", "bearskin_cloak", "blessed_ash", "sliders_hat", "racing_sledge"] + HOARSTEEL + ["top_floor_key", "lodger_slippers", "lodger_nightcap", "long_poker"]},
 	"DIARIES": {"roof": {"name": "The Roof", "tiers": {

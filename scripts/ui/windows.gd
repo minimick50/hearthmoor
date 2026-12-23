@@ -676,7 +676,7 @@ func open_settings() -> void:
 	toggle.call("grass", "Grass", "Real grass in the meadows near you. It costs a little time.")
 	toggle.call("day_turns", "Day and night", "If off, it is always the middle of the afternoon.")
 	toggle.call("weather", "Weather", "If off, it is always fair.")
-	toggle.call("flashes", "Lightning flashes", "If off, a storm only rumbles.")
+	toggle.call("flashes", "Flashes and jolts", "Lightning, and a shake when something heavy lands.")
 	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")

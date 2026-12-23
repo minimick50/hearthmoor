@@ -16,6 +16,8 @@ func _ready() -> void:
 	Game.xp_gained.connect(func(s: String, a: float) -> void: drops.append([s, a, 0.0 - drops.size() * 0.18]))
 
 func hitsplat(e: Mover, n: int) -> void: splats.append([e, n, 0.0, randf_range(-8, 8)])
+## A word that jumps up over somebody's head.
+func shout(e: Mover, what: String, col: Color) -> void: splats.append([e, 0, 0.0, 0.0, what, col])
 func click_marker(p: Vector3, col := Color.YELLOW) -> void: marks = [[p, 0.0, col]]
 
 func _process(delta: float) -> void:
@@ -112,7 +114,8 @@ func _draw() -> void:
 		var t: float = s[2] / 1.1
 		var p := cam.unproject_position(c) + Vector2(s[3] * (1.0 + t * 1.6), -34.0 * (1.0 - pow(1.0 - t, 2.0)))
 		var a := clampf((1.0 - t) * 3.0, 0.0, 1.0)
-		if s[1] > 0:
+		if s.size() > 4: _mid(self, p + Vector2(0, -26), s[4], Color(s[5], a), int(lerpf(30.0, 21.0, minf(1.0, t * 3.0))), Ui.font_big)
+		elif s[1] > 0:
 			var sz := int(lerpf(34.0 if s[1] >= 10 else 29.0, 22.0, minf(1.0, t * 2.2)))
 			_mid(self, p, str(s[1]), Color(Color("#ffd9a0") if e != Game.player else Color("#ff8a6a"), a), sz, Ui.font_big)
 		else: _mid(self, p, "miss", Color(0.86, 0.80, 0.94, a), 17)

@@ -129,6 +129,10 @@ func _process(delta: float) -> void:
 	if ink != null and ink.visible: (ink.material_override as ShaderMaterial).set_shader_parameter("split", world.split)
 	if playing: _hover(); _watch_speed(delta)
 
+## Something heavy has landed.
+var _jolt := 0.0
+func jolt(how: float) -> void: if Settings.read("flashes"): _jolt = maxf(_jolt, how)
+
 func _update_camera(delta: float) -> void:
 	if not scene_view.is_empty():
 		_aim(scene_view.at, scene_view.yaw, scene_view.pitch, scene_view.zoom)
@@ -156,6 +160,10 @@ func _aim(at: Vector3, turn: float, tilt: float, far: float) -> void:
 	cam.position = at + Vector3(sin(y) * cos(p), sin(p), cos(y) * cos(p)) * far
 	cam.position.y = maxf(cam.position.y, world.map.height(cam.position.x, cam.position.z) + 0.4)
 	cam.look_at(at)
+	if _jolt > 0.0:
+		_jolt = maxf(0.0, _jolt - get_process_delta_time() * 1.1)
+		var t := Time.get_ticks_msec() / 1000.0
+		cam.position += (cam.basis.x * sin(t * 61.0) + cam.basis.y * cos(t * 47.0)) * _jolt * _jolt * far * 0.09
 	world.update_roofs(cam.position)
 
 # ---------------------------------------------------------------- picking
