@@ -44,8 +44,19 @@ func take(list: Array) -> bool:
 func leave() -> void: Game.hud.end_talk(self)
 
 func ask(options: Array) -> int:
-	Game.hud.show_choices("You say:", options)
-	return await next
+	# Six answers fit in the box. A longer list comes in parts.
+	if options.size() <= 6:
+		Game.hud.show_choices("You say:", options)
+		return await next
+	var from := 0
+	while true:
+		var part := options.slice(from, from + 5)
+		var rest: bool = from + part.size() < options.size()
+		Game.hud.show_choices("You say:", part + ["Something else..." if rest else "Go back to the first ones."])
+		var i: int = await next
+		if i < part.size(): return from + i
+		from = from + part.size() if rest else 0
+	return 0
 
 func run(id: String, opt: String) -> void:
 	if await Packs.talk(self, id, opt):

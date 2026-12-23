@@ -98,6 +98,20 @@ func run() -> void:
 	get_tree().quit(1 if failed.size() > 0 else 0)
 
 func test_rules() -> void:
+	# Every quest can be started by somebody who has finished only quests that could be started before it.
+	fresh(99)
+	var open_now: Array = DB.QUESTS.keys()
+	var turn := 0
+	while not open_now.is_empty() and turn < 80:
+		turn += 1
+		var ready: Array = open_now.filter(func(q: String) -> bool: return Quest.can_start(q))
+		if ready.is_empty(): break
+		for q: String in ready: Game.quests[q] = 100; open_now.erase(q)
+	check(open_now.is_empty(), "every quest can be reached from a new game, in %d rounds. Left over: %s" % [turn, open_now])
+	# Somebody can actually be found to start each one with.
+	# A few begin by walking into something instead, and say so.
+	for q: String in DB.QUESTS: if DB.QUESTS[q].has("giver") or String(DB.QUESTS[q].get("start", "")).length() < 12: check(w.npcs.any(func(n: Npc) -> bool: return n.id == DB.QUESTS[q].get("giver", "")) or w.objects.any(func(o: WorldObject) -> bool: return o.id == DB.QUESTS[q].get("giver", "")), "%s has somebody to give it: %s" % [q, DB.QUESTS[q].get("giver", "nobody")])
+	fresh()
 	check(DB.xp_for(2) == 83, "level 2 is 83 xp")
 	check(DB.xp_for(50) == 101333, "level 50 is 101,333 xp")
 	check(DB.xp_for(92) == 6517253, "level 92 is 6,517,253 xp")
@@ -1719,6 +1733,15 @@ func test_text() -> void:
 			if all[i][0].get_parent() != all[j][0].get_parent() or all[i][0].get_parent() is Container: continue
 			var o: Rect2 = (all[i][1] as Rect2).intersection(all[j][1])
 			if o.size.x > 3.0 and o.size.y > 5.0: bad["%s: on top of each other: %s | %s" % [name, all[i][0].text.left(50), all[j][0].text.left(50)]] = true
+		# Anything that can be clicked has to be inside the window, or in a list that scrolls to it.
+		for c: Control in root.find_children("*", "Control", true, false):
+			if not (c is Button or c is ItemSlot or c is LineEdit) or not c.is_visible_in_tree(): continue
+			var up := c.get_parent()
+			while up != root and not up is ScrollContainer: up = up.get_parent()
+			var r := c.get_global_rect()
+			var box: Rect2 = root.get_global_rect() if up == root else (up as Control).get_global_rect()
+			if up is ScrollContainer: box.position.y = -99999.0; box.size.y = 999999.0
+			if not box.grow(1.5).encloses(r): bad["%s: %s cannot be reached at %s" % [name, c.text if c is Button else c.get_class(), r]] = true
 		for b: Button in root.find_children("*", "Button", true, false):
 			if b.is_visible_in_tree() and b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x > b.size.x - 2.0 and not "\n" in b.text: bad["%s: a button cuts off: %s" % [name, b.text]] = true
 	for s: String in DB.SKILLS: win.open_guide(s); await look.call("guide " + s); win.open_guide(s, true); await look.call("ways " + s)
@@ -1761,6 +1784,32 @@ func test_text() -> void:
 		l.assign(DB.recipes_for_station("range" if st == "cook" else st))
 		if not l.is_empty(): win.open_make(l, null); await look.call("make " + st)
 	hud.close_windows()
+	# A long question comes in parts, and a menu in a crowd fits on the screen, with nothing lost.
+	var many: Array = range(13).map(func(i: int) -> String: return "Answer %d" % i)
+	for want: int in [0, 4, 7, 12]:
+		var got := [-1]
+		hud.choose("Which?", many, func(i: int) -> void: got[0] = i)
+		for turn in 6:
+			if hud.cur_talk == null: break
+			var at := hud.talk_options.find("Answer %d" % want)
+			hud.advance(at if at >= 0 else hud.talk_options.size() - 1)
+			await get_tree().process_frame
+		check(got[0] == want, "answer %d of 13 can be given, got %d" % [want, got[0]])
+	var clicked := {}
+	var rows: Array = range(90).map(func(i: int) -> Dictionary: return {"verb": "Do", "target": str(i), "col": "#ffffff", "ui": true, "fn": func() -> void: clicked[i] = true})
+	hud.menu.open(Vector2(300, 300), rows)
+	for turn in 9:
+		check(hud.menu.size.y <= hud.menu.get_viewport_rect().size.y, "the menu fits: %d high" % hud.menu.size.y)
+		var last: Dictionary = {}
+		for e: Dictionary in hud.menu.list:
+			if e.verb == "Do": e.fn.call()
+			if e.verb == "More...": last = e
+		if last.is_empty(): break
+		last.fn.call()
+		await get_tree().process_frame
+		await get_tree().process_frame
+	check(clicked.size() == 90, "all 90 things in a crowd can be clicked: %d" % clicked.size())
+	hud.menu.visible = false
 	# Nothing in a side tab hangs over the edge of it, where nobody could click it.
 	hud.show_game_ui(true)
 	var looked := 0

@@ -20,9 +20,10 @@ var _at: Dictionary = {}
 var _start := Vector2.ZERO
 var _since := 0
 var _frames := 0
-## "" nothing, "down" not decided yet, "turn" the camera, "drag" something on a panel, "done" waiting for the finger to lift.
+## "" nothing, "down" not decided yet, "turn" the camera, "scroll" a list, "drag" something on a panel, "done" waiting for the finger to lift.
 var _mode := ""
 var _gap := 0.0
+var _list: ScrollContainer
 
 func _init(m: Node3D) -> void: main = m
 func _ready() -> void: Input.emulate_mouse_from_touch = false
@@ -62,12 +63,16 @@ func _move(i: int, p: Vector2, by: Vector2) -> void:
 		"down":
 			if p.distance_to(_start) < SLIP: return
 			if main.playing and not Scene.playing and not Game.hud.mouse_over_ui(_start) and not Game.hud.menu_open(): _mode = "turn"; return
+			# Up or down over a list scrolls it, wherever the finger is. Sideways picks up what is under it, to move it to a tab of the bank.
+			_list = _list_at() if absf(p.y - _start.y) > absf(p.x - _start.x) else null
+			if _list != null: _mode = "scroll"; _list.scroll_vertical -= int(p.y - _start.y); return
 			_mode = "drag"
 			_button(MOUSE_BUTTON_LEFT, true, _start)
 			_point(p, p - _start, MOUSE_BUTTON_MASK_LEFT)
 		"turn":
 			main.yaw -= by.x * 0.35
 			main.pitch += by.y * 0.25
+		"scroll": if is_instance_valid(_list): _list.scroll_vertical -= roundi(by.y)
 		"drag": _point(p, by, MOUSE_BUTTON_MASK_LEFT)
 		"pinch":
 			if _at.size() < 2: return
@@ -82,6 +87,13 @@ func _move(i: int, p: Vector2, by: Vector2) -> void:
 				_button(w, false, mid)
 			else: main.zoom = clampf(main.zoom * _gap / g, 5.0, 30.0 if Game.aboard else 24.0)
 			_gap = g
+
+## The list under the finger, if it is longer than the space it has.
+func _list_at() -> ScrollContainer:
+	var c: Node = get_viewport().gui_get_hovered_control()
+	while c != null and not c is ScrollContainer: c = c.get_parent()
+	var l := c as ScrollContainer
+	return l if l != null and l.get_v_scroll_bar().max_value > l.get_v_scroll_bar().page + 1.0 else null
 
 func _up(i: int, p: Vector2) -> void:
 	_at.erase(i)

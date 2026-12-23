@@ -284,6 +284,8 @@ func end_talk(c: Talk) -> void: if cur_talk == c: close_over()
 
 ## A one-off question that is not part of a conversation.
 func choose(head: String, options: Array, cb: Callable) -> void:
+	# There is room for five. Longer lists are shown a few at a time, so nothing is left out.
+	if options.size() > 5: pick(head, options, cb); return
 	close_windows()
 	if auto_choose >= 0:
 		cb.call(randi() % options.size() if auto_choose == 100 else mini(auto_choose, options.size() - 1))
@@ -293,7 +295,7 @@ func choose(head: String, options: Array, cb: Callable) -> void:
 	c.next.connect(func(i: int) -> void:
 		close_over()
 		cb.call(i), CONNECT_ONE_SHOT)
-	show_choices(head, options.slice(0, 5))
+	show_choices(head, options)
 
 ## The same for any number of options, a few at a time.
 func pick(head: String, options: Array, cb: Callable, from := 0) -> void:

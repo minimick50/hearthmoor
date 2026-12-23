@@ -12,6 +12,12 @@ func _ready() -> void:
 
 func open(at: Vector2, entries: Array) -> void:
 	list = entries.duplicate()
+	# In a crowd the list can be taller than the screen. What does not fit is one more click away.
+	var room := int((get_viewport_rect().size.y - 32) / ROW) - 1
+	if list.size() > room:
+		var rest := list.slice(room - 1)
+		list = list.slice(0, room - 1)
+		list.append({"verb": "More...", "target": "(%d)" % rest.size(), "col": "#c0c0c0", "ui": true, "fn": func() -> void: open.call_deferred(at, rest)})
 	list.append({"verb": "Cancel", "target": "", "col": "#ffffff", "fn": func() -> void: pass})
 	var w := 130.0
 	for e: Dictionary in list: w = maxf(w, Ui.font.get_string_size(e.verb + " " + e.get("target", ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 18)

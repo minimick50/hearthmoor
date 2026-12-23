@@ -97,7 +97,7 @@ static func run(t: Node, k: Pack) -> void:
 	k.npc_act(t.npc("gi_nettie"), "Big-ones")
 	t.check(k._now == "", "but not twice in a row")
 	Game.hud.close_windows()
-	for i in 60: k.open_sack(k.BIG.keys().pick_random())
+	for i in 200: k.open_sack(k.BIG.keys().pick_random())
 	t.check(k.BIG.values().any(func(b: Dictionary) -> bool: return Game.owns(b.keep)), "there are things worth keeping in there")
 	k.started()
 	t.fresh()

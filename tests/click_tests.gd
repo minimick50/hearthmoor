@@ -619,6 +619,16 @@ func touch() -> void:
 	await finger(0, mid(m) - Vector2(30, 0), false)
 	check(m.zoom > z, "and two zoom it")
 	hud.close_windows()
+	# A list of buttons scrolls under a finger, and nothing in it is pressed.
+	await tap(mid(hud.tab_buttons["quests"]))
+	await frames(6)
+	var list: ScrollContainer = hud.panels.tabs["quests"].find_children("*", "ScrollContainer", true, false)[0]
+	var c := mid(list)
+	await finger(0, c + Vector2(-20, 60), true)
+	await frames(2)
+	await slide(0, c + Vector2(-20, 60), c + Vector2(-20, -70))
+	await finger(0, c + Vector2(-20, -70), false)
+	check(list.scroll_vertical > 60 and hud.windows.win == null, "a finger scrolls a list, by %d" % list.scroll_vertical)
 
 func drag(a: Vector2, b: Vector2) -> void:
 	await move(a)
