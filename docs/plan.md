@@ -40,3 +40,9 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] People upstairs go out of sight with their floor
 - [x] A proper way into the Under-Secretary's Tomb, and Orla's board with the level on it at all eighteen dungeons
 - [x] The weakest-looking places, one by one, from pictures (32 of them, on 23 December)
+
+## Ideas for next, not started
+- [ ] Try it on a real phone, and watch somebody new play the first ten minutes
+- [ ] More for the Thing's old shapes to do in the world, and a second story about the Keepers
+- [ ] Clothes for the townsfolk that change with the weather and the season
+- [ ] Bigger, stranger ways into the smaller dungeons (the trapdoors and the railings)
