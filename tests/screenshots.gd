@@ -53,6 +53,14 @@ func run() -> void:
 		Game.hud.windows.open_settings(); await snap("ph%s_settings" % tag, 0.6)
 		get_tree().quit()
 		return
+	if "tabs" in only:
+		for k: String in DB.SKILLS: Game.xp[k] = float(DB.xp_for(99))
+		for q: String in DB.QUESTS: Game.quests[q] = 100
+		for t: String in Game.hud.tab_buttons:
+			Game.hud.show_tab(t)
+			await snap("tab_" + t, 0.7)
+		get_tree().quit()
+		return
 	if "next" in only:
 		for lv: int in [1, 45, 88]:
 			for k: String in DB.SKILLS: Game.xp[k] = float(DB.xp_for(maxi(1, lv - absi(hash(k)) % 12)))

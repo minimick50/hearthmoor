@@ -212,18 +212,37 @@ func refresh_prayer() -> void:
 	info.text = "Prayer points: %d / %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 
 # ---------------------------------------------------------------- magic
+## The book has a section for each use, so that every spell can be seen at once.
+const PAGES := ["Fight", "Hedge", "Travel", "Useful"]
+var magic_page := 0
+var _pages: Array[Button] = []
+static func page_of(s: Dictionary) -> int: return 1 if s.get("hedge", false) else {"combat": 0, "teleport": 2}.get(s.type, 3)
+
 func _magic() -> void:
-	for i in DB.SPELLS.size():
-		var s: Dictionary = DB.SPELLS[i]
-		var c := SpellCell.new()
-		c.spell = s
-		c.panels = self
-		c.position = Vector2(12 + (i % 4) * 54, 10 + (i / 4) * 52)
-		tabs["magic"].add_child(c)
-		spell_cells[s.id] = c
+	var c: Control = tabs["magic"]
+	for k in PAGES.size():
+		_pages.append(Ui.button(c, PAGES[k], Rect2(6 + k * 56, 6, 54, 26), func() -> void: magic_page = k; refresh_magic(), 16))
+	var all: Array = DB.SPELLS.duplicate()
+	all.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.level) < int(b.level))
+	var n := [0, 0, 0, 0]
+	for s: Dictionary in all:
+		var k := page_of(s)
+		var cell := SpellCell.new()
+		cell.spell = s
+		cell.panels = self
+		cell.position = Vector2(8 + (n[k] % 5) * 44, 40 + (n[k] / 5) * 44)
+		n[k] += 1
+		c.add_child(cell)
+		spell_cells[s.id] = cell
 	refresh_magic()
 
-func refresh_magic() -> void: for s: String in spell_cells: spell_cells[s].refresh()
+func refresh_magic() -> void:
+	for k in _pages.size():
+		if k == magic_page: _pages[k].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+		else: _pages[k].remove_theme_stylebox_override("normal")
+	for s: String in spell_cells:
+		spell_cells[s].visible = page_of(spell_cells[s].spell) == magic_page
+		spell_cells[s].refresh()
 
 func spell_entries(s: Dictionary) -> Array:
 	var e: Array = []

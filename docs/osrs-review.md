@@ -1,6 +1,6 @@
 # Old School RuneScape: the big topics, and what Hearthmoor does with them
 
-Numbers for Hearthmoor were counted from the game itself at version 2.2. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
+Numbers for Hearthmoor were counted from the game itself at version 2.3. Those for Old School RuneScape come from search summaries of its wiki and general knowledge of the game, so check exact numbers there before relying on them.
 
 | Topic | In Old School RuneScape | In Hearthmoor |
 |---|---|---|
@@ -11,11 +11,11 @@ Numbers for Hearthmoor were counted from the game itself at version 2.2. Those f
 | Combat | Melee, ranged and magic, with accuracy rolls and a max hit | The same three, with the well-known formulas, special attacks, and bosses that mark the ground before they hit it |
 | Monsters | Many hundreds | 230 kinds that can be fought, 61 of them bosses |
 | Prayer | Points drain while prayers are on | 24 prayers, including wards that block one attack style |
-| Magic | Several spellbooks | One book of 43 spells, with charms made at a rune bench |
+| Magic | Several spellbooks | 55 spells in two books, ordinary and hedge magic, with charms made at a rune bench |
 | Items | Tens of thousands | 1,082, each with its own picture and model. 28 slots, a bank with tabs, worn equipment |
 | Making things | Skills feed each other: ore to bars to armour | 436 recipes |
 | Economy | Players trade on the Grand Exchange | Shops, and an Exchange with simulated buyers and sellers |
-| Quests | Well over 150, with quest points | 60, worth 133 points, from five minutes long to the end of the main story |
+| Quests | Well over 150, with quest points | 61, worth 135 points, from five minutes long to the end of the main story |
 | Diaries | Area tasks in four tiers | 21 sets of area tasks, most in four tiers |
 | Slayer | Masters assign monsters to kill | Assignments with points, boss contracts, and a monster book with a page for each of over 200 creatures |
 | Treasure trails | Clues in several difficulties | Treasure hunts in four |

@@ -137,7 +137,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"CROPS": {"black_cutting": {"level": 80, "plant": 150.0, "harvest": 170.0, "type": "orchard", "gives": "black_apple", "stage": 120, "n": 1}},
 	"ALTARS": {"bond": [88, 18.0, 99]},
 	"SPECIALS": {"served": {"name": "Served", "cost": 50, "acc": 1.15, "hits": 2, "text": "Two blows, one after the other. Both are in writing."}, "last_word": {"name": "Last Word", "cost": 60, "acc": 1.2, "dmg": 1.5, "text": "Half as much damage again. Nobody has ever answered it."}},
-	"SPELLS": [{"id": "foreclose", "name": "Foreclose", "level": 88, "runes": {"bond_rune": 2, "death_rune": 2, "air_rune": 6}, "xp": 52.0, "type": "combat", "max": 28, "col": "#8a7ab0", "icon": "bond_rune", "quest": "settle"},
+	"SPELLS": [{"id": "foreclose", "name": "Foreclose", "level": 88, "runes": {"bond_rune": 2, "death_rune": 2, "air_rune": 6}, "xp": 52.0, "type": "combat", "max": 32, "col": "#8a7ab0", "icon": "bond_rune", "quest": "settle"},
 		{"id": "straw_tele", "name": "Last Straw Teleport", "level": 76, "runes": {"law_rune": 2, "earth_rune": 4, "death_rune": 1}, "xp": 92.0, "type": "teleport", "to": [Map.AT.x + 17, Map.AT.y + 41], "icon": "carpet_bag", "col": "#c8a13b", "desc": "Takes you to the Last Straw. Finish The Last Straw first.", "quest": "straw"}],
 	"PRAYERS": [{"id": "open_account", "name": "Open Account", "level": 82, "drain": 20.0, "group": ["ward"], "icon": "page_seven", "desc": "A tenth of the damage that you deal comes back as Prayer. Finish Settling Up first."}],
 	"TRAVEL": {"coach": {"verb": "ride the coach", "sfx": "coins", "stops": {

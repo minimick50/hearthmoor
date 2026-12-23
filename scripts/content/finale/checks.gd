@@ -283,7 +283,7 @@ static func _gather(k: Pack, t: Node) -> void:
 	t.check(Game.count("bond_rune") == 5 and not w.is_blocked(_obj("altar_gate").tile), "the bond altar signs for five runes")
 	# Gear that does something
 	Game.equip = {"weapon": {"id": "quill", "qty": 1}}
-	t.check(Combat.max_hit("magic", "foreclose") == int(28 * 1.16), "Foreclose hits %d with the Quill" % Combat.max_hit("magic", "foreclose"))
+	t.check(Combat.max_hit("magic", "foreclose") == int(32 * 1.16), "Foreclose hits %d with the Quill" % Combat.max_hit("magic", "foreclose"))
 	Game.give("death_rune", 9); Game.give("air_rune", 40)
 	t.check(Actions.can_cast("foreclose", true), "Foreclose can be cast")
 	Game.quests["settle"] = 0

@@ -121,6 +121,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Game.world.projectile(p, n, Color(DB.spell(spell).col), delay, true)
 			# Some spells hold on. Bosses shake it off in a moment.
 			if hit and DB.spell(spell).has("hold"): n.stun = maxi(n.stun, 1 if n.def.get("boss", false) else int(DB.spell(spell).hold))
+			if hit: _hedge(p, n, DB.spell(spell), dmg, delay)
 			Game.add_xp("magic", float(DB.spell(spell).xp))
 			Game.note("cast", spell)
 		"ranged":
@@ -150,6 +151,20 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	if delay == 0: land(p, n, dmg, kind, hit)
 	else: Game.world.later(delay, func() -> void: land(p, n, dmg, kind, hit))
 	return true
+
+## The hedge spells do something besides hurt: burn (over time), chill (slower blows), spread (to its friends) or drain (some comes back to you).
+static func _hedge(p: Player, n: Npc, s: Dictionary, dmg: int, delay: int) -> void:
+	match s.get("hedge", ""):
+		"burn":
+			var each := ceili(dmg * 0.1)
+			for k in 4: Game.world.later(delay + 2 + k * 2, func() -> void: if is_instance_valid(n) and not n.dead: land(p, n, each, "magic", true))
+		"chill": n.attack_cd += 1 if n.def.get("boss", false) else 3
+		"spread":
+			var near := Game.world.npcs.filter(func(o: Npc) -> bool: return o != n and o.awake and not o.dead and o.attackable() and o.dist(n.tile) <= 1 and (o.id == n.id or o.target == p) and Game.world.same_floor(o.tile, n.tile))
+			for o: Npc in near.slice(0, 5):
+				var d := ceili(randi_range(1, max_hit("magic", s.id)) * 0.8) if randf() < hit_chance(attack_roll("magic"), npc_def_roll(o, "magic")) else 0
+				Game.world.later(delay, func() -> void: if is_instance_valid(o) and not o.dead: land(p, o, d, "magic", d > 0))
+		"drain": Game.heal(ceili(dmg * 0.25))
 
 static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
 	if n.dead or not is_instance_valid(n): return

@@ -321,12 +321,12 @@ func fight() -> void:
 	Game.add_item("air_rune", 20); Game.add_item("mind_rune", 20)
 	c = closest("cow")
 	await jump(beside(c) + Vector2i(0, 0))
-	await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false)[1]))
+	await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false).filter(func(q: SpellCell) -> bool: return q.spell.id == "air_strike")[0]))
 	if main.hud.sel_spell == "": main.hud.sel_spell = "air_strike"; check(false, "click a spell to pick it")
 	var runes := Game.count("mind_rune")
 	for go in 3:
 		await frames(4)
-		if main.hud.sel_spell == "": await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false)[1]))
+		if main.hud.sel_spell == "": await click(mid(main.hud.panels.tabs["magic"].find_children("*", "SpellCell", true, false).filter(func(q: SpellCell) -> bool: return q.spell.id == "air_strike")[0]))
 		await click(main.cam.unproject_position(c.pick_box().get_center()))
 		if await until(func() -> bool: return Game.count("mind_rune") < runes, 6.0): break
 	check(Game.count("mind_rune") < runes, "click a spell, then a monster, to cast it")

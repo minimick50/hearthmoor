@@ -87,7 +87,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -1761,6 +1761,25 @@ func test_text() -> void:
 		l.assign(DB.recipes_for_station("range" if st == "cook" else st))
 		if not l.is_empty(): win.open_make(l, null); await look.call("make " + st)
 	hud.close_windows()
+	# Nothing in a side tab hangs over the edge of it, where nobody could click it.
+	hud.show_game_ui(true)
+	var looked := 0
+	for tab: String in hud.panels.tabs:
+		hud.show_tab(tab)
+		var pages := Panels.PAGES.size() if tab == "magic" else 1
+		for k in pages:
+			hud.panels.magic_page = k
+			hud.panels.refresh_magic()
+			await get_tree().process_frame
+			for c: Control in hud.panels.tabs[tab].find_children("*", "Control", true, false):
+				if not c.is_visible_in_tree() or c.get_parent() is ScrollContainer or c.get_parent() is Container: continue
+				looked += 1
+				var r := Rect2(c.global_position - hud.panels.tabs[tab].global_position, c.size)
+				if r.end.y > Hud.SIDE_H + 6.0 or r.end.x > Hud.SIDE_W + 6.0: bad["the %s tab: %s hangs over the edge, at %s" % [tab, c.get_class(), r.end]] = true
+	hud.panels.magic_page = 0
+	hud.show_tab("inv")
+	hud.show_game_ui(false)
+	check(looked > 150, "%d things in the side tabs were measured" % looked)
 	# What people say, straight from the scripts.
 	var f: Font = Ui.font
 	var lines := func(t: String, wide: float) -> int: return roundi(f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, wide, 20).y / f.get_height(20))
@@ -1787,3 +1806,69 @@ func test_text() -> void:
 	print("    %d spoken lines and answers measured" % said)
 	for b: String in bad: check(false, b)
 	check(said > 2000, "%d lines were found" % said)
+
+func _dps(kind: String, spell: String, def_roll: float) -> float:
+	var top := Combat.max_hit(kind, spell)
+	var speed: float = 5.0 if kind == "magic" else float(Game.weapon().get("speed", 4)) - (1.0 if kind == "ranged" else 0.0)
+	Game.combat_style = 1
+	var more := {"burn": 1.4}.get(DB.spell(spell).get("hedge", ""), 1.0) as float if spell != "" else 1.0
+	return more * Combat.hit_chance(Combat.attack_roll(kind), def_roll) * (1.0 + top) / 2.0 / (speed * 0.6)
+## A warrior, an archer and a mage of the same level, each in the best that they can wear, against something of their own size.
+func test_styles() -> void:
+	var by_slot := {}
+	for id: String in DB.items:
+		var it: Dictionary = DB.items[id]
+		if it.has("equip"): by_slot[it.equip.slot] = by_slot.get(it.equip.slot, []) + [id]
+	for lv: int in [10, 20, 30, 40, 50, 60, 70, 80, 90, 99]:
+		fresh(lv)
+		for q: String in DB.QUESTS: Game.quests[q] = 100
+		var def_roll := (lv * 0.72 + 9.0) * 64.0
+		var line := "    level %2d" % lv
+		var got := {}
+		for kind: String in ["melee", "ranged", "magic"]:
+			var best := {}
+			var top := 0.0
+			var weapons: Array = by_slot.weapon.filter(func(i: String) -> bool:
+				var e: Dictionary = DB.items[i].equip
+				for r: String in e.req: if Game.lvl(r) < int(e.req[r]): return false
+				return (kind == "ranged") == DB.items[i].has("range") if kind != "magic" else e.bonus.get("atk_magic", 0) > 0)
+			var spells: Array = [""]
+			if kind == "magic": spells = DB.SPELLS.filter(func(s: Dictionary) -> bool: return s.type == "combat" and int(s.level) <= lv).map(func(s: Dictionary) -> String: return s.id)
+			# weapons first, with the rest of the gear chosen round each of the most promising
+			weapons.sort_custom(func(a: String, b: String) -> bool: return _promise(a, kind) > _promise(b, kind))
+			for wp: String in weapons.slice(0, 9):
+				Game.equip = {"weapon": {"id": wp, "qty": 1}}
+				for pass_i in 2:
+					for sl: String in ["head", "body", "legs", "shield", "hands", "feet", "neck", "ring", "cape", "ammo"]:
+						if not by_slot.has(sl) or sl == "shield" and DB.items[wp].get("two_handed", false) or sl == "ammo" and (kind != "ranged" or DB.items[wp].get("thrown", false)): continue
+						var keep := ""
+						var m := -1.0
+						for i: String in by_slot[sl]:
+							var e: Dictionary = DB.items[i].equip
+							var ok := true
+							for r: String in e.req: if Game.lvl(r) < int(e.req[r]): ok = false
+							if not ok: continue
+							Game.equip[sl] = {"id": i, "qty": 1}
+							Game.equip_changed.emit()
+							for sp: String in [spells[-1]]:
+								var d := _dps(kind, sp, def_roll)
+								if d > m: m = d; keep = i
+						if keep != "": Game.equip[sl] = {"id": keep, "qty": 1}
+				for sp: String in spells:
+					var d := _dps(kind, sp, def_roll)
+					if d > top: top = d; best = {"w": wp, "s": sp, "max": Combat.max_hit(kind, sp), "gear": Game.equip.values().map(func(x: Dictionary) -> String: return x.id)}
+			got[kind] = top
+			line += " | %s %.2f (%s%s, max %d)" % [kind, top, best.get("w", "-"), " " + best.get("s", "") if best.get("s", "") != "" else "", best.get("max", 0)]
+		print(line)
+		var most: float = got.values().max()
+		for kind: String in got: check(got[kind] > most * 0.68, "%s keeps up at level %d: %.2f, and the best is %.2f" % [kind, lv, got[kind], most])
+	Game.equip.clear()
+	Game.equip_changed.emit()
+	fresh()
+func _promise(i: String, kind: String) -> float:
+	var b: Dictionary = DB.items[i].equip.bonus
+	var sp := float(DB.items[i].get("speed", 4))
+	match kind:
+		"melee": return (b.get("atk_melee", 0) + 40.0) * (b.get("str", 0) + 40.0) / sp
+		"ranged": return (b.get("atk_ranged", 0) + 40.0) * (b.get("rstr", 0) + 60.0) / sp
+	return b.get("atk_magic", 0) + b.get("mdmg", 0) * 4.0

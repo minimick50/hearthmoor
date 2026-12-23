@@ -71,6 +71,7 @@ func started() -> void:
 
 func tick() -> void:
 	if _now == "":
+		if not Game.flags.has("gi_next"): Game.flags["gi_next"] = Game.clock + 600.0
 		if Game.ticks % 10 == 0 and Game.clock >= flag("gi_next") and not Game.aboard and not _busy(): call_out(choices().pick_random())
 		return
 	if is_instance_valid(_boss): _battle(); return

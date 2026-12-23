@@ -78,14 +78,14 @@ var SPELLS := [
 	{"id": "mine_tele", "name": "Mine Teleport", "level": 25, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 35.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Teleports you to the Ironback Mine."},
 	{"id": "earth_bolt", "name": "Cobble", "level": 28, "runes": {"chaos_rune": 1, "earth_rune": 3, "air_rune": 2}, "xp": 19.5, "type": "combat", "max": 11, "col": "#8f6a32"},
 	{"id": "dock_tele", "name": "Dock Teleport", "level": 31, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 41.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Teleports you to Saltwhistle Docks."},
-	{"id": "fire_bolt", "name": "Flare", "level": 34, "runes": {"chaos_rune": 1, "fire_rune": 4, "air_rune": 3}, "xp": 22.5, "type": "combat", "max": 12, "col": "#f0501e"},
-	{"id": "air_blast", "name": "Squall", "level": 40, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 25.5, "type": "combat", "max": 13, "col": "#e8eef5"},
+	{"id": "fire_bolt", "name": "Flare", "level": 34, "runes": {"chaos_rune": 1, "fire_rune": 4, "air_rune": 3}, "xp": 22.5, "type": "combat", "max": 13, "col": "#f0501e"},
+	{"id": "air_blast", "name": "Squall", "level": 40, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 25.5, "type": "combat", "max": 15, "col": "#e8eef5"},
 	{"id": "house_tele", "name": "House Teleport", "level": 40, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 30.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Teleports you to your own front garden."},
 	{"id": "superheat", "name": "Forge Breath", "level": 38, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 46.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
-	{"id": "water_blast", "name": "Breaker", "level": 46, "runes": {"death_rune": 1, "water_rune": 3, "air_rune": 3}, "xp": 28.5, "type": "combat", "max": 14, "col": "#3f78e8"},
-	{"id": "earth_blast", "name": "Boulder", "level": 52, "runes": {"death_rune": 1, "earth_rune": 4, "air_rune": 3}, "xp": 31.5, "type": "combat", "max": 15, "col": "#8f6a32"},
+	{"id": "water_blast", "name": "Breaker", "level": 46, "runes": {"death_rune": 1, "water_rune": 3, "air_rune": 3}, "xp": 28.5, "type": "combat", "max": 17, "col": "#3f78e8"},
+	{"id": "earth_blast", "name": "Boulder", "level": 52, "runes": {"death_rune": 1, "earth_rune": 4, "air_rune": 3}, "xp": 31.5, "type": "combat", "max": 18, "col": "#8f6a32"},
 	{"id": "high_alch", "name": "Greater Gilding", "level": 53, "runes": {"nature_rune": 1, "fire_rune": 4}, "xp": 60.0, "type": "item", "col": "#f2cf3d", "desc": "Turns an item into plenty of coins."},
-	{"id": "fire_blast", "name": "Blaze", "level": 58, "runes": {"death_rune": 1, "fire_rune": 5, "air_rune": 4}, "xp": 34.5, "type": "combat", "max": 16, "col": "#f0501e"}]
+	{"id": "fire_blast", "name": "Blaze", "level": 58, "runes": {"death_rune": 1, "fire_rune": 5, "air_rune": 4}, "xp": 34.5, "type": "combat", "max": 20, "col": "#f0501e"}]
 
 ## drain = prayer points lost per minute. group: only one prayer per group can be on.
 var PRAYERS := [
