@@ -18,8 +18,7 @@ func refresh() -> void:
 
 func _draw() -> void:
 	var on: bool = panels.hud.sel_spell == spell.id or Game.autocast == spell.id
-	draw_style_box(Ui.button_box(Color("#6a5a3a") if on else Color("#3c352b")), Rect2(Vector2.ZERO, size))
-	if on: draw_rect(Rect2(1, 1, size.x - 2, size.y - 2), Color.WHITE, false, 1)
+	draw_style_box(Ui.button_box(Color("#c98f2c") if on else Color("#33264a")), Rect2(Vector2.ZERO, size))
 	var c := Color(spell.col) if ok else Color(spell.col).darkened(0.65)
 	var m := size / 2.0
 	match spell.type:

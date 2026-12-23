@@ -5,8 +5,8 @@ var world: World
 var hud: Hud
 var cam: Camera3D
 var yaw := 0.0
-var pitch := 48.0
-var zoom := 13.0
+var pitch := 34.0
+var zoom := 11.5
 var focus := Vector3(63.5, 1, 65.5)
 var acc := 0.0
 var playing := false
@@ -28,10 +28,11 @@ func _ready() -> void:
 	hud.setup(self)
 	add_child(Fingers.new(self))
 	cam = Camera3D.new()
-	cam.fov = 50
+	cam.fov = 46
 	cam.near = 0.2
 	cam.far = 90
 	add_child(cam)
+	_ink()
 	_update_camera(1.0)
 	get_tree().auto_accept_quit = false
 	if Settings.read("fullscreen") and DisplayServer.get_name() != "headless": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -47,6 +48,34 @@ func _ready() -> void:
 	hud.show_title()
 
 func _fit() -> void: Settings.fit()
+
+## The ink lines are one sheet in front of the lens. It is taken away by the setting, or by itself when the computer cannot keep up.
+var ink: MeshInstance3D
+var _slow := 0.0
+func _ink() -> void:
+	if DisplayServer.get_name() == "headless": return
+	ink = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(2, 2)
+	ink.mesh = q
+	var m := ShaderMaterial.new()
+	m.shader = load("res://scripts/world/ink.gdshader")
+	m.render_priority = 100
+	ink.material_override = m
+	ink.extra_cull_margin = 16384.0
+	ink.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ink.position.z = -1.0
+	cam.add_child(ink)
+	ink.visible = Settings.read("ink", true)
+
+func _watch_speed(delta: float) -> void:
+	if ink == null or not ink.visible or Settings.read("ink_asked", false) or OS.has_feature("editor"): return
+	# Ten seconds in a row under 24 pictures a second, not counting the odd hiccup.
+	_slow = _slow + delta if delta > 1.0 / 24.0 and delta < 0.5 else maxf(0.0, _slow - delta * 2.0)
+	if _slow > 10.0:
+		ink.visible = false
+		Settings.write("ink", false)
+		Game.say("The ink lines were slowing things down, so they have been put away. They are in the settings if you want them back.")
 
 func begin() -> void:
 	playing = true
@@ -68,6 +97,9 @@ func begin() -> void:
 	Crowd.start()
 	Packs.started()
 	Settings.apply()
+	Belt.fill()
+	hud.card.dress()
+	hud.belt.refresh()
 	for r: Array in Game.remains: world.drop_item(r[0], int(r[1]), Vector2i(int(r[2]), int(r[3])), int(r[4]), true)
 	Game.remains = []
 	Game.inv_changed.emit(); Game.equip_changed.emit(); Game.stats_changed.emit(); Game.quests_changed.emit(); Game.prayers_changed.emit(); Game.bank_changed.emit()
@@ -89,20 +121,25 @@ func _process(delta: float) -> void:
 			world.tick()
 		if acc > DB.TICK: acc = 0.0
 	_update_camera(delta)
-	if playing: _hover()
+	if ink != null and ink.visible: (ink.material_override as ShaderMaterial).set_shader_parameter("split", world.split)
+	if playing: _hover(); _watch_speed(delta)
 
 func _update_camera(delta: float) -> void:
 	if not scene_view.is_empty():
 		_aim(scene_view.at, scene_view.yaw, scene_view.pitch, scene_view.zoom)
 		return
-	if title_spin: yaw += delta * 4.0
+	if title_spin:
+		# Going slowly round the square, from low down.
+		yaw += delta * 3.0
+		_aim(Vector3(63.5, 2.6, 62.0), yaw, 15.0, 15.0)
+		return
 	elif not hud.typing():
 		var k := delta * 110.0
 		if Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A): yaw -= k
 		if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D): yaw += k
 		if Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W): pitch += k * 0.6
 		if Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S): pitch -= k * 0.6
-	pitch = clampf(pitch, 20.0, 82.0)
+	pitch = clampf(pitch, 15.0, 80.0)
 	if not Game.aboard: zoom = minf(zoom, 24.0)
 	var target := world.player.position + Vector3(0, 1.0, 0)
 	focus = focus.lerp(target, minf(1.0, delta * 9.0)) if focus.distance_to(target) < 12.0 else target

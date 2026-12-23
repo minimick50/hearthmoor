@@ -32,6 +32,11 @@ var surface := Node3D.new()
 var depths := Node3D.new()
 var area: Dictionary = {}
 var climate := ""
+## How dark it is outside, from 0 to 1.
+var dark := 0.0
+## How far the picture is split between firelight and heather. main.gd passes it to the ink.
+var split := 0.3
+var sea_paint: ShaderMaterial
 ## A climate that a quest puts in place of the usual one, for as long as it is set.
 var mood := ""
 
@@ -120,6 +125,18 @@ func set_climate(id: String, at_once := false) -> void:
 func _light(delta: float) -> void:
 	var m: Array = CLIMATES[climate]
 	var want: Array = [Color(m[0]), Color(m[1]), m[2], m[3], Color(m[4]), m[5], Color(m[6]), m[7]]
+	# The hour is laid over the colours of the place. Caves, and places with a mood of their own, do not notice it.
+	dark = 1.0 if climate == "night" else (0.6 if climate == "dusk" else 0.0)
+	var lean := -52.0
+	split = 0.35 if in_depths or climate == "cave" else 0.7
+	if not climate in ["cave", "night", "dusk", "cinder"] and not in_depths:
+		var h := Hours.light()
+		var k: float = h[6]
+		want = [want[0].lerp(h[0], k), want[1].lerp(h[1], k), want[2] * lerpf(1.0, 0.8, h[7]), want[3], want[4].lerp(h[2], k), want[5] * h[3], want[6].lerp(h[4], k), want[7] * h[5]]
+		dark = h[7]
+		lean = h[8]
+		split = h[9]
+	if absf(sun.rotation_degrees.x - lean) > 0.2: sun.rotation_degrees.x = lean
 	if _light_now == want: return
 	if _light_now.is_empty(): _light_now = want
 	else:
@@ -127,8 +144,13 @@ func _light(delta: float) -> void:
 		for i in want.size():
 			_light_now[i] = lerp(_light_now[i], want[i], minf(1.0, delta * 1.2))
 			if want[i] is float and absf(_light_now[i] - want[i]) > 0.01: close = false
+			if want[i] is Color and absf(_light_now[i].r - want[i].r) + absf(_light_now[i].b - want[i].b) > 0.02: close = false
 		if close: _light_now = want
 	sky.sky_top_color = _light_now[0]; sky.sky_horizon_color = _light_now[1]; sky.ground_horizon_color = _light_now[1]; sky.ground_bottom_color = _light_now[1]
+	# What does not get its light from the lamps has to be told: the sea, and the windows of the houses.
+	var tone: Color = _light_now[4] * _light_now[5] + _light_now[6] * (_light_now[7] * 0.5)
+	if sea_paint: sea_paint.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
+	Models.windows(dark)
 	env.fog_light_color = _light_now[1]; env.fog_depth_begin = _light_now[2]; env.fog_depth_end = _light_now[3]
 	env.ambient_light_color = _light_now[4]; env.ambient_light_energy = _light_now[5]; sun.light_color = _light_now[6]; sun.light_energy = _light_now[7]
 
@@ -146,6 +168,7 @@ func _water() -> void:
 		sm.set_shader_parameter("shore_wide", land[1])
 		sm.set_shader_parameter("map_size", Vector2(MapData.W, MapData.SURFACE_H))
 	water.material_override = sm
+	sea_paint = sm
 	surface.add_child(water)
 
 # ---------------------------------------------------------------- drawing chunks
@@ -442,10 +465,10 @@ func _firelight() -> void:
 		if not l.visible: continue
 		var f: Array = near[i][1]
 		l.position = f[0]
-		l.omni_range = f[1][1]
 		l.light_color = Color(f[1][3])
-		# In daylight a fire is only a warm touch. Underground it is what you see by.
-		l.light_energy = f[1][2] * (1.0 if in_depths else 0.35) * (1.0 + 0.10 * sin(tm * 11.0 + i * 2.1) + 0.07 * sin(tm * 17.3 + i))
+		# In daylight a fire is only a warm touch. Underground, and after sunset, it is what you see by.
+		l.omni_range = f[1][1] * (1.0 if in_depths else 1.0 + 0.45 * dark)
+		l.light_energy = maxf(f[1][2], 2.4 * dark if not in_depths else 0.0) * (1.0 if in_depths else 0.35 + 0.95 * dark) * (1.0 + 0.10 * sin(tm * 11.0 + i * 2.1) + 0.07 * sin(tm * 17.3 + i))
 
 ## Hides roofs and upper floors that are over the player, or between the player and the camera.
 func update_roofs(cam: Vector3) -> void:

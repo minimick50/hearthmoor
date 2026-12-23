@@ -95,7 +95,7 @@ func setup(h: Hud, high: float) -> void:
 	hud = h
 	size = Vector2(WIDE, high)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_all = Ui.button(self, "Collect all", Rect2(14, 9, 92, 28), func() -> void: for i in 4: Exchange.collect(i), 17)
+	_all = Ui.button(self, "Collect all", Rect2(16, 13, 92, 28), func() -> void: for i in 4: Exchange.collect(i), 17)
 	for i in 4: _cards.append(_card(i))
 	_make_browse(high)
 	_make_write()
@@ -104,7 +104,7 @@ func setup(h: Hud, high: float) -> void:
 
 # ---------------------------------------------------------------- the four offers
 func _card(i: int) -> Dictionary:
-	var p := Ui.panel(self, Rect2(14 + i * 131, 44, 127, 98), "dark")
+	var p := Ui.panel(self, Rect2(14 + i * 131, 46, 127, 98), "well")
 	var c := {"empty": Ui.label(p, "Empty", Vector2(0, 36), Color("#a89c80"), 18, 127, HORIZONTAL_ALIGNMENT_CENTER)}
 	var on := Control.new()
 	on.set_anchors_preset(Control.PRESET_FULL_RECT)

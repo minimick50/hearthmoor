@@ -3,7 +3,7 @@ extends RefCounted
 ## Things the player sets once for every character: sound, screen and controls. Kept apart from the saved games.
 
 const PATH := "user://hearthmoor_settings.json"
-static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100}
+static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false}
 static var _loaded := false
 
 static func _load() -> void:
@@ -19,6 +19,7 @@ static func _load() -> void:
 static func apply() -> void:
 	if DisplayServer.get_name() == "headless" or Game.hud == null: return
 	fit()
+	if Game.hud.main and Game.hud.main.ink: Game.hud.main.ink.visible = read("ink")
 	if Game.world: Game.world.view = World.VIEW if read("far_view") else World.VIEW - 1
 	Game.hud.panels.refresh_inv()
 
@@ -29,8 +30,8 @@ static func fit() -> void:
 	var f := size_that_fits(w, float(read("ui_size")) / 100.0)
 	if absf(w.content_scale_factor - f) > 0.001: w.content_scale_factor = f
 
-## The minimap, the tabs and the bag need this much height and width, or they lie on top of each other.
-const LEAST := Vector2(800, 560)
+## The name card, the compass, the pages and the belt need this much height and width, or they lie on top of each other.
+const LEAST := Vector2(880, 560)
 static func size_that_fits(w: Window, want: float) -> float:
 	var seen := w.get_visible_rect().size * w.content_scale_factor
 	return clampf(want, 1.0, maxf(1.0, minf(seen.x / LEAST.x, seen.y / LEAST.y)))

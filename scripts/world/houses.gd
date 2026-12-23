@@ -32,6 +32,9 @@ class Pen:
 	var n := PackedVector3Array()
 	var c := PackedColorArray()
 	var uv := PackedVector2Array()
+	## Window glass is drawn separately, because it lights up when it gets dark.
+	var gv := PackedVector3Array()
+	var gc := PackedColorArray()
 	var at := Transform3D.IDENTITY
 	var dark_top := 99.0      # height of the eaves: walls get darker just under them
 	var rng := RandomNumberGenerator.new()
@@ -49,6 +52,9 @@ class Pen:
 			var q: Vector3 = p[i]
 			var k := 1.0 if plain else shade(q)
 			v.append(q); n.append(nr); c.append(Color(col.r * k, col.g * k, col.b * k, float(tex[0]) * 8.0 / 255.0)); uv.append(Vector2(q.dot(u), q.dot(w)) / float(tex[1]) + off)
+	func glass(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color, lamp: float) -> void:
+		var p := [at * a, at * b, at * d, at * e]
+		for i: int in [0, 1, 2, 0, 2, 3]: gv.append(p[i]); gc.append(Color(col, lamp))
 	## A box from corner lo to corner hi. skip leaves out faces nobody can see: l r b t (left, right, bottom, top) f k (front, back)
 	func box(lo: Vector3, hi: Vector3, col: Color, tex: Array, skip := "b", along := false) -> void:
 		var a := lo; var h := hi
@@ -72,6 +78,12 @@ class Pen:
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 		m.surface_set_material(0, Models.base_material())
+		if not gv.is_empty():
+			var g := []
+			g.resize(Mesh.ARRAY_MAX)
+			g[Mesh.ARRAY_VERTEX] = gv; g[Mesh.ARRAY_COLOR] = gc
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, g)
+			m.surface_set_material(1, Models.pane())
 		return m
 
 ## The four sides, seen from outside: x runs to the right along the wall, y is up and z points outwards.
@@ -191,8 +203,11 @@ static func _window(p: Pen, x: float, y: float, o: Dictionary, shutters: bool, s
 	var h := 0.40
 	var f: Color = o.wall.lightened(0.18) if stone else o.timber
 	var ft: Array = FLAT if stone else GRAIN
-	p.quad(Vector3(x - w, y - h, 0.01), Vector3(x + w, y - h, 0.01), Vector3(x + w, y + h, 0.01), Vector3(x - w, y + h, 0.01), Color("#31505f"), FLAT, false, true)
-	p.quad(Vector3(x - w, y + h * 0.1, 0.014), Vector3(x - w * 0.2, y + h, 0.014), Vector3(x + w * 0.35, y + h, 0.014), Vector3(x - w, y - h * 0.5, 0.014), Color("#6f98a6"), FLAT, false, true)
+	# Its place decides whether anybody is up behind it, so it is the same window every night.
+	var q := p.at * Vector3(x, y, 0)
+	var lamp := fposmod(sin(q.x * 12.9 + q.z * 78.2 + q.y * 37.7) * 437.5, 1.0)
+	p.glass(Vector3(x - w, y - h, 0.01), Vector3(x + w, y - h, 0.01), Vector3(x + w, y + h, 0.01), Vector3(x - w, y + h, 0.01), Color("#31505f"), lamp)
+	p.glass(Vector3(x - w, y + h * 0.1, 0.014), Vector3(x - w * 0.2, y + h, 0.014), Vector3(x + w * 0.35, y + h, 0.014), Vector3(x - w, y - h * 0.5, 0.014), Color("#6f98a6"), lamp)
 	p.quad(Vector3(x + w, y - h, -0.01), Vector3(x - w, y - h, -0.01), Vector3(x - w, y + h, -0.01), Vector3(x + w, y + h, -0.01), Color("#9fc4cc"), FLAT, false, true)
 	for d: float in [-1.0, 1.0]:
 		p.box(Vector3(x + d * w - 0.05, y - h - 0.02, -0.11), Vector3(x + d * w + 0.05, y + h + 0.02, 0.12 if not stone else 0.15), f, ft, "bt", true)

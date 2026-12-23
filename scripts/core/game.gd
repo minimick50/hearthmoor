@@ -59,6 +59,8 @@ var autocast := ""
 var auto_retaliate := true
 ## 0 to 100. A special attack spends some, and it comes back by itself.
 var special_energy := 100.0
+## What hangs on the belt: "item:shark", "spell:air_strike", "vow:...", "move:special", or nothing.
+var belt: Array = []
 var special_on := false
 var active_prayers: Dictionary = {}
 var kills: Dictionary = {}
@@ -124,6 +126,7 @@ func new_game() -> void:
 	auto_retaliate = true
 	special_energy = 100.0
 	special_on = false
+	belt = []
 	lap_step = 0
 	laps = 0
 	clock = 0.0
@@ -447,7 +450,7 @@ func bank_worth() -> int:
 	return t
 
 # ---------------------------------------------------------------- saving
-const SAVED := ["player_name", "knacks", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy"]
+const SAVED := ["player_name", "knacks", "look", "xp", "boosts", "hp", "prayer_points", "energy", "running", "inv", "equip", "bank", "quests", "tasks", "slayer", "patches", "offers", "bought", "house", "boat", "traps", "flags", "goals", "record", "combat_style", "autocast", "auto_retaliate", "kills", "shop_stock", "lap_step", "laps", "clock", "found", "special_energy", "belt"]
 
 ## The caves have moved since this game was saved: somebody underground wakes up in town, and what they had dropped down there is in their bank.
 func caves_moved() -> void:

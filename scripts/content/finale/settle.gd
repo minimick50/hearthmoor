@@ -98,7 +98,7 @@ static func match_halves() -> void:
 	if not Game.has("tally_bundle"): Game.say("You have left your halves in the bank." if Game.owns("tally_bundle") else "You need the other six halves. Crispin Dole might have them."); return
 	var p := MatchPanel.new()
 	Game.hud.root.add_child(p)
-	p.position = ((p.get_viewport_rect().size - Vector2(Hud.SIDE_W + 420, 316 + 150)) / 2.0).max(Vector2(4, 4))
+	p.position = ((p.get_viewport_rect().size - Vector2(Hud.RIGHT + 420, 316 + 150)) / 2.0).max(Vector2(4, 4))
 	p.start(func() -> void:
 		Game.remove_item("tally_bundle")
 		Quest.to("settle", 3)

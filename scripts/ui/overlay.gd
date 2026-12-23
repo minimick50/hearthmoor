@@ -27,10 +27,36 @@ func _process(delta: float) -> void:
 	marks = marks.filter(func(m: Array) -> bool: return m[1] < 0.45)
 	queue_redraw()
 
-func text(p: Vector2, s: String, col: Color, sz := 18, center := true) -> void:
-	var w := Ui.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x if center else 0.0
-	draw_string(Ui.font, p + Vector2(1 - w / 2.0, 1), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color.BLACK)
-	draw_string(Ui.font, p + Vector2(-w / 2.0, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
+## Writing that can be read over anything.
+static func say(on: CanvasItem, p: Vector2, t: String, col: Color, sz := 18, f: Font = null) -> void:
+	if f == null: f = Ui.font
+	on.draw_string_outline(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 5, Color(0.10, 0.05, 0.16, 0.72 * col.a))
+	on.draw_string(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
+static func _mid(on: CanvasItem, p: Vector2, t: String, col: Color, sz := 18, f: Font = null) -> void:
+	say(on, p - Vector2((f if f != null else Ui.font).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x / 2.0, 0), t, col, sz, f)
+
+func _bar(p: Vector2, w: float, f: float) -> void:
+	draw_style_box(_trough, Rect2(p.x - w / 2.0 - 2.0, p.y - 8.0, w + 4.0, 9.0))
+	if f > 0.0: _wool.bg_color = Color("#d4563a").lerp(Color("#8fbf6a"), clampf(f * 1.4 - 0.2, 0.0, 1.0)); draw_style_box(_wool, Rect2(p.x - w / 2.0, p.y - 6.0, maxf(4.0, w * f), 5.0))
+
+## What somebody in the world says in passing, in a small bubble of its own.
+func _bubble(p: Vector2, t: String) -> void:
+	var w := minf(Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 210.0)
+	var h := Ui.font.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, w + 1.0, 16).y
+	var r := Rect2(p.x - w / 2.0 - 10.0, p.y - h - 16.0, w + 20.0, h + 10.0)
+	draw_style_box(_paper, r)
+	draw_colored_polygon(PackedVector2Array([Vector2(p.x - 5, r.end.y - 1), Vector2(p.x + 6, r.end.y - 1), Vector2(p.x, r.end.y + 7)]), _paper.bg_color)
+	draw_multiline_string(Ui.font, r.position + Vector2(10, 17), t, HORIZONTAL_ALIGNMENT_CENTER, w + 1.0, 16, -1, Ui.INK)
+
+static var _trough := _flat(Color("#1c1328"), 5)
+static var _wool := _flat(Color.WHITE, 3)
+static var _paper := _flat(Color("#f1e6cf"), 9)
+static var _tag := _flat(Color(0.13, 0.09, 0.19, 0.82), 8)
+static func _flat(c: Color, round_ := 6) -> StyleBoxFlat:
+	var b := StyleBoxFlat.new()
+	b.bg_color = c
+	b.set_corner_radius_all(round_)
+	return b
 
 func _draw() -> void:
 	if main == null or not main.playing: return
@@ -43,50 +69,54 @@ func _draw() -> void:
 		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else 2.1, 0)
 		if cam.is_position_behind(top) or e.position.distance_to(Game.player.position) > 25: continue
 		var p := cam.unproject_position(top)
-		if recent:
-			var f := clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float((e as Npc).hp) / (e as Npc).max_hp, 0, 1)
-			var w := 40.0 if e.size.x < 2 else 70.0
-			draw_rect(Rect2(p.x - w / 2, p.y - 6, w, 6), Color("#c00000"))
-			draw_rect(Rect2(p.x - w / 2, p.y - 6, w * f, 6), Color("#00c000"))
-		if e.overhead != "": text(p - Vector2(0, 12), e.overhead, Color.YELLOW, 20)
+		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float((e as Npc).hp) / (e as Npc).max_hp, 0, 1))
+		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else 0), e.overhead)
 	if not Game.active_prayers.is_empty():
 		for id: String in Game.active_prayers:
 			if DB.prayer(id).has("ward"):
-				var p := cam.unproject_position(Game.player.position + Vector3(0, 2.5, 0))
-				draw_texture_rect(DB.icon(DB.prayer(id).icon), Rect2(p - Vector2(16, 40), Vector2(32, 32)), false)
+				var p := cam.unproject_position(Game.player.position + Vector3(0, 2.5, 0)) - Vector2(0, 26)
+				draw_circle(p, 17.0, Color("#1c1328"), true, -1, true)
+				draw_circle(p, 15.0, Color("#c98f2c"), true, -1, true)
+				draw_texture_rect(DB.icon(DB.prayer(id).icon), Rect2(p - Vector2(12, 12), Vector2(24, 24)), false)
+	# Blows: a figure that jumps up and shrinks away. A miss is only a word.
 	for s: Array in splats:
 		var e: Mover = s[0]
-		var c := e.position + Vector3(0, (e.pick_height if e.kind == "npc" else 1.8) * 0.5, 0)
+		var c := e.position + Vector3(0, (e.pick_height if e.kind == "npc" else 1.8) * 0.62, 0)
 		if cam.is_position_behind(c): continue
-		var p := cam.unproject_position(c) + Vector2(s[3], 0)
-		var col := Color("#b01010") if s[1] > 0 else Color("#2a5fc0")
-		var pts := PackedVector2Array()
-		for i in 12: pts.append(p + Vector2.from_angle(i * TAU / 12.0) * (15.0 if i % 2 == 0 else 10.0))
-		draw_colored_polygon(pts, col)
-		pts.append(pts[0])
-		draw_polyline(pts, col.darkened(0.6), 1.0)
-		text(p + Vector2(0, 6), str(s[1]), Color.WHITE, 18)
+		var t: float = s[2] / 1.1
+		var p := cam.unproject_position(c) + Vector2(s[3] * (1.0 + t * 1.6), -34.0 * (1.0 - pow(1.0 - t, 2.0)))
+		var a := clampf((1.0 - t) * 3.0, 0.0, 1.0)
+		if s[1] > 0:
+			var sz := int(lerpf(34.0 if s[1] >= 10 else 29.0, 22.0, minf(1.0, t * 2.2)))
+			_mid(self, p, str(s[1]), Color(Color("#ffd9a0") if e != Game.player else Color("#ff8a6a"), a), sz, Ui.font_big)
+		else: _mid(self, p, "miss", Color(0.86, 0.80, 0.94, a), 17)
+	# Where you have asked to go: a ring that spreads on the ground, like a drop in a puddle.
 	for m: Array in marks:
 		if cam.is_position_behind(m[0]): continue
-		var p := cam.unproject_position(m[0])
-		var r: float = 9.0 * (1.0 - m[1] / 0.45) + 2.0
-		draw_line(p + Vector2(-r, -r), p + Vector2(r, r), m[2], 3.0)
-		draw_line(p + Vector2(r, -r), p + Vector2(-r, r), m[2], 3.0)
+		var t: float = m[1] / 0.45
+		var pts := PackedVector2Array()
+		for i in 21: pts.append(cam.unproject_position(m[0] + Vector3(cos(i * TAU / 20.0), 0.0, sin(i * TAU / 20.0)) * (0.12 + 0.34 * t)))
+		draw_polyline(pts, Color(Color("#ff8a50") if m[2] == Color.RED else Color("#ffe39a"), 1.0 - t * t), 3.0, true)
+	# What you have just learned, under the name card.
 	for d: Array in drops:
 		if d[2] < 0.0: continue
-		var y: float = 210.0 - d[2] * 62.0
-		var x := size.x - 330.0
-		draw_texture_rect(Game.hud.skill_icon(d[0]), Rect2(x - 26, y - 17, 22, 22), false, Color(1, 1, 1, clampf(2.2 - d[2], 0, 1)))
-		var t := ("%.1f" % d[1]).trim_suffix(".0")
-		draw_string(Ui.font, Vector2(x + 1, y + 1), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0, 0, 0, clampf(2.2 - d[2], 0, 1)))
-		draw_string(Ui.font, Vector2(x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 1, 1, clampf(2.2 - d[2], 0, 1)))
+		var a := clampf(2.2 - d[2], 0.0, 1.0)
+		var y: float = 124.0 + minf(1.0, d[2] / 0.25) * 6.0 + d[2] * 16.0
+		draw_texture_rect(Game.hud.skill_icon(d[0]), Rect2(30, y - 16, 21, 21), false, Color(1, 1, 1, a))
+		say(self, Vector2(56, y), "+" + ("%.1f" % d[1]).trim_suffix(".0"), Color(Color("#ffe39a"), a), 18)
 	var top: Array = action_ui if not action_ui.is_empty() else action
-	if not top.is_empty():
-		var a: Dictionary = top[0]
-		text(Vector2(10, 22), a.verb, Color.WHITE, 20, false)
-		var w := Ui.font.get_string_size(a.verb + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
-		var tail: String = a.get("target", "")
-		if tail != "": text(Vector2(10 + w, 22), tail, Color(a.col), 20, false)
-		if top.size() > 1:
-			var w2 := Ui.font.get_string_size(tail + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x if tail != "" else 0.0
-			text(Vector2(10 + w + w2, 22), "/ %d more options" % (top.size() - 1), Color.WHITE, 20, false)
+	if top.is_empty() or Fingers.used or Game.hud.menu_open(): return
+	var a: Dictionary = top[0]
+	var words: String = String(a.verb) + ((" " + a.target) if a.get("target", "") != "" else "")
+	# Nothing is said about bare ground. Over the pages and windows it is written just above the belt, out of the way of the item's own card.
+	if action_ui.is_empty() and a.has("walk") and top.size() < 2: return
+	var w := Ui.font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	var more := " +%d" % (top.size() - 1) if top.size() > 1 else ""
+	var w2 := Ui.font.get_string_size(more, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var at := get_local_mouse_position() + Vector2(18, 26)
+	if not action_ui.is_empty(): at = Vector2((size.x - w - w2) / 2.0, size.y - 78.0)
+	at = at.clamp(Vector2(10, 24), size - Vector2(w + w2 + 14, 12)).floor()
+	draw_style_box(_tag, Rect2(at - Vector2(9, 17), Vector2(w + w2 + 18, 24)))
+	draw_string(Ui.font, at, a.verb, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
+	if a.get("target", "") != "": draw_string(Ui.font, at + Vector2(Ui.font.get_string_size(a.verb + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, 0), a.target, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.bright(Color(a.get("col", "#ffffff"))))
+	if more != "": draw_string(Ui.font, at + Vector2(w, 0), more, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#a894c4"))

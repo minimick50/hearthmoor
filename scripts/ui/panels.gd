@@ -1,6 +1,6 @@
 class_name Panels
 extends Control
-## Contents of the eight side tabs.
+## What is on each of the eight pages at the side.
 
 var hud: Hud
 var tabs: Dictionary = {}
@@ -45,21 +45,55 @@ func show_tab(id: String) -> void:
 	if id == "quests": refresh_quests()
 	else: _redraw([id])
 
-# ---------------------------------------------------------------- inventory
+# ---------------------------------------------------------------- the satchel
+## It has three pockets, and everything goes into the right one by itself. slots[i] is always the i-th thing carried, wherever it is shown.
+const POCKETS := {"Tools": "patch_heather", "Larder": "patch_moss", "Finds": "patch_ember"}
+const ACROSS := 5
+var _pockets: Dictionary = {}
+
+static func pocket(id: String) -> String:
+	var it: Dictionary = DB.items[id]
+	if it.has("heal") or it.has("potion"): return "Larder"
+	if it.has("equip") or id in DB.HAND_TOOLS or DB.stackable(id) and id.ends_with("_arrow"): return "Tools"
+	return "Finds"
+
 func _inv() -> void:
-	for i in 28:
+	var c: Control = tabs["inv"]
+	for k: String in POCKETS:
+		var p := Panel.new()
+		p.add_theme_stylebox_override("panel", Ui.felt(POCKETS[k]))
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(p)
+		_pockets[k] = [p, Ui.label(p, k, Vector2(14, 7), Ui.CREAM, 16)]
+	for i in Game.INV_SIZE:
 		var s := ItemSlot.new()
 		s.index = i
-		s.position = Vector2(18 + (i % 4) * 51, 12 + (i / 4) * 44)
+		s.size = Vector2(41, 38)
 		s.entries = func() -> Array: return inv_entries(i)
-		tabs["inv"].add_child(s)
+		c.add_child(s)
 		slots.append(s)
 
 func refresh_inv() -> void:
-	for i in 28:
-		var it = Game.inv[i]
+	var held := {"Tools": [], "Larder": [], "Finds": []}
+	for i in Game.INV_SIZE:
+		var it: Variant = Game.inv[i]
+		slots[i].visible = it != null
 		slots[i].selected = hud.sel_item == i
 		slots[i].put(it.id if it != null else "", int(it.qty) if it != null else 0)
+		if it != null: held[pocket(it.id)].append(i)
+	# Each pocket is as deep as what is in it, and the last one takes whatever room is left.
+	var y := 2.0
+	for k: String in held:
+		var rows := maxi(1, ceili(held[k].size() / float(ACROSS)))
+		var high := 30.0 + rows * 38.0
+		if k == "Finds": high = maxf(high, Hud.SIDE_H - y - 8.0)
+		var p: Panel = _pockets[k][0]
+		p.position = Vector2(6, y)
+		p.size = Vector2(224, high)
+		for n: int in held[k].size(): slots[held[k][n]].position = Vector2(14 + (n % ACROSS) * 42, y + 23 + (n / ACROSS) * 38)
+		y += high + 5.0
+	var free := Game.free_slots()
+	_pockets["Finds"][1].text = "Finds" if free > 5 else ("Finds, and the satchel is full" if free == 0 else "Finds, and room for %d more" % free)
 
 func inv_entries(i: int) -> Array:
 	var it = Game.inv[i]
@@ -87,52 +121,82 @@ func inv_entries(i: int) -> Array:
 			for n: int in [1, 5, 10, 50]: add.call("Sell %d" % n, func() -> void: hud.windows.shop_sell(id, n))
 		"exchange": add.call("Offer", func() -> void: hud.windows.offer_sell(id))
 		_:
+			var on_belt := "item:" + id in Game.belt
 			for o: String in Actions.item_options(id):
 				if o == "Use": add.call("Use", func() -> void:
 					hud.sel_spell = ""
 					hud.sel_item = i if hud.sel_item != i else -1
 					refresh_inv())
 				else: add.call(o, func() -> void: hud.sel_item = -1; refresh_inv(); Actions.item_action(i, o))
+			if not on_belt: add.call("Hang on belt", func() -> void: hud.belt.add("item:" + id))
 	if hud.mode != "": add.call("Examine", func() -> void: Game.say(DB.items[id].examine))
 	return e
 
 # ---------------------------------------------------------------- skills
+## A skill is a ring that closes as the next level comes nearer.
+class Ring extends Control:
+	var skill := ""
+	var over := false
+	func _init() -> void:
+		size = Vector2(44, 49)
+		mouse_entered.connect(func() -> void: over = true; queue_redraw())
+		mouse_exited.connect(func() -> void: over = false; queue_redraw())
+	func _draw() -> void:
+		var c := Vector2(22, 19)
+		var lv := Game.lvl(skill)
+		var m := Knacks.mastery(skill)
+		var a := float(DB.xp_for(mini(lv, DB.TOP)))
+		var b := float(DB.xp_for(lv + 1)) if lv < DB.TOP else a
+		var f := clampf((Game.xp[skill] - a) / maxf(1.0, b - a), 0.0, 1.0) if lv < DB.TOP else 1.0
+		draw_circle(c, 17.5, Color("#574271") if over else Color("#33264a"), true, -1, true)
+		draw_arc(c, 17.5, 0, TAU, 40, Color("#1c1328"), 3.5, true)
+		if f > 0.01: draw_arc(c, 17.5, -PI / 2.0, -PI / 2.0 + TAU * f, 40, Ui.ORANGE if lv < DB.TOP else Color("#ff8a50"), 3.5, true)
+		draw_texture_rect(Game.hud.skill_icon(skill), Rect2(c - Vector2(12, 12), Vector2(24, 24)), false)
+		var t := str(m if m > DB.TOP else lv)
+		var now := Game.cur(skill)
+		if now != lv and m <= DB.TOP: t = str(now)
+		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+		Overlay.say(self, Vector2(c.x - w / 2.0, 47), t, Ui.CREAM if now == lv else (Ui.GREEN if now > lv else Color("#ff9a78")), 17)
+	func _gui_input(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT: Sfx.play("click", 0.4); Game.hud.windows.open_guide(skill); accept_event()
+
 func _stats() -> void:
-	for i in DB.SKILLS.size():
-		var s: String = DB.SKILLS[i]
-		var b := Button.new()
-		b.position = Vector2(6 + (i % 3) * 75, 8 + (i / 3) * 35)
-		b.size = Vector2(73, 33)
-		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(func() -> void: hud.windows.open_guide(s))
-		tabs["stats"].add_child(b)
-		Ui.icon(b, hud.skill_icon(s), Vector2(5, 4), 25)
-		var l := Ui.label(b, "", Vector2(30, 6), Ui.YELLOW, 18, 40, HORIZONTAL_ALIGNMENT_CENTER)
-		skill_cells[s] = [b, l]
-	total_label = Ui.label(tabs["stats"], "", Vector2(4, 296), Ui.YELLOW, 17, 74, HORIZONTAL_ALIGNMENT_CENTER)
-	knack_button = Ui.button(tabs["stats"], "Knacks", Rect2(78, 292, 74, 28), func() -> void: hud.windows.open_knacks(), 17)
-	Ui.button(tabs["stats"], "Rankings", Rect2(155, 292, 76, 28), func() -> void: hud.windows.open_rankings(""), 16)
+	var c: Control = tabs["stats"]
+	var y := 0.0
+	for g: String in DB.SKILL_GROUPS:
+		Ui.label(c, g, Vector2(10, y), Color("#c9b6e0"), 16)
+		var list: Array = DB.SKILL_GROUPS[g]
+		for i in list.size():
+			var b := Ring.new()
+			b.skill = list[i]
+			b.position = Vector2(8 + (i % 5) * 45, y + 17 + (i / 5) * 47)
+			c.add_child(b)
+			skill_cells[list[i]] = [b]
+		y += 17 + ceili(list.size() / 5.0) * 47
+	total_label = Ui.label(c, "", Vector2(10, 362), Ui.YELLOW, 17)
+	knack_button = Ui.button(c, "Knacks", Rect2(80, 358, 72, 27), func() -> void: hud.windows.open_knacks(), 17)
+	Ui.button(c, "Rankings", Rect2(155, 358, 73, 27), func() -> void: hud.windows.open_rankings(""), 16)
 	refresh_stats()
 
 func refresh_stats() -> void:
 	for s: String in skill_cells:
 		var lv := Game.lvl(s)
 		var m := Knacks.mastery(s)
-		skill_cells[s][1].text = "%d/%d" % [Game.cur(s), lv] if m <= 99 else str(m)
-		skill_cells[s][1].add_theme_color_override("font_color", Ui.YELLOW if m <= 99 else Color("#ffb040"))
-		var next := ("Mastered" if m >= Knacks.TOP else "Mastery %d at: %s" % [m + 1, Ui.commas(DB.xp_for(m + 1))]) if lv >= 99 else "Next level at: %s\nRemaining: %s" % [Ui.commas(DB.xp_for(lv + 1)), Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s]))]
-		skill_cells[s][0].tooltip_text = "%s\nXP: %s\n%s\nClick for the skill guide." % [s.capitalize(), Ui.commas(int(Game.xp[s])), next]
-	total_label.text = "Total: %d" % Game.total_level()
+		var next := ("Mastered" if m >= Knacks.TOP else "Mastery %d at %s" % [m + 1, Ui.commas(DB.xp_for(m + 1))]) if lv >= DB.TOP else "%s more for level %d" % [Ui.commas(DB.xp_for(lv + 1) - int(Game.xp[s])), lv + 1]
+		skill_cells[s][0].tooltip_text = "%s %d%s\n%s so far\n%s" % [DB.skill_name(s), lv, "" if Game.cur(s) == lv else " (%d just now)" % Game.cur(s), Ui.commas(int(Game.xp[s])), next]
+		skill_cells[s][0].queue_redraw()
+	total_label.text = "All: %d" % Game.total_level()
 	var pts := Knacks.points()
 	knack_button.text = "Knacks" if pts <= 0 else "Knacks %d" % pts
-	knack_button.modulate = Color.WHITE if pts <= 0 else Color(1.35, 1.25, 0.8)
+	if pts > 0: knack_button.add_theme_stylebox_override("normal", Ui.button_box(Color("#c98f2c")))
+	else: knack_button.remove_theme_stylebox_override("normal")
 	knack_button.tooltip_text = "Things you have simply got better at. Points to spend: %d" % pts
 
 # ---------------------------------------------------------------- combat
 func refresh_combat() -> void:
 	var c: Control = tabs["combat"]
 	Ui.clear(c)
-	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 10), Ui.ORANGE, 24, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 6), Ui.CREAM, 22, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	Ui.label(c, "Combat level: %d" % Game.combat_level(), Vector2(0, 40), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var st := Combat.styles()
 	for i in st.size():
@@ -153,30 +217,88 @@ func refresh_combat() -> void:
 		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
 	Ui.button(c, "Auto retaliate: %s" % ("On" if Game.auto_retaliate else "Off"), Rect2(12, 246, 212, 32), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
 
-# ---------------------------------------------------------------- worn equipment
+# ---------------------------------------------------------------- worn things
+## You, in the middle, with a loop for everything you can put on down both sides.
+const WORN := {"head": [0, 0], "neck": [0, 1], "body": [0, 2], "hands": [0, 3], "legs": [0, 4], "feet": [0, 5], "cape": [1, 0], "ring": [1, 1], "weapon": [1, 2], "shield": [1, 3], "ammo": [1, 4]}
+const GHOSTS := {"head": "iron_helm", "cape": "red_cape", "neck": "gold_amulet", "ammo": "iron_arrow", "weapon": "iron_sword", "body": "iron_platebody", "shield": "iron_shield", "legs": "iron_platelegs", "hands": "leather_vambraces", "feet": "leather_boots", "ring": "gold_ring"}
+const SLOT_NAMES := {"head": "Head", "cape": "Shoulders", "neck": "Neck", "ammo": "Quiver", "weapon": "Right hand", "body": "Body", "shield": "Left hand", "legs": "Legs", "hands": "Hands", "feet": "Feet", "ring": "Finger"}
+var _figure: SubViewportContainer
+var _turn := -0.45
+
 func _worn() -> void:
-	var pos := {"head": [1, 0], "cape": [0, 1], "neck": [1, 1], "ammo": [2, 1], "weapon": [0, 2], "body": [1, 2], "shield": [2, 2], "legs": [1, 3], "hands": [0, 4], "feet": [1, 4], "ring": [2, 4]}
-	var ghost := {"head": "iron_helm", "cape": "red_cape", "neck": "gold_amulet", "ammo": "iron_arrow", "weapon": "iron_sword", "body": "iron_platebody", "shield": "iron_shield", "legs": "iron_platelegs", "hands": "leather_vambraces", "feet": "leather_boots", "ring": "gold_ring"}
-	for s: String in pos:
+	var c: Control = tabs["worn"]
+	for s: String in WORN:
 		var sl := ItemSlot.new()
 		sl.frame = true
-		sl.back = ghost[s]
-		sl.position = Vector2(36 + pos[s][0] * 58, 8 + pos[s][1] * 44)
+		sl.back = GHOSTS[s] if DB.items.has(GHOSTS[s]) else ""
+		sl.position = Vector2(12 if WORN[s][0] == 0 else 178, 4 + WORN[s][1] * 44)
 		sl.entries = func() -> Array:
 			if not Game.equip.has(s): return []
 			var id: String = Game.equip[s].id
-			return [{"verb": "Remove", "target": DB.item_name(id), "col": "#ff9040", "ui": true, "fn": func() -> void: Game.unequip(s)}, {"verb": "Examine", "target": DB.item_name(id), "col": "#ff9040", "ui": true, "fn": func() -> void: Game.say(DB.items[id].examine)}]
-		tabs["worn"].add_child(sl)
+			var e: Array = [hud.windows.entry("Take off", DB.item_name(id), func() -> void: Game.unequip(s)), hud.windows.entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine))]
+			return e
+		c.add_child(sl)
 		worn_slots[s] = sl
-	worn_label = Ui.label(tabs["worn"], "", Vector2(8, 232), Color("#e8dcc0"), 16, 222, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.button(c, "<", Rect2(64, 236, 32, 27), func() -> void: _turn -= 0.8; _dress())
+	Ui.button(c, ">", Rect2(140, 236, 32, 27), func() -> void: _turn += 0.8; _dress())
+	worn_label = Ui.label(c, "", Vector2(10, 274), Ui.CREAM, 16)
+	for k in 3: _sums.append([Ui.label(c, ["Up close", "From afar", "By magic"][k], Vector2(12, 294 + k * 21), Color("#e0d4b8"), 16), Ui.label(c, "", Vector2(100, 294 + k * 21), Ui.CREAM, 16), Ui.label(c, "", Vector2(166, 294 + k * 21), Ui.CREAM, 16)])
+	Ui.label(c, "Hitting", Vector2(94, 274), Color("#e0d4b8"), 15)
+	Ui.label(c, "Guarding", Vector2(156, 274), Color("#e0d4b8"), 15)
+	worn_label.position = Vector2(12, 360)
+	worn_label.size.x = 216
 	refresh_worn()
+
+var _sums: Array = []
+
+## A new picture of the player, only when something has changed.
+func _dress() -> void:
+	if DisplayServer.get_name() == "headless": return
+	if _figure != null: _figure.queue_free()
+	var c := SubViewportContainer.new()
+	c.position = Vector2(60, 0)
+	c.size = Vector2(116, 236)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tabs["worn"].add_child(c)
+	tabs["worn"].move_child(c, 0)
+	_figure = c
+	var v := SubViewport.new()
+	v.size = Vector2i(232, 472)
+	v.own_world_3d = true
+	v.transparent_bg = true
+	v.msaa_3d = Viewport.MSAA_4X
+	c.stretch = true
+	c.add_child(v)
+	var m := CharModel.new()
+	v.add_child(m)
+	m.setup("human")
+	m.wear(Game.equip, Game.look)
+	m.rotation.y = _turn
+	var cam := Camera3D.new()
+	v.add_child(cam)
+	cam.fov = 26
+	cam.look_at_from_position(Vector3(0, 1.25, 5.0), Vector3(0, 1.0, 0))
+	var l := DirectionalLight3D.new()
+	l.rotation_degrees = Vector3(-34, 34, 0)
+	l.light_color = Color("#ffdcb0")
+	v.add_child(l)
+	var e := WorldEnvironment.new()
+	e.environment = Environment.new()
+	e.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.environment.ambient_light_color = Color("#b4a4d8")
+	e.environment.ambient_light_energy = 0.8
+	v.add_child(e)
+	v.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func refresh_worn() -> void:
 	for s: String in worn_slots:
 		if Game.equip.has(s): worn_slots[s].put(Game.equip[s].id, int(Game.equip[s].qty))
 		else: worn_slots[s].put("", 0)
-	var b := func(k: String) -> String: return "%+d" % Game.bonus(k)
-	worn_label.text = "            Melee / Ranged / Magic\nAttack:  %s / %s / %s\nDefence:  %s / %s / %s\nStrength %s   Arrows %s   Prayer %s" % [b.call("atk_melee"), b.call("atk_ranged"), b.call("atk_magic"), b.call("def_melee"), b.call("def_ranged"), b.call("def_magic"), b.call("str"), b.call("rstr"), b.call("prayer")]
+	for k in 3:
+		_sums[k][1].text = "%+d" % Game.bonus(["atk_melee", "atk_ranged", "atk_magic"][k])
+		_sums[k][2].text = "%+d" % Game.bonus(["def_melee", "def_ranged", "def_magic"][k])
+	worn_label.text = "Strength %+d    Bow arm %+d    Vows %+d" % [Game.bonus("str"), Game.bonus("rstr"), Game.bonus("prayer")]
+	_dress()
 
 # ---------------------------------------------------------------- prayer
 func _prayer() -> void:
@@ -198,9 +320,12 @@ func _prayer() -> void:
 		if p.has("desc"): what.append(p.desc)
 		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
+		b.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
+				hud.open_menu(b.get_global_mouse_position(), [hud.windows.entry("Keep" if not Game.active_prayers.has(p.id) else "Let go of", p.name, func() -> void: Actions.toggle_prayer(p.id)), hud.windows.entry("Hang on belt", p.name, func() -> void: hud.belt.add("vow:" + p.id))]))
 		tabs["prayer"].add_child(b)
 		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(8, 4), 34)]
-	info = Ui.label(tabs["prayer"], "", Vector2(0, 282), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	info = Ui.label(tabs["prayer"], "", Vector2(0, 286), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	refresh_prayer()
 
 func refresh_prayer() -> void:
@@ -255,6 +380,7 @@ func spell_entries(s: Dictionary) -> Array:
 		hud.sel_spell = s.id
 		refresh_magic()
 		if s.type == "item": hud.show_tab("inv"))
+	if not "spell:" + s.id in Game.belt: add.call("Hang on belt", func() -> void: hud.belt.add("spell:" + s.id))
 	if s.type == "combat": add.call("Autocast", func() -> void:
 		if not Game.weapon().get("magic_staff", false): Game.say("You need to wield a staff to autocast."); return
 		if Game.lvl("magic") < int(s.level): Game.say("That spell is still beyond you."); return
@@ -287,7 +413,7 @@ func refresh_quests() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.clip_text = true
 		b.custom_minimum_size.y = 24
-		b.add_theme_color_override("font_color", col)
+		b.add_theme_color_override("font_color", Ui.ink(col))
 		if fn.is_valid(): b.pressed.connect(fn)
 		else: b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(b)
@@ -340,8 +466,7 @@ func refresh_quests() -> void:
 # ---------------------------------------------------------------- settings
 func _settings() -> void:
 	var c: Control = tabs["settings"]
-	Ui.label(c, "Settings", Vector2(0, 8), Ui.ORANGE, 24, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	var y := 44.0
+	var y := 12.0
 	for d: Array in [["Music", func() -> float: return Sfx.music_volume, func(v: float) -> void: Sfx.set_music_volume(v)], ["Sounds", func() -> float: return Sfx.sfx_volume, func(v: float) -> void: Sfx.set_sfx_volume(v)]]:
 		Ui.label(c, d[0], Vector2(14, y))
 		var s := HSlider.new()
@@ -364,4 +489,4 @@ func _settings() -> void:
 		else: Game.say("The game could not be saved, so you have not been logged out."))
 	Ui.button(c, "More settings", Rect2(14, y + 104, 122, 30), func() -> void: hud.windows.open_settings())
 	Ui.button(c, "Music", Rect2(140, y + 104, 82, 30), func() -> void: hud.windows.open_music())
-	Ui.label(c, "Camera: arrow keys or WASD\nMap: M    Run: R    Tabs: F1-F8\nSaves itself every 30 seconds", Vector2(6, y + 140), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(c, "Look round: arrow keys or WASD\nMap: M    Little map: N    Run: R\nPages: F1 to F8    Belt: 1 to 8\nSaves itself every 30 seconds", Vector2(6, y + 140), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)

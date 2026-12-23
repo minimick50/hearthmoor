@@ -17,8 +17,8 @@ const NAMES := {"bank": "Bank", "exchange": "Exchange", "furnace": "Furnace", "a
 
 static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 	if kind == "quest":
-		on.draw_circle(p, r, Color("#10204a"))
-		on.draw_circle(p, r - 1.5, Color("#3a78e0"))
+		on.draw_circle(p, r, Color("#46324e"), true, -1, true)
+		on.draw_circle(p, r - 1.5, Color("#c98f2c"), true, -1, true)
 		on.draw_string(Ui.font, p + Vector2(-2.5, 5.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 		return
 	# Somewhere a Big One has turned up. Nobody is supposed to miss this.
@@ -28,8 +28,8 @@ static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 		on.draw_string(Ui.font, p + Vector2(-2.5, 5.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#fff0c0"))
 		return
 	if not SYMBOLS.has(kind): return
-	on.draw_circle(p, r, Color("#17130d"))
-	on.draw_circle(p, r - 1.2, Color("#e8dcb8"))
+	on.draw_circle(p, r, Color("#46324e"), true, -1, true)
+	on.draw_circle(p, r - 1.2, Color("#f3e8cd"), true, -1, true)
 	on.draw_texture_rect(DB.icon(SYMBOLS[kind]), Rect2(p - Vector2(r, r) * 0.9, Vector2(r, r) * 1.8), false)
 
 ## Quests somebody can give that have not been started.
@@ -37,7 +37,6 @@ static func wanted(i: Array) -> bool: return i[0] != "quest" or (Quest.stage(i[3
 
 func _ready() -> void:
 	clip_contents = true
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	middle = Game.player.flat
 	if sea:
 		zoom = 2.0
@@ -68,12 +67,14 @@ func _keep() -> void:
 
 func _name(text: String, x: float, z: float, col := Color("#ffe9a0"), sz := 18) -> void:
 	var p := spot(x, z) - Vector2(Ui.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x / 2, 0)
-	draw_string(Ui.font, p + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color.BLACK)
-	draw_string(Ui.font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
+	# Names are written in ink, with the paper left bare round them.
+	if _depth(): Overlay.say(self, p, text, col, sz); return
+	draw_string_outline(Ui.font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 6, Color(0.95, 0.90, 0.78, 0.85))
+	draw_string(Ui.font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col if col.get_luminance() < 0.5 else Minimap.INK)
 
 func _draw() -> void:
 	var a := _area()
-	draw_rect(Rect2(Vector2.ZERO, size), Color(MapData.COLORS[MapData.T.WATER]) if not _depth() else Color.BLACK)
+	draw_rect(Rect2(Vector2.ZERO, size), Minimap.tone(MapData.T.WATER) if not _depth() else Color("#2b2039"))
 	var whole := Rect2(Vector2.ZERO, Vector2(MapData.W, MapData.SURFACE_H))
 	if _depth(): whole = Rect2(Game.world.map.zone_at(Game.player.tile).get("rect", Rect2i(0, MapData.SURFACE_H, 128, 52)))
 	var part := a.intersection(whole)
@@ -113,8 +114,8 @@ func _hint() -> void:
 		var t: String = "Quest: " + DB.QUESTS[i[3]].name if i[0] == "quest" else NAMES.get(i[0], "")
 		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
 		var p := (m + Vector2(12, -8)).clamp(Vector2(4, 20), size - Vector2(w + 12, 8))
-		draw_rect(Rect2(p - Vector2(4, 16), Vector2(w + 8, 21)), Color("#ffffa0"))
-		draw_string(Ui.font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.BLACK)
+		draw_rect(Rect2(p - Vector2(4, 16), Vector2(w + 8, 21)), Color("#46324e"))
+		draw_string(Ui.font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Ui.CREAM)
 		return
 
 func _draw_sea() -> void:

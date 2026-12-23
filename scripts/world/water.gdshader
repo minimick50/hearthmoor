@@ -9,6 +9,7 @@ uniform float bright = 1.0;
 uniform vec3 deep = vec3(0.110, 0.255, 0.385);
 uniform vec3 shallow = vec3(0.255, 0.500, 0.520);
 uniform vec3 foam = vec3(0.84, 0.92, 0.93);
+uniform vec3 tone = vec3(1.0);       // the light of the hour
 varying vec3 world_pos;
 
 void vertex() { world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
@@ -41,5 +42,5 @@ void fragment() {
 	float rag = (noise(w * 2.6 + TIME * 0.15) - 0.5) * 0.22 + (noise(w * 6.0) - 0.5) * 0.10;
 	float k = s.x + rag + 0.045 * sin(TIME * 0.9 + w.x * 0.5 + w.y * 0.4);
 	float f = smoothstep(0.44, 0.50, k) * 0.80 + smoothstep(0.24, 0.28, k) * (1.0 - smoothstep(0.31, 0.36, k)) * 0.40;
-	ALBEDO = mix(c, foam, clamp(f, 0.0, 0.85));
+	ALBEDO = mix(c, foam, clamp(f, 0.0, 0.85)) * tone;
 }

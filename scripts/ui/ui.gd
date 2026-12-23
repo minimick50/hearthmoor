@@ -1,82 +1,131 @@
 class_name Ui
 extends RefCounted
-## Shared look for the interface: fonts, colours, panels and buttons.
+## Shared look for the interface: felt patches with stitched edges, the two typefaces, and the colours of heather, embers and wool.
 
-const ORANGE := Color("#ff981f")
-const YELLOW := Color("#ffff00")
-const GREEN := Color("#00ff00")
+## Headings, figures, and anything good.
+const ORANGE := Color("#f6bd55")
+const YELLOW := Color("#ffe39a")
+const GREEN := Color("#b4dc86")
+const CREAM := Color("#f1e7d8")
+const INK := Color("#2f2138")
+## What each kind of panel is cut from.
+const CLOTH := {"stone": "felt_heather", "dark": "felt_night", "parchment": "felt_cream", "moss": "felt_moss", "ember": "felt_ember"}
+## Writing comes out in these, whatever shade was asked for. Dark ones are for cream felt and light ones for the rest.
+const SHADES := {"7f0000": "a03f22", "000000": "2f2138", "5a3a1a": "6b4636", "000080": "4d3c8a", "005f00": "4b6a24", "2050a0": "44589c", "1a1612": "2f2138", "1a3a8a": "47408e", "a00000": "b03a22",
+	"6a5a40": "7d6672", "4a3f2c": "5c4a62", "4a4030": "5c4a62", "c00000": "c2452a", "a01818": "b03a22", "5a2a10": "8a4a22", "0000c0": "8a4a22", "a02010": "b03a22",
+	"ff981f": "f6bd55", "ffff00": "ffe39a", "00ff00": "b4dc86", "e0d4b8": "eadfcf", "e8dcc0": "f1e7d8", "00ff80": "c9b6f0", "ff9040": "f6bd55", "00ffff": "a8d8d0"}
+## The colours that patches and buttons are drawn in, for the names they used to have.
+const PATCHES := {"5d5040": "574271", "75654f": "6b5488", "7a2f22": "8f3d22", "3c352b": "3a2d4a", "4d4335": "4b3963", "8a2f1f": "b9522f", "6a5a3a": "b9522f", "a87a1f": "c98f2c", "2a3f8a": "55703f", "d8c078": "c98f2c", "3a3227": "33264a", "2b251d": "291e38", "2a241c": "291e38", "7a6a52": "8a76a6", "a08c6c": "a894c4"}
 static var font_big: FontFile
 static var font: FontFile
 static var theme: Theme
 
+static func ink(c: Color) -> Color:
+	var k := c.to_html(false)
+	return Color(Color("#" + SHADES[k]), c.a) if SHADES.has(k) else c
+static func dye(c: Color) -> Color:
+	var k := c.to_html(false)
+	return Color("#" + PATCHES[k]) if PATCHES.has(k) else c
+## The same colour, light enough to read over the world or on dark felt.
+static func bright(c: Color) -> Color:
+	c = ink(c)
+	if c.get_luminance() > 0.45: return c
+	if c.s < 0.35 and c.v < 0.5: return CREAM
+	return Color.from_hsv(c.h, c.s * 0.5, 1.0)
+
 static func setup() -> void:
 	if theme: return
-	font = load("res://assets/fonts/jersey-15-latin-400-normal.woff2")
-	font_big = load("res://assets/fonts/jersey-10-latin-400-normal.woff2")
+	font = load("res://assets/fonts/hearth_text.woff2")
+	font_big = load("res://assets/fonts/hearth_title.woff2")
 	for f: FontFile in [font, font_big]:
 		f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 		f.hinting = TextServer.HINTING_NONE
-		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_ONE_HALF
 	theme = Theme.new()
 	theme.default_font = font
 	theme.default_font_size = 18
 	for k in ["Label", "Button", "LineEdit", "RichTextLabel"]: theme.set_font("font", k, font)
-	theme.set_stylebox("normal", "Button", button_box(Color("#5d5040")))
-	theme.set_stylebox("hover", "Button", button_box(Color("#75654f")))
-	theme.set_stylebox("pressed", "Button", button_box(Color("#7a2f22")))
-	theme.set_stylebox("disabled", "Button", button_box(Color("#3c352b")))
+	theme.set_stylebox("normal", "Button", button_box(Color("#574271")))
+	theme.set_stylebox("hover", "Button", button_box(Color("#6b5488")))
+	theme.set_stylebox("pressed", "Button", button_box(Color("#8f3d22")))
+	theme.set_stylebox("disabled", "Button", button_box(Color("#3a2d4a")))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	theme.set_color("font_color", "Button", ORANGE)
+	theme.set_color("font_color", "Button", CREAM)
 	theme.set_color("font_hover_color", "Button", Color.WHITE)
 	theme.set_color("font_pressed_color", "Button", Color.WHITE)
-	theme.set_color("font_disabled_color", "Button", Color("#8a7f6f"))
-	theme.set_stylebox("normal", "LineEdit", box(Color("#2b251d"), Color("#120f0b"), 1, 5))
-	theme.set_stylebox("focus", "LineEdit", box(Color("#2b251d"), ORANGE, 1, 5))
-	var sb := box(Color("#2a241c"), Color("#15110c"), 1, 5)
-	var tip := box(Color("#ffffa0"), Color.BLACK, 1, 6)
-	theme.set_stylebox("panel", "TooltipPanel", tip)
-	theme.set_color("font_color", "TooltipLabel", Color.BLACK)
+	theme.set_color("font_disabled_color", "Button", Color("#8d7c9e"))
+	theme.set_color("font_color", "LineEdit", CREAM)
+	theme.set_color("font_placeholder_color", "LineEdit", Color("#9d8cb0"))
+	theme.set_color("caret_color", "LineEdit", ORANGE)
+	theme.set_color("selection_color", "LineEdit", Color("#8f5a9a"))
+	theme.set_stylebox("normal", "LineEdit", box(Color("#241a31"), Color("#5a4676"), 2, 7))
+	theme.set_stylebox("focus", "LineEdit", box(Color("#241a31"), ORANGE, 2, 7))
+	theme.set_stylebox("panel", "TooltipPanel", box(Color("#efe3cb"), Color("#8a6248"), 2, 9))
+	theme.set_color("font_color", "TooltipLabel", INK)
 	theme.set_font("font", "TooltipLabel", font)
 	theme.set_font_size("font_size", "TooltipLabel", 17)
-	theme.set_stylebox("scroll", "VScrollBar", sb)
-	for n in ["grabber", "grabber_highlight", "grabber_pressed"]: theme.set_stylebox(n, "VScrollBar", box(Color("#7a6a52"), Color("#a08c6c"), 1, 5))
+	var track := box(Color(0.10, 0.06, 0.15, 0.45), Color(0, 0, 0, 0), 0, 4)
+	theme.set_stylebox("scroll", "VScrollBar", track)
+	theme.set_stylebox("scroll", "HScrollBar", track)
+	for n in ["grabber", "grabber_highlight", "grabber_pressed"]: theme.set_stylebox(n, "VScrollBar", box(Color("#a894c4") if n != "grabber" else Color("#8a76a6"), Color(0, 0, 0, 0), 0, 4))
+	theme.set_stylebox("slider", "HSlider", box(Color("#241a31"), Color("#5a4676"), 1, 3))
+	for n in ["grabber_area", "grabber_area_highlight"]: theme.set_stylebox(n, "HSlider", box(Color("#c98f2c"), Color(0, 0, 0, 0), 0, 3))
 
 static func box(bg: Color, border: Color, w := 2, pad := 4) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = border
+	s.bg_color = dye(bg)
+	s.border_color = dye(border)
 	s.set_border_width_all(w)
 	s.set_content_margin_all(pad)
-	s.anti_aliasing = false
+	s.set_corner_radius_all(8)
 	return s
 
+static var _boxes: Dictionary = {}
+## A plain patch with a thick lower edge, for buttons. The same colour always gives the same box.
 static func button_box(c: Color) -> StyleBoxFlat:
-	var s := box(c, Color("#1d1812"), 2, 4)
-	s.shadow_color = Color(0, 0, 0, 0.35)
-	s.shadow_size = 1
+	c = dye(c)
+	if _boxes.has(c): return _boxes[c]
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.border_color = c.darkened(0.42)
+	s.border_width_bottom = 3
+	s.set_corner_radius_all(9)
+	s.set_content_margin_all(4)
+	s.content_margin_bottom = 6
+	_boxes[c] = s
 	return s
 
-static func stone(tex := "stone") -> StyleBoxTexture:
+## A felt patch with stitches round the edge. "patch_" ones are for pockets and wide buttons, and "chip_" ones for anything less than 50 high.
+static func felt(tex: String) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
 	s.texture = load("res://assets/ui/%s.png" % tex)
-	s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	var cut: Array = {"patch": [24.0, 5.0, 8.0], "chip": [16.0, 3.0, 6.0]}.get(tex.get_slice("_", 0), [32.0, 8.0, 12.0])
+	s.set_texture_margin_all(cut[0])
+	s.set_expand_margin_all(cut[1])
+	s.expand_margin_bottom = cut[2]
+	s.set_content_margin_all(5.0)
+	s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
 	return s
+static func stone(tex := "stone") -> StyleBoxTexture: return felt(CLOTH.get(tex, tex))
 
-## A stone or parchment panel with a carved border.
+## A panel cut from felt.
 static func panel(parent: Node, r: Rect2, tex := "stone") -> Panel:
 	var p := Panel.new()
-	p.add_theme_stylebox_override("panel", stone(tex))
+	# A well is a place sunk into the felt, for things that are too small to have stitches of their own.
+	p.add_theme_stylebox_override("panel", stone(tex) if tex != "well" else box(Color("#291e38"), Color("#1c1328"), 2))
 	p.position = r.position
 	p.size = r.size
 	parent.add_child(p)
-	var b := ReferenceRect.new()
-	b.set_script(load("res://scripts/ui/bevel.gd"))
-	b.editor_only = true
-	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.set_anchors_preset(Control.PRESET_FULL_RECT)
-	p.add_child(b)
 	return p
+
+## A button made of a stitched patch.
+static func patch(parent: Node, text: String, r: Rect2, fn: Callable, cloth := "heather", sz := 18) -> Button:
+	var b := button(parent, text, r, fn, sz)
+	var cut := "chip_" if minf(r.size.x, r.size.y) < 50.0 else "patch_"
+	for st: String in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, felt(cut + (cloth if st == "normal" else ("gorse" if cloth in ["ember", "moss"] else "ember"))))
+	b.add_theme_stylebox_override("disabled", felt(cut + "night"))
+	return b
 
 static func label(parent: Node, text: String, pos: Vector2, col := ORANGE, sz := 18, w := 0.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
@@ -86,12 +135,13 @@ static func label(parent: Node, text: String, pos: Vector2, col := ORANGE, sz :=
 		l.horizontal_alignment = align
 	l.text = text
 	l.position = pos
+	col = ink(col)
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_font_size_override("font_size", sz)
 	if sz >= 26: l.add_theme_font_override("font", font_big)
 	# Dark words on parchment need no shadow.
 	if col.get_luminance() > 0.36:
-		l.add_theme_color_override("font_shadow_color", Color.BLACK)
+		l.add_theme_color_override("font_shadow_color", Color(0.08, 0.04, 0.12, 0.7))
 		l.add_theme_constant_override("shadow_offset_x", 1)
 		l.add_theme_constant_override("shadow_offset_y", 1)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -137,7 +187,7 @@ static func qty_text(n: int) -> String:
 	if n >= 10000000: return "%dM" % (n / 1000000)
 	if n >= 100000: return "%dK" % (n / 1000)
 	return str(n)
-static func qty_color(n: int) -> Color: return Color("#00ff80") if n >= 10000000 else (Color.WHITE if n >= 100000 else YELLOW)
+static func qty_color(n: int) -> Color: return Color("#c9b6f0") if n >= 10000000 else (Color("#b4dc86") if n >= 100000 else CREAM)
 
 ## "a Mining" or "an Agility".
 static func an(word: String) -> String: return ("an " if word.substr(0, 1).to_lower() in ["a", "e", "i", "o", "u"] else "a ") + word

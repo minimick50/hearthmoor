@@ -373,6 +373,14 @@ func icon(id: String) -> Texture2D:
 
 func item_name(id: String) -> String: return items[id].name
 func stackable(id: String) -> bool: return items[id].get("stack", false)
+## The highest level.
+const TOP := 99
+const SKILL_GROUPS := {"Holding your own": ["attack", "strength", "defence", "hitpoints", "ranged", "magic", "prayer", "slayer"], "Out and about": ["woodcutting", "mining", "fishing", "hunter", "farming"],
+	"With your hands": ["smithing", "crafting", "fletching", "cooking", "herblore", "firemaking", "construction", "runecraft"], "On your feet": ["agility", "thieving", "sailing"]}
+## Things that are carried to be used and not used up. They go in the tool pocket.
+const HAND_TOOLS := ["hammer", "knife", "saw", "chisel", "needle", "tinderbox", "net", "fishing_rod", "fly_rod", "lobster_pot", "harpoon", "rake", "spade", "seed_dibber", "shears", "butterfly_net", "trawl_net", "glass_pipe", "lantern", "bucket", "wcan", "bird_snare", "box_trap", "rope", "vd_level"]
+## What a skill is called in the game.
+func skill_name(s: String) -> String: return s.capitalize()
 func xp_for(level: int) -> int: return xp_table[level]
 func level_for(xp: float) -> int:
 	var lv := 1

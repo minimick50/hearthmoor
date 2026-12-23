@@ -28,17 +28,19 @@ func put(id: String, n: int) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if frame: draw_style_box(Ui.box(Color("#3a3227"), Color("#1c1710"), 1), Rect2(Vector2.ZERO, size))
+	if frame: draw_style_box(Ui.box(Color("#33264a"), Color("#1c1328"), 2), Rect2(Vector2.ZERO, size))
 	var p := ((size - Vector2(36, 36)) / 2.0).floor()
 	if item == "":
 		if back != "": draw_texture_rect(DB.icon(back), Rect2(p, Vector2(36, 36)), false, Color(0, 0, 0, 0.35))
 		return
-	if selected: draw_rect(Rect2(Vector2.ONE, size - Vector2(2, 2)), Color.WHITE, false, 1)
+	if selected:
+		var ring := Ui.box(Color(0.96, 0.74, 0.33, 0.25), Ui.ORANGE, 2)
+		draw_style_box(ring, Rect2(Vector2.ONE, size - Vector2(2, 2)))
 	draw_texture_rect(DB.icon(item), Rect2(p, Vector2(36, 36)), false, Color(0, 0, 0, 0.55) if unknown else Color(1, 1, 1, 0.35 if dim else 1.0))
 	if DB.stackable(item) or qty != 1:
 		var t := Ui.qty_text(qty)
-		draw_string(Ui.font, Vector2(2, 12), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.BLACK)
-		draw_string(Ui.font, Vector2(1, 11), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Ui.qty_color(qty))
+		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+		Overlay.say(self, Vector2(size.x - w - 3.0, size.y - 3.0), t, Ui.qty_color(qty), 15)
 
 func _gui_input(ev: InputEvent) -> void:
 	if not ev is InputEventMouseButton: return
@@ -124,7 +126,7 @@ static func card(id: String) -> VBoxContainer:
 	for l: Array in details(id):
 		var b := Label.new()
 		b.text = l[0]
-		b.add_theme_color_override("font_color", l[1])
+		b.add_theme_color_override("font_color", Ui.ink(l[1]))
 		b.add_theme_font_override("font", Ui.font)
 		b.add_theme_font_size_override("font_size", 17)
 		if l[0].length() > 34: b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; b.custom_minimum_size.x = 220

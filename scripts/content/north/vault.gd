@@ -108,7 +108,7 @@ static var _clock: Panel
 static func _show_clock() -> void:
 	if DisplayServer.get_name() == "headless": return
 	if not is_instance_valid(_clock):
-		_clock = Ui.panel(Game.hud.root, Rect2(maxf(8.0, (Game.hud.root.size.x - Hud.SIDE_W - 220) / 2.0), 8, 220, 40), "dark")
+		_clock = Ui.panel(Game.hud.root, Rect2(maxf(8.0, (Game.hud.root.size.x - Hud.RIGHT - 220) / 2.0), 8, 220, 40), "dark")
 		Ui.label(_clock, "", Vector2(0, 8), Ui.ORANGE, 20, 220, HORIZONTAL_ALIGNMENT_CENTER)
 	var left := maxi(0, int((int(_job.until) - Game.ticks) * DB.TICK))
 	(_clock.get_child(_clock.get_child_count() - 1) as Label).text = "%d:%02d    Boxes: %d of 4" % [left / 60, left % 60, _job.open.size()]

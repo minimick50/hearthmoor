@@ -48,6 +48,15 @@ static func tinted(col: Color, glow := false) -> Material:
 			_mats[k] = m
 	return _mats[k]
 
+## One material does every window there is, so they can all be told at once how dark it is.
+static func pane() -> ShaderMaterial:
+	if not _mats.has("pane"):
+		var g := ShaderMaterial.new()
+		g.shader = load("res://scripts/world/pane.gdshader")
+		_mats["pane"] = g
+	return _mats["pane"]
+static func windows(dark: float) -> void: pane().set_shader_parameter("dark", dark)
+
 static func see_through(col: Color, a: float) -> StandardMaterial3D:
 	var k := "%s~%.2f" % [col.to_html(), a]
 	if not _mats.has(k):

@@ -2,10 +2,14 @@ class_name Hud
 extends CanvasLayer
 ## The whole interface. Tabs are built in panels.gd and pop-up windows in windows.gd.
 
-const TABS := [["combat", "Combat"], ["stats", "Skills"], ["quests", "Quests and tasks"], ["inv", "Inventory"], ["worn", "Worn equipment"], ["prayer", "Prayer"], ["magic", "Magic"], ["settings", "Settings"]]
+const TABS := [["inv", "The Satchel"], ["quests", "The Journal"], ["stats", "What You Know"], ["worn", "What You Wear"], ["combat", "How You Fight"], ["prayer", "Vows"], ["magic", "Spells"], ["settings", "Settings"]]
+## The patch and the picture on each ribbon.
+const RIBBONS := {"inv": ["ember", "carpet_bag"], "quests": ["heather", "stolen_ledger"], "stats": ["moss", "knots_book"], "worn": ["heather", "steel_helm"], "combat": ["ember", "steel_sword"], "prayer": ["gorse", "holy_symbol"], "magic": ["heather", "staff_water"], "settings": ["night", ""]}
 const LOOK_OPTIONS := {"skin": ["#f0c8a0", "#d9a679", "#b8805a", "#8a5a3a", "#5f3d28"], "style": ["hair", "hair_crop", "hair_side", "hair_long", "hair_tail", "hair_bun", "hair_curly", "beard", "bald"], "hair": ["#1f1814", "#4a3018", "#7a4a22", "#c8963a", "#a83a1f", "#c8c4bc", "#5a3a8a"], "shirt": ["#3f6a8a", "#8a3a30", "#4a7a3a", "#6a4a8a", "#b08a3a", "#3a3a42", "#d8d0b8"], "legs": ["#3a3a42", "#5a4a36", "#3f5a3a", "#5a3a3a", "#7a7060"], "feet": ["#4a3520", "#1f1a18", "#7a5a30"]}
+## The room inside the open pages at the side, and how much of the screen they and the ribbons take up.
 const SIDE_W := 236.0
-const SIDE_H := 330.0
+const SIDE_H := 396.0
+const RIGHT := 308.0
 
 var main: Node3D
 var root: Control
@@ -16,13 +20,17 @@ var panels: Panels
 var windows: Windows
 var tab_buttons: Dictionary = {}
 var tab := "inv"
-var chat: Panel
-var chat_text: RichTextLabel
-var chat_over: Panel
+var side_title: Label
+var ribbons: Control
+var chat: Notes
+var chat_over: Speech
+var card: NameCard
+var compass: Compass
+var belt: Belt
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
-var coords: Label
+var day_button: Button
 var fader: ColorRect
 var sea_panel: SeaPanel
 ## Tests set this to answer pop-up questions without a player.
@@ -49,9 +57,9 @@ func setup(m: Node3D) -> void:
 	overlay = Overlay.new()
 	overlay.main = m
 	root.add_child(overlay)
-	_build_chat()
+	_build_notes()
 	_build_side()
-	_build_minimap()
+	_build_top()
 	sea_panel = SeaPanel.new()
 	root.add_child(sea_panel)
 	sea_panel.setup(self)
@@ -59,6 +67,9 @@ func setup(m: Node3D) -> void:
 	windows.hud = self
 	root.add_child(windows)
 	windows.setup()
+	chat_over = Speech.new()
+	chat_over.hud = self
+	root.add_child(chat_over)
 	fader = ColorRect.new()
 	fader.color = Color(0, 0, 0, 0)
 	fader.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -75,22 +86,33 @@ func setup(m: Node3D) -> void:
 
 func _layout() -> void:
 	var v := root.get_viewport_rect().size
-	chat.position = Vector2(0, v.y - chat.size.y)
-	side.position = v - side.size
-	mini_root.position = Vector2(v.x - 240, 0)
+	belt.position = Vector2((v.x - belt.size.x) / 2.0, v.y - 64).floor()
+	# On a wide screen the notes sit beside the belt, and on a narrow one above it.
+	var beside := belt.position.x > Notes.WIDE + 60.0
+	chat.size = Vector2(Notes.WIDE, 210)
+	chat.position = Vector2(52 if beside else 16, v.y - (20 if beside else 78) - chat.size.y)
+	day_button.position = Vector2(10, v.y - 44)
+	side.position = Vector2(v.x - 52 - side.size.x, 12)
+	ribbons.position = Vector2(v.x - 44, 14)
+	compass.layout(v)
+	map_button.position = Vector2(compass.position.x + compass.size.x + 4, 6)
+	mini_root.position = Vector2(12, 112)
 	windows.layout(v)
-	sea_panel.position = Vector2(8, 34)
+	sea_panel.position = Vector2(12, 110)
 
-func show_game_ui(on: bool) -> void: for c: Control in [chat, side, mini_root, overlay]: c.visible = on
+func show_game_ui(on: bool) -> void:
+	for c: Control in [chat, ribbons, card, compass, map_button, belt, day_button, overlay]: c.visible = on
+	side.visible = on and tab != ""
+	mini_root.visible = on and Settings.read("little_map", false)
 
 func skill_icon(s: String) -> Texture2D: return load("res://assets/ui/heart.png") if s == "hitpoints" else DB.icon(DB.SKILL_ICON[s])
 
 func typing() -> bool: return get_viewport().gui_get_focus_owner() is LineEdit
 
 func mouse_over_ui(m: Vector2) -> bool:
-	for c: Control in [chat, side, sea_panel]: if c.visible and c.get_global_rect().has_point(m): return true
-	if mini_root.visible and Rect2(mini_root.position, Vector2(240, 180)).has_point(m): return true
-	return windows.covers(m) or title != null
+	for c: Control in [side, card, compass, map_button, belt, day_button, sea_panel, mini_root]: if c.visible and c.get_global_rect().has_point(m): return true
+	if ribbons.visible: for b: Control in ribbons.get_children(): if b.get_global_rect().has_point(m): return true
+	return windows.covers(m) or chat_over.covers(m) or title != null
 
 func menu_open() -> bool: return menu.visible
 func open_menu(at: Vector2, list: Array) -> void: if not list.is_empty(): menu.open(at, list)
@@ -112,26 +134,46 @@ func fade() -> void:
 
 ## Hides the interface while a scene plays. The chat box stays for conversations.
 func scene_mode(on: bool) -> void:
-	for c: Control in [side, mini_root]: c.visible = not on
+	for c: Control in [ribbons, card, compass, map_button, belt, day_button, chat]: c.visible = not on
+	side.visible = not on and tab != ""
+	mini_root.visible = not on and Settings.read("little_map", false)
 	if on: menu.visible = false
 
-## A short notice at the top of the screen.
-func toast(head: String, text: String) -> void:
+## A short notice at the top of the screen. If there are several, each waits for the one before it.
+var _notices: Array = []
+var _notice: Panel
+func toast(head: String, text: String) -> void: _announce(head, text, "", "dark", 3.2)
+
+func _announce(head: String, text: String, picture: String, cloth: String, secs: float) -> void:
 	if DisplayServer.get_name() == "headless": return
+	_notices.append([head, text, picture, cloth, secs])
+	if _notice == null: _next_notice()
+
+func _next_notice() -> void:
+	_notice = null
+	if _notices.is_empty(): return
+	var n: Array = _notices.pop_front()
 	var v := root.get_viewport_rect().size
-	var p := Ui.panel(root, Rect2((v.x - SIDE_W) / 2 - 150, -64, 300, 56), "dark")
-	Ui.label(p, head, Vector2(0, 5), Ui.ORANGE, 19, 300, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(p, text, Vector2(8, 28), Color("#e0d4b8"), 16, 284, HORIZONTAL_ALIGNMENT_CENTER)
+	var left := 74.0 if n[2] != "" else 26.0
+	var w := clampf(maxf(Ui.font_big.get_string_size(n[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, minf(Ui.font.get_string_size(n[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, 340.0)) + 4.0, 180.0, 400.0)
+	var tall := Ui.font.get_multiline_string_size(n[1], HORIZONTAL_ALIGNMENT_LEFT, w, 17).y if n[1] != "" else 0.0
+	var p := Ui.panel(root, Rect2(clampf((v.x - left - w - 26) / 2.0, 12, v.x), -120, left + w + 26, tall + 54.0), n[3])
+	root.move_child(p, windows.get_index())
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if n[2] != "": Ui.icon(p, skill_icon(n[2]) if n[2] in DB.SKILLS else DB.icon(n[2]), Vector2(22, (p.size.y - 44) / 2.0), 42)
+	Ui.label(p, n[0], Vector2(left, 11), Color.WHITE if n[3] == "ember" else Ui.ORANGE, 26)
+	if n[1] != "": Ui.label(p, n[1], Vector2(left, 39), Ui.CREAM, 17, w)
+	_notice = p
 	var tw := p.create_tween()
-	tw.tween_property(p, "position:y", 34.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(3.2)
-	tw.tween_property(p, "modulate:a", 0.0, 0.5)
-	tw.tween_callback(p.queue_free)
+	tw.tween_property(p, "position:y", 76.0, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(n[4])
+	tw.tween_property(p, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(func() -> void: p.queue_free(); _next_notice())
 
 func _process(_d: float) -> void:
 	if main == null or not main.playing: return
 	update_orbs()
-	coords.text = Game.world.region_name()
+	card.title(Game.player_name)
 	sea_panel.visible = Game.aboard
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -140,59 +182,43 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_ESCAPE:
 			if windows.any_open(): close_windows()
 			else: clear_selection()
-		KEY_F1: show_tab("combat")
-		KEY_F2: show_tab("stats")
-		KEY_F3: show_tab("quests")
-		KEY_F4, KEY_I: show_tab("inv")
-		KEY_F5: show_tab("worn")
-		KEY_F6: show_tab("prayer")
-		KEY_F7: show_tab("magic")
-		KEY_F8: show_tab("settings")
+		KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8: turn_to(TABS[ev.keycode - KEY_F1][0])
+		KEY_I: turn_to("inv")
+		KEY_J: turn_to("quests")
 		KEY_M: windows.toggle_map()
 		KEY_R: toggle_run()
 		KEY_X: Combat.arm()
 		KEY_SPACE:
 			if talk_state == "say": advance(0)
-			elif chat_over.visible and talk_state == "": close_over()
 			elif Game.aboard: Game.world.boat.trim()
-		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
+		KEY_N: little_map(not mini_root.visible)
+		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
 			var i: int = ev.keycode - KEY_1
-			if talk_state == "choose" and i < talk_options.size(): advance(i)
+			if talk_state == "choose": if i < talk_options.size(): advance(i)
+			elif talk_state == "": belt.use(i)
+
+func little_map(on: bool) -> void:
+	Settings.write("little_map", on)
+	mini_root.visible = on and main.playing
 
 func toggle_run() -> void:
 	Game.running = not Game.running and Game.energy >= 1.0
 	update_orbs()
 
-# ---------------------------------------------------------------- chat box
-func _build_chat() -> void:
-	chat = Ui.panel(root, Rect2(0, 0, 540, 168), "parchment")
-	chat_text = RichTextLabel.new()
-	chat_text.position = Vector2(12, 8)
-	chat_text.size = Vector2(518, 152)
-	chat_text.scroll_following = true
-	chat_text.bbcode_enabled = true
-	chat_text.add_theme_font_size_override("normal_font_size", 18)
-	chat_text.add_theme_font_override("normal_font", Ui.font)
-	chat_text.add_theme_color_override("default_color", Color.BLACK)
-	chat.add_child(chat_text)
-	chat_over = Ui.panel(chat, Rect2(0, 0, 540, 168), "parchment")
-	chat_over.visible = false
+# ---------------------------------------------------------------- notes
+func _build_notes() -> void:
+	chat = Notes.new()
+	chat.hud = self
+	root.add_child(chat)
+	day_button = Ui.patch(root, "", Rect2(0, 0, 36, 34), func() -> void: windows.open_day(), "night")
+	Ui.icon(day_button, DB.icon("paper"), Vector2(7, 5), 22)
+	day_button.tooltip_text = "Everything that has happened lately"
 
-func _on_message(t: String, col: Color) -> void:
-	chat_text.append_text(("\n" if chat_text.get_parsed_text() != "" else "") + "[color=#%s]%s[/color]" % [col.to_html(false), t.replace("[", "[lb]")])
-	if chat_text.get_paragraph_count() > 120: chat_text.remove_paragraph(0)
-
-func _open_over() -> void:
-	Ui.clear(chat_over)
-	var b := ReferenceRect.new()
-	b.set_script(load("res://scripts/ui/bevel.gd"))
-	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.set_anchors_preset(Control.PRESET_FULL_RECT)
-	chat_over.add_child(b)
-	chat_over.visible = true
+func _on_message(t: String, col: Color) -> void: chat.add(t, col)
 
 func close_over() -> void:
 	chat_over.visible = false
+	chat_over.wipe()
 	talk_state = ""
 	cur_talk = null
 
@@ -200,26 +226,8 @@ func _on_level(skill: String, level: int) -> void:
 	Sfx.jingle("level_99" if level >= 99 else "level_%s%s" % [skill, "_new" if not Windows.unlocks_at(skill, level).is_empty() else ""])
 	if Game.world and DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, Game.player.position, Color(DB.SKILL_COL[skill]).lightened(0.3)); Game.world.burst(Game.player.position + Vector3(0, 2.2, 0), Color(DB.SKILL_COL[skill]).lightened(0.3), 40)
 	if Game.player and not main.playing: return
-	if talk_state != "": return
-	_open_over()
-	Ui.icon(chat_over, skill_icon(skill), Vector2(30, 50), 64)
-	Ui.label(chat_over, "%s %d!" % [skill.capitalize(), level], Vector2(110, 34), Color("#000080"), 20, 410, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(chat_over, "All that practice is paying off.", Vector2(110, 76), Color.BLACK, 20, 410, HORIZONTAL_ALIGNMENT_CENTER)
 	var new := Windows.unlocks_at(skill, level)
-	if not new.is_empty(): Ui.label(chat_over, "Unlocked: " + ", ".join(new), Vector2(110, 100), Color("#5a2a10"), 17, 410, HORIZONTAL_ALIGNMENT_CENTER)
-	_continue()
-
-func _continue() -> void:
-	var b := Button.new()
-	b.flat = true
-	b.text = "Go on"
-	b.add_theme_color_override("font_color", Color("#0000c0"))
-	b.add_theme_color_override("font_hover_color", Color("#c00000"))
-	b.position = Vector2(170, 136)
-	b.size = Vector2(200, 26)
-	b.focus_mode = Control.FOCUS_NONE
-	b.pressed.connect(func() -> void: advance(0) if talk_state == "say" else close_over())
-	chat_over.add_child(b)
+	_announce("%s has grown to %d" % [DB.skill_name(skill), level], "Now you can: " + ", ".join(new) if not new.is_empty() else "", skill, "ember", 3.4 if new.is_empty() else 5.5)
 
 # ---------------------------------------------------------------- conversations
 func begin_talk(c: Talk) -> void:
@@ -230,47 +238,26 @@ func begin_talk(c: Talk) -> void:
 func show_talk(who: String, text: String, me := false, picture := "", face := "") -> void:
 	if cur_talk == null: return
 	talk_state = "say"
-	_open_over()
-	var left := 40.0
-	var wide := 460.0
 	var n: Npc = cur_talk.who
+	var over: Mover = null
 	var look: Dictionary = {}
-	if face != "": look = DB.LOOKS.get(DB.NPCS[face].get("look", ""), {})
-	elif not me and who != "" and n != null and n.def.has("look"): look = n.wearing if not n.wearing.is_empty() else DB.LOOKS[n.def.look]
-	if picture != "":
-		Ui.icon(chat_over, DB.icon(picture), Vector2(24, 44), 56)
-		left = 92.0; wide = 408.0
-	elif DisplayServer.get_name() == "headless": pass
-	elif me:
-		Chathead.make(chat_over, Vector2(420, 14), Vector2(112, 124), true, func(m: CharModel) -> void: m.wear(Game.equip, Game.look))
-		left = 24.0; wide = 392.0
-	elif not look.is_empty():
-		Chathead.make(chat_over, Vector2(8, 14), Vector2(112, 124), false, func(m: CharModel) -> void: m.apply_look(look))
-		left = 124.0; wide = 392.0
-	if who != "": Ui.label(chat_over, who, Vector2(left, 14), Color("#7f0000"), 22, wide, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(chat_over, text, Vector2(left, 48), Color.BLACK, 20, wide, HORIZONTAL_ALIGNMENT_CENTER)
-	_continue()
+	if me: over = Game.player; look = {}
+	elif face != "":
+		look = DB.LOOKS.get(DB.NPCS[face].get("look", ""), {})
+		for q in Game.world.npcs: if q.id == face and q.awake and q.is_visible_in_tree() and q.dist(Game.player.tile) < 12: over = q; break
+	elif who != "" and is_instance_valid(n):
+		over = n
+		if n.def.has("look"): look = n.wearing if not n.wearing.is_empty() else DB.LOOKS[n.def.look]
+	if over != null and DisplayServer.get_name() != "headless" and not get_viewport_rect_grown().has_point(main.cam.unproject_position(over.global_position + Vector3(0, 1.8, 0))): over = null
+	chat_over.say(who, text, over, look, me, picture, func() -> void: if talk_state == "say": advance(0))
 	if auto_talk.is_valid(): advance.call_deferred(0)
+
+func get_viewport_rect_grown() -> Rect2: return root.get_viewport_rect().grow(-10)
 
 func show_choices(head: String, options: Array) -> void:
 	talk_state = "choose"
 	talk_options = options
-	_open_over()
-	Ui.label(chat_over, head, Vector2(20, 10), Color("#7f0000"), 20, 500, HORIZONTAL_ALIGNMENT_CENTER)
-	# Six answers fit as well, a little closer together.
-	var gap := mini(28, 124 / maxi(1, options.size()))
-	for i in options.size():
-		var b := Button.new()
-		b.flat = true
-		b.text = options[i]
-		b.add_theme_color_override("font_color", Color.BLACK)
-		b.add_theme_color_override("font_hover_color", Color("#c00000"))
-		b.position = Vector2(30, (34 if options.size() < 6 else 30) + i * gap)
-		b.size = Vector2(480, mini(24, gap))
-		if gap < 22: for st: String in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(func() -> void: advance(i))
-		chat_over.add_child(b)
+	chat_over.ask(head, options, advance)
 	if auto_talk.is_valid():
 		var pick: int = auto_talk.call(options)
 		advance.call_deferred(pick)
@@ -305,24 +292,23 @@ func pick(head: String, options: Array, cb: Callable, from := 0) -> void:
 		if more and i == part.size(): pick(head, options, cb, from + part.size())
 		else: cb.call(from + i))
 
-# ---------------------------------------------------------------- side tabs
+# ---------------------------------------------------------------- the pages at the side
 func _build_side() -> void:
 	side = Ui.panel(root, Rect2(0, 0, SIDE_W + 8, SIDE_H + 44))
-	var icons := {"combat": DB.icon("steel_sword"), "stats": load("res://assets/ui/stats.png"), "quests": DB.icon("stolen_ledger"), "inv": load("res://assets/ui/bag.png"), "worn": DB.icon("steel_helm"), "prayer": load("res://assets/ui/pray.png"), "magic": DB.icon("staff_water"), "settings": load("res://assets/ui/gear.png")}
+	side_title = Ui.label(side, "", Vector2(0, 12), Ui.ORANGE, 27, SIDE_W + 8, HORIZONTAL_ALIGNMENT_CENTER)
+	ribbons = Control.new()
+	ribbons.size = Vector2(60, 8 * 46)
+	ribbons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(ribbons)
 	for i in TABS.size():
 		var id: String = TABS[i][0]
-		var b := Button.new()
-		b.position = Vector2(5 + i * 29.2, 6)
-		b.size = Vector2(29, 32)
-		b.focus_mode = Control.FOCUS_NONE
+		var b := Ui.patch(ribbons, "", Rect2(0, i * 45, 66, 40), func() -> void: turn_to(id), RIBBONS[id][0])
 		b.tooltip_text = "%s (F%d)" % [TABS[i][1], i + 1]
-		b.pressed.connect(func() -> void: Sfx.play("click", 0.4); show_tab(id))
-		side.add_child(b)
-		Ui.icon(b, icons[id], Vector2(3, 5), 23)
+		Ui.icon(b, DB.icon(RIBBONS[id][1]) if RIBBONS[id][1] != "" else load("res://assets/ui/gear.png"), Vector2(8, 5), 28)
 		tab_buttons[id] = b
 	panels = Panels.new()
 	panels.hud = self
-	panels.position = Vector2(4, 40)
+	panels.position = Vector2(4, 42)
 	panels.size = Vector2(SIDE_W, SIDE_H)
 	side.add_child(panels)
 	panels.setup()
@@ -331,34 +317,39 @@ func _build_side() -> void:
 func show_tab(id: String) -> void:
 	tab = id
 	panels.show_tab(id)
-	for t: String in tab_buttons:
-		tab_buttons[t].add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f") if t == id else Color("#4d4335")))
+	for t: Array in TABS: if t[0] == id: side_title.text = t[1]
+	if main != null and main.playing: side.visible = true
+	for t: String in tab_buttons: tab_buttons[t].position.x = -9.0 if t == id else 0.0
 
-# ---------------------------------------------------------------- minimap and orbs
-func _build_minimap() -> void:
-	mini_root = Control.new()
-	mini_root.size = Vector2(240, 200)
-	mini_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(mini_root)
+## A ribbon: opens its page, or shuts it if it is the one that is open.
+func turn_to(id: String) -> void:
+	if tab == id and side.visible:
+		tab = ""
+		side.visible = false
+		tab_buttons[id].position.x = 0.0
+	else: show_tab(id)
+
+# ---------------------------------------------------------------- along the top, and the belt
+var map_button: Button
+func _build_top() -> void:
+	card = NameCard.new()
+	root.add_child(card)
+	card.setup(self)
+	orbs = card.orbs
+	compass = Compass.new()
+	root.add_child(compass)
+	compass.setup(self)
+	map_button = Ui.patch(root, "", Rect2(0, 0, 40, 38), func() -> void: windows.toggle_map(), "heather")
+	map_button.tooltip_text = "Map (M)"
+	Ui.icon(map_button, DB.icon("bank_scroll"), Vector2(8, 5), 25)
+	mini_root = Ui.panel(root, Rect2(0, 0, 176, 176), "dark")
 	minimap = Minimap.new()
-	minimap.position = Vector2(78, 8)
+	minimap.position = Vector2(12, 11)
 	mini_root.add_child(minimap)
 	minimap.setup(main)
-	var defs := [["hp", "heart", "#a02018", 34], ["prayer", "pray", "#2a8a9a", 68], ["run", "boot", "#b09020", 102]]
-	for d: Array in defs:
-		var o := Orb.new()
-		o.position = Vector2(8 + (12 if d[0] == "run" else 0), d[3])
-		o.tex = load("res://assets/ui/%s.png" % d[1])
-		o.col = Color(d[2])
-		mini_root.add_child(o)
-		orbs[d[0]] = o
-	orbs.run.click = toggle_run
-	orbs.run.tooltip_text = "Run (R)"
-	orbs.prayer.click = func() -> void: show_tab("prayer")
-	orbs.prayer.tooltip_text = "Prayer points"
-	orbs.hp.tooltip_text = "Hitpoints"
-	Ui.button(mini_root, "World Map", Rect2(4, 140, 82, 24), func() -> void: windows.toggle_map(), 16)
-	coords = Ui.label(mini_root, "", Vector2(78, 164), Color.WHITE, 17, 156, HORIZONTAL_ALIGNMENT_CENTER)
+	belt = Belt.new()
+	root.add_child(belt)
+	belt.setup(self)
 
 func update_orbs() -> void:
 	if orbs.is_empty(): return
@@ -393,25 +384,30 @@ func show_title() -> void:
 	title = Control.new()
 	title.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(title)
-	var v := root.get_viewport_rect().size
 	Sfx.music("town")
-	var box := Ui.panel(title, Rect2(v.x / 2 - 230, 96, 460, 500))
-	box.set_anchors_preset(Control.PRESET_CENTER, true)
-	box.position = Vector2(v.x / 2 - 230, maxf(20, v.y / 2 - 265))
-	Ui.label(box, "HEARTHMOOR", Vector2(0, 16), Color("#ffcf4a"), 72, 460, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(box, "Twenty-four skills. Two continents. Watch the rocks.", Vector2(0, 92), Color("#e0d4b8"), 20, 460, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(box, "Name", Vector2(60, 134))
+	Hours.held = 0.60
+	var low := root.get_viewport_rect().size.y < 640.0
+	var top := 14.0 if low else 40.0
+	# The name of the place, as big as it will go, and one patch of felt with everything on it.
+	var big := Ui.label(title, "Hearthmoor", Vector2(44, top), Ui.ORANGE, 84 if low else 104)
+	big.add_theme_color_override("font_outline_color", Color("#1c1328"))
+	big.add_theme_constant_override("outline_size", 14)
+	var under := Ui.label(title, "A small town on a wide moor. Somebody has to keep the fire in.", Vector2(52, top + (82 if low else 104)), Ui.CREAM, 22)
+	under.add_theme_color_override("font_outline_color", Color("#1c1328"))
+	under.add_theme_constant_override("outline_size", 8)
+	var box := Ui.panel(title, Rect2(44, top + (118 if low else 148), 452, 392))
+	Ui.label(box, "Your name", Vector2(28, 26), Ui.CREAM)
 	var nm := LineEdit.new()
-	nm.position = Vector2(130, 130)
-	nm.size = Vector2(270, 30)
+	nm.position = Vector2(132, 21)
+	nm.size = Vector2(292, 32)
 	nm.max_length = 14
 	nm.placeholder_text = "Adventurer"
 	box.add_child(nm)
-	look_editor(box, 172.0, false)
+	look_editor(box, 66.0, false)
 	var go := func(load_it: bool) -> void:
 		if load_it:
 			if not Game.load_game():
-				Ui.label(box, "This save file could not be read.", Vector2(0, 474), Color("#ff6040"), 18, 460, HORIZONTAL_ALIGNMENT_CENTER)
+				Ui.label(box, "This save file could not be read.", Vector2(0, 364), Color("#ff8a60"), 17, 452, HORIZONTAL_ALIGNMENT_CENTER)
 				return
 		else:
 			var l: Dictionary = Game.look
@@ -423,28 +419,30 @@ func show_title() -> void:
 		nm.release_focus()
 		title.queue_free()
 		title = null
+		Hours.held = -1.0
 		show_game_ui(true)
-		chat_text.clear()
+		chat.clear()
 		main.begin()
 		Game.save_game()
 		Game.say("Welcome to Hearthmoor, %s." % Game.player_name)
 		if not load_it: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
 	if Game.has_save():
-		Ui.button(box, "Continue", Rect2(60, 386, 340, 40), func() -> void: go.call(true), 24)
+		Ui.patch(box, "Continue", Rect2(24, 274, 404, 52), func() -> void: go.call(true), "ember", 26)
 		var nb := [null, false]
-		nb[0] = Ui.button(box, "New game", Rect2(60, 436, 340, 36), func() -> void:
+		nb[0] = Ui.button(box, "New game", Rect2(28, 334, 396, 32), func() -> void:
 			if nb[1]: go.call(false)
 			else: nb[1] = true; nb[0].text = "Click again to replace your saved game", 20)
-	else: Ui.button(box, "Play", Rect2(60, 396, 340, 48), func() -> void: go.call(false), 26)
+	else: Ui.patch(box, "Play", Rect2(24, 288, 404, 60), func() -> void: go.call(false), "ember", 30)
 
 ## Hair, skin and clothes, with a preview. Used on the title screen and at the wardrobe.
 func look_editor(box: Panel, top: float, current: bool) -> void:
 	var preview := SubViewportContainer.new()
 	preview.position = Vector2(286, top)
-	preview.size = Vector2(130, 196)
+	preview.size = Vector2(136, 204)
 	box.add_child(preview)
 	var sv := SubViewport.new()
-	sv.size = Vector2i(130, 196)
+	sv.size = Vector2i(136, 204)
+	sv.msaa_3d = Viewport.MSAA_4X
 	sv.own_world_3d = true
 	sv.transparent_bg = true
 	preview.add_child(sv)
@@ -462,7 +460,7 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 	var en := WorldEnvironment.new()
 	en.environment = Environment.new()
 	en.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	en.environment.ambient_light_color = Color("#9aa4b4")
+	en.environment.ambient_light_color = Color("#a89ac4")
 	sv.add_child(en)
 	var look: Dictionary = {"skin": 1, "style": 0, "hair": 2, "shirt": 0, "legs": 1, "feet": 0}
 	if current:
@@ -479,8 +477,8 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots"}
 	var y := top + 4.0
 	for k: String in LOOK_OPTIONS:
-		Ui.label(box, names[k], Vector2(60, y + 3))
-		Ui.button(box, "<", Rect2(166, y, 34, 27), func() -> void: look[k] = posmod(look[k] - 1, LOOK_OPTIONS[k].size()); apply.call())
-		Ui.button(box, ">", Rect2(206, y, 34, 27), func() -> void: look[k] = (look[k] + 1) % LOOK_OPTIONS[k].size(); apply.call())
+		Ui.label(box, names[k], Vector2(28, y + 3), Ui.CREAM)
+		Ui.button(box, "<", Rect2(150, y, 40, 27), func() -> void: look[k] = posmod(look[k] - 1, LOOK_OPTIONS[k].size()); apply.call())
+		Ui.button(box, ">", Rect2(196, y, 40, 27), func() -> void: look[k] = (look[k] + 1) % LOOK_OPTIONS[k].size(); apply.call())
 		y += 32
 	apply.call()

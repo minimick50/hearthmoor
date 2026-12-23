@@ -24,7 +24,7 @@ func setup() -> void:
 	Game.offers_changed.connect(func() -> void: if win_name == "exchange": market.refresh())
 
 func layout(v: Vector2) -> void: if win: win.position = _spot(v, win.size)
-func _spot(v: Vector2, s: Vector2) -> Vector2: return Vector2(maxf(4, (v.x - Hud.SIDE_W - s.x) / 2), maxf(4, (v.y - 168 - s.y) / 2)).floor()
+func _spot(v: Vector2, s: Vector2) -> Vector2: return Vector2(maxf(6, (v.x - Hud.RIGHT - s.x) / 2), clampf((v.y - 40 - s.y) / 2, 6, maxf(6, v.y - s.y - 6))).floor()
 func any_open() -> bool: return win != null or hud.chat_over.visible
 func covers(m: Vector2) -> bool: return win != null and win.get_global_rect().has_point(m)
 
@@ -41,8 +41,8 @@ func open(id: String, title: String, s: Vector2, tex := "stone") -> Panel:
 	hud.set_mode("")
 	win_name = id
 	win = Ui.panel(self, Rect2(_spot(get_viewport_rect().size, s), s), tex)
-	Ui.label(win, title, Vector2(30, 8), Ui.ORANGE if tex != "parchment" else Color("#7f0000"), 26, s.x - 60, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.button(win, "X", Rect2(s.x - 36, 8, 28, 28), func() -> void: hud.close_windows())
+	Ui.label(win, title, Vector2(44, 13), Ui.ORANGE if tex != "parchment" else Color("#7f0000"), 26, s.x - 88, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.patch(win, "X", Rect2(s.x - 40, 6, 34, 32), func() -> void: hud.close_windows(), "ember", 17)
 	return win
 
 func entry(verb: String, target: String, fn: Callable) -> Dictionary: return {"verb": verb, "target": target, "col": "#ff9040", "fn": fn, "ui": true}
@@ -76,6 +76,15 @@ func open_bank() -> void:
 	Ui.button(win, "Bank worn", Rect2(399, 476, 87, 30), func() -> void: Game.deposit_worn(), 17)
 	Game.bank_tab = bank_tab
 	_fill_bank()
+
+## Everything that has been said and done lately, newest at the bottom.
+func open_day() -> void:
+	open("day", "The Day So Far", Vector2(470, 420), "parchment")
+	var v := Ui.scroll(win, Rect2(24, 50, 428, 346))
+	if hud.chat.lines.is_empty(): Ui.label(v, "Nothing yet. It is early.", Vector2.ZERO, Color.BLACK, 18, 410)
+	for l: Array in hud.chat.lines: Ui.label(v, l[0] if l[3] == 1 else "%s  (%d times)" % [l[0], l[3]], Vector2.ZERO, l[4], 18, 410)
+	await get_tree().process_frame
+	if win_name == "day" and is_instance_valid(v): (v.get_parent() as ScrollContainer).scroll_vertical = 1 << 20
 
 ## Buttons for how many, and a box to type any other number.
 func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable) -> void:
@@ -465,7 +474,7 @@ func open_beasts(id := "") -> void:
 		b.clip_text = true
 		b.custom_minimum_size.y = 24
 		b.add_theme_font_size_override("font_size", 17)
-		b.add_theme_color_override("font_color", [Color("#8a7a5c"), Color.BLACK, Color("#005f00"), Color("#a05a00")][r] if g.name != now.name else Color.WHITE)
+		b.add_theme_color_override("font_color", Ui.ink([Color("#8a7a5c"), Color.BLACK, Color("#005f00"), Color("#a05a00")][r] if g.name != now.name else Color.WHITE))
 		b.pressed.connect(func() -> void: _book_top = (v.get_parent() as ScrollContainer).scroll_vertical; open_beasts(g.main))
 		v.add_child(b)
 	var bar := v.get_parent() as ScrollContainer
@@ -563,7 +572,7 @@ func open_quest(q: String) -> void:
 		l.text = t
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 396
-		l.add_theme_color_override("font_color", col)
+		l.add_theme_color_override("font_color", Ui.ink(col))
 		l.add_theme_font_size_override("font_size", 18)
 		v.add_child(l)
 	for e: Array in Quest.journal(q): line.call(e[0], Color("#8a7a5c") if e[1] else Color.BLACK)
@@ -585,7 +594,7 @@ func open_tasks(id: String) -> void:
 		l.text = t
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 420
-		l.add_theme_color_override("font_color", col)
+		l.add_theme_color_override("font_color", Ui.ink(col))
 		l.add_theme_font_size_override("font_size", sz)
 		v.add_child(l)
 	for tier: String in Goals.TIERS:
@@ -638,44 +647,53 @@ func open_music() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = not got
 		b.custom_minimum_size.y = 32
-		b.add_theme_color_override("font_color", Color.GREEN if Sfx.track == id else Ui.YELLOW)
+		b.add_theme_color_override("font_color", Ui.ink(Color.GREEN if Sfx.track == id else Ui.YELLOW))
 		b.pressed.connect(func() -> void: Sfx.choose(id); open_music())
 		v.add_child(b)
 	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_settings() -> void:
-	open("settings", "Settings", Vector2(400, 480))
+	open("settings", "Settings", Vector2(560, 452))
 	# A list, because a function made here can only change what is inside something.
-	var at := [52.0]
-	var toggle := func(key: String, text: String, note: String) -> void:
+	var at := [0]
+	var toggle := func(key: String, text: String, note: String, then := Callable()) -> void:
+		var p := Vector2(20 + (at[0] % 2) * 266, 48 + (at[0] / 2) * 58)
 		var b := CheckBox.new()
 		b.text = text
 		b.button_pressed = bool(Settings.read(key))
-		b.position = Vector2(20, at[0])
+		b.position = p
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_color_override("font_color", Ui.YELLOW)
-		b.toggled.connect(func(on: bool) -> void: Settings.write(key, on); Settings.apply())
+		b.add_theme_color_override("font_color", Ui.ink(Ui.YELLOW))
+		b.toggled.connect(func(on: bool) -> void:
+			Settings.write(key, on)
+			Settings.apply()
+			if then.is_valid(): then.call(on))
 		win.add_child(b)
-		Ui.label(win, note, Vector2(48, at[0] + 26), Color("#e0d4b8"), 15, 330)
-		at[0] += 50
-	toggle.call("hide_roofs", "Always hide roofs", "Roofs are never drawn, so you can see into every house.")
+		Ui.label(win, note, p + Vector2(28, 25), Color("#e0d4b8"), 15, 232).add_theme_constant_override("line_spacing", -3)
+		at[0] += 1
+	toggle.call("ink", "Ink lines", "An outline round everything. Turn it off if the game is slow.", func(_on: bool) -> void: Settings.write("ink_asked", true))
+	toggle.call("far_view", "See further", "Draws more of the world. This one costs time too.")
+	toggle.call("day_turns", "Day and night", "If off, it is always the middle of the afternoon.")
+	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
+	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
-	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click an item in your bag.")
-	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "Left-click"), "If off, you must %s a monster above your level." % Fingers.hold())
-	toggle.call("far_view", "See further", "Draws more of the world. Turn it off if the game is slow.")
-	var y: float = at[0]
+	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
+	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that is above your level." % Fingers.hold())
+	var y := 290.0
 	# The other adventurers: how many there are, and how much they say.
-	for q: Array in [["Other adventurers:", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["Their chat:", "crowd_chat", ["All", "Quiet", "Off"]]]:
-		Ui.label(win, q[0], Vector2(24, y + 6))
-		Ui.button(win, Game.get(q[1]), Rect2(170, y + 2, 110, 30), func() -> void:
-			Game.set(q[1], q[2][(q[2].find(Game.get(q[1])) + 1) % q[2].size()])
-			if q[1] == "crowd_size": Crowd.start()
-			open_settings())
-		y += 36
-	Ui.label(win, "Interface size:", Vector2(24, y + 6))
+	for q: Array in [["Other adventurers", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["What they say", "crowd_chat", ["All", "Quiet", "Off"]]]:
+		Ui.label(win, q[0], Vector2(28, y + 5), Ui.CREAM)
+		for k: int in q[2].size():
+			var b := Ui.button(win, q[2][k], Rect2(200 + k * 82, y, 78, 30), func() -> void:
+				Game.set(q[1], q[2][k])
+				if q[1] == "crowd_size": Crowd.start()
+				open_settings(), 17)
+			if Game.get(q[1]) == q[2][k]: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+		y += 38
+	Ui.label(win, "Size of the writing", Vector2(28, y + 5), Ui.CREAM)
 	var k := 0
 	for n: int in [100, 125, 150]:
-		var b := Ui.button(win, "%d%%" % n, Rect2(140 + k * 72, y + 2, 66, 30), func() -> void: Settings.write("ui_size", n); Settings.apply(); open_settings())
+		var b := Ui.button(win, "%d%%" % n, Rect2(200 + k * 82, y, 78, 30), func() -> void: Settings.write("ui_size", n); Settings.apply(); open_settings(), 17)
 		if int(Settings.read("ui_size")) == n: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 		k += 1
 
@@ -694,20 +712,22 @@ func toggle_map() -> void:
 func open_map(which: String) -> void:
 	var sea := which == "sea"
 	hud.close_windows()
-	open("map", "Sea Chart" if sea else "World Map", Vector2(560, 384 if sea else 540), "dark")
-	win.position.y = 4
+	# As big as there is room for.
+	var v := get_viewport_rect().size
+	var s := Vector2(clampf(v.x - Hud.RIGHT - 24.0, 540.0, 980.0), clampf(v.y - 96.0, 460.0, 780.0))
+	open("map", "The Sea" if sea else "The Map", s, "dark")
 	var m := MapView.new()
 	m.sea = sea
-	m.position = Vector2(20, 44)
-	m.size = Vector2(520, 264 if sea else 480)
+	m.position = Vector2(20, 48)
+	m.size = Vector2(s.x - 40, s.y - (126 if sea else 70))
 	win.add_child(m)
-	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "World map" if sea else "Sea chart", Rect2(8, 8, 90, 28), func() -> void: open_map("land" if sea else "sea"), 16)
-	Ui.button(win, "+", Rect2(404, 8, 30, 28), func() -> void: m.zoom_by(1.3))
-	Ui.button(win, "-", Rect2(438, 8, 30, 28), func() -> void: m.zoom_by(1.0 / 1.3))
-	Ui.button(win, "Me", Rect2(472, 8, 40, 28), func() -> void: m.middle = Game.player.flat)
+	if Game.player.tile.y < MapData.SURFACE_H: Ui.button(win, "World map" if sea else "Sea chart", Rect2(18, 13, 90, 28), func() -> void: open_map("land" if sea else "sea"), 16)
+	Ui.button(win, "+", Rect2(s.x - 164, 13, 30, 28), func() -> void: m.zoom_by(1.3))
+	Ui.button(win, "-", Rect2(s.x - 130, 13, 30, 28), func() -> void: m.zoom_by(1.0 / 1.3))
+	Ui.button(win, "Me", Rect2(s.x - 96, 13, 44, 28), func() -> void: m.middle = Game.player.flat)
 	if sea:
-		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, 318), Color("#e0d4b8"), 16, 528, HORIZONTAL_ALIGNMENT_CENTER)
-		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, 346), Ui.YELLOW, 18, 528, HORIZONTAL_ALIGNMENT_CENTER)
+		Ui.label(win, "Yellow: uncharted   Green: charted   Orange: port   Cross: wreck   Check: race", Vector2(16, s.y - 74), Color("#e0d4b8"), 16, s.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
+		Ui.label(win, "Charted %d of %d. %s" % [Game.boat.chart.size(), Sea.CHARTS.size(), "Click the sea to sail there." if Game.aboard else "Numbers show the Sailing level needed."], Vector2(16, s.y - 48), Ui.YELLOW, 18, s.x - 32, HORIZONTAL_ALIGNMENT_CENTER)
 
 # ---------------------------------------------------------------- building
 ## "3 / 5 Oak plank" for each material, green when you have enough.

@@ -337,4 +337,4 @@ static func _show() -> void:
 	if not _panel.visible: return
 	var k := notices()
 	_text.text = "Arrears: %d%s\nNotices: %d of 5\nHaul: %s" % [int(arrears()), " / %d" % NOTICES[k] if k < 5 else "", k, Ui.commas(int(Game.flags.rent.v))]
-	_text.add_theme_color_override("font_color", [Color("#3a2a1a"), Color("#5a3a12"), Color("#8a4a10"), Color("#a83a10"), Color("#b02010"), Color("#c00000")][k])
+	_text.add_theme_color_override("font_color", Ui.ink([Color("#3a2a1a"), Color("#5a3a12"), Color("#8a4a10"), Color("#a83a10"), Color("#b02010"), Color("#c00000")][k]))
