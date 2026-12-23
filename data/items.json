@@ -1924,7 +1924,7 @@
   "name": "Raw mudlings",
   "examine": "It is still looking at you.",
   "value": 5,
-  "model": "shrimp",
+  "model": "mudling",
   "col": "#e38d74",
   "col2": "#6b4a2b"
  },
@@ -1932,7 +1932,7 @@
   "name": "Mudlings",
   "examine": "Done just right, for once.",
   "value": 7,
-  "model": "shrimp",
+  "model": "mudling",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 3
@@ -1941,7 +1941,7 @@
   "name": "Raw slivers",
   "examine": "It is still looking at you.",
   "value": 12,
-  "model": "fish",
+  "model": "sliver",
   "col": "#8ea6bf",
   "col2": "#6b4a2b"
  },
@@ -1949,7 +1949,7 @@
   "name": "Slivers",
   "examine": "Done just right, for once.",
   "value": 16,
-  "model": "fish",
+  "model": "sliver",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 2
@@ -1958,7 +1958,7 @@
   "name": "Raw buttonfish",
   "examine": "It is still looking at you.",
   "value": 10,
-  "model": "fish",
+  "model": "buttonfish",
   "col": "#93a9b5",
   "col2": "#6b4a2b"
  },
@@ -1966,7 +1966,7 @@
   "name": "Buttonfish",
   "examine": "Done just right, for once.",
   "value": 14,
-  "model": "fish",
+  "model": "buttonfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 4
@@ -1975,7 +1975,7 @@
   "name": "Raw herring",
   "examine": "It is still looking at you.",
   "value": 15,
-  "model": "fish",
+  "model": "herring",
   "col": "#6d8fb0",
   "col2": "#6b4a2b"
  },
@@ -1983,7 +1983,7 @@
   "name": "Herring",
   "examine": "Done just right, for once.",
   "value": 20,
-  "model": "fish",
+  "model": "herring",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 5
@@ -1992,7 +1992,7 @@
   "name": "Raw trout",
   "examine": "It is still looking at you.",
   "value": 25,
-  "model": "fish",
+  "model": "trout",
   "col": "#9a9563",
   "col2": "#6b4a2b"
  },
@@ -2000,7 +2000,7 @@
   "name": "Trout",
   "examine": "Done just right, for once.",
   "value": 33,
-  "model": "fish",
+  "model": "trout",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 7
@@ -2009,7 +2009,7 @@
   "name": "Raw copperside",
   "examine": "It is still looking at you.",
   "value": 50,
-  "model": "fish",
+  "model": "copperside",
   "col": "#d9836a",
   "col2": "#6b4a2b"
  },
@@ -2017,7 +2017,7 @@
   "name": "Copperside",
   "examine": "Done just right, for once.",
   "value": 66,
-  "model": "fish",
+  "model": "copperside",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 9
@@ -2026,7 +2026,7 @@
   "name": "Raw barrelfish",
   "examine": "It is still looking at you.",
   "value": 100,
-  "model": "fish",
+  "model": "barrelfish",
   "col": "#50698f",
   "col2": "#6b4a2b"
  },
@@ -2034,7 +2034,7 @@
   "name": "Barrelfish",
   "examine": "Done just right, for once.",
   "value": 131,
-  "model": "fish",
+  "model": "barrelfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 10
@@ -2043,7 +2043,7 @@
   "name": "Raw bellclaw",
   "examine": "It is still looking at you.",
   "value": 150,
-  "model": "lobster",
+  "model": "bellclaw",
   "col": "#b5423a",
   "col2": "#6b4a2b"
  },
@@ -2051,7 +2051,7 @@
   "name": "Bellclaw",
   "examine": "Done just right, for once.",
   "value": 196,
-  "model": "lobster",
+  "model": "bellclaw",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 12
@@ -2077,7 +2077,7 @@
   "name": "Raw grinner",
   "examine": "It is still looking at you.",
   "value": 700,
-  "model": "fish",
+  "model": "grinner",
   "col": "#7c8794",
   "col2": "#6b4a2b"
  },
@@ -2085,7 +2085,7 @@
   "name": "Grinner",
   "examine": "Done just right, for once.",
   "value": 911,
-  "model": "fish",
+  "model": "grinner",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 20
@@ -2719,7 +2719,7 @@
   "name": "Worms",
   "examine": "For use with a worm rod.",
   "value": 3,
-  "model": "seeds",
+  "model": "worms",
   "col": "#a86a5a",
   "col2": "#6b4a2b",
   "stack": true
@@ -2904,7 +2904,7 @@
   "name": "Promise knot",
   "examine": "A blessed silver symbol.",
   "value": 300,
-  "model": "amulet",
+  "model": "knot",
   "col": "#dfe3ea",
   "col2": "#ffffff",
   "equip": {

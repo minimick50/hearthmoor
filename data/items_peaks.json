@@ -411,7 +411,7 @@
   "name": "Raw snowfin",
   "examine": "It has never been warm, and has no idea what is coming.",
   "value": 240,
-  "model": "fish",
+  "model": "snowfin",
   "col": "#a9cbdc",
   "col2": "#6b4a2b"
  },
@@ -419,7 +419,7 @@
   "name": "Cooked snowfin",
   "examine": "Pink, and surprised.",
   "value": 330,
-  "model": "fish",
+  "model": "snowfin",
   "col": "#d88a5a",
   "col2": "#6b4a2b",
   "heal": 17

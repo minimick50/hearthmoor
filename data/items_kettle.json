@@ -278,7 +278,7 @@
   "name": "Poached perch",
   "examine": "It was cooked when you caught it.",
   "value": 120,
-  "model": "fish",
+  "model": "trout",
   "col": "#d8b890",
   "col2": "#6b4a2b",
   "heal": 12

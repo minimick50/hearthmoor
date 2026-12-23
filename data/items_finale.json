@@ -287,7 +287,7 @@
   "name": "Raw gilt carp",
   "examine": "It has a ticket on its fin.",
   "value": 360,
-  "model": "fish",
+  "model": "carp",
   "col": "#d0a030",
   "col2": "#6b4a2b"
  },
@@ -295,7 +295,7 @@
   "name": "Cooked gilt carp",
   "examine": "It was somebody's pride and joy. Now it is lunch.",
   "value": 460,
-  "model": "fish",
+  "model": "carp",
   "col": "#a8662a",
   "col2": "#6b4a2b",
   "heal": 22

@@ -43,7 +43,7 @@
   "name": "Raw sand carp",
   "examine": "It has never seen water, and does not believe you.",
   "value": 130,
-  "model": "fish",
+  "model": "carp",
   "col": "#d8b070",
   "col2": "#6b4a2b"
  },
@@ -51,7 +51,7 @@
   "name": "Baked sand carp",
   "examine": "Crunchy. Some of that is the fish.",
   "value": 170,
-  "model": "fish",
+  "model": "carp",
   "col": "#a8642c",
   "col2": "#6b4a2b",
   "heal": 14
@@ -60,7 +60,7 @@
   "name": "Raw noonfish",
   "examine": "It only bites when the sun is straight up.",
   "value": 300,
-  "model": "fish",
+  "model": "rayfish",
   "col": "#e8c84a",
   "col2": "#6b4a2b"
  },
@@ -68,7 +68,7 @@
   "name": "Grilled noonfish",
   "examine": "It tastes like lunch, at any time of day.",
   "value": 390,
-  "model": "fish",
+  "model": "rayfish",
   "col": "#b8782c",
   "col2": "#6b4a2b",
   "heal": 17

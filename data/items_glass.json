@@ -167,7 +167,7 @@
   "name": "Raw mirror carp",
   "examine": "It looks at you, looking at it.",
   "value": 300,
-  "model": "fish",
+  "model": "carp",
   "col": "#b8dce4",
   "col2": "#6b4a2b"
  },
@@ -175,7 +175,7 @@
   "name": "Mirror carp",
   "examine": "Cooked on both sides. It was hard to tell which was which.",
   "value": 380,
-  "model": "fish",
+  "model": "carp",
   "col": "#94562a",
   "col2": "#6b4a2b",
   "heal": 21

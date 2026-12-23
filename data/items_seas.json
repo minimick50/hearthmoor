@@ -84,7 +84,7 @@
   "name": "Cooked sturgeon",
   "examine": "One fish. Two evenings.",
   "value": 520,
-  "model": "fish",
+  "model": "sturgeon",
   "col": "#94562a",
   "heal": 18,
   "col2": "#6b4a2b"
@@ -93,7 +93,7 @@
   "name": "Raw sturgeon",
   "examine": "It has a face like a disappointed uncle.",
   "value": 400,
-  "model": "fish",
+  "model": "sturgeon",
   "col": "#5a6070",
   "col2": "#6b4a2b"
  },
@@ -101,7 +101,7 @@
   "name": "Cooked moonfish",
   "examine": "It has stopped glowing. It has started smelling wonderful.",
   "value": 1300,
-  "model": "fish",
+  "model": "crescent",
   "col": "#94562a",
   "heal": 24,
   "col2": "#6b4a2b"
@@ -110,7 +110,7 @@
   "name": "Raw moonfish",
   "examine": "It glows. It does not mind you looking.",
   "value": 1000,
-  "model": "fish",
+  "model": "crescent",
   "col": "#e8d8f0",
   "col2": "#6b4a2b"
  },
@@ -166,7 +166,7 @@
   "name": "Smoked copperside",
   "examine": "Keeps for ever. You will not let it.",
   "value": 90,
-  "model": "fish",
+  "model": "copperside",
   "col": "#7a4a2a",
   "heal": 11,
   "col2": "#6b4a2b"
@@ -175,7 +175,7 @@
   "name": "Smoked barrelfish",
   "examine": "Keeps for ever. You will not let it.",
   "value": 170,
-  "model": "fish",
+  "model": "barrelfish",
   "col": "#7a4a2a",
   "heal": 12,
   "col2": "#6b4a2b"
@@ -184,7 +184,7 @@
   "name": "Smoked sturgeon",
   "examine": "Keeps for ever. You will not let it.",
   "value": 660,
-  "model": "fish",
+  "model": "sturgeon",
   "col": "#7a4a2a",
   "heal": 21,
   "col2": "#6b4a2b"
@@ -502,7 +502,7 @@
   "name": "Smoked grinner",
   "examine": "Keeps for ever. You will not let it.",
   "value": 1000,
-  "model": "fish",
+  "model": "grinner",
   "col": "#6a3f26",
   "col2": "#6b4a2b",
   "heal": 23

@@ -19,7 +19,7 @@
   "name": "Raw whiskerfish",
   "examine": "It has a better moustache than most captains.",
   "value": 230,
-  "model": "fish",
+  "model": "whiskerfish",
   "col": "#6a6a58",
   "col2": "#6b4a2b"
  },
@@ -27,7 +27,7 @@
   "name": "Cooked whiskerfish",
   "examine": "The whiskers are the best bit. Nobody knows why.",
   "value": 300,
-  "model": "fish",
+  "model": "whiskerfish",
   "col": "#a0622e",
   "col2": "#6b4a2b",
   "heal": 17

@@ -35,7 +35,7 @@
   "name": "Raw eel",
   "examine": "It has tied itself in a knot to spite you.",
   "value": 115,
-  "model": "fish",
+  "model": "eel",
   "col": "#3a4a44",
   "col2": "#6b4a2b"
  },
@@ -43,7 +43,7 @@
   "name": "Cooked eel",
   "examine": "It has stopped wriggling. Mostly.",
   "value": 150,
-  "model": "fish",
+  "model": "eel",
   "col": "#94562a",
   "heal": 13,
   "col2": "#6b4a2b"
@@ -52,7 +52,7 @@
   "name": "Raw pike",
   "examine": "All teeth and no regrets.",
   "value": 205,
-  "model": "fish",
+  "model": "pike",
   "col": "#6a7a4a",
   "col2": "#6b4a2b"
  },
@@ -60,7 +60,7 @@
   "name": "Cooked pike",
   "examine": "It looks sorry now.",
   "value": 270,
-  "model": "fish",
+  "model": "pike",
   "col": "#94562a",
   "heal": 16,
   "col2": "#6b4a2b"

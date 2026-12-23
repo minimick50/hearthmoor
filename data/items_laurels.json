@@ -168,7 +168,7 @@
   "name": "Raw dozer",
   "examine": "It is still asleep.",
   "value": 380,
-  "model": "fish",
+  "model": "dozer",
   "col": "#7a8a9a",
   "col2": "#6b4a2b"
  },
@@ -176,7 +176,7 @@
   "name": "Dozer",
   "examine": "It went from one long sleep to another.",
   "value": 480,
-  "model": "fish",
+  "model": "dozer",
   "col": "#94562a",
   "col2": "#6b4a2b",
   "heal": 23
@@ -185,7 +185,7 @@
   "name": "Raw regal copperside",
   "examine": "It has a small crown. That is just how they grow.",
   "value": 800,
-  "model": "fish",
+  "model": "copperside",
   "col": "#e8a040",
   "col2": "#6b4a2b"
  },
@@ -193,7 +193,7 @@
   "name": "Regal copperside",
   "examine": "You ought to stand up to eat it.",
   "value": 980,
-  "model": "fish",
+  "model": "copperside",
   "col": "#b8642a",
   "col2": "#6b4a2b",
   "heal": 27

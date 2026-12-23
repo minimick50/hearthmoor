@@ -3,7 +3,7 @@
   "name": "Raw bluefin",
   "examine": "It pulled harder than you did.",
   "value": 420,
-  "model": "fish",
+  "model": "bluefin",
   "col": "#3f6fa8",
   "col2": "#6b4a2b"
  },
@@ -11,7 +11,7 @@
   "name": "Bluefin steak",
   "examine": "Worth the blisters.",
   "value": 560,
-  "model": "fish",
+  "model": "bluefin",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
   "heal": 16
@@ -20,7 +20,7 @@
   "name": "Raw sunfish",
   "examine": "All head and no plan.",
   "value": 980,
-  "model": "fish",
+  "model": "rayfish",
   "col": "#d8b86a",
   "col2": "#6b4a2b"
  },
@@ -28,7 +28,7 @@
   "name": "Sunfish",
   "examine": "It feeds a family, or you.",
   "value": 1250,
-  "model": "fish",
+  "model": "rayfish",
   "col": "#d89a4c",
   "col2": "#6b4a2b",
   "heal": 22
