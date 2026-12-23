@@ -51,9 +51,8 @@ func _ready() -> void:
 
 func _fit() -> void: Settings.fit()
 
-## The ink lines are one sheet in front of the lens. It is taken away by the setting, or by itself when the computer cannot keep up.
+## One sheet in front of the lens draws the ink lines, dyes the picture and smooths its edges.
 var ink: MeshInstance3D
-var _slow := 0.0
 func _ink() -> void:
 	if DisplayServer.get_name() == "headless": return
 	ink = MeshInstance3D.new()
@@ -70,26 +69,18 @@ func _ink() -> void:
 	cam.add_child(ink)
 	ink.visible = Settings.read("ink", true)
 
-var _heavy := 0.0
+## The game never makes itself plainer without asking. Eight seconds in all under 28 pictures a second, and it asks once, when nothing is going on.
+var _slow := 0.0
 func _watch_speed(delta: float) -> void:
-	# Four seconds in a row that are not smooth: paint fewer dots, if there are plenty.
-	if not OS.has_feature("editor"):
-		_heavy = _heavy + minf(delta, 0.5) if delta > 1.0 / 44.0 and delta < 2.0 else maxf(0.0, _heavy - delta * 2.0)
-		if _heavy > 4.0:
-			_heavy = 0.0
-			if Settings.soften(): _slow = 0.0; return
-	if ink == null or Settings.read("ink_asked", false) or OS.has_feature("editor") or not ink.visible and not Settings.read("grass"): return
-	# Ten seconds in a row under 24 pictures a second, not counting the odd hiccup.
-	_slow = _slow + delta if delta > 1.0 / 24.0 and delta < 0.5 else maxf(0.0, _slow - delta * 2.0)
-	if _slow > 10.0:
-		_slow = 0.0
-		if not ink.visible:
-			Settings.write("grass", false)
-			Game.say("The grass was slowing things down as well, so it has been mown. That is in the settings too.")
-			return
-		ink.visible = false
-		Settings.write("ink", false)
-		Game.say("The ink lines were slowing things down, so they have been put away. They are in the settings if you want them back.")
+	if OS.has_feature("editor") or Settings.read("quick_asked", false): return
+	_slow = _slow + minf(delta, 0.5) if delta > 1.0 / 28.0 and delta < 2.0 else maxf(0.0, _slow - delta)
+	if _slow > 8.0 and not world.player.fighting and world.player.path.is_empty() and hud.talk_state == "" and not hud.windows.any_open() and not Scene.playing and not hud.typing(): ask_speed()
+
+func ask_speed() -> void:
+	Settings.write("quick_asked", true)
+	hud.choose("This is running slowly here. A plainer picture, without the ink lines and the grass, would be quicker.", ["Make it quicker", "Leave it as it is"], func(i: int) -> void:
+		if i == 0: Settings.quick(true)
+		Game.say("You can change that whenever you like, under Picture in the settings."))
 
 func begin() -> void:
 	playing = true

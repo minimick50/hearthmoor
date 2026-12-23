@@ -8,6 +8,8 @@ HERE=$(cd "$(dirname "$0")" && pwd); SRC=$1; WHAT=$2; J=${J:-$(nproc)}
 KEEP="modules_enabled_by_default=no module_gdscript_enabled=yes module_freetype_enabled=yes module_text_server_fb_enabled=yes module_svg_enabled=yes module_webp_enabled=yes module_ogg_enabled=yes module_vorbis_enabled=yes module_noise_enabled=yes module_websocket_enabled=yes module_mbedtls_enabled=yes"
 OFF="deprecated=no minizip=no vulkan=no d3d12=no accesskit=no sdl=no graphite=no disable_physics_2d=yes disable_physics_3d=yes disable_navigation_2d=yes disable_navigation_3d=yes disable_xr=yes disable_overrides=yes builtin_certs=no"
 cd "$SRC"
+# Panels and people take fewer calls to draw, which matters in a browser, where every call has to be passed on. Applied once.
+patch -p1 -N -r - < "$HERE/fewer_calls.patch" || true
 case $WHAT in
 	linux) scons platform=linuxbsd target=template_release arch=x86_64 production=yes lto=${LTO:-full} wayland=no $KEEP $OFF -j$J ;;
 	# ANGLE stays: it draws the game through Direct3D on computers whose OpenGL driver is too old.

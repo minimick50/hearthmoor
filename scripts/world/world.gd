@@ -319,9 +319,9 @@ func _show_chunk(key: int) -> void:
 		mi.mesh = land
 		mi.position = at
 		node.add_child(mi)])
-	_todo.append([node, func() -> void: _decor(node, key, at)])
 	_todo.append([node, func() -> void:
-		for o: WorldObject in _by_chunk.get(key, []): if o.get_parent() == null: node.add_child(o); o.wake()])
+		for o: WorldObject in _by_chunk.get(key, []): if o.get_parent() == null: node.add_child(o); o.wake()
+		_decor(node, key, at)])
 	_todo.append([node, func() -> void: _still_shadows(node, key)])
 	for i: int in _buildings.get(key, []): _todo.append([node, func() -> void: _show_building(node, map.roofs[i])])
 
@@ -337,31 +337,60 @@ func _drop_chunk(key: int) -> void:
 
 const SMALL := ["grass_tuft", "flowers", "bush", "fern", "pebbles", "mushrooms", "leaf_litter", "twig", "shells", "bone_bits", "cave_mushrooms", "driftwood"]
 
-## All the scenery of a chunk, joined into one or two meshes so it costs almost nothing to draw.
+## All the scenery of a chunk, and every object in it that stands still, joined into a few meshes so that it costs almost nothing to draw.
+## An object that changes later on is taken out again: see WorldObject.loosen.
 func _decor(node: Node3D, key: int, origin: Vector3) -> void:
+	var heaps: Dictionary = {}
 	var lists: Dictionary = map.chunks.get(key, {})
-	if lists.is_empty(): return
-	var tools: Dictionary = {}
 	for model: String in lists:
 		var mesh := Models.prop(model)
 		var rows: PackedFloat32Array = lists[model]
-		for s in mesh.get_surface_count():
-			var mat := mesh.surface_get_material(s)
+		var at: Array[Transform3D] = []
+		for i in range(0, rows.size(), 5): at.append(Transform3D(Basis(Vector3.UP, rows[i + 3]).scaled(Vector3.ONE * rows[i + 4]), Vector3(rows[i], rows[i + 1], rows[i + 2]) - origin))
+		for part: Array in Models.loose(mesh):
+			var mat: Material = part[0]
 			if mat != null and mat.resource_name == "glow": mat = Models.tinted(Color("#a8d8e8"), true)
-			var group := [model in SMALL, mat]
-			if not tools.has(group):
-				tools[group] = SurfaceTool.new()
-				tools[group].begin(Mesh.PRIMITIVE_TRIANGLES)
-			var st: SurfaceTool = tools[group]
-			for i in range(0, rows.size(), 5):
-				st.append_from(mesh, s, Transform3D(Basis(Vector3.UP, rows[i + 3]).scaled(Vector3.ONE * rows[i + 4]), Vector3(rows[i], rows[i + 1], rows[i + 2]) - origin))
-	for group: Array in tools:
+			var h := _heap(heaps, model in SMALL, mat)
+			for t in at: _pile(h, part, t)
+	var joining: Array = []
+	for o: WorldObject in _by_chunk.get(key, []):
+		if o.get_parent() != node or not o.still(): continue
+		var places: Array = []
+		var parts := Models.loose(o.mi.mesh)
+		var t := Transform3D(Basis.IDENTITY, -origin) * o.transform * o.mi.transform
+		for s in parts.size():
+			var h := _heap(heaps, false, o.mi.get_active_material(s))
+			places.append([h, h.v.size(), parts[s][1].size()])
+			_pile(h, parts[s], t)
+		joining.append([o, places])
+	for small: bool in [true, false]:
+		var mesh := ArrayMesh.new()
+		for k: Array in heaps:
+			var h: Dictionary = heaps[k]
+			if k[0] != small or h.v.is_empty(): continue
+			var a := []; a.resize(Mesh.ARRAY_MAX)
+			a[Mesh.ARRAY_VERTEX] = h.v; a[Mesh.ARRAY_NORMAL] = h.n; a[Mesh.ARRAY_COLOR] = h.c; a[Mesh.ARRAY_TEX_UV] = h.u
+			h.at = [mesh, mesh.get_surface_count()]
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+			mesh.surface_set_material(h.at[1], k[1])
+		if mesh.get_surface_count() == 0: continue
 		var mi := MeshInstance3D.new()
-		mi.mesh = tools[group].commit()
-		mi.material_override = group[1]
+		mi.mesh = mesh
 		mi.position = origin
-		mi.visibility_range_end = 46.0 if group[0] else 0.0
+		mi.visibility_range_end = 46.0 if small else 0.0
 		node.add_child(mi)
+	for q: Array in joining: q[0].join(q[1].map(func(p: Array) -> Array: return [p[0].at[0], p[0].at[1], p[1], p[2]]))
+
+func _heap(heaps: Dictionary, small: bool, mat: Material) -> Dictionary:
+	var k := [small, mat]
+	if not heaps.has(k): heaps[k] = {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(), "u": PackedVector2Array(), "at": []}
+	return heaps[k]
+
+func _pile(h: Dictionary, part: Array, t: Transform3D) -> void:
+	h.v.append_array(t * (part[1] as PackedVector3Array))
+	h.n.append_array(Transform3D(t.basis.orthonormalized(), Vector3.ZERO) * (part[2] as PackedVector3Array))
+	h.c.append_array(part[3])
+	h.u.append_array(part[4])
 
 # ---------------------------------------------------------------- buildings
 ## Adds a building's walls, its upper floors and its roof.
@@ -637,6 +666,7 @@ func remove_object(o: WorldObject) -> void:
 	object_tiles.erase(o.tile)
 	_by_chunk[o.chunk].erase(o)
 	_ticking.erase(o)
+	o.loosen()
 	o.queue_free()
 
 func spawn_fire(t: Vector2i, ticks: int) -> void:

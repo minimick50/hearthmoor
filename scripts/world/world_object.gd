@@ -104,11 +104,47 @@ func wake() -> void:
 func sleep() -> void:
 	if not _awake: return
 	_awake = false
+	_joined.clear()
 	Ui.clear(self)
 	mi = null
 
+# ---------------------------------------------------------------- one mesh for everything that stands still
+const NEVER := ["patch", "trap", "fire", "house_spot", "chart_spot", "mooring", "sun_mirror"]
+## Where this object is in the mesh of its chunk: [mesh, surface, first corner, how many].
+var _joined: Array = []
+
+## Whether it can be drawn together with everything else in its chunk.
+func still() -> bool:
+	if not _awake or mi == null or mi.mesh == null or not visible or depleted or def.flicker or not _joined.is_empty(): return false
+	if id in NEVER or id.begins_with("fish_") or trap != "" or row(id).has("if") or mi.get_child_count() > 0: return false
+	for i in mi.mesh.get_surface_count():
+		var m := mi.get_active_material(i)
+		if not (m == Models.base_material() or m == Models.shaded("leaves") or m is StandardMaterial3D): return false
+	return true
+
+func join(places: Array) -> void:
+	_joined = places
+	mi.visible = false
+	set_notify_local_transform(true)
+
+## Back to being drawn by itself, because something about it is going to change. Its corners in the joined mesh are all put in one spot, where they cannot be seen.
+func loosen() -> void:
+	if _joined.is_empty(): return
+	for p: Array in _joined:
+		var none := PackedByteArray()
+		none.resize(p[3] * 12)
+		p[0].surface_update_vertex_region(p[1], p[2] * 12, none)
+	_joined = []
+	set_notify_local_transform(false)
+	if mi: mi.visible = true
+
+func _notification(what: int) -> void:
+	if _joined.is_empty(): return
+	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED or (what == NOTIFICATION_VISIBILITY_CHANGED and not visible): loosen()
+
 func set_model(m: String) -> void:
 	if m == model_id: return
+	loosen()
 	model_id = m
 	if mi: _show()
 

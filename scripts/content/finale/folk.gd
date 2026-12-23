@@ -105,6 +105,7 @@ static func _statue() -> void:
 	for o in Game.world.objects:
 		if o.id != "statue_plinth" or not o._awake: continue
 		# It hangs from the plinth itself: anything else under an object is taken for ripples.
+		o.loosen()
 		var base: Node3D = o.mi
 		var old := base.get_node_or_null("figure")
 		if old != null and _carved == who: return

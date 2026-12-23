@@ -92,6 +92,26 @@ static func mesh(path: String) -> Mesh:
 		n.free()
 	return _meshes[path]
 
+## Every surface of a mesh as [material, corners, normals, colours, places on the texture], one corner after another without an index,
+## which is what it takes to join many of them quickly.
+static var _loose: Dictionary = {}
+static func loose(m: Mesh) -> Array:
+	if _loose.has(m): return _loose[m]
+	var out: Array = []
+	for i in m.get_surface_count():
+		var a := m.surface_get_arrays(i)
+		var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(a[Mesh.ARRAY_VERTEX].size()))
+		var v := PackedVector3Array(); var n := PackedVector3Array(); var c := PackedColorArray(); var u := PackedVector2Array()
+		v.resize(ix.size()); n.resize(ix.size()); c.resize(ix.size()); u.resize(ix.size())
+		var av: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var an: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		for k in ix.size(): v[k] = av[ix[k]]; n[k] = an[ix[k]]
+		if a[Mesh.ARRAY_COLOR] != null: var ac: PackedColorArray = a[Mesh.ARRAY_COLOR]; for k in ix.size(): c[k] = ac[ix[k]]
+		else: c.fill(Color.WHITE)
+		if a[Mesh.ARRAY_TEX_UV] != null: var au: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]; for k in ix.size(): u[k] = au[ix[k]]
+		out.append([m.surface_get_material(i), v, n, c, u])
+	_loose[m] = out
+	return out
+
 ## For people, whose parts are joined while the game runs. Every other model is done when it is imported, by tools/import_model.gd.
 ## glTF stores linear vertex colours, but the Compatibility renderer wants them as sRGB. The texture's layer number, which
 ## Blender wrote in the second UV map, moves into the alpha of the colour.

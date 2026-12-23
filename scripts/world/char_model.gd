@@ -45,6 +45,10 @@ var sk: Skeleton3D
 var frame: Skeleton3D
 var part_bone: Dictionary = {}
 static var _joined: Dictionary = {}
+## How many of those who are not close by may be posed in one picture, and how many are left of them in this one.
+const AT_ONCE := 14
+static var _turns := 0
+static var _turn_of := -1
 var body: MeshInstance3D
 var outfit: Array = []
 var bone: Dictionary = {}
@@ -277,7 +281,14 @@ func _process(delta: float) -> void:
 	if not is_visible_in_tree(): return
 	# Whoever looks small moves in fewer steps, and whoever is out of the picture in fewer still. Nobody can see the difference, and it saves a lot of work in a browser.
 	lazy += delta
-	if lazy < _step(): return
+	var step := _step()
+	if lazy < step: return
+	# When the computer is behind, everybody would be due in every picture, which would keep it behind. So only so many go at once, and the rest wait a little longer.
+	if step > 0.0:
+		var now_at := Engine.get_process_frames()
+		if now_at != _turn_of: _turn_of = now_at; _turns = AT_ONCE
+		if _turns <= 0 and lazy < step * 4.0: return
+		_turns -= 1
 	delta = lazy
 	lazy = 0.0
 	t += delta

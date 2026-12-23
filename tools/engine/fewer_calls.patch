@@ -1,0 +1,68 @@
+--- a/drivers/gles3/rasterizer_canvas_gles3.h
++++ b/drivers/gles3/rasterizer_canvas_gles3.h
+@@ -363,7 +363,7 @@
+ 	void _add_to_batch(uint32_t &r_index, bool &r_batch_broken);
+ 	void _allocate_instance_data_buffer();
+ 	void _allocate_instance_buffer();
+-	void _enable_attributes(uint32_t p_start, bool p_primitive, uint32_t p_rate = 1);
++	void _enable_attributes(uint32_t p_start, bool p_primitive, uint32_t p_rate = 1, bool p_ready = false);
+ 
+ 	void set_time(double p_time);
+ 
+--- a/drivers/gles3/rasterizer_canvas_gles3.cpp
++++ b/drivers/gles3/rasterizer_canvas_gles3.cpp
+@@ -1310,7 +1310,9 @@
+ 			glBindVertexArray(data.indexed_quad_array);
+ 			glBindBuffer(GL_ARRAY_BUFFER, state.canvas_instance_data_buffers[state.current_data_buffer_index].instance_buffers[state.canvas_instance_batches[p_index].instance_buffer_index]);
+ 			uint32_t range_start = state.canvas_instance_batches[p_index].start * sizeof(InstanceData);
+-			_enable_attributes(range_start, false);
++			static GLuint quads_ready = 0;
++			_enable_attributes(range_start, false, 1, quads_ready == data.indexed_quad_array);
++			quads_ready = data.indexed_quad_array;
+ 
+ 			glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr, state.canvas_instance_batches[p_index].instance_count);
+ 			glBindVertexArray(0);
+@@ -1362,7 +1364,9 @@
+ 			glBindVertexArray(data.canvas_quad_array);
+ 			glBindBuffer(GL_ARRAY_BUFFER, state.canvas_instance_data_buffers[state.current_data_buffer_index].instance_buffers[state.canvas_instance_batches[p_index].instance_buffer_index]);
+ 			uint32_t range_start = state.canvas_instance_batches[p_index].start * sizeof(InstanceData);
+-			_enable_attributes(range_start, true);
++			static GLuint points_ready = 0;
++			_enable_attributes(range_start, true, 1, points_ready == data.canvas_quad_array);
++			points_ready = data.canvas_quad_array;
+ 
+ 			const GLenum primitive[5] = { GL_POINTS, GL_POINTS, GL_LINES, GL_TRIANGLES, GL_TRIANGLES };
+ 			int instance_count = state.canvas_instance_batches[p_index].instance_count;
+@@ -1591,8 +1595,18 @@
+ 	state.canvas_instance_batches.push_back(new_batch);
+ }
+ 
+-void RasterizerCanvasGLES3::_enable_attributes(uint32_t p_start, bool p_primitive, uint32_t p_rate) {
++void RasterizerCanvasGLES3::_enable_attributes(uint32_t p_start, bool p_primitive, uint32_t p_rate, bool p_ready) {
+ 	uint32_t split = p_primitive ? 13 : 14;
++	if (p_ready) {
++		// The vertex array remembers which attributes are on and how fast they step. Only where they start has changed.
++		for (uint32_t i = 8; i < split; i++) {
++			glVertexAttribPointer(i, 4, GL_FLOAT, GL_FALSE, sizeof(InstanceData), CAST_INT_TO_UCHAR_PTR(p_start + (i - 8) * 4 * sizeof(float)));
++		}
++		for (uint32_t i = split; i <= 15; i++) {
++			glVertexAttribIPointer(i, 4, GL_UNSIGNED_INT, sizeof(InstanceData), CAST_INT_TO_UCHAR_PTR(p_start + (i - 8) * 4 * sizeof(float)));
++		}
++		return;
++	}
+ 	for (uint32_t i = 8; i < split; i++) {
+ 		glEnableVertexAttribArray(i);
+ 		glVertexAttribPointer(i, 4, GL_FLOAT, GL_FALSE, sizeof(InstanceData), CAST_INT_TO_UCHAR_PTR(p_start + (i - 8) * 4 * sizeof(float)));
+--- a/drivers/gles3/storage/mesh_storage.cpp
++++ b/drivers/gles3/storage/mesh_storage.cpp
+@@ -2534,7 +2534,9 @@
+ 
+ 		if (skeleton->size) {
+ 			glBindTexture(GL_TEXTURE_2D, skeleton->transforms_texture);
+-			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, 256, skeleton->height, 0, GL_RGBA, GL_FLOAT, skeleton->data.ptr());
++			// The texture is there already. Only the part that has bones in it is written, and nothing is made anew.
++			uint32_t wide = skeleton->height > 1 ? 256 : skeleton->size * (skeleton->use_2d ? 2 : 3);
++			glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, wide, skeleton->height, GL_RGBA, GL_FLOAT, skeleton->data.ptr());
+ 			glBindTexture(GL_TEXTURE_2D, 0);
+ 		}
+ 

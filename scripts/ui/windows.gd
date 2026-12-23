@@ -674,7 +674,7 @@ func open_music() -> void:
 	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_settings() -> void:
-	open("settings", "Settings", Vector2(560, 540))
+	open("settings", "Settings", Vector2(560, 546))
 	# A list, because a function made here can only change what is inside something.
 	var at := [0]
 	var toggle := func(key: String, text: String, note: String, then := Callable()) -> void:
@@ -721,6 +721,14 @@ func open_settings() -> void:
 		var b := Ui.button(win, "%d%%" % n, Rect2(200 + k * 82, y, 78, 30), func() -> void: Settings.write("ui_size", n); Settings.apply(); open_settings(), 17)
 		if int(Settings.read("ui_size")) == n: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 		k += 1
+	y += 38
+	Ui.label(win, "Picture", Vector2(28, y + 5), Ui.CREAM)
+	var plain: bool = Settings.read("quick", false)
+	for q: Array in [["Full", 0, not plain, func() -> void: Settings.quick(false)], ["Quicker", 1, plain, func() -> void: Settings.quick(true)],
+		["Speed", 2, hud.speed.visible, func() -> void: Settings.write("show_speed", not hud.speed.visible); hud.speed.set_shown(not hud.speed.visible)]]:
+		var b := Ui.button(win, q[0], Rect2(200 + q[1] * 82, y, 78, 30), func() -> void: q[3].call(); open_settings(), 17)
+		if q[2]: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+		if q[1] == 2: b.tooltip_text = "Shows how quickly the game is running, and on what"
 
 func quest_complete(q: String) -> void:
 	open("quest_done", "Quest finished", Vector2(420, 260), "parchment")

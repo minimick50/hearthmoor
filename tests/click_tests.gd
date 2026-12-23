@@ -132,7 +132,7 @@ func run() -> void:
 	get_tree().root.msaa_3d = Viewport.MSAA_DISABLED
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--clicks")
-	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market", "talk"])
+	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market", "talk", "still"])
 	await title()
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
@@ -488,6 +488,27 @@ func talk() -> void:
 	var code: LineEdit = main.hud.windows.find_children("*", "LineEdit", true, false)[0]
 	await tap(mid(code)); twice.call(mid(code)); await frames(3); check(main.hud.windows.any_open() and code.has_focus(), "a tap on the box for the code does not shut the page")
 	main.hud.close_windows(); Fingers.used = false
+
+## Everything that stands still is drawn as one, and whatever changes comes out of it again.
+func still() -> void:
+	var w: World = main.world
+	await jump(Vector2i(60, 66)); w.finish_drawing(); await frames(10)
+	var near: Array = w.objects.filter(func(o: WorldObject) -> bool: return o.is_inside_tree() and o.dist(Game.player.tile) < 40)
+	var joined: Array = near.filter(func(o: WorldObject) -> bool: return not o._joined.is_empty())
+	check(joined.size() > near.size() * 0.7 and joined.all(func(o: WorldObject) -> bool: return not o.mi.visible), "%d of %d objects are drawn together" % [joined.size(), near.size()])
+	check(near.all(func(o: WorldObject) -> bool: return not o._joined.is_empty() or o.mi.visible), "and none is left out")
+	var corners := func(q: Array) -> PackedVector3Array: return (q[0].surface_get_arrays(q[1])[Mesh.ARRAY_VERTEX] as PackedVector3Array).slice(q[2], q[2] + q[3])
+	var tree: WorldObject = joined.filter(func(o: WorldObject) -> bool: return o.def.stump != "")[0]
+	var other: WorldObject = joined.filter(func(o: WorldObject) -> bool: return o != tree and o.chunk == tree.chunk)[0]
+	var was: Array = tree._joined.duplicate(); var beside: PackedVector3Array = corners.call(other._joined[0])
+	var box := AABB(corners.call(was[0])[0], Vector3.ZERO); for v: Vector3 in corners.call(was[0]): box = box.expand(v)
+	check(box.size.y > 0.5 and box.grow(1.2).has_point(tree.position - Vector3(tree.tile.x / 16 * 16, 0, tree.tile.y / 16 * 16) + Vector3.UP * 0.5), "a tree is where it should be: %s, %s" % [box, tree.position])
+	tree.deplete(5); await frames(3)
+	check(tree.mi.visible and tree._joined.is_empty() and was.all(func(q: Array) -> bool: return Array(corners.call(q)).all(func(v: Vector3) -> bool: return v == Vector3.ZERO)), "a tree that is cut down is gone, and its stump is there")
+	check(corners.call(other._joined[0]) == beside, "and nothing else has moved")
+	var bench: WorldObject = joined.filter(func(o: WorldObject) -> bool: return o != tree and o != other)[0]
+	was = bench._joined.duplicate(); bench.visible = false; await frames(2)
+	check(bench._joined.is_empty() and corners.call(was[0])[0] == Vector3.ZERO, "something that is hidden is hidden"); bench.visible = true
 
 func hunt() -> void:
 	Game.inv.fill(null)

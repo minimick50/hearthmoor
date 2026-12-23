@@ -14,16 +14,25 @@ static func _load() -> void:
 	if not FileAccess.file_exists(PATH): return
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if d is Dictionary: _all.merge(d, true)
-	# Version 5.2 is a good deal quicker. If the ink and the grass had been put away for being slow, they get another chance.
-	if not _all.has("again_5_2"):
-		_all["again_5_2"] = true
-		if not _all.ink and not _all.ink_asked: _all.ink = true; _all.grass = true
+	# Until version 5.3 the game put the ink and the grass away by itself when it was slow. They come back, and from now on it asks.
+	if not _all.has("again_5_3"):
+		_all["again_5_3"] = true
+		if not _all.ink_asked: _all.ink = true; _all.grass = true
+
+## The plainer picture, or the full one.
+static func quick(on: bool) -> void:
+	write("quick", on)
+	write("ink", not on)
+	write("grass", not on)
+	apply()
 
 ## Puts the choices that change the picture into effect.
 static func apply() -> void:
 	if DisplayServer.get_name() == "headless" or Game.hud == null: return
 	fit()
 	if Game.hud.main and Game.hud.main.ink: Game.hud.main.ink.visible = read("ink")
+	# The sheet with the ink on it smooths the edges as well, for much less. Without it, that is left to the slower way.
+	Game.hud.get_window().msaa_3d = Viewport.MSAA_DISABLED if read("ink") or read("quick", false) else Viewport.MSAA_2X
 	if Game.world: Game.world.view = World.VIEW if read("far_view") else World.VIEW - 1
 	Game.hud.panels.refresh_inv()
 
@@ -33,19 +42,12 @@ static func fit() -> void:
 	var w := Game.hud.get_window()
 	var f := size_that_fits(w, float(read("ui_size")) / 100.0)
 	if absf(w.content_scale_factor - f) > 0.001: w.content_scale_factor = f
-	var dots := float(read("dots", 0.0))
-	if dots > 0.0: w.scaling_3d_scale = clampf(sqrt(dots / maxf(1.0, float(w.size.x * w.size.y))), 0.4, 1.0)
-
-## A very sharp screen can have more dots than its computer can paint. Then the world is painted with fewer, and the writing keeps them all.
-## False when that would not help any more.
-const FEWEST := 900000.0
-static func soften() -> bool:
-	var w := Game.hud.get_window()
-	var now := float(w.size.x * w.size.y) * w.scaling_3d_scale * w.scaling_3d_scale
-	if now < FEWEST * 1.2: return false
-	write("dots", maxf(FEWEST, now * 0.62))
-	fit()
-	return true
+	# The plainer picture has no more dots than an ordinary screen, however sharp the real one is. The writing keeps them all.
+	var full: bool = not read("quick", false)
+	if not full or _fewer: w.scaling_3d_scale = 1.0 if full else clampf(sqrt(ORDINARY / maxf(1.0, float(w.size.x * w.size.y))), 0.4, 1.0)
+	_fewer = not full
+static var _fewer := false
+const ORDINARY := 1920.0 * 1080.0
 
 ## The name card, the compass, the pages and the belt need this much height and width, or they lie on top of each other.
 const LEAST := Vector2(880, 560)

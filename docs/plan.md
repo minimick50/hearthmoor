@@ -77,3 +77,9 @@ A line for talking is always at the bottom left, in a room or not. On a phone, a
 ## 5.2: quicker, above all from far away
 
 With the lens drawn right back the browser was asked to draw about 1,200 things for each picture, and is now asked for about 600. Nothing is drawn twice (the depth prepass is off), an animal is one mesh and not up to twenty, nothing is drawn past the end of the mist, whoever looks small is posed less often, and the belt and the compass are drawn in a few goes. A screen with more dots than its computer can paint gets a softer world and keeps sharp writing. `tests` has a suite for it, `quick`.
+
+## 5.3: the full picture, and quicker
+
+5.2 made the world blurry by itself when it was slow, and older versions put the ink and the grass away. That is gone: the game asks once, and Picture in the settings goes back and forth. Edges are smoothed in the ink sheet and not by drawing everything twice as fine, which more than halves the cost of a picture on a computer without much of a graphics chip. Everything that stands still in a chunk is one mesh (`World._decor`, `WorldObject.join` and `loosen`). The browser's engine asks for less (`tools/engine/fewer_calls.patch`). Speed, next to Picture, shows how quickly the game runs and on what.
+
+Measuring: compare two versions while both are running, because the speed of the machine drifts, and make sure that neither of them is allowed to leave anything out.

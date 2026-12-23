@@ -362,5 +362,6 @@ static func sign_node(d: Dictionary) -> Node3D:
 		sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 		sp.position = Vector3(e * 0.042, -0.12, 0.48)
 		sp.rotation.y = PI / 2.0 * e
+		sp.visibility_range_end = 34.0
 		node.add_child(sp)
 	return node

@@ -32,6 +32,7 @@ var belt: Belt
 var beat: BeatBar
 var strip: FriendsView.Strip
 var line: ChatLine
+var speed: Speed
 var minimap: Minimap
 var mini_root: Control
 var orbs: Dictionary = {}
@@ -84,6 +85,10 @@ func setup(m: Node3D) -> void:
 	strip.hud = self
 	root.add_child(strip)
 	strip.visible = false
+	speed = Speed.new()
+	speed.hud = self
+	root.add_child(speed)
+	root.move_child(speed, chat.get_index() + 1)
 	line = ChatLine.new()
 	line.hud = self
 	root.add_child(line)
