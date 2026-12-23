@@ -8,7 +8,7 @@ static func open() -> void:
 	var win: Windows = Game.hud.windows
 	var t := Together.one
 	var in_room := t.state in ["in", "again"]
-	win.open("friends", "Friends", Vector2(520, 470 if in_room else 420), "parchment")
+	win.open("friends", "Friends", Vector2(520, 470 if in_room else 440), "parchment")
 	if not t.changed.is_connected(refresh): t.changed.connect(refresh)
 	if in_room: _room(win.win, t)
 	else: _door(win.win, t)
@@ -41,9 +41,9 @@ static func _door(w: Panel, t: Together) -> void:
 	for b: Button in [make, join]: b.disabled = busy
 	if busy: Ui.label(w, "Knocking...", Vector2(28, 286), RED, 18, 464)
 	elif t.trouble != "": Ui.label(w, t.trouble, Vector2(28, 286), RED, 17, 464)
-	Ui.label(w, "They will know you as", Vector2(28, 326), RED, 18)
+	Ui.label(w, "They will know you as", Vector2(28, 344), RED, 18)
 	var me := LineEdit.new()
-	me.position = Vector2(222, 320)
+	me.position = Vector2(222, 338)
 	me.size = Vector2(200, 34)
 	me.max_length = 14
 	me.text = Game.player_name
@@ -53,7 +53,7 @@ static func _door(w: Panel, t: Together) -> void:
 		Game.player.def.name = Game.player_name
 		Game.hud.card.title(Game.player_name))
 	w.add_child(me)
-	Ui.label(w, "They also see what you wear, where you are, and what you say. Nothing is kept afterwards. Only give a code to people you know.", Vector2(28, 364), Color("#5a4a30"), 15, 464)
+	Ui.label(w, "They also see what you wear, where you are, and what you say. Nothing is kept afterwards. Only give a code to people you know.", Vector2(28, 382), Color("#5a4a30"), 15, 464)
 
 static func _room(w: Panel, t: Together) -> void:
 	Ui.label(w, "The code for this room", Vector2(28, 46), RED, 19)

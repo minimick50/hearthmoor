@@ -162,7 +162,7 @@ func hear(m: Dictionary) -> void:
 			_forget()
 			for id: int in friends.keys(): _gone(id, true)
 			if m.get("who") is Array: for w: Variant in (m.who as Array).slice(0, 8): if w is Dictionary: _come(w, true)
-			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], Color("#2050a0"))
+			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], Color("#0f7a5c"))
 			changed.emit()
 		"in": _come(m, false); changed.emit()
 		"out": _gone(_int(m.get("id"), -1), false); changed.emit()
@@ -176,7 +176,7 @@ func hear(m: Dictionary) -> void:
 					var s := clean_words(m.get("s"), 90)
 					if s == "" or hushed.has(f.called): return
 					f.say(s, 3.0 + s.length() * 0.06)
-					Game.say("%s: %s" % [f.called, s], Color("#2050a0"))
+					Game.say("%s: %s" % [f.called, s], Color("#0f7a5c"))
 					Sfx.play("click", 0.4)
 				"emote": if EMOTES.has(m.get("a")): f.emote(m.a)
 
@@ -198,7 +198,7 @@ func _come(m: Dictionary, quiet: bool) -> void:
 	friends[id] = f
 	Game.world.friends.append(f)
 	f.hear(m)
-	if not quiet: Game.say("%s has come into the room." % called, Color("#2050a0")); Sfx.play("bell", 0.5)
+	if not quiet: Game.say("%s has come into the room." % called, Color("#0f7a5c")); Sfx.play("bell", 0.5)
 
 func _gone(id: int, quiet: bool) -> void:
 	var f: Friend = friends.get(id)
@@ -206,7 +206,7 @@ func _gone(id: int, quiet: bool) -> void:
 	friends.erase(id)
 	Game.world.friends.erase(f)
 	if Game.player.trail == f: Game.player.trail = null
-	if not quiet: Game.say("%s has left the room." % f.called, Color("#2050a0"))
+	if not quiet: Game.say("%s has left the room." % f.called, Color("#0f7a5c"))
 	f.leave()
 
 static func _int(v: Variant, other: int) -> int: return int(v) if (v is float or v is int) and absf(float(v)) < 1.0e6 else other
@@ -324,7 +324,7 @@ func speak(text: String) -> void:
 	_said.append(now)
 	_send({"t": "say", "s": s})
 	Game.player.say(s, 3.0 + s.length() * 0.06)
-	Game.say("%s: %s" % [Game.player_name, s], Color("#2050a0"))
+	Game.say("%s: %s" % [Game.player_name, s], Color("#0f7a5c"))
 
 func emote(a: String) -> void:
 	var p: Player = Game.player
