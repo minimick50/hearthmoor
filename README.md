@@ -57,7 +57,7 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 
 1. Talk to Warden Tobin, just south of where you start, and to Wilf Tallow, who is standing by a cold fireplace.
 2. Chop a tree, then click the tinderbox and the logs to light a fire.
-3. Net some shrimps at Saltwhistle Docks, south of town, and cook them on the fire.
+3. Net some mudlings at Saltwhistle Docks, south of town, and cook them on the fire.
 4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
 5. Ask Baker Marla about her cake. That is the first quest.
 6. Find Pip in the square, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
@@ -153,7 +153,7 @@ The later you answer, the better it works, and just in time it takes nothing at 
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Building). The charm bench turns jewellery into charms (Motecraft).
-- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash pay dirt, pick locked tins, and weigh your biggest fish.
+- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The Spells page has a part for them, and one each for fighting, travelling and everything else.
@@ -178,7 +178,7 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 4. Click a blue building space inside and choose what to build. More rooms open as you level up.
 
 **Trapping**
-1. Talk to Sable at the Trapper's Camp, west of the forge. Ask to be taught and you get a free bird snare.
+1. Talk to Sable at the Trapper's Camp, west of the forge. Ask to be taught and you get a free twig snare.
 2. Lay the snare near the red finches just south of the camp, step back and wait.
 3. Click it to check it when something is caught, or to reset it if it has fallen over.
 
@@ -190,7 +190,7 @@ Hearthmoor is a single-player game. The other adventurers you meet are simulated
 
 ## Crabs
 
-- **Sand crabs** live on Pincer Beach, south of Willow Pond. **Rock crabs** live on the shore east of the mine and on Gull Rock.
+- **Sand crabs** live on Pincer Beach, south of Willow Pond. They look like sandcastles until you are close. **Rock crabs** live on the shore east of the mine and on Gull Rock, and look like cairns.
 - They look like rocks until you stand next to them. Stand in the middle of four and they all attack.
 - They hit softly and have plenty of Health, so they are good for training. After ten minutes they get used to you. Walk well away and come back to stir them up again.
 

@@ -231,6 +231,7 @@ func build() -> void:
 	Packs.load_all()
 	for p in Packs.all: p.build(self)
 	for p in Packs.all: p.build_late(self)
+	_coast()
 	_level_out()
 	_heights()
 	_finish()
@@ -911,6 +912,121 @@ func _heath() -> void:
 			var q := r.randf()
 			if q > 0.15 or used(x, z, 1): continue
 			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.02 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))
+
+## Every land was laid out as a rectangle. This gives each a coast: headlands and spits where the open sea is, wherever nothing is in the way.
+## No land is taken away, so everything that could be reached still can be. Rivers and straits stay as they are.
+const HEADLAND := 15.0
+const BY_THE_SEA := [T.SAND, T.PATH, T.WOOD, T.DOCK]
+func _coast() -> void:
+	var broad := FastNoiseLite.new()
+	broad.seed = 411
+	broad.frequency = 0.024
+	var fine := FastNoiseLite.new()
+	fine.seed = 412
+	fine.frequency = 0.110
+	var n := W * SURFACE_H
+	var dry := PackedByteArray(); dry.resize(n)
+	for i in n: dry[i] = 0 if ground[i] in [T.WATER] else 1
+	var from := PackedInt32Array()
+	var shore := _spread(dry, from)
+	# The open sea is well away from any land. Water with none of that nearby is a river, a lake or a strait.
+	var open := PackedByteArray(); open.resize(n)
+	for i in n: open[i] = 1 if shore[i] >= 11.0 else 0
+	var sea := _spread(open)
+	var keep := PackedByteArray(); keep.resize(n)
+	var clear := func(x: float, z: float, r: int) -> void:
+		for j in range(maxi(0, int(z) - r), mini(SURFACE_H, int(z) + r + 1)): for i in range(maxi(0, int(x) - r), mini(W, int(x) + r + 1)): keep[j * W + i] = 1
+	for i in n: if ground[i] == T.DOCK: clear.call(i % W, i / W, 7)
+	for o in objects: if o.z < SURFACE_H and (ground[idx(o.x, o.z)] == T.WATER or shore[idx(o.x, o.z)] < 1.0 and _near(o.x, o.z, T.WATER)): clear.call(o.x, o.z, 5 if shore[idx(o.x, o.z)] < 6.0 else 12)
+	for o in npcs: if o.z < SURFACE_H and ground[idx(o.x, o.z)] == T.WATER: clear.call(o.x, o.z, 7)
+	for k: String in decor: for d: Array in decor[k]: if d[1] < SURFACE_H and ground[idx(int(d[0]), int(d[1]))] == T.WATER: clear.call(d[0], d[1], 5)
+	for q: Array in sea_rocks: clear.call(q[0], q[1], 5)
+	for port: String in Sea.PORTS: clear.call(Sea.PORTS[port].berth[0], Sea.PORTS[port].berth[1], 9)
+	# Each land has a name and a piece of music that go as far as its edges. The edges move out with the coast, unless somewhere else begins there.
+	var lands: Array[Rect2i] = []
+	for a in areas: if a.name != "" and not areas.any(func(b: Dictionary) -> bool: return b.name != "" and b.rect != a.rect and b.rect.encloses(a.rect)): lands.append(a.rect)
+	var room: Array[Rect2i] = []
+	for l in lands:
+		var q := l
+		for side in 4:
+			var g_ := [0, 0, 0, 0]
+			g_[side] = 14
+			var wider := l.grow_individual(g_[0], g_[1], g_[2], g_[3]).intersection(Rect2i(2, 2, W - 4, SURFACE_H - 4))
+			if not lands.any(func(b: Rect2i) -> bool: return b != l and b.intersects(wider) and not b.intersects(l)): q = q.merge(wider)
+		room.append(q)
+	var homes := {}
+	var fresh := PackedByteArray(); fresh.resize(n)
+	for z in range(3, SURFACE_H - 3): for x in range(3, W - 3):
+		var i := z * W + x
+		if dry[i] or keep[i] or shore[i] > HEADLAND or sea[i] > 14.0: continue
+		var want := HEADLAND * smoothstep(-0.10, 0.50, broad.get_noise_2d(x, z)) + 2.6 * fine.get_noise_2d(x, z)
+		if shore[i] > want or ground[from[i]] == T.DOCK: continue
+		# There has to be sea beyond it, and enough for a boat.
+		var land := Vector2i(from[i] % W, from[i] / W)
+		var out := Vector2(x - land.x, z - land.y).normalized() * 11.0 + Vector2(x, z)
+		if out.x < 1 or out.y < 1 or out.x >= W - 1 or out.y >= SURFACE_H - 1 or shore[int(out.y) * W + int(out.x)] < shore[i] + 8.0: continue
+		if not homes.has(from[i]): homes[from[i]] = lands.find_custom(func(l: Rect2i) -> bool: return l.has_point(land))
+		if homes[from[i]] < 0 or not room[homes[from[i]]].has_point(Vector2i(x, z)): continue
+		fresh[i] = 1
+	# A rock on its own in the sea is not a headland, and a hole in one is not a lake.
+	for pass_i in 3: for z in range(3, SURFACE_H - 3): for x in range(3, W - 3):
+		var i := z * W + x
+		if dry[i]: continue
+		var by := 0
+		for j in [-W, W, -1, 1, -W - 1, -W + 1, W - 1, W + 1]: by += int(dry[i + j] == 1 or fresh[i + j] == 1)
+		if fresh[i] and by < 3: fresh[i] = 0
+		elif not fresh[i] and by >= 6 and keep[i] == 0 and shore[i] <= HEADLAND and homes.get(from[i], -1) >= 0 and room[homes[from[i]]].has_point(Vector2i(x, z)): fresh[i] = 1
+	for k in lands.size():
+		var edge := lands[k]
+		for i in n: if fresh[i] and homes.get(from[i], -1) == k: edge = edge.merge(Rect2i(i % W - 1, i / W - 1, 3, 3))
+		for a in areas: if a.rect == lands[k]: a.rect = edge
+	for i in n: if fresh[i]: ground[i] = ground[from[i]] if not ground[from[i]] in [T.PATH, T.WOOD, T.COBBLE] else T.SAND
+	# What used to be the beach is inland now, so it grows what grows there.
+	var wet := PackedByteArray(); wet.resize(n)
+	for i in n: wet[i] = 1 if ground[i] == T.WATER else 0
+	var inland := _spread(wet)
+	var by_new := _spread(fresh)
+	var green := PackedByteArray(); green.resize(n)
+	for i in n: green[i] = 1 if ground[i] in [T.GRASS, T.DARKGRASS, T.HEATH, T.ASH, T.MUD, T.BOG, T.SNOW, T.DESERT] and not fresh[i] else 0
+	var grows := PackedInt32Array()
+	var off := _spread(green, grows)
+	for o in objects: if o.z < SURFACE_H: clear.call(o.x, o.z, 2)
+	for o in npcs: if o.z < SURFACE_H: clear.call(o.x, o.z, 2)
+	var r := RandomNumberGenerator.new()
+	r.seed = 413
+	for z in range(3, SURFACE_H - 3): for x in range(3, W - 3):
+		var i := z * W + x
+		if ground[i] != T.SAND or by_new[i] > 7.0: continue
+		if inland[i] > 2.8 + 1.3 * fine.get_noise_2d(x * 2.0, z * 2.0) and off[i] < 14.0 and (fresh[i] or keep[i] == 0) and taken[i] == 0: ground[i] = ground[grows[i]]
+	for z in range(3, SURFACE_H - 3): for x in range(3, W - 3):
+		var i := z * W + x
+		if not fresh[i]: continue
+		var q := r.randf()
+		var beach: bool = ground[i] == T.SAND
+		var what := ""
+		if beach: what = "shells" if q < 0.05 else ("pebbles" if q < 0.12 else ("twig" if q < 0.14 else ("boulder" if q < 0.155 else "")))
+		elif ground[i] in [T.GRASS, T.DARKGRASS, T.HEATH]: what = "grass_tuft" if q < 0.10 else ("flowers" if q < 0.13 else ("bush" if q < 0.16 else ("boulder" if q < 0.172 else "")))
+		if what == "": continue
+		put(what, x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.8, 1.2))
+		if what == "boulder": blocked[i] = 1
+
+## How far each tile of the surface is from the nearest one that is marked, and which one that is.
+func _spread(marked: PackedByteArray, from := PackedInt32Array()) -> PackedFloat32Array:
+	var n := W * SURFACE_H
+	var d := PackedFloat32Array(); d.resize(n); d.fill(999.0)
+	from.resize(n)
+	for i in n: if marked[i]: d[i] = 0.0; from[i] = i
+	for back in 2:
+		for zz in range(1, SURFACE_H - 1):
+			var z := SURFACE_H - 1 - zz if back else zz
+			for xx in range(1, W - 1):
+				var i := z * W + (W - 1 - xx if back else xx)
+				if d[i] == 0.0: continue
+				var s := 1 if back else -1
+				for k: Array in [[s, 1.0], [s * W, 1.0], [s * W + s, 1.41], [s * W - s, 1.41]]:
+					var e: float = d[i + int(k[0])] + float(k[1])
+					if e < d[i]: d[i] = e; from[i] = from[i + int(k[0])]
+	return d
 
 ## Hills behind caves, and what is left of the walls beside doors, stand on ground that nobody can walk through: [x, z] from the thing itself.
 const BEHIND := [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]]

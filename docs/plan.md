@@ -49,6 +49,14 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 - [x] tests/odd_ones_out.gd lists whatever floats, is buried, or sticks into something else. Buildings stand level, trees go down into the slope, and loose things do not stand inside fixed ones
 - [x] The frozen village dug out as far as the eaves
 
+## 4.1: compared with its example again
+- [x] Goblins are Snibs now: the colour of heather, with ears that hang, in other people's curtains, basins and tea-cosies
+- [x] Everyday creatures with one idea each (tools/menagerie.py): hens in jumpers, a rat with the cat's bell, moor cows, pincushion spiders, lampshade shades, a golem round a kitchen range, drakes with chimneys and bellows, crabs under sandcastles and cairns, skeletons in their nightshirts
+- [x] The last names that were the usual ones: fish, stones, staffs, robes, herbs, traps, and the roads that spells take
+- [x] Vows are wax seals, spells are paper charms and tickets, and quests have a candle each instead of three colours
+- [x] Coasts with headlands, where there were straight edges
+- [ ] Look again at: the people (guards, bandits, ogres), ores and bars, and the first ten minutes
+
 ## Ideas for next, not started
 - [ ] Try it on a real phone, and watch somebody new play the first ten minutes
 - [ ] More for the Thing's old shapes to do in the world, and a second story about the Keepers

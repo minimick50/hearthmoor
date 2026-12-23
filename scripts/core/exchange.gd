@@ -108,7 +108,7 @@ static func _learn() -> void:
 		var by := name
 		if it.has("dose"): by = by.left(-1) + str(9 - int(it.dose))
 		_known[id] = [name, words, more, k, by]
-		for q: String in words: if q.length() > 2: _words[q] = true
+		for q: String in words + more: if q.length() > 2: _words[q] = true
 
 static func kind(id: String) -> String: _learn(); return _known[id][3] if _known.has(id) else "Other"
 
