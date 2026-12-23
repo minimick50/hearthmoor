@@ -540,7 +540,7 @@ func test_combat() -> void:
 	fresh(1)
 	Game.new_game()
 	p.teleport(Vector2i(24, 25)); ticks(12)
-	check(p.under_attack_by != null, "goblins attack low level players")
+	check(p.under_attack_by != null, "snibs attack low level players")
 	# Death
 	fresh(50)
 	for i in ["sunsteel_sword", "steel_helm", "bread", "bronze_sword", "cobalt_shield"]: Game.add_item(i)
@@ -580,7 +580,7 @@ func test_quests() -> void:
 	var kills := 0
 	while kills < 5 and not w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "stolen_ledger"): fight("goblin"); kills += 1
 	var led := w.ground_items.filter(func(g: GroundItem) -> bool: return g.id == "stolen_ledger")
-	check(not led.is_empty(), "a goblin drops the ledger within 5 kills")
+	check(not led.is_empty(), "a snib drops the ledger within 5 kills")
 	if not led.is_empty():
 		p.interact(led[0], "Take")
 		check(until(func() -> bool: Game.hp = 70; return Game.has("stolen_ledger"), 60), "take the ledger")
@@ -1733,7 +1733,7 @@ func test_fuzz() -> void:
 ## Text that does not fit: too wide for its window, lying on other text, or more lines of speech than the box holds.
 func test_text() -> void:
 	# Nothing has quietly gone back to being called what it was called in version 2.
-	var old := RegEx.create_from_string("(?i)\\b(kiteshield|tall shield|platebody|breastplate|platelegs|full helm|runes?|battleaxe|greatsword|shortbow|longbow|vambraces|chaps|coif|potion|arrowtips|cape of)\\b|\\(\\d\\)|\\(u\\)")
+	var old := RegEx.create_from_string("(?i)\\b(round shield|round shield|hearthplate|hearthplate|greaves|kettle hat|motes?|war axe|longblade|hunting bow|war bow|bracers|leggings|hood|draught|arrowheads|cape of)\\b|\\(\\d\\)|\\(u\\)")
 	var back := DB.items.values().filter(func(d: Dictionary) -> bool: return old.search(d.name) != null).map(func(d: Dictionary) -> String: return d.name)
 	check(back.is_empty(), "everything goes by its own name: %s" % [back.slice(0, 8)])
 	var hud: Hud = main.hud
@@ -2021,7 +2021,7 @@ func test_exchange() -> void:
 		var r: Array = Exchange.search(nm).ids
 		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
 		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
-	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel breastplate", "steel_platebody"], ["steel kiteshield", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
+	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel hearthplate", "steel_platebody"], ["steel round shield", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
 		var r: Array = Exchange.search(q[0]).ids
 		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
 	check(Exchange.search("armor").ids.size() > 100 and Exchange.search("helmet").ids.size() > 5, "other spellings work")

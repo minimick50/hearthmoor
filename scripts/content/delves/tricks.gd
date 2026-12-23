@@ -331,7 +331,7 @@ static func _push(o: WorldObject) -> void:
 	s.barrels.append(_drop(to))
 	Game.player.walk_to(was)
 	Sfx.play("rake", 0.6)
-	if PLATES.all(func(q: Vector2i) -> bool: return s.barrels.any(func(b: WorldObject) -> bool: return b.tile == R.at(lv, q.x, q.y))): solve("Both plates are down. A goblin somewhere shouts: IT WORKS.")
+	if PLATES.all(func(q: Vector2i) -> bool: return s.barrels.any(func(b: WorldObject) -> bool: return b.tile == R.at(lv, q.x, q.y))): solve("Both plates are down. A snib somewhere shouts: IT WORKS.")
 
 static func _way() -> Array:
 	var q := Vector2i(3, randi_range(2, 7))

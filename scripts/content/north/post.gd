@@ -40,14 +40,14 @@ static func hand_over(t: Talk, who: String, item: String) -> void:
 	if all: Quest.to("post", 4)
 	await t.item(item, "You hand over the letter. It is only slightly chewed.")
 	await t.npc(MAIL[who][1])
-	if all: await t.note("That is all six. Now the goblins need some post of their own. Marla, Father Aldous and Captain Rhea could each write to them.")
+	if all: await t.note("That is all six. Now the snibs need some post of their own. Marla, Father Aldous and Captain Rhea could each write to them.")
 
 static func write(t: Talk, who: String) -> void:
 	var again := North.has_bit("mail_asked", ASK[who])
-	await t.me("Would you write a letter to the goblins? They never get any." if not again else "I've lost the letter that you wrote to the goblins.")
+	await t.me("Would you write a letter to the snibs? They never get any." if not again else "I've lost the letter that you wrote to the snibs.")
 	match who:
 		"baker":
-			await t.npc("To the goblins? What would I say? ...Can they cook?" if not again else "Lost it? In your pocket, or in a goblin?")
+			await t.npc("To the snibs? What would I say? ...Can they cook?" if not again else "Lost it? In your pocket, or in a snib?")
 			await t.npc("I'll send them a recipe. Bread. Everybody should have bread. I'll start with washing.")
 		"priest":
 			await t.npc("They took my hand bell once. And my hat. And the smaller pew." if not again else "Then I shall write it again, with fewer adjectives.")
@@ -73,7 +73,7 @@ static func _banker(t: Talk) -> void:
 			await t.npc("Welcome to the bank. Your things are safe with us. Your letters, less so.")
 			match await t.ask(["What's wrong with the letters?", "I'd like to use the bank.", "Goodbye."]):
 				0:
-					await t.npc("Nobody's had one for a month. The mail cart goes past the goblin camp. The mail doesn't.")
+					await t.npc("Nobody's had one for a month. The mail cart goes past the snib camp. The mail doesn't.")
 					await t.npc("I'd write and complain, but you see the difficulty.")
 					if await Quest.offer(t, "post", "I'll get the mail back."): await t.npc("Ask for Big Snib. He's the large one by the fire. You can't miss him. He's wearing our mailbag.")
 				1: t.leave(); Game.hud.open_bank()
@@ -81,7 +81,7 @@ static func _banker(t: Talk) -> void:
 		3: await t.npc("You have letters! Who are they for? ...\"The man with salt in his beard.\" Hm. Try the docks.")
 		4, 5: await t.npc("The post is moving! I got a bill this morning. I nearly cried.")
 		_:
-			await t.npc("The post's never been better. It's a bit damp, and it smells of goblin, but it's all there.")
+			await t.npc("The post's never been better. It's a bit damp, and it smells of snib, but it's all there.")
 			if await t.ask(["I'd like to use the bank.", "Goodbye."]) == 0: t.leave(); Game.hud.open_bank()
 
 static func _snib(t: Talk) -> void:
@@ -97,8 +97,8 @@ static func _snib(t: Talk) -> void:
 			await t.npc("GRUBBLE. GET THE PEN.")
 			await t.npc("Go see Grubble in the shed. He has letters he cannot read. He cannot read any of them. But these ones he is sorry about.")
 		2: await t.npc("Grubble is in the shed. East side. He smells them first. Let him finish.")
-		3: await t.npc("You take the six letters to the six people. Then maybe they is so happy that they write back. Maybe to a goblin.")
-		4: await t.npc("Did anybody write to a goblin yet? Snib is not waiting. Snib is only standing where the post comes.")
+		3: await t.npc("You take the six letters to the six people. Then maybe they is so happy that they write back. Maybe to a snib.")
+		4: await t.npc("Did anybody write to a snib yet? Snib is not waiting. Snib is only standing where the post comes.")
 		5:
 			if flag("reeve_mail") == 0 and (Game.has("mail_reeve") or Game.bank_index("mail_reeve") >= 0): await t.npc("You still has the black one. Grubble says it hums. Get it out of our post. Use it on his door, or open it. Snib will not look."); return
 			for r: String in REPLY.values():
@@ -107,8 +107,8 @@ static func _snib(t: Talk) -> void:
 			Quest.finish("post")
 			North.calm()
 			Game.world.refresh_conditions()
-			await t.item("reply_marla", "Big Snib reads Marla's recipe out loud. Several goblins go away and look at their hands.")
-			await t.item("reply_aldous", "He reads the blessing. A goblin at the back asks what a blessing is. Nobody knows. Everybody has one now.")
+			await t.item("reply_marla", "Big Snib reads Marla's recipe out loud. Several snibs go away and look at their hands.")
+			await t.item("reply_aldous", "He reads the blessing. A snib at the back asks what a blessing is. Nobody knows. Everybody has one now.")
 			await t.item("reply_rhea", "He reads Rhea's letter. It takes no time at all. There is a long silence.")
 			await t.npc("She wrote to us HERSELF.")
 			await t.npc("Frame it. FRAME IT. Put it where everybody can see it.")
@@ -119,7 +119,7 @@ static func _snib(t: Talk) -> void:
 			while true:
 				match await t.ask(["Let's play dice.", "How does the post work?", "Goodbye."]):
 					0: await _dice(t)
-					1: await t.npc("Red box. Put things in. Fifty coins. Goblins run very fast with it. If it is food, they run faster. Do not ask why.")
+					1: await t.npc("Red box. Put things in. Fifty coins. Snibs run very fast with it. If it is food, they run faster. Do not ask why.")
 					_: return
 
 ## Snib's dice: keep rolling and add it up, but a one loses the lot. The best total under nothing wins. Fifty coins each.
@@ -197,13 +197,13 @@ const TOOLS := ["_axe", "_pickaxe", "tinderbox", "knife", "hammer", "chisel", "n
 static func act(o: WorldObject, opt: String) -> void:
 	match o.id:
 		"goblin_postbox":
-			if opt == "Look-at": Game.say("GOBLIN POST. PUT THING IN. THING GOES TO BANK. %d COINS. NO BEES." % price() if Quest.done("post") else "It says GOBLIN POST. Something inside is breathing. A banker in Hearthmoor might know more."); return
+			if opt == "Look-at": Game.say("SNIB POST. PUT THING IN. THING GOES TO BANK. %d COINS. NO BEES." % price() if Quest.done("post") else "It says SNIB POST. Something inside is breathing. A banker in Hearthmoor might know more."); return
 			if not Quest.done("post"): Game.say("You hold a letter near the slot. A small green hand comes out and feels about for it. Better not, for now."); return
 			if Game.free_slots() == Game.INV_SIZE: Game.say("You have nothing to post."); return
-			Game.hud.choose("Goblin post, %d coins a trip." % price(), ["Post everything but tools, food and coins.", "Post everything but coins.", "Nothing."], func(i: int) -> void: if i < 2: send(i == 0))
+			Game.hud.choose("Snib post, %d coins a trip." % price(), ["Post everything but tools, food and coins.", "Post everything but coins.", "Nothing."], func(i: int) -> void: if i < 2: send(i == 0))
 		"goblin_stall": odd_thing(); Game.hud.open_shop("goblin_market")
 		"framed_threat": Game.say("\"Behave. Or else. Rhea.\" Somebody has drawn a small heart in the corner of the frame.", Color("#5a3a1a"))
-		"letterbox": Game.say(["A letter that says HELLO. It is from the next tent.", "A bill for one goat. Somebody has written NO across it.", "A drawing of a horse, or a table.", "Nothing yet. There is a cushion to sit on while you wait.", "A letter to the goblin who lives here, from himself. He seems well.", "\"DEAR SNIB. YOU IS STANDING ON MY FOOT. YOURS, GROT.\"" ].pick_random(), Color("#5a3a1a"))
+		"letterbox": Game.say(["A letter that says HELLO. It is from the next tent.", "A bill for one goat. Somebody has written NO across it.", "A drawing of a horse, or a table.", "Nothing yet. There is a cushion to sit on while you wait.", "A letter to the snib who lives here, from himself. He seems well.", "\"DEAR SNIB. YOU IS STANDING ON MY FOOT. YOURS, GROT.\"" ].pick_random(), Color("#5a3a1a"))
 		"snib_totem": Game.say("THE GREAT POST. Six boxes, for six kinds of letter: bills, love, sad, long, wet, and Snib's.")
 
 static func send(keep: bool) -> bool:

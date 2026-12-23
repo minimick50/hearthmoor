@@ -57,7 +57,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	var p: Player = Game.player
 	t.fresh(20)
 	k.started()
-	t.check(DB.NPCS.goblin.has("aggro"), "goblins are fierce at first")
+	t.check(DB.NPCS.goblin.has("aggro"), "snibs are fierce at first")
 	await t.talk("banker", {"wrong with the letters": 1, "get the mail back": 1})
 	t.check(not Quest.started("post"), "the ledger comes first")
 	Game.quests["ledger"] = 100
@@ -87,7 +87,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	await t.talk("slayer_master", {"fought everything twice": 1})
 	t.check(Quest.at("post", 4), "six letters delivered")
 	for who: String in ["baker", "priest", "slayer_master"]: await t.talk(who, {})
-	t.check(Quest.at("post", 5) and Game.has("reply_rhea"), "three people write to the goblins")
+	t.check(Quest.at("post", 5) and Game.has("reply_rhea"), "three people write to the snibs")
 	Game.remove_item("reply_aldous")
 	await t.talk("snib", {})
 	t.check(Quest.at("post", 5), "Snib wants the seventh letter dealt with")
@@ -97,7 +97,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	t.check(Quest.at("post", 5), "and all three replies")
 	await t.talk("priest", {})
 	await t.talk("snib", {})
-	t.check(Quest.done("post") and _obj("goblin_stall").visible and not DB.NPCS.goblin.has("aggro") and not DB.NPCS.goblin_shaman.has("aggro"), "Second-Class Post is finished, and the goblins are calm")
+	t.check(Quest.done("post") and _obj("goblin_stall").visible and not DB.NPCS.goblin.has("aggro") and not DB.NPCS.goblin_shaman.has("aggro"), "Second-Class Post is finished, and the snibs are calm")
 	Game.give("mail_reeve")
 	Game.hud.auto_choose = 0
 	k.item_act("mail_reeve", t.slot("mail_reeve"), "Open")
@@ -105,7 +105,7 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	Game.inv.fill(null)
 	for i: Array in [["coins", 60], ["oak_logs", 3], ["bread", 2], ["bronze_axe", 1], ["iron_arrow", 40]]: Game.give(i[0], i[1])
 	k.act(_obj("goblin_postbox"), "Post-items")
-	t.check(Game.count("coins") == 10 and Game.has("bread", 2) and Game.has("bronze_axe") and not Game.has("oak_logs") and int(Game.bank[Game.bank_index("iron_arrow")].qty) == 40, "the goblin post takes everything but tools, food and coins")
+	t.check(Game.count("coins") == 10 and Game.has("bread", 2) and Game.has("bronze_axe") and not Game.has("oak_logs") and int(Game.bank[Game.bank_index("iron_arrow")].qty) == 40, "the snib post takes everything but tools, food and coins")
 	Game.hud.auto_choose = -1
 	t.check(k.things("goblin_postbox").size() == 12, "there are twelve postboxes")
 	Game.give("coins", 50)

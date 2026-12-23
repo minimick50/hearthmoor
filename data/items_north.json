@@ -313,7 +313,7 @@
   "untradeable": true
  },
  "reply_marla": {
-  "name": "A recipe, for goblins",
+  "name": "A recipe, for snibs",
   "examine": "Step one is \"wash your hands\". Step two is \"no, really\".",
   "value": 0,
   "model": "letter",
@@ -322,7 +322,7 @@
   "untradeable": true
  },
  "reply_aldous": {
-  "name": "A blessing, for goblins",
+  "name": "A blessing, for snibs",
   "examine": "It blesses them at some length, and asks for the hand bell back.",
   "value": 0,
   "model": "letter",
@@ -331,7 +331,7 @@
   "untradeable": true
  },
  "reply_rhea": {
-  "name": "A threat, for goblins",
+  "name": "A threat, for snibs",
   "examine": "It is four words long. One of them is \"or\".",
   "value": 0,
   "model": "letter",
@@ -341,7 +341,7 @@
  },
  "mailbag_hat": {
   "name": "Mailbag hat",
-  "examine": "Fashion is what the biggest goblin is wearing.",
+  "examine": "Fashion is what the biggest snib is wearing.",
   "value": 900,
   "model": "coif",
   "col": "#a68d5b",

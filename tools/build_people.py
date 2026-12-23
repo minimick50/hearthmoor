@@ -346,6 +346,104 @@ def goblin_face(m):
         q = lambda a, b, c, d, y: [(a*x, y, c), (b*x, y+.012, c), (b*x, y+.012, d), (a*x, y, d)]; fl = [(0, 1, 2, 3)] if x > 0 else [(3, 2, 1, 0)]; m._add(q(.026, .066, 1.706, 1.730, -.112), fl, "#f2d83a"); m._add(q(.040, .052, 1.706, 1.730, -.114), fl, "#1a1410"); m._add(q(.018, .076, 1.730, 1.744, -.116), fl, "#9aa08a", "skin")
         m.cyl((x*.042, -.116, 1.618), .010, .002, .044, "#f0e8d0", 4, base=True)
     m.bone = "jaw"; m._add([(-.060, -.112, 1.606), (.060, -.112, 1.606), (.054, -.120, 1.622), (-.054, -.120, 1.622)], [(0, 1, 2, 3)], "#4a2a24")
+# ------------------------------------------------------------------ Snibs: small, the colour of heather, and dressed in what was not nailed down
+@part
+def snib_face(m):
+    """A wide head with most of it below the eyes, a nose like a potato, and ears that hang."""
+    m.bone = "head"; n = 14; prof = [(1.548, .052, .058, .034), (1.572, .100, .100, .066), (1.606, .134, .122, .092), (1.648, .142, .120, .108), (1.694, .131, .108, .114), (1.740, .112, .095, .110), (1.782, .084, .074, .088), (1.812, .046, .042, .052)]
+    m.loft([oval((0, 0, z), rx, f, n, 2.2, back=b) for z, rx, f, b in prof], lambda k, i: ("#d6ccd2", "#e6dce2", "#f4ecf0", W, W, W, "#f6f0f4")[k], "skin")
+    m.ball((0, -.158, 1.668), .050, "#ffdcd8", (1.12, 1.05, .94), 2, .02, mat="skin"); m.ball((0, -.118, 1.606), .040, "#efe2e6", (1.9, .7, .62), 1, mat="skin")
+    for x in (-1, 1):
+        m.ball((x*.058, -.103, 1.722), .025, "#fff6dc", (1, .55, 1.15), 1); m.ball((x*.052, -.117, 1.720), .011, "#1a1216", (1, .6, 1.2), 1)
+        m.box((x*.062, -.112, 1.752), (.062, .022, .014), W, (0, x*-16, 0), top=.7, mat="hair")
+        ear = [(x*.118, .012, 1.742), (x*.172, .016, 1.752), (x*.208, .016, 1.700), (x*.222, .010, 1.610), (x*.214, .002, 1.525), (x*.200, -.002, 1.478)]
+        m.loft(tube(ear, [(.020, .030), (.018, .040), (.016, .052), (.015, .058), (.013, .046), (.004, .012)], 6), [W, W, "#f0e4ea", "#e4d4dc", "#d8c4ce"], "skin")
+        m.ball((x*.082, -.092, 1.640), .030, "#ffd4d0", (1, .5, .8), 1, mat="skin")
+    m.bone = "jaw"; m._add([(-.066, -.124, 1.592), (.066, -.124, 1.592), (.060, -.136, 1.604), (-.060, -.136, 1.604)], [(0, 1, 2, 3)], "#4a2432"); m.box((.026, -.134, 1.610), (.017, .012, .022), "#fff4dc", (0, 6, 0), top=.7)
+@part
+def snib_tuft(m):
+    m.bone = "head"
+    for k, (a, l) in enumerate(((-34, .11), (-12, .15), (10, .17), (30, .12), (52, .08))): r = math.radians(a); m.loft(tube([(math.sin(r)*.03, .02+.012*k, 1.800), (math.sin(r)*.07, .03+.012*k, 1.800+l*.7), (math.sin(r)*.14, .05+.012*k, 1.800+l)], [.022, .015, .002], 5), W, "hair")
+def upside(m, prof, col, mat="vc", tex="flat", n=16, at=(0, .006, 0), tilt=(0, 0, 0)): m.bone = "head"; m.loft([oval((at[0], at[1], z), r, r*1.03, n, 2, tilt) for z, r in prof], col, mat, tex=tex)
+@part
+def basin(m):
+    """A pudding basin, with the string still round it."""
+    upside(m, [(1.742, .150), (1.744, .162), (1.758, .163), (1.762, .152), (1.800, .146), (1.828, .138), (1.866, .118), (1.894, .086), (1.896, .068), (1.908, .066)], lambda k, i: "#5a7fb8" if k == 4 else ("#e4dac4" if k in (0, 1, 7) else "#f6eedc"), tilt=(5, 4, 0))
+    m.ring((0, .006, 1.770), .153, .006, "#b08a52", 16, 4); m.box((.10, -.128, 1.762), (.012, .012, .060), "#b08a52", (0, 24, 0)); m.box((.118, -.122, 1.768), (.012, .012, .050), "#b08a52", (0, -30, 0))
+@part
+def colander(m):
+    prof = [(1.738, .158), (1.744, .172), (1.756, .170), (1.760, .154), (1.800, .148), (1.850, .122), (1.888, .078), (1.900, .030)]; upside(m, prof, W, "head", "metal", tilt=(-6, 0, 0))
+    for z, r, k in ((1.782, .152, 14), (1.812, .147, 14), (1.842, .130, 12), (1.868, .106, 9)):
+        for i in range(k): a = 2*math.pi*(i+.5*(k % 4 > 1))/k; m.ball((math.cos(a)*r, .006+math.sin(a)*r, z-.012*math.sin(a)*1.4), .0085, "#2a2430", (1, 1, 1), 0)
+    for x in (-1, 1): m.ring((x*.186, .006, 1.752), .030, .007, G, 9, 4, (0, 0, 0), mat="head", tex="metal")
+    for a in (90, 210, 330): m.box((math.cos(math.radians(a))*.060, .006+math.sin(math.radians(a))*.060, 1.905), (.014, .014, .034), G, mat="head", tex="metal")
+@part
+def flowerpot(m):
+    """Something is still growing in it. Snibs look after it."""
+    c = "#b8623c"; upside(m, [(1.738, .150), (1.740, .166), (1.782, .160), (1.784, .146), (1.900, .108), (1.902, .090)], [shade(c, .8), c, shade(c, 1.12), c, shade(c, 1.1)], tilt=(3, -5, 0))
+    m.loft(tube([(0, .01, 1.895), (.012, .010, 1.96), (-.004, .008, 2.03)], [.008, .007, .006], 5), "#5c8a3c"); [m.ball((x, .008, z), .020, "#6d9a44", (1.5, .5, .45), 1, rot=(0, r, 0)) for x, z, r in ((.034, 1.945, -28), (-.026, 1.975, 30))]
+    [m.ball((-.004+math.cos(a)*.034, -.004, 2.040+math.sin(a)*.034), .019, "#fdf6ea", (1, .45, 1), 1) for a in [k*math.tau/7 for k in range(7)]]; m.ball((-.004, -.014, 2.040), .019, "#f2b830", (1, .6, 1), 1)
+@part
+def cosy(m):
+    """A tea-cosy. The ears go through where the handle and the spout did."""
+    m.bone = "head"; prof = [(1.700, .136), (1.722, .146), (1.770, .142), (1.815, .128), (1.858, .104), (1.896, .070), (1.918, .034)]; ring = lambda z, r: [Vector((math.cos(a)*r*(1+.045*(i % 2)), .006+math.sin(a)*r*(1+.045*(i % 2)), z+.050*max(0, -math.sin(a)))) for i, a in enumerate([2*math.pi*k/24 for k in range(24)])]
+    m.loft([ring(z, r) for z, r in prof], lambda k, i: W, "head", tex="fur"); m.loft([ring(1.694, .145), ring(1.726, .154)], W, "trim", tex="fur", caps=(False, False)); m.loft([ring(1.792, .140), ring(1.822, .131)], W, "trim", tex="fur", caps=(False, False)); m.ball((0, .006, 1.950), .044, W, sub=1, rough=.14, mat="trim", tex="fur")
+@part
+def funnel(m): upside(m, [(1.744, .152), (1.748, .166), (1.758, .160), (1.836, .060), (1.850, .034), (1.960, .022), (1.962, .012)], [G, W, W, W, G, D], "head", "metal", tilt=(0, 6, 0)); m.ring((.150, .006, 1.776), .022, .006, G, 8, 4, (90, 0, 0), mat="head", tex="metal")
+@part
+def plunger(m):
+    """The mark of a plumber."""
+    c = "#a8442e"; upside(m, [(1.742, .140), (1.744, .158), (1.768, .156), (1.810, .140), (1.846, .098), (1.862, .050), (1.892, .040)], [shade(c, .7), c, shade(c, 1.15), c, shade(c, .9), c]); m.cyl((0, .006, 1.885), .019, .017, .270, dye("#b98a52", "grain"), 7, base=True); m.ball((0, .006, 2.158), .022, "#b98a52", sub=1)
+@part
+def curtain(m):
+    """Somebody's front room curtain, with the rings on."""
+    fl = lambda k, i: ("#e8e0e4", W, "#f4eef0", W, "#eee6ea", W)[(i*5+k) % 6]; R, B = skirtrings([(.520, .262, .206, .216), (.66, .238, .182, .190), (.80, .212, .152, .160), (.93, .190, .134, .140)], 14)
+    for r in R[:2]:
+        for i, p in enumerate(r): k = 1.05 if i % 2 else .95; p.x *= k; p.y *= k
+    m.loft(R, fl, "shirt", tex="cloth", bones=B); m.loft(body(.020, 1, 7, 14, flare={3: (.030, .040), 2: (.034, .044), 4: (.012, .020)}), fl, "shirt", tex="cloth", bones=TB[1:7])
+    m.loft([oval((0, 0, z), .186+g, .132+g, 14, 2.3, back=.140+g) for z, g in ((.930, .010), (.968, .008))], W, "trim", tex="cloth", bones=["hips", "hips"], caps=(False, False)); m.bone = "hips"; m.box((.060, -.150, .930), (.030, .016, .100), W, (0, 12, 0), mat="trim"); m.box((.030, -.150, .925), (.028, .016, .085), W, (0, -14, 0), mat="trim")
+    rng = random.Random(4)
+    def flower(p, q, c, b): m.bone = b; m.ball(p, .026, c, (1, .30, 1) if abs(q) < .5 else (.30, 1, 1), 1, rot=(0, 0, math.degrees(q)*0)); m.ball((p[0]*1.02, p[1]*1.045, p[2]), .010, "#f6d860", (1, .5, 1) if abs(q) < .5 else (.5, 1, 1), 0)
+    for x, z, y in ((-.10, 1.36, -.148), (.08, 1.27, -.166), (-.05, 1.16, -.172), (.11, 1.08, -.158)): flower((x, y, z), 0, ("#d8607a", "#e89a4a")[z > 1.2], "chest" if z > 1.2 else "torso")
+    for x, z, y in ((-.13, .84, -.128), (.02, .80, -.156), (.15, .72, -.132), (-.09, .68, -.166), (.06, .60, -.186)): flower((x, y, z), 0, ("#d8607a", "#7a8ad0")[int(z*100) % 2], ("legL" if x > 0 else "legR", "hips", .4))
+    m.bone = "chest"
+    for k in range(7): a = math.radians(200+140*k/6); m.ring((math.cos(a)*.150, .004+math.sin(a)*.112, 1.468), .022, .0055, GOLD, 8, 4, (90, 0, math.degrees(a)+90), tex="metal")
+@part
+def snib_arms(m):
+    for s, x in SIDES: m.loft(flip(arm(x, -.004, 2, 9, {6: .004, 7: .008, 8: .010}), x), lambda k, i: W if k < 4 else "#f4e8ee", "skin", bones=AB(s)[2:9]); m.loft(flip(arm(x, .014, 0, 4, {3: .016}), x), fold, "shirt", tex="cloth", bones=AB(s)[:4])
+@part
+def snib_legs(m):
+    m.loft(body(.002, 0, 3), G, "legs", tex="cloth", bones=TB[:3])
+    for s, x in SIDES:
+        m.loft(flip(leg(x, .006, 0, 5), x), fold, "legs", tex="cloth", bones=LB(s)[:5]); m.loft(flip(leg(x, .004, 4, 9), x), lambda k, i, q=(x > 0): (W, "#c8485a", W, "#c8485a")[(k+q) % 4], "socks", tex="cloth", bones=LB(s)[4:9])
+@part
+def tea_tray(m):
+    """Worn in front, on string. It has a view of the seaside on it."""
+    m.bone = "chest"; m.loft([[Vector((p.x, -.170-g, 1.262+p.y)) for p in oval((0, 0, 0), .188-i_, .150-i_, 16, 3)] for g, i_ in ((-.012, .0), (.010, .0), (.012, .014), (.002, .022))], W, "plate", tex="metal")
+    m._add([Vector((p.x, -.1735, 1.262+p.y)) for p in oval((0, 0, 0), .160, .122, 16, 3)], [tuple(range(16))], "#8cc4d8"); m._add([(-.155, -.1745, 1.185), (.155, -.1745, 1.185), (.158, -.1745, 1.262), (.05, -.1745, 1.250), (-.06, -.1745, 1.270), (-.158, -.1745, 1.255)], [(0, 1, 2, 3, 4, 5)], "#3f7fa8"); m._add([(-.02, -.1755, 1.262), (.07, -.1755, 1.262), (.02, -.1755, 1.345)], [(0, 1, 2)], "#fdf6ea"); m._add([(-.05, -.1757, 1.258), (.09, -.1757, 1.258), (.06, -.1757, 1.236), (-.02, -.1757, 1.236)], [(3, 2, 1, 0)], "#b8623c")
+    for x in (-1, 1): m._add([(x*.110, -.160, 1.395), (x*.124, -.156, 1.395), (x*.105, -.030, 1.512), (x*.090, -.034, 1.512)], [(0, 1, 2, 3) if x > 0 else (3, 2, 1, 0)], "#c8a868"); m.ring((x*.205, -.176, 1.262), .034, .008, G, 8, 4, (90, 0, 0), mat="plate", tex="metal")
+@part
+def pan_lids(m):
+    for s, x in SIDES: m.bone = "arm"+s; m.loft(tube([(x*.196, 0, 1.462), (x*.238, 0, 1.488), (x*.262, 0, 1.502), (x*.270, 0, 1.506)], [.122, .112, .060, .010], 12, side=(0, 1, 0)), [G, W, W], "plate", tex="metal"); m.cyl((x*.272, 0, 1.500), .014, .022, .034, "#2a2018", 7, (0, x*62, 0), base=True)
+
+# ------------------------------------------------------------------ what the dead were wearing. They had only just got off to sleep
+@part
+def night_hat(m):
+    """Long, striped, and down over one ear."""
+    P = [(0, .006, 1.762), (0, .010, 1.815), (.012, .016, 1.872), (.060, .030, 1.918), (.130, .042, 1.905), (.176, .046, 1.838), (.190, .046, 1.760)]; m.bone = "head"
+    m.loft([oval(P[0], .112, .124, 14), oval(P[1], .108, .118, 14)]+tube(P[2:], [.086, .062, .044, .028, .014], 14, side=(0, 1, 0), start=.5), lambda k, i: W, "head", tex="cloth"); m.loft([oval((0, .006, 1.748), .120, .132, 14), oval((0, .006, 1.790), .119, .131, 14)], W, "trim", tex="fur", caps=(False, False)); m.ball((.194, .046, 1.728), .034, W, sub=1, rough=.12, mat="trim", tex="fur")
+    for k, t in enumerate((.30, .62)): a, b = Vector(P[2+k]), Vector(P[3+k]); m.loft(tube([a.lerp(b, .25), a.lerp(b, .75)], [.090-.024*k, .074-.024*k], 14), W, "trim", tex="cloth", caps=(False, False))
+@part
+def night_shirt(m):
+    """Open down the front. There is not much to keep warm."""
+    R = []; B = []
+    for z, rx, f, b, bn in ((.42, .262, .200, .222, "legs"), (.62, .236, .176, .196, "legs"), (.84, .206, .150, .168, "hips"), (1.02, .182, .134, .142, "hips"), (1.20, .188, .140, .138, ("torso", "chest", .6)), (1.36, .214, .146, .142, "chest"), (1.46, .196, .118, .122, "chest"), (1.505, .126, .088, .096, "chest")):
+        gap = 26-10*(z > 1.3); ring = [Vector((math.sin(a)*rx*(1+.03*(i % 2)), -math.cos(a)*(f if math.cos(a) > 0 else b), z)) for i, a in enumerate([math.radians(gap+(360-2*gap)*k/17) for k in range(18)])]; R.append(ring); B.append([("legL" if p.x > 0 else "legR", "hips", .55 if z < .5 else .4) for p in ring] if bn == "legs" else bn)
+    m.loft([list(reversed(r)) for r in R], fold, "shirt", tex="cloth", bones=[list(reversed(b)) if isinstance(b, list) else b for b in B], closed=False)
+    for s, x in SIDES: m.loft(flip(arm(x, .016, 0, 7, {4: .010, 5: .014, 6: .024}), x), fold, "shirt", tex="cloth", bones=AB(s)[:7], caps=(True, False))
+@part
+def slippers(m):
+    for s, x in SIDES: foot(m, s, x, W, "feet", .012); m.bone = "foot"+s; m.ball((x*.100, -.128, .090), .030, "#fdf6ea", sub=1, rough=.14, tex="fur"); m.loft(tube([(x*.098, .012, .080), (x*.098, .012, .118)], [(.062, .068), (.064, .070)], 8), "#fdf6ea", tex="fur", caps=(False, False))
 def knob(m, a, b, r, k=1.75, mat="bone", n=5, bones=None):
     a, b = Vector(a), Vector(b); d = b-a; P = [a, a+d*.10, a+d*.24, a+d*.76, a+d*.90, b]; m.loft(tube(P, [r*k*.6, r*k, r, r, r*k, r*k*.6], n), W, mat, bones=bones)
 @part

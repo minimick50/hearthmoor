@@ -132,7 +132,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Game.world.projectile(p, n, thrown_col if is_thrown else Color("#b58a55"), delay, is_thrown)
 		_:
 			var md: String = Game.weapon().get("model", "")
-			p.model.play("stab" if md in ["dagger", ""] else "slash", 0.6)
+			p.model.play("stab" if md in ["dagger", "toasting_fork", ""] else "slash", 0.6)
 	if out_of:
 		Game.equip.erase("weapon" if is_thrown else "ammo")
 		if is_thrown:
@@ -252,7 +252,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	if n.id == "goblin" and Game.quests.ledger == 1 and not Game.has("stolen_ledger"):
 		if int(Game.kills.goblin) % 3 == 0 or randf() < 0.3:
 			Game.world.drop_item("stolen_ledger", 1, n.center_tile())
-			Game.say("The goblin drops a chewed ledger.", Color("#7f0000"))
+			Game.say("The snib drops a chewed ledger.", Color("#7f0000"))
 	if n.id == "hollow_king":
 		if Game.quests.king == 3:
 			Game.give("hollow_crown")

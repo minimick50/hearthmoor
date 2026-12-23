@@ -117,7 +117,7 @@ func run(id: String, opt: String) -> void:
 			await npc("Better agility brings your run energy back faster. There's a shortcut over the river to the south, too, at level 15.")
 		"villager": await npc(["Lovely weather today.", "Have you seen the Exchange? You can buy nearly anything.", "I heard howling in the Ashfields last night.", "Don't go into the crypt. Nobody comes back.", "Mind your purse. There are thieves about."].pick_random())
 		"adventurer": await adventurer(who as Adventurer, opt)
-		"farmer": await npc(["These crops won't grow themselves.", "The goblins took my best hat.", "You can grind wheat at the mill just up there."].pick_random())
+		"farmer": await npc(["These crops won't grow themselves.", "The snibs took my best hat.", "You can grind wheat at the mill just up there."].pick_random())
 	Game.hud.end_talk(self)
 
 var talk_done := false
@@ -262,7 +262,7 @@ func guide() -> void:
 func trader() -> void:
 	match int(Game.quests.ledger):
 		0:
-			await npc("Goblins! They ran off with my ledger. I can't tell who owes me what!")
+			await npc("Snibs! They ran off with my ledger. I can't tell who owes me what!")
 			match await ask(["I'll get it back. (Start quest)", "What are you selling?", "Bad luck."]):
 				0:
 					Quest.begin("ledger")
@@ -276,7 +276,7 @@ func trader() -> void:
 					Quest.finish("ledger")
 					await npc("It is! A bit chewed, but I can read it. Here, you've earned this.")
 			else:
-				await npc("Any sign of my ledger? The goblin camp is north-west of town.")
+				await npc("Any sign of my ledger? The snib camp is north-west of town.")
 				if await ask(["I'm still looking.", "What are you selling?"]) == 1: Game.hud.open_shop("general")
 		_:
 			await npc("My favourite customer! What can I get you?")
@@ -364,7 +364,7 @@ func slayer(quick: bool) -> void:
 		match await ask(["I need an assignment.", "Lore rewards", "Goodbye."]):
 			0:
 				assign()
-				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the goblin camp", "goblin_brute": "the goblin camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
+				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the snib camp", "goblin_brute": "the snib camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
 				await npc("Your assignment is to kill %d x %s. You'll find them in %s." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower(), where])
 				Game.quests_changed.emit()
 			1: await rewards()

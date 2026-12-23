@@ -3450,7 +3450,7 @@
   "col2": "#6b4a2b"
  },
  "goblin_tooth": {
-  "name": "Goblin tooth",
+  "name": "Snib tooth",
   "examine": "An ingredient for draughts.",
   "value": 8,
   "model": "fang",
@@ -4314,5 +4314,63 @@
    }
   },
   "untradeable": true
+ },
+ "toasting_fork": {
+  "name": "Toasting fork",
+  "examine": "Three prongs. One for the bread, and two for anybody who asks for it back.",
+  "value": 16,
+  "model": "toasting_fork",
+  "col": "#8d8986",
+  "col2": "#6b4a2b",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 1
+   },
+   "bonus": {
+    "atk_melee": 5,
+    "str": 4
+   }
+  },
+  "speed": 4
+ },
+ "bedpost": {
+  "name": "Bedpost",
+  "examine": "Turned oak, with a brass knob on. There were four of them, and then there was an argument.",
+  "value": 420,
+  "model": "bedpost",
+  "col": "#c89a3a",
+  "col2": "#6b4426",
+  "equip": {
+   "slot": "weapon",
+   "req": {
+    "attack": 10
+   },
+   "bonus": {
+    "atk_melee": 15,
+    "str": 21
+   }
+  },
+  "speed": 6
+ },
+ "warming_pan": {
+  "name": "Warming pan",
+  "examine": "Full of coals, it warms a bed. Empty, it stops an arrow.",
+  "value": 460,
+  "model": "warming_pan",
+  "col": "#b87a3e",
+  "col2": "#6b4426",
+  "equip": {
+   "slot": "shield",
+   "req": {
+    "defence": 10
+   },
+   "bonus": {
+    "def_melee": 15,
+    "def_ranged": 17,
+    "def_magic": 0,
+    "atk_magic": -4
+   }
+  }
  }
 }

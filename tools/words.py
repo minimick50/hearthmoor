@@ -22,6 +22,7 @@ PLAIN = [
     *[word(a + " potions", b + " potions") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"))],
     word("arrowtips", "arrowheads"), word("dart tips", "dart points"), word("potion", "draught"), word("potions", "draughts"),
     word("prayer points", "candlelight"), word("quest points", "favours"), word("quest point", "favour"), word("combat level", "renown"), word("combat levels", "renown"),
+    (re.compile(r"\bGOBLIN\b"), lambda m: "SNIB"), word("goblins", "snibs"), word("goblin", "snib"), word("goblins'", "snibs'"),
     word("inventory", "satchel"), (re.compile(r"\byour bag\b"), lambda m: "your satchel"), (re.compile(r"\bYour bag\b"), lambda m: "Your satchel"),
     word("special attack", "flourish"), word("special attacks", "flourishes"), word("collection log", "keepsake book"), word("skillcape", "mantle"), word("cape of mastery", "mantle"), word("auto retaliate", "fight back")]
 S = "|".join(k for k in SKILLS if k not in ("Hitpoints", "Prayer"))
@@ -61,6 +62,8 @@ def name(t):
     return prose(t) + dose
 STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
 def script(line):
+    # One word on its own is mostly an id. These are names.
+    line = re.sub(r'("(?:name|title)": ")(Goblins?)(")', lambda m: m.group(1) + prose(m.group(2)) + m.group(3), line)
     # Comments are for whoever reads the code. Only what is in quotes changes, and only if it is words and not the name of something.
     def one(m):
         t = m.group(1)

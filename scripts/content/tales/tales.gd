@@ -4,7 +4,7 @@ extends Pack
 const D := preload("res://scripts/content/delves/rows.gd")
 ## The fires in the five towns: which one it is to the Hearth and the Embers, and what happens when it is lit again.
 const HEARTHS := [["home", "The baker's boy cheers. The kettle was on."], ["tallow", "Four hundred candles in the street lean towards it."], ["kettle", "Something in the Great Kettle turns over, and purrs."], ["sands", "It is forty degrees in the shade. They are glad of it all the same."], ["roof", "The snow on the roof sits up and listens."]]
-const NOTES := {15: "\"DAY 1. Tied string to rope. The candle says that I am going the wrong way. I am not taking directions from a candle. P.T.\"", 20: "\"DAY 6. Followed string. String had been moved. Goblins say they did not move it. Goblins say that the FLOOR moved. P.T.\"", 25: "\"DAY 11. Bees very kind. Heard shouting through the wall, east. It is three people having one argument. Going to sort it out. I am good with people. P.T.\""}
+const NOTES := {15: "\"DAY 1. Tied string to rope. The candle says that I am going the wrong way. I am not taking directions from a candle. P.T.\"", 20: "\"DAY 6. Followed string. String had been moved. Snibs say they did not move it. Snibs say that the FLOOR moved. P.T.\"", 25: "\"DAY 11. Bees very kind. Heard shouting through the wall, east. It is three people having one argument. Going to sort it out. I am good with people. P.T.\""}
 const CRACKS := {35: 9, 45: 12, 55: 15}
 
 func _init() -> void: id = "tales"

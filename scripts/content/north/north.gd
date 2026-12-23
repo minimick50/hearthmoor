@@ -88,7 +88,7 @@ func gaffer() -> Array: return [
 	["ogre", "You had dinner with the ogre? What was it like? No, not the dinner."],
 	["canary", "They got their tea back at the mine. I was on strike once. Nobody noticed. I was retired."],
 	["charcoal", "Nettie's smiling. I didn't know it did that. Her face, I mean."],
-	["post", "I got a letter! It was from a goblin. It said \"HELLO\". It's the nicest one I've had in years."]]
+	["post", "I got a letter! It was from a snib. It said \"HELLO\". It's the nicest one I've had in years."]]
 
 # ---------------------------------------------------------------- what the player does
 func act(o: WorldObject, opt: String) -> bool:
@@ -166,7 +166,7 @@ func item_options(item: String) -> Array:
 	return []
 
 const READ := {"policy": "\"This policy covers the holder against all perils, except spiders, webs, caves, and trees with doors.\"", "tilda_letter": "\"Dear all. Tea is not a human right. I looked it up. You are sacked. Regards, T. Crake.\"", "receipts": "\"Received with thanks.\" There are forty of them, all signed with a row of notches: wide ones, thin ones, and four like barleycorns.",
-	"reply_marla": "\"Dear goblins. One: wash your hands. Two: no, really. Three: flour...\" It goes on to a very decent loaf.", "reply_aldous": "\"May your fires be warm and your roofs be yours.\" He has crossed out \"and not somebody else's\".", "reply_rhea": "\"Behave. Or else. Rhea.\""}
+	"reply_marla": "\"Dear snibs. One: wash your hands. Two: no, really. Three: flour...\" It goes on to a very decent loaf.", "reply_aldous": "\"May your fires be warm and your roofs be yours.\" He has crossed out \"and not somebody else's\".", "reply_rhea": "\"Behave. Or else. Rhea.\""}
 
 func item_act(item: String, slot: int, opt: String) -> bool:
 	if opt == "Read" and item.begins_with("mail_"): Game.say("It says: \"%s\"" % DB.items[item].examine if item != "mail_reeve" else "\"The Reeve. By hand.\" The writing is perfect. The ink has not dried, and it has been in a bag for a month.", Color("#5a3a1a")); return true
