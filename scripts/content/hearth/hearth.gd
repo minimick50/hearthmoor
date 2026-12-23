@@ -53,7 +53,8 @@ func tables() -> Dictionary:
 			var here := d == FOLK
 			npcs[k] = {"name": d[k][0], "examine": d[k][1], "model": "human", "look": k, "options": ["Talk-to"], "if": (func() -> bool: return Hearth.step() >= 1 and evening()) if here else (func() -> bool: return Hearth.has("band") and evening())}
 			looks[k] = {"skin": d[k][4][0], "hair": d[k][4][1], "shirt": d[k][4][2], "legs": d[k][4][3], "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": d[k][3]}
-	var things := {"ha_hearth": {"name": "The Hearth", "model": "ha_cold", "opt": ["Look-at"], "ex": "The town is named after it. There is a bird's nest in it.", "size": [3, 3], "h": 1.4}}
+	var things := {"ha_hearth": {"name": "The Hearth", "model": "ha_cold", "opt": ["Look-at"], "ex": "The town is named after it. There is a bird's nest in it.", "size": [3, 3], "h": 1.4},
+		"ha_hive": {"name": "Beehive", "model": "ha_hive", "opt": ["Look-at"], "ex": "They are very busy, and they would like you to know it.", "h": 1.2, "gate": true, "if": func() -> bool: return Hearth.has("beds")}}
 	for m: String in PLACES:
 		var q: Array = PLACES[m]
 		things["ha_" + m] = {"name": Hearth.MAKE[m].name, "model": q[2], "opt": q[3], "ex": q[4], "size": q[1], "h": q[5], "free": q[6] or not q[7].is_empty(), "station": "range" if m == "oven" else "", "if": func() -> bool: return Hearth.has(m) or Hearth.site() == m}
@@ -62,11 +63,13 @@ func tables() -> Dictionary:
 		"QUESTS": {"keeping": {"giver": "ha_wilf", "name": "Keeping the Fire", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Wilf Tallow, by the cold Hearth in the middle of Hearthmoor.",
 			"stages": {1: "The Hearth burns on what people have been doing. I need to have done a bit of three different things (ten turns at each is plenty), and then tell Wilf Tallow.", 2: "Now it wants lighting. I need a log, any log, and a tinderbox, and then I can light the Hearth."},
 			"rewards": {"xp": {"firemaking": 400}, "text": ["A fire in the middle of Hearthmoor", "From now on, everything you do feeds it"]}}},
+		"TRACKS": {"fiddles": ["The Damp Fiddles", "The bandstand in Hearthmoor, of an evening."]},
 		"COLLECTION": {}}
 
 func build(m: MapData) -> void:
 	m.obj("ha_hearth", AT.x, AT.y)
 	for k: String in PLACES: m.obj("ha_" + k, PLACES[k][0].x, PLACES[k][0].y, 0, {"make": k})
+	m.obj("ha_hive", 70, 71)
 	m.npc("ha_wilf", 65, 62, 1)
 	for d: Dictionary in [FOLK, PLAYERS]: for k: String in d: m.npc(k, d[k][2].x, d[k][2].y, 0)
 	m.npc("ha_old", 72, 65, 0)
@@ -153,6 +156,7 @@ func tick() -> void:
 		_is_evening = evening()
 		if Hearth.lit() and _is_evening and Hearth.beside(): Game.say("People are coming out to sit by the fire.", Color("#7f0000"))
 	var p: Player = Game.player
+	if p != null: Game.world.strike_up("fiddles", Hearth.has("band") and evening() and not Game.world.in_depths and p.dist(Vector2i(58, 58)) < 16)
 	if p == null or p.tile.x < 40 or p.tile.x > 86 or p.tile.y < 40 or p.tile.y > 86: return
 	# The hood is out of the way while the player is behind it.
 	if Hearth.has("hood"):
@@ -214,6 +218,7 @@ func act(o: WorldObject, opt: String) -> bool:
 				Game.say(o.def.examine)
 				if Hearth.lit(): View.open()
 		return true
+	if o.id == "ha_hive": Game.say(o.def.examine); return true
 	var m: String = o.data.make
 	if opt == "Give":
 		var n := Hearth.give()

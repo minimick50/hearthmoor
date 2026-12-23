@@ -88,7 +88,6 @@ func dress() -> void:
 	var home := Packs.named("hearth")
 	if home != null: home.call("_flame")
 
-var _told := 0
 func tick() -> void:
 	if not Game.flags.has("ember"): return
 	if not Game.has("ember_pot"): Game.flags.erase("ember"); dress(); return

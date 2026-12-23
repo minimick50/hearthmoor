@@ -227,7 +227,6 @@ func refresh_combat() -> void:
 ## You, in the middle, with a loop for everything you can put on down both sides.
 const WORN := {"head": [0, 0], "neck": [0, 1], "body": [0, 2], "hands": [0, 3], "legs": [0, 4], "feet": [0, 5], "cape": [1, 0], "ring": [1, 1], "weapon": [1, 2], "shield": [1, 3], "ammo": [1, 4]}
 const GHOSTS := {"head": "iron_helm", "cape": "red_cape", "neck": "gold_amulet", "ammo": "iron_arrow", "weapon": "iron_sword", "body": "iron_platebody", "shield": "iron_shield", "legs": "iron_platelegs", "hands": "leather_vambraces", "feet": "leather_boots", "ring": "gold_ring"}
-const SLOT_NAMES := {"head": "Head", "cape": "Shoulders", "neck": "Neck", "ammo": "Quiver", "weapon": "Right hand", "body": "Body", "shield": "Left hand", "legs": "Legs", "hands": "Hands", "feet": "Feet", "ring": "Finger"}
 var _figure: SubViewportContainer
 var _turn := -0.45
 

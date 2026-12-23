@@ -56,6 +56,7 @@ func tables() -> Dictionary:
 			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It is dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Jory is going to let the brightest moth go, and I am going to follow it and see where it takes the light. It has to be night, and I must not lose sight of it.",
 				3: "There is a market on the moor, north of the forest road, that is only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Jory can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Jory's lamplight in a jar. I should take it back to him."},
 			"rewards": {"xp": {"hunter": 900, "firemaking": 400}, "items": [["moth_dust", 40]], "text": ["The Moth Market, every night, on the moor north of the forest road"]}}},
+		"TRACKS": {"moths": ["Ten Past Two in the Morning", "The Moth Market."]},
 		"COLLECTION": {"After Dark": ["moon_hood", "moon_shirt", "moon_skirt", "moon_slippers", "moth_cloak", "hand_lantern", "morning_dew"]}}
 
 static func _look(skin: String, hair: String, shirt: String, legs: String, trim: String, parts: Array, head := "#f1e7d8") -> Dictionary:
@@ -115,6 +116,7 @@ func tick() -> void:
 			elif k % 10 == 1: Game.say("The grass is wet. There is dew to be had, for an hour or so.", Color("#2050a0"))
 	if Game.ticks % 3 == 0:
 		for n in Game.world.npcs: if n.awake and n.model != null and (n.id.begins_with("moth_") or n.id == "mo_guide") and not _bright.has(n.model.get_instance_id()): _glow(n)
+	Game.world.strike_up("moths", open_now() and not Game.world.in_depths and Game.player.dist(Vector2i(X0 + 6, Z0 + 5)) < 13)
 	_hand_light()
 	if _moth != null: _chase()
 

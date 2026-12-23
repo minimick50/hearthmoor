@@ -27,7 +27,7 @@ func tables() -> Dictionary:
 			"rewards": {"xp": {"firemaking": 6000, "attack": 5000, "defence": 5000, "slayer": 4000}, "items": [["keeper_coat", 1], ["gran_ladle", 1]], "text": ["Wilf's coat. He says that you've earned it more than he has"]}}},
 		"COLLECTION": {"Hearthmoor's Own": ["keeper_coat", "gran_ladle"]}}
 
-func gifts() -> Array: return ["torn_page"]
+func gifts() -> Array: return ["torn_page", "keeper_coat", "gran_ladle"]
 
 func build_late(m: MapData) -> void:
 	m.npc("wh_fib", 60, 63, 1)

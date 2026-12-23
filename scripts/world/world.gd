@@ -39,6 +39,11 @@ var split := 0.3
 var sea_paint: ShaderMaterial
 ## A climate that a quest puts in place of the usual one, for as long as it is set.
 var mood := ""
+## A tune that somebody is playing here, in place of the usual one.
+var tune := ""
+func strike_up(what: String, on: bool) -> void:
+	if on: tune = what
+	elif tune == what: tune = ""
 
 var _live: Dictionary = {}
 var _wanted: Array[int] = []
@@ -879,7 +884,7 @@ func region_check(at_once := false) -> void:
 			if not small.is_empty(): Packs.entered(small.name); Game.note("visit", small.name)
 	if Game.aboard: track = "sea"; look = "sea"
 	set_climate(look if mood == "" else mood, at_once)
-	Sfx.music(track)
+	Sfx.music(track if tune == "" else tune)
 
 ## True if the player is in a place with this name, or close to a map label with it.
 func is_in(place: String) -> bool:
