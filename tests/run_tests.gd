@@ -713,7 +713,7 @@ func test_systems() -> void:
 	# Item on item, ground, wool, water
 	fresh(); Game.add_item("shears")
 	var sh := npc("sheep"); near(sh); p.interact(sh, "Shear"); ticks(5)
-	check(Game.has("wool"), "shear a sheep"); check(sh.model.parts.has("body"), "shorn sheep still has a body")
+	check(Game.has("wool"), "shear a sheep"); check(sh.model.part_bone.has("body") and sh.model.body.mesh.get_surface_count() > 0, "shorn sheep still has a body")
 	Game.add_item("bucket", 2); Game.add_item("vial", 2); near(obj("well")); p.interact(obj("well"), "Fill"); ticks(3)
 	check(Game.count("bucket_water") == 2 and Game.count("vial_water") == 2, "fill at the well")
 	fresh(); Game.add_item("knife"); Game.add_item("normal_logs"); Actions.use_items(0, 1)

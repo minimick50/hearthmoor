@@ -74,7 +74,7 @@ var _heavy := 0.0
 func _watch_speed(delta: float) -> void:
 	# Four seconds in a row that are not smooth: paint fewer dots, if there are plenty.
 	if not OS.has_feature("editor"):
-		_heavy = _heavy + delta if delta > 1.0 / 44.0 and delta < 0.5 else maxf(0.0, _heavy - delta * 2.0)
+		_heavy = _heavy + minf(delta, 0.5) if delta > 1.0 / 44.0 and delta < 2.0 else maxf(0.0, _heavy - delta * 2.0)
 		if _heavy > 4.0:
 			_heavy = 0.0
 			if Settings.soften(): _slow = 0.0; return

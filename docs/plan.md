@@ -73,3 +73,7 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 ## 5.1: somewhere to talk
 
 A line for talking is always at the bottom left, in a room or not. On a phone, a tap on any box for typing no longer lands on the ground behind it as well. Mist, storms and blown sand are measured from the player and not from the lens, so they no longer swallow the town when the camera is drawn back, and mist is no longer twice as likely at night.
+
+## 5.2: quicker, above all from far away
+
+With the lens drawn right back the browser was asked to draw about 1,200 things for each picture, and is now asked for about 600. Nothing is drawn twice (the depth prepass is off), an animal is one mesh and not up to twenty, nothing is drawn past the end of the mist, whoever looks small is posed less often, and the belt and the compass are drawn in a few goes. A screen with more dots than its computer can paint gets a softer world and keeps sharp writing. `tests` has a suite for it, `quick`.
