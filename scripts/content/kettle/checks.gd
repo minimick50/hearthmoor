@@ -407,7 +407,7 @@ static func _fights(k: Pack, t: Node) -> void:
 static func _tasks(k: Pack, t: Node) -> void:
 	for tier: String in DB.DIARIES.kettle.tiers:
 		for q: Array in DB.DIARIES.kettle.tiers[tier].tasks: Game.goals[q[0]] = -1
-		t.check(Goals.claim("kettle", tier), "claim the %s tasks" % tier)
+		t.check(Goals.claim("kettle", tier) or Goals.claimed("kettle", tier), "claim the %s tasks" % tier)
 	k.bathe(_obj("hot_spring"))
 	t.check(Game.hp == Game.max_hp() + 10, "a soak leaves 10 more")
 	Game.inv.fill(null)

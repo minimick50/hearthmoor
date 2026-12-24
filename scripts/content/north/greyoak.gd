@@ -191,7 +191,7 @@ static func chopped(what: String) -> void:
 		Game.say("A magpie's nest falls out of the tree. Somebody above you is furious.", Color("#7f0000"))
 		Sfx.play("pickup")
 	if what == "elder_logs" and Goals.claimed("greyoak", "hard"):
-		Game.world.later(1, func() -> void: for o in Game.world.objects: if o.id == "elder" and o.depleted and o.respawn > 101: o.respawn -= 100)
+		Game.world.later(1, func() -> void: for o in Game.world.objects: if o.id == "elder" and o.depleted and o.respawn > int(DB.TREES.elder.respawn) / 2 + 1: o.respawn = int(DB.TREES.elder.respawn) / 2)
 
 static func nest(slot: int) -> void:
 	Game.remove_at(slot)

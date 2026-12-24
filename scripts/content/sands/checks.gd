@@ -357,9 +357,10 @@ static func _races(k: Pack, t: Node, _w: World, p: Player) -> void:
 	k.Race.begin(0)
 	t.ticks(12)
 	Game.give("camel_treat")
+	var treats := Game.count("camel_treat")
 	k.Race.now.temper = 80.0
 	k.Race.treat()
-	t.check(float(k.Race.now.temper) == 0.0 and not Game.has("camel_treat"), "a treat calms her")
+	t.check(float(k.Race.now.temper) == 0.0 and Game.count("camel_treat") == treats - 1, "a treat calms her")
 	k.Race._stop()
 	Game.give("rosette", 45)
 	Game.hud.auto_choose = 1

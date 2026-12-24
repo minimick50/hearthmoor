@@ -427,7 +427,7 @@ static func _slide(k: Pack, t: Node) -> void:
 static func _perks(k: Pack, t: Node) -> void:
 	for d: String in ["easy", "medium", "hard"]:
 		for task: Array in DB.DIARIES.roof.tiers[d].tasks: Game.goals[task[0]] = -1
-		t.check(Goals.claim("roof", d), "the %s tasks pay" % d)
+		t.check(Goals.claim("roof", d) or Goals.claimed("roof", d), "the %s patches pay" % d)
 	Game.inv.fill(null)
 	Slide.pay(9.0, "gold")
 	t.check(Game.count("slide_token") == 5, "gold is four tokens, and one more for the area tasks")

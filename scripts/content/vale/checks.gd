@@ -66,6 +66,8 @@ static func run(k: Pack, t: Node) -> void:
 		var hops := 0
 		while Game.has("scrap_" + tier) and steps < 24:
 			steps += 1
+			# Some of her places are bad ones to stand about in, and this isn't about that.
+			Game.hp = Game.max_hp(); p.dying = false
 			var h: Dictionary = Hunts.now(tier)
 			match h.kind:
 				"fight":
@@ -76,7 +78,7 @@ static func run(k: Pack, t: Node) -> void:
 					k.use_on(_obj(id) if _obj(id) != null else t.npc(id), "scrap_" + tier, 0)
 				"perch":
 					var r: Array = Hunts.DIG[tier][int(h.n)]
-					p.teleport(Vector2i(r[0], r[1])); t.ticks(6)
+					p.teleport(Vector2i(r[0], r[1])); for i in 6: Game.hp = Game.max_hp(); t.ticks(1)
 					t.check(Hunts.following(), "she's sitting where the scrap said: %s" % r[2])
 					if not Hunts.following(): break
 				"follow":
@@ -84,7 +86,7 @@ static func run(k: Pack, t: Node) -> void:
 					for go in 16:
 						if not Hunts.following(): break
 						var from: Vector2i = Hunts.bird.tile
-						p.teleport(from); t.ticks(1)
+						Game.hp = Game.max_hp(); p.teleport(from); t.ticks(1)
 						if Hunts.following(): hops += 1; t.check(Hunts.bird.tile != from and w.paths.same_area(from, Hunts.bird.tile) and not w.is_blocked(Hunts.bird.tile), "she lands where you can walk to")
 		t.check(Game.has("casket_" + tier) and steps >= 2 and steps <= 16 and hops >= 5, "a %s hunt ends with a stash, after %d steps and %d hops" % [tier, steps, hops])
 		k.item_act("casket_" + tier, t.slot("casket_" + tier), "Open")
@@ -177,6 +179,7 @@ static func run(k: Pack, t: Node) -> void:
 	for d: Array in Rows.DOORS: k.act(_obj("old_door", "door", d[0]), "Knock"); Game.hud.close_over()
 	t.check(Doors.known().size() == Rows.DOORS.size(), "every door can be learned")
 	for d: Array in Rows.DOORS.slice(0, 3): t.check(Doors.go(d[0]) and not w.is_blocked(p.tile), "through the door to " + d[1])
+	Game.remove_item("coins", Game.count("coins"))
 	t.check(not Doors.go("frost"), "the fourth trip in a day costs sixty coins")
 	Game.give("coins", 60)
 	t.check(Doors.go("frost") and Game.count("coins") == 0 and p.tile.x > 190, "and then it goes to Frostholm")

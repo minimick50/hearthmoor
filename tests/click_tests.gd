@@ -605,7 +605,7 @@ func ui() -> void:
 	await key(KEY_ESCAPE)
 	hud.show_tab("inv")
 	await click(mid(hud.tab_buttons["quests"]))
-	for t: String in ["Tasks", "Log", "Quests"]: await press_button(t)
+	for t: String in ["Quilts", "Log", "Quests"]: await press_button(t)
 	check(hud.panels.journal == "quests", "the journal's three lists")
 	await press_button("What next?")
 	check(hud.windows.win_name == "next", "the list of what to do next opens")
