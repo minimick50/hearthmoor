@@ -99,7 +99,7 @@ func in_reach() -> bool:
 	if target.def.get("free", false) and target.dist(tile) == 0: return true
 	var far: int = target.def.get("far", 1)
 	if far > 1: return target.dist(tile) <= far
-	if target is Npc: return target.dist(tile) <= 2 and target.dist(tile) > 0 and (Game.world.clear_line(tile, (target as Npc).center_tile()) or target.id in ["banker", "trader"])
+	if target is Npc: return target.dist(tile) <= 2 and target.dist(tile) > 0 and (Game.world.clear_line(tile, (target as Npc).center_tile()) or target.id in ["banker", "trader"] or (target.size.x > 1 and target.beside(tile) and not Game.world.wall_between(tile, target)))
 	return target.beside(tile) and not Game.world.wall_between(tile, target)
 
 # ------------------------------------------------------------ ticking

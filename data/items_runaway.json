@@ -1,0 +1,182 @@
+{
+ "ra_chest": {
+  "name": "Tea chest",
+  "examine": "It says THIS WAY UP on every side.",
+  "model": "tea_chest",
+  "col": "#b98a54",
+  "col2": "#4a4650",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cap": {
+  "name": "Stoker's cap",
+  "examine": "It has been on fire twice, and only one of those was your fault.",
+  "model": "cap",
+  "col": "#3b3d46",
+  "col2": "#c8443a",
+  "equip": {
+   "slot": "head",
+   "req": {},
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4,
+    "def_magic": 4
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_apron": {
+  "name": "Stoker's apron",
+  "examine": "There is a spanner in the pocket. There is always a spanner in the pocket.",
+  "model": "leatherbody",
+  "col": "#6b4a32",
+  "col2": "#e0b04a",
+  "equip": {
+   "slot": "body",
+   "req": {},
+   "bonus": {
+    "def_melee": 14,
+    "def_ranged": 16,
+    "def_magic": 6
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_mitts": {
+  "name": "Stoker's mitts",
+  "examine": "For picking up things that have only just stopped being fire.",
+  "model": "mitts",
+  "col": "#8a3a2a",
+  "col2": "#e8c860",
+  "equip": {
+   "slot": "hands",
+   "req": {},
+   "bonus": {
+    "def_melee": 3,
+    "def_ranged": 3,
+    "def_magic": 3
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_clogs": {
+  "name": "Stoker's clogs",
+  "examine": "They are extremely loud, so that people know who saved them.",
+  "model": "boots",
+  "col": "#4a3524",
+  "col2": "#8a8690",
+  "equip": {
+   "slot": "feet",
+   "req": {},
+   "bonus": {
+    "def_melee": 4,
+    "def_ranged": 4
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cosy": {
+  "name": "Tea cosy cloak",
+  "examine": "Knitted to fit something with a spout. The hole is useful in warm weather.",
+  "model": "cape",
+  "col": "#c8443a",
+  "col2": "#f0e6cc",
+  "equip": {
+   "slot": "cape",
+   "req": {},
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "prayer": 3
+   }
+  },
+  "untradeable": true,
+  "value": 0
+ },
+ "pet_dinky": {
+  "name": "Dinky",
+  "examine": "Dolly says that she is a niece. Nobody has asked how.",
+  "model": "crate_box",
+  "col": "#2f7f86",
+  "col2": "#e0b04a",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_daisy": {
+  "name": "Daisy cup",
+  "examine": "It matches Dolly. Dolly has noticed.",
+  "model": "teacup",
+  "col": "#f6f1e2",
+  "col2": "#2f7f86",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_soot": {
+  "name": "Sooty cup",
+  "examine": "It will not come clean. It has been asked.",
+  "model": "teacup",
+  "col": "#4a4650",
+  "col2": "#8a8690",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_rose": {
+  "name": "Rose cup",
+  "examine": "For best. Nobody can remember when best was.",
+  "model": "teacup",
+  "col": "#f3d9dc",
+  "col2": "#c8445a",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_moor": {
+  "name": "Moorland cup",
+  "examine": "Heather, bog and drizzle, all the way round.",
+  "model": "teacup",
+  "col": "#8a6a9a",
+  "col2": "#5f7a3a",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_sea": {
+  "name": "Seaside cup",
+  "examine": "Hold it to your ear and you can hear tea.",
+  "model": "teacup",
+  "col": "#dfeef2",
+  "col2": "#3a78b0",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_sun": {
+  "name": "Sunny side cup",
+  "examine": "It is a little smug.",
+  "model": "teacup",
+  "col": "#ffe28a",
+  "col2": "#e08a2a",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_crack": {
+  "name": "Cracked cup",
+  "examine": "It holds nearly all of a cup of tea.",
+  "model": "teacup",
+  "col": "#e6ded0",
+  "col2": "#6a5a4a",
+  "untradeable": true,
+  "value": 0
+ },
+ "ra_cup_gold": {
+  "name": "The good cup",
+  "examine": "You are not to use it. It is the good cup.",
+  "model": "teacup",
+  "col": "#fff4d0",
+  "col2": "#e0b04a",
+  "untradeable": true,
+  "value": 0
+ }
+}

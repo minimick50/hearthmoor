@@ -106,7 +106,8 @@ func center() -> Vector3: return position
 var tell: Dictionary = {}
 var blows := 1
 var open := -1
-func attackable() -> bool: return max_hp > 0 and not hiding
+## Something with "work" in its row is not fought: people work on it, and its hitpoints are how much is left to do.
+func attackable() -> bool: return max_hp > 0 and not hiding and not def.has("work")
 func examine() -> String: return def.disguise.examine if hiding else def.get("examine", "")
 
 func options() -> Array:

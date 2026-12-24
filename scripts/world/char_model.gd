@@ -63,6 +63,8 @@ var grazes := false
 var graze_t := randf_range(-20.0, 0.0)
 var build: Dictionary = {}
 var drop := 0.0
+var rolled := 0.0
+var boiling := 1.0
 
 func setup(model: String) -> void:
 	t = randf() * 10.0
@@ -383,6 +385,11 @@ func _pose_animal(delta: float) -> void:
 			_rot("leg%d" % i, sin(ph) * sw)
 			_rot("knee%d" % i, maxf(0.0, cos(ph)) * sw * 1.5)
 	if moving: y = absf(sin(beat)) * 0.025
+	# Something on wheels, with a lid that is not screwed down.
+	if _has("wheel0"):
+		if moving: rolled += delta * 2.6
+		for i in 4: _turn("wheel%d" % i, Basis(Vector3.RIGHT, rolled))
+	if _has("lid"): _turn("lid", Basis.from_euler(Vector3(sin(t * 17.0) * 0.05, 0.0, sin(t * 13.0) * 0.06) * boiling))
 	var hx := sin(t * 1.3) * 4.0 + (sin(beat * 2.0) * 3.0 if moving else 0.0)
 	var hy := sin(t * 0.7) * 10.0
 	var bx := 0.0

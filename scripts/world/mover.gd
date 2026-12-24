@@ -21,6 +21,8 @@ var _p := 1.0
 var _facing := 0.0
 var face_target: Entity
 var glide := false
+## How many ticks one move takes, for things that are slower than people.
+var pace := 1.0
 var dying := false
 var under_attack_by: Npc
 
@@ -69,7 +71,7 @@ func _process(delta: float) -> void:
 		overhead_t -= delta
 		if overhead_t <= 0.0: overhead = ""
 	if _p < 1.0 and _points.size() > 1:
-		_p = minf(1.0, _p + delta / DB.TICK)
+		_p = minf(1.0, _p + delta / (DB.TICK * pace))
 		var f := _p * (_points.size() - 1)
 		var i := mini(int(f), _points.size() - 2)
 		var way := _points[i + 1] - _points[i]

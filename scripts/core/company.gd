@@ -159,10 +159,21 @@ static func _show(n: Npc, at: Mover, kind: String) -> void:
 	n.play("cast" if kind == "magic" else "bow", 0.7)
 	Game.world.projectile(n, at, Color("#7fe0d8") if kind == "magic" else Color("#b58a55"), 1 + n.dist(at.tile) / 5, kind == "magic")
 
+## Some work on a thing that is in the way. True once it is out of it.
+static func work(n: Npc, dmg: int) -> void:
+	if n.dead: return
+	dmg = mini(dmg, n.hp)
+	n.last_hit_tick = Game.ticks
+	Game.world.hitsplat(n, dmg)
+	var theirs := hit(n, dmg, "melee")
+	n.hp = maxi(1 if theirs else 0, n.hp - dmg)
+	if n.hp <= 0: fallen(n)
+
 ## A creature is down. Everybody who had a hand in it has earned something.
 static func fallen(n: Npc) -> void:
 	if n.dead: return
 	n.hp = 0
+	if n.def.has("work"): n.die(); return
 	# With something big, whoever is there is in it, and somebody who only kept the others on their feet has done as much as anybody.
 	var in_it: bool = n.def.get("boss", false) and not Game.player.dying and n.dist(Game.player.tile) <= 14 and Game.world.same_floor(n.tile, Game.player.tile)
 	if n.mine > 0 or in_it or (n.mark >= MADE and not n.borrowed): Combat.kill(Game.player, n, n.how)
