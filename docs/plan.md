@@ -130,7 +130,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - Bows are a tick faster than their numbers say (`DB._ready`), which is what the old Quick style did.
 - The hardest blow is no longer rounded down: which way it goes is luck (`Combat.lucky`), so every point counts.
 
-## 6.5: six more that were still somebody else's
+## 6.5: six more things made its own
 
 - **Captain Rhea's pages** (`scripts/core/field.gd`), instead of so many of something. `Game.slayer` is still where it is kept: `npc`, `left` (more to beat), `of`, `points`, and now `page` and `offer`. Whatever kills, answers, misses or drops has to tell `Field`. `Game.flags.studied` says how much is known about each creature, and Rhea's helm goes by that.
 - **Spells** (`Combat.CASTS`): each element has its own speed, weight and what it leaves behind. A spell belongs to an element by its colour, and hedge spells to none. The two gilding spells are Muddles now (ids `low_alch`, `high_alch`), and Forge Breath is Kettle Breath (`superheat`).
