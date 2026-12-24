@@ -98,3 +98,5 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - Sparring, pointing, a cart to a friend, and friends on the map.
 - Something big can be reached from any side of it, even next to a fence.
 - Small life (`scripts/world/life.gd`): umbrellas, lanterns, scarves, puddles, footprints, butterflies, fireflies and sparrows. All of it is one draw more, and the plainer picture leaves it out.
+
+6.1.1: notices come out below Dolly's panel and not on top of it.

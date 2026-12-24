@@ -11,9 +11,12 @@ func _init() -> void:
 func _process(_d: float) -> void:
 	var d: Npc = pack.dolly() if pack.on() else null
 	visible = d != null and d.dist(Game.player.tile) < 40 and d.awake and Game.hud.talk_state == ""
+	Game.hud.hung = 96.0 if visible else 0.0
 	if not visible: return
 	position = Vector2((get_viewport_rect().size.x - W) / 2.0, 82).floor()
 	queue_redraw()
+
+func _exit_tree() -> void: if Game.hud != null: Game.hud.hung = 0.0
 
 func _bar(at: Vector2, w: float, k: float, col: Color, name: String) -> void:
 	draw_string(Ui.font, at + Vector2(0, 11), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Ui.CREAM)

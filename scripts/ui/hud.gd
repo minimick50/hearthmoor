@@ -173,6 +173,8 @@ func scene_mode(on: bool) -> void:
 ## A short notice at the top of the screen. If there are several, each waits for the one before it.
 var _notices: Array = []
 var _notice: Panel
+## How much room something that hangs under the strip at the top is taking up, so that notices come out below it.
+var hung := 0.0
 func toast(head: String, text: String) -> void: _announce(head, text, "", "dark", 3.2)
 
 func _announce(head: String, text: String, picture: String, cloth: String, secs: float) -> void:
@@ -196,7 +198,7 @@ func _next_notice() -> void:
 	if n[1] != "": Ui.label(p, n[1], Vector2(left, 39), Ui.CREAM, 17, w)
 	_notice = p
 	var tw := p.create_tween()
-	tw.tween_property(p, "position:y", 76.0, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(p, "position:y", 76.0 + hung, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(n[4])
 	tw.tween_property(p, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(func() -> void: p.queue_free(); _next_notice())
