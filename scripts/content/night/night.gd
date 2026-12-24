@@ -1,11 +1,16 @@
 extends Pack
 ## Number Thirteen: a house in Tallowgate that is only there some of the time. Four people go in: the player, and three adventurers. There are
 ## five rooms, picked from eight. Some want a fight and some want work doing. Then there is the Landlady. Nothing is lost by falling over.
+##
+## Friends take the places of the three. The house is then in one person's game (r.host is 0 there): it opens the doors, makes whoever lives in it and counts
+## the work. The others say what they have done, and have the furniture for themselves. If that person goes home, the lowest number left takes over.
 const R := preload("res://scripts/content/night/rows.gd")
 
 ## How many doors have been opened. Outside the house it is high, so none are shut.
 static var step := 99
 var r: Dictionary = {}
+## A friend's night that you could still walk in on: {who, tier, rooms, when}.
+var offer: Dictionary = {}
 var _panel: Control
 var _label: Label
 
@@ -32,14 +37,39 @@ func home() -> Vector2i:
 	return Vector2i(86, 204)
 func kind() -> String: return "" if r.is_empty() or int(r.i) < 0 else ("lady" if int(r.i) >= 5 else String(r.rooms[r.i]))
 func tier() -> int: return int(r.tier)
+func ours() -> bool: return int(r.get("host", 0)) == 0
+## Everybody in the house who is a real person, you first.
+func party() -> Array:
+	var out: Array = [Game.player]
+	for n: int in r.get("party", {}): if Company.friends().has(n): out.append(Company.friends()[n])
+	return out
+func _anybody() -> Mover: return party().pick_random()
 
 # ---------------------------------------------------------------- going in and coming out
 func ask() -> void:
+	if not _offered().is_empty(): _join(); return
 	Game.hud.pick("How much of the night?", R.TIERS.map(func(t: Array) -> String: return "%s (renown %d or so)" % t), func(i: int) -> void:
 		if Game.combat_level() < int(R.TIERS[i][1]) - 12: Game.hud.choose("That is for about level %d, and you are level %d. All the same?" % [R.TIERS[i][1], Game.combat_level()], ["Not yet.", "All the same."], func(k: int) -> void: if k == 1: enter(i))
 		else: enter(i))
 
-func enter(t: int, rooms: Array = []) -> void:
+func _offered() -> Dictionary: return offer if not offer.is_empty() and Company.friends().has(int(offer.who)) and Game.ticks - int(offer.when) < 60 else {}
+static func _pack(rooms: Array) -> int:
+	var n := 0
+	for k: String in rooms: n = n * 10 + (R.FIGHTS + R.WORKS).find(k)
+	return n
+static func _unpack(n: int) -> Array:
+	var out: Array = []
+	for i in 5: out.push_front((R.FIGHTS + R.WORKS)[clampi(n % 10, 0, 7)]); n /= 10
+	return out
+
+## In with a friend, who has already knocked.
+func _join() -> void:
+	var o := _offered()
+	if o.is_empty(): Game.say("The door is not there any more."); return
+	if Game.player.dying or Game.aboard or Game.player.under_attack_by != null or Spar.busy(): Game.say("Not in the middle of this."); return
+	enter(int(o.tier), _unpack(int(o.rooms)), int(o.who))
+
+func enter(t: int, rooms: Array = [], host := 0) -> void:
 	_clear()
 	if rooms.is_empty():
 		var f := R.FIGHTS.duplicate()
@@ -47,10 +77,20 @@ func enter(t: int, rooms: Array = []) -> void:
 		f.shuffle()
 		w.shuffle()
 		rooms = [w[0], f[0], w[1], f[1], w[2]] if randf() < 0.5 else [f[0], w[0], w[1], f[1], w[2]]
-	r = {"tier": t, "rooms": rooms, "i": -1, "t": 0, "since": 0, "points": 0, "falls": 0, "team": [], "mobs": [], "things": [], "wait": 14, "solved": false, "own": 0, "work": 0.0, "quiet": 0, "dead": [0, 0], "wave": 0, "calls": 0, "won": false, "last": 0}
+	r = {"host": host, "party": {}, "lifted": [], "tier": t, "rooms": rooms, "i": -1, "t": 0, "since": 0, "points": 0, "falls": 0, "team": [], "mobs": [], "things": [], "wait": 14, "solved": false, "own": 0, "work": 0.0, "quiet": 0, "dead": [0, 0], "wave": 0, "calls": 0, "won": false, "last": 0}
 	step = 0
 	Game.world.refresh_conditions()
 	Actions.travel_fade(org() + Vector2i(6, 8), "The door opens before you have finished knocking. It closes in much the same way.")
+	if host > 0:
+		r.party[host] = true
+		r.wait = 0
+		Company.tell("night", "join", host)
+		Game.say("You go in with %s. Whatever one of you gets done is done for everybody." % Company.called(host), Color("#2050a0"))
+		return
+	# Friends have half a minute to say yes. Trying the door saves waiting.
+	if Company.together():
+		r.wait = 50
+		Company.tell("night", "open", t, _pack(rooms), 1)
 	var folk: Array = Game.folk.duplicate()
 	folk.shuffle()
 	folk.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return bool(a.get("friend", false)) and not bool(b.get("friend", false)))
@@ -64,6 +104,7 @@ func enter(t: int, rooms: Array = []) -> void:
 		r.team.append({"n": n, "me": m, "far": not m.is_empty() and m.kind in ["archer", "mage"], "cd": 3 + i, "down": 0, "dressed": false, "path": [] as Array[Vector2i]})
 	Game.world._wake()
 	Game.say("With you: %s. The first door opens when everybody has stopped looking at the wallpaper." % ", ".join(r.team.map(func(h: Dictionary) -> String: return h.n.def.name)), Color("#2050a0"))
+	if Company.together(): Game.say("Your friends have been asked, and have half a minute to say yes. Try the door if you would rather not wait.", Color("#2050a0"))
 
 func _clear() -> void:
 	for n: Npc in Game.world.npcs.duplicate(): if n.id.begins_with("n13_") and n.id != "n13_pym": Game.world.remove_npc(n)
@@ -80,6 +121,7 @@ func _clear() -> void:
 func _empty_pockets() -> void: for i: String in ["n13_tray", "n13_dish", "n13_dinner", "n13_lump"]: if Game.count(i) > 0: Game.remove_item(i, Game.count(i))
 
 func leave(msg := "It is much later than it was. The door is not there any more.") -> void:
+	if not r.is_empty() and not r.won and Company.together(): Company.tell("night", "left")
 	_clear()
 	Actions.travel_fade(home(), msg)
 
@@ -101,9 +143,9 @@ func rescued() -> bool:
 	r.points = maxi(0, int(r.points) - 60)
 	Hazard.clear()
 	for n: Npc in r.mobs: if is_instance_valid(n): n.target = null
-	if int(r.falls) >= 4: leave("The others carry you out. \"We nearly had her,\" says somebody, kindly."); Game.stats_changed.emit(); return true
+	if int(r.falls) >= 4 and r.party.is_empty(): leave("The others carry you out. \"We nearly had her,\" says somebody, kindly."); Game.stats_changed.emit(); return true
 	p.teleport(org() + Vector2i(15 + maxi(0, int(r.i)) * R.STEP, 8) + Vector2i(1, 0) if int(r.i) >= 0 else org() + Vector2i(6, 8))
-	Game.say("Somebody has propped you up by the door. That is %d of 4." % r.falls, Color("#7f0000"))
+	Game.say("Somebody has propped you up by the door. That is %d%s." % [r.falls, " of 4" if r.party.is_empty() else ", and nobody is counting but you"], Color("#7f0000"))
 	Game.stats_changed.emit()
 	return true
 
@@ -112,8 +154,13 @@ func tick() -> void:
 	if r.is_empty():
 		if here(): Game.player.teleport(home())
 		return
-	if not here(): _clear(); return
+	if not here(): Company.tell("night", "left"); _clear(); return
 	r.t += 1
+	for n: int in r.party.keys(): if not Company.friends().has(n): _gone(n)
+	if not ours(): _along(); _show(); return
+	if Company.together():
+		if int(r.t) % 20 == 10 and not r.won: Company.tell("night", "open", tier(), _pack(r.rooms))
+		if not r.party.is_empty() and int(r.t) % 3 == 0: _say_how()
 	if int(r.wait) > 0:
 		r.wait -= 1
 		if int(r.wait) == 0: _next()
@@ -135,8 +182,8 @@ func tick() -> void:
 ## Nothing starts until somebody goes in.
 func _inside() -> bool:
 	if r.get("in", false): return true
-	var x := Game.player.tile.x - org().x
-	r["in"] = x >= R.FIRST + int(r.i) * R.STEP
+	var from := org() + Vector2i(R.FIRST + int(r.i) * R.STEP, 0)
+	r["in"] = party().any(func(e: Mover) -> bool: return e.tile.x >= from.x and e.tile.y >= from.y and e.tile.y < from.y + R.H)
 	if r["in"]: _fill()
 	return r["in"]
 
@@ -147,7 +194,9 @@ func _next() -> void:
 	r.since = r.t
 	r.work = 0.0
 	r.mobs = []
+	r.lifted = []
 	step = int(r.i) + 1
+	if ours() and not r.party.is_empty(): _say_how()
 	Game.world.refresh_conditions()
 	Sfx.play("door")
 	Game.say("The door opens. %s." % R.NAMES[kind()], Color("#2050a0"))
@@ -158,7 +207,15 @@ func _done(fought := true) -> void:
 	Hazard.clear()
 	var secs := (int(r.t) - int(r.since)) * DB.TICK
 	var got := 100 + maxi(0, 150 - int(secs / 1.2))
+	if ours() and not r.party.is_empty(): _say_how(); Company.tell("night", "done", got, 1 if fought else 0, int(r.i))
+	_finished(got, fought)
+	r.wait = 6
+
+## A room is finished, and it does not matter who did it.
+func _finished(got: int, fought: bool) -> void:
+	r.solved = true
 	r.points += got
+	if kind() == "pantry": _supper()
 	if not fought: Game.note("n13work")
 	var all: Dictionary = Game.flags.get("n13_rooms", {})
 	all[kind()] = 1
@@ -167,7 +224,6 @@ func _done(fought := true) -> void:
 	Game.say("%s is finished: %d points." % [R.NAMES[kind()], got], Color("#005f00"))
 	Sfx.jingle("task_done")
 	for h: Dictionary in r.team: h.down = 0; h.n.play("cheer", 1.2)
-	r.wait = 6
 
 func _goal(n: int) -> int: return n + tier() * 2
 func _lv(s: String) -> int: return Game.lvl(s)
@@ -179,17 +235,22 @@ func _thing(o_id: String, at: Vector2i, extra := {}) -> WorldObject:
 	for j in o.size.y: for i in o.size.x: Game.world.set_open(o.tile + Vector2i(i, j), false)
 	r.things.append(o)
 	return o
+## The same thing in everybody's game: the k-th of its kind.
+func _nth(what: String, k: int) -> WorldObject:
+	for o: Variant in r.things: if is_instance_valid(o) and o.id == what and int(o.data.get("k", -1)) == k: return o
+	return null
 func _take_away(o: WorldObject) -> void:
 	for j in o.size.y: for i in o.size.x: Game.world.set_open(o.tile + Vector2i(i, j), true); Game.world.object_tiles.erase(o.tile + Vector2i(i, j))
 	Game.world.remove_object(o)
 
 func _mob(m_id: String, at: Vector2i, much := 1.0) -> Npc:
+	if not ours(): return null
 	var n := Game.world._add_npc(m_id, at, 8)
 	var lv: int = R.TIER_LEVEL[tier()]
 	n.temp = true
 	n.def = n.def.duplicate()
 	n.def.merge({"level": int(int(n.def.level) * lv / 40.0), "atk": lv - 2, "def": int(lv * 0.72), "max": maxi(2, int([5, 9, 14][tier()] * (0.6 if m_id == "n13_rat" else (1.35 if m_id == "n13_lady" else 1.0))))}, true)
-	n.max_hp = int(int(n.def.hp) * R.SWELL[tier()] * much)
+	n.max_hp = int(int(n.def.hp) * R.SWELL[tier()] * much * (1.0 + 0.15 * r.party.size() + 0.2 * maxi(0, r.party.size() - 3)))
 	n.hp = n.max_hp
 	r.mobs.append(n)
 	return n
@@ -212,26 +273,33 @@ func _fill() -> void:
 			Game.say("There is a table laid for eleven, and nothing on it. Take trays from the larder, cook them, and serve %d dishes." % _goal(6), Color("#2050a0"))
 		"boiler":
 			_thing("n13_coal", o + Vector2i(1, 2)); _thing("n13_boiler", o + Vector2i(6, 5))
-			for q: Vector2i in [Vector2i(4, 0), Vector2i(9, 0), Vector2i(11, 9)]: _thing("n13_pipe", o + q)
+			for k in 3: _thing("n13_pipe", o + [Vector2i(4, 0), Vector2i(9, 0), Vector2i(11, 9)][k], {"k": k})
 			r.work = 20.0
 			Game.say("The boiler is going out. Mine coal, stoke it to a hundred, and mend any pipe that bursts.", Color("#2050a0"))
 		"glasshouse":
-			for q: Vector2i in [Vector2i(3, 2), Vector2i(6, 2), Vector2i(9, 2), Vector2i(3, 8), Vector2i(6, 8), Vector2i(9, 8)]: _sicken(_thing("n13_plant", o + q))
+			for k in 6:
+				var q := _thing("n13_plant", o + [Vector2i(3, 2), Vector2i(6, 2), Vector2i(9, 2), Vector2i(3, 8), Vector2i(6, 8), Vector2i(9, 8)][k], {"k": k})
+				if ours(): _sicken(q)
+				else: _ill(q, k % 3)
 			Game.say("The plants are ill, and cross about it. Wilting ones want water, pale ones want feeding, and tangled ones want pruning.", Color("#2050a0"))
 		"gallery":
-			for k in _goal(3): _thing("n13_frame", o + Vector2i(1 + k * 11 / maxi(1, _goal(3) - 1), 0), {"k": k})
+			for k in _goal(3): if not k in r.lifted: _thing("n13_frame", o + Vector2i(1 + k * 11 / maxi(1, _goal(3) - 1), 0), {"k": k})
 			Game.say("Every picture in here is stolen. Lift all %d of them back. Mind the light." % _goal(3), Color("#2050a0"))
 		"library":
 			for k in 4: _thing("n13_word", o + [Vector2i(3, 2), Vector2i(9, 2), Vector2i(3, 9), Vector2i(9, 9)][k], {"k": k, "name": "Lectern: " + R.RUNES[k]})
 			_thing("n13_globe", o + Vector2i(6, 5))
 			r["said"] = []
-			_compose()
+			r["order"] = r.get("order", []) if not ours() else []
+			if ours(): _compose()
 			Game.say("The books want their words said in the right order. The globe in the middle knows it.", Color("#2050a0"))
 		"lady":
+			if not ours(): return
 			var l := _mob("n13_lady", org() + R.HALL.position + Vector2i(11, 6))
 			r["lady"] = l
 			r.last = l.hp
 			l.say("You are NOT on the LIST.", 4.0)
+	# Whoever comes in late has to hear what the room is like by now.
+	if ours() and not r.party.is_empty(): _tell_room()
 
 # ---------------------------------------------------------------- the others
 func _mate(h: Dictionary) -> void:
@@ -278,10 +346,11 @@ func _shared(every: int) -> void:
 		var h: Dictionary = r.team[k]
 		if int(h.down) == 0 and (int(r.t) + k * 11) % every == 0: h.n.play("use", 0.8); _work(1.0)
 func _work(by: float) -> void:
+	if not ours(): Company.tell("night", "work", roundi(by * 10.0), int(r.i)); return
 	r.work += by
 	if r.solved: return
 	match kind():
-		"pantry": if r.work >= _goal(6): _supper(); _done(false)
+		"pantry": if r.work >= _goal(6): _done(false)
 		"boiler": if r.work >= 100.0: _done(false)
 		"glasshouse": if r.work >= _goal(8): _done(false)
 		"gallery": if r.work >= _goal(3): _done(false)
@@ -296,7 +365,132 @@ func _fell(n: Npc) -> void:
 func killed(n: Npc) -> void:
 	if r.is_empty() or not n.id.begins_with("n13_"): return
 	r.own += 1
-	_fell(n)
+	if ours(): _fell(n)
+	else: r.points += 5
+
+# ---------------------------------------------------------------- with friends
+## How things stand, for everybody else in the house.
+func _say_how() -> void: Company.tell("night", "at", int(r.i) + 1 + (100 if r.solved else 0), roundi(r.work * 10.0), int(r.t), int(r.wave))
+## All of what is in a room by now.
+func _tell_room() -> void:
+	_say_how()
+	for o: Variant in r.things:
+		if not is_instance_valid(o): continue
+		match o.id:
+			"n13_pipe": if o.data.get("burst", false): Company.tell("night", "pipe", int(o.data.k), 1, int(r.i))
+			"n13_plant": Company.tell("night", "plant", int(o.data.k), int(o.data.need) if int(o.data.need) >= 0 else 9, int(r.i))
+	for k: int in r.lifted: Company.tell("night", "frame", k, 0, int(r.i))
+	if kind() == "library" and not r.solved:
+		Company.tell("night", "page", _digits(r.order), r.order.size(), int(r.i))
+		for k: int in r.said: Company.tell("night", "said", k, 0, int(r.i))
+
+func heard(f: Friend, what: String, v: Array) -> void:
+	if what == "open":
+		var fresh := offer.is_empty() or int(offer.who) != f.number
+		offer = {"who": f.number, "tier": clampi(int(v[0]), 0, 2), "rooms": maxi(0, int(v[1])), "when": Game.ticks}
+		if int(v[2]) == 1 or fresh: _invite(f)
+		return
+	if what == "left" and not offer.is_empty() and int(offer.who) == f.number: offer = {}
+	if r.is_empty(): return
+	if what == "join":
+		# Everybody hears who has come in. The one it is about makes room, and says how things are.
+		if int(v[0]) != (Company.me if ours() else int(r.host)) or r.won: return
+		r.party[f.number] = true
+		Game.say("%s has come in." % f.called, Color("#2050a0"))
+		if not ours(): return
+		if not r.team.is_empty():
+			var h: Dictionary = r.team.pop_back()
+			if is_instance_valid(h.n): h.n.say("Oh, you've got somebody. I'll wait on the step.", 2.0); var n: Npc = h.n; Game.world.later(3, func() -> void: if is_instance_valid(n): Game.world.remove_npc(n))
+		for n: int in r.party: Company.tell("night", "with", n)
+		_tell_room()
+		return
+	if not r.party.has(f.number): return
+	match what:
+		"left": _gone(f.number); return
+		"now": if ours() and int(r.i) < 0: r.wait = 1
+		"work": if ours() and int(v[1]) == int(r.i): _work(clampf(int(v[0]) / 10.0, 0.0, 60.0))
+		"word": if ours() and int(v[1]) == int(r.i) and kind() == "library" and not r.solved and r.has("order"): _spoken(clampi(int(v[0]), 0, 3), f.number)
+		"fed": for h: Dictionary in r.team: if is_instance_valid(h.n) and h.n.mark == int(v[0]) and int(h.down) > 0: h.down = 0; h.n.say("Right. Where were we?", 3.0)
+		"pipe", "plant", "frame": if int(v[2]) == int(r.i): _changed(what, int(v[0]), int(v[1]))
+	if ours() or f.number != int(r.host): return
+	match what:
+		"with": if int(v[0]) != Company.me: r.party[int(v[0])] = true
+		"at":
+			var i := int(v[0]) % 100 - 1
+			while int(r.i) < mini(i, 5): _next()
+			r.solved = int(v[0]) >= 100
+			r.work = int(v[1]) / 10.0; r.t = clampi(int(v[2]), 0, 100000); r.wave = int(v[3])
+		"done": if not r.solved or int(v[2]) == int(r.i): _finished(clampi(int(v[0]), 0, 250), int(v[1]) == 1)
+		"page":
+			if int(v[2]) != int(r.i): return
+			_set_out()
+			r["said"] = []
+			r["order"] = _undigits(int(v[0]), clampi(int(v[1]), 1, 6))
+			_recite()
+		"said": if int(v[2]) == int(r.i) and r.has("order") and not r.order.is_empty() and r.said.size() < r.order.size(): _spoken(clampi(int(v[0]), 0, 3), int(v[1]))
+		"quiet": _hush()
+		"won":
+			while int(r.i) < 5: _next()
+			r.t = clampi(int(v[0]), 0, 100000)
+			_win()
+
+## News of a room can get here before the room has been set out.
+func _set_out() -> void: if not r.get("in", false): r["in"] = true; _fill()
+func _changed(what: String, k: int, how: int) -> void:
+	_set_out()
+	var o := _nth("n13_" + what, k)
+	if o == null: return
+	match what:
+		"pipe":
+			_burst(o, how == 1, true)
+			if how == 1: Game.say("A pipe bursts.", Color("#7f0000"))
+		"plant":
+			if how == 9: _well(o)
+			else: _ill(o, clampi(how, 0, 2))
+		"frame": _down(o, true)
+
+func _invite(f: Friend) -> void:
+	if not r.is_empty(): return
+	var o := offer
+	var text := "%s is going into Number Thirteen (%s, renown %d or so)." % ([f.called] + [String(R.TIERS[o.tier][0]).to_lower(), R.TIERS[o.tier][1]])
+	if Game.player.dying or Game.aboard or Game.player.under_attack_by != null or Scene.playing or Spar.busy() or Game.hud.talk_state != "":
+		Game.say(text + " Knock at the door in Chandlers' Row if you would like to go as well.", Color("#2050a0"))
+		return
+	Game.hud.choose(text + " Shall you go as well?", ["Wait for me!", "Not tonight."], func(i: int) -> void: if i == 0: _join())
+
+## Somebody has gone home, or their line has gone dead.
+func _gone(n: int) -> void:
+	if not r.party.has(n): return
+	r.party.erase(n)
+	Game.say("%s is not in the house any more." % Company.called(n), Color("#2050a0"))
+	if int(r.host) != n: return
+	# It was their house. The lowest number of those who are left has it now, and the room begins again.
+	r.host = 0
+	for k: int in r.party: if k < Company.me and (int(r.host) == 0 or k < int(r.host)): r.host = k
+	for o: Variant in r.things.duplicate(): if is_instance_valid(o): _take_away(o)
+	r.things = []
+	r["in"] = false
+	r.lifted = []
+	r.work = 0.0
+	r.wave = 0
+	r.quiet = 0
+	r.calls = 0
+	if ours():
+		r.wait = 6 if r.solved or int(r.i) < 0 else 0
+		r.since = r.t
+		Game.say("The house takes a moment to notice, and then it begins the room again.", Color("#7f0000"))
+
+## Each tick, for somebody who is in a friend's house.
+func _along() -> void:
+	if int(r.i) < 0 or r.solved or not _inside(): return
+	match kind():
+		"gallery": if int(r.t) % 9 == 4 and Game.player.last_hit_tick < Game.ticks - 9: Game.add_xp("agility", 6.0 + _lv("agility") * 2.2)
+		"lady":
+			for n: Npc in Game.world.npcs:
+				if n.id != "n13_lady" or n.dead: continue
+				r["lady"] = n
+				r.last = n.hp
+				_hushed(n)
 
 # ---------------------------------------------------------------- the rooms that want a fight
 func _twins() -> void:
@@ -317,23 +511,18 @@ func _cellar() -> void:
 		return
 	r.wave += 1
 	var l := floor_of(int(r.i)).filter(func(q: Vector2i) -> bool: return maxi(absi(q.x - Game.player.tile.x), absi(q.y - Game.player.tile.y)) > 3)
-	for i in 4: if not l.is_empty(): _mob("n13_rat", l.pick_random()).target = Game.player if i < 2 else null
+	for i in 4: if not l.is_empty(): _mob("n13_rat", l.pick_random()).target = _anybody() if i < 2 else null
 	Game.say("Something comes out from behind the coal. Several somethings. (%d of 3)" % r.wave, Color("#7f0000"))
 
 ## The Landlady.
 func _lady() -> void:
 	var n: Npc = r.lady if is_instance_valid(r.get("lady")) else null
 	if n == null or n.dead: return
-	var p: Player = Game.player
-	var mine := maxi(0, int(r.last) - n.hp)
 	r.last = n.hp
 	var t := int(r.t) - int(r.since)
-	if int(r.quiet) > 0:
-		r.quiet -= 1
-		# Nobody makes a noise while she is listening.
-		if mine > 0 and p.fighting: r.quiet = 0; n.say("I HEARD THAT.", 3.0); p.hurt(randi_range(2, 5) + tier() * 4 + Game.max_hp() / 10)
-		return
-	if n.target == null and not p.dying: n.target = p
+	if _hushed(n): return
+	var p := _anybody()
+	if n.target == null and not Game.player.dying: n.target = p
 	if n.hp * 3 < n.max_hp * (2 - int(r.calls)) and int(r.calls) < 2:
 		r.calls += 1
 		n.say("LODGERS! There is a PERSON in the HOUSE!", 4.0)
@@ -344,14 +533,31 @@ func _lady() -> void:
 	var hi: int = [8, 14, 22][tier()]
 	match t % 45:
 		10: n.say("RENT!", 2.0); n.play("slash", 1.0); Hazard.strike(Hazard.line(n.center_tile(), p.tile, 14, 3), 4, lo, hi, "#c8a040")
-		22: r.quiet = 9; n.say("Shhh. LISTEN.", 4.0); Game.say("She is listening. Stop fighting until she has finished.", Color("#7f0000")); Sfx.play("bell", 0.3)
+		22: Company.tell("night", "quiet") if not r.party.is_empty() else null; n.say("Shhh. LISTEN.", 4.0); _hush()
 		36:
 			n.say("LOOK at this FLOOR.", 3.0)
 			var safe := clampi(p.tile.y + randi_range(-4, 4), org().y + R.HALL.position.y + 1, org().y + R.HALL.end.y - 3)
 			Hazard.strike(floor_of(5).filter(func(q: Vector2i) -> bool: return q.y != safe and q.y != safe + 1), 6, lo, hi, "#8a6ab0")
 
+func _hush() -> void:
+	r.quiet = 9
+	Game.say("She is listening. Stop fighting until she has finished.", Color("#7f0000"))
+	Sfx.play("bell", 0.3)
+## Nobody makes a noise while she is listening. Each of you answers for your own.
+func _hushed(n: Npc) -> bool:
+	var loud := n.mine > int(r.get("loud", 0)) and Game.player.fighting
+	r["loud"] = n.mine
+	if int(r.quiet) <= 0: return false
+	r.quiet -= 1
+	if loud: r.quiet = 0; n.say("I HEARD THAT.", 3.0); Game.player.hurt(randi_range(2, 5) + tier() * 4 + Game.max_hp() / 10)
+	return true
+
 func _win() -> void:
 	if r.won: return
+	if ours() and not r.party.is_empty(): Company.tell("night", "won", int(r.t))
+	# From here on everybody is on their own: whoever is first out of the door does not take it with them.
+	r.host = 0
+	r.party = {}
 	r.won = true
 	r.solved = true
 	Hazard.clear()
@@ -369,6 +575,7 @@ func _win() -> void:
 	if tier() == 2 and secs < 420: Game.note("n13fast")
 	Sfx.jingle("quest_medium")
 	for h: Dictionary in r.team: h.down = 0; h.n.play("cheer", 1.5)
+	r["in"] = true
 	_thing("n13_chest", org() + R.HALL.position + Vector2i(9, 3))
 static func clock(s: int) -> String: return "%d:%02d" % [s / 60, s % 60]
 
@@ -387,7 +594,8 @@ func _boiler() -> void:
 		var l: Array = r.things.filter(func(o: WorldObject) -> bool: return is_instance_valid(o) and o.id == "n13_pipe" and not o.data.get("burst", false))
 		if not l.is_empty(): _burst(l.pick_random(), true); Game.say("A pipe bursts.", Color("#7f0000"))
 	for k in r.team.size(): if (int(r.t) + k * 9) % 24 == 0: r.team[k].n.play("use", 0.8); _work(3.0)
-func _burst(o: WorldObject, on: bool) -> void:
+func _burst(o: WorldObject, on: bool, said := false) -> void:
+	if not said and not r.party.is_empty(): Company.tell("night", "pipe", int(o.data.k), 1 if on else 0, int(r.i))
 	o.data["burst"] = on
 	o.set_model("tap_on" if on else "tap_off")
 	o.def.name = "Burst pipe" if on else "Hot pipe"
@@ -395,9 +603,17 @@ func _burst(o: WorldObject, on: bool) -> void:
 const ILLS := [["Wilting plant", "crop_dead"], ["Pale plant", "beet_plant"], ["Tangled plant", "j_bush"]]
 func _sicken(o: WorldObject) -> void:
 	var k := randi() % 3
+	if not r.party.is_empty(): Company.tell("night", "plant", int(o.data.k), k, int(r.i))
+	_ill(o, k)
+func _ill(o: WorldObject, k: int) -> void:
 	o.data["need"] = k
 	o.def.name = ILLS[k][0]
 	o.set_model(ILLS[k][1])
+func _well(o: WorldObject) -> void:
+	o.data["need"] = -1
+	o.data["well"] = int(r.t) + 45
+	o.def.name = "Happy plant"
+	o.set_model("flowers")
 func _glasshouse() -> void:
 	_shared(40)
 	if r.solved: return
@@ -413,7 +629,7 @@ func _gallery() -> void:
 	if r.solved: return
 	if int(r.t) % 9 != 0: return
 	var o := room(int(r.i))
-	var p: Vector2i = Game.player.tile
+	var p: Vector2i = _anybody().tile
 	var beam: Array = []
 	if int(r.t) % 18 == 0: for z in R.ROOM.y: beam.append(Vector2i(p.x, o.y + z))
 	else: for x in R.ROOM.x: beam.append(Vector2i(o.x + x, p.y))
@@ -422,13 +638,24 @@ func _gallery() -> void:
 		elif not r.is_empty(): Game.add_xp("agility", 6.0 + _lv("agility") * 2.2))
 ## The others have taken one down.
 func _hang() -> void:
-	for o: WorldObject in r.things: if is_instance_valid(o) and o.id == "n13_frame": r.things.erase(o); _take_away(o); return
+	for o: WorldObject in r.things: if is_instance_valid(o) and o.id == "n13_frame": _down(o); return
+func _down(o: WorldObject, said := false) -> void:
+	if not said and not r.party.is_empty(): Company.tell("night", "frame", int(o.data.k), 0, int(r.i))
+	r.lifted.append(int(o.data.k))
+	r.things.erase(o)
+	_take_away(o)
 
 func _compose() -> void:
 	r["order"] = []
 	for i in 3 + tier(): r.order.append(randi() % 4)
 	r.said = []
+	if not r.party.is_empty(): Company.tell("night", "page", _digits(r.order), r.order.size(), int(r.i))
 	_recite()
+static func _digits(l: Array) -> int: return l.reduce(func(a: int, k: int) -> int: return a * 4 + k, 0)
+static func _undigits(n: int, long: int) -> Array:
+	var out: Array = []
+	for i in long: out.push_front(n % 4); n /= 4
+	return out
 func _recite() -> void:
 	Game.say("The globe says: %s." % ", ".join(r.order.map(func(k: int) -> String: return R.RUNES[k].to_lower())), Color("#000080"))
 
@@ -475,6 +702,9 @@ func act(o: WorldObject, opt: String) -> bool:
 		"n13_bit": Game.say(o.def.examine)
 		"n13_globe": if r.has("order") and not r.solved: _recite()
 		"n13_word": _say_word(int(o.data.k))
+		"n13_gate_0" when int(r.get("i", 0)) < 0:
+			if ours(): r.wait = 1
+			else: Company.tell("night", "now")
 		_: if o.id.begins_with("n13_gate_"): Game.say("It is shut. It opens when this room is finished with you.")
 	return true
 
@@ -507,10 +737,8 @@ func _tend(o: WorldObject, opt: String) -> void:
 			Game.say("It did not want that. It says so, with a leaf.")
 			Game.player.hurt(randi_range(1, 4 + tier() * 4))
 			return false
-		o.data["need"] = -1
-		o.data["well"] = int(r.t) + 45
-		o.def.name = "Happy plant"
-		o.set_model("flowers")
+		_well(o)
+		if not r.party.is_empty(): Company.tell("night", "plant", int(o.data.k), 9, int(r.i))
 		Game.add_xp("farming", 25.0 + _lv("farming") * 8.0)
 		Game.add_xp("herblore", 15.0 + _lv("herblore") * 5.0)
 		r.points += 6
@@ -522,8 +750,7 @@ func _lift(o: WorldObject) -> void:
 	Game.player.start("use", 4, func() -> bool:
 		if not is_instance_valid(o) or r.is_empty(): return false
 		if randf() > clampf(0.4 + _lv("thieving") * 0.005, 0.0, 0.92): return true
-		r.things.erase(o)
-		_take_away(o)
+		_down(o)
 		Game.add_xp("thieving", 50.0 + _lv("thieving") * 14.0)
 		r.points += 15
 		Game.say("It comes off the wall with a small sigh.")
@@ -534,18 +761,31 @@ func _lift(o: WorldObject) -> void:
 func _say_word(k: int) -> void:
 	if not r.has("order") or r.solved or kind() != "library": return
 	Game.player.play("pray", 0.6)
+	if ours(): _spoken(k, Company.me if Company.together() else 0)
+	else: Company.tell("night", "word", k, int(r.i))
+
+## A word has been said, by whoever it was. The game that keeps the house says whether it was the right one.
+func _spoken(k: int, who: int) -> void:
+	var you := who == (Company.me if Company.together() else 0)
+	if ours() and not r.party.is_empty():
+		# Two people who say the same word at the same time have said it once.
+		var last: Array = r.get("last_word", [-1, 0, -99])
+		if last[0] == k and last[1] != who and Game.ticks - int(last[2]) < 6 and (r.said.is_empty() or int(r.order[r.said.size()]) != k): return
+		r["last_word"] = [k, who, Game.ticks]
+		Company.tell("night", "said", k, who, int(r.i))
 	r.said.append(k)
 	var n: int = r.said.size()
 	if int(r.order[n - 1]) != k:
 		r.said = []
-		Game.say("The books slam. That was not it.")
-		Game.player.hurt(randi_range(2, 5 + tier() * 5))
+		Game.say("The books slam. %s was not it." % ("That" if you else "What %s said" % Company.called(who)))
+		if you: Game.player.hurt(randi_range(2, 5 + tier() * 5))
 		_recite()
 		return
 	Sfx.play("magic", 0.5)
-	if n < r.order.size(): Game.say("\"%s,\" you say. A page turns." % R.RUNES[k]); return
+	if n < r.order.size(): Game.say("\"%s,\" %s. A page turns." % [R.RUNES[k], "you say" if you else "says " + Company.called(who)]); return
 	for s: String in ["magic", "runecraft"]: Game.add_xp(s, 120.0 + _lv(s) * 32.0)
 	r.points += 25
+	if not ours(): r.said = []; return
 	r.work += 1.0
 	if r.work >= 2.0: Game.say("Every book in the room shuts, quite gently."); _done(false)
 	else: Game.say("One more page."); _compose()
@@ -554,6 +794,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 	match [n.id, opt]:
 		["n13_mate", "Cheer-on"]: Game.player.play("cheer", 1.2); n.say(["Same to you!", "Which way?", "Is there a cellar?"].pick_random(), 2.0)
 		["n13_mate", "Feed"]:
+			if not ours(): Company.tell("night", "fed", n.mark); n.say("Ta.", 2.0); return true
 			for h: Dictionary in r.get("team", []):
 				if h.n != n: continue
 				if int(h.down) == 0: n.say("I'm fine! Mind yourself!", 2.0); return true
