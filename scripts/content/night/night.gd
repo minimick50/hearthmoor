@@ -240,6 +240,8 @@ func _nth(what: String, k: int) -> WorldObject:
 	for o: Variant in r.things: if is_instance_valid(o) and o.id == what and int(o.data.get("k", -1)) == k: return o
 	return null
 func _take_away(o: WorldObject) -> void:
+	# It may be under somebody's hands, if a friend was quicker.
+	if Game.player.activity.is_valid() and Game.player.face_target == o: Game.player.stop()
 	for j in o.size.y: for i in o.size.x: Game.world.set_open(o.tile + Vector2i(i, j), true); Game.world.object_tiles.erase(o.tile + Vector2i(i, j))
 	Game.world.remove_object(o)
 
@@ -365,8 +367,11 @@ func _fell(n: Npc) -> void:
 func killed(n: Npc) -> void:
 	if r.is_empty() or not n.id.begins_with("n13_"): return
 	r.own += 1
-	if ours(): _fell(n)
-	else: r.points += 5
+	_fell(n)
+
+## What you help to bring down in a friend's house counts for you as well.
+func noted(kind_: String, who: String, _n: int) -> void:
+	if kind_ == "kill" and who.begins_with("n13_") and not r.is_empty() and not ours(): r.own += 1; r.points += 5
 
 # ---------------------------------------------------------------- with friends
 ## How things stand, for everybody else in the house.

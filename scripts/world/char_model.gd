@@ -247,6 +247,48 @@ func hold(weapon: String, shield: String) -> void:
 			shield_node.position = Vector3(0.1, -0.16, 0.08)
 			shield_node.rotation.y = deg_to_rad(55)
 
+## Something in the left hand that is not a shield: over the head, or hanging down with a light in it. "" puts it away.
+var carrying := ""
+var _carried: Node3D
+const ALOFT := {"over": {&"armL": Vector3(-34, 12, 10), &"foreL": Vector3(-104, 6, 0)}, "life_tray": {&"armL": Vector3(-158, 0, 16), &"foreL": Vector3(-26, 0, 14)}, "life_lantern": {&"armL": Vector3(-30, 4, 14), &"foreL": Vector3(-38, 0, 0)}}
+func carry(what: String) -> void:
+	if what == carrying or sk == null: return
+	carrying = what
+	if is_instance_valid(_carried): _carried.queue_free()
+	_carried = null
+	if what == "": return
+	var a: Dictionary = ALOFT.get(what, ALOFT.over)
+	var m := MeshInstance3D.new()
+	m.mesh = Models.prop(what)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Straight up, whatever the arm is doing.
+	m.basis = (Basis.from_euler((a[&"armL"] as Vector3) * (PI / 180.0)) * Basis.from_euler((a[&"foreL"] as Vector3) * (PI / 180.0))).inverse()
+	# What is over the head leans in, so that it is over the head.
+	if what != "life_lantern": m.basis = m.basis * Basis.from_euler(Vector3(-0.10, 0.0, 0.0 if what == "life_tray" else 0.30))
+	else: m.scale = Vector3.ONE * 1.35
+	m.position = Vector3(0, -0.088, 0)
+	_carried = _on_hand("handL")
+	_carried.add_child(m)
+	if what == "life_lantern":
+		var halo := Life.halo()
+		halo.position = m.position + m.basis * Vector3(0, -0.17, 0)
+		_carried.add_child(halo)
+
+## A scarf, for the snow.
+var wrapped := false
+var lent := false
+func wrap_up(on: bool, col: String) -> void:
+	if on == wrapped or sk == null: return
+	wrapped = on
+	if on:
+		# Somebody who already has something round their neck keeps it.
+		if outfit.any(func(p: Variant) -> bool: return str(p) in ["scarf", "mantle", "hood", "plate"]): return
+		outfit = outfit + ["scarf"]
+		colors["scarf"] = col
+		lent = true
+	elif lent: outfit.pop_back(); lent = false
+	_dress()
+
 func _on_hand(at: String) -> Node3D:
 	if sk == null and frame == null: return parts[at]
 	var b := BoneAttachment3D.new()
@@ -349,7 +391,8 @@ func _pose_person(delta: float) -> void:
 		if shielded and People.stances.shield.has(b): z = People.stances.shield[b]
 		var v: Vector3 = (s.a.get(from, z) as Vector3).lerp(s.b.get(from, z), s.f)
 		if shielded and People.stances.shield.has(b): v = z.lerp(v, 0.25)
-		if talking and People.anims.talk.keys[0][1].has(b): v += _talk(b)
+		if carrying != "" and shot == "" and loop_anim == "" and (b == &"armL" or b == &"foreL"): v = (ALOFT.get(carrying, ALOFT.over)[b] as Vector3).lerp(v, 0.06)
+		elif talking and People.anims.talk.keys[0][1].has(b): v += _talk(b)
 		if build.has("lean"):
 			if b == &"torso": v.x += float(build.lean)
 			elif b == &"head": v.x -= float(build.lean) * 0.8

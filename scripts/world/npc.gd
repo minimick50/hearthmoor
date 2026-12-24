@@ -136,8 +136,19 @@ func measure() -> String:
 	if d <= 25: return "a hard fight"
 	return "well beyond you" if d <= 60 else "not to be trifled with"
 
+## People do something about the weather, and about the dark. Not all of them do the same thing.
+func _mind_the_weather() -> void:
+	if model == null or model.sk == null or max_hp > 0 or model.held[1] != "" or model.stance in ["two", "staff", "bow"]: return
+	var seat := absi(hash(id)) + spawn.x * 5 + spawn.y * 3
+	var want := Life.wants(tile, seat)
+	if want != model.carrying:
+		model.carry(want)
+		if want != "" and seat % 5 == Game.ticks % 5 and dist(Game.player.tile) < 10: say(Life.says(want), 3.0)
+	model.wrap_up(Weather.now() == "snow", ["c8443a", "3f6f9a", "e0a83a", "5a8a5a", "8a5a94"][seat % 5])
+
 func tick() -> void:
 	if attack_cd > 0: attack_cd -= 1
+	if awake and (Game.ticks + spawn.x) % 8 == 0: _mind_the_weather()
 	if shorn > 0:
 		shorn -= 1
 		if shorn == 0: refresh()

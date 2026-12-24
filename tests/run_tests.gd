@@ -2322,6 +2322,19 @@ func test_beat() -> void:
 func test_weather() -> void:
 	fresh(50)
 	p.teleport(Vector2i(63, 65)); w.region_check(true)
+	# What people do about it.
+	var out: Array = w.npcs.filter(func(n: Npc) -> bool: return n.awake and n.max_hp == 0 and n.model != null and n.model.sk != null and n.model.held[1] == "" and not n.model.stance in ["two", "staff", "bow"] and Life.outdoors(n.tile) and not n is Adventurer)
+	check(out.size() > 6, "people in the square: %d" % out.size())
+	Weather.held = "rain"; Weather.much = 1.0; Hours.held = 0.35; for n: Npc in out: n._mind_the_weather()
+	var over := out.filter(func(n: Npc) -> bool: return n.model.carrying != "").size(); check(over >= out.size() / 2, "most of them put something over their heads (%d)" % over)
+	check(Life.wants(Vector2i(63, 65), 0) != "" and Life.wants(Vector2i(63, MapData.SURFACE_H + 5), 0) == "", "but not under the ground")
+	Weather.held = "fair"; for n: Npc in out: n._mind_the_weather()
+	check(out.all(func(n: Npc) -> bool: return n.model.carrying == ""), "and put it away"); Hours.held = 0.75; for n: Npc in out: n._mind_the_weather()
+	check(out.any(func(n: Npc) -> bool: return n.model.carrying == "life_lantern"), "after dark they have lanterns"); Hours.held = 0.35
+	var bare: Array = out.filter(func(n: Npc) -> bool: return not n.model.outfit.has("scarf")); var size_: int = bare[0].model.outfit.size(); Weather.held = "snow"; for n: Npc in out: n._mind_the_weather()
+	check(out.any(func(n: Npc) -> bool: return n.model.lent) and bare.all(func(n: Npc) -> bool: return n.model.wrapped), "and in the snow, scarves"); Weather.held = "fair"; for n: Npc in out: n._mind_the_weather()
+	check(bare[0].model.outfit.size() == size_ and not bare[0].model.lent, "which they give back"); Hours.held = -1.0
+	for k: String in Life.OVER + ["life_lantern"]: check(k == "" or Models.prop(k) != null, "there is a %s" % k); check(Life.says(k) != "", "and something to say about it")
 	Weather.held = ""
 	Game.clock = 100.0
 	check(Weather.now() == "fair", "a new game begins fair")

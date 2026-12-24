@@ -135,6 +135,8 @@ Some things only happen at certain times:
 - **At dusk** people come out to sit by the Hearth.
 - **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Jory Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
 
+People do something about it. When it rains, umbrellas go up, or whatever was nearest. After dark there are lanterns, and in the snow there are scarves. Rain leaves puddles, snow and sand keep your footprints for a while, there are butterflies by day and fireflies by night, and sparrows get out of your way.
+
 Day, night, weather and lightning can each be turned off in the settings. Whatever only happens after dark still happens, even if you never see the dark.
 
 ## Working
@@ -183,11 +185,11 @@ Press **G**, or the button in the settings, and make a room. It has a code of si
 
 **You can help each other.** Your friends' health is under your own name. Click somebody there, or right-click them, to feed them, give them something from your satchel, or follow them. With a friend beside you, you learn a tenth more from everything. If a friend is a long way off, **Catch-up** gets you a cart to them, as long as you have been there before.
 
-**Some things are made for company.** There is one Big One and one Dolly for everybody in the room, and whoever comes late can still join in. In the Unders, a door that one of you opens is open for all of you, the boss is the same boss, and where it marks the ground it is hot for everybody. Right-click the ground and choose **Point here** to show the others something: an arrow with your name on it stands there for ten seconds.
+**Some things are made for company.** There is one Big One and one Dolly for everybody in the room, and whoever comes late can still join in. In the Unders, a door that one of you opens is open for all of you, the boss is the same boss, and where it marks the ground it is hot for everybody. When one of you knocks at Number Thirteen, the others are asked along, wherever they are, and take the places of the adventurers. All of you work on the same rooms, the Landlady is there for all of you, and there is a chest each. If the one who knocked has to go home, the rest carry on. Right-click the ground and choose **Point here** to show the others something: an arrow with your name on it stands there for ten seconds.
 
 **Spar** is a friendly fight. Both have to say yes, nobody loses anything, and afterwards you are both as healthy as you were before.
 
-**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Races and the raid's rooms are still played by each of you alone.
+**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Races are still run by each of you alone.
 
 The others see the name you typed in, what your character wears, where it is, how healthy it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
 

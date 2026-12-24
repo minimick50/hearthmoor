@@ -63,12 +63,11 @@ What stays: the quests, the people and the jokes, the places, the monsters, the 
 ## 5.0: friends
 - [x] Rooms with a code, up to eight people, on a small service of their own (service/)
 - [x] Friends walk, work, wave, sail and talk in your world, and cannot change anything in it
-- [ ] Doing things together: a dungeon or a giant with friends. One of the players would have to keep count for all of them
+- [x] Doing things together: dungeons, giants, the raid and the Runaway Kettle (6.1)
 
 ## Ideas for next, not started
 - [ ] Try it on a real phone, and watch somebody new play the first ten minutes
 - [ ] More for the Thing's old shapes to do in the world, and a second story about the Keepers
-- [ ] Clothes for the townsfolk that change with the weather and the season
 
 ## 5.1: somewhere to talk
 
@@ -95,5 +94,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - The Runaway Kettle (`scripts/content/runaway/`), an event for one to eight people, on five roads out of Hearthmoor.
 - Packs can talk to the same pack in a friend's game: `Company.tell` and `Pack.heard`. The Unders share their doors with it, and there is one Big One for a whole room.
 - Ground that is about to be hit is marked for everybody close by.
+- Number Thirteen with friends. One game keeps the house and the others say what they have done. If the keeper goes, the lowest number left takes over and the room begins again.
 - Sparring, pointing, a cart to a friend, and friends on the map.
 - Something big can be reached from any side of it, even next to a fence.
+- Small life (`scripts/world/life.gd`): umbrellas, lanterns, scarves, puddles, footprints, butterflies, fireflies and sparrows. All of it is one draw more, and the plainer picture leaves it out.

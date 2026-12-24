@@ -388,8 +388,9 @@ static func _one(f: Friend, e: Array) -> void:
 		"i":
 			if _i(e, 1) == me: Spar.struck(f, KINDS[_i(e, 2, 0, 2)], _i(e, 3, 0, 1000000), _i(e, 4, 1, 100))
 			return
-	var n: Npc = by_mark.get(_i(e, 1)) if e[0] in ["n", "h", "a", "b", "k", "s", "-"] else null
-	if n != null and not is_instance_valid(n): by_mark.erase(_i(e, 1)); n = null
+	var known_as: Variant = by_mark.get(_i(e, 1)) if e[0] in ["n", "h", "a", "b", "k", "s", "-"] else null
+	var n: Npc = known_as if is_instance_valid(known_as) else null
+	if n == null and known_as != null: by_mark.erase(_i(e, 1))
 	match e[0]:
 		"n": if n != null: _told_of(n, f, _t(e, 2), _i(e, 4, 0, 100000), _i(e, 5))
 		"h":

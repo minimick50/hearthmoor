@@ -69,6 +69,7 @@ func build() -> void:
 	paths.setup(MapData.W, map.steps, map.area_ids)
 	effects = Node3D.new()
 	add_child(effects)
+	add_child(Life.new())
 	add_child(surface)
 	add_child(depths)
 	_lighting()
