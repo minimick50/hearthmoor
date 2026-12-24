@@ -100,3 +100,12 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - Small life (`scripts/world/life.gd`): umbrellas, lanterns, scarves, puddles, footprints, butterflies, fireflies and sparrows. All of it is one draw more, and the plainer picture leaves it out.
 
 6.1.1: notices come out below Dolly's panel and not on top of it.
+
+## 6.2: said properly, and more of its own
+
+- Bags: everything that holds things says how many, and says so again when it is full (`Charms.holds`, `Game.no_room`).
+- Words: `Count` says amounts the way people do ("3 wolves", "a pinch of salt"). `tools/spoken.py` makes what is written sound like talk, and is run by `tools/words.py`; whoever is meant to be stiff is listed in `tools/formal.txt`. `tools/item_texts.py` has the lines, numbers and colours of the everyday items, as the last step, so making the lists again does not undo them.
+- Everybody has their own first name (a test keeps it that way). Two packs must never use one id for two things: the first one gets it and the other goes missing without a word. That had happened to the camel races, Tibb's kiln and the salt seller on the Long Shoal. `DB.clashes` has to be empty.
+- The map: the Green, odd corners (`scripts/content/corners/`), and nobody starts out inside a tree (`MapData._step_aside`). Something put on the map where a headland would have been takes the headland away: check that the ground is the same as before.
+- Its own numbers for the first trees, rocks, fish, spells and recipes. Levels only went down, so nobody lost anything. Dusksteel and nightsteel are still "cobalt" and "verdite" inside the game: use `DB.metal(id)` to show them.
+- The Pegboard was the Exchange (`Exchange` in the code). Falling over: `Fallen`.
