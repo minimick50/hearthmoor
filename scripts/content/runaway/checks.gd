@@ -90,12 +90,13 @@ static func _chests(t: Node, k: Pack) -> void:
 	seed(5)
 	var order: Array[String] = []
 	var tries := 0
-	while tries < 4000 and not (k.R.CUPS + k.R.SET).all(func(c: String) -> bool: return Game.owns(c)):
+	while tries < 4000 and not (k.R.CUPS + k.R.SET + ["ra_cosy"]).all(func(c: String) -> bool: return Game.owns(c)):
 		tries += 1
 		k.open_chest()
 		for c: String in k.R.CUPS: if Game.owns(c) and not c in order: order.append(c)
-		for i in Game.inv.size(): if Game.inv[i] != null and not Game.inv[i].id in k.R.CUPS + k.R.SET + ["pet_dinky"]: Game.inv[i] = null
+		for i in Game.inv.size(): if Game.inv[i] != null and not Game.inv[i].id in k.R.CUPS + k.R.SET + ["pet_dinky", "ra_cosy"]: Game.inv[i] = null
 	t.check(order.size() == 8 and order[-1] == "ra_cup_gold", "eight cups, and the good one last (%d chests for everything)" % tries)
+	t.check(Game.owns("ra_cosy"), "and a tea cosy to wear when you have the set")
 	print("  DOLLY everything out of the chests in %d" % tries)
 
 static func shots(t: Node, k: Pack) -> void:

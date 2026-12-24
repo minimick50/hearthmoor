@@ -347,6 +347,10 @@ func open_chest() -> void:
 	Game.note("open", "ra_chest")
 	# The cups come one after another. The good one is always the last.
 	var cups := R.CUPS.filter(func(c: String) -> bool: return not Game.owns(c))
+	if cups.is_empty() and not Game.owns("ra_cosy"):
+		Game.give("ra_cosy")
+		Game.say("You have the whole set now, so somebody has knitted you something. It is a tea cosy. It is also a cloak.", Color("#7f0000"))
+		Sfx.jingle("rare_drop")
 	if not cups.is_empty() and randf() < 0.34:
 		var c: String = cups.pick_random() if cups.size() == 1 else cups.filter(func(q: String) -> bool: return q != "ra_cup_gold").pick_random()
 		Game.give(c)

@@ -89,7 +89,7 @@ Friends used to see each other and nothing else. Now everybody in a room shares 
 
 The room service has to be the version of 6.0 for this (`service/`): it passes rows of numbers and names along without knowing what they mean, so it should not need to change again. A game that finds the old service falls back to seeing and talking.
 
-## 6.1: things to do together
+## 6.1: better together
 
 - The Runaway Kettle (`scripts/content/runaway/`), an event for one to eight people, on five roads out of Hearthmoor.
 - Packs can talk to the same pack in a friend's game: `Company.tell` and `Pack.heard`. The Unders share their doors with it, and there is one Big One for a whole room.
