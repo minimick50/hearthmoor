@@ -380,7 +380,7 @@ static func unlocks(skill: String) -> Array:
 		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
 		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + Count.thing(g), g])
 		"runecraft":
-			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s motes" % a, a + "_rune"])
+			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "%s motes. The well runs high %s" % [DB.mote(a).capitalize(), Wells.HIGH.get(a, [[], 0, 0, "now and then"])[3]], a + "_rune"])
 			for i in Charms.PAIRS.size(): l.append([6 + i * 4, "Combine: " + Count.thing(Charms.PAIRS.keys()[i]), Charms.PAIRS.keys()[i]])
 		"farming":
 			for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + Count.thing(DB.CROPS[c].gives).replace("muddy ", ""), c])

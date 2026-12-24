@@ -327,7 +327,7 @@ func wizard() -> void:
 		else: await npc("Five pinches of grave dust. You've got %d." % Game.count("grave_dust"))
 		return
 	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It'll open for you.")
-	await npc("Motes are only bits of weather that have been told to hold still. Dig some motestone at the Ironback Mine, and carry it to a mote well.")
+	await npc("Motes are only bits of weather that have been told to hold still. Dig some motestone at the Ironback Mine, and carry it to a mote well. If it's raining, go to the rill well. If it's blowing, go to the breeze well. They run high in what they're made of, and you'll get half as many again.")
 	await npc("The breeze well's in the south-west, near the coast. The thought well's in the trees, north-west of town. It's usually thinking.")
 	if await ask(["What have you got?", "Thanks."]) == 0: Game.hud.open_shop("magic")
 

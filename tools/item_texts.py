@@ -80,7 +80,7 @@ NEEDS = {"steel": 4, "cobalt": 17, "verdite": 27, "sunsteel": 37, "willow": 4, "
 ONE_OFF = {"mystic_hat": {"magic": 37, "defence": 17}, "mystic_robe_top": {"magic": 37, "defence": 17}, "mystic_robe_bottom": {"magic": 37, "defence": 17}, "kingsblade": {"attack": 47}, "trapper_cap": {"hunter": 19}, "trapper_coat": {"hunter": 33},
     "trapper_trousers": {"hunter": 30}, "lynx_cloak": {"hunter": 48}, "grey_hopper": {"ranged": 42}, "red_hopper": {"ranged": 52}}
 HEALS = {"shrimp": 4, "anchovies": 3, "sardine": 5, "herring": 6, "trout": 8, "salmon": 10, "tuna": 11, "lobster": 13, "swordfish": 15, "shark": 21, "chicken": 4, "beef": 5, "bread": 6, "cake": 13, "onion": 2, "cabbage": 3}
-WORTH = {"iron_ore": 16, "coal": 42, "silver_ore": 70, "gold_ore": 140, "cobalt_ore": 150, "verdite_ore": 380}
+WORTH = {"uncut_sapphire": 110, "uncut_emerald": 230, "uncut_ruby": 460, "uncut_diamond": 920, "sapphire": 230, "emerald": 470, "ruby": 940, "diamond": 1880, "sapphire_amulet": 380, "emerald_amulet": 760, "ruby_amulet": 1500, "diamond_amulet": 3000, "normal_logs": 5, "oak_logs": 17, "willow_logs": 33, "maple_logs": 66, "yew_logs": 170, "elder_logs": 520, "raw_lobster": 140, "lobster": 185, "raw_swordfish": 210, "swordfish": 275, "bones": 2, "flax": 7, "wool": 4, "cowhide": 7, "staff_air": 1350, "staff_water": 1350, "staff_earth": 1350, "staff_fire": 1350, "iron_ore": 16, "coal": 42, "silver_ore": 70, "gold_ore": 140, "cobalt_ore": 150, "verdite_ore": 380}
 # Heavy plate is in the way of a spell more than of a bow. (kind: what it does to spells, what it does to arrows)
 PLATE = {"helm": (-5, 0), "platebody": (-26, -12), "platelegs": (-18, -8), "shield": (-6, 0)}
 # The last three metals are evening, night and morning.

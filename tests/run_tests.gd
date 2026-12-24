@@ -969,7 +969,7 @@ func test_hunter() -> void:
 	near(one); p.interact(one, "Pack-up"); ticks(4)
 	check(Game.has("box_trap"), "pack one up")
 	Game.save_game(); Game.load_game()
-	check(Game.traps.size() == 4, "they are remembered in the save")
+	check(Game.traps.size() == 4, "they're remembered in the save")
 	for o in Hunter.active_traps(): o.trap = ""; w.remove_object(o)
 	Hunter.bring_home()
 	check(int(Game.bank[Game.bank_index("box_trap")].qty) == 4 and Game.traps.is_empty(), "what is left out goes to the bank")

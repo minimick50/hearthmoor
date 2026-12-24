@@ -109,3 +109,13 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - The map: the Green, odd corners (`scripts/content/corners/`), and nobody starts out inside a tree (`MapData._step_aside`). Something put on the map where a headland would have been takes the headland away: check that the ground is the same as before.
 - Its own numbers for the first trees, rocks, fish, spells and recipes. Levels only went down, so nobody lost anything. Dusksteel and nightsteel are still "cobalt" and "verdite" inside the game: use `DB.metal(id)` to show them.
 - The Pegboard was the Exchange (`Exchange` in the code). Falling over: `Fallen`.
+
+## 6.3: still to come (on the branch `next`, not released yet)
+
+Done so far: Coaxing instead of trapping (`Hunter` in the code, models in `tools/packs/coax.py`), mote wells that run high in their own weather and at their own hour (`Wells`), and own numbers for the first monsters, gems and logs.
+
+Still to do:
+- Old Jack's Yard is the example's winter event with other names. Plan: the six of you knit a cold giant a cardigan, and he gets up when it reaches his neck. Keep the ids, the shop, the points and the tasks.
+- Noticing, a 25th skill that the example has nothing like. It is learned by looking at things, and shows you small things that others walk past. Needs an icon, a mantle, a knack, lines in the guide, and room in the skills page. `DB.SKILLS` is used in about forty places, and the tests count 24.
+- A second look at vows and wards, brewing, sailing words and kinds of weapon.
+- Then the full tests, and release 6.3.0.

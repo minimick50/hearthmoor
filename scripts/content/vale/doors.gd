@@ -11,7 +11,7 @@ static var _open: Dictionary = {}
 static var _gone: Array = []
 
 ## Moss, Tangle, Oath: what the doors are called now.
-static func _mote(r: String) -> String: return DB.item_name(r + "_rune").get_slice(" ", 0).to_lower()
+static func _mote(r: String) -> String: return DB.mote(r)
 
 static func reset() -> void:
 	_gone.clear()

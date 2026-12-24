@@ -1496,7 +1496,7 @@
  "normal_logs": {
   "name": "Logs",
   "examine": "It was a tree until very recently.",
-  "value": 4,
+  "value": 5,
   "model": "logs",
   "col": "#8a5f35",
   "col2": "#6b4a2b"
@@ -1560,7 +1560,7 @@
  "oak_logs": {
   "name": "Oak logs",
   "examine": "Heavier than it looks, and it looks heavy.",
-  "value": 15,
+  "value": 17,
   "model": "logs",
   "col": "#a87a45",
   "col2": "#6b4a2b"
@@ -1624,7 +1624,7 @@
  "willow_logs": {
   "name": "Willow logs",
   "examine": "Still a bit bendy about it all.",
-  "value": 30,
+  "value": 33,
   "model": "logs",
   "col": "#7d7a48",
   "col2": "#6b4a2b"
@@ -1688,7 +1688,7 @@
  "maple_logs": {
   "name": "Maple logs",
   "examine": "Red on the inside as well.",
-  "value": 60,
+  "value": 66,
   "model": "logs",
   "col": "#a5522e",
   "col2": "#6b4a2b"
@@ -1752,7 +1752,7 @@
  "yew_logs": {
   "name": "Yew logs",
   "examine": "Slow to grow, slow to burn, good at bows.",
-  "value": 160,
+  "value": 170,
   "model": "logs",
   "col": "#6e3a26",
   "col2": "#6b4a2b"
@@ -1816,7 +1816,7 @@
  "elder_logs": {
   "name": "Elder logs",
   "examine": "It hums if you put your ear to it. Nobody knows the tune.",
-  "value": 500,
+  "value": 520,
   "model": "logs",
   "col": "#4c6f86",
   "col2": "#6b4a2b"
@@ -1906,7 +1906,7 @@
  "flax": {
   "name": "Flax",
   "examine": "Blue flowers on top, string underneath. Put it on a spinning wheel.",
-  "value": 6,
+  "value": 7,
   "model": "flax",
   "col": "#7d9ad6",
   "col2": "#6b4a2b"
@@ -2042,7 +2042,7 @@
  "raw_lobster": {
   "name": "Raw bellclaw",
   "examine": "Its claws ring when it snaps them. Keep your fingers in.",
-  "value": 150,
+  "value": 140,
   "model": "bellclaw",
   "col": "#b5423a",
   "col2": "#6b4a2b"
@@ -2050,7 +2050,7 @@
  "lobster": {
   "name": "Bellclaw",
   "examine": "It rang the whole time it was cooking.",
-  "value": 196,
+  "value": 185,
   "model": "bellclaw",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
@@ -2059,7 +2059,7 @@
  "raw_swordfish": {
   "name": "Raw needlenose",
   "examine": "It has sewn itself to the net.",
-  "value": 220,
+  "value": 210,
   "model": "swordfish",
   "col": "#6a62a0",
   "col2": "#6b4a2b"
@@ -2067,7 +2067,7 @@
  "swordfish": {
   "name": "Needlenose",
   "examine": "It comes with its own toothpick.",
-  "value": 287,
+  "value": 275,
   "model": "swordfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
@@ -2557,7 +2557,7 @@
  "cowhide": {
   "name": "Shaggy hide",
   "examine": "Hesk will tan this for a coin.",
-  "value": 6,
+  "value": 7,
   "model": "hide",
   "col": "#d8cfc2",
   "col2": "#6b4a2b"
@@ -2581,7 +2581,7 @@
  "wool": {
   "name": "Wool",
   "examine": "A sheep is colder because of you.",
-  "value": 3,
+  "value": 4,
   "model": "wool",
   "col": "#ece8df",
   "col2": "#6b4a2b"
@@ -2743,7 +2743,7 @@
  "uncut_sapphire": {
   "name": "Rough sapphire",
   "examine": "There's a sapphire in there. A chisel would let it out.",
-  "value": 125,
+  "value": 110,
   "model": "uncut",
   "col": "#2f57d6",
   "col2": "#6b4a2b"
@@ -2751,7 +2751,7 @@
  "sapphire": {
   "name": "Sapphire",
   "examine": "A drop of deep water that stayed where it was.",
-  "value": 250,
+  "value": 230,
   "model": "gem",
   "col": "#2f57d6",
   "col2": "#6b4a2b"
@@ -2759,7 +2759,7 @@
  "sapphire_amulet": {
   "name": "Sapphire amulet",
   "examine": "Spells come easier with it on.",
-  "value": 400,
+  "value": 380,
   "model": "amulet",
   "col": "#f2cf3d",
   "col2": "#2f57d6",
@@ -2775,7 +2775,7 @@
  "uncut_emerald": {
   "name": "Rough emerald",
   "examine": "There's an emerald in there. A chisel would let it out.",
-  "value": 250,
+  "value": 230,
   "model": "uncut",
   "col": "#24a34b",
   "col2": "#6b4a2b"
@@ -2783,7 +2783,7 @@
  "emerald": {
   "name": "Emerald",
   "examine": "Greener than anything has a right to be.",
-  "value": 500,
+  "value": 470,
   "model": "gem",
   "col": "#24a34b",
   "col2": "#6b4a2b"
@@ -2791,7 +2791,7 @@
  "emerald_amulet": {
   "name": "Emerald amulet",
   "examine": "Things tend to miss you, a little.",
-  "value": 800,
+  "value": 760,
   "model": "amulet",
   "col": "#f2cf3d",
   "col2": "#24a34b",
@@ -2808,7 +2808,7 @@
  "uncut_ruby": {
   "name": "Rough ruby",
   "examine": "There's a ruby in there. A chisel would let it out.",
-  "value": 500,
+  "value": 460,
   "model": "uncut",
   "col": "#d0233a",
   "col2": "#6b4a2b"
@@ -2816,7 +2816,7 @@
  "ruby": {
   "name": "Ruby",
   "examine": "It looks warm. It isn't.",
-  "value": 1000,
+  "value": 940,
   "model": "gem",
   "col": "#d0233a",
   "col2": "#6b4a2b"
@@ -2824,7 +2824,7 @@
  "ruby_amulet": {
   "name": "Ruby amulet",
   "examine": "It makes you want to hit something, and then it helps.",
-  "value": 1600,
+  "value": 1500,
   "model": "amulet",
   "col": "#f2cf3d",
   "col2": "#d0233a",
@@ -2840,7 +2840,7 @@
  "uncut_diamond": {
   "name": "Rough diamond",
   "examine": "There's a diamond in there. A chisel would let it out.",
-  "value": 1000,
+  "value": 920,
   "model": "uncut",
   "col": "#e2f2fb",
   "col2": "#6b4a2b"
@@ -2848,7 +2848,7 @@
  "diamond": {
   "name": "Diamond",
   "examine": "It'll scratch anything, including your opinion of the others.",
-  "value": 2000,
+  "value": 1880,
   "model": "gem",
   "col": "#e2f2fb",
   "col2": "#6b4a2b"
@@ -2856,7 +2856,7 @@
  "diamond_amulet": {
   "name": "Diamond amulet",
   "examine": "It makes you a bit better at everything, and it knows.",
-  "value": 3200,
+  "value": 3000,
   "model": "amulet",
   "col": "#f2cf3d",
   "col2": "#e2f2fb",
@@ -3019,7 +3019,7 @@
  "staff_air": {
   "name": "Breeze staff",
   "examine": "There's always a breeze in it. Spells get their breeze motes for nothing.",
-  "value": 1500,
+  "value": 1350,
   "model": "staff",
   "col": "#7a5230",
   "col2": "#dfe6ee",
@@ -3041,7 +3041,7 @@
  "staff_water": {
   "name": "Rill staff",
   "examine": "It drips. Spells get their rill motes for nothing.",
-  "value": 1500,
+  "value": 1350,
   "model": "staff",
   "col": "#7a5230",
   "col2": "#3465d6",
@@ -3063,7 +3063,7 @@
  "staff_earth": {
   "name": "Loam staff",
   "examine": "There's soil in the grain. Spells get their loam motes for nothing.",
-  "value": 1500,
+  "value": 1350,
   "model": "staff",
   "col": "#7a5230",
   "col2": "#8a5a2c",
@@ -3085,7 +3085,7 @@
  "staff_fire": {
   "name": "Ember staff",
   "examine": "The end glows. Spells get their ember motes for nothing.",
-  "value": 1500,
+  "value": 1350,
   "model": "staff",
   "col": "#7a5230",
   "col2": "#e0402a",
@@ -3218,7 +3218,7 @@
  "bones": {
   "name": "Bones",
   "examine": "They should be put back in the ground.",
-  "value": 1,
+  "value": 2,
   "model": "bone",
   "col": "#e6e0cf",
   "col2": "#6b4a2b"

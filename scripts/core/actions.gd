@@ -469,16 +469,16 @@ static func treasure(o: WorldObject) -> void:
 static func runecraft(o: WorldObject) -> void:
 	var r: String = o.data.rune
 	var a: Array = DB.ALTARS[r]
-	if not need("runecraft", a[0], "craft %s motes" % r): return
+	if not need("runecraft", a[0], "craft %s motes" % DB.mote(r)): return
 	var n := Game.count("rune_essence")
 	if n == 0: Game.say("You need raw motestone. It can be mined at the Ironback Mine."); return
 	var mult := 1 + Game.lvl("runecraft") / int(a[2])
 	Game.remove_item("rune_essence", n)
-	var made := int(n * mult * Knacks.more("runecraft"))
+	var made := Wells.made(r, int(n * mult * Knacks.more("runecraft")))
 	Game.give(r + "_rune", made)
 	Game.add_xp("runecraft", n * float(a[1]))
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d %s motes settle in your hands, still warm." % [made, r])
+	Game.say("%d %s motes settle in your hands, still warm.%s" % [made, DB.mote(r), Wells.said(r)])
 	Game.event("essence")
 	Game.note("rune", r + "_rune", made)
 	Sfx.play("magic")

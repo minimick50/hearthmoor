@@ -193,13 +193,13 @@ func _fine_runes(o: WorldObject) -> bool:
 	var r: String = o.data.rune
 	var a: Array = DB.ALTARS[r]
 	if n == 0: return false
-	if not Actions.need("runecraft", a[0], "craft %s motes" % r): return true
+	if not Actions.need("runecraft", a[0], "craft %s motes" % DB.mote(r)): return true
 	Game.remove_item("fine_essence", n)
-	var made := n * (1 + Game.lvl("runecraft") / int(a[2]))
+	var made := Wells.made(r, n * (1 + Game.lvl("runecraft") / int(a[2])))
 	Game.give(r + "_rune", made)
 	Game.add_xp("runecraft", n * float(a[1]) * 1.6)
 	Game.player.model.play("pray", 1.0)
-	Game.say("The fine motestone hums in tune. %d %s motes settle in your hands." % [made, r])
+	Game.say("The fine motestone hums in tune. %d %s motes settle in your hands.%s" % [made, DB.mote(r), Wells.said(r)])
 	Game.event("essence")
 	Game.note("rune", r + "_rune", made)
 	Sfx.play("magic")

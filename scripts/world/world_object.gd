@@ -168,6 +168,7 @@ func _ripples() -> void:
 		add_child(r)
 		r.position.y = 0.42
 
+func examine() -> String: return def.get("examine", "") + (" " + Wells.words(data.rune) if id == "rune_altar" else "")
 func options() -> Array:
 	if depleted and id != "patch": return []
 	if id == "house_spot": return House.options(self)
