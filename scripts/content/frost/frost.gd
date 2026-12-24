@@ -20,7 +20,7 @@ static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 func tables() -> Dictionary: return {
 	"NPCS": {
 		"jk_jack": {"name": "Old Jack", "examine": "He isn't cruel. He's just sitting down for a bit. He's minus forty.", "model": "slump", "size": 3, "scale": 1.7, "tint": {"vc": "#d8ecff", "glow": "#80c8ff"}, "options": ["Look-at"]},
-		"jk_nan": {"name": "Nan Tinder", "examine": "She has lit more fires than you've had hot dinners. She made the dinners as well.", "model": "human", "look": "jk_nan", "options": ["Talk-to", "Trade"]},
+		"jk_nan": {"name": "Bridie Tinder", "examine": "She has lit more fires than you've had hot dinners. She made the dinners as well.", "model": "human", "look": "jk_nan", "options": ["Talk-to", "Trade"]},
 		"jk_helper": {"name": "Helper", "examine": "They came for the parcels, and stayed because their boots froze.", "model": "human", "look": "jk_helper", "options": ["Thaw", "Look-at"], "called": true}},
 	"LOOKS": {"jk_nan": {"skin": "#d8a080", "hair": "#e8e8e4", "shirt": "#a8402a", "legs": "#4a3a34", "feet": "#2a1f18", "trim": "#f0d890", "show": [], "parts": ["hair_bun", "bodice", "sleeves", "apron", "skirt", "boots"]},
 		"jk_helper": {"skin": "#d8a880", "hair": "#4a3424", "shirt": "#3f6a8a", "legs": "#3a3a42", "feet": "#2a231c", "trim": "#d8d0b8", "show": [], "parts": ["hood", "tunic", "sleeves", "gauntlets", "trousers", "boots"], "head": "#3f6a8a", "variants": [{"shirt": "#8a3a30", "head": "#8a3a30"}, {"shirt": "#4a7a3a", "head": "#4a7a3a", "skin": "#8a5a3a"}, {"shirt": "#6a4a8a", "head": "#6a4a8a"}, {"shirt": "#b08a3a", "head": "#b08a3a", "skin": "#5f3d28"}, {"shirt": "#3f6a8a"}]}},
@@ -119,7 +119,7 @@ func _enter() -> void:
 	Game.world._wake()
 	Game.say("Old Jack is about to sit down. Chop the roots, carve them, and keep the braziers fed.", Color("#2050a0"))
 
-## Jack never meant anybody any harm. Whoever falls over in his yard is carried out by Nan, and keeps everything.
+## Jack never meant anybody any harm. Whoever falls over in his yard is carried out by Bridie, and keeps everything.
 func rescued() -> bool:
 	if not _on: return false
 	var p: Player = Game.player
@@ -128,7 +128,7 @@ func rescued() -> bool:
 	p.model.shot = ""
 	_leave()
 	for o in Game.world.objects: if o.id == "jk_gate": p.teleport(o.tile + Vector2i(0, 1)); break
-	Game.say("You wake up outside the gate, in a blanket. Nan has gone back in for the others.", Color("#7f0000"))
+	Game.say("You wake up outside the gate, in a blanket. Bridie has gone back in for the others.", Color("#7f0000"))
 	Game.stats_changed.emit()
 	return true
 
@@ -298,7 +298,7 @@ func use_items(a: String, b: String, _x: int, _y: int) -> bool:
 func _chop(o: WorldObject) -> void:
 	if not running(): Game.say("Wait until he's sat down."); return
 	var axe := Game.best_tool("axe", "woodcutting")
-	if axe < 0: Game.say("You need an axe. Nan has a spare one."); return
+	if axe < 0: Game.say("You need an axe. Bridie has a spare one."); return
 	if Game.free_slots() == 0: Game.no_room(); return
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[axe] + "_axe", "")
@@ -407,7 +407,7 @@ func _done() -> void:
 	Game.flags["jk_flakes"] = flag("jk_flakes") + 1 + _points / 350
 	Game.note("jack")
 	if _points >= 1000: Game.note("jackbig")
-	Game.say("Old Jack gets up and goes. %d points: %d parcel%s, and %d snowflakes for Nan's shelf." % [_points, n, "" if n == 1 else "s", 1 + _points / 350], Color("#7f0000"))
+	Game.say("Old Jack gets up and goes. %d points: %d parcel%s, and %d snowflakes for Bridie's shelf." % [_points, n, "" if n == 1 else "s", 1 + _points / 350], Color("#7f0000"))
 	_reset()
 
 ## What is in a parcel goes by the skills that are used here.
@@ -427,7 +427,7 @@ func buy(i: int) -> bool:
 	if flag("jk_flakes") < int(SHOP[i][1]): Game.say("That's %d snowflakes. See him off a few more times." % SHOP[i][1]); return false
 	Game.flags["jk_flakes"] = flag("jk_flakes") - int(SHOP[i][1])
 	Game.give(SHOP[i][0])
-	Game.say("Nan wraps it up for you: %s." % Count.thing(SHOP[i][0]))
+	Game.say("Bridie wraps it up for you: %s." % Count.thing(SHOP[i][0]))
 	return true
 
 func talk(t: Talk, who: String, _opt: String) -> bool:

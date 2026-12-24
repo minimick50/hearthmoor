@@ -96,7 +96,7 @@ const BOSSES := {
 	15: ["The Big Wick", "Two hundred years of dripping, and a very bright idea.", "slump", {"size": 2, "tint": {"vc": "#fff0c0", "glow": "#ffb040"}, "scale": 1.1}],
 	20: ["Grand Plumber Snotwell", "He has a plunger, and he has a dream.", "human", {"look": "dl_plumber", "scale": 1.3}],
 	25: ["The Regent", "She's only looking after the throne. She's been looking after it for a while.", "beetle", {"size": 2, "hp": 58, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
-	30: ["Aldous the Elder", "The eldest. He'll tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
+	30: ["Anselm the Elder", "The eldest. He'll tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
 	35: ["The Mintmaster", "The real one. Probably.", "human", {"look": "dl_mint", "scale": 1.15}],
 	40: ["Dame Oriole", "She holds the top note. She's been holding it since the flood.", "human", {"look": "dl_oriole", "hp": 102, "max": 3, "speed": 6, "scale": 1.25, "style": "magic", "range": 6}],
 	45: ["The Foreman", "Under all that iron there's a man who has never once been wrong.", "golem", {"size": 2, "tint": {"vc": "#b0a8a0", "glow": "#ffb040"}, "scale": 1.1}],

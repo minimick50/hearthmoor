@@ -83,7 +83,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(R.KEEP.any(func(i: String) -> bool: return Game.owns(i)), "there are things worth keeping in there")
 	await t.talk("n13_pym", {"What do we": 1})
 	k.npc_act(t.npc("n13_pym"), "Best-times")
-	t.check("small hours" in t.log_lines[-1], "Mr. Pym remembers")
+	t.check("small hours" in t.log_lines[-1], "Mr. Crimp remembers")
 	t.fresh()
 
 static func _dress(t: Node, lv: int) -> void:

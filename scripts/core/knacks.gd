@@ -15,9 +15,9 @@ const RESET := 25000
 const ROWS := {
 	"attack": ["Steady Arm", "Melee attacks are %s%% more accurate.", 3], "hitpoints": ["Hearty", "Food heals %s%% more.", 5], "mining": ["Second Seam", "%s%% chance of a second piece of ore.", 4],
 	"strength": ["Follow Through", "Your biggest melee hit is %s%% bigger.", 2], "agility": ["Light Step", "Running takes %s%% less out of you.", 7], "smithing": ["Waste Not", "%s%% chance to keep the metal when you smelt or smith.", 3],
-	"defence": ["Thick Skin", "%s%% chance that a monster's hit does nothing.", 2], "herblore": ["Small Sips", "%s%% chance that a swig doesn't use a dose.", 6], "fishing": ["Patient Hook", "%s%% chance of a second fish.", 4],
+	"defence": ["Thick Skin", "%s%% chance that a monster's hit does nothing.", 2], "herblore": ["Small Sips", "%s%% chance that a swig leaves the bottle as full as it was.", 6], "fishing": ["Patient Hook", "%s%% chance of a second fish.", 4],
 	"ranged": ["Frugal Quiver", "%s%% chance that a shot doesn't use anything up.", 7], "thieving": ["Light Fingers", "Pockets are %s%% easier to pick.", 2], "cooking": ["Steady Flame", "You burn food %s%% less often.", 12],
-	"prayer": ["Quiet Mind", "Prayers drain %s%% slower.", 6], "crafting": ["Good Eye", "Shops pay you %s%% more.", 5], "firemaking": ["Warm Boots", "Run energy comes back %s%% faster.", 9],
+	"prayer": ["Quiet Mind", "Vows burn your candle %s%% slower.", 6], "crafting": ["Good Eye", "Shops pay you %s%% more.", 5], "firemaking": ["Warm Boots", "You get your breath back %s%% faster.", 9],
 	"magic": ["Loose Change", "%s%% chance that a spell costs no motes.", 5], "fletching": ["Straight Grain", "%s%% chance to keep the materials when you fletch.", 4], "woodcutting": ["Clean Cut", "%s%% chance of a second log.", 4],
 	"runecraft": ["Full Measure", "%s%% more motes from every well.", 5], "slayer": ["Paperwork", "%s extra Lore points for every job.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
 	"construction": ["Measure Twice", "%s%% chance to keep the materials when you build.", 5], "hunter": ["Soft Tread", "Animals are %s%% easier to catch.", 2], "sailing": ["Sea Legs", "Your boat is %s%% faster.", 3]}

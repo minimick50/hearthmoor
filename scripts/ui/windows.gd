@@ -366,7 +366,7 @@ static func unlocks(skill: String) -> Array:
 	var l: Array = []
 	for id: String in DB.items:
 		var it: Dictionary = DB.items[id]
-		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Wield " if it.equip.slot in ["weapon", "shield"] else ("Fire " if it.equip.slot == "ammo" else "Wear ")) + it.name.to_lower(), id])
+		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Carry " if it.equip.slot in ["weapon", "shield"] else ("Fire " if it.equip.slot == "ammo" else "Wear ")) + it.name.to_lower(), id])
 	for r in DB.recipes: if r.skill == skill and r.xp > 1.0: l.append([r.level, "%s: %s" % [String(r.verb).get_slice(" ", 0).capitalize(), DB.item_name(r.out)], r.out])
 	match skill:
 		"strength":
@@ -405,7 +405,7 @@ static func unlocks(skill: String) -> Array:
 			for i in range(1, Sea.HOOKS.size()): l.append([Sea.HOOKS[i].level, "Fit: " + String(Sea.HOOKS[i].name).to_lower(), "boat_hook"])
 			for w: String in Sea.WRECKS: l.append([Sea.WRECKS[w].level, "Salvage: %s wrecks" % w, w + "_salvage"])
 			for q: String in Sea.RACES: l.append([Sea.RACES[q].level, "Race: " + Sea.RACES[q].name, "navigator_cape"])
-		"agility": l.append([1, "Fenn's agility course", "leather_boots"]); l.append([15, "Stepping stones over the river", "leather_boots"])
+		"agility": l.append([1, "Fenn's furniture", "leather_boots"]); l.append([15, "Stepping stones over the river", "leather_boots"])
 		"slayer": for n: String in DB.NPCS: if DB.NPCS[n].has("slayer"): l.append([DB.NPCS[n].slayer, "Fight: " + DB.NPCS[n].name, "steel_sword"])
 		"magic": for s: Dictionary in DB.SPELLS: l.append([s.level, "Cast " + s.name, "staff_fire"])
 		"prayer": for p: Dictionary in DB.PRAYERS: l.append([p.level, p.name, p.icon])

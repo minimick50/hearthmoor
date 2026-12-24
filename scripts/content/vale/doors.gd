@@ -10,6 +10,9 @@ const FREE := 3
 static var _open: Dictionary = {}
 static var _gone: Array = []
 
+## Moss, Tangle, Oath: what the doors are called now.
+static func _mote(r: String) -> String: return DB.item_name(r + "_rune").get_slice(" ", 0).to_lower()
+
 static func reset() -> void:
 	_gone.clear()
 	_paint()
@@ -130,25 +133,25 @@ static func _paint() -> void:
 static func rune_door(o: WorldObject) -> void:
 	var r: String = o.data.rune
 	if Quest.at("cupboard", 1):
-		if r in _gone: Game.say("The %s door is shut." % r); return
+		if r in _gone: Game.say("The %s door is shut." % _mote(r)); return
 		if Rows.RUNES[_gone.size()] != r:
 			_gone.clear()
 			_paint()
-			Game.say("You push the %s door. It swings back, and every other door swings open with it. Something that beats it has to be loose." % r)
+			Game.say("You push the %s door. It swings back, and every other door swings open with it. Something that beats it has to be loose." % _mote(r))
 			return
 		_gone.append(r)
 		_paint()
 		Sfx.play("door")
-		if _gone.size() < Rows.RUNES.size(): Game.say("The %s door shuts with a click." % r); return
+		if _gone.size() < Rows.RUNES.size(): Game.say("The %s door shuts with a click." % _mote(r)); return
 		_gone.clear()
 		Quest.to("cupboard", 2)
 		_paint()
-		Game.say("The %s door shuts, and the room goes quiet. All nine." % r, Color("#7f0000"))
+		Game.say("The %s door shuts, and the room goes quiet. All nine." % _mote(r), Color("#7f0000"))
 		return
 	if not Quest.done("cupboard"): Game.say("It's shut. You worked quite hard for that."); return
-	if not Actions.need("runecraft", DB.ALTARS[r][0], "use the %s door" % r): return
+	if not Actions.need("runecraft", DB.ALTARS[r][0], "use the %s door" % _mote(r)): return
 	Game.note("open", "cupboard_door")
-	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You step through the %s door and out by the altar." % r)
+	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You step through the %s door and out by the well." % _mote(r))
 
 ## Maelis talks about doors and cupboards. False if she has nothing to say about either.
 static func maelis(t: Talk) -> bool:

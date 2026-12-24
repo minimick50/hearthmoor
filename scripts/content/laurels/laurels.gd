@@ -5,7 +5,7 @@ const Map := preload("res://scripts/content/laurels/map.gd")
 const Rows := preload("res://scripts/content/laurels/rows.gd")
 const Grizel := preload("res://scripts/content/laurels/grizel.gd")
 ## Statues for the avenue: [who, Construction level, what it takes, XP]
-const STATUES := [["Sir Barnaby, killing something", 80, {"kingswood_plank": 4, "limestone": 10}, 5200.0], ["Dame Hesper, about to say it", 84, {"kingswood_plank": 6, "limestone": 12}, 7600.0], ["Old Nock, and a fly", 87, {"kingswood_plank": 8, "gold_bar": 4, "limestone": 12}, 10200.0],
+const STATUES := [["Sir Roderick, killing something", 80, {"kingswood_plank": 4, "limestone": 10}, 5200.0], ["Dame Philippa, about to say it", 84, {"kingswood_plank": 6, "limestone": 12}, 7600.0], ["Old Nock, and a fly", 87, {"kingswood_plank": 8, "gold_bar": 4, "limestone": 12}, 10200.0],
 	["Fingers Mabel, from behind", 90, {"laurel_plank": 4, "gold_bar": 6, "limestone": 14}, 13500.0], ["Bosun Crabtree, going the other way", 94, {"laurel_plank": 6, "gloam_bar": 1, "limestone": 14}, 18000.0], ["Grizelda, reading", 97, {"laurel_plank": 8, "gloam_bar": 2, "limestone": 14}, 24000.0]]
 const LAP := 75
 const BRISK := 90
@@ -175,14 +175,14 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"la_barnaby":
 			if Quest.at("laurels", 1):
 				await t.npc("Sit with them? I will not. I killed Grizelda. Me. One thrust, under the wing. I've dined out on it for forty years.")
-				await t.npc("And Hesper tells people that it was a SPELL. A spell! And Nock says she was dead before I got my helmet on. The helmet was stiff.")
+				await t.npc("And Philippa tells people that it was a SPELL. A spell! And Nock says she was dead before I got my helmet on. The helmet was stiff.")
 				_heard(1)
 			elif Quest.done("laurels"): await t.npc("She let me win at cards last night. I think. It's hard to tell, with dragons. Nine I killed, you know. Well. Eight.")
 			else: await t.npc("Nine dragons. The first was no bigger than a dog. It may have been a dog. But the LAST one, now...")
 		"la_hesper":
 			if Quest.at("laurels", 1):
 				await t.npc("I said one word, and the sky opened, and that was the end of Grizelda. It is in two of the better songs.")
-				await t.npc("Barnaby was behind a rock at the time. Nock had shot the rock. I will not sit between them and be told about helmets.")
+				await t.npc("Roderick was behind a rock at the time. Nock had shot the rock. I will not sit between them and be told about helmets.")
 				_heard(2)
 			elif Quest.done("laurels"): await t.npc("We compared notes. It turns out that my word means \"bless you\" in Dragon. She had been about to sneeze.")
 			else: await t.npc("The well behind me does dusk motes, if you have the level. It's never been known to do anything in a hurry.")
@@ -210,7 +210,7 @@ func _matron(t: Talk) -> void:
 			await t.me("Visiting.")
 			await t.npc("Shame. You've the look of somebody who could do with a sit down. It's the Founders' Dinner this week, and I've nine places laid, and nobody who'll sit in them.")
 			await Quest.offer(t, "laurels", "What's the matter with them?", "I'll leave you to it.")
-		1: await t.npc("Sir Barnaby's on the lawn. Dame Hesper's up by the altar. Old Nock's at the pond, sulking. Find out what it is this time.")
+		1: await t.npc("Sir Roderick's on the lawn. Dame Philippa's up by the altar. Old Nock's at the pond, sulking. Find out what it is this time.")
 		2:
 			await t.me("They all say they killed the same dragon.")
 			await t.npc("Grizelda. Yes.")
@@ -226,7 +226,7 @@ func _matron(t: Talk) -> void:
 			else: await t.npc("Three cakes and three cooked grinners, please. The onions I've got.")
 		5:
 			if await t.ask(["I'm ready.", "I need to wash my hands."]) != 0: return
-			await t.note("The clubhouse is full. Sir Barnaby is at one end of the table, and Dame Hesper is at the other. Old Nock has brought a fish. Then the floor shakes, and the door opens, and has to be opened again, wider.")
+			await t.note("The clubhouse is full. Sir Roderick is at one end of the table, and Dame Philippa is at the other. Old Nock has brought a fish. Then the floor shakes, and the door opens, and has to be opened again, wider.")
 			await t.other("la_grizelda", "Good evening. I believe you have all been telling people I'm dead.")
 			await t.note("Nobody has ever heard anything as quiet as that room.")
 			await t.other("la_barnaby", "...Madam. You look very well.")
@@ -238,7 +238,7 @@ func _matron(t: Talk) -> void:
 			await t.npc("Nine sat down, and nine got up again. That's never happened before. They've had a whip-round. It's leaves, mostly, but they mean it.")
 			Quest.finish("laurels")
 		_:
-			await t.npc("They've put her name on the rota. Thursdays. Sir Barnaby does the washing up, and she dries.")
+			await t.npc("They've put her name on the rota. Thursdays. Sir Roderick does the washing up, and she dries.")
 			if not Game.owns("la_wreath") and await t.ask(["I've lost my wreath.", "I'm glad."]) == 0: Game.give("la_wreath"); await t.npc("They grow on trees, dear. Here.")
 
 func _grizelda(t: Talk) -> void:

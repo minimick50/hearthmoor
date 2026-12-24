@@ -47,8 +47,8 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"tilda": {"name": "Tilda Crake", "examine": "Hard hat, harder stare.", "model": "human", "look": "tilda", "options": ["Talk-to", "Trade"], "shop": "pithead"},
 		"miner_top": {"name": "Miner", "examine": "The whites of the eyes are the only clean part.", "model": "human", "look": "miner", "options": ["Talk-to"]},
 		"miner_1": {"name": "Bert, chairman", "examine": "He has the most chalk.", "model": "human", "look": "miner_a", "options": ["Talk-to"]},
-		"miner_2": {"name": "Dot, treasurer", "examine": "She has two buttons and a biscuit in the club funds.", "model": "human", "look": "miner_b", "options": ["Talk-to"]},
-		"miner_3": {"name": "Hob, secretary", "examine": "He writes everything down. He can't read it back.", "model": "human", "look": "miner_c", "options": ["Talk-to"]},
+		"miner_2": {"name": "Vi, treasurer", "examine": "She has two buttons and a biscuit in the club funds.", "model": "human", "look": "miner_b", "options": ["Talk-to"]},
+		"miner_3": {"name": "Alf, secretary", "examine": "He writes everything down. He can't read it back.", "model": "human", "look": "miner_c", "options": ["Talk-to"]},
 		"grumbold": {"name": "Grumbold", "examine": "He has a chisel, and he isn't afraid to use it.", "model": "human", "look": "grumbold", "scale": 1.6, "options": ["Talk-to", "Serve"]},
 		"pickett": {"name": "Ma Pickett", "examine": "Her pies are famous. Nobody says for what.", "model": "human", "look": "pickett", "options": ["Talk-to", "Trade"], "shop": "pickett"}},
 	"LOOKS": {

@@ -68,7 +68,7 @@ static func _water(k: Pack, t: Node) -> void:
 	await t.talk("glass_idris", {})
 	t.check(Quest.at("water", 1), "no flask, no talk")
 	await t.talk("glass_nettie", {})
-	t.check(Game.has("glass_pipe"), "Nettie hands over a blowpipe")
+	t.check(Game.has("glass_pipe"), "Flossie hands over a blowpipe")
 	Game.give("bucket")
 	_use(t, _obj("glass_sandpile"), "Scoop", 6)
 	t.check(Game.has("sand"), "sand from the pile")

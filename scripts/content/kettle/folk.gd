@@ -14,7 +14,7 @@ static func talk(t: Talk, who: String) -> bool:
 				Game.flags["wilf_paid"] = 1
 				await t.npc("I've delivered them! All four hundred! She signed for them and everything. She smudged. I'm keeping the slip.")
 				Game.give("coins", 1000)
-				await t.item("coins", "Wilf gives you 1,000 coins. He says it's most of what he was paid, and that he doesn't mind.")
+				await t.item("coins", "Rafe gives you 1,000 coins. He says it's most of what he was paid, and that he doesn't mind.")
 				await t.npc("I run the cart to Tallowgate now. It's by the west gate. Anybody's welcome. I'll introduce you to the horse.")
 			else: await t.npc(["Cart's by the gate. Twenty-five coins, and you don't have to talk to me. People do say that.", "Bernard's in the bath-house now. Third towel from the left. He's doing very well.", "I miss them, in a way. It was a month. You get to know a towel."][randi() % 3])
 		"gerda": await _gerda(t)
@@ -86,7 +86,7 @@ static func _nib(t: Talk) -> void:
 			await t.npc("Don't touch that. Or that. That one's fine. Actually, don't touch that one either.")
 			await t.npc("This is Model Nine. One to Eight were learning experiences. Nine walks, carries and tidies. And now it writes. I never taught it to.")
 			await t.npc("Four hundred letters. All of them love letters. It's posted every one of them into a boiler. It isn't broken. It's expressing itself.")
-			if not Quest.done("pressure"): await t.npc("I'd ask for help, but nobody's in the mood until the baths are warm. Talk to Umber."); return
+			if not Quest.done("pressure"): await t.npc("I'd ask for help, but nobody's in the mood until the baths are warm. Talk to Basil."); return
 			if await Quest.offer(t, "suitor", "I'll find out who they are for."): await t.npc("The boiler's just outside my door. It's the one I put a letterbox on. That may have been where it started, now that I say it.")
 		1: await t.npc("The boiler outside the door. Look in the hatch. Stand to one side.")
 		2:
@@ -154,7 +154,7 @@ static func _gerda(t: Talk) -> void:
 	match Quest.stage("kettle"):
 		0:
 			await t.npc("Loud is fine. It's when it goes quiet you run.")
-			if not Quest.done("pressure"): await t.npc("You're the one who did the road. See Umber first. I can hear Umber from here."); return
+			if not Quest.done("pressure"): await t.npc("You're the one who did the road. See Basil first. I can hear Basil from here."); return
 			match await t.ask(["Is something wrong with the Kettle?", "How do I use the pouring floor?", "What do you sell?", "Goodbye."]):
 				0:
 					await t.npc("It's burned for three hundred years, and it's never gone out. That's on the plate. This isn't: it's never stopped growing.")
@@ -195,9 +195,9 @@ static func _ember(t: Talk) -> void:
 	await t.me("You're Brenna.")
 	await t.npc("I was. I'm mostly the fire. I asked for one that never goes out.")
 	await t.me("What went wrong?")
-	await t.npc("Nothing. That's the trouble. It never goes out. He was ever so polite. He asked if I was sure, and I said, \"Never, I said, didn't I?\"")
+	await t.npc("Nothing. That's the trouble. It never goes out. He was ever so polite. He asked if I was sure. I told him. I said, never.")
 	await t.npc("This is the first time in three hundred years I've been small. I'd like to stay small. I can do small things. I can do toast.")
-	var i := await t.ask(["Umber's bath-house needs somebody to mind the hot water.", "Come home with me. You can mind my cooking."])
+	var i := await t.ask(["Basil's bath-house needs somebody to mind the hot water.", "Come home with me. You can mind my cooking."])
 	Game.flags["brenna"] = i + 1
 	if i == 0: await t.npc("People? Warm ones? And I'd stop at warm? I'd like that. I'd like that very much. I'll do the prayers, too. I've had time to learn them all.")
 	else: await t.npc("A house. With a kettle? A SMALL one? I'll sit by your door in Hearthmoor. Nothing will ever burn. I'll be watching. I'll have opinions.")

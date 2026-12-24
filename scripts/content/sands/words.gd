@@ -19,7 +19,7 @@ static func talk(k: Pack, t: Talk, who: String) -> bool:
 		"sprake": await _sprake(t)
 		"quarter": await _quarter(t)
 		"noon": await _noon(t)
-		"umber": await _umber(t)
+		"pock": await _umber(t)
 		"kesh": await _kesh(t)
 		"clerk_names", "clerk_hours", "clerk_reasons": await _clerk(t, who)
 		"old_king": await _king(k, t)
@@ -63,7 +63,7 @@ static func _marl(t: Talk) -> void:
 		return
 	if flag("marl_met") == 0:
 		Game.flags["marl_met"] = 1
-		await t.npc("Obedience Marl. Captain. That's the Eventually. She goes between Saltwhistle, Tallowgate and Tamarisk.")
+		await t.npc("Obedience Rudd. Captain. That's the Eventually. She goes between Saltwhistle, Tallowgate and Tamarisk.")
 		await t.me("Where's Tamarisk?")
 		await t.npc("East. You go until there's no more sea, and then somebody sells you a rug.")
 	elif Quest.done("latecomer") and flag("marl_king") == 0:

@@ -58,7 +58,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"glass_museum": Digs.table(o, opt)
 		"glass_kiln":
 			var list: Array[Dictionary] = DB.recipes_for_station("glass_kiln")
-			if not Game.has("sand"): Game.say("The kiln wants sand. Scoop some up in a bucket, or buy it from Nettie at a price she's ashamed of."); return true
+			if not Game.has("sand"): Game.say("The kiln wants sand. Scoop some up in a bucket, or buy it from Flossie at a price she's ashamed of."); return true
 			Game.hud.open_make(list, o)
 		"fish_mirror": Actions.fish(o, opt)
 		"rune_altar":
@@ -195,7 +195,7 @@ func _oriel(t: Talk) -> void:
 			if i != 2: await t.npc(["Tuesdays, mostly. It's very large. No.", "Every morning, in the kettle, till I was thirty. No."][i]); await t.npc("Have a look at my books. Have a listen to my music box."); return
 			await t.npc("...No. I never have.")
 			await t.npc("I always look away. Just before. It seemed kinder. Then it was a habit, and then it was four hundred years.")
-			await t.npc("There's a novel in the library. \"The Heiress of Marl\". I've been one page from the end since before your town was built.")
+			await t.npc("There's a novel in the library. \"The Heiress of Mossend\". I've been one page from the end since before your town was built.")
 			Quest.to("oriel", 3)
 			await t.npc("Would you?")
 		3: await t.npc("The fourth floor. The last page. Mind the lamps, they gossip.")

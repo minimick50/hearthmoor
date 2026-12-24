@@ -125,7 +125,7 @@ static func rummage(o: WorldObject, list: Array, note_: String, xp: float, back:
 
 static func rake(o: WorldObject) -> void:
 	if not Actions.need("mining", 26, "rake salt without wasting it"): return
-	if not Game.has_tool("rake"): Game.say("You need a rake. Nettie sells them, and so does Tansy."); return
+	if not Game.has_tool("rake"): Game.say("You need a rake. Pearl sells them, and so does Tansy."); return
 	if not Game.can_hold("salt"): Game.no_room(); return
 	var p: Player = Game.player
 	p.model.hold("rake", "")
@@ -210,9 +210,9 @@ static func talk(t: Talk, who: String) -> bool:
 		"keeper": return await _brannick(t)
 		"islander": return await _teva(t)
 		"ebb": await _ebb(t)
-		"nettie":
+		"salt_pearl":
 			await t.npc("You rake it, the sea fills it, you rake it. I've been doing this thirty years, and I still don't care for chips.")
-			if await t.ask(["What do you sell?", "What is salt for?"]) == 0: t.leave(); Game.hud.open_shop("nettie"); return true
+			if await t.ask(["What do you sell?", "What is salt for?"]) == 0: t.leave(); Game.hud.open_shop("salt_pearl"); return true
 			await t.npc("Smoking fish. They do it on Frostholm, when Frostholm's awake. And the smugglers buy it, for reasons.")
 		"lookout": await _lookout(t)
 		"cove_cook": await _cook(t)

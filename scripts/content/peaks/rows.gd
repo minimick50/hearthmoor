@@ -25,7 +25,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"TRACKS": {"roof": ["As High as It Goes", "The mountains in the east."], "eaves": ["A Spare Blanket", "A town under the snow."], "attic": ["Somebody Upstairs", "Somewhere very cold."]},
 	"NPCS": {
 		"roof_nettie": {"name": "Hilda Winch", "examine": "She has oil on her nose, and it suits her.", "model": "human", "look": "roof_nettie", "options": ["Talk-to"]},
-		"roof_marl": {"name": "Marl Tallboy", "examine": "He's never been upstairs in his own town.", "model": "human", "look": "roof_marl", "options": ["Talk-to", "Trade"], "shop": "roof_harbour"},
+		"roof_marl": {"name": "Burr Tallboy", "examine": "He's never been upstairs in his own town.", "model": "human", "look": "roof_marl", "options": ["Talk-to", "Trade"], "shop": "roof_harbour"},
 		"ottilie": {"name": "Dame Ottilie Grate", "examine": "The seventh Dame Ottilie. They keep the name, and the keys.", "model": "human", "look": "ottilie", "options": ["Talk-to"]},
 		"barnaby": {"name": "Barnaby Thrupp", "examine": "He looks at you as if you might be an ingredient.", "model": "human", "look": "barnaby", "options": ["Talk-to", "Trade"], "shop": "roof_inn"},
 		"inn_guest": {"name": "Guest", "examine": "Came for one night, in the autumn. Of some year.", "model": "human", "look": "inn_guest", "options": ["Talk-to"]},

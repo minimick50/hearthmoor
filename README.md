@@ -91,13 +91,13 @@ Four quests go with them. Orla has lost her brother down there, and when he is b
 
 ### Old Jack's Yard
 
-Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcraft, Whittling, Kindling and Building. If you earn 300 points you get a parcel, and snowflakes to swap with Nan Tinder for her winter things.
+Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcraft, Whittling, Kindling and Building. If you earn 300 points you get a parcel, and snowflakes to swap with Bridie Tinder for her winter things.
 
 The journal lists 30 starter tasks that lead you through most of the skills.
 
 ### Number Thirteen
 
-In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Pym, the lodger, stands outside it. You go in with three adventurers, for renown of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
+In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Crimp, the lodger, stands outside it. You go in with three adventurers, for renown of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
 
 ### The Runaway Kettle
 
@@ -107,7 +107,7 @@ It takes about six minutes alone at any level, and less with friends, who all ha
 
 ### The Big Ones
 
-Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Nettie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.
+Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Hattie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.
 
 ## The Hearth
 
@@ -133,7 +133,7 @@ Some things only happen at certain times:
 
 - **At first light** there is dew on the grass. Bring an empty vial. Drink it, or pour it over something that is growing.
 - **At dusk** people come out to sit by the Hearth.
-- **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Jory Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
+- **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Silas Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
 
 People do something about it. When it rains, umbrellas go up, or whatever was nearest. After dark there are lanterns, and in the snow there are scarves. Rain leaves puddles, snow and sand keep your footprints for a while, there are butterflies by day and fireflies by night, and sparrows get out of your way.
 
@@ -159,7 +159,7 @@ The later you answer, the better it works, and just in time it takes nothing at 
 
 - **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
-- **The Trades Cellar.** Down the steps on the west side of the square. Bettany Tull has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
+- **The Trades Cellar.** Down the steps on the west side of the square. Martha Rule has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Building). The charm bench turns jewellery into charms (Motecraft).
 - **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.

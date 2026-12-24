@@ -172,7 +172,7 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 	if opt != "Read": return false
 	match item:
 		"bank_scroll":
-			if Game.player.under_attack_by != null: Game.say("You can't use that while you're in combat."); return true
+			if Game.player.under_attack_by != null: Game.say("Not while something's trying to hit you."); return true
 			Game.remove_item(item)
 			Game.hud.open_bank()
 		"advice_1", "advice_2":
@@ -430,7 +430,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 			if await t.ask(["Show me the rest.", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("loam")
 		"wick":
 			await t.npc("Melt the fat for tallow, wind the thread, dip it twice. That's a candle. That's the whole city, really.")
-			if await t.ask(["Can I see your wares?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("wick")
+			if await t.ask(["What have you got?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("wick")
 		_: return false
 	return true
 
@@ -462,7 +462,7 @@ func _pike(t: Talk) -> void:
 		Quest.to("low_road", 2)
 	elif Quest.active("low_road"): await t.npc("Still dry? It's the beach in the south-west you want. Ring the bell before you go.")
 	else: await t.npc("The fish are in the sea. I keep a few here, for people in a hurry.")
-	if await t.ask(["Can I see your wares?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("fishing")
+	if await t.ask(["What have you got?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("fishing")
 
 func _hale(t: Talk) -> void:
 	if Quest.at("low_road", 2) or Quest.at("low_road", 1):

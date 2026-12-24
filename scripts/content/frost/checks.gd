@@ -24,7 +24,7 @@ static func run(t: Node, k: Pack) -> void:
 		k.item_act("jk_parcel", t.slot("jk_parcel"), "Open")
 		t.check(k.flag("jk_flakes") >= 1, "snowflakes for the shelf")
 	Game.flags["jk_flakes"] = 60
-	t.check(k.buy(0) and Game.owns("jk_skates") and k.flag("jk_flakes") == 20, "Nan swaps snowflakes")
+	t.check(k.buy(0) and Game.owns("jk_skates") and k.flag("jk_flakes") == 20, "Bridie swaps snowflakes")
 	# Everything that can go wrong
 	t.ticks(k.REST + 2)
 	k._gust = Game.ticks + 9999
@@ -54,7 +54,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.hp = 1
 	p.hurt(9)
 	t.ticks(12)
-	t.check(not k._on and not k.here() and not p.dying and Game.hp > 1 and Game.count("coins") == coins, "Nan carries you out, with everything you had")
+	t.check(not k._on and not k.here() and not p.dying and Game.hp > 1 and Game.count("coins") == coins, "Bridie carries you out, with everything you had")
 	k.act(gate, "Go-through")
 	t.ticks(16)
 	k.act(t.obj("jk_out"), "Climb-out")

@@ -205,7 +205,7 @@ func refresh_combat() -> void:
 		var b := Ui.button(c, "%s\n%s" % [st[i][0], trains], Rect2(12 + (i % 2) * 108, 54 + (i / 2) * 55, 102, 51), func() -> void: Game.combat_style = i; Game.autocast = ""; refresh_combat(), 17)
 		if Game.combat_style == i and Game.autocast == "": b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 	if Game.weapon().get("magic_staff", false):
-		var ac := Ui.button(c, "Autocast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 164, 212, 30), func() -> void:
+		var ac := Ui.button(c, "Always cast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 164, 212, 30), func() -> void:
 			if Game.autocast != "": Game.autocast = ""; refresh_combat()
 			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
@@ -321,7 +321,7 @@ func _prayer() -> void:
 		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): up.append("%s by %d%%" % [DB.skill_name(k), roundi((p[k] - 1.0) * 100)])
 		if not up.is_empty(): what.append("Raises %s." % ", ".join(up))
 		if p.has("ward"): what.append("Blocks %s attacks from monsters." % p.ward)
-		if p.id == "rapid_heal": what.append("Health come back twice as fast.")
+		if p.id == "rapid_heal": what.append("Your Health comes back twice as fast.")
 		if p.id == "protect_item": what.append("Keep one extra item if you die.")
 		if p.has("desc"): what.append(p.desc)
 		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
@@ -392,10 +392,10 @@ func spell_entries(s: Dictionary) -> Array:
 		if s.type == "item": hud.show_tab("inv"))
 	if not "spell:" + s.id in Game.belt: add.call("Hang on belt", func() -> void: hud.belt.add("spell:" + s.id))
 	if s.type == "combat": add.call("Autocast", func() -> void:
-		if not Game.weapon().get("magic_staff", false): Game.say("You need to wield a staff to autocast."); return
+		if not Game.weapon().get("magic_staff", false): Game.say("You need a staff in your hands for that."); return
 		if Game.lvl("magic") < int(s.level): Game.say("That spell is still beyond you."); return
 		Game.autocast = s.id
-		Game.say("Autocast set to %s." % s.name)
+		Game.say("You'll cast %s every time now, until you pick something else." % s.name)
 		hud.show_tab("combat"))
 	return e
 

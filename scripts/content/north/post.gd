@@ -198,7 +198,7 @@ static func act(o: WorldObject, opt: String) -> void:
 	match o.id:
 		"goblin_postbox":
 			if opt == "Look-at": Game.say("SNIB POST. PUT THING IN. THING GOES TO BANK. %d COINS. NO BEES." % price() if Quest.done("post") else "It says SNIB POST. Something inside is breathing. A banker in Hearthmoor might know more."); return
-			if not Quest.done("post"): Game.say("You hold a letter near the slot. A small green hand comes out and feels about for it. Better not, for now."); return
+			if not Quest.done("post"): Game.say("You hold a letter near the slot. A small lilac hand comes out and feels about for it. Better not, for now."); return
 			if Game.free_slots() == Game.INV_SIZE: Game.say("You have nothing to post."); return
 			Game.hud.choose("Snib post, %d coins a trip." % price(), ["Post everything but tools, food and coins.", "Post everything but coins.", "Nothing."], func(i: int) -> void: if i < 2: send(i == 0))
 		"goblin_stall": odd_thing(); Game.hud.open_shop("goblin_market")

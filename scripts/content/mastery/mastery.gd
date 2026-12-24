@@ -9,9 +9,9 @@ func tables() -> Dictionary:
 		"DIARIES": {"growing": {"name": "Getting Better", "giver": "selvedge", "tiers": {
 			"easy": {"tasks": [["gb_e1", "Learn your first knack", {"do": ["knack", ""]}], ["gb_e2", "Learn 5 ranks of knacks", {"do": ["knack", ""], "n": 5}], ["gb_e3", "Gain 100 levels", {"do": ["level", ""], "n": 100}]], "rewards": {"items": [["advice_1", 3], ["coins", 3000]]}},
 			"medium": {"tasks": [["gb_m1", "Learn 20 ranks of knacks", {"do": ["knack", ""], "n": 20}], ["gb_m2", "Gain 500 levels", {"do": ["level", ""], "n": 500}], ["gb_m3", "Finish 25 quests", {"do": ["quest", ""], "n": 25}]], "rewards": {"items": [["advice_2", 3], ["coins", 25000]]}},
-			"hard": {"tasks": [["gb_h1", "Buy a skill cape", {"do": ["cape", ""]}], ["gb_h2", "Gain a level of mastery", {"do": ["mastery", ""]}], ["gb_h3", "Learn 40 ranks of knacks", {"do": ["knack", ""], "n": 40}]], "rewards": {"items": [["advice_2", 8], ["coins", 250000]]}},
+			"hard": {"tasks": [["gb_h1", "Buy a mantle", {"do": ["cape", ""]}], ["gb_h2", "Gain a level of mastery", {"do": ["mastery", ""]}], ["gb_h3", "Learn 40 ranks of knacks", {"do": ["knack", ""], "n": 40}]], "rewards": {"items": [["advice_2", 8], ["coins", 250000]]}},
 			"elite": {"tasks": [["gb_x1", "Wear the Long Cape", {"do": ["cape", "cape_max"]}], ["gb_x2", "Gain 50 levels of mastery", {"do": ["mastery", ""], "n": 50}]], "rewards": {"items": [["advice_2", 20], ["coins", 2000000]]}}}}},
-		"COLLECTION": {"Skill capes": capes + ["cape_max"]}}
+		"COLLECTION": {"Mantles": capes + ["cape_max"]}}
 
 func gifts() -> Array: return DB.SKILLS.map(func(s: String) -> String: return "cape_" + s) + ["cape_max"]
 
@@ -44,16 +44,16 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 	if done.is_empty():
 		await t.npc("Stand still. Hm. No. Not yet.")
 		await t.me("Not yet what?")
-		await t.npc("I make capes for people who have finished something. Properly finished. Ninety-nine levels of it. You're all beginnings.")
+		await t.npc("I make mantles for people who've finished something. Properly finished. A hundred levels of it. You're all beginnings.")
 	else: await t.npc("There you are. %s. I cut the cloth last spring. I could see it was going to happen." % DB.skill_name(done[0]))
 	while true:
-		match await t.ask(["Show me the capes.", "What is a knack?", "What comes after ninety-nine?", "Goodbye."]):
+		match await t.ask(["Show me the mantles.", "What's a knack?", "What comes after a hundred?", "Goodbye."]):
 			0: t.leave(); _sell(); return true
 			1:
-				await t.npc("Something that your hands do without asking you. You get a point for every twenty levels in anything. Spend them on whatever you like. The button's under your skills.")
-				await t.npc("Three ranks to each. The third one costs as much as a hat. Wear the right cape and it's as if you'd learned two more.")
+				await t.npc("It's something your hands do without asking you. You get a point for every twenty levels in anything. Spend them on whatever you like. The button's under your skills.")
+				await t.npc("Three ranks to each. The third one costs as much as a hat. Wear the right mantle and it's as if you'd learned two more.")
 			2:
-				await t.npc("Mastery. A hundred, a hundred and one. It goes up to a hundred and twenty, and then even I run out of thread.")
+				await t.npc("Mastery. A hundred and one, a hundred and two. It goes up to a hundred and twenty, and then even I run out of thread.")
 				await t.npc("It won't open any more doors. But you get more points, and people go quiet when you walk past.")
 			_: return true
 	return true

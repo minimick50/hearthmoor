@@ -41,10 +41,10 @@ func recipes() -> void:
 	var pot := {"event": "craft", "anim": "use"}
 	DB.recipe("crafting", 36, 18.0, {"fine_clay": 1}, "unfired_jar", 1, "potters_wheel", [], pot.merged({"verb": "throw"}))
 	DB.recipe("crafting", 52, 30.0, {"fine_clay": 2}, "unfired_tagine", 1, "potters_wheel", [], pot.merged({"verb": "throw"}))
-	DB.recipe("crafting", 36, 24.0, {"unfired_jar": 1}, "clay_jar", 1, "kiln", [], pot.merged({"verb": "fire", "sfx": "fire"}))
-	DB.recipe("crafting", 52, 38.0, {"unfired_tagine": 1}, "tagine_pot", 1, "kiln", [], pot.merged({"verb": "fire", "sfx": "fire"}))
+	DB.recipe("crafting", 36, 24.0, {"unfired_jar": 1}, "clay_jar", 1, "clay_kiln", [], pot.merged({"verb": "fire", "sfx": "fire"}))
+	DB.recipe("crafting", 52, 38.0, {"unfired_tagine": 1}, "tagine_pot", 1, "clay_kiln", [], pot.merged({"verb": "fire", "sfx": "fire"}))
 	for r: Array in [["helm", 64, 2], ["shield", 66, 3], ["platelegs", 68, 3], ["platebody", 72, 5]]:
-		DB.recipe("crafting", r[1], 95.0 * r[2], {"royal_clay": r[2]}, "sunbaked_" + r[0], 1, "kiln", [], pot.merged({"verb": "fire", "sfx": "fire", "ticks": 5, "quest": "latecomer"}))
+		DB.recipe("crafting", r[1], 95.0 * r[2], {"royal_clay": r[2]}, "sunbaked_" + r[0], 1, "clay_kiln", [], pot.merged({"verb": "fire", "sfx": "fire", "ticks": 5, "quest": "latecomer"}))
 	# hides, cloth and jewels
 	var sew := {"verb": "sew", "event": "craft", "ticks": 3}
 	DB.recipe("crafting", 18, 22.0, {"leather": 1, "thread": 1}, "waterskin", 1, "", ["needle"], sew)
@@ -66,7 +66,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"ship_sign", "caravan_post": Travel.open(o.data.travel[0], o.data.travel[1])
 		"date_palm": _dates(o)
 		"fish_dune", "fish_noon": Actions.fish(o, opt)
-		"kiln", "potters_wheel": _clay(o)
+		"clay_kiln", "potters_wheel": _clay(o)
 		"sands_well", "sands_fountain":
 			if opt == "Read": _well(o); return true
 			if not Game.has("waterskin"): return false
@@ -106,7 +106,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 			var near := 0
 			for i in 3: if n.dist(Vector2i(Map.SHIP_AT[i][0], Map.SHIP_AT[i][1])) < n.dist(Vector2i(Map.SHIP_AT[near][0], Map.SHIP_AT[near][1])): near = i
 			Travel.open("ship", stops[near])
-		"umber":
+		"pock":
 			if opt == "Race": Race.menu()
 			elif opt == "Spend-rosettes": Race.shop()
 			else: return false
@@ -155,7 +155,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	if e.id == "gate_rule" and item == "chisel": _rule(); return true
 	if e.id == "supper_table" and item == fish(): _table(); return true
 	if e.id in ["sands_well", "sands_fountain"] and item == "waterskin": act(e, "Fill"); return true
-	if e.id in ["kiln", "potters_wheel"]: _clay(e); return true
+	if e.id in ["clay_kiln", "potters_wheel"]: _clay(e); return true
 	return false
 
 func _dates(o: WorldObject) -> void:

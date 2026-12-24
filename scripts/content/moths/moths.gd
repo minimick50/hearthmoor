@@ -22,13 +22,13 @@ func tables() -> Dictionary:
 	var about := func() -> bool: return moths_about()
 	var market := func() -> bool: return open_now()
 	var npcs := {
-		"mo_jory": {"name": "Jory Sconce", "examine": "He lights the lamps at dusk. By morning they're all out, and he takes it personally.", "model": "human", "look": "mo_jory", "options": ["Talk-to"]},
+		"mo_jory": {"name": "Silas Sconce", "examine": "He lights the lamps at dusk. By morning they're all out, and he takes it personally.", "model": "human", "look": "mo_jory", "options": ["Talk-to"]},
 		"mo_dimity": {"name": "Mother Dimity", "examine": "She may be wearing a fur collar. It may be looking at you.", "model": "human", "look": "mo_dimity", "options": ["Talk-to", "Trade"], "if": market},
 		"mo_sibbe": {"name": "Sibbe", "examine": "She can see into the future, but only about twenty minutes of it, and mostly the weather.", "model": "human", "look": "mo_sibbe", "options": ["Talk-to"], "if": market},
 		"mo_cuthbert": {"name": "Cuthbert Maybe", "examine": "He's sitting on a barrel, and he knows something you don't.", "model": "human", "look": "mo_cuthbert", "options": ["Talk-to"], "if": market},
 		"mo_baker": {"name": "Night baker", "examine": "He bakes for whoever is still up. He hasn't seen a breakfast in years.", "model": "human", "look": "mo_baker", "options": ["Talk-to"], "if": market},
 		"mo_buyer": {"name": "Somebody in a hood", "examine": "They'd rather you didn't.", "model": "human", "look": "mo_buyer", "options": ["Talk-to"], "if": market},
-		"mo_guide": {"name": "A very bright moth", "examine": "It has Jory's lamplight in it. It would like to be somewhere else.", "model": "butterfly", "tint": {"body": "#ffcf5a", "wing": "#ffe9a0"}, "scale": 1.5, "float": true, "options": []}}
+		"mo_guide": {"name": "A very bright moth", "examine": "It has Silas's lamplight in it. It would like to be somewhere else.", "model": "butterfly", "tint": {"body": "#ffcf5a", "wing": "#ffe9a0"}, "scale": 1.5, "float": true, "options": []}}
 	for m: Array in [["moth_pale", "Pale moth", "It's the exact colour of not being noticed.", "#d8d0e8", "#f4efff", 1.0], ["moth_lamp", "Lantern moth", "It's been in somebody's window, and has brought some of it away.", "#c98a3a", "#ffd27a", 1.15], ["moth_moon", "Moon moth", "As big as a dinner plate, and nearly as shiny.", "#6a8ac8", "#c8e4ff", 1.35], ["moth_velvet", "Old velvet", "Nobody knows how old it is. It has moths.", "#5a2f6a", "#b48ae0", 1.6]]:
 		npcs[m[0]] = {"name": m[1], "examine": m[2], "model": "butterfly", "tint": {"body": m[3], "wing": m[4]}, "scale": m[5], "respawn": 25, "float": true, "options": ["Catch"], "if": about}
 	return {
@@ -51,10 +51,10 @@ func tables() -> Dictionary:
 			"mo_barrel": {"name": "Barrel", "model": "mo_barrel", "opt": ["Look-at"], "ex": "It is Cuthbert's. He has a card that says so.", "h": 1.1, "gate": true, "if": market},
 			"mo_strings": {"name": "Lights", "model": "mo_strings", "opt": [], "ex": "", "h": 0.1, "free": true, "if": market},
 			"mo_dew": {"name": "Dewy grass", "model": "mo_dew", "opt": ["Gather"], "ex": "It'll be gone by breakfast.", "h": 0.5, "free": true, "if": func() -> bool: return Hours.dawn()}},
-		"QUESTS": {"moths": {"giver": "mo_jory", "name": "Where the Moths Go", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Jory Sconce, at the south-east corner of the square in Hearthmoor.",
+		"QUESTS": {"moths": {"giver": "mo_jory", "name": "Where the Moths Go", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Silas Sconce, at the south-east corner of the square in Hearthmoor.",
 			"needs": {"skills": {"hunter": 5}},
-			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It's dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Jory is going to let the brightest moth go, and I'm going to follow it and see where it takes the light. It has to be night, and I mustn't lose sight of it.",
-				3: "There's a market on the moor, north of the forest road, that's only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Jory can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Jory's lamplight in a jar. I should take it back to him."},
+			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It's dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Silas is going to let the brightest moth go, and I'm going to follow it and see where it takes the light. It has to be night, and I mustn't lose sight of it.",
+				3: "There's a market on the moor, north of the forest road, that's only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Silas can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Silas's lamplight in a jar. I should take it back to him."},
 			"rewards": {"xp": {"hunter": 900, "firemaking": 400}, "items": [["moth_dust", 40]], "text": ["The Moth Market, every night, on the moor north of the forest road"]}}},
 		"TRACKS": {"moths": ["Ten Past Two in the Morning", "The Moth Market."]},
 		"COLLECTION": {"After Dark": ["moon_hood", "moon_shirt", "moon_skirt", "moon_slippers", "moth_cloak", "hand_lantern", "morning_dew"]}}
@@ -165,7 +165,7 @@ func _chase() -> void:
 	if not is_instance_valid(_moth): _moth = null; return
 	var d: int = _moth.dist(Game.player.tile)
 	if d > 26 or Game.world.in_depths or not Hours.night():
-		Game.say("You've lost it. Jory will have another one by now.", Color("#7f0000"))
+		Game.say("You've lost it. Silas will have another one by now.", Color("#7f0000"))
 		_end_chase(); return
 	if d > 7: return
 	if _way.is_empty():
@@ -299,7 +299,7 @@ func _dimity(t: Talk) -> void:
 			await t.npc("Well now. You're not a moth.")
 			await t.me("You're stealing the lamplight from Hearthmoor!")
 			await t.npc("I've never stolen anything in my life. I BUY it. From the moths. A fair price, too: I let them sit near it. Where they get it is between you and them.")
-			await t.me("It's Jory's. He lights forty lamps a night.")
+			await t.me("It's Silas's. He lights forty lamps a night.")
 			await t.npc("Forty! I'd wondered why it all had the same flicker. ...He does them all himself, does he? With a ladder?" if not Quest.done("keeping") else "Forty! I'd wondered. You know, we once had a whole town's fire in here, in one jar. Kept it for eighty years. It went home by itself, a little while ago, and I can't think why.")
 			await t.npc("I'll tell you what. He can have a jar of it back, on the house. But this is a market, and there's a way of doing things. Go and answer one of Cuthbert's riddles. Nobody leaves here without being made to feel a bit foolish.")
 			Quest.to("moths", 4)

@@ -174,18 +174,18 @@ var NPCS := {
 	"ember_newt": {"name": "Ember newt", "examine": "It sleeps in lava. Somehow.", "model": "newt", "tint": {"body": "#e05a24", "wing": "#ffd04a"}, "respawn": 25, "scale": 1.3},
 	"guide": {"name": "Warden Tobin", "examine": "He helps newcomers find their feet.", "model": "human", "look": "guide", "options": ["Talk-to"]},
 	"baker": {"name": "Baker Marla", "examine": "She smells faintly of cinnamon.", "model": "human", "look": "baker", "options": ["Talk-to"]},
-	"trader": {"name": "Odile", "examine": "She sells a bit of everything.", "model": "human", "look": "trader", "options": ["Talk-to", "Trade"], "shop": "general"},
-	"smith": {"name": "Garrick", "examine": "The town smith.", "model": "human", "look": "smith", "options": ["Talk-to", "Trade"], "shop": "smithy"},
+	"trader": {"name": "Odile", "examine": "She sells a bit of everything, and she knows who hasn't paid for it.", "model": "human", "look": "trader", "options": ["Talk-to", "Trade"], "shop": "general"},
+	"smith": {"name": "Garrick", "examine": "He makes the hinges, the latches and most of the noise.", "model": "human", "look": "smith", "options": ["Talk-to", "Trade"], "shop": "smithy"},
 	"archer": {"name": "Wren", "examine": "She never misses.", "model": "human", "look": "archer", "options": ["Trade"], "shop": "bows"},
-	"wizard": {"name": "Maelis", "examine": "A student of old magic.", "model": "human", "look": "wizard", "options": ["Talk-to", "Trade"], "shop": "magic"},
-	"priest": {"name": "Father Aldous", "examine": "He tends the chapel.", "model": "human", "look": "priest", "options": ["Talk-to"]},
+	"wizard": {"name": "Maelis", "examine": "There's ink on her nose, and a cupboard she won't discuss.", "model": "human", "look": "wizard", "options": ["Talk-to", "Trade"], "shop": "magic"},
+	"priest": {"name": "Father Aldous", "examine": "He looks after the chapel. It looks after him, a bit.", "model": "human", "look": "priest", "options": ["Talk-to"]},
 	"slayer_master": {"name": "Captain Rhea", "examine": "She has fought everything twice.", "model": "human", "look": "captain", "options": ["Talk-to", "Assignment"]},
-	"tanner": {"name": "Hesk", "examine": "He works with hides.", "model": "human", "look": "tanner", "options": ["Talk-to", "Trade"], "shop": "crafts"},
+	"tanner": {"name": "Hesk", "examine": "You can smell what he does for a living.", "model": "human", "look": "tanner", "options": ["Talk-to", "Trade"], "shop": "crafts"},
 	"fisher": {"name": "Old Pike", "examine": "He has salt in his beard.", "model": "human", "look": "fisher", "options": ["Trade"], "shop": "fishing"},
 	"gardener": {"name": "Tansy", "examine": "She has very green fingers.", "model": "human", "look": "gardener", "options": ["Talk-to", "Trade"], "shop": "farming"},
-	"herbalist": {"name": "Yarrow", "examine": "Something is bubbling behind him.", "model": "human", "look": "herbalist", "options": ["Talk-to", "Trade"], "shop": "herbs"},
-	"banker": {"name": "Banker", "examine": "She can look after your things.", "model": "human", "look": "banker", "options": ["Bank"]},
-	"clerk": {"name": "Exchange clerk", "examine": "He matches buyers with sellers.", "model": "human", "look": "clerk", "options": ["Exchange"]},
+	"herbalist": {"name": "Yarrow", "examine": "Something is bubbling behind him. He's pretending it isn't.", "model": "human", "look": "herbalist", "options": ["Talk-to", "Trade"], "shop": "herbs"},
+	"banker": {"name": "Banker", "examine": "She'll look after your things. She's looked after worse things.", "model": "human", "look": "banker", "options": ["Bank"]},
+	"clerk": {"name": "Exchange clerk", "examine": "He finds people who have too much, and introduces them to people who haven't enough.", "model": "human", "look": "clerk", "options": ["Exchange"]},
 	"coach": {"name": "Fenn", "examine": "Always stretching.", "model": "human", "look": "coach", "options": ["Talk-to"]}}
 
 ## Colours for people. show: extra model parts to switch on.
@@ -250,8 +250,8 @@ var QUESTS := {
 var TASKS := [
 	["chop", "Chop down a tree", "Woodcraft"], ["light", "Light a fire", "Kindling"], ["fish", "Catch a fish", "Angling"], ["cook", "Cook some food", "Cookery"], ["mine", "Mine some ore", "Delving"], ["smelt", "Smelt a bronze bar", "Forging"],
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
-	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of the agility course", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
-	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a Lore assignment", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
+	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of Fenn's furniture", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
+	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a job for Captain Rhea", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something on the Exchange", "Trading"],
 	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Set a trap", "Trapping"], ["hunt", "Catch an animal", "Trapping"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
 
 ## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
@@ -333,10 +333,19 @@ func _ready() -> void:
 	for p in Packs.all: p.recipes()
 	_price()
 
+## Two packs that use one name for two different things: the first one gets it, and the other quietly goes missing. The tests want this empty.
+var clashes: Array[String] = []
+func _alone(p: Pack, table: String, mine: Dictionary, more: Dictionary) -> void:
+	for id: Variant in more:
+		if mine.has(id) and str(mine[id]) != str(more[id]) and table != "LOOKS": clashes.append("%s.%s (%s)" % [table, id, p.id])
+
 ## Adds a pack's rows to the tables. Tables that are not in DB belong to the class named here.
 func _merge(p: Pack) -> void:
 	var t := p.tables()
 	for k: String in t:
+		if t[k] is Dictionary and not k in ["TRAVEL", "SEA", "COLLECTION"]:
+			var known: Variant = {"OBJECTS": WorldObject.DEFS, "PREY": Hunter.PREY, "SITES": Crowd.SITES}.get(k, get(k))
+			if known is Dictionary: _alone(p, k, known, t[k])
 		match k:
 			"OBJECTS": WorldObject.DEFS.merge(t[k])
 			"PREY": Hunter.PREY.merge(t[k])
@@ -350,6 +359,11 @@ func _merge(p: Pack) -> void:
 			"TRACKS": (Sfx.get_script() as GDScript).get("TRACKS").merge(t[k])
 			"VOICES": (Sfx.get_script() as GDScript).get("VOICES").merge(t[k])
 			"FIGHT": (Sfx.get_script() as GDScript).get("FIGHT").merge(t[k])
+			"COLLECTION":
+				# So can several packs add to one page of the log.
+				for page: String in t[k]:
+					if COLLECTION.has(page): (COLLECTION[page] as Array).append_array(t[k][page])
+					else: COLLECTION[page] = t[k][page]
 			"TRAVEL":
 				# Several packs can add stops to the same network.
 				for net: String in t[k]:

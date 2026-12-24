@@ -112,6 +112,6 @@ static func buy(i: int) -> bool:
 	else:
 		var l: Array = (R.TIMBER.keys() + R.FRUIT.keys()).filter(func(k: String) -> bool: return int((R.TIMBER.get(k, R.FRUIT.get(k)) as Array)[1]) <= Game.lvl("farming") + 12)
 		for k in 3: Game.give(l.pick_random())
-	Game.say("Bettany stamps your chits and hands it over: %s." % (Count.thing(q[0]) if DB.items.has(q[0]) else "three tree seeds"))
+	Game.say("Martha stamps your chits and hands it over: %s." % (Count.thing(q[0]) if DB.items.has(q[0]) else "three tree seeds"))
 	Sfx.play("coins")
 	return true

@@ -2,7 +2,7 @@ extends Pack
 ## The Big Ones. Every so often something enormous turns up in the world, and people come running to fight it. Anybody can join in, at any
 ## level: it goes easy on beginners, and the spoils are shared out by how much each person helped.
 
-## where: a named place on the map, and the visit that has to have been made before Nettie will send you there ("" for places near home).
+## where: a named place on the map, and the visit that has to have been made before Hattie will send you there ("" for places near home).
 const BIG := {
 	"gi_goose": {"place": "Millbrook Farm", "been": "", "level": 25, "keep": "gi_hat", "shout": "HONK."},
 	"gi_crab": {"place": "Pincer Beach", "been": "", "level": 45, "keep": "gi_shell", "shout": "*clack*"},
@@ -11,7 +11,7 @@ const BIG := {
 	"gi_scorpion": {"place": "The Walking Dunes", "been": "The Long Halt", "level": 100, "keep": "gi_sting", "shout": "*rattle*"},
 	"gi_bear": {"place": "The Slates", "been": "The Slates", "level": 120, "keep": "gi_cloak", "shout": "The bear breathes in."}}
 const CROWD := 7
-## Seconds between one and the next, how long one waits to be found, and how soon Nettie can find another.
+## Seconds between one and the next, how long one waits to be found, and how soon Hattie can find another.
 const GAP := 1500.0
 const STAYS := 540.0
 const SOON := 480.0
@@ -29,7 +29,7 @@ func tables() -> Dictionary:
 		"gi_scorpion": {"name": "Grandmother Sting", "examine": "She's had four thousand children, and you're not one of them.", "where": "the Walking Dunes", "model": "sands_scorpion", "tint": {"body": "#7a3626", "wing": "#3f1d1a"}, "scale": 3.4, "size": 3, "level": 100, "hp": 2300, "atk": 90, "def": 78, "max": 16, "speed": 5, "element": "water"},
 		"gi_bear": {"name": "The White Weight", "examine": "From a distance you had thought it was a hill.", "where": "the Slates, on the Roof", "model": "snow_bear", "tint": {"body": "#eef0ee"}, "scale": 2.9, "size": 3, "level": 120, "hp": 3000, "atk": 102, "def": 90, "max": 19, "speed": 5, "element": "fire"},
 		"gi_helper": {"name": "Adventurer", "examine": "They ran all the way here.", "model": "human", "look": "gi_helper", "options": ["Feed", "Cheer-on"], "called": true},
-		"gi_nettie": {"name": "Nettie Bellows", "examine": "She can be heard in Tallowgate. She's checked.", "model": "human", "look": "gi_nettie", "options": ["Talk-to", "Big-ones"]}}
+		"gi_nettie": {"name": "Hattie Bellows", "examine": "She can be heard in Tallowgate. She's checked.", "model": "human", "look": "gi_nettie", "options": ["Talk-to", "Big-ones"]}}
 	for k: String in BIG: npcs[k].merge({"boss": true, "called": true, "style": "melee", "respawn": 999999, "always": [], "drops": []})
 	return {
 		"NPCS": npcs,
@@ -94,7 +94,7 @@ func call_out(k: String, theirs := false) -> void:
 	if not theirs: Company.tell("giants", "call", BIG.keys().find(k))
 	_now = k
 	_left = STAYS
-	Game.say("Nettie Bellows, from a very long way away: \"BIG ONE! %s! AT %s!\"" % [DB.NPCS[k].name.to_upper(), BIG[k].place.to_upper()], Color("#a02010"))
+	Game.say("Hattie Bellows, from a very long way away: \"BIG ONE! %s! AT %s!\"" % [DB.NPCS[k].name.to_upper(), BIG[k].place.to_upper()], Color("#a02010"))
 	Sfx.play("bell", 0.5)
 	_icon = ["giant", at(k).x, at(k).y]
 	Game.world.map.icons.append(_icon)
@@ -381,15 +381,15 @@ func open_sack(k: String) -> void:
 	if randi_range(1, 14) == 1 and not Game.owns(BIG[k].keep): Game.give(BIG[k].keep); Game.say("At the bottom of the sack: %s!" % Count.thing(BIG[k].keep), Color("#7f0000")); Sfx.jingle("rare_drop")
 	if randi_range(1, 120) == 1 and not Game.owns("pet_barnacle"): Game.give("pet_barnacle"); Game.say("Something in the sack has hold of your finger.", Color("#7f0000"))
 
-# ---------------------------------------------------------------- Nettie
+# ---------------------------------------------------------------- Hattie
 func _ask() -> void:
 	if _now != "":
-		Game.hud.choose("%s, at %s. Do you want to be there now?" % [DB.NPCS[_now].name, BIG[_now].place], ["Yes. (Nettie knows somebody with a cart: 100 coins)", "I'll walk."], func(i: int) -> void: if i == 0: _cart())
+		Game.hud.choose("%s, at %s. Do you want to be there now?" % [DB.NPCS[_now].name, BIG[_now].place], ["Yes. (Hattie knows somebody with a cart: 100 coins)", "I'll walk."], func(i: int) -> void: if i == 0: _cart())
 		return
 	var wait := flag("gi_last") + SOON - Game.clock if Game.flags.has("gi_last") else 0.0
-	if wait > 0.0: Game.say("Nettie is having a sit down. She can look for another one in %d minutes." % ceili(wait / 60.0)); return
+	if wait > 0.0: Game.say("Hattie is having a sit down. She can look for another one in %d minutes." % ceili(wait / 60.0)); return
 	var l := choices()
-	Game.hud.pick("Which one shall Nettie wake up?", l.map(func(k: String) -> String: return "%s (level %d), %s" % [DB.NPCS[k].name, BIG[k].level, BIG[k].place]), func(i: int) -> void:
+	Game.hud.pick("Which one shall Hattie wake up?", l.map(func(k: String) -> String: return "%s (level %d), %s" % [DB.NPCS[k].name, BIG[k].level, BIG[k].place]), func(i: int) -> void:
 		Game.flags["gi_last"] = Game.clock
 		call_out(l[i]))
 

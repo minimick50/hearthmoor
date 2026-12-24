@@ -308,7 +308,7 @@ func equip_slot(i: int) -> void:
 	if not it.has("equip"): return
 	for r: String in it.equip.req:
 		if lvl(r) < int(it.equip.req[r]):
-			say("You need %s level of %d to wear or wield that." % [Ui.an(DB.skill_name(r)), it.equip.req[r]])
+			say("You need level %d %s to use that." % [it.equip.req[r], DB.skill_name(r)])
 			return
 	var slot: String = it.equip.slot
 	var off: Array = []

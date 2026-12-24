@@ -613,7 +613,7 @@ func test_quests() -> void:
 	check(p.tile.y < MapData.SURFACE_H, "climb back up")
 	await talk("priest", {})
 	check(Game.quests.king == 100 and Game.has("champion_cape") and Game.quest_points() == 5, "king quest finishes, %d points" % Game.quest_points())
-	await talk("slayer_master", {"I need an assignment": 1})
+	await talk("slayer_master", {"Give me a job": 1})
 	check(Game.slayer.left > 0 and Game.slayer.npc != "", "slayer master gives a task")
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
@@ -1927,6 +1927,25 @@ func test_text() -> void:
 	back = DB.SPELLS.map(func(d: Dictionary) -> String: return "charm_" + d.id) + DB.PRAYERS.map(func(d: Dictionary) -> String: return d.icon)
 	back = back.filter(func(n: String) -> bool: return not ResourceLoader.exists("res://assets/icons/%s.png" % n))
 	check(back.is_empty(), "every spell has a charm and every vow a seal: %s" % [back.slice(0, 8)])
+	check(DB.clashes.is_empty(), "no two things go by one name inside the game: %s" % [DB.clashes.slice(0, 8)])
+	# Two people can share a surname, but nobody should have to ask which Nettie. (Colm and the King are each one person twice.)
+	var titles := ["Somebody", "Colm", "Belshar", "Mr.", "Mrs.", "Dr.", "Sir", "Dame", "Captain", "Old", "Big", "The", "Mother", "Brother", "Sister", "Auntie", "Granny", "King", "Regent", "Warden", "Father", "Professor", "Sergeant", "Serjeant", "Baker", "Lamplighter", "Ratcatcher", "Bosun", "Skipper", "Sexton", "Steward", "Provost", "Reeve", "Prior", "Quiet", "Red", "Young", "Straw", "Miss", "Little", "Ma", "Madame", "Bathkeeper", "Matron", "Unlucky", "Nervous", "Gaffer", "Jarl", "Bridge", "Foundry", "Hollow", "Snib", "Kettle"]
+	var whose := {}
+	for id: String in DB.NPCS:
+		var d: Dictionary = DB.NPCS[id]
+		if d.get("model", "") != "human" or not "Talk-to" in d.get("options", []): continue
+		for word: String in String(d.name).replace(",", "").split(" "):
+			if word in titles or word.left(1) == word.left(1).to_lower(): continue
+			if not whose.has(word): whose[word] = {}
+			whose[word][d.name] = true
+			break
+	var shared := whose.keys().filter(func(k: String) -> bool: return whose[k].size() > 1).map(func(k: String) -> String: return ", ".join(whose[k].keys()))
+	check(shared.is_empty(), "nobody shares a first name: %s" % [shared.slice(0, 8)])
+	# Amounts are said the way that people say them.
+	for a: Array in [[Count.beasts("wolf", 3), "3 wolves"], [Count.beasts("wolf", 1), "a wolf"], [Count.many(2, "potato"), "2 potatoes"], [Count.many(12, "oak logs"), "12 oak logs"], [Count.many(1, "elder log"), "an elder log"], [Count.many(5, "coal"), "5 coal"], [Count.many(3, "watchman"), "3 watchmen"], [Count.many(2, "loaf of bread"), "2 loaves of bread"], [Count.many(4, "\"Knots and Snares\""), "4 copies of \"Knots and Snares\""]]: check(a[0] == a[1], "%s, said properly: %s" % [a[1], a[0]])
+	var stiff := RegEx.create_from_string("(?i)\\b(doses?|I need another ingredient|cut from a tree|useful herb|useful for|looks valuable|take this to the tannery|a bar of)\\b")
+	back = DB.items.values().filter(func(d: Dictionary) -> bool: return stiff.search(d.examine) != null or d.examine == "").map(func(d: Dictionary) -> String: return "%s: %s" % [d.name, d.examine])
+	check(back.is_empty(), "everything has something of its own to say: %s" % [back.slice(0, 8)])
 	var hud: Hud = main.hud
 	var win: Windows = hud.windows
 	fresh(99)

@@ -47,7 +47,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			if Quest.at("pressure", 1) and Game.has("boiler_plate", 2): _mend()
 			elif Quest.at("pressure", 1): Game.say("Two boiler plates would hold it. Any anvil will do: one steel bar makes one plate.")
 			else: Game.say("It's split from end to end, and it's shouting." if Quest.stage("pressure") < 2 else "Your plates are holding. You feel quite proud of them.")
-		"steam_gate": Game.say("You put one hand in, and take it out again quickly. Wilf Carraway, by the road, has been here longer than you.")
+		"steam_gate": Game.say("You put one hand in, and take it out again quickly. Rafe Carraway, by the road, has been here longer than you.")
 		"bath_pool", "hot_spring": bathe(o)
 		"casting": pour()
 		"kettle_door": Game.say("LIT BY B. CLINKER, IN THE YEAR 1. PLEASE DO NOT LEAN." if not Quest.done("kettle") else "LIT BY B. CLINKER, IN THE YEAR 1. Under it, newer: LIT AGAIN BY STIG, WITH COAL. PLEASE DO NOT LEAN.")
@@ -94,7 +94,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 		"split_pipe":
 			if item != "boiler_plate": return false
 			if Quest.at("pressure", 1): _mend()
-			else: Game.say("It has all the plates it needs." if Quest.stage("pressure") > 1 else "Wilf ought to know what you are doing to his pipe first.")
+			else: Game.say("It has all the plates it needs." if Quest.stage("pressure") > 1 else "Rafe ought to know what you are doing to his pipe first.")
 		"bath_pool", "hot_spring":
 			if item == "bath_salts": _salts(e)
 			elif item in ["bucket", "vial"]: Game.say("People have been in that.")
@@ -198,7 +198,7 @@ func _valve(v: String) -> void:
 # ---------------------------------------------------------------- baths
 func bathe(o: WorldObject) -> void:
 	if not Quest.done("pressure"):
-		Game.say("You put a toe in. It's stone cold. Somebody behind you says, \"Yes. ISN'T it.\"" if o.id == "bath_pool" else "It's lukewarm, and it looks embarrassed. Umber at the bath-house might know why.")
+		Game.say("You put a toe in. It's stone cold. Somebody behind you says, \"Yes. ISN'T it.\"" if o.id == "bath_pool" else "It's lukewarm, and it looks embarrassed. Basil at the bath-house might know why.")
 		return
 	if Game.player.under_attack_by != null: Game.say("Not while something is trying to join you."); return
 	Game.hud.fade()
@@ -242,7 +242,7 @@ func _open_panel(p: Panel, w: float) -> void:
 	_stood = Game.player.tile
 
 func pour() -> void:
-	if not Quest.done("pressure"): Game.say("\"Baths first,\" says somebody. \"Umber's not speaking to any of us.\""); return
+	if not Quest.done("pressure"): Game.say("\"Baths first,\" says somebody. \"Basil's not speaking to any of us.\""); return
 	if is_instance_valid(panel): return
 	var names: Array = METALS.map(func(m: Array) -> String: return "%s: %d bars and %d coal (level %d%s)" % [String(m[0]).capitalize(), BARS, COAL, m[1], ", after A Watched Kettle" if m[2] and not Quest.done("kettle") else ""])
 	Game.hud.choose("Two hearthplates to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:

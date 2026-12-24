@@ -1,10 +1,10 @@
 {
 "names": [
 	"Aldwen", "Corrin Vale", "Brindle", "Tamsin Fen", "Orlaith", "Hob Nettle", "Wilmot", "Sefa", "Petrok", "Ysolt",
-	"Garrow", "Fennimore", "Idris Oak", "Maewyn", "Tolliver", "Quill", "Rosamund", "Dunstan", "Elspet", "Percy Ash",
-	"Kestra", "Linnet", "Merrick", "Nessa Reed", "Osric", "Pim", "Ragna", "Sorrel", "Thistlewood", "Ulf Tanner",
+	"Garrow", "Fennimore", "Idris Oak", "Maewyn", "Tolliver", "Quent", "Rosamund", "Dunstan", "Elspet", "Percy Ash",
+	"Kestra", "Linnet", "Merrick", "Nessa Reed", "Osric", "Padrig", "Ragna", "Sorrel", "Thistlewood", "Ulf Tanner",
 	"Vesper", "Winna", "Yannick", "Ansel Crow", "Birch Lowe", "Cass Harrow", "Dilys", "Edda Stone", "Faron", "Greta Moss",
-	"Hale", "Isolde Wyn", "Jory", "Kerensa", "Lowen", "Morwenna", "Nye", "Ottoline", "Pascoe", "Rowan Tice",
+	"Hale", "Isolde Wyn", "Jowan", "Kerensa", "Lowen", "Morwenna", "Nye", "Ottoline", "Pascoe", "Rowan Tice",
 	"Saskia", "Tegan", "Ursa Lane", "Vaughn", "Wystan", "Denzil", "Eartha", "Jago", "Loveday", "Silas Mott",
 	"Barnaby Fog", "Clem", "Effie Marsh", "Gideon Hay", "Hettie", "Ivo", "Juniper", "Lettice", "Mossy Tom", "Tin Kettle",
 	"Wet Boots", "Copperknee", "Soot Fox", "Nettle Soup", "Old Lantern", "Bent Nail", "Rusty Ladle", "Damp Sock", "Sir Crumpet", "Lady Gravel",
@@ -41,7 +41,7 @@
 		"Mind your toes. I swing wide.",
 		"The birds have started to recognise me.",
 		"One more log, then lunch. I said that yesterday.",
-		"{level} woodcutting and still getting splinters.",
+		"{level} Woodcraft, and still getting splinters.",
 		"Bram says my logs are bent. His face is bent.",
 		"It's peaceful out here. Apart from all the chopping.",
 		"I talk to them first. Seems polite.",
@@ -57,7 +57,7 @@
 		"Somebody had that vein before I blinked.",
 		"The ogres down the hill snore. You can feel it.",
 		"I've named this rock Gerald. Gerald gives nothing.",
-		"{level} mining. My arms know about it.",
+		"{level} Delving. My arms know about it.",
 		"Listen for the dull sound. That's the good stuff. Or a gap.",
 		"Tin again. My whole life is tin.",
 		"Bring a lunch. It's a long walk back for a pie.",
@@ -75,7 +75,7 @@
 		"Something down there has my good hook.",
 		"Caught a boot. It's my size, though.",
 		"The big ones wait until you look away.",
-		"{level} fishing. I smell like it, too.",
+		"{level} Angling. I smell like it, too.",
 		"Gulls have had two of mine already.",
 		"My arms say bellclaw, my bag says mudling.",
 		"Everything tastes better when you didn't pay for it.",
@@ -91,7 +91,7 @@
 		"Low heat, they said. What heat is that?",
 		"Marla watches this oven like a hawk.",
 		"Another one for the gulls.",
-		"{level} cooking and I still don't own a plate.",
+		"{level} Cookery, and I still don't own a plate.",
 		"If you smell smoke, that's normal.",
 		"Is it done? It's making a noise.",
 		"Taste this. Actually, don't.",
@@ -103,33 +103,33 @@
 		"Mind the sparks.",
 		"I've lost all feeling in this hand. Good progress.",
 		"Bars in, nails out. Very glamorous.",
-		"{level} smithing and no eyebrows.",
+		"{level} Forging, and no eyebrows.",
 		"Strike while it's hot. It's always hot.",
 		"Coal, coal, always more coal.",
-		"This shield came out round. It was meant to be a helm.",
+		"This was meant to be a shield. It's a very good plate.",
 		"Somebody turn the forge down. I'm melting too."
 	],
 	"burn": [
 		"Stand back. Further.",
 		"Somebody told me this was a skill.",
-		"A nice straight line. Look at that.",
+		"One in the middle, one each side. It's called composition.",
 		"Free fires! Cook what you like.",
 		"I gather logs and set fire to them. No questions, please.",
 		"That one caught first time. Put it in the records.",
-		"Warden Tobin hates this. Tobin hates everything.",
-		"{level} firemaking. The trees are nervous."
+		"Warden Tobin says it's a fire hazard. I said, that's the idea.",
+		"{level} Kindling. The trees are nervous."
 	],
 	"lap": [
 		"Lap number I've lost count.",
-		"The net gets everyone in the end.",
+		"The dresser gets everyone in the end.",
 		"Fenn says I land like a wardrobe.",
 		"Don't look down. Don't look up either.",
 		"My legs have stopped sending messages.",
-		"The pipe is fine if you breathe out.",
-		"{level} agility. I took the stairs two at a time today.",
-		"That log moved. You all saw it move.",
+		"The carpet's fine if you breathe out.",
+		"{level} Footwork. I took the stairs two at a time today.",
+		"That sofa moved. You all saw it move.",
 		"I came here to save my legs. Nobody explained.",
-		"Race you to the hurdle. No, the next hurdle.",
+		"Race you to the chandelier. No, not up it. To it.",
 		"Fenn never sweats. It isn't right.",
 		"If I fall, say I jumped."
 	],
@@ -156,11 +156,11 @@
 		"Maelis made it look easy. Maelis lied.",
 		"Long walk, short spell. Story of my life.",
 		"I felt that one in my elbows.",
-		"{level} runecraft. My hair won't lie flat.",
+		"{level} Motecraft. My hair won't lie flat.",
 		"Carry rocks, they said. See the world, they said."
 	],
 	"pray": [
-		"Just topping up.",
+		"Just lighting mine again.",
 		"Quiet in here. Good.",
 		"Father Aldous hums when he thinks nobody's in.",
 		"I buried forty sets of bones today. I need a sit-down.",
@@ -189,7 +189,7 @@
 		"Where do all these buckets come from?",
 		"Found a ring in my bank. No memory of it.",
 		"I should sell some of this. I won't.",
-		"One day this will all be sunsteel.",
+		"One day all of this will be sunsteel. Today it's mostly spoons.",
 		"Just counting. Don't mind me.",
 		"Somebody's sword is in my ribs.",
 		"Down to forty coins. Rich in spirit.",
@@ -553,7 +553,7 @@
 		"And the crowd goes mild.",
 		"I'll take that.",
 		"Want another go?",
-		"You nearly had me at the net."
+		"You nearly had me at the dresser."
 	],
 	"race_lost": [
 		"How? How did you do that?",
@@ -597,14 +597,14 @@
 },
 "pairs": [
 	["How far to the mine from here?", "North-east, over the bridge. Follow the noise."],
-	["Is it worth running up all those walls?", "Ask my knees.", "Your knees don't look happy."],
+	["Is it worth climbing over all that furniture?", "Ask my knees.", "Your knees don't look happy."],
 	["Have you seen my bucket?", "Which one?", "The sad one."],
 	["What's the most useful skill?", "Cooking.", "Everyone says that until the ogres come."],
 	["You're still here?", "You're still here.", "Fair."],
 	["I nearly had a sapphire.", "How nearly?", "I saw a picture of one."],
 	["Is that a new cape?", "It's a tablecloth.", "It suits you."],
 	["Fancy a trip to the crypt?", "I fancy living.", "So that's a maybe."],
-	["What are you saving for?", "Cobalt legs.", "Cold in winter, those."],
+	["What are you saving for?", "Cobalt greaves.", "Cold in winter, those."],
 	["I dreamed I was a chicken.", "How was it?", "Short."],
 	["Swap you ten logs for a pie.", "What kind of logs?", "What kind of pie?"],
 	["Do you ever read the signposts?", "There are signposts?"],
@@ -680,16 +680,16 @@
 		[1, "Light logs anywhere flat. Burn the best your level allows."]
 	],
 	"fletching": [
-		[1, "A knife and some logs. Arrow shafts first."],
+		[1, "A knife and some logs. Arrow shafts first. Everyone needs arrow shafts."],
 		[20, "Oak hunting bows. String them with spun flax."]
 	],
 	"crafting": [
-		[1, "Kill cows, get the hides tanned by Hesk, sew them up."],
+		[1, "Cows. Get the hides to Hesk, and then sew them up."],
 		[20, "Cut gems, if you can find them. It pays."]
 	],
 	"runecraft": [
 		[1, "Dig motestone, then run it to the breeze well in the south-west."],
-		[9, "The loam altar's just over the bridge, south of the road."],
+		[9, "The loam well's just over the bridge, south of the road."],
 		[14, "The ember well, past Fenn's course."]
 	],
 	"agility": [
@@ -739,7 +739,7 @@
 	],
 	"magic": [
 		[1, "The first few spells, on cows. Maelis sells the motes."],
-		[21, "There's a spell that turns junk into coins."],
+		[21, "There's one that turns junk into coins. I've turned some good things into junk first."],
 		[55, "A better one. You'll never sell a war axe again."]
 	]
 }

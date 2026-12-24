@@ -17,7 +17,7 @@ static func tables(_k: Pack) -> Dictionary:
 		"gull": {"name": "Hungry gull", "where": "Gull Rock", "examine": "It wants your lunch.", "model": "bird", "tint": {"body": "#f0f0f0", "wing": "#8a929c"}, "scale": 1.6, "level": 6, "hp": 5, "atk": 8, "def": 4, "max": 1, "speed": 3, "acc": -20, "respawn": 28, "aggro": 3, "always": [["bones", 1, 1]], "drops": [["feather", 2, 6, 40], ["raw_sardine", 1, 1, 10], ["bread", 1, 1, 5], ["nothing", 1, 1, 45]]},
 		"reef_crab": {"name": "Reef crab", "where": "the Undertow, under Gull Rock", "examine": "Older, larger and even more sideways.", "model": "crab", "tint": {"body": "#c86a4a", "wing": "#8a3a2a"}, "scale": 1.25, "level": 28, "hp": 44, "atk": 10, "def": 34, "max": 2, "speed": 4, "guard": {"melee": 1.0, "ranged": 1.2, "magic": 0.8}, "respawn": 39, "always": [["crab_shell", 1, 2]], "drops": [["raw_crab", 1, 2, 45], ["coins", 10, 60, 25], ["kelp", 1, 2, 10], ["raw_lobster", 1, 1, 6], ["nothing", 1, 1, 14]], "rare": [["scrap_medium", 120]]},
 		# Coconut Key
-		"nettie": {"name": "Nettie Brine", "examine": "She's been slightly preserved.", "model": "human", "look": "nettie", "options": ["Talk-to", "Trade"], "shop": "nettie"},
+		"salt_pearl": {"name": "Pearl Saltmarsh", "examine": "She's been slightly preserved.", "model": "human", "look": "salt_pearl", "options": ["Talk-to", "Trade"], "shop": "salt_pearl"},
 		"lookout": {"name": "Lookout", "examine": "He's looking the other way.", "model": "human", "look": "smuggler", "options": ["Talk-to"]},
 		"cove_cook": {"name": "Cove cook", "examine": "The spoon is older than he is.", "model": "human", "look": "cove_cook", "options": ["Talk-to"]},
 		"mate": {"name": "The mate", "examine": "He sighs like a door.", "model": "human", "look": "mate", "options": ["Talk-to", "Trade"], "shop": "cove"},
@@ -39,7 +39,7 @@ static func tables(_k: Pack) -> Dictionary:
 		"matriarch": {"name": "The Ember Matriarch", "examine": "She's stopped humming.", "model": "drake", "scale": 2.0, "size": 4, "level": 134, "hp": 270, "atk": 88, "def": 84, "max": 16, "speed": 5, "style": "melee", "alt": "magic", "range": 9, "slayer": 70, "boss": true, "called": true, "element": "water", "acc": 40, "respawn": 8, "aggro": 14, "brain": Bosses.matriarch, "always": [["drake_bones", 2, 3], ["drake_hide_raw", 2, 4]], "drops": [["coins", 2000, 8000, 34], ["drake_scale", 4, 12, 18], ["sunsteel_bar", 1, 3, 14], ["sunsteel_platelegs", 1, 1, 8], ["fire_rune", 150, 500, 14], ["uncut_diamond", 2, 4, 12]], "rare": [["sunsteel_platebody", 35], ["ring_slag", 90], ["scrap_medium", 4]]}},
 	"LOOKS": {
 		"ebb": look.call("#c8935f", "#b8b0a0", "#7a8a8a", "#5a5a4a", "#d8ccb0", ["hair_bald", "beard_long", "shirt", "sleeves_short", "forearms", "trousers", "bare_feet"], {"build": {"lean": 6}}),
-		"nettie": look.call("#8a5a3a", "#e8e4dc", "#c8a86a", "#5a7a8a", "#f4f0e6", ["strawhat", "under_long", "bodice", "apron", "sleeves_short", "forearms", "skirt", "bare_feet"], {"head": "#d8c890", "weapon": "rake", "build": Ash.WOMAN}),
+		"salt_pearl": look.call("#8a5a3a", "#e8e4dc", "#c8a86a", "#5a7a8a", "#f4f0e6", ["strawhat", "under_long", "bodice", "apron", "sleeves_short", "forearms", "skirt", "bare_feet"], {"head": "#d8c890", "weapon": "rake", "build": Ash.WOMAN}),
 		"cove_cook": look.call("#d9a679", "#6a3a1f", "#8a8478", "#3a3a42", "#d8d0b8", ["hair_crop", "moust", "shirt", "apron", "sleeves_short", "forearms", "trousers", "boots"], {"build": {"torso": [1.2, 1, 1.3], "chest": [1.1, 1, 1.16]}}),
 		"mate": look.call("#8a5a3a", "#1a1412", "#2f4a5a", "#3a342c", "#c8a03a", ["hair_tail", "goatee", "shirt", "vest", "sleeves", "trousers", "boots"], {"weapon": "steel_dagger"}),
 		"bess": look.call("#b8805a", "#7a2a1a", "#2f5f7a", "#3a2f2a", "#e0b84a", ["hair_long", "jerkin", "sleeves", "gauntlets", "trousers", "boots", "cape", "necklace"], {"cape": "#7a1f1f", "hands": "#3a2a20", "neck": "#f2cf3d", "gem": "#d0402a", "weapon": "steel_sword", "build": Ash.WOMAN}),
@@ -105,7 +105,7 @@ static func tables(_k: Pack) -> Dictionary:
 	"SPECIALS": {"skewer": {"name": "Skewer", "cost": 50, "acc": 1.35, "dmg": 1.25, "text": "A long, careful poke. It hardly ever misses."}},
 	"SHOPS": {
 		"ebb": {"name": "Mr. Ebb's Leavings", "stock": [["rope", 5], ["fishing_rod", 5], ["fishing_bait", 300], ["bucket", 10], ["coconut", 5]]},
-		"nettie": {"name": "Nettie's Salt", "stock": [["salt", 200], ["rake", 5], ["bucket", 10], ["butterfly_net", 3]]},
+		"salt_pearl": {"name": "Pearl's Salt", "stock": [["salt", 200], ["rake", 5], ["bucket", 10], ["butterfly_net", 3]]},
 		"cove": {"name": "The Cove (There Is No Cove)", "stock": [["silk", 60], ["spice", 60], ["salt", 100], ["cooling_potion_3", 10], ["bottle_something", 20], ["lobster_pot", 5]]},
 		"tove": {"name": "Tove's Sledge", "stock": [["needle", 5], ["thread", 200], ["harpoon", 3], ["swordfish", 10], ["steel_arrow", 200]]},
 		"asta": {"name": "Asta's Smokehouse", "stock": [["salt", 100], ["harpoon", 5], ["bread", 20], ["raw_salmon", 20], ["bucket_milk", 10]]}},

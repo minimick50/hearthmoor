@@ -160,7 +160,7 @@ static func talk(t: Talk, who: String) -> bool:
 static func _offer(t: Talk) -> bool:
 	if not await Quest.offer(t, "water", "I'll look into it."): return false
 	Game.world.refresh_conditions()
-	await t.npc("Blow yourself a flask first. Sand, the kiln by the glassworks, and a pipe from Nettie Crake. Then see Idris.")
+	await t.npc("Blow yourself a flask first. Sand, the kiln by the glassworks, and a pipe from Flossie Pane. Then see Idris.")
 	return true
 
 static func _gate(t: Talk) -> void:
@@ -196,7 +196,7 @@ static func _idris(t: Talk) -> void:
 			await t.npc("Dried up. Tragic. If you fancy yourself as a plumber, be my guest.")
 			await _offer(t)
 		1:
-			if not Game.has("water_flask"): await t.npc("No flask? You'd have to drink it out of my hands. That's extra."); await t.note("You need to blow a water flask: a bucket of sand, the kiln, and a blowpipe. Nettie Crake sells pipes."); return
+			if not Game.has("water_flask"): await t.npc("No flask? You'd have to drink it out of my hands. That's extra."); await t.note("You need to blow a water flask: a bucket of sand, the kiln, and a blowpipe. Flossie Pane sells pipes."); return
 			await t.me("I've got a flask. I'd like to look down the dry wells.")
 			await t.npc("Would you. And you know about water, do you? Everybody knows about water, until I ask them for six cups.")
 			await t.npc("Here. One jug holds eight, and one holds five. Neither has a line on it. Give me six.")

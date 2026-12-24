@@ -56,7 +56,7 @@ static func _pressure(k: Pack, t: Node) -> void:
 	Game.flags["candle_gate"] = true
 	w.refresh_conditions()
 	await t.talk("wilf_road", {"open the road": 1})
-	t.check(Quest.at("pressure", 1), "Wilf asks for help")
+	t.check(Quest.at("pressure", 1), "Rafe asks for help")
 	_make(t, "boiler_plate")
 	_use(t, _obj("split_pipe"), "Look-at")
 	t.check(Quest.at("pressure", 1), "one plate isn't enough")
@@ -79,8 +79,8 @@ static func _pressure(k: Pack, t: Node) -> void:
 	k.bathe(_obj("bath_pool"))
 	t.check(int(Game.record.get("open", {}).get("hot_spring", 0)) == 0, "the baths are cold")
 	await t.talk("umber", {"But the road": 1, "I'm sorry": 1})
-	t.check(Quest.done("pressure"), "Umber accepts an apology")
-	t.check(t.npc("wilf_town").present() and not t.npc("wilf_road").present(), "Wilf gets there")
+	t.check(Quest.done("pressure"), "Basil accepts an apology")
+	t.check(t.npc("wilf_town").present() and not t.npc("wilf_road").present(), "Rafe gets there")
 	Game.hp = 5
 	Game.energy = 3.0
 	_use(t, _obj("bath_pool"), "Bathe")

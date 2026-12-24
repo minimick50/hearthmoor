@@ -17,7 +17,7 @@ static func act(o: Entity, opt: String) -> void:
 			_ride(0)
 		"deep_lift": _ride(int((o as WorldObject).data.level))
 		"tunnel_mouth": _sniff(o as WorldObject, opt)
-		"card_table": Game.say("Rule one: biscuits are money. Rule two: Hob keeps the minutes. Rule three: no one is to mention tea." if not Quest.done("canary") else "Rule three has been crossed out.")
+		"card_table": Game.say("Rule one: biscuits are money. Rule two: Alf keeps the minutes. Rule three: no one is to mention tea." if not Quest.done("canary") else "Rule three has been crossed out.")
 		"canary_post":
 			Sfx.play("squeak", 0.4)
 			Game.say("The second canary looks at you, sings four notes, and looks away. So there were two." if not Quest.done("canary") else "She sings. Further off, the other one answers. They have a lot to say.")
@@ -111,7 +111,7 @@ static func _tilda(t: Talk) -> void:
 	match Quest.stage("canary"):
 		0:
 			await t.npc("Nobody has died this week. Don't spoil it.")
-			match await t.ask(["You look worried.", "Can I see your wares?", "Goodbye."]):
+			match await t.ask(["You look worried.", "What have you got?", "Goodbye."]):
 				0:
 					await t.npc("I sent three miners down the new shaft on Monday. The canary came back up. On her own. She won't discuss it.")
 					await t.npc("And the lift's broken. It was the floor. There used to be more of it.")
@@ -148,7 +148,7 @@ static func _tilda(t: Talk) -> void:
 			else: await t.npc("Well? Take it down to them. I'm not going. They'll want to talk about it.")
 		_:
 			await t.npc("They're back at work. They say the tea's lovely. I don't see the difference." if flag("tea") == 1 else "They've opened a tea stall in my own tea hut. It's making more than the mine. I've had a cup. Don't tell them.")
-			match await t.ask(["What's down there?", "Can I see your wares?", "Goodbye."]):
+			match await t.ask(["What's down there?", "What have you got?", "Goodbye."]):
 				0: await t.npc("Level one has the old faces. Two has cobalt, gems and the fine motestone. Three has verdite, but you'd want level 60 Delving, and a hat.")
 				1: t.leave(); Game.hud.open_shop("pithead")
 
@@ -156,7 +156,7 @@ static func _club(t: Talk, who: String) -> void:
 	match Quest.stage("canary"):
 		2:
 			Quest.to("canary", 3)
-			await t.other("miner_1", "Hold on. It's Dot's turn, and she cheats if you talk.")
+			await t.other("miner_1", "Hold on. It's Vi's turn, and she cheats if you talk.")
 			await t.me("Everybody thinks you're dead.")
 			await t.other("miner_2", "We're not dead. We're a club. We've got rules, minutes and a treasurer. I'm the treasurer.")
 			await t.me("What do you want?")
@@ -173,7 +173,7 @@ static func _settle(t: Talk) -> void:
 		await t.me("I've brought you some tea.")
 		Game.remove_item("tea_tin")
 		Game.flags["tea"] = 1
-		await t.item("tea_tin", "Nobody speaks. Bert opens the tin, looks inside, and passes it round. Hob has to sit down.")
+		await t.item("tea_tin", "Nobody speaks. Bert opens the tin, looks inside, and passes it round. Alf has to sit down.")
 		await t.other("miner_1", "That's leaves, that is.")
 		await t.other("miner_2", "I move that the strike is over.")
 		await t.other("miner_3", "Seconded. I'll write it down. How do you spell \"over\"?")
@@ -227,7 +227,7 @@ static func _fenn(t: Talk) -> void:
 				await t.npc("Trade them for my old kit. There are six pieces, and each one makes running a little cheaper. All six and you'll hardly notice your legs.")
 			1:
 				if await _spend(t): return
-			2: await t.npc("Better agility brings your run energy back faster. A flapjack helps, too. There's a short cut over the river to the south, at level 15.")
+			2: await t.npc("The better your footwork, the sooner you get your breath back. A flapjack helps, too. There's a short cut over the river to the south, at level 15.")
 			_: return
 
 static func _spend(t: Talk) -> bool:

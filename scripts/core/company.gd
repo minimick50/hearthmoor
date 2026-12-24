@@ -239,7 +239,7 @@ static func join(f: Friend) -> void:
 	if Game.ticks - _carted < 50: Game.say("The cart is still on its way back. Give it half a minute."); return
 	_carted = Game.ticks
 	for r in range(1, 6): for t: Vector2i in Hazard.around(f.tile, r, true):
-		if Game.world.paths.same_area(t, f.tile): Actions.travel_fade(t, "Nettie knows somebody with a cart. It's a very fast cart."); return
+		if Game.world.paths.same_area(t, f.tile): Actions.travel_fade(t, "Hattie knows somebody with a cart. It's a very fast cart."); return
 
 ## Whether you have been to the place that a tile is in.
 static func known(t: Vector2i) -> bool:

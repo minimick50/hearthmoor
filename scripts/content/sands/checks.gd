@@ -397,4 +397,4 @@ static func _perks(k: Pack, t: Node) -> void:
 	k._fares()
 	t.check(not Travel.go("ship", "saltwhistle"), "and before them it doesn't")
 	# No line is too long to read, and everybody who should talk does.
-	for id: String in ["bassa", "zaffer", "fig", "oum", "hamm", "dray", "tibb", "wadi", "harbourmaster", "noon", "brine", "halfpenny", "gate_guard", "digger", "sands_folk", "sands_merchant", "sands_noble", "umber", "regret"]: await t.talk(id, {})
+	for id: String in ["bassa", "zaffer", "fig", "oum", "hamm", "dray", "tibb", "wadi", "harbourmaster", "noon", "brine", "halfpenny", "gate_guard", "digger", "sands_folk", "sands_merchant", "sands_noble", "pock", "regret"]: await t.talk(id, {})

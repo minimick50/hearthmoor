@@ -62,7 +62,7 @@ static func _clue(t: Talk, i: int) -> bool:
 static func _dorrit(t: Talk) -> void:
 	match Quest.stage("other"):
 		0:
-			if not Quest.done("oriel"): await t.npc("I've known you since you could reach the door handle. You were nicer then, too."); return
+			if not Quest.done("oriel"): await t.npc("I was the first person to say good morning to you in this town. You were nicer then, too."); return
 			await t.npc("There you are. Oh. It's you. You were much nicer yesterday.")
 			await t.me("I wasn't here yesterday.")
 			await t.npc("You fixed my gate. You said good morning. You asked after my knee, and then you waited for the answer.")

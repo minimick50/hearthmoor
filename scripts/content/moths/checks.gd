@@ -21,7 +21,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(not way.is_empty() and way[-1] == k.DOOR, "and get there")
 	t.near(_obj("mo_sign")); k.act(_obj("mo_sign"), "Read")
 	await t.talk("mo_jory", {"look into it": 1})
-	t.check(Quest.at("moths", 1), "Jory has lost his light")
+	t.check(Quest.at("moths", 1), "Silas has lost his light")
 	# A moth
 	Hours.held = 0.8
 	t.ticks(1)

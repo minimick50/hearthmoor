@@ -553,7 +553,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		_: return false
 	return true
 
-## Bettany looks at your lowest skills and says what to do about one of them.
+## Martha looks at your lowest skills and says what to do about one of them.
 func _advise(t: Talk) -> void:
 	var l: Array = DB.SKILLS.duplicate()
 	l.sort_custom(func(a: String, b: String) -> bool: return float(Game.xp[a]) < float(Game.xp[b]))

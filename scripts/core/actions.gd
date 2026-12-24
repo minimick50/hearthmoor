@@ -4,7 +4,7 @@ extends RefCounted
 
 static func need(skill: String, level: int, what: String) -> bool:
 	if Game.lvl(skill) >= level: return true
-	Game.say("You need %s level of %d to %s." % [Ui.an(DB.skill_name(skill)), level, what])
+	Game.say("You need level %d %s to %s." % [level, DB.skill_name(skill), what])
 	return false
 
 static func perform(e: Entity, opt: String) -> void:
@@ -43,7 +43,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Tan": tan_hides()
 		"Pray-at":
 			p.model.play("pray", 1.2)
-			if Game.prayer_points >= Game.lvl("prayer"): Game.say("You're as prayerful as you get.")
+			if Game.prayer_points >= Game.lvl("prayer"): Game.say("Your candle's as tall as it goes.")
 			else:
 				Game.prayer_points = Game.lvl("prayer")
 				Game.say("The quiet does you good. Your candle burns tall again.")
@@ -804,7 +804,7 @@ static func cast_self(id: String) -> void:
 	var to := Vector2i(s.to[0], s.to[1])
 	var wait := (4 if Goals.claimed("vale", "hard") else 10) if id == "home" else 3
 	if s.get("house", false) and not House.owned("parlour"): Game.say("You don't have a house yet. There's one for sale north of town."); return
-	if id == "home" and p.under_attack_by != null: Game.say("You can't use that while you're in combat."); return
+	if id == "home" and p.under_attack_by != null: Game.say("Not while something's trying to hit you."); return
 	spend_runes(id)
 	p.busy = wait + 1
 	p.model.play("cast" if id != "home" else "pray", wait * DB.TICK)
@@ -823,9 +823,9 @@ static func cast_item(id: String, slot: int) -> void:
 	var item: String = it.id
 	var p: Player = Game.player
 	if id in ["low_alch", "high_alch"]:
-		if item == "coins" or DB.items[item].get("untradeable", false): Game.say("You can't turn that into gold."); return
+		if item == "coins" or DB.items[item].get("untradeable", false): Game.say("It won't turn into gold. Some things are happy as they are."); return
 		spend_runes(id)
-		if Game.inv[slot] == null or Game.inv[slot].id != item: Game.say("The spell fizzles."); return
+		if Game.inv[slot] == null or Game.inv[slot].id != item: Game.say("The spell goes out, like a match."); return
 		Game.remove_at(slot)
 		Game.give("coins", maxi(1, int(DB.worth(item) * (0.6 if id == "high_alch" else 0.4))))
 		Game.note("alch", item)
@@ -834,14 +834,14 @@ static func cast_item(id: String, slot: int) -> void:
 		var best: Dictionary = {}
 		for r in DB.recipes_for_station("furnace"):
 			if r.skill == "smithing" and r["in"].has(item) and can_make(r) and Game.lvl("smithing") >= int(r.level): best = r
-		if best.is_empty(): Game.say("You need to cast this on ore you're able to smelt."); return
+		if best.is_empty(): Game.say("This one wants ore you know how to smelt."); return
 		spend_runes(id)
 		for i: String in best["in"]: Game.remove_item(i, best["in"][i])
 		Game.give(best.out)
 		Game.add_xp("smithing", best.xp)
 		Sfx.play("fire")
 	elif id == "loafcraft":
-		if not DB.BONES.has(item): Game.say("You need to cast this on bones."); return
+		if not DB.BONES.has(item): Game.say("This one wants bones."); return
 		spend_runes(id)
 		var n := 0
 		for i in Game.INV_SIZE: if Game.inv[i] != null and DB.BONES.has(Game.inv[i].id): Game.inv[i] = {"id": "bread", "qty": 1}; n += 1
@@ -849,7 +849,7 @@ static func cast_item(id: String, slot: int) -> void:
 		Game.say("%d loaves. Don't think about it." % n)
 	elif id == "straighten":
 		var plank := item.replace("_logs", "_plank")
-		if not DB.LOGS.has(item) or not DB.items.has(plank): Game.say("You need to cast this on logs that make a plank."); return
+		if not DB.LOGS.has(item) or not DB.items.has(plank): Game.say("This one wants logs that would make a plank."); return
 		spend_runes(id)
 		Game.remove_at(slot)
 		Game.give(plank)
@@ -867,7 +867,7 @@ static func toggle_prayer(id: String) -> void:
 		Sfx.play("prayer_off", 0.6)
 	else:
 		if not need("prayer", d.level, "use %s" % d.name): return
-		if d.has("quest") and not Quest.done(d.quest): Game.say("You need to finish %s before you can use this prayer." % DB.QUESTS[d.quest].name); return
+		if d.has("quest") and not Quest.done(d.quest): Game.say("You need to finish %s before you can make this vow." % DB.QUESTS[d.quest].name); return
 		if Game.prayer_points <= 0.0: Game.say("Your candle is out. An altar will set you right."); return
 		for o: String in Game.active_prayers.keys():
 			for g: String in DB.prayer(o).group: if g in d.group: Game.active_prayers.erase(o); break

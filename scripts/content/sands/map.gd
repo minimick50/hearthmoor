@@ -231,7 +231,7 @@ static func _shops(p: Plot) -> void:
 	for a: Array in [["crate_stack", 47.6, 80.5, 0], ["sands_packs", 49.5, 80.9, 0], ["bookshelf", 49.5, 76.4, 180], ["barrel", 47.5, 76.6, 0], ["counter", 50.5, 76.6, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	# the potter
 	_house(p, 81, 76, 6, 8, [[81, 79, WW]], T.CLAY, {"tint": "#a8623c", "sign": "clay_jar"})
-	p.npc("tibb", 84, 81, 1); p.obj("potters_wheel", 83, 77); p.obj("kiln", 85, 77)
+	p.npc("tibb", 84, 81, 1); p.obj("potters_wheel", 83, 77); p.obj("clay_kiln", 85, 77)
 	for a: Array in [["sands_potshelf", 83.0, 83.5, 180], ["sands_pots", 86.4, 81.5, 0], ["sands_jar", 85.4, 83.4, 0]]: p.put(a[0], a[1], a[2], a[3], 0.9, 0, true)
 	p.block(82, 83, 2, 1)
 	# Kesh, who sells old things
@@ -457,7 +457,7 @@ static func _south(p: Plot) -> void:
 	p.put("sands_finish", 45.5, 110.0, 90, 1.12)
 	for a: Array in [["sands_palm_tall", 39.0, 116.0], ["sands_palm_small", 44.0, 118.5], ["sands_palm_tall", 50.0, 115.5], ["sands_haystack", 41.5, 114.5], ["sands_haystack", 53.0, 119.0], ["sands_trough", 47.0, 116.5], ["sands_datepalm_bare", 37.0, 119.0], ["sands_flag", 36.0, 114.0], ["sands_flag", 54.0, 114.0], ["sands_flag", 36.0, 119.6], ["sands_flag", 54.4, 119.8]]: p.put(a[0], a[1], a[2], a[1] * 70.0)
 	for a: Array in [[36.0, 105.0], [41.0, 105.0], [50.5, 105.0]]: p.put("sands_stand", a[0], a[1], 0, 1); p.block(int(a[0] - 1.5), int(a[1] - 1), 3, 2)
-	p.npc("umber", 64, 112, 1)
+	p.npc("pock", 64, 112, 1)
 	for a: Array in [["sands_flag", 63.5, 109.5], ["sands_packs", 63.5, 115.5], ["sands_haystack", 66.5, 116.5], ["sands_trough", 64.5, 118.5], ["notice_board", 65.5, 109.4]]: p.put(a[0], a[1], a[2], 0, 1, 0, true)
 	p.npc("camel", 67, 119, 2); p.npc("camel", 63, 121, 2); p.npc("sands_folk", 45, 105, 1); p.npc("sands_folk", 54, 105, 2)
 	# melons, and somebody else's idea of a canal
@@ -555,7 +555,7 @@ static func _below(m: MapData, p: Plot) -> void:
 	# the potters' hall and the galleries
 	for a: Array in [["sands_potshelf", 5.0, 13.5], ["sands_potshelf", 8.0, 13.5], ["sands_potshelf", 11.0, 13.5], ["sands_brazier", 3.5, 24.5], ["sands_brazier", 14.4, 18.5], ["sands_brazier", 3.5, 35.4], ["sands_pots", 14.4, 14.5], ["sands_jar", 3.5, 17.5], ["sands_jar", 3.5, 20.5], ["sands_jar", 14.4, 29.5], ["sands_jar", 14.4, 32.5], ["sands_pots", 13.5, 35.0]]: u.put(a[0], a[1], a[2], 0, 1, 0, true)
 	for x in [4, 7, 10]: u.block(x, 13, 2, 1)
-	u.obj("kiln", 7, 19); u.obj("potters_wheel", 10, 27)
+	u.obj("clay_kiln", 7, 19); u.obj("potters_wheel", 10, 27)
 	for a: Array in [["sands_sarcophagus", 62.5, 19.5], ["sands_sarcophagus", 72.0, 20.0], ["sands_sarcophagus", 62.5, 31.0], ["sands_sarcophagus", 72.0, 32.0]]: u.put(a[0], a[1], a[2]); u.block(int(a[1]), int(a[2]) - 1, 1, 2)
 	for a: Array in [["sands_brazier", 61.5, 13.5], ["sands_brazier", 72.4, 13.5], ["sands_brazier", 61.5, 35.4], ["sands_brazier", 72.4, 26.5], ["sands_divan", 66.5, 13.6], ["sands_kingstatue", 70.0, 14.0], ["sands_screen", 67.0, 26.6], ["sands_jar", 72.4, 35.4]]: u.put(a[0], a[1], a[2], 180 if a[0] == "sands_divan" else 0, 1, 0, true)
 	u.put("sands_rug_a", 67, 19, 0); u.put("sands_rug_b", 66, 30, 90)

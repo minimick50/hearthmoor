@@ -314,7 +314,7 @@ static func _water(p: Plot, id: String, x: int, z: int) -> void:
 			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 				if p.g(x + i + d.x, z + j + d.y) in [T.CLAY, T.SAND, T.HEATH]: p.obj(id, x + i, z + j); return
 
-## The road out of Tallowgate, the old main beside it, and Wilf with his towels.
+## The road out of Tallowgate, the old main beside it, and Rafe with his towels.
 static func build_late(m: MapData) -> void:
 	m.path([[146, 202], [152, 202]], 3, T.GRAVEL)
 	for x in range(136, 152):

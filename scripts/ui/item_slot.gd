@@ -92,7 +92,7 @@ func _drop_data(_at: Vector2, d: Variant) -> void:
 	Game.inv[index] = t
 	Game.inv_changed.emit()
 
-const STATS := [["atk_melee", "Melee attack"], ["atk_ranged", "Archery attack"], ["atk_magic", "Spellwork attack"], ["def_melee", "Melee defence"], ["def_ranged", "Archery defence"], ["def_magic", "Spellwork defence"], ["str", "Melee strength"], ["rstr", "Archery strength"], ["mdmg", "Spell damage %"], ["prayer", "Vows"]]
+const STATS := [["atk_melee", "Blows find their mark"], ["atk_ranged", "Arrows find their mark"], ["atk_magic", "Spells find their mark"], ["def_melee", "Turns blows"], ["def_ranged", "Turns arrows"], ["def_magic", "Turns spells"], ["str", "Heavier blows"], ["rstr", "Heavier arrows"], ["mdmg", "Heavier spells %"], ["prayer", "Slower candle"]]
 
 ## What an item does, one line each: [text, colour].
 static func details(id: String) -> Array:

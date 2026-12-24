@@ -91,7 +91,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.hud.auto_choose = 1
 	k.npc_act(t.npc("gi_nettie"), "Big-ones")
 	Game.hud.auto_choose = -1
-	t.check(k._now != "", "Nettie can wake one up")
+	t.check(k._now != "", "Hattie can wake one up")
 	var had: String = k._now
 	k._end()
 	k.npc_act(t.npc("gi_nettie"), "Big-ones")

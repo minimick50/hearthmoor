@@ -68,7 +68,7 @@ static func nettie(t: Talk) -> void:
 		4: await _light(t)
 		_:
 			await t.npc(["That's a good kiln, that. It hums.", "Charcoal's only wood that has thought about it.", "How's your little light? Is it eating?"].pick_random())
-			match await t.ask(["How do I use the kilns?", "Can I see your wares?", "Goodbye."]):
+			match await t.ask(["How do I use the kilns?", "What have you got?", "Goodbye."]):
 				0: await t.npc("Eight logs of one kind. Eight lumps of charcoal. A furnace can't tell it from coal, and I've never told it.")
 				1: t.leave(); Game.hud.open_shop("nettie")
 

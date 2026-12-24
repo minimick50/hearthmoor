@@ -46,7 +46,7 @@ static func act(o: WorldObject, opt: String) -> void:
 				_: Game.say("A fine %s.%s" % [row(o)[0], "" if o.id == "tr_plot_timber" else " %d ripe." % fruit(o)])
 		"Plant":
 			var l: Array = kinds(o).keys().filter(func(s: String) -> bool: return Game.has(s))
-			if l.is_empty(): Game.say("You need %s. They turn up in birdhouses and locked tins, and Bettany sells them." % ("an acorn or another timber seed" if o.id == "tr_plot_timber" else "a pip or a stone")); return
+			if l.is_empty(): Game.say("You need %s. They turn up in birdhouses and locked tins, and Martha sells them." % ("an acorn or another timber seed" if o.id == "tr_plot_timber" else "a pip or a stone")); return
 			Game.hud.pick("Plant what?", l.map(func(s: String) -> String: return "%s (level %d)" % [DB.item_name(s), kinds(o)[s][1]]), func(i: int) -> void: plant(o, l[i]))
 		"Check-health":
 			p["ok"] = true
@@ -186,7 +186,7 @@ static func tend(o: WorldObject) -> bool:
 	if range(R.SHRINES.size()).all(tended):
 		Game.flags["tr_calm"] = Game.clock + 1200.0
 		Game.add_xp("prayer", 200.0 + Game.lvl("prayer") * 25.0)
-		Game.say("All eight are lit at once. Your prayers will last a third longer for the next twenty minutes.", Color("#7f0000"))
+		Game.say("All eight are lit at once. Your vows will last a third longer for the next twenty minutes.", Color("#7f0000"))
 		Sfx.jingle("task_done")
 		Game.note("shrines")
 	return true

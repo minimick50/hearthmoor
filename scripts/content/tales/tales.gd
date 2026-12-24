@@ -19,8 +19,8 @@ func tables() -> Dictionary: return {
 		"tl_note": {"name": "Note on a nail", "model": "sign_broom", "opt": ["Read"], "ex": "It's held up with a nail, and tied on with string, to be sure.", "h": 1.6, "if": func() -> bool: return Quest.started("tench")},
 		"tl_crack": {"name": "Crack in the floor", "model": "glass_pit", "opt": ["Measure"], "ex": "It wasn't there last year. Perkin has written NOT HERE LAST YEAR next to it.", "h": 0.4, "scale": 0.5, "if": func() -> bool: return Quest.started("stairs")}},
 	"QUESTS": {
-		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Bettany Tull in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
-			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Bettany.", 2: "My form has five signatures on it. There were only four to get. Bettany wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
+		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Martha Rule in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
+			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Martha.", 2: "My form has five signatures on it. There were only four to get. Martha wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
 			"rewards": {"xp": {"construction": 400, "agility": 400, "crafting": 400}, "items": [["tr_guild_hat", 1], ["tr_acorn", 2]], "text": ["Membership of the guild, and 20 chits"]}},
 		"tench": {"giver": "dl_orla", "name": "Down and Out", "points": 2, "region": "The Unders", "level": "Medium", "length": "Medium", "start": "Talk to Orla Tench, by Patch and Thread in Hearthmoor.", "needs": {"combat": 15}, "bring": ["trout"], "icon": "dl_lamp",
 			"stages": {1: "Orla's brother Perkin went into the Unders three weeks ago with a sandwich and a ball of string. He always leaves notes. I should look near the ropes in the Wax Cellar, the Snib Drains and the Honey Vaults.", 2: "Perkin has gone to settle an argument between three people, east of the bees. That'll be the Brothers' Barrow, in the ogre hills. I should find him there.", 3: "He's stuck behind the brothers, and they won't stop until somebody makes them. I should beat all three, and then tell Perkin it's over.", 4: "Perkin is on his way home. I should go and tell Orla."},
@@ -134,7 +134,7 @@ func noted(kind: String, _what: String, n: int) -> void:
 	var want := 1 if kind in ["order", "mend"] else 10
 	if flag(k) >= want: return
 	Game.flags[k] = flag(k) + n
-	if flag(k) >= want: Game.say("%s signs your form." % {"order": "Bettany", "post": "Somebody at the Rungs", "drill": "Serjeant Pell, very loudly,", "mend": "Hob"}[kind], Color("#7f0000"))
+	if flag(k) >= want: Game.say("%s signs your form." % {"order": "Martha", "post": "Somebody at the Rungs", "drill": "Serjeant Pell, very loudly,", "mend": "Hob"}[kind], Color("#7f0000"))
 
 func killed(n: Npc) -> void:
 	if n.id == "dl_b30" or n.id == "dl_b30b" or n.id == "dl_b30c":

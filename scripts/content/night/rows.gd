@@ -20,7 +20,7 @@ const KEEP := ["n13_slippers", "n13_lamp", "n13_keys", "n13_poker", "n13_broom",
 
 static func tables(step: Callable) -> Dictionary:
 	var npcs := {
-		"n13_pym": {"name": "Mr. Pym", "examine": "The lodger. He pays his rent, and he doesn't ask.", "model": "human", "look": "n13_pym", "options": ["Talk-to", "Go-in", "Best-times"]},
+		"n13_pym": {"name": "Mr. Crimp", "examine": "The lodger. He pays his rent, and he doesn't ask.", "model": "human", "look": "n13_pym", "options": ["Talk-to", "Go-in", "Best-times"]},
 		"n13_mate": {"name": "Adventurer", "examine": "They said yes before they had heard the question.", "model": "human", "look": "gi_helper", "options": ["Feed", "Cheer-on"], "called": true},
 		"n13_sheet": {"name": "Restless dust sheet", "examine": "There's nothing under it. It's quite hurt you looked.", "model": "dust_sheet", "float": true, "level": 40, "hp": 24, "speed": 4, "style": "magic", "range": 5, "element": "fire"},
 		"n13_chair": {"name": "The good armchair", "examine": "Nobody is allowed to sit in it. It sees to that.", "model": "armchair", "level": 45, "hp": 55, "speed": 6, "style": "melee", "element": "fire", "guard": {"ranged": 1.3}},

@@ -30,7 +30,7 @@ const OBJECTS := {
 	"dl_light": {"name": "Lamp", "model": "lamp_unlit", "opt": ["Look-at"], "ex": "It's one of seventeen.", "h": 2.4}}
 
 const NOTES := ["Do", "Re", "Mi", "Fa", "So"]
-const GRAVES := [["Aldous", "HE NEVER ONCE LET GO OF THE ARGUMENT, OR THE HANDLE.", "a rusty sword"], ["Berrin", "HE COULD HIT ANYTHING, AS LONG AS IT WAS A LONG WAY OFF.", "a bundle of arrows"], ["Cuthwin", "HE READ TO US. WE WISH THAT WE HAD LISTENED.", "a damp book"]]
+const GRAVES := [["Anselm", "HE NEVER ONCE LET GO OF THE ARGUMENT, OR THE HANDLE.", "a rusty sword"], ["Berrin", "HE COULD HIT ANYTHING, AS LONG AS IT WAS A LONG WAY OFF.", "a bundle of arrows"], ["Cuthwin", "HE READ TO US. WE WISH THAT WE HAD LISTENED.", "a damp book"]]
 const PANS := [[[1, 2, 3], [4, 5, 6]], [[1, 2, 3, 4], [5, 6, 7, 8]], [[1, 2], [3, 4]], [[1], [2]], [[4], [5]], [[7], [8]], [[5, 6], [7, 8]]]
 const WITNESSES := ["the Clerk", "the Usher", "the Cook"]
 ## Mirrors as [c, r]. The light starts at (1, 2) and has to reach (10, 8).

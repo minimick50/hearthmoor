@@ -27,7 +27,7 @@ const FOLK := {
 	"ha_folk_2": ["Corin Latch", "He has a story. It's about a bucket.", Vector2i(64, 61), ["hair_side", "beard", "vest", "sleeves", "trousers", "boots"], ["#8a5a3a", "#2a1f18", "#8a5a2a", "#4a4438"]],
 	"ha_folk_3": ["Young Wenna", "She should be in bed. Nobody is going to be the one to say it.", Vector2i(61, 63), ["hair_tail", "tunic", "sleeves_short", "forearms", "trousers", "shoes"], ["#d8a078", "#8a4a2a", "#5f7a4a", "#5a4638"]],
 	"ha_folk_4": ["Mr Prosser", "He came for five minutes, a week ago.", Vector2i(63, 63), ["hair_bald", "moust", "jerkin", "sleeves", "trousers", "boots"], ["#c98a60", "#d8d4cc", "#3f6f8c", "#3a3440"]],
-	"ha_folk_5": ["Nan Thripp", "She's toasted something. It isn't clear what it was.", Vector2i(60, 60), ["hair_long", "bodice", "sleeves", "apron", "skirt", "shoes"], ["#b07850", "#6f6f74", "#a8433a", "#4a2a2a"]]}
+	"ha_folk_5": ["Peg Thripp", "She's toasted something. It isn't clear what it was.", Vector2i(60, 60), ["hair_long", "bodice", "sleeves", "apron", "skirt", "shoes"], ["#b07850", "#6f6f74", "#a8433a", "#4a2a2a"]]}
 const PLAYERS := {
 	"ha_fiddle": ["Fiddler", "One of the two fiddles. The other one is only ever nearly here.", Vector2i(57, 58), ["hair_curly", "vest", "sleeves", "trousers", "shoes"], ["#8a5a3a", "#2a1f18", "#574271", "#2f2138"]],
 	"ha_drum": ["Drummer", "He knows one tune. He can do it at any speed.", Vector2i(59, 58), ["hair_crop", "goatee", "vest", "sleeves", "trousers", "shoes"], ["#e0b898", "#8a4a2a", "#574271", "#2f2138"]],

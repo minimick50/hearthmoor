@@ -197,7 +197,7 @@ static func _coconut(m: MapData, p: Plot) -> void:
 	for z: int in [97, 100]: for x: int in [210, 213, 216]: m.obj("salt_pan", x, z)
 	house(m, 214, 106, 5, 4, [214, 108, MapData.WW], {"tint": "#b99a5a", "floors": 1, "roof": "thatch", "trim": "#c0502a", "plaster": "#ecdcb8", "sign": "salt"})
 	stand(m, [["sacks", 217.5, 106.5], ["table", 216.5, 109.5], ["bed", 218.5, 108.0]])
-	m.npc("nettie", 212, 106, 2)
+	m.npc("salt_pearl", 212, 106, 2)
 	stand(m, [["sacks", 209.5, 103.5], ["wheelbarrow", 219.5, 104.5, 40], ["barrel_group", 213.5, 106.5]])
 	p.path([[196, 108], [208, 106], [221, 107]], 2, T.DIRT)
 	for a: Array in [[193, 97], [204, 96], [221, 99], [220, 113], [214, 115], [208, 116], [190, 97], [222, 104]]: near(m, "palm", a[0], a[1], a[0] % 4)

@@ -120,7 +120,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"banker", "snib", "grubble": await Post.talk(t, who)
 		"archer":
 			await t.npc("Feet apart. Breathe out. Then let go. Of the string, I mean. Not in general.")
-			if await t.ask(["Can I see your wares?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("bows")
+			if await t.ask(["What have you got?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("bows")
 		"nettie": await Greyoak.nettie(t)
 		"wendel", "pim", "pim_shop", "pim_home": await Brood.talk(t, who)
 		"tilda", "miner_top", "miner_1", "miner_2", "miner_3", "pickett", "coach": await Eastbank.talk(t, who)

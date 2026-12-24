@@ -67,7 +67,7 @@ static func hunting(n: Npc) -> float: return (1.15 if n.id == Game.slayer.npc an
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	if n.def.has("slayer") and Game.lvl("slayer") < int(n.def.slayer):
-		Game.say("You need a Lore level of %d to harm this creature." % n.def.slayer)
+		Game.say("You need level %d Lore before you can hurt one of these." % n.def.slayer)
 		return false
 	if n.id == "hollow_king" and Game.quests.king < 3:
 		Game.say("A cold force holds you back.")

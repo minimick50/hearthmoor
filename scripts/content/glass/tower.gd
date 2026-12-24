@@ -150,7 +150,7 @@ static func _novel() -> void:
 		3:
 			Game.give("glass_last_page")
 			Quest.to("oriel", 4)
-			Game.say("You cut the last page of \"The Heiress of Marl\", fold it without looking, and put it away.", Color("#7f0000"))
+			Game.say("You cut the last page of \"The Heiress of Mossend\", fold it without looking, and put it away.", Color("#7f0000"))
 		4:
 			if not Game.owns("glass_last_page"): Game.give("glass_last_page"); Game.say("The page has found its own way back into the book. It does that. You take it again.")
 			else: Game.say("The book is two hundred years old and one page short.")

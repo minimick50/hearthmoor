@@ -9,9 +9,9 @@ const SHOALS := {
 
 ## Crew: who they are, what it costs to take them on, the Sailing level they want to see, and what they do.
 const CREW := {
-	"posy": {"name": "Posy Gannet", "level": 20, "coins": 1500, "job": "Trawler", "does": "One haul in three brings up an extra fish."},
-	"tarry": {"name": "Hob Tarry", "level": 30, "coins": 3000, "job": "Bosun", "does": "Trims the sails for you when a gust comes. You get half the experience."},
-	"wren": {"name": "Wren Coombe", "level": 40, "coins": 6000, "job": "Lookout", "does": "Spots flotsam twice as often, and finds a second piece of salvage one time in five."},
+	"posy": {"name": "Maisie Gannet", "level": 20, "coins": 1500, "job": "Trawler", "does": "One haul in three brings up an extra fish."},
+	"tarry": {"name": "Jem Tarry", "level": 30, "coins": 3000, "job": "Bosun", "does": "Trims the sails for you when a gust comes. You get half the experience."},
+	"wren": {"name": "Kit Coombe", "level": 40, "coins": 6000, "job": "Lookout", "does": "Spots flotsam twice as often, and finds a second piece of salvage one time in five."},
 	"dunmore": {"name": "Big Dunmore", "level": 55, "coins": 12000, "job": "Gunner", "does": "Loads the deck gun faster, and aims it better."}}
 
 const ROPES := [["rope_a", 122, 106, "The end of the rope has been untied. Not cut, not chewed. Untied, and then coiled."], ["rope_b", 126, 58, "Another rope, another neat coil. This one has been finished off with a bow."], ["rope_c", 170, 94, "Untied again. There's a round mark on the buoy, like the kiss of a very large sink plunger."]]

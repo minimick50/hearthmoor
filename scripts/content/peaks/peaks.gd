@@ -161,7 +161,7 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 			Game.flags["roof_incense"] = 120
 			Game.note("light", item)
 			Sfx.play("prayer")
-			Game.say("You light the sticks. Smoke follows you about like a polite dog, and your prayers come back a little at a time.")
+			Game.say("You light the sticks. Smoke follows you about like a polite dog, and your candle grows back a little at a time.")
 		_: return false
 	return true
 
@@ -573,7 +573,7 @@ func _nettie(t: Talk) -> void:
 			await t.npc("Stopped halfway on Tuesday and wouldn't look down. The cage is matchwood, and I've lost the knack of the weights.")
 			if await Quest.offer(t, "peaks_lift", "I'll help you mend it."): await t.npc("Eight oak planks, two ropes, four steel bars. It won't be frightened if it's got something solid under it.")
 		1:
-			if not await t.take([["oak_plank", 8], ["rope", 2], ["steel_bar", 4]]): await t.npc("Eight oak planks, two ropes, four steel bars. Marl's got rope. He's got more rope than sense."); return
+			if not await t.take([["oak_plank", 8], ["rope", 2], ["steel_bar", 4]]): await t.npc("Eight oak planks, two ropes, four steel bars. Burr's got rope. He's got more rope than sense."); return
 			Quest.to("peaks_lift", 2)
 			await t.note("Hilda builds the cage around you. It turns out you're also the test.")
 			await t.npc("Now. Both sides the same, or somebody goes up quicker than they wanted. You and the cage are 14 stone heavier than the hook.")
@@ -716,7 +716,7 @@ func _perrin(t: Talk) -> void:
 func _ashpan(t: Talk) -> void:
 	if not Quest.done("peaks_smoke"): await t.npc("Oh! A visitor! Don't touch anything. If you touch it I'll have to clean it. ...Go on, then."); return
 	await t.npc("I do the ash. Somebody has to. You may use the herb bed by the wall. I've done the weeds. I've done them alphabetically.")
-	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Kindling. Burn it, and your prayers come back while you work.")
+	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Kindling. Burn it, and your candle grows back while you work.")
 	else: await t.npc("The altar makes blessed ash. I've a use for it, but the Prior says I'm not to tell anybody until things settle down upstairs.")
 
 func shots(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").shots(self, t)

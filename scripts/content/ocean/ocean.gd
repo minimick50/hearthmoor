@@ -131,7 +131,7 @@ func _captain(t: Talk) -> void:
 
 func _crew_talk(t: Talk) -> void:
 	if await t.ask(["Who can I hire?", "Goodbye."]) != 0: return
-	await t.npc("Hob Tarry, up by the shipyard, for sails. Posy Gannet on Gull Rock can smell fish. Wren Coombe on Coconut Key sees round corners. And Big Dunmore up on Frostholm. You'll hear them first.")
+	await t.npc("Jem Tarry, up by the shipyard, for sails. Maisie Gannet on Gull Rock can smell fish. Kit Coombe on Coconut Key sees round corners. And Big Dunmore up on Frostholm. You'll hear them first.")
 	await t.npc("A raft or a skiff has room for one of them, a cutter two, a brig three.")
 
 # ---------------------------------------------------------------- things to click
@@ -235,7 +235,7 @@ func _spot_flotsam() -> void:
 		var t := Vector2i((b.at + ahead.rotated(randf_range(-0.7, 0.7)) * randf_range(9.0, 14.0)).floor())
 		if not open_round(t, 1): continue
 		_drift = Game.world._add_object({"id": "flotsam", "x": t.x, "z": t.y, "rot": randi() % 4, "until": Game.ticks + 70})
-		Game.say("There's something in the water%s." % (", says Wren, before you can see it" if has_crew("wren") else " ahead"), Color("#000080"))
+		Game.say("There's something in the water%s." % (", says Kit, before you can see it" if has_crew("wren") else " ahead"), Color("#000080"))
 		return
 
 static func open_round(t: Vector2i, r: int) -> bool:
@@ -320,7 +320,7 @@ static func _unload() -> void:
 	Game.say("The catch is carried up to your bank: %s." % ", ".join(what), Color("#000080"))
 
 func noted(kind: String, what: String, _n: int) -> void:
-	if kind == "salvage" and has_crew("wren") and randf() < 0.2 and Game.free_slots() > 0 and Game.aboard: Game.add_item(what + "_salvage"); Game.say("Wren finds another piece you had missed.")
+	if kind == "salvage" and has_crew("wren") and randf() < 0.2 and Game.free_slots() > 0 and Game.aboard: Game.add_item(what + "_salvage"); Game.say("Kit finds another piece you had missed.")
 	if kind == "smith" and what == "cannonball" and Goals.claimed("far", "hard"): Game.add_item("cannonball", 4)
 
 # ---------------------------------------------------------------- every tick

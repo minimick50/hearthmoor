@@ -31,8 +31,8 @@ static func tables(pack: Pack) -> Dictionary:
 	"FIGHT": {"dust_jackal": "growl"},
 	"TRAVEL": {
 		"ship": {"verb": "sail on the Eventually", "sfx": "splash", "stops": {
-			"saltwhistle": {"name": "Saltwhistle Docks", "at": Map.SHIP_AT[0], "price": 60, "needs": {"quests": ["low_road"]}, "note": "Captain Marl puts you ashore at Saltwhistle, nearly on time."},
-			"tallowgate": {"name": "Tallowgate", "at": Map.SHIP_AT[1], "price": 60, "needs": {"quests": ["low_road"]}, "note": "Captain Marl puts you ashore under the walls of Tallowgate."},
+			"saltwhistle": {"name": "Saltwhistle Docks", "at": Map.SHIP_AT[0], "price": 60, "needs": {"quests": ["low_road"]}, "note": "Captain Rudd puts you ashore at Saltwhistle, nearly on time."},
+			"tallowgate": {"name": "Tallowgate", "at": Map.SHIP_AT[1], "price": 60, "needs": {"quests": ["low_road"]}, "note": "Captain Rudd puts you ashore under the walls of Tallowgate."},
 			"tamarisk": {"name": "Tamarisk, in the Long Dry", "at": Map.SHIP_AT[2], "price": 120, "needs": {"quests": ["low_road"]}, "note": "Two days of sea and one of sand in your teeth. Then a very large sundial comes over the horizon."}}},
 		"caravan": {"verb": "ride a camel", "sfx": "coins", "stops": {
 			"city": {"name": "Tamarisk, the east gate", "at": _on(102, 74), "price": 0, "needs": {"quests": ["camel"]}},
@@ -55,7 +55,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"RESTS": {"sands": ["sands_square"]},
 	"COLLECTION": {"The Long Dry": ["dial_crown", "long_hand", "kept_temper", "captain_khopesh", "scarab_ring", "caravan_sabre", "noon_staff", "tamarisk_shortbow", "royal_clay", "sunbaked_helm", "sunbaked_platebody", "sunbaked_platelegs", "sunbaked_shield", "skinkhide_coif", "skinkhide_body", "skinkhide_chaps", "skinkhide_vambraces", "duskweave_hood", "duskweave_top", "duskweave_bottom", "turquoise_amulet", "turquoise_ring", "racing_cape", "camel_boots", "dig_hat", "teaspoon", "sherd_a", "sherd_b", "sherd_c", "royal_tagine"]},
 	"DIARIES": {"sands": {"name": "The Long Dry", "tiers": {
-		"easy": {"tasks": [["sn_e1", "Sail to Tamarisk", {"do": ["travel", "tamarisk"]}], ["sn_e2", "Finish Supper for Nobody", {"do": ["quest", "supper"]}], ["sn_e3", "Finish a camel race", {"do": ["race", "camel"]}], ["sn_e4", "Pick 20 bunches of dates", {"do": ["harvest", "dates"], "n": 20}], ["sn_e5", "Defeat ten giant scarabs", {"do": ["kill", "giant_scarab"], "n": 10}], ["sn_e6", "Drink a cup of cardamom coffee", {"do": ["drink", "coffee"]}]], "rewards": {"items": [["camel_treat", 10], ["coins", 2000]], "text": ["Captain Marl carries you for nothing"]}},
+		"easy": {"tasks": [["sn_e1", "Sail to Tamarisk", {"do": ["travel", "tamarisk"]}], ["sn_e2", "Finish Supper for Nobody", {"do": ["quest", "supper"]}], ["sn_e3", "Finish a camel race", {"do": ["race", "camel"]}], ["sn_e4", "Pick 20 bunches of dates", {"do": ["harvest", "dates"], "n": 20}], ["sn_e5", "Defeat ten giant scarabs", {"do": ["kill", "giant_scarab"], "n": 10}], ["sn_e6", "Drink a cup of cardamom coffee", {"do": ["drink", "coffee"]}]], "rewards": {"items": [["camel_treat", 10], ["coins", 2000]], "text": ["Captain Rudd carries you for nothing"]}},
 		"medium": {"tasks": [["sn_m1", "Win a camel race", {"do": ["race", "camel_win"]}], ["sn_m2", "Fire a tagine", {"do": ["craft", "tagine_pot"]}], ["sn_m3", "Spear 30 sand carp", {"do": ["fish", "raw_sand_carp"], "n": 30}], ["sn_m4", "Finish Not After Sunset", {"do": ["quest", "sunset"]}], ["sn_m5", "Give Dr. Sprake ten sets of sherds", {"do": ["search", "sherds"], "n": 10}], ["sn_m6", "Defeat 25 dune scorpions", {"do": ["kill", "dune_scorpion"], "n": 25}]], "rewards": {"items": [["camel_treat", 30], ["coins", 9000]], "text": ["One more rosette from every race", "One sand carp in five brings a friend"]}},
 		"hard": {"tasks": [["sn_h1", "Make a piece of sunbaked armour", {"do": ["craft", ["sunbaked_helm", "sunbaked_platebody", "sunbaked_platelegs", "sunbaked_shield"]]}], ["sn_h2", "Beat the King's Temper ten times", {"do": ["kill", "kings_temper"], "n": 10}], ["sn_h3", "Beat the King's Temper without being touched by a hand of the clock", {"do": ["kill", "kings_temper_clean"]}], ["sn_h4", "Win the Noon Cup ten times", {"do": ["race", "camel_noon"], "n": 10}], ["sn_h5", "Defeat 25 sand maws", {"do": ["kill", "sand_maw"], "n": 25}]], "rewards": {"items": [["camel_treat", 60], ["coins", 28000]], "text": ["The King's Temper leaves two more lumps of royal clay"]}}}}}}
 
@@ -64,7 +64,7 @@ static func _npcs(pack: Pack) -> Dictionary:
 	var shop := func(name: String, examine: String, look: String, id: String, extra := {}) -> Dictionary: return {"name": name, "examine": examine, "model": "human", "look": look, "options": ["Talk-to", "Trade"], "shop": id}.merged(extra, true)
 	return {
 		# people with something to say
-		"marl": talk.call("Captain Obedience Marl", "She's early. Everybody else is wrong about the time.", "marl", {"options": ["Talk-to", "Sail"]}),
+		"marl": talk.call("Captain Obedience Rudd", "She's early. Everybody else is wrong about the time.", "marl", {"options": ["Talk-to", "Sail"]}),
 		"harbourmaster": talk.call("Harbourmaster Brack", "He counts the ship in. He counts it out. It's one ship.", "harbourmaster"),
 		"regent": talk.call("Regent Oranza Tull", "Regent for the time being. It's been thirty-one years.", "regent"),
 		"dosh": talk.call("Steward Pellam Dosh", "He's holding a napkin in case.", "dosh"),
@@ -78,7 +78,7 @@ static func _npcs(pack: Pack) -> Dictionary:
 		"digger": talk.call("Digger", "One of a line of people passing a bucket.", "digger"),
 		"quarter": talk.call("Sister Quarter", "Keeper of the Hours. She's looking at you as if you were a minute.", "quarter"),
 		"noon": talk.call("Brother Noon", "He's only properly awake once a day.", "noon"),
-		"umber": talk.call("Umber Pock", "He once came second. He'll tell you about it.", "umber", {"options": ["Talk-to", "Race", "Spend-rosettes"], "icon": "agility"}),
+		"pock": talk.call("Umber Pock", "He once came second. He'll tell you about it.", "pock", {"options": ["Talk-to", "Race", "Spend-rosettes"], "icon": "agility"}),
 		"kesh": talk.call("Kesh the Honest", "It says so on his hat.", "kesh"),
 		"bassa": shop.call("Mother Bassa", "She's never once run out of soup. Nobody knows what is in it.", "bassa", "sands_inn"),
 		"zaffer": shop.call("Zaffer", "He's orange up to the elbows.", "zaffer", "sands_spice"),
@@ -89,7 +89,7 @@ static func _npcs(pack: Pack) -> Dictionary:
 		"tibb": shop.call("Tibb the Potter", "There's a thumbprint on everything he owns.", "tibb", "sands_pots"),
 		"wadi": shop.call("Wadi", "The shop has everything but water, and a sign that says so.", "wadi", "sands_general"),
 		"brine": talk.call("Old Brine", "He came here for the sea. He was four hundred years late.", "brine"),
-		"halfpenny": talk.call("Bathkeeper Halfa", "Warm, pink and slightly wrinkled.", "bather"),
+		"halfpenny": talk.call("Bathkeeper Halfa", "Warm, pink and slightly wrinkled.", "sands_bather"),
 		"gate_guard": talk.call("Gate warden", "The warden keeps one eye on the sun.", "gatewarden"),
 		"sands_folk": talk.call("Citizen of Tamarisk", "On the way somewhere, and exactly on time.", "sands_folk"),
 		"sands_merchant": {"name": "Bazaar merchant", "examine": "Whatever you paid, it was too much, and also a bargain.", "model": "human", "look": "sands_merchant", "options": ["Talk-to", "Pickpocket"]},
@@ -131,7 +131,7 @@ static func _looks() -> Dictionary:
 		"digger": _look("#8a5a3a", "#2a1f18", "#c8b890", "#6a5a42", "#8a7050", ["hood", "shirt", "sleeves_short", "forearms", "trousers", "boots"], {"head": "#e8dcc0", "weapon": "spade", "variants": [{}, {"skin": "#b07a50", "shirt": "#a8845a"}, {"skin": "#6a4028", "head": "#b5403a"}]}),
 		"quarter": _look("#c8935f", "#e0dcd4", "#37508f", "#2a3c6e", "#e0b040", gown + ["necklace"], {"head": "#37508f", "neck": "#e0b040", "gem": "#fff0b0", "build": WOMAN}),
 		"noon": _look("#6a4028", "#1a1412", "#e8d8a0", "#d0b870", "#e0a236", ["hair_bald", "beard_long", "robe", "sleeves_wide", "skirt", "bare_feet"], {"weapon": "staff_fire", "build": {"torso": [1.1, 1, 1.12]}}),
-		"umber": _look("#b07a50", "#6a3a20", "#c8403a", "#3a3a44", "#e0a236", ["hood", "goatee", "tunic", "vest", "sleeves", "trousers", "boots"], {"head": "#e0a236"}),
+		"pock": _look("#b07a50", "#6a3a20", "#c8403a", "#3a3a44", "#e0a236", ["hood", "goatee", "tunic", "vest", "sleeves", "trousers", "boots"], {"head": "#e0a236"}),
 		"kesh": _look("#d9a679", "#2a1f18", "#6a8a5a", "#4a4a3a", "#e0b040", ["hood", "beard", "robe", "sleeves_wide", "skirt", "shoes", "necklace"], {"head": "#6a8a5a", "neck": "#e0b040", "gem": "#b5403a"}),
 		"bassa": _look("#5f3d28", "#3a3434", "#b5643a", "#6a3a2a", "#f0e4c8", ["hair_bun", "bodice", "apron", "sleeves", "skirt", "shoes"], {"build": {"torso": [1.16, 1, 1.24], "chest": [1.06, 1, 1.12], "head": [0.96, 0.97, 0.96]}}),
 		"zaffer": _look("#a8703f", "#2a1f18", "#e08a2a", "#8a4a24", "#f0e4c8", ["hood", "moust", "tunic", "apron", "sleeves_short", "forearms", "trousers", "shoes"], {"head": "#c8402a"}),
@@ -142,7 +142,7 @@ static func _looks() -> Dictionary:
 		"tibb": _look("#a8703f", "#6a4a34", "#c8a888", "#8a6a50", "#a8623c", ["hair_curly", "beard", "shirt", "apron", "sleeves_short", "forearms", "trousers", "bare_feet"]),
 		"wadi": _look("#8a5a3a", "#2a1f18", "#d8c48a", "#7a6a48", "#2f8a84", ["hood", "under_long", "tunic", "sleeves", "skirt", "shoes"], {"head": "#2f8a84", "build": WOMAN}),
 		"brine": _look("#d9a679", "#f0f0ec", "#8aa0a8", "#5a6a70", "#e8e8e0", ["strawhat", "under_long", "beard_long", "shirt", "sleeves", "trousers", "bare_feet"], {"head": "#d8c890", "weapon": "iron_pickaxe", "build": {"lean": 12}}),
-		"bather": _look("#e0a088", "#5a3a28", "#f4f0e4", "#e8e0d0", "#3fb8b0", ["hair_crop", "robe", "sleeves_wide", "skirt", "bare_feet"]),
+		"sands_bather": _look("#e0a088", "#5a3a28", "#f4f0e4", "#e8e0d0", "#3fb8b0", ["hair_crop", "robe", "sleeves_wide", "skirt", "bare_feet"]),
 		"gatewarden": _look("#8a5a3a", "#2a1f18", "#b5403a", "#5a3a2a", "#e0b040", ["helm_open", "plate", "sleeves", "gauntlets", "skirt", "boots", "cape"], {"plate": "#c8a050", "head": "#c8a050", "hands": "#8a6a3a", "cape": "#b5403a", "weapon": "staff_fire"}),
 		"sands_folk": _look("#a8703f", "#2a1f18", "#d8c49a", "#a88a5a", "#b5403a", gown, {"head": "#f0e4c8", "variants": [{}, {"skin": "#6a4028", "shirt": "#2f8a84", "legs": "#24605c", "head": "#e0a236"}, {"skin": "#c8935f", "shirt": "#b5643a", "legs": "#7a4028", "head": "#f0e4c8", "parts": ["hood", "beard", "tunic", "sleeves", "trousers", "shoes"]}, {"skin": "#8a5a3a", "shirt": "#5a3f86", "legs": "#3a2a5a", "head": "#c8a8d8"}, {"skin": "#d9a679", "shirt": "#e8dcc0", "legs": "#6a5a42", "parts": ["hair_long", "bodice", "sleeves", "skirt", "shoes"]}, {"skin": "#5f3d28", "shirt": "#c8903a", "legs": "#4a3a2a", "parts": ["hair_crop", "shirt", "vest", "sleeves_short", "forearms", "trousers", "shoes"]}]}),
 		"sands_merchant": _look("#b07a50", "#2a1f18", "#2f8a84", "#24504e", "#e0a236", ["hood", "beard", "robe", "sleeves_wide", "skirt", "shoes", "necklace"], {"head": "#e0a236", "neck": "#e0b040", "gem": "#b5403a", "variants": [{}, {"shirt": "#b5403a", "legs": "#6a2422", "head": "#f0e4c8"}, {"shirt": "#5a3f86", "legs": "#3a2a5a", "head": "#2f8a84", "skin": "#6a4028"}], "build": {"torso": [1.14, 1, 1.22]}}),
@@ -160,7 +160,7 @@ static func _objects() -> Dictionary:
 		"tamarisk": {"name": "Tamarisk", "model": "sands_tamarisk", "opt": ["Chop down"], "ex": "It drinks salt water and flowers anyway.", "h": 2.6, "stump": "stump_small"},
 		"fish_dune": {"name": "Swirling sand", "model": "sands_swirl", "opt": ["Spear"], "ex": "Something is swimming in it. There's no water.", "h": 0.6, "icon": "fishing"},
 		"fish_noon": {"name": "Bright water", "model": "", "opt": ["Noon-line"], "ex": "Something yellow is lying exactly under the sun.", "far": 3, "h": 0.6, "icon": "fishing"},
-		"kiln": {"name": "Kiln", "model": "sands_kiln", "opt": ["Fire-clay"], "ex": "It has opinions about clay, and they're final.", "size": [2, 2], "h": 2.2, "station": "kiln", "flicker": false},
+		"clay_kiln": {"name": "Kiln", "model": "sands_kiln", "opt": ["Fire-clay"], "ex": "It has opinions about clay, and they're final.", "size": [2, 2], "h": 2.2, "station": "clay_kiln", "flicker": false},
 		"potters_wheel": {"name": "Potter's wheel", "model": "sands_wheel", "opt": ["Throw-clay"], "ex": "Round and round it goes. The clay doesn't see the point yet.", "h": 1.1, "station": "potters_wheel"},
 		"sands_well": {"name": "Covered well", "model": "sands_well", "opt": ["Fill", "Read"], "ex": "The oldest well in the city. There's writing on it.", "size": [2, 2], "h": 2.0, "icon": "water"},
 		"sands_fountain": {"name": "Fountain", "model": "sands_fountain", "opt": ["Fill"], "ex": "They built it to show they could.", "size": [3, 3], "h": 1.5, "icon": "water"},
@@ -190,7 +190,7 @@ static func _objects() -> Dictionary:
 
 static func _quests() -> Dictionary:
 	return {
-		"supper": {"giver": "dosh", "name": "Supper for Nobody", "points": 1, "region": "The Long Dry", "level": "Easy", "length": "Short", "start": "Talk to Steward Pellam Dosh in the palace in Tamarisk. Captain Marl sails there from Saltwhistle Docks.", "needs": {"quests": ["low_road"], "skills": {"cooking": 20}}, "icon": "tagine_pot",
+		"supper": {"giver": "dosh", "name": "Supper for Nobody", "points": 1, "region": "The Long Dry", "level": "Easy", "length": "Short", "start": "Talk to Steward Pellam Dosh in the palace in Tamarisk. Captain Rudd sails there from Saltwhistle Docks.", "needs": {"quests": ["low_road"], "skills": {"cooking": 20}}, "icon": "tagine_pot",
 			"stages": {1: "The King of Tamarisk went out for water four hundred years ago and said he wouldn't be long. They have laid his supper every night since. For the last week, somebody has been eating it. I should look at the King's table, in the palace.",
 				2: "There were notes under the plate. The first said THE CUP GOES ON THE FAR RIGHT. The second said KNIFE BESIDE THE CUP. The third said SPOON FARTHEST FROM THE KNIFE, PLATE IN THE MIDDLE. Whoever it is will only come to a table that's laid properly. I also need any cooked fish.",
 				3: "At midnight a small clay man climbed out of the dry well in the palace kitchen, took the supper and went back down. I should follow him.",
