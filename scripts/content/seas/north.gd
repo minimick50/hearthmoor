@@ -249,7 +249,7 @@ static func _cole(t: Talk) -> bool:
 			await t.npc("Humming. All night. It only knows the one tune.")
 			if await Quest.offer(t, "cole", "I'll ask it to stop.", "I'll leave you in peace."):
 				await t.npc("Ask it to stop, or teach it another one. I'm not fussy. There's a hole at the bottom of the cone. It's warm in there.")
-				await t.npc("You'll want a cooling draught. Silverthyme and rime dust, in a vial. Or there's no cove on Far Key that sells them.")
+				await t.npc("You'll want a cooling draught. Silverthyme and rime dust, boiled up in a vial. Or there's no cove on Far Key that sells them.")
 		1: await t.npc("Down the hole, under the cone. It's humming now. Listen. ...No, that's me. It's catching.")
 		2: await t.npc("Blocks, is it? I heard the thumping. One, then three, then two, those gaps. I paced them out, back when I had eyebrows.")
 		3:

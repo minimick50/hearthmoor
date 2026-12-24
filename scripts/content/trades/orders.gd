@@ -27,7 +27,7 @@ static func things(skill: String) -> Array:
 		"construction": out.append([1, kind, "", 40.0 + Game.lvl("construction") * 8.0, ""])
 		_:
 			for r in DB.recipes:
-				if r.skill != skill or float(r.xp) < 4.0 or (r.has("quest") and not Quest.done(r.quest)) or DB.items[r.out].get("untradeable", false): continue
+				if r.skill != skill or r.has("old") or float(r.xp) < 4.0 or (r.has("quest") and not Quest.done(r.quest)) or DB.items[r.out].get("untradeable", false): continue
 				out.append([r.level, "smelt" if skill == "smithing" and r.station == "furnace" else kind, r.out, float(r.xp) / int(r.qty), ""])
 	# Cleaning counts too, and it is all that a beginner can do.
 	if skill == "herblore": for h: Array in [[1, "mossleaf", 2.5], [5, "bitterwort", 3.8], [20, "silverthyme", 5.0]]: out.append([h[0], "clean", h[1], h[2] * 2.0, ""])

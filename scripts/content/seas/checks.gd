@@ -298,7 +298,7 @@ static func _trade(k: Pack, t: Node) -> void:
 	k.Isles.challenge(); t.check(k.Bosses.busy(), "she'll fight again"); p.teleport(Vector2i(63, 65)); t.ticks(2)
 	t.check(not k.Bosses.busy(), "leaving ends the fight")
 	Game.inv.fill(null); Game.give("silk", 10); Game.give("uncut_diamond")
-	var got: int = k.Isles.fence(); t.check(got == Game.count("coins") and got == 10 * int(30 * 0.72) + 720, "smugglers' prices: %d" % got)
+	var got: int = k.Isles.fence(); t.check(got == Game.count("coins") and got == 10 * int(DB.worth("silk") * 0.72) + int(DB.worth("uncut_diamond") * 0.72), "smugglers' prices: %d" % got)
 	await _run(k, t)
 
 static func _run(k: Pack, t: Node) -> void:

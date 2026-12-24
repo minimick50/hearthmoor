@@ -3435,7 +3435,7 @@
  },
  "vial_water": {
   "name": "Vial of water",
-  "examine": "Only water, so far. Put a herb in it.",
+  "examine": "Only water, so far. It wants a herb, something odd, and a fire.",
   "value": 3,
   "model": "potion3",
   "col": "#7fb4e0",

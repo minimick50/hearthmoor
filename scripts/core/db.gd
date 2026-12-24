@@ -253,7 +253,7 @@ var TASKS := [
 	["chop", "Chop down a tree", "Woodcraft"], ["light", "Light a fire", "Kindling"], ["fish", "Catch a fish", "Angling"], ["cook", "Cook some food", "Cookery"], ["mine", "Mine some ore", "Delving"], ["smelt", "Smelt a bronze bar", "Forging"],
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
 	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of Fenn's furniture", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
-	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a job for Captain Rhea", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something off the Pegboard", "Trading"],
+	["brew", "Brew a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a job for Captain Rhea", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something off the Pegboard", "Trading"],
 	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Put something out for the animals", "Coaxing"], ["hunt", "Have an animal come to see you", "Coaxing"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Run an errand by sea", "Seafaring"]]
 
 ## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
@@ -333,6 +333,7 @@ func _ready() -> void:
 	for e: String in WEAK: for i: String in WEAK[e]: if NPCS.has(i) and not NPCS[i].has("element"): NPCS[i]["element"] = e
 	_build_recipes()
 	for p in Packs.all: p.recipes()
+	_over_the_fire()
 	_price()
 
 ## Two packs that use one name for two different things: the first one gets it, and the other quietly goes missing. The tests want this empty.
@@ -513,6 +514,28 @@ func _build_recipes() -> void:
 		_r("herblore", p[1], p[2], {{"prayer": "energy", "defence": "strength", "seafaring": "ranging"}.get(p[0], p[0]) + "_unf": 1, p[4]: 1}, p[0] + "_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
 
 	_r("herblore", 59, 136.0, {"magic_unf": 1, "ember_newt": 1}, "magic_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
+
+## Draughts are brewed over a fire, water and herb and all, in one go. The half-made ones are left over from before version 6.3. Nobody makes them now, but
+## whoever still has some can finish them by hand.
+func _over_the_fire() -> void:
+	var half := {}
+	for r in recipes: if String(r.out).ends_with("_unf"): half[r.out] = r
+	var out: Array[Dictionary] = []
+	for r in recipes:
+		if half.has(r.out): items[r.out]["untradeable"] = true; continue
+		var by_half: bool = r["in"].keys().any(func(i: String) -> bool: return half.has(i))
+		if r.skill != "herblore" or not (by_half or r["in"].has("vial_water")): out.append(r); continue
+		var n := r.duplicate()
+		n["in"] = {}
+		for i: String in r["in"]:
+			if half.has(i):
+				n["in"].merge(half[i]["in"])
+				if half[i].has("quest"): n["quest"] = half[i].quest
+			else: n["in"][i] = r["in"][i]
+		n.merge({"station": "cook", "verb": "brew", "anim": "use", "sfx": "cook", "ticks": 3}, true)
+		out.append(n)
+		if by_half: r["old"] = true; out.append(r)
+	recipes = out
 
 func recipes_for_items(a: String, b: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []

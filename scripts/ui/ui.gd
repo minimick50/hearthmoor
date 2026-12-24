@@ -161,12 +161,12 @@ static func label(parent: Node, text: String, pos: Vector2, col := ORANGE, sz :=
 
 static func button(parent: Node, text: String, r: Rect2, fn: Callable, sz := 18) -> Button:
 	var b := Button.new()
+	b.clip_text = true
 	b.text = text
-	b.position = r.position
-	b.size = r.size
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", sz)
-	b.clip_text = true
+	b.position = r.position
+	b.size = r.size
 	b.pressed.connect(func() -> void: Sfx.play("click", 0.5); fn.call())
 	parent.add_child(b)
 	return b

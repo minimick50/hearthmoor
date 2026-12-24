@@ -187,7 +187,8 @@ func test_rules() -> void:
 	for n: String in DB.NPCS: for d: Array in DB.NPCS[n].get("rare", []): src[d[0]] = 1; check(DB.items.has(d[0]), "rare drop exists: " + d[0])
 	for pk in Packs.all: for g: String in pk.gifts(): src[g] = 1; check(DB.items.has(g), "gift exists: " + g)
 	var orphan: Array = []
-	for id: String in DB.items: if not src.has(id): orphan.append(id)
+	# Half-made draughts are left over from before version 6.3.
+	for id: String in DB.items: if not src.has(id) and not id.ends_with("_unf"): orphan.append(id)
 	check(orphan.is_empty(), "items with no way to get them (other than the Exchange): %s" % [orphan])
 
 ## Every connected piece of land the player can get to, with one tile in each: on foot, by stairs and caves, by boat, and by a pack's own ways.

@@ -137,7 +137,7 @@ static func _orme(t: Talk) -> void:
 			await t.me("I wiped my feet, and the door opened.")
 			await t.npc("Four years. We blew a hole in the west side. We lost a balloon. And all that time it only wanted us to have some manners.")
 			Quest.finish("verge_feet")
-			await t.npc("Mind how you go in there. And moonfern grows in the damp. Put it in a vial. Bramble will tell you the rest, if you wipe your feet.")
+			await t.npc("Mind how you go in there. And moonfern grows in the damp. Boil it up in a vial of water. Bramble will tell you the rest, if you wipe your feet.")
 		_:
 			if Quest.at("verge_king", 3): await _truth(t)
 			elif Quest.done("verge_king"): await t.npc("I have written to my publisher. \"King Watterspa Ringley: A Correction.\" It's one page long. I've never been so clear.")
@@ -228,7 +228,7 @@ static func _bramble(t: Talk) -> void:
 		0: t.leave(); Game.hud.open_shop("verge_herbs")
 		1:
 			if not Quest.done("verge_feet"): await t.npc("I'll tell you when you've learned to wipe your feet. No, don't look down. I mean in general."); return
-			await t.npc("Moonfern in a vial, then a knucklefruit for climbing, or a bark grub for felling trees. The grubs come out of ants. Don't ask how.")
+			await t.npc("Boil moonfern with a knucklefruit for climbing, or a bark grub for felling trees. The grubs come out of ants. Don't ask how.")
 			await t.npc("Put a painted newt and some spore dust in a quiet draught, and you'll smell of nothing at all. My husband won't let me wear it.")
 
 static func _thimble(t: Talk) -> void:

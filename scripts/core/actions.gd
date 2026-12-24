@@ -198,7 +198,7 @@ static func station(o: WorldObject) -> void:
 		elif can_make(r): list.append(r)
 	if st == "anvil" and not Game.has("hammer"): Game.say("You'll need a hammer for that."); return
 	if list.is_empty():
-		Game.say({"furnace": "You have nothing to smelt. Bring ores or bars here.", "anvil": "You need some metal bars to smith.", "range": "You have nothing to cook.", "fire": "You have nothing to cook.", "spinning_wheel": "You need wool or flax to spin.", "millstone": "You need wheat and an empty pot.", "sawmill": "You need logs and some coins. Better wood costs more to saw.", "loom": "You need 4 balls of wool to weave a bolt of cloth."}.get(st, "That does nothing."))
+		Game.say({"furnace": "You have nothing to smelt. Bring ores or bars here.", "anvil": "You need some metal bars to smith.", "range": "You have nothing to cook, and nothing to brew.", "fire": "You have nothing to cook, and nothing to brew.", "spinning_wheel": "You need wool or flax to spin.", "millstone": "You need wheat and an empty pot.", "sawmill": "You need logs and some coins. Better wood costs more to saw.", "loom": "You need 4 balls of wool to weave a bolt of cloth."}.get(st, "That does nothing."))
 		return
 	Game.hud.open_make(list, o)
 
@@ -661,7 +661,7 @@ static func use_items(a: int, b: int) -> void:
 	if x == "tinderbox" and DB.LOGS.has(y): light(b); return
 	if y == "tinderbox" and DB.LOGS.has(x): light(a); return
 	var list := DB.recipes_for_items(x, y)
-	if list.is_empty(): Game.say("That does nothing."); return
+	if list.is_empty(): Game.say("That wants boiling, with something odd in it. Take it to a fire or a range." if DB.recipes.any(func(r: Dictionary) -> bool: return r.skill == "herblore" and r.station == "cook" and r["in"].has(x) and r["in"].has(y)) else "That does nothing."); return
 	var ok: Array[Dictionary] = []
 	for r in list: if can_make(r): ok.append(r)
 	if ok.is_empty():

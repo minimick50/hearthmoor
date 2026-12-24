@@ -84,8 +84,8 @@ func run(id: String, opt: String) -> void:
 				await npc("Never mixed anything? Hold this. Smell it. No, don't drink it. Good, that's most of what they teach at the academy.")
 				Game.add_xp("herblore", 180.0)
 				Game.give("mossleaf"); Game.give("vial_water"); Game.give("spider_fang")
-				await npc("Put the mossleaf in the vial, then the spider fang. That's a swordplay draught, and that's you a herbalist.")
-			await npc("Draughts, is it? Clean a herb, put it in a vial of water, and then add something odd.")
+				await npc("Mossleaf, spider fang, vial of water. Put them all on the fire, and wait. That's a swordplay draught, and that's you a herbalist.")
+			await npc("Draughts, is it? Clean a herb. Find some water, and something odd. Then boil the lot over a fire. Any fire. I've used a dragon.")
 			await npc("Mossleaf and a spider fang make a swordplay draught. The spiders are in Greyoak Forest. They'd rather keep the fangs.")
 			if await ask(["What have you got?", "Thanks."]) == 0: Game.hud.open_shop("herbs"); return
 		"sawyer":

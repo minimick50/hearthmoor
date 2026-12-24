@@ -235,7 +235,7 @@ static func _make(_k: Pack, t: Node) -> void:
 		t.ticks(8)
 		t.check(Game.has(r.out), "make " + r.out)
 		made += 1
-	t.check(made == 16, "sixteen recipes, got %d" % made)
+	t.check(made == 15, "fifteen recipes, got %d" % made)
 	for q: Array in [["climbing_potion_3", "agility"], ["felling_potion_3", "woodcutting"], ["greater_hunting_potion_3", "hunter"]]:
 		Game.inv.fill(null)
 		Game.boosts[q[1]] = 0

@@ -175,8 +175,8 @@ func _stats() -> void:
 			skill_cells[list[i]] = [b]
 		y += 17 + ceili(list.size() / 5.0) * 47
 	total_label = Ui.label(c, "", Vector2(10, 362), Ui.YELLOW, 17)
-	knack_button = Ui.button(c, "Knacks", Rect2(80, 358, 72, 27), func() -> void: hud.windows.open_knacks(), 17)
-	Ui.button(c, "Who's Who", Rect2(155, 358, 73, 27), func() -> void: hud.windows.open_rankings(""), 16)
+	knack_button = Ui.button(c, "Knacks", Rect2(77, 358, 70, 27), func() -> void: hud.windows.open_knacks(), 17)
+	Ui.button(c, "Who's Who", Rect2(150, 358, 78, 27), func() -> void: hud.windows.open_rankings(""), 15)
 	refresh_stats()
 
 func refresh_stats() -> void:

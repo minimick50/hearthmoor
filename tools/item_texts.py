@@ -36,7 +36,7 @@ BY_ID = {
  "staff_fire": "The end glows. Spells get their ember motes for nothing.",
  "mossleaf": "It grows on the north side of everything. It goes with a spider fang.", "bitterwort": "You only taste it once.", "silverthyme": "It looks best by moonlight, and smells best at noon.", "emberroot": "It's warm to chew. Don't chew it.",
  "dreamcap": "You're sure that you've seen it somewhere before.", "frostbloom": "It flowers in the snow, to be awkward.",
- "vial": "A small bottle with big plans.", "vial_water": "Only water, so far. Put a herb in it.",
+ "vial": "A small bottle with big plans.", "vial_water": "Only water, so far. It wants a herb, something odd, and a fire.",
  "spider_fang": "It's still a bit cross. Good in a draught.", "goblin_tooth": "He had plenty. They don't brush.", "wolf_claw": "Somewhere there's a wolf with a limp. Good in a draught.", "cave_mushroom": "It glows a bit when it thinks that you're not looking. Good in a draught.",
  "grave_dust": "Don't breathe in. It's somebody.", "drake_scale": "As hard as a plate, and still warm underneath. Good in a draught.",
  "leather_boots": "They've been broken in. By somebody.", "red_cape": "It's red, and it flaps. What more do you want?", "champion_cape": "For whoever finally got the Hollow King to lie down.", "silk": "Cool, slippery and probably stolen.",

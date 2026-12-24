@@ -367,7 +367,7 @@ static func unlocks(skill: String) -> Array:
 	for id: String in DB.items:
 		var it: Dictionary = DB.items[id]
 		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Carry " if it.equip.slot in ["weapon", "shield"] else ("Fire " if it.equip.slot == "ammo" else "Wear ")) + it.name.to_lower(), id])
-	for r in DB.recipes: if r.skill == skill and r.xp > 1.0: l.append([r.level, "%s: %s" % [String(r.verb).get_slice(" ", 0).capitalize(), DB.item_name(r.out)], r.out])
+	for r in DB.recipes: if r.skill == skill and r.xp > 1.0 and not r.has("old"): l.append([r.level, "%s: %s" % [String(r.verb).get_slice(" ", 0).capitalize(), DB.item_name(r.out)], r.out])
 	match skill:
 		"strength":
 			var last := 0
@@ -425,8 +425,8 @@ static func unlocks_at(skill: String, level: int) -> Array:
 
 const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. A vow is a promise: keep it, and it helps you. The candles in a chapel will light yours again.",
 	"mining": "Dig in the rocks at the Ironback Mine.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Fish at the docks, in the river and in Willow Pond.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Fell trees with an axe.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
-	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
-	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, haul things up from wrecks and race the buoys.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
+	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean some herbs, and brew them over a fire, with water and something odd.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
+	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Run errands, chart the sea, haul up wrecks, race.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
 
 func open_guide(skill: String, ways := false) -> void:
 	open("guide", DB.skill_name(skill), Vector2(440, 470), "parchment")
@@ -663,12 +663,12 @@ func open_log(section: String) -> void:
 
 ## Every piece of music. Those that have been heard can be played at any time.
 func open_music() -> void:
-	open("music", "Music", Vector2(400, 400))
+	open("music", "Music", Vector2(480, 400))
 	for i in 3:
 		var m: String = ["area", "shuffle", "single"][i]
-		var b := Ui.button(win, ["Follow the place", "Shuffle", "One piece"][i], Rect2(18 + i * 124, 48, 118, 30), func() -> void: Sfx.mode = m; open_music(), 17)
+		var b := Ui.button(win, ["Follow the place", "Shuffle", "One piece"][i], Rect2(18 + i * 150, 48, 144, 30), func() -> void: Sfx.mode = m; open_music(), 17)
 		if Sfx.mode == m: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
-	var v := Ui.scroll(win, Rect2(18, 92, 364, 260))
+	var v := Ui.scroll(win, Rect2(18, 92, 444, 260))
 	for id: String in Sfx.TRACKS:
 		var got: bool = Sfx.unlocked.has(id)
 		var b := Button.new()
@@ -676,11 +676,12 @@ func open_music() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = not got
+		b.clip_text = true
 		b.custom_minimum_size.y = 32
 		b.add_theme_color_override("font_color", Ui.ink(Color.GREEN if Sfx.track == id else Ui.YELLOW))
 		b.pressed.connect(func() -> void: Sfx.choose(id); open_music())
 		v.add_child(b)
-	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 480, HORIZONTAL_ALIGNMENT_CENTER)
 
 func open_settings() -> void:
 	open("settings", "Settings", Vector2(560, 546))
