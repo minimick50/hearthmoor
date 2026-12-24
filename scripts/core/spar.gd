@@ -105,7 +105,7 @@ static func struck(f: Friend, kind: String, roll: int, top: int) -> void:
 	if foe != f.number or p.dying or Game.ticks - _last < 2: return
 	_last = Game.ticks
 	var dmg := randi_range(1, clampi(top, 1, 70)) if randf() < Combat.hit_chance(clampf(roll, 0.0, 200000.0), Combat.defence_roll(kind)) else 0
-	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg /= 2
+	dmg = Vows.warded(kind, dmg, 0.5)
 	dmg = mini(dmg, Game.hp)
 	Game.hp -= dmg
 	p.last_hit_tick = Game.ticks

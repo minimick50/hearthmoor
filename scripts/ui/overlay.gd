@@ -90,13 +90,14 @@ func _draw() -> void:
 		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float(e.hp) / maxi(1, e.max_hp), 0, 1))
 		if e is Friend: _mid(self, p + Vector2(0, 4), (e as Friend).called, Color("#a8f0d8"), 17)
 		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else (16 if e is Friend else 0)), e.overhead)
-	if not Game.active_prayers.is_empty():
-		for id: String in Game.active_prayers:
-			if DB.prayer(id).has("ward"):
-				var p := cam.unproject_position(Game.player.position + Vector3(0, 2.5, 0)) - Vector2(0, 26)
-				draw_circle(p, 17.0, Color("#1c1328"), true, -1, true)
-				draw_circle(p, 15.0, Color("#c98f2c"), true, -1, true)
-				draw_texture_rect(DB.icon(DB.prayer(id).icon), Rect2(p - Vector2(12, 12), Vector2(24, 24)), false)
+	# A ward is a small flame that goes round and round you. It flares when it stops something.
+	Vows.flare = maxf(0.0, Vows.flare - 0.05)
+	for id: String in Game.active_prayers:
+		if not DB.prayer(id).has("ward"): continue
+		var a := Time.get_ticks_msec() / 520.0
+		var q := cam.unproject_position(Game.player.position + Vector3(cos(a) * 0.75, 1.15 + sin(a * 1.7) * 0.12, sin(a) * 0.75))
+		var r := 13.0 + 17.0 * Vows.flare
+		draw_texture_rect(DB.icon("vow_flame"), Rect2(q - Vector2(r, r), Vector2(r, r) * 2.0), false, {"magic": Color("#d9a8ff"), "ranged": Color("#b8ffa0"), "melee": Color("#ffc0a0")}[DB.prayer(id).ward])
 	# A good moment to swing.
 	if Stroke.left > 0.0 and Stroke.working():
 		var e: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else Game.player

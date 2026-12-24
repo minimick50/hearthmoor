@@ -228,7 +228,7 @@ static func collect(slot: int) -> void:
 		if Game.can_hold(o.id, int(o["items"])): Game.give(o.id, int(o["items"]))
 		else:
 			Game.bank_add(o.id, int(o["items"]))
-			Game.say("To your bank: %s." % Count.items(o.id, int(o["items"])))
+			Game.say("To Left Luggage: %s." % Count.items(o.id, int(o["items"])))
 		o["items"] = 0
 		if o.buy: Game.event("trade"); Game.note("buy", o.id)
 	if int(o.done) >= int(o.qty): Game.offers[slot] = null

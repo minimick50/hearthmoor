@@ -318,4 +318,4 @@ static func bring_home() -> void:
 		any = true
 		for i: String in TRAPS[t[0]].needs: Game.bank_add(i, 1)
 	Game.traps = []
-	if any: Game.say("Somebody has brought in what you left out for the animals. It's in your bank.")
+	if any: Game.say("Somebody has brought in what you left out for the animals. It's in Left Luggage.")

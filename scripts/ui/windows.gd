@@ -53,7 +53,7 @@ var bank_tab := 0
 var _tab_bar: Control
 
 func open_bank() -> void:
-	open("bank", "Bank of Hearthmoor", Vector2(500, 520))
+	open("bank", "Left Luggage", Vector2(500, 520))
 	hud.show_tab("inv")
 	hud.set_mode("bank")
 	bank_search = ""
@@ -63,7 +63,7 @@ func open_bank() -> void:
 	s.size = Vector2(150, 28)
 	s.text_changed.connect(func(t: String) -> void: bank_search = t.to_lower(); _fill_bank())
 	win.add_child(s)
-	bank_info = Ui.label(win, "", Vector2(176, 48), Color("#e0d4b8"), 18)
+	bank_info = Ui.label(win, "", Vector2(172, 49), Color("#e0d4b8"), 16)
 	_tab_bar = Control.new()
 	_tab_bar.position = Vector2(14, 78)
 	win.add_child(_tab_bar)
@@ -403,7 +403,7 @@ static func unlocks(skill: String) -> Array:
 			for i in range(2, Sea.HULLS.size()): l.append([Sea.HULLS[i].level, "Boat: " + String(Sea.HULLS[i].name).to_lower(), Sea.HULLS[i].model])
 			for i in range(2, Sea.SAILS.size()): l.append([Sea.SAILS[i].level, "Fit: " + String(Sea.SAILS[i].name).to_lower(), "cloth"])
 			for i in range(1, Sea.HOOKS.size()): l.append([Sea.HOOKS[i].level, "Fit: " + String(Sea.HOOKS[i].name).to_lower(), "boat_hook"])
-			for w: String in Sea.WRECKS: l.append([Sea.WRECKS[w].level, "Salvage: %s wrecks" % w, w + "_salvage"])
+			for w: String in Sea.WRECKS: l.append([Sea.WRECKS[w].level, "Haul up: %s wrecks" % w, w + "_salvage"])
 			for q: String in Sea.RACES: l.append([Sea.RACES[q].level, "Race: " + Sea.RACES[q].name, "navigator_cape"])
 		"noticing":
 			var n := preload("res://scripts/content/notice/notice.gd")
@@ -423,10 +423,10 @@ static func unlocks_at(skill: String, level: int) -> Array:
 	for u: Array in unlocks(skill): if int(u[0]) == level and o.size() < 3: o.append(u[1])
 	return o
 
-const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Rest by the candles in a chapel, and yours will burn again.",
+const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. A vow is a promise: keep it, and it helps you. The candles in a chapel will light yours again.",
 	"mining": "Dig in the rocks at the Ironback Mine.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Fish at the docks, in the river and in Willow Pond.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Fell trees with an axe.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
 	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
-	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
+	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, haul things up from wrecks and race the buoys.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
 
 func open_guide(skill: String, ways := false) -> void:
 	open("guide", DB.skill_name(skill), Vector2(440, 470), "parchment")
@@ -557,7 +557,7 @@ func open_knacks() -> void:
 ## Where the player stands among everybody, overall or in one skill.
 func open_rankings(skill: String) -> void:
 	hud.close_windows()
-	open("rankings", "Rankings: %s" % ("Overall" if skill == "" else DB.skill_name(skill)), Vector2(500, 470), "parchment")
+	open("rankings", "Who's Who" if skill == "" else "Who's Who: %s" % DB.skill_name(skill), Vector2(500, 470), "parchment")
 	var l := Crowd.rankings(skill)
 	var mine := 0
 	for i in l.size(): if l[i][4]: mine = i
@@ -589,7 +589,10 @@ func open_quest(q: String) -> void:
 	var d: Dictionary = DB.QUESTS[q]
 	open("quest", d.name, Vector2(460, 470), "parchment")
 	var info: Array = []
-	for k: String in ["level", "length", "region"]: if d.has(k): info.append(d[k])
+	info.append({"Easy": "Easy going", "Medium": "Takes some doing", "Hard": "Hard going"}.get(d.get("level", ""), d.get("level", "")))
+	info.append({"Short": "done before tea", "Medium": "done by dark", "Long": "bring a sandwich"}.get(d.get("length", ""), d.get("length", "")))
+	if d.has("region"): info.append(d.region)
+	info = info.filter(func(t: String) -> bool: return t != "")
 	info.append("%d favour%s" % [d.points, "" if int(d.points) == 1 else "s"])
 	Ui.label(win, ",  ".join(info), Vector2(20, 42), Color("#5a4a30"), 17, 420, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(26, 72, 416, 296))
@@ -607,7 +610,7 @@ func open_quest(q: String) -> void:
 	elif not Quest.started(q):
 		var n := Quest.needs(q)
 		if not n.is_empty(): line.call("You need:", Color("#7f0000"))
-		for e: Array in n: line.call("%s  %s" % ["Yes" if e[1] else "No ", e[0]], Color("#005f00") if e[1] else Color("#7f0000"))
+		for e: Array in n: line.call("%s  %s" % ["Done:" if e[1] else "Still to do:", e[0]], Color("#005f00") if e[1] else Color("#7f0000"))
 	Ui.label(win, "Reward: " + ", ".join(Quest.reward_lines(q)), Vector2(26, 376), Color("#000080"), 17, 410)
 
 ## The four stages of area tasks for one part of the world.
@@ -669,7 +672,7 @@ func open_music() -> void:
 	for id: String in Sfx.TRACKS:
 		var got: bool = Sfx.unlocked.has(id)
 		var b := Button.new()
-		b.text = "%s   (%s)" % [Sfx.TRACKS[id][0], Sfx.TRACKS[id][1].trim_suffix(".")] if got else "???   (%s)" % Sfx.TRACKS[id][1].trim_suffix(".")
+		b.text = "%s   (%s)" % [Sfx.TRACKS[id][0], Sfx.TRACKS[id][1].trim_suffix(".")] if got else "Not heard yet   (%s)" % Sfx.TRACKS[id][1].trim_suffix(".")
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = not got
@@ -833,7 +836,7 @@ func open_shipyard() -> void:
 		var u: Dictionary = list[n + 1]
 		Ui.icon(p, DB.icon(u.get("model", pic)), Vector2(8, 14), 64)
 		Ui.label(p, u.name, Vector2(84, 5), Ui.ORANGE, 20)
-		var what: String = {"hull": "%.1f knots, carries %d cargo" % [float(u.get("speed", 0)) * 4.0, u.get("cargo", 0)], "sail": "%.1f knots faster" % ((float(u.get("speed", 0)) - float(list[n].get("speed", 0))) * 4.0), "hook": "Hauls salvage from wrecks" if n == 0 else "Hauls salvage faster"}[kind]
+		var what: String = {"hull": "%.1f knots, carries %d cargo" % [float(u.get("speed", 0)) * 4.0, u.get("cargo", 0)], "sail": "%.1f knots faster" % ((float(u.get("speed", 0)) - float(list[n].get("speed", 0))) * 4.0), "hook": "Hauls things up from wrecks" if n == 0 else "Hauls faster"}[kind]
 		var ok: bool = Game.lvl("sailing") >= int(u.level) and Game.lvl("construction") >= int(u.get("build", 1))
 		Ui.label(p, "%s.  Needs Seafaring %d%s" % [what, u.level, ", Building %d" % u.build if u.has("build") else ""], Vector2(84, 29), Color("#e0d4b8") if ok else Color("#ff7050"), 16)
 		_needs(p, u.needs, Vector2(84, 56), u.coins)
@@ -841,7 +844,7 @@ func open_shipyard() -> void:
 		bt.disabled = not ok
 
 func open_port(port: String) -> void:
-	open("port", "%s: port tasks" % Sea.PORTS[port].name, Vector2(520, 424))
+	open("port", "%s: errands" % Sea.PORTS[port].name, Vector2(520, 424))
 	var here: Array = []
 	for j: Dictionary in Game.boat.jobs: here.append(j)
 	Ui.label(win, "On your boat (%d of %d)" % [here.size(), Sailing.hull().cargo if Sailing.owned() else 0], Vector2(18, 42), Ui.YELLOW, 18)

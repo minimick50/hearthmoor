@@ -121,7 +121,7 @@ static func _quests() -> Dictionary: return {
 			2: "The letters are all to somebody called Gerda. Model Nine runs on six punched cards, and Nib has put them back in the wrong order. I should talk to Model Nine and open the hatch.",
 			3: "Model Nine only copies what it hears. It's been listening to Nib practise. The letters are his. I should talk to Nib about Gerda.",
 			4: "That was my advice, for what it was worth. I should see what Gerda Brazen in the foundry has to say."},
-		"rewards": {"xp": {"crafting": 5000, "smithing": 2000}, "text": ["Model Nine works for you: it fetches from the bank, saws and cooks, for wages", "Spring gloves, from level 60 Handcraft"]}},
+		"rewards": {"xp": {"crafting": 5000, "smithing": 2000}, "text": ["Model Nine works for you: it fetches from Left Luggage, saws and cooks, for wages", "Spring gloves, from level 60 Handcraft"]}},
 	"kettle": {"giver": "gerda", "name": "A Watched Kettle", "points": 3, "region": "The Kettle Hills", "level": "Hard", "length": "Long", "start": "Talk to Gerda Brazen in the foundry in Kettlebeck.", "needs": {"quests": ["pressure", "bell"], "skills": {"smithing": 50}, "combat": 60}, "icon": "clinker_core",
 		"stages": {1: "The Great Kettle has burned for three hundred years and it's still growing. By next winter it'll want the hills. The founder's papers are upstairs in the Record Office. I should find out who lit it, and what used to keep it cool.",
 			2: "Brenna Clinker, a smith, asked a gentleman for a fire that never goes out. In the ninth year the town capped a cold spring because it kept putting people off. I should tell Gerda.",

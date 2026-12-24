@@ -168,33 +168,33 @@
 	],
 	"full": [
 		"Bags are full. Back in a bit.",
-		"That's me, off to the bank.",
+		"That's me, off to Left Luggage.",
 		"Can't carry another thing. Not even a grudge.",
 		"Save my spot.",
 		"Thirty of everything, as usual.",
-		"Bank run. Nobody touch my things.",
+		"Left Luggage run. Nobody touch my things.",
 		"My bag has a bag in it now.",
-		"Full up. Why do I always work so far from the bank?",
+		"Full up. Why do I always work so far from Left Luggage?",
 		"Time to go and stand in a queue.",
-		"Right, legs. Bank."
+		"Right, legs. Left Luggage."
 	],
 	"bank": [
 		"What did I come in here for?",
-		"Who organised my bank? Oh. Nobody.",
+		"Who organised Left Luggage? Oh. Nobody.",
 		"I have nine hundred logs and no plan.",
 		"Does anyone remember a system? I had a system.",
-		"The banker knows me by my sighs.",
+		"The porter knows me by my sighs.",
 		"Put it in, take it out, put it in again.",
 		"I'm not hoarding. I'm collecting.",
 		"Where do all these buckets come from?",
-		"Found a ring in my bank. No memory of it.",
+		"Found a ring in Left Luggage. No memory of it.",
 		"I should sell some of this. I won't.",
 		"One day all of this will be sunsteel. Today it's mostly spoons.",
 		"Just counting. Don't mind me.",
 		"Somebody's sword is in my ribs.",
 		"Down to forty coins. Rich in spirit.",
 		"There's a potato in here from last year.",
-		"Bank first, then lunch, then greatness."
+		"Left Luggage first, then lunch, then greatness."
 	],
 	"square": [
 		"Anybody going to the docks?",
@@ -223,7 +223,7 @@
 		"Does anyone want nineteen onions?",
 		"I could eat. I could always eat.",
 		"Every road here goes past a snib eventually.",
-		"My sword's in the bank. My shield's in the bank. I'm in the square.",
+		"My sword's in Left Luggage. My shield's in Left Luggage. I'm in the square.",
 		"Tobin gave me a look. I was only leaning.",
 		"If you're new, talk to Tobin. If you're old, also talk to Tobin.",
 		"This is the exact spot where I dropped a pie. Moment of silence."
@@ -431,7 +431,7 @@
 		"Very smart, {you}.",
 		"Someone's come up in the world.",
 		"{item}! Give us a twirl.",
-		"You'll need a bigger bank, {you}."
+		"You'll need a bigger suitcase, {you}."
 	],
 	"you_died": [
 		"Ouch. You all right, {you}?",
@@ -642,7 +642,7 @@
 "tips": {
 	"woodcutting": [
 		[1, "Plain trees. There are plenty past the farm, and more by the Timber Yard."],
-		[15, "Oaks, out west in Greyoak Forest. There's a bank chest in there."],
+		[15, "Oaks, out west in Greyoak Forest. There's a Left Luggage trunk in there."],
 		[30, "Willows round Willow Pond, south-west. Nice and steady."],
 		[45, "Maples, on the west coast past Greyoak."],
 		[60, "Yews. Two on the west coast, and one by the Timber Yard."],

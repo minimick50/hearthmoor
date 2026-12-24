@@ -131,7 +131,7 @@
   }
  },
  "dhow_salvage": {
-  "name": "Dhow salvage",
+  "name": "Dhow bundle",
   "examine": "It still smells of cinnamon. Sort through it, and see what it was.",
   "value": 160,
   "model": "salvage",
@@ -140,7 +140,7 @@
   "untradeable": true
  },
  "galleon_salvage": {
-  "name": "Galleon salvage",
+  "name": "Galleon bundle",
   "examine": "It was far too much for one ship. Sort through it, and see what it was.",
   "value": 900,
   "model": "salvage",

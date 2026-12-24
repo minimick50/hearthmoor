@@ -810,7 +810,7 @@
  },
  "tr_log_carrier": {
   "name": "Log carrier",
-  "examine": "Logs go into it as you chop. It holds 28, and it tips itself out at a bank.",
+  "examine": "Logs go into it as you chop. It holds 28, and it tips itself out at Left Luggage.",
   "value": 0,
   "model": "tr_basket",
   "col": "#8a6238",

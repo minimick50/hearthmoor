@@ -359,7 +359,7 @@ static func _mate(t: Talk) -> void:
 	match await t.ask(["What do you sell?", "I've got some things to sell.", "Any cargo that isn't on a list?", "Goodbye."]):
 		0: t.leave(); Game.hud.open_shop("cove")
 		1:
-			await t.npc("Silk, gems, salvage, tusks. Nothing with a name on it. I'll pay %d for every hundred." % int(fence_rate() * 100.0))
+			await t.npc("Silk, gems, bundles, tusks. Nothing with a name on it. I'll pay %d for every hundred." % int(fence_rate() * 100.0))
 			if await t.ask(["Take the lot.", "No, thanks."]) != 0: return
 			var got := fence()
 			if got > 0: await t.npc("Done. You never saw me. %s coins you never saw." % Ui.commas(got))

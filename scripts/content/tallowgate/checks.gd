@@ -195,7 +195,7 @@ static func run(k: Pack, t: Node) -> void:
 		t.check(DB.items.has(q[2]), "odd job item %s exists" % q[2])
 	Game.give("bank_scroll")
 	k.item_act("bank_scroll", 0, "Read")
-	t.check(not Game.has("bank_scroll") and Game.hud.windows.win_name == "bank", "a bank scroll opens the bank")
+	t.check(not Game.has("bank_scroll") and Game.hud.windows.win_name == "bank", "a luggage ticket opens Left Luggage")
 	Game.hud.close_windows()
 	# The endless Pit
 	t.fresh(99)

@@ -91,7 +91,7 @@ static func _site(w: Panel) -> void:
 		if Hearth.give() == 0: Game.say("You have nothing on you it wants.")
 		open(), "ember", 18)
 	Ui.patch(w, "Send for the rest: %s coins" % Ui.commas(Hearth.price()), Rect2(216, 444, 300, 38), func() -> void:
-		if not Hearth.pay(): Game.say("You can't afford that. Coins in the bank count too.")
+		if not Hearth.pay(): Game.say("You can't afford that. Coins in Left Luggage count too.")
 		open(), "heather", 18)
 
 ## The swap shelf: pick something to leave, and see what is there.

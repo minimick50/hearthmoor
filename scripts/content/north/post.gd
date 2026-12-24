@@ -70,8 +70,8 @@ static func talk(t: Talk, who: String) -> void:
 static func _banker(t: Talk) -> void:
 	match Quest.stage("post"):
 		0:
-			await t.npc("Welcome to the bank. Your things are safe with us. Your letters, less so.")
-			match await t.ask(["What's wrong with the letters?", "I'd like to use the bank.", "Goodbye."]):
+			await t.npc("Welcome to Left Luggage. Your things are safe with us. Your letters, less so.")
+			match await t.ask(["What's wrong with the letters?", "I'd like to use Left Luggage.", "Goodbye."]):
 				0:
 					await t.npc("Nobody's had one for a month. The mail cart goes past the snib camp. The mail doesn't.")
 					await t.npc("I'd write and complain, but you see the difficulty.")
@@ -82,7 +82,7 @@ static func _banker(t: Talk) -> void:
 		4, 5: await t.npc("The post is moving! I got a bill this morning. I nearly cried.")
 		_:
 			await t.npc("The post's never been better. It's a bit damp, and it smells of snib, but it's all there.")
-			if await t.ask(["I'd like to use the bank.", "Goodbye."]) == 0: t.leave(); Game.hud.open_bank()
+			if await t.ask(["I'd like to use Left Luggage.", "Goodbye."]) == 0: t.leave(); Game.hud.open_bank()
 
 static func _snib(t: Talk) -> void:
 	match Quest.stage("post"):
@@ -112,7 +112,7 @@ static func _snib(t: Talk) -> void:
 			await t.item("reply_rhea", "He reads Rhea's letter. It takes no time at all. There is a long silence.")
 			await t.npc("She wrote to us HERSELF.")
 			await t.npc("Frame it. FRAME IT. Put it where everybody can see it.")
-			await t.npc("We does post now. Twelve boxes, all over. You put a thing in, it goes to your bank. Mostly the same thing.")
+			await t.npc("We does post now. Twelve boxes, all over. You put a thing in, it goes to Left Luggage. Mostly the same thing.")
 			await t.npc("And there is a market. And nobody bites you. Snib has told them. Twice, with the axe.")
 		_:
 			await t.npc(["Snib got a letter. It was from Grubble. He sits over there. It was still nice.", "The post must get through. Through what, nobody told us.", "Did you see the letter from Captain Rhea? Everybody has seen it. See it again."].pick_random())
@@ -197,7 +197,7 @@ const TOOLS := ["_axe", "_pickaxe", "tinderbox", "knife", "hammer", "chisel", "n
 static func act(o: WorldObject, opt: String) -> void:
 	match o.id:
 		"goblin_postbox":
-			if opt == "Look-at": Game.say("SNIB POST. PUT THING IN. THING GOES TO BANK. %d COINS. NO BEES." % price() if Quest.done("post") else "It says SNIB POST. Something inside is breathing. A banker in Hearthmoor might know more."); return
+			if opt == "Look-at": Game.say("SNIB POST. PUT THING IN. THING GOES TO LEFT LUGGAGE. %d COINS. NO BEES." % price() if Quest.done("post") else "It says SNIB POST. Something inside is breathing. A porter in Hearthmoor might know more."); return
 			if not Quest.done("post"): Game.say("You hold a letter near the slot. A small lilac hand comes out and feels about for it. Better not, for now."); return
 			if Game.free_slots() == Game.INV_SIZE: Game.say("You have nothing to post."); return
 			Game.hud.choose("Snib post, %d coins a trip." % price(), ["Post everything but tools, food and coins.", "Post everything but coins.", "Nothing."], func(i: int) -> void: if i < 2: send(i == 0))
@@ -231,7 +231,7 @@ static func _ship(list: Array) -> bool:
 	Sfx.play("door", 0.5)
 	Game.note("open", "postbox")
 	Game.say("You post %s thing%s. There is a sound of small feet, going away very fast." % [Ui.commas(n), "" if n == 1 else "s"])
-	if randf() < 0.05: Game.say(["A note comes out of the slot. It says: \"HEAVY.\"", "A note comes out of the slot. It says: \"NICE HAT IN BANK. NOT YOURS. JUST SAYING.\"", "A note comes out of the slot. It says: \"WE ONLY LICKED ONE.\""].pick_random(), Color("#5a3a1a"))
+	if randf() < 0.05: Game.say(["A note comes out of the slot. It says: \"HEAVY.\"", "A note comes out of the slot. It says: \"NICE HAT IN LEFT LUGGAGE. NOT YOURS. JUST SAYING.\"", "A note comes out of the slot. It says: \"WE ONLY LICKED ONE.\""].pick_random(), Color("#5a3a1a"))
 	return true
 
 ## The odd thing on the market stall changes every day.

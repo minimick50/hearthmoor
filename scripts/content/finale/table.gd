@@ -19,7 +19,7 @@ static func door(o: WorldObject) -> void:
 
 static func ring() -> void:
 	if dining(): Game.say("They know."); return
-	Game.hud.choose("Seven courses, one after the other. No bank, no going back for more. If you fall, you only lose the dinner.", ["Ring for dinner.", "Not yet."], func(i: int) -> void: if i == 0: begin())
+	Game.hud.choose("Seven courses, one after the other. No Left Luggage, no going back for more. If you fall, you only lose the dinner.", ["Ring for dinner.", "Not yet."], func(i: int) -> void: if i == 0: begin())
 
 static func begin() -> void:
 	_d = {"i": 0, "stars": 0, "ate": false, "n": null, "twist": "", "wait": Game.ticks + 4, "ask": false, "since": Game.ticks}

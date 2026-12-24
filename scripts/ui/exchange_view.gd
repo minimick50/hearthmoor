@@ -215,7 +215,7 @@ func fill(keep := false) -> void:
 	var n := found.size()
 	if n == 0: _foot.text = ("You have nothing to sell." if not buying and query == "" and kind == "All" else "Nothing here matches that.%s" % (" Try All." if kind != "All" else ""))
 	elif r.meant != "": _foot.text = "Nothing is called that. Showing \"%s\" instead: %d found." % [r.meant, n]
-	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", "Click one to buy it." if buying else "From your satchel and your bank. Sales are taxed at 2%."]
+	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", "Click one to buy it." if buying else "From your satchel and Left Luggage. Sales are taxed at 2%."]
 
 func show_list() -> void:
 	offer = {}
@@ -308,8 +308,8 @@ func _count() -> void:
 	var left := Exchange.limit(offer.id) - Exchange.bought(offer.id)
 	_parts.speed.text = "The going rate is %s. %s" % [Ui.commas(guide), Exchange.speed(offer.id, buying, each)]
 	_parts.total.text = "Total: %s coins" % Ui.commas(total)
-	if buying: _parts.note.text = "You have %s coins, counting your bank. There are %s more to be had before sunrise." % [Ui.commas(Game.owned("coins")), Ui.commas(maxi(0, left))]
-	else: _parts.note.text = "You get %s coins. The clerk keeps one in fifty, for pegs. You have %s of these, counting your bank." % [Ui.commas(total - Exchange.pegs(total)), Ui.commas(Game.owned(offer.id))]
+	if buying: _parts.note.text = "You have %s coins, counting Left Luggage. There are %s more to be had before sunrise." % [Ui.commas(Game.owned("coins")), Ui.commas(maxi(0, left))]
+	else: _parts.note.text = "You get %s coins. The clerk keeps one in fifty, for pegs. You have %s of these, counting Left Luggage." % [Ui.commas(total - Exchange.pegs(total)), Ui.commas(Game.owned(offer.id))]
 	var stop := ""
 	if Game.offers.find(null) < 0: stop = "All four pegs are in use"
 	elif n < 1: stop = "Type how many"

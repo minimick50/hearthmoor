@@ -141,7 +141,7 @@ static func _job(t: Talk) -> void:
 	if i == 0: await t.npc("%s ... I sang to them." % farm())
 	else:
 		Game.bank_add(list[i - 1][1], 40)
-		await t.npc("Back! ... Forty of them. I put them in your bank. The banker said I'd lost weight.")
+		await t.npc("Back! ... Forty of them. I put them in Left Luggage. The porter said I'd lost weight.")
 
 ## Weeds out, sick crops cured, and everything that was planted is ready to pick.
 static func farm() -> String:

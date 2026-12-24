@@ -11,9 +11,9 @@ var _held := false
 var _moved := 0.0
 
 ## Which item's picture stands for each kind of place.
-const SYMBOLS := {"bank": "coins", "exchange": "gold_bar", "furnace": "steel_bar", "anvil": "hammer", "range": "bread", "altar": "holy_symbol", "runes": "nature_rune", "wheel": "ball_of_wool", "loom": "cloth", "tanner": "leather", "sawmill": "saw", "mill": "flour",
+const SYMBOLS := {"bank": "carpet_bag", "exchange": "gold_bar", "furnace": "steel_bar", "anvil": "hammer", "range": "bread", "altar": "holy_symbol", "runes": "nature_rune", "wheel": "ball_of_wool", "loom": "cloth", "tanner": "leather", "sawmill": "saw", "mill": "flour",
 	"farming": "potato", "boat": "boat_raft", "agility": "leather_boots", "dungeon": "crypt_key", "house": "normal_plank", "fishing": "raw_trout", "stalls": "silk", "water": "bucket_water", "hunter": "bird_snare", "tasks": "rat_letter", "mining": "bronze_pickaxe", "shop": "bucket", "door": "law_rune", "lamps": "candle", "fight": "steel_sword"}
-const NAMES := {"bank": "Bank", "exchange": "The Pegboard", "furnace": "Furnace", "anvil": "Anvil", "range": "Range", "altar": "Altar", "runes": "Mote well", "wheel": "Spinning wheel", "loom": "Loom", "tanner": "Tanning", "sawmill": "Sawmill", "mill": "Millstone", "farming": "Farming patches", "boat": "Mooring", "agility": "Footwork course", "dungeon": "Way down", "house": "Your house", "fishing": "Fishing", "stalls": "Market stall", "water": "Water", "hunter": "Hunting", "tasks": "Port tasks", "mining": "Mining", "shop": "Shop", "door": "Old Door", "lamps": "Lamps", "fight": "Arena"}
+const NAMES := {"bank": "Left Luggage", "exchange": "The Pegboard", "furnace": "Furnace", "anvil": "Anvil", "range": "Range", "altar": "Altar", "runes": "Mote well", "wheel": "Spinning wheel", "loom": "Loom", "tanner": "Tanning", "sawmill": "Sawmill", "mill": "Millstone", "farming": "Farming patches", "boat": "Mooring", "agility": "Footwork course", "dungeon": "Way down", "house": "Your house", "fishing": "Fishing", "stalls": "Market stall", "water": "Water", "hunter": "Hunting", "tasks": "Errands by sea", "mining": "Mining", "shop": "Shop", "door": "Old Door", "lamps": "Lamps", "fight": "Arena"}
 
 static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 	if kind == "quest":

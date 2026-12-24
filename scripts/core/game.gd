@@ -258,7 +258,7 @@ func give(id: String, n := 1) -> void:
 	var left := add_item(id, n)
 	if left <= 0: return
 	bank_add(id, left)
-	say("Your satchel is full (%d of %d), so %s went to your bank." % [INV_SIZE, INV_SIZE, Count.items(id, left) if left > 1 else "the " + Count.thing(id).trim_prefix("the ")], Color("#7f0000"))
+	say("Your satchel is full (%d of %d), so %s went to Left Luggage." % [INV_SIZE, INV_SIZE, Count.items(id, left) if left > 1 else "the " + Count.thing(id).trim_prefix("the ")], Color("#7f0000"))
 
 ## Writes an item in the collection log the first time the player gets one.
 func find(id: String) -> void:
@@ -443,6 +443,7 @@ func note(kind: String, what := "", n := 1) -> void:
 	record[kind][what] = int(record[kind].get(what, 0)) + n
 	Goals.note(kind, what, n)
 	Knacks.noted(kind, what)
+	Vows.noted(kind)
 	Packs.noted(kind, what, n)
 
 func set_quest(id: String, stage: int) -> void:

@@ -198,7 +198,7 @@ func _race() -> void:
 		Game.add_xp("sailing", r.xp[medal])
 		Game.bank_add("coins", pay)
 		Sfx.play("quest", 0.6)
-		Game.say("%s medal! You finish in %.1f seconds. %s coins have been put in your bank." % [["Gold", "Silver", "Bronze"][medal], secs, Ui.commas(pay)], Color("#7f0000"))
+		Game.say("%s medal! You finish in %.1f seconds. %s coins have been put in Left Luggage." % [["Gold", "Silver", "Bronze"][medal], secs, Ui.commas(pay)], Color("#7f0000"))
 	elif race_time() > float(r.times[2]) * 3.0: end_race("The race is over. You ran out of time.")
 
 func end_race(msg: String) -> void:

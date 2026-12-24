@@ -134,7 +134,7 @@ static func _suitor(k: Pack, t: Node) -> void:
 	k.nine_cook()
 	t.check(Game.count("trout") == 2 and Game.count("coins") == 1000 - 115, "it cooks fish")
 	k.nine_bank()
-	t.check(Game.count("coins") == 785 and Game.hud.windows.win_name == "bank", "it fetches the bank")
+	t.check(Game.count("coins") == 785 and Game.hud.windows.win_name == "bank", "it fetches Left Luggage")
 	Game.hud.close_windows()
 	_make(t, "spring_gloves")
 

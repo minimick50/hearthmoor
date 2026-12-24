@@ -49,7 +49,7 @@ static func run(t: Node, k: Pack) -> void:
 	for i in 30: Game.gather("oak_logs")
 	t.check(Charms.full("tr_log_carrier") == 28 and Game.count("oak_logs") == 2, "a carrier holds 28, and the rest go in the bag")
 	Charms.bank_all()
-	t.check(Charms.full("tr_log_carrier") == 0 and Game.bank[Game.bank_index("oak_logs")].qty == 28, "it tips out at a bank")
+	t.check(Charms.full("tr_log_carrier") == 0 and Game.bank[Game.bank_index("oak_logs")].qty == 28, "it tips out at Left Luggage")
 	Game.inv.fill(null)
 	Game.give("tr_barrow"); Game.give("sunsteel_pickaxe")
 	for i in Game.INV_SIZE - 2: Game.give("bread")
@@ -341,7 +341,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.ticks(11)
 	var tree: WorldObject = objs("tr_plot_fruit").filter(func(o: WorldObject) -> bool: return int(o.data.k) == 5)[0]
 	t.check(Grow.fruit(tree) == 4 and tree.options()[0] == "Pick-fruit" and Grow.nested(objs("tr_perch")[0]), "trees and birdhouses come back")
-	t.check(Game.bank_index("oak_logs") >= 0 and k._clamp.is_empty(), "logs that were burning go to the bank")
+	t.check(Game.bank_index("oak_logs") >= 0 and k._clamp.is_empty(), "logs that were burning go to Left Luggage")
 	t.check(objs("tr_mend").filter(func(o: WorldObject) -> bool: return o.options()[0] == "Mend").size() == 3, "the job is still on")
 	var o2 := Orders.now()
 	Game.note("mine", o2.what, int(o2.left))

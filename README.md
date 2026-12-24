@@ -43,7 +43,7 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Your belt | Drag things from the satchel on to it. Keys 1 to 8 |
 | What an item does | Rest the mouse on it |
 | Buy and sell | Click a price tag in a shop, or something in your satchel while the shop is open. *Take it back* undoes the last sale |
-| Bank tabs | Drag an item on to a tab, or right-click it |
+| Left Luggage tabs | Drag an item on to a tab, or right-click it |
 | Bigger writing, no ink lines, no night | The last ribbon, then *More settings* |
 | The pages at the side | The ribbons on the right, or F1 to F8. The same ribbon again shuts it |
 | What just happened | It fades away at the bottom left. The patch beside it has the whole day |
@@ -155,6 +155,8 @@ You hit back by yourself, and that will do for small things. Anything bigger dra
 
 The later you answer, the better it works, and just in time it takes nothing at all and leaves them open. A run of good answers puts you in the swing of it: the five beads over your belt fill up, your blows get heavier, and at five the next one cannot miss. If you would rather not, there is a button on the *How You Fight* page that shrugs them off for you, and fights are no harder than they need to be.
 
+A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as you don't eat, and the Vow of Stone hardens your skin for as long as you don't run. Break one and it goes out, and takes a bit of your candle with it. A few only hold while something is so: the Kestrel wants you to travel light, and the Lantern wants you to wear nothing that clanks. **Wards** ask for nothing, and cost nothing until they have to stop a blow.
+
 ## Getting better
 
 - **What next?** At the top of the quest list, and Warden Tobin will tell you as well. It looks at how you are getting on, and suggests things that suit you: rewards that are waiting, crops that are ready, the next quest and dungeon, and a good way to train whatever is lagging behind.
@@ -170,16 +172,16 @@ The later you answer, the better it works, and just in time it takes nothing at 
 - **Mastery.** Past 100, a skill goes on for another twenty steps, with more points on the way.
 - **Mantles.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 100. It makes that skill's knack better while you wear it.
 - **The Pegboard.** In Hearthmoor's square, and in Tallowgate and Tamarisk. Write on a note what you want or what you have, and hang it on one of four pegs. Somebody comes along, sooner if the price is kind. There is only so much of anything about each day, and more when the sun comes up.
-- **If you fall over** you wake up by the Hearth in everything you had on. Your satchel stays where you dropped it, with a mark on the map and the compass. If you have not fetched it in 15 minutes, somebody kind hands it in at the bank. Nothing is ever lost.
+- **If you fall over** you wake up by the Hearth in everything you had on. Your satchel stays where you dropped it, with a mark on the map and the compass. If you have not fetched it in 15 minutes, somebody kind hands it in at Left Luggage. Nothing is ever lost.
 - **Odd corners.** Twenty-seven small scenes out where there used to be nothing but grass, each with something to look at. The Log counts the ones you have found.
 - **Three metals after steel.** Dusksteel, nightsteel and sunsteel: steel that was left out for the evening, all night, or until the sun came up.
-- **Contracts.** The board by the bank asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
+- **Contracts.** The board by Left Luggage asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
 - **Treasure hunts.** Scraps of paper lead from one end of the world to the other. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been.
 - **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
 
 ## Other adventurers
 
-You can play Hearthmoor alone, or with friends (see below). The other adventurers you meet are simulated: they train, bank, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
+You can play Hearthmoor alone, or with friends (see below). The other adventurers you meet are simulated: they train, put things by, chat, trade and can join you in a fight, but nobody is controlling them. Settings, then More settings, changes how many there are, or turns them off.
 
 ## Playing with friends
 
@@ -193,7 +195,7 @@ Press **G**, or the button in the settings, and make a room. It has a code of si
 
 **Spar** is a friendly fight. Both have to say yes, nobody loses anything, and afterwards you are both as healthy as you were before.
 
-**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Races are still run by each of you alone.
+**What is yours stays yours.** Quests, levels, Left Luggage, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Races are still run by each of you alone.
 
 The others see the name you typed in, what your character wears, where it is, how healthy it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
 
@@ -219,7 +221,7 @@ The others see the name you typed in, what your character wears, where it is, ho
 1. Talk to Merrin at Saltwhistle Docks and take the free raft.
 2. Click the mooring at the end of the dock, then click the water to sail. Gull Rock is due east.
 3. Use the task board at each port to carry cargo, and sail up to the green rings to chart them.
-4. Merrin builds bigger boats, faster sails and a salvage hook for wrecks.
+4. Merrin builds bigger boats, faster sails and a grapnel for wrecks.
 
 ## Crabs
 

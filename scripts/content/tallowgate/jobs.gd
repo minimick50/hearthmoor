@@ -12,7 +12,7 @@ const JOBS := [
 	["crafting", "craft", "candle", 5, 14.0, 28, "Dip %d batches of candles"], ["prayer", "bury", "bones", 1, 5.0, 10, "Bury %d sets of bones"], ["smithing", "smelt", "bronze_bar", 1, 6.0, 15, "Smelt %d bronze bars"], ["smithing", "smelt", "iron_bar", 12, 13.0, 40, "Smelt %d iron bars"], ["smithing", "smelt", "steel_bar", 27, 18.0, 100, "Smelt %d steel bars"],
 	["thieving", "steal", "villager", 1, 8.0, 6, "Pick %d villagers' pockets, for a survey"], ["thieving", "steal", "stall_fruit", 12, 19.0, 12, "Steal from the fruit stall %d times. The greengrocer wants to know if it works"], ["agility", "lap", "fenn", 1, 120.0, 40, "Run %d laps of Fenn's Course"],
 	["slayer", "kill", "sewer_rat", 1, 9.0, 12, "Deal with %d sewer rats who haven't read the treaty"], ["slayer", "kill", "gutter_slime", 20, 36.0, 45, "Clear %d gutter slimes"], ["slayer", "kill", "tallow_golem", 40, 56.0, 110, "Melt down %d tallow golems"]]
-const GOODS := [["Bank scroll", "bank_scroll", 1, 3], ["Bundle of 40 candles", "candle", 40, 4], ["Page of advice", "advice_1", 1, 6], ["Chapter of advice", "advice_2", 1, 25], ["Wickwright's hat", "wick_hat", 1, 150]]
+const GOODS := [["Luggage ticket", "bank_scroll", 1, 3], ["Bundle of 40 candles", "candle", 40, 4], ["Page of advice", "advice_1", 1, 6], ["Chapter of advice", "advice_2", 1, 25], ["Wickwright's hat", "wick_hat", 1, 150]]
 
 static func now() -> Dictionary: return Game.flags.get("job", {})
 

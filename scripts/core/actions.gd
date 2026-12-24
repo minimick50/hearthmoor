@@ -861,5 +861,10 @@ static func toggle_prayer(id: String) -> void:
 		for o: String in Game.active_prayers.keys():
 			for g: String in DB.prayer(o).group: if g in d.group: Game.active_prayers.erase(o); break
 		Game.active_prayers[id] = true
+		if d.has("promise"):
+			Game.say("You promise: \"%s\"" % Vows.promise(id), Color("#5a3a7a"))
+			if d.promise == "hurry" and Game.running: Game.running = false; Game.stats_changed.emit()
+			elif d.promise == "clank" and Vows.clanking() != "": Game.say("It won't do anything for you yet. Your %s clanks." % Count.low(DB.item_name(Vows.clanking())))
+			elif d.promise == "light" and not Vows.holds(id): Game.say("It won't do anything until you've put something down.")
 		Sfx.play("prayer", 0.6)
 	Game.prayers_changed.emit()

@@ -121,7 +121,7 @@ static func run(k: Pack, t: Node) -> void:
 	t.ticks(2)
 	var now := 0
 	for i: Variant in Game.bank: if i != null and i.id == "raw_bluefin": now = int(i.qty)
-	t.check(now > held and not Game.flags.has("hold"), "the catch goes to the bank when the boat ties up")
+	t.check(now > held and not Game.flags.has("hold"), "the catch goes to Left Luggage when the boat ties up")
 	# Crew
 	t.fresh(80)
 	Game.boat.hull = 4

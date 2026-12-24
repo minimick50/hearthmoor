@@ -387,8 +387,8 @@ func _dress_town() -> void:
 	for x in range(47, 53): put("hedge", x + 0.5, 60.4, 0)
 	for x in range(74, 80): put("hedge", x + 0.5, 61.0 + 3.6, 0)
 	for p: Array in [[56.5, 60.5], [56.5, 64.5], [70.5, 60.5], [66.5, 70.5], [61.5, 70.5]]: put("bollard", p[0], p[1])
-	# inside: bank, smithy, chapel, bakery, shop, tower
-	put("rug", 51.2, 55.6, 90); put("tapestry", 50.5, 52.12, 180); put("tapestry", 52.5, 52.12, 180); solid.call("candle_stand", 53.5, 53.5, 0); solid.call("candle_stand", 53.5, 58.5, 0)
+	# inside: Left Luggage, smithy, chapel, bakery, shop, tower
+	put("rug", 51.2, 55.6, 90); put("ll_rack", 50.0, 52.42, 0); put("ll_rack", 52.1, 52.42, 0); block(49, 52, 4, 1); put("ll_trolley", 49.3, 58.45, 0); put("ll_pile", 51.9, 58.5, 0); block(48, 58, 5, 1); solid.call("candle_stand", 53.5, 53.5, 0)
 	put("weapon_rack", 52.5, 66.2, 0); put("wall_shelf", 49.5, 72.88, 180)
 	put("rug", 62.5, 50.2, 90); put("rug", 62.5, 48.0, 90); solid.call("candle_stand", 59.5, 46.5, 0); solid.call("candle_stand", 65.5, 46.5, 0); put("tapestry", 59.6, 45.12, 180); put("tapestry", 65.4, 45.12, 180)
 	put("rug", 77.4, 57.4, 0); put("wall_shelf", 80.88, 55.5, -90); put("painting", 80.88, 57.0, -90); put("wall_shelf", 76.4, 53.12, 0)

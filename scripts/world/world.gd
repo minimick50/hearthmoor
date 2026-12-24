@@ -919,20 +919,11 @@ func _exit_tree() -> void:
 	for e: Node in objects + npcs: if is_instance_valid(e) and e.get_parent() == null: e.free()
 
 func _player_upkeep() -> void:
-	if Game.ticks % (50 if Game.active_prayers.has("rapid_heal") else 100) == 0 and Game.hp < Game.max_hp() and not player.dying: Game.heal(1)
+	if Game.ticks % (25 if Game.active_prayers.has("rapid_heal") and Vows.holds("rapid_heal") else 100) == 0 and Game.hp < Game.max_hp() and not player.dying: Game.heal(1)
 	if Game.ticks % 100 == 0:
 		for s: String in DB.SKILLS: if int(Game.boosts[s]) != 0: Game.boosts[s] = int(Game.boosts[s]) - signi(int(Game.boosts[s]))
 		Game.stats_changed.emit()
-	if not Game.active_prayers.is_empty():
-		var d := 0.0
-		for p: String in Game.active_prayers: d += float(DB.prayer(p).drain)
-		Game.prayer_points = maxf(0.0, Game.prayer_points - d / 100.0 / (1.0 + Game.bonus("prayer") / 30.0) * Knacks.less("prayer") * Charms.calm())
-		if Game.prayer_points <= 0.0:
-			Game.active_prayers.clear()
-			Game.say("Your candle is out. An altar will set you right.")
-			Sfx.play("prayer_off")
-			Game.prayers_changed.emit()
-		Game.stats_changed.emit()
+	Vows.tick()
 	Exchange.tick()
 	Fallen.tick()
 	Wells.tick()

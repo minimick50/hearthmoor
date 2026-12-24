@@ -4251,7 +4251,7 @@
   "thrown": true
  },
  "small_salvage": {
-  "name": "Small salvage",
+  "name": "Soggy bundle",
   "examine": "Somebody lost this. Sort through it, and see what it was.",
   "value": 30,
   "model": "salvage",
@@ -4260,7 +4260,7 @@
   "untradeable": true
  },
  "merchant_salvage": {
-  "name": "Merchant salvage",
+  "name": "Merchant's bundle",
   "examine": "Somebody was going to sell this. Sort through it, and see what it was.",
   "value": 90,
   "model": "salvage",
@@ -4269,7 +4269,7 @@
   "untradeable": true
  },
  "frozen_salvage": {
-  "name": "Frozen salvage",
+  "name": "Frozen bundle",
   "examine": "It's been in the ice for years. Sort through it, and see what it was.",
   "value": 220,
   "model": "salvage",
@@ -4278,7 +4278,7 @@
   "untradeable": true
  },
  "royal_salvage": {
-  "name": "Royal salvage",
+  "name": "Royal bundle",
   "examine": "It's got a crest on it. Sort through it, and see what it was.",
   "value": 480,
   "model": "salvage",

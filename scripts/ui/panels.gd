@@ -176,7 +176,7 @@ func _stats() -> void:
 		y += 17 + ceili(list.size() / 5.0) * 47
 	total_label = Ui.label(c, "", Vector2(10, 362), Ui.YELLOW, 17)
 	knack_button = Ui.button(c, "Knacks", Rect2(80, 358, 72, 27), func() -> void: hud.windows.open_knacks(), 17)
-	Ui.button(c, "Rankings", Rect2(155, 358, 73, 27), func() -> void: hud.windows.open_rankings(""), 16)
+	Ui.button(c, "Who's Who", Rect2(155, 358, 73, 27), func() -> void: hud.windows.open_rankings(""), 16)
 	refresh_stats()
 
 func refresh_stats() -> void:
@@ -303,38 +303,50 @@ func refresh_worn() -> void:
 	for k in 3:
 		_sums[k][1].text = "%+d" % Game.bonus(["atk_melee", "atk_ranged", "atk_magic"][k])
 		_sums[k][2].text = "%+d" % Game.bonus(["def_melee", "def_ranged", "def_magic"][k])
-	worn_label.text = "Strength %+d    Bow arm %+d    Vows %+d" % [Game.bonus("str"), Game.bonus("rstr"), Game.bonus("prayer")]
+	worn_label.text = "Strength %+d   Bow arm %+d   Vows %+d" % [Game.bonus("str"), Game.bonus("rstr"), Game.bonus("prayer")]
 	_dress()
 
 # ---------------------------------------------------------------- prayer
 func _prayer() -> void:
 	var all := DB.PRAYERS.duplicate()
 	all.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.level) < int(b.level))
+	# A row for each promise, with everything that it is good for, and the wards at the end.
+	var rows: Array = Vows.PROMISES.keys() + [""]
+	var used := {}
+	for r in rows.size():
+		var t := Ui.label(tabs["prayer"], "%s" % Vows.PROMISES[rows[r]][2] if rows[r] != "" else "Wards ask for nothing", Vector2(9, 2 + r * 43), Color("#c9b6e0"), 15, 75)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.add_theme_constant_override("line_spacing", -3)
+		t.size.y = 40
+		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	for i in all.size():
 		var p: Dictionary = all[i]
 		var b := Button.new()
-		b.position = Vector2(10 + (i % 4) * 54, 8 + (i / 4) * 45)
-		b.size = Vector2(50, 42)
+		var row := rows.find(p.get("promise", ""))
+		b.position = Vector2(84 + int(used.get(row, 0)) * 37, 2 + row * 43)
+		used[row] = int(used.get(row, 0)) + 1
+		b.size = Vector2(36, 40)
 		b.focus_mode = Control.FOCUS_NONE
 		var what: Array = []
 		var up: Array = []
 		for k in ["attack", "strength", "defence", "ranged", "magic"]: if p.has(k): up.append("%s by %d%%" % [DB.skill_name(k), roundi((p[k] - 1.0) * 100)])
 		if not up.is_empty(): what.append("Raises %s." % ", ".join(up))
-		if p.has("ward"): what.append("Blocks %s attacks from monsters." % p.ward)
-		if p.id == "rapid_heal": what.append("Your Health comes back twice as fast.")
+		if p.has("ward"): what.append("Stops %s, for as long as the candle lasts. Each blow burns some of it, and a heavy one burns more." % {"magic": "spells", "ranged": "arrows", "melee": "blades, teeth and claws"}[p.ward])
+		if p.id == "rapid_heal": what.append("Your Heart comes back four times as fast.")
 		if p.id == "protect_item": what.append("If you fall, your satchel comes home with you.")
 		if p.has("desc"): what.append(p.desc)
+		if p.has("promise"): what.append("You promise: \"%s\"" % Vows.promise(p.id))
 		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
 				hud.open_menu(b.get_global_mouse_position(), [hud.windows.entry("Keep" if not Game.active_prayers.has(p.id) else "Let go of", p.name, func() -> void: Actions.toggle_prayer(p.id)), hud.windows.entry("Hang on belt", p.name, func() -> void: hud.belt.add("vow:" + p.id))]))
 		tabs["prayer"].add_child(b)
-		var lit := Ui.icon(b, DB.icon("vow_flame"), Vector2(32, -7), 22)
+		var lit := Ui.icon(b, DB.icon("vow_flame"), Vector2(20, -7), 20)
 		lit.visible = false
-		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(5, 1), 40), lit]
+		prayer_cells[p.id] = [b, Ui.icon(b, DB.icon(p.icon), Vector2(1, 3), 34), lit]
 		b.move_child(lit, -1)
-	info = Ui.label(tabs["prayer"], "", Vector2(0, 286), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	info = Ui.label(tabs["prayer"], "", Vector2(0, 352), Ui.YELLOW, 19, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	refresh_prayer()
 
 func refresh_prayer() -> void:
@@ -343,6 +355,7 @@ func refresh_prayer() -> void:
 		var ok := Game.lvl("prayer") >= int(p.level)
 		prayer_cells[p.id][0].add_theme_stylebox_override("normal", Ui.button_box(Color("#d8a848") if on else Color("#4d4335")))
 		prayer_cells[p.id][2].visible = on
+		prayer_cells[p.id][2].modulate = Color.WHITE if not on or Vows.holds(p.id) else Color(0.35, 0.35, 0.45)
 		prayer_cells[p.id][1].modulate = Color.WHITE if ok else Color(0.42, 0.38, 0.5, 0.7)
 	info.text = "Candlelight: %d of %d" % [ceili(Game.prayer_points), Game.lvl("prayer")]
 

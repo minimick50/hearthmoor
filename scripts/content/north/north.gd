@@ -152,7 +152,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 		"bank_chest", "bank_booth":
 			if item != "coal_sack" or flag("coal_sack") == 0: return false
 			Game.bank_add("coal", flag("coal_sack"))
-			Game.say("You tip %d coal into the bank. The banker looks at the carpet." % flag("coal_sack"))
+			Game.say("You tip %d coal into Left Luggage. The porter looks at the carpet." % flag("coal_sack"))
 			Game.flags["coal_sack"] = 0
 		_: return false
 	return true

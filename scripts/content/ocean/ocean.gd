@@ -132,7 +132,7 @@ func _captain(t: Talk) -> void:
 func _crew_talk(t: Talk) -> void:
 	if await t.ask(["Who can I hire?", "Goodbye."]) != 0: return
 	await t.npc("Jem Tarry, up by the shipyard, for sails. Maisie Gannet on Gull Rock can smell fish. Kit Coombe on Coconut Key sees round corners. And Big Dunmore up on Frostholm. You'll hear them first.")
-	await t.npc("A raft or a skiff has room for one of them, a cutter two, a brig three.")
+	await t.npc("A raft or a dinghy has room for one of them, a smack two, a packet three.")
 
 # ---------------------------------------------------------------- things to click
 func item_options(item: String) -> Array: return ["Fit"] if item == "deck_gun" else []
@@ -317,7 +317,7 @@ static func _unload() -> void:
 	var what: Array = []
 	for f: String in h: Game.bank_add(f, int(h[f])); what.append(Count.items(f, int(h[f])))
 	Game.flags.erase("hold")
-	Game.say("The catch is carried up to your bank: %s." % ", ".join(what), Color("#000080"))
+	Game.say("The catch is carried up to Left Luggage: %s." % ", ".join(what), Color("#000080"))
 
 func noted(kind: String, what: String, _n: int) -> void:
 	if kind == "salvage" and has_crew("wren") and randf() < 0.2 and Game.free_slots() > 0 and Game.aboard: Game.add_item(what + "_salvage"); Game.say("Kit finds another piece you had missed.")

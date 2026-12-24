@@ -90,25 +90,26 @@ var SPELLS := [
 	{"id": "fire_blast", "name": "Blaze", "level": 55, "runes": {"death_rune": 1, "fire_rune": 5}, "xp": 36.0, "type": "combat", "max": 20, "col": "#f0501e"}]
 
 ## drain = prayer points lost per minute. group: only one prayer per group can be on.
+## A vow is a promise, and what it does for you while you keep it. See vows.gd.
 var PRAYERS := [
-	{"id": "stone_skin", "name": "Vow of Bark", "level": 1, "drain": 5.0, "defence": 1.05, "group": ["def"], "icon": "vow_stone_skin"},
-	{"id": "burst_might", "name": "Vow of the Ox", "level": 3, "drain": 5.0, "strength": 1.05, "group": ["str"], "icon": "vow_burst_might"},
-	{"id": "clear_mind", "name": "Vow of the Needle", "level": 6, "drain": 5.0, "attack": 1.05, "group": ["atk"], "icon": "vow_clear_mind"},
-	{"id": "keen_eye", "name": "Vow of the Sparrow", "level": 9, "drain": 5.0, "ranged": 1.05, "group": ["atk", "str"], "icon": "vow_keen_eye"},
-	{"id": "mystic_will", "name": "Vow of the Ember", "level": 8, "drain": 5.0, "magic": 1.05, "group": ["atk", "str"], "icon": "vow_mystic_will"},
-	{"id": "rock_skin", "name": "Vow of Stone", "level": 12, "drain": 10.0, "defence": 1.10, "group": ["def"], "icon": "vow_rock_skin"},
-	{"id": "greater_might", "name": "Vow of the Bear", "level": 15, "drain": 10.0, "strength": 1.10, "group": ["str"], "icon": "vow_greater_might"},
-	{"id": "sharp_reflex", "name": "Vow of the Thorn", "level": 17, "drain": 10.0, "attack": 1.10, "group": ["atk"], "icon": "vow_sharp_reflex"},
-	{"id": "rapid_heal", "name": "Mending Vow", "level": 19, "drain": 3.3, "heal": 2.0, "group": ["heal"], "icon": "vow_rapid_heal"},
-	{"id": "protect_item", "name": "Keeper's Vow", "level": 33, "drain": 3.3, "group": ["item"], "icon": "vow_protect_item"},
-	{"id": "hawk_eye", "name": "Vow of the Kestrel", "level": 24, "drain": 10.0, "ranged": 1.10, "group": ["atk", "str"], "icon": "vow_hawk_eye"},
-	{"id": "mystic_lore", "name": "Vow of the Lantern", "level": 29, "drain": 10.0, "magic": 1.10, "group": ["atk", "str"], "icon": "vow_mystic_lore"},
-	{"id": "steel_skin", "name": "Vow of Iron", "level": 30, "drain": 20.0, "defence": 1.15, "group": ["def"], "icon": "vow_steel_skin"},
-	{"id": "titan_might", "name": "Vow of the Giant", "level": 35, "drain": 20.0, "strength": 1.15, "group": ["str"], "icon": "vow_titan_might"},
-	{"id": "perfect_reflex", "name": "Vow of the Adder", "level": 36, "drain": 20.0, "attack": 1.15, "group": ["atk"], "icon": "vow_perfect_reflex"},
-	{"id": "ward_magic", "name": "Ward against Magic", "level": 39, "drain": 20.0, "ward": "magic", "group": ["ward"], "icon": "vow_ward_magic"},
-	{"id": "ward_ranged", "name": "Ward against Arrows", "level": 42, "drain": 20.0, "ward": "ranged", "group": ["ward"], "icon": "vow_ward_ranged"},
-	{"id": "ward_melee", "name": "Ward against Blades", "level": 45, "drain": 20.0, "ward": "melee", "group": ["ward"], "icon": "vow_ward_melee"}]
+	{"id": "stone_skin", "name": "Vow of Bark", "level": 1, "drain": 4.0, "defence": 1.06, "promise": "hurry", "group": ["def"], "icon": "vow_stone_skin"},
+	{"id": "burst_might", "name": "Vow of the Ox", "level": 3, "drain": 4.0, "strength": 1.06, "promise": "eat", "group": ["str"], "icon": "vow_burst_might"},
+	{"id": "clear_mind", "name": "Vow of the Needle", "level": 6, "drain": 4.0, "attack": 1.06, "promise": "finish", "group": ["atk"], "icon": "vow_clear_mind"},
+	{"id": "keen_eye", "name": "Vow of the Sparrow", "level": 9, "drain": 4.0, "ranged": 1.06, "promise": "light", "group": ["atk", "str"], "icon": "vow_keen_eye"},
+	{"id": "mystic_will", "name": "Vow of the Ember", "level": 8, "drain": 4.0, "magic": 1.06, "promise": "clank", "group": ["atk", "str"], "icon": "vow_mystic_will"},
+	{"id": "rock_skin", "name": "Vow of Stone", "level": 12, "drain": 8.0, "defence": 1.11, "promise": "hurry", "group": ["def"], "icon": "vow_rock_skin"},
+	{"id": "greater_might", "name": "Vow of the Bear", "level": 15, "drain": 8.0, "strength": 1.11, "promise": "eat", "group": ["str"], "icon": "vow_greater_might"},
+	{"id": "sharp_reflex", "name": "Vow of the Thorn", "level": 17, "drain": 8.0, "attack": 1.11, "promise": "finish", "group": ["atk"], "icon": "vow_sharp_reflex"},
+	{"id": "rapid_heal", "name": "Mending Vow", "level": 19, "drain": 3.3, "heal": 4.0, "promise": "still", "group": ["heal"], "icon": "vow_rapid_heal"},
+	{"id": "protect_item", "name": "Keeper's Vow", "level": 33, "drain": 3.3, "promise": "hands", "group": ["item"], "icon": "vow_protect_item"},
+	{"id": "hawk_eye", "name": "Vow of the Kestrel", "level": 24, "drain": 8.0, "ranged": 1.11, "promise": "light", "group": ["atk", "str"], "icon": "vow_hawk_eye"},
+	{"id": "mystic_lore", "name": "Vow of the Lantern", "level": 29, "drain": 8.0, "magic": 1.11, "promise": "clank", "group": ["atk", "str"], "icon": "vow_mystic_lore"},
+	{"id": "steel_skin", "name": "Vow of Iron", "level": 30, "drain": 14.0, "defence": 1.17, "promise": "hurry", "group": ["def"], "icon": "vow_steel_skin"},
+	{"id": "titan_might", "name": "Vow of the Giant", "level": 35, "drain": 14.0, "strength": 1.17, "promise": "eat", "group": ["str"], "icon": "vow_titan_might"},
+	{"id": "perfect_reflex", "name": "Vow of the Adder", "level": 36, "drain": 14.0, "attack": 1.17, "promise": "finish", "group": ["atk"], "icon": "vow_perfect_reflex"},
+	{"id": "ward_magic", "name": "Ward against Magic", "level": 39, "drain": 0.0, "ward": "magic", "group": ["ward"], "icon": "vow_ward_magic"},
+	{"id": "ward_ranged", "name": "Ward against Arrows", "level": 42, "drain": 0.0, "ward": "ranged", "group": ["ward"], "icon": "vow_ward_ranged"},
+	{"id": "ward_melee", "name": "Ward against Blades", "level": 45, "drain": 0.0, "ward": "melee", "group": ["ward"], "icon": "vow_ward_melee"}]
 
 var POTIONS := {"attack": ["attack"], "strength": ["strength"], "defence": ["defence"], "ranging": ["ranged"], "magic": ["magic"], "hunting": ["hunter"], "seafaring": ["sailing"]}
 
@@ -184,7 +185,7 @@ var NPCS := {
 	"fisher": {"name": "Old Pike", "examine": "He has salt in his beard.", "model": "human", "look": "fisher", "options": ["Trade"], "shop": "fishing"},
 	"gardener": {"name": "Tansy", "examine": "She has very green fingers.", "model": "human", "look": "gardener", "options": ["Talk-to", "Trade"], "shop": "farming"},
 	"herbalist": {"name": "Yarrow", "examine": "Something is bubbling behind him. He's pretending it isn't.", "model": "human", "look": "herbalist", "options": ["Talk-to", "Trade"], "shop": "herbs"},
-	"banker": {"name": "Banker", "examine": "She'll look after your things. She's looked after worse things.", "model": "human", "look": "banker", "options": ["Bank"]},
+	"banker": {"name": "Porter", "examine": "She'll look after your things. She's looked after worse things.", "model": "human", "look": "banker", "options": ["Bank"]},
 	"clerk": {"name": "Peg clerk", "examine": "He finds people who have too much, and introduces them to people who haven't enough.", "model": "human", "look": "clerk", "options": ["Exchange"]},
 	"coach": {"name": "Fenn", "examine": "Always stretching.", "model": "human", "look": "coach", "options": ["Talk-to"]}}
 
@@ -253,7 +254,7 @@ var TASKS := [
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
 	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of Fenn's furniture", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
 	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a job for Captain Rhea", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something off the Pegboard", "Trading"],
-	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Put something out for the animals", "Coaxing"], ["hunt", "Have an animal come to see you", "Coaxing"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
+	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Put something out for the animals", "Coaxing"], ["hunt", "Have an animal come to see you", "Coaxing"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Run an errand by sea", "Seafaring"]]
 
 ## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
 var DROP_TABLES := {

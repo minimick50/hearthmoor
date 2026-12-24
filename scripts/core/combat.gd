@@ -6,9 +6,7 @@ const MELEE_STYLES := [["Steady", "attack"], ["Heavy", "strength"], ["Guarded", 
 const RANGED_STYLES := [["Steady", "ranged"], ["Quick", "ranged"], ["Long shot", "shared"]]
 
 static func prayer_mult(stat: String) -> float:
-	var m := 1.0
-	for p: String in Game.active_prayers: m = maxf(m, float(DB.prayer(p).get(stat, 1.0)))
-	return m
+	return Vows.more(stat)
 
 static func hit_chance(atk: float, dfn: float) -> float:
 	if atk > dfn: return 1.0 - (dfn + 2.0) / (2.0 * (atk + 1.0))
@@ -93,6 +91,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		out_of = am.qty <= 0
 		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
 	p.attack_cd = speed
+	Vows.hitting(n)
 	var sp := {}
 	if Game.special_on and kind != "magic":
 		sp = special()
@@ -206,8 +205,8 @@ static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	# A light or a heavy blow is rounded by chance, so that it comes out right on the whole.
 	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force
 	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
-	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = 0
 	if n.def.get("spar", false): dmg = 0
+	dmg = Vows.warded(kind, dmg)
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
 	if randf() < 0.35: Sfx.shout(n, "attack")

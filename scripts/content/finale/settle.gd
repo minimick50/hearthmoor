@@ -95,7 +95,7 @@ static func bundle(t: Talk) -> void:
 
 static func match_halves() -> void:
 	if Quest.stage("settle") > 2: Game.say("There's nothing on it but six clean rectangles in the dust."); return
-	if not Game.has("tally_bundle"): Game.say("You've left your halves in the bank." if Game.owns("tally_bundle") else "You need the other six halves. Crispin Dole might have them."); return
+	if not Game.has("tally_bundle"): Game.say("You've left your halves in Left Luggage." if Game.owns("tally_bundle") else "You need the other six halves. Crispin Dole might have them."); return
 	var p := MatchPanel.new()
 	Game.hud.root.add_child(p)
 	p.position = ((p.get_viewport_rect().size - Vector2(Hud.RIGHT + 420, 316 + 150)) / 2.0).max(Vector2(4, 4))
@@ -114,7 +114,7 @@ static func read_page() -> void:
 
 static func audit() -> void:
 	if Quest.stage("settle") > 3: Game.say("Somebody has written \"checked\" on the desk, very small, and underlined it twice."); return
-	if not Game.has("page_seven"): Game.say("You have left page seven in the bank." if Game.owns("page_seven") else "You need page seven. Mr. Quill may have found it again."); return
+	if not Game.has("page_seven"): Game.say("You've left page seven in Left Luggage." if Game.owns("page_seven") else "You need page seven. Mr. Quill may have found it again."); return
 	if Game.world.npcs.any(func(n: Npc) -> bool: return n.id == "c_auditor" and not n.dead): Game.say("Not while one of them is looking at you like that."); return
 	Game.hud.pick("Twelve lines. Which one is wrong?", SUMS, _checked)
 
@@ -284,7 +284,7 @@ static func _blow(n: Npc, p: Player, kind: String) -> void:
 	n.play("cast" if kind == "magic" else "slash", 0.6)
 	var roll := (int(n.def.atk) + 9) * (64 + int(n.def.acc))
 	var dmg := randi_range(1, int(n.def.max) + int(_b.interest)) if randf() < Combat.hit_chance(roll, Combat.defence_roll(kind)) else 0
-	for a: String in Game.active_prayers: if DB.prayer(a).get("ward", "") == kind: dmg = dmg / 5
+	dmg = Vows.warded(kind, dmg, 0.2)
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
 	var delay := 1 + n.dist(p.tile) / 7

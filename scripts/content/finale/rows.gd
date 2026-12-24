@@ -139,7 +139,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"SPECIALS": {"served": {"name": "Served", "cost": 50, "acc": 1.15, "hits": 2, "text": "Two blows, one after the other. Both are in writing."}, "last_word": {"name": "Last Word", "cost": 60, "acc": 1.2, "dmg": 1.5, "text": "Half as much damage again. Nobody has ever answered it."}},
 	"SPELLS": [{"id": "foreclose", "name": "Foreclose", "level": 88, "runes": {"bond_rune": 2, "death_rune": 2, "air_rune": 6}, "xp": 52.0, "type": "combat", "max": 32, "col": "#8a7ab0", "quest": "settle"},
 		{"id": "straw_tele", "name": "Road to the Last Straw", "level": 76, "runes": {"law_rune": 2, "earth_rune": 4, "death_rune": 1}, "xp": 92.0, "type": "teleport", "to": [Map.AT.x + 17, Map.AT.y + 41], "col": "#c8a13b", "desc": "Takes you to the Last Straw. Finish The Last Straw first.", "quest": "straw"}],
-	"PRAYERS": [{"id": "open_account", "name": "Open Account", "level": 82, "drain": 20.0, "group": ["ward"], "icon": "vow_open_account", "desc": "A tenth of the damage you deal comes back as candlelight. Finish Settling Up first."}],
+	"PRAYERS": [{"id": "open_account", "name": "Open Account", "level": 82, "drain": 14.0, "promise": "hands", "group": ["ward"], "icon": "vow_open_account", "desc": "A tenth of the damage you deal comes back as candlelight. Finish Settling Up first."}],
 	"TRAVEL": {"coach": {"verb": "ride the coach", "sfx": "coins", "stops": {
 		"tallowgate": {"name": "Tallowgate square", "at": [Map.COACH.x + 1, Map.COACH.y + 3], "price": 400, "needs": {"quests": ["bell"]}},
 		"straw": {"name": "The Last Straw", "at": [Map.AT.x + 14, Map.AT.y + 56], "price": 400, "needs": {"quests": ["bell"]}},

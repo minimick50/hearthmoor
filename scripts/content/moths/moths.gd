@@ -270,7 +270,7 @@ func _jory(t: Talk) -> void:
 		1:
 			if not Game.has("moth_dust"): await t.npc("Any luck? They come out at lamplight. You catch them, and you have a look at what comes off."); return
 			await t.me("I caught one. It had this all over it.")
-			await t.npc("That's not dust. Hold it up. ...That's MINE. That's off the post by the bank. I'd know it anywhere, it's got a bit of a flicker.")
+			await t.npc("That's not dust. Hold it up. ...That's MINE. That's off the post by Left Luggage. I'd know it anywhere, it's got a bit of a flicker.")
 			await t.npc("The MOTHS. They're carrying it off, a pinch at a time. But where TO? Nobody steals forty lamps of light to keep it at home.")
 			await t.npc("I've got one here in my hat. A big one. It's stuffed itself. I'll let it go, and you go after it. Stay close, or it'll wander off, or you will.")
 			Quest.to("moths", 2)

@@ -377,7 +377,7 @@ const WAGE_BANK := 100
 
 func hire() -> void:
 	if not Quest.done("suitor"): return
-	Game.hud.choose("\"I AM READY TO BE USEFUL. PLEASE CHOOSE A USE.\"", ["Fetch my things from the bank. (%d coins)" % WAGE_BANK, "Saw my logs. (mill price, and %d each)" % WAGE_SAW, "Cook my food. (%d each, never burnt, no XP)" % WAGE_COOK, "Nothing today."], func(i: int) -> void:
+	Game.hud.choose("\"I AM READY TO BE USEFUL. PLEASE CHOOSE A USE.\"", ["Fetch my things from Left Luggage. (%d coins)" % WAGE_BANK, "Saw my logs. (mill price, and %d each)" % WAGE_SAW, "Cook my food. (%d each, never burnt, no XP)" % WAGE_COOK, "Nothing today."], func(i: int) -> void:
 		if i == 0: nine_bank()
 		elif i == 1: nine_saw()
 		elif i == 2: nine_cook())

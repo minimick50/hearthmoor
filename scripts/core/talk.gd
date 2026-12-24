@@ -215,14 +215,14 @@ func shipwright() -> void:
 		Game.say("You now own a raft! Click the mooring at the end of the dock to board it.", Color("#7f0000"))
 		await npc("Then take this raft. I built it for a bet. She floats, mostly, and she's tied up at the end of the dock.")
 		await npc("Click the water to steer. When a gust blows, trim your sails for a burst of speed. Gull Rock is due east.")
-		await npc("The task board by the bank chest pays you to carry cargo. When you've earned it, I'll build you something better.")
+		await npc("The task board by the Left Luggage trunk pays you to carry cargo. When you've earned it, I'll build you something better.")
 		return
 	await npc("How's she handling?")
 	match await ask(["Show me the shipyard.", "How do I learn to sail?", "Goodbye."]):
 		0: talk_done = true; Game.hud.open_shipyard()
 		1:
-			await npc("Port tasks pay best to begin with. Take cargo from one board and hand it in at the next.")
-			await npc("Glowing spots on the water are uncharted. Sail up and chart them. From level 15, a salvage hook will pull treasure out of wrecks.")
+			await npc("Errands by sea pay best to begin with. Take cargo from one board and hand it in at the next.")
+			await npc("Glowing spots on the water are uncharted. Sail up and chart them. From level 15, a grapnel will pull treasure out of wrecks.")
 			await npc("The Palm Strait needs level 15, the Frozen Reach 35 and the Cinder Sea 55. I won't have you wrecking my boats sooner than that.")
 
 func guide() -> void:
@@ -238,7 +238,7 @@ func guide() -> void:
 				if not Quest.started("keeping"): await npc("See the cold hearth in the middle of the square? The town is named after it. Wilf Tallow wants it lit again, and he can't do it on his own. You've an axe and a tinderbox. I'd start there.")
 				await npc("Supper is mudlings, if you net some at the docks and cook them on a fire. After that, follow your nose. The Journal has a page of starter tasks, and each of them pays 100 coins.")
 			1:
-				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
+				await npc("Left Luggage is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
 				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. Sable's Camp is west of the forge. Merrin builds boats at the docks.")
 				await npc("There's a map beside the compass if you get lost.")
@@ -246,7 +246,7 @@ func guide() -> void:
 				await npc("Click on something to fight it. What you hold, and how you hold it, decides what you get better at. The hens and the rats are a good start. Mind the jumpers.")
 				await npc("Bigger things draw back for a heavy blow, and a ring closes round them. Brace against blades. Step aside from arrows and spells. Or strike first, and hope.")
 				await npc("The later you leave it, the better it works. I left one far too late once. I don't recommend it.")
-				await npc("Eat something when your Health runs low. If you do fall over, you'll wake up here with everything you had on. Your satchel stays where you dropped it, so go and fetch it. If you don't, somebody will hand it in at the bank. People are nice, mostly.")
+				await npc("Eat something when your Health runs low. If you do fall over, you'll wake up here with everything you had on. Your satchel stays where you dropped it, so go and fetch it. If you don't, somebody will hand it in at Left Luggage. People are nice, mostly.")
 			3:
 				var q := Quest.suggested()
 				if not Quest.done("cake") and not Quest.done("ledger"): await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")

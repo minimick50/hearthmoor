@@ -44,15 +44,15 @@ static var RACES := {
 ## Boat parts. speed is tiles per tick. build is the Construction level needed.
 const HULLS := [{},
 	{"name": "Raft", "model": "boat_raft", "level": 1, "build": 1, "speed": 1.5, "cargo": 1, "deck": 0.36, "at": 0.55, "mast": 0.0, "hook": [-0.8, 0.4], "needs": {}, "coins": 0},
-	{"name": "Skiff", "model": "boat_skiff", "level": 15, "build": 10, "speed": 1.9, "cargo": 2, "deck": 0.36, "at": 0.95, "hook": [-0.6, 0.3], "needs": {"oak_plank": 8, "nails": 20, "cloth": 2, "rope": 2}, "coins": 500},
-	{"name": "Cutter", "model": "boat_cutter", "level": 40, "build": 35, "speed": 2.3, "cargo": 3, "deck": 0.47, "at": 2.15, "hook": [-0.8, 0.3], "needs": {"maple_plank": 12, "nails": 60, "cloth": 4, "steel_bar": 4}, "coins": 5000},
-	{"name": "Brig", "model": "boat_brig", "level": 65, "build": 55, "speed": 2.8, "cargo": 5, "deck": 0.6, "at": 2.35, "hook": [-1.05, 0.9], "needs": {"yew_plank": 16, "nails": 120, "cloth": 4, "cobalt_bar": 5}, "coins": 25000}]
+	{"name": "Dinghy", "model": "boat_skiff", "level": 15, "build": 10, "speed": 1.9, "cargo": 2, "deck": 0.36, "at": 0.95, "hook": [-0.6, 0.3], "needs": {"oak_plank": 8, "nails": 20, "cloth": 2, "rope": 2}, "coins": 500},
+	{"name": "Smack", "model": "boat_cutter", "level": 40, "build": 35, "speed": 2.3, "cargo": 3, "deck": 0.47, "at": 2.15, "hook": [-0.8, 0.3], "needs": {"maple_plank": 12, "nails": 60, "cloth": 4, "steel_bar": 4}, "coins": 5000},
+	{"name": "Packet", "model": "boat_brig", "level": 65, "build": 55, "speed": 2.8, "cargo": 5, "deck": 0.6, "at": 2.35, "hook": [-1.05, 0.9], "needs": {"yew_plank": 16, "nails": 120, "cloth": 4, "cobalt_bar": 5}, "coins": 25000}]
 const SAILS := [{}, {"name": "Canvas sail", "level": 1, "col": "#e9dfc4", "speed": 0.0, "needs": {}, "coins": 0},
 	{"name": "Woven sail", "level": 22, "col": "#4f8fc0", "speed": 0.3, "needs": {"cloth": 4, "rope": 2}, "coins": 750},
 	{"name": "Silk sail", "level": 50, "col": "#b03a3a", "speed": 0.6, "needs": {"cloth": 4, "silk": 8, "rope": 4}, "coins": 6000}]
-const HOOKS := [{}, {"name": "Iron salvage hook", "level": 15, "power": 0, "needs": {"iron_bar": 2, "oak_plank": 1, "rope": 1}, "coins": 100},
-	{"name": "Steel salvage hook", "level": 38, "power": 14, "needs": {"steel_bar": 4, "maple_plank": 1, "rope": 2}, "coins": 1000},
-	{"name": "Dusksteel salvage hook", "level": 62, "power": 30, "needs": {"cobalt_bar": 4, "yew_plank": 1, "rope": 3}, "coins": 6000}]
+const HOOKS := [{}, {"name": "Iron grapnel", "level": 15, "power": 0, "needs": {"iron_bar": 2, "oak_plank": 1, "rope": 1}, "coins": 100},
+	{"name": "Steel grapnel", "level": 38, "power": 14, "needs": {"steel_bar": 4, "maple_plank": 1, "rope": 2}, "coins": 1000},
+	{"name": "Dusksteel grapnel", "level": 62, "power": 30, "needs": {"cobalt_bar": 4, "yew_plank": 1, "rope": 3}, "coins": 6000}]
 
 ## What is inside salvage: item, min, max, weight.
 static var SALVAGE := {

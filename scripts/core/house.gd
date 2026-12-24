@@ -32,7 +32,7 @@ const BUILDS := {
 	"wheel": [["Spinning wheel", 18, {"oak_plank": 3, "nails": 6}, "Spin wool and flax at home."]],
 	"bed": [["Straw bed", 20, {"oak_plank": 3, "cloth": 2}, "Sleep to restore Health and energy."], ["Oak bed", 34, {"oak_plank": 5, "cloth": 3}, "Restores Candlelight as well."], ["Four-poster bed", 62, {"yew_plank": 5, "cloth": 4}, "Restores everything, with a few extra Health."]],
 	"wardrobe": [["Oak wardrobe", 22, {"oak_plank": 4, "cloth": 1}, "Change your hair and clothes."]],
-	"strongbox": [["Strongbox", 50, {"maple_plank": 4, "steel_bar": 3, "nails": 20}, "Your bank, at home."]],
+	"strongbox": [["Strongbox", 50, {"maple_plank": 4, "steel_bar": 3, "nails": 20}, "Left Luggage, at home."]],
 	"globe": [["Sea globe", 36, {"maple_plank": 3, "gold_bar": 1}, "Shows the sea, and lifts Seafaring by 2."]],
 	"portal": [["Maple portal", 50, {"maple_plank": 4, "law_rune": 20}, "Takes you straight round the island."], ["Moonwood portal", 76, {"elder_plank": 5, "law_rune": 50}, "Reaches every port you can sail to as well."]],
 	"altar": [["Oak altar", 45, {"oak_plank": 5, "cloth": 2}, "Light your candle here, or offer bones for 1.5 times the XP."], ["Stone altar", 58, {"stone_brick": 12, "cloth": 3, "yew_plank": 2}, "Bones offered here give twice the XP."], ["Gilded altar", 75, {"stone_brick": 12, "gold_bar": 6, "elder_plank": 3, "cloth": 4}, "Bones offered here give 2.5 times the XP."]],
@@ -260,7 +260,7 @@ static func portal(t: int) -> void:
 
 static func read(t: int) -> void:
 	var books := [["Bram's Guide to Building", "Saw logs into planks at the Timber Yard. Better wood means far more XP per plank, so build with the best you can afford."], ["Boxes and Their Lids", "Put it out close by, sit down, and don't be interesting. You can keep an eye on two things at first, and on more at levels 25, 50 and 75."], ["The Young Mariner", "Trim your sails when a gust blows and you'll fly along. Chart the glowing spots: each one can only be done once."],
-		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody fishes for salvage there without a good hook."], ["Sneezers: a Warning", "Don't tickle the sneezer. Don't show the sneezer an onion. Point the sneezer at somebody else."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
+		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody hauls anything up there without a good grapnel."], ["Sneezers: a Warning", "Don't tickle the sneezer. Don't show the sneezer an onion. Point the sneezer at somebody else."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
 	var n: int = [3, 5, 7][t - 1]
 	Game.hud.choose("Choose a book", books.slice(0, n).map(func(b: Array) -> String: return b[0]) if n <= 5 else books.slice(2, 7).map(func(b: Array) -> String: return b[0]), func(i: int) -> void:
 		var b: Array = books[i if n <= 5 else i + 2]

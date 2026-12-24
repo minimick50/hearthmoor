@@ -226,8 +226,8 @@
   "untradeable": true
  },
  "bank_scroll": {
-  "name": "Bank scroll",
-  "examine": "Opens your bank, wherever you are. The bank doesn't like it.",
+  "name": "Luggage ticket",
+  "examine": "Opens Left Luggage, wherever you are. Left Luggage doesn't like it.",
   "value": 400,
   "model": "letter",
   "col": "#d8e4c8",

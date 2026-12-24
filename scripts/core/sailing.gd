@@ -19,7 +19,7 @@ static func board(port := "") -> void:
 	if port != "" and port != Game.boat.port:
 		Game.hud.choose("Your boat is at %s. Have it brought here for 250 coins?" % Sea.PORTS[Game.boat.port].name, ["Yes, please.", "No, thanks."], func(i: int) -> void:
 			if i != 0: return
-			if not Game.boat.jobs.is_empty(): Game.say("Not with cargo aboard. Deliver or drop your port tasks first."); return
+			if not Game.boat.jobs.is_empty(): Game.say("Not with cargo aboard. Deliver or drop your errands first."); return
 			if not Game.remove_item("coins", 250): Game.say("You need 250 coins for that."); return
 			Game.boat.port = port
 			Game.world.boat.moor()
@@ -108,9 +108,9 @@ static func chart(o: WorldObject) -> void:
 static func salvage(o: WorldObject) -> void:
 	var kind := o.id.trim_prefix("wreck_")
 	var w: Dictionary = Sea.WRECKS[kind]
-	if int(Game.boat.hook) == 0: Game.say("You need a salvage hook on your boat. Merrin can fit one at the shipyard."); return
-	if not Actions.need("sailing", w.level, "salvage this wreck"): return
-	if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more salvage."); return
+	if int(Game.boat.hook) == 0: Game.say("You need a grapnel on your boat. Merrin can fit one at the shipyard."); return
+	if not Actions.need("sailing", w.level, "haul anything up from this wreck"): return
+	if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more bundles."); return
 	Game.say("You swing out the hook and start hauling.")
 	var item := kind + "_salvage"
 	var p: Player = Game.player
@@ -126,7 +126,7 @@ static func salvage(o: WorldObject) -> void:
 				o.deplete(70)
 				Game.say("The wreck slips under. There's nothing more to pull up here for now.")
 				return false
-			if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more salvage."); return false
+			if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more bundles."); return false
 		return true)
 
 static func sort(slot: int, id: String) -> void:
@@ -140,7 +140,7 @@ static func sort(slot: int, id: String) -> void:
 		if roll <= 0:
 			var n := randi_range(l[1], l[2])
 			Game.give(l[0], n)
-			Game.say("You sort through the salvage and find %s." % Count.items(l[0], n))
+			Game.say("You go through the bundle and find %s." % Count.items(l[0], n))
 			break
 	Game.add_xp("sailing", float(Sea.WRECKS[kind].xp) * 0.2)
 	Sfx.play("pickup")
@@ -202,7 +202,7 @@ static func _reward(j: Dictionary) -> void:
 	Game.add_xp("sailing", float(j.xp))
 	Game.give("coins", int(j.coins))
 	Sfx.play("coins")
-	Game.say("Port task complete: %s. You're paid %s coins." % ["%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name] if j.kind == "courier" else "supplies for " + Sea.PORTS[j.to].name, Ui.commas(int(j.coins))], Color("#7f0000"))
+	Game.say("Errand done: %s. You're paid %s coins." % ["%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name] if j.kind == "courier" else "supplies for " + Sea.PORTS[j.to].name, Ui.commas(int(j.coins))], Color("#7f0000"))
 	Game.event("port")
 	Game.note("port", j.to)
 
