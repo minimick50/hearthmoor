@@ -1,7 +1,7 @@
 {
  "moth_dust": {
   "name": "Moth dust",
-  "examine": "It comes off on everything. In the Moth Market it is money, and everywhere else it is a nuisance.",
+  "examine": "It comes off on everything. In the Moth Market it's money, and everywhere else it's a nuisance.",
   "value": 9,
   "stack": true,
   "model": "moth_heap",
@@ -10,7 +10,7 @@
  },
  "moon_hood": {
   "name": "Moonsilk hood",
-  "examine": "It is easier to see out of than into. Worn at night, it teaches you a little more of everything.",
+  "examine": "It's easier to see out of than into. Worn at night, it teaches you a little more of everything.",
   "value": 700,
   "model": "coif",
   "col": "#3b3568",
@@ -44,7 +44,7 @@
  },
  "moon_skirt": {
   "name": "Moonsilk skirts",
-  "examine": "They do not rustle. They sigh. Worn at night, they teach you a little more of everything.",
+  "examine": "They don't rustle. They sigh. Worn at night, they teach you a little more of everything.",
   "value": 1100,
   "model": "robeskirt",
   "col": "#3b3568",
@@ -61,7 +61,7 @@
  },
  "moon_slippers": {
   "name": "Moonsilk slippers",
-  "examine": "They have never been indoors. Worn at night, they teach you a little more of everything.",
+  "examine": "They've never been indoors. Worn at night, they teach you a little more of everything.",
   "value": 600,
   "model": "boots",
   "col": "#3b3568",
@@ -112,7 +112,7 @@
  },
  "morning_dew": {
   "name": "Vial of morning dew",
-  "examine": "Drink it for your breath and your candle, or pour it over something that is growing.",
+  "examine": "Drink it for your breath and your candle, or pour it over something that's growing.",
   "value": 60,
   "model": "potion3",
   "col": "#d8f4ff",
@@ -120,7 +120,7 @@
  },
  "star_bun": {
   "name": "Star bun",
-  "examine": "It has a star on it, in icing. It is warm, and it is very late at night, and it is the best thing you have ever eaten.",
+  "examine": "It has a star on it, in icing. It's warm, and it's very late at night, and it's the best thing you have ever eaten.",
   "value": 26,
   "model": "cake",
   "col": "#d8a050",
@@ -129,7 +129,7 @@
  },
  "moth_jar": {
   "name": "Lamplight in a jar",
-  "examine": "It belongs on a post in Hearthmoor. It is humming.",
+  "examine": "It belongs on a post in Hearthmoor. It's humming.",
   "value": 0,
   "model": "jar",
   "col": "#ffe39a",
@@ -138,7 +138,7 @@
  },
  "pet_moth": {
   "name": "Bombazine",
-  "examine": "A moth the size of a cat. She thinks that you are a lamp.",
+  "examine": "A moth the size of a cat. She thinks you're a lamp.",
   "value": 0,
   "model": "feather",
   "col": "#8a7ac0",

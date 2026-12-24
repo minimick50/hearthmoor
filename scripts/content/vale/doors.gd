@@ -18,11 +18,11 @@ static func reset() -> void:
 static func rule(from: String) -> void:
 	var bit: int = WHERE[from]
 	if not Quest.at("door", 2):
-		Game.say({"small_headstone": "HERE LIES SOMEBODY VERY SHORT. Underneath is something about knocking.", "museum_painting": "Behind the painting is some writing about knocking. It makes no sense.", "note": "DO NOT OPEN THE CUPBOARD. It is underlined twice.", "frame": ""}.get(from, ""))
+		Game.say({"small_headstone": "HERE LIES SOMEBODY VERY SHORT. Underneath is something about knocking.", "museum_painting": "Behind the painting is some writing about knocking. It makes no sense.", "note": "DO NOT OPEN THE CUPBOARD. It's underlined twice.", "frame": ""}.get(from, ""))
 		return
 	Game.flags["door_rules"] = Helpers.flag("door_rules") | (1 << bit)
 	Game.say({"small_headstone": "Here lies a very short man. Under his name: ", "museum_painting": "On the back of the painting, in chalk: ", "note": "On the back of the note: ", "frame": "The water runs down the frame and leaves some words behind: "}[from] + "\"%s\"" % RULES[bit], Color("#5a3a1a"))
-	if Helpers.flag("door_rules") == 15: Game.say("That is all four rules. Four knocks, each of them long or short.")
+	if Helpers.flag("door_rules") == 15: Game.say("That's all four rules. Four knocks, each of them long or short.")
 	Sfx.jingle("new_tune")
 
 static func use_on_door(item: String) -> bool:
@@ -43,10 +43,10 @@ static func use_on_door(item: String) -> bool:
 static func knock(o: WorldObject) -> void:
 	Sfx.play("door", 0.6)
 	if Quest.done("door"): _use(o); return
-	if o.data.door != "vale": Game.say("You knock. It sounds like a door that would rather be asked properly. There is another like it by Willow Pond."); return
+	if o.data.door != "vale": Game.say("You knock. It sounds like a door that would rather be asked properly. There's another like it by Willow Pond."); return
 	match Quest.stage("door"):
 		0:
-			Game.say("You knock on the door. There is nothing behind it. You walk round to check.")
+			Game.say("You knock on the door. There's nothing behind it. You walk round to check.")
 			if not Quest.can_start("door"): Game.say("Something nearly knocks back. You still need: %s." % ", ".join(Quest.missing("door")).to_lower()); return
 			Quest.begin("door")
 			Game.say("Then something knocks back.", Color("#7f0000"))
@@ -120,7 +120,7 @@ static func cupboard(o: WorldObject, opt: String) -> void:
 	if not Quest.started("cupboard"):
 		if not Quest.can_start("cupboard"): Game.say("You reach for the handle and think better of it. You still need: %s." % ", ".join(Quest.missing("cupboard")).to_lower()); return
 		Quest.begin("cupboard")
-	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You open the cupboard. It is bigger than it was.")
+	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You open the cupboard. It's bigger than it was.")
 	if Quest.at("cupboard", 1): _gone.clear(); _paint(); Game.say("Nine doors, all open. Paper is blowing about, and some of it has legs.")
 
 static func _paint() -> void:
@@ -145,7 +145,7 @@ static func rune_door(o: WorldObject) -> void:
 		_paint()
 		Game.say("The %s door shuts, and the room goes quiet. All nine." % r, Color("#7f0000"))
 		return
-	if not Quest.done("cupboard"): Game.say("It is shut. You worked quite hard for that."); return
+	if not Quest.done("cupboard"): Game.say("It's shut. You worked quite hard for that."); return
 	if not Actions.need("runecraft", DB.ALTARS[r][0], "use the %s door" % r): return
 	Game.note("open", "cupboard_door")
 	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You step through the %s door and out by the altar." % r)
@@ -153,11 +153,11 @@ static func rune_door(o: WorldObject) -> void:
 ## Maelis talks about doors and cupboards. False if she has nothing to say about either.
 static func maelis(t: Talk) -> bool:
 	if Quest.at("cupboard", 2):
-		await t.npc("It said do not open the cupboard.")
+		await t.npc("It said don't open the cupboard.")
 		await t.me("It did.")
 		await t.npc("Good. You start on Monday.")
 		await t.me("Start what?")
-		await t.npc("I have been trying to find an assistant who doesn't follow instructions. Nineteen people read that note and walked away. One of them dusted it.")
+		await t.npc("I've been trying to find an assistant who doesn't follow instructions. Nineteen people read that note and walked away. One of them dusted it.")
 		await t.npc("The doors go to the mote wells. Use them. Mind the paper.")
 		Quest.finish("cupboard")
 		_paint()

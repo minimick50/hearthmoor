@@ -54,7 +54,7 @@ static func well(o: WorldObject, opt: String) -> void:
 	if dry and not Quest.done("water"): Game.say("You let the bucket down. It comes back with a buzzing noise in it." if Quest.stage("water") < 4 else "Dry again. It was full yesterday. You saw it."); return
 	if not Quest.done("water"):
 		if Game.count("coins") < 40: Game.say("The cup is on a chain, and the chain is on a price: forty coins."); return
-		if sips() >= full() or not Game.has("water_flask"): Game.say("Forty coins a cup. You would need an empty flask to make it worth the money."); return
+		if sips() >= full() or not Game.has("water_flask"): Game.say("Forty coins a cup. You'd need an empty flask to make it worth the money."); return
 		Game.remove_item("coins", 40)
 		Sfx.play("coins", 0.5)
 	var bit := 1 if not dry else (2 if o.tile.x - Map.AT.x < 36 else 4)
@@ -89,8 +89,8 @@ static func awnings() -> void:
 static func nest(o: WorldObject) -> void:
 	if not Quest.at("water", 3): Game.say("It hums at you."); return
 	var n := int(Game.flags.get("glass_nest", 0))
-	if n < 4: Game.say("The beetles will not let you near it. Break a few more first: %d of 4." % n); return
-	if Game.best_tool("pickaxe", "mining") < 0: Game.say("It has set like brick. You need a pickaxe."); return
+	if n < 4: Game.say("The beetles won't let you near it. Break a few more first: %d of 4." % n); return
+	if Game.best_tool("pickaxe", "mining") < 0: Game.say("It's set like brick. You need a pickaxe."); return
 	var left := [5]
 	Game.player.face_target = o
 	Game.player.start("mine", 3, func() -> bool:
@@ -106,11 +106,11 @@ static func nest(o: WorldObject) -> void:
 ## The night that Idris thinks nobody is watching.
 static func rest() -> void:
 	if Quest.at("water", 5): await _night(); return
-	if Quest.at("water", 6): Game.say("You have seen enough. Idris is up already, selling water."); return
+	if Quest.at("water", 6): Game.say("You've seen enough. Idris is up already, selling water."); return
 	Game.hp = maxi(Game.hp, Game.max_hp())
 	Game.energy = 100.0
 	Game.hud.fade()
-	Game.say("You lie down for a bit. It is still evening when you get up. It is always still evening.")
+	Game.say("You lie down for a bit. It's still evening when you get up. It's always still evening.")
 	Game.stats_changed.emit()
 
 static func _night() -> void:
@@ -184,7 +184,7 @@ static func _eamon(t: Talk) -> void:
 		i -= 1
 	match i:
 		0: await t.npc("I keep a list. It's in your journal, under area tasks. It pays. I don't know who pays it. I've never turned round to look.")
-		1: await t.npc("Nine floors. The top one's at the bottom. I asked the lady why, and she said that she'd wanted a view.")
+		1: await t.npc("Nine floors. The top one's at the bottom. I asked the lady why, and she said she'd wanted a view.")
 
 static func _idris(t: Talk) -> void:
 	match Quest.stage("water"):
@@ -213,11 +213,11 @@ static func _idris(t: Talk) -> void:
 			await t.npc("Full. Both. Well. I'm thrilled. Look at me. This is what it looks like.")
 			await t.npc("Get some rest, why don't you. I'll keep an eye on them. All night, if I have to.")
 			Quest.to("water", 5)
-			await t.note("In the morning the wells are dry again. There is a spare bedroll in the south-east of the camp, with a very good view.")
+			await t.note("In the morning the wells are dry again. There's a spare bedroll in the south-east of the camp, with a very good view.")
 		5: await t.npc("Dry again! Who'd have thought it. Forty coins.")
 		6: await _caught(t)
 		_:
-			await t.npc("It's free, now. Ask me how that feels. No, don't." if int(Game.flags.get("glass_idris", 0)) == 1 else "Careful, there's a bit of moor there. I do the walks on Eamon's days off. I'm very good. It turns out that I'm very good.")
+			await t.npc("It's free, now. Ask me how that feels. No, don't." if int(Game.flags.get("glass_idris", 0)) == 1 else "Careful, there's a bit of moor there. I do the walks on Eamon's days off. I'm very good. It turns out I'm very good.")
 			var opts := ["What are you selling?", "Goodbye."]
 			if int(Game.flags.get("glass_idris", 0)) == 2: opts.insert(0, "Walk me somewhere.")
 			var i := await t.ask(opts)
@@ -239,7 +239,7 @@ static func _caught(t: Talk) -> void:
 	var i := await t.ask(["Everybody ought to know about this.", "You know the moor in the dark. They could use a second guide."])
 	Game.flags["glass_idris"] = i + 1
 	if i == 0:
-		await t.note("You tell the camp. There is a long quiet. Then Mother Moth takes his cup away, and gives him a mop.")
+		await t.note("You tell the camp. There's a long quiet. Then Mother Moth takes his cup away, and gives him a mop.")
 		await t.other("glass_moth", "He can earn it back. This is the money he took off us. We'd rather you had it than him.")
 		Game.give("coins", 12000)
 	else:
@@ -256,7 +256,7 @@ static func _nettie(t: Talk) -> void:
 	if Quest.at("water", 1) and not Game.has("glass_pipe") and not Game.has("water_flask"):
 		await t.npc("A flask? Easy. Sand in the kiln, wait till it glows, blow down the pipe. Don't breathe in. Nobody listens to that part.")
 		Game.give("glass_pipe")
-		await t.item("glass_pipe", "She gives you a blowpipe. It is still warm at the wrong end.")
+		await t.item("glass_pipe", "She gives you a blowpipe. It's still warm at the wrong end.")
 		await t.npc("There's fine sand north of the causeway road, and round the camp. Bring a bucket. I sell buckets, funnily enough.")
 		return
 	await t.npc("Glass is only sand that's had a talking-to. What can I do for you?")

@@ -48,7 +48,7 @@ static func menu() -> void:
 static func begin(cup: int) -> bool:
 	if racing() or Game.player.busy > 0 or Game.aboard: return false
 	if not Actions.need("agility", CUPS[cup][1], "ride in %s" % String(CUPS[cup][0]).replace("The ", "the ")): return false
-	if not Game.remove_item("coins", FEE): Game.say("It costs %d coins to enter. Umber Pock says that it is for hay." % FEE); return false
+	if not Game.remove_item("coins", FEE): Game.say("It costs %d coins to enter. Umber Pock says it's for hay." % FEE); return false
 	Game.hud.fade()
 	var p: Player = Game.player
 	var lanes: Array = []
@@ -68,7 +68,7 @@ static func begin(cup: int) -> bool:
 		panel = Panel_.new()
 		Game.hud.root.add_child(panel)
 		panel.position = Vector2(maxf(8.0, (Game.hud.root.size.x - 420) / 2.0), 46)
-	Game.say("You are up on a camel. It is higher than it looked. Urge her on the straights, and let her breathe in the corners.", Color("#7f0000"))
+	Game.say("You're up on a camel. It's higher than it looked. Urge her on the straights, and let her breathe in the corners.", Color("#7f0000"))
 	return true
 
 static func _saddle(on: bool) -> void:
@@ -125,7 +125,7 @@ static func _move(k: int) -> void:
 			if float(now.temper) >= 100.0:
 				now.sit = 6
 				now.urge = false
-				Game.say("That is enough of that. She sits down in the middle of the track.")
+				Game.say("That's enough of that. She sits down in the middle of the track.")
 				Sfx.play("growl")
 	elif not k in now.over: go = (float(CUPS[now.cup][3][k - 1]) + float(now.form[k])) * (0.85 if turn else 1.0) + randf_range(-0.4, 0.4)
 	now.at[k] = float(now.at[k]) + go
@@ -177,6 +177,6 @@ static func shop() -> void:
 		if i >= GOODS.size(): return
 		var g: Array = GOODS[i]
 		if not Game.can_hold(g[1], g[2]): Game.no_room(); return
-		if not Game.remove_item("rosette", g[3]): Game.say("Umber Pock counts them twice. It is not enough either time."); return
+		if not Game.remove_item("rosette", g[3]): Game.say("Umber Pock counts them twice. It isn't enough either time."); return
 		Game.give(g[1], g[2])
 		Game.say("Umber Pock hands it over, and looks at the rosettes as if he had missed them."))

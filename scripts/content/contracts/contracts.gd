@@ -75,7 +75,7 @@ func _board() -> void:
 		Game.hud.choose("Contract: %s." % words(c), ["I'll do it. (%s coins, %d Lore points, seals: %d)" % [Ui.commas(p[0]), p[1], p[2]], "Show me another.", "Not today."], func(i: int) -> void:
 			if i == 0:
 				Game.flags["contract"] = c
-				Game.say("Contract: %s. They are at: %s." % [words(c), BOSSES[c.boss][1]], Color("#7f0000"))
+				Game.say("Contract: %s. They're at: %s." % [words(c), BOSSES[c.boss][1]], Color("#7f0000"))
 			elif i == 1:
 				Game.flags["contract_last"] = c.boss
 				_board())
@@ -116,7 +116,7 @@ func noted(kind: String, what: String, _n: int) -> void:
 		if best(b) == 0 or secs < best(b):
 			l[b] = secs
 			Game.flags["boss_best"] = l
-			Game.say("%s: %s. That is your best time." % [BOSSES[b][0], clock(secs)], Color("#000080"))
+			Game.say("%s: %s. That's your best time." % [BOSSES[b][0], clock(secs)], Color("#000080"))
 		else: Game.say("%s: %s. Your best is %s." % [BOSSES[b][0], clock(secs), clock(best(b))], Color("#000080"))
 		if secs <= int(BOSSES[b][3]): Game.note("bossfast", b)
 	_foe = null

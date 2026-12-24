@@ -27,7 +27,7 @@ static func act(o: Entity, opt: String) -> bool:
 	match o.id:
 		"vault_stairs":
 			if staff(): return false
-			Game.say("Nan looks up. \"Staff only, love.\" She goes on looking up until you have gone away from it." if not Quest.active("thieves") else "Nan looks up. Without the hood, you are not staff.")
+			Game.say("Nan looks up. \"Staff only, love.\" She goes on looking up until you've gone away from it." if not Quest.active("thieves") else "Nan looks up. Without the hood, you're not staff.")
 		"vault_door":
 			if opt == "Open": _door(); return true
 			for s: String in SCRATCHES: Game.say(s, Color("#5a3a1a"))
@@ -39,10 +39,10 @@ static func act(o: Entity, opt: String) -> bool:
 
 static func _door() -> void:
 	match Quest.stage("thieves"):
-		0, 1: Game.say("It is shut, and it looks good at it.")
+		0, 1: Game.say("It's shut, and it looks good at it.")
 		2: _lock()
 		3: Game.say("Forty receipts' worth of nothing. Nan ought to see them.")
-		4, 6: Game.say("The vault is empty. It echoes. There is a smaller door at the back, with a light under it.")
+		4, 6: Game.say("The vault is empty. It echoes. There's a smaller door at the back, with a light under it.")
 		5: Game.hud.choose("Nan is waiting in the back room.", ["Go in.", "Not yet."], func(i: int) -> void: if i == 0: fight())
 		_: Game.hud.choose("Nan's vault. (Best so far: %d of 4 boxes)" % flag("vault_best"), ["Rob it. (Level 38 Sleight)", "Fight Red Nan. (One vault token)", "How does this work?", "Leave it."], _picked)
 
@@ -53,8 +53,8 @@ static func _picked(i: int) -> void:
 			if Game.remove_item("vault_token"): fight()
 			else: Game.say("You need a vault token. Cutthroats carry them, and there are some in the vault.")
 		2:
-			Game.say("Four rooms, three minutes. The night watch carry lights. Do not stand in the light.", Color("#5a3a1a"))
-			Game.say("Crack the strongbox, then take the rope out or go on to the next room. If you are caught, you lose the bag.", Color("#5a3a1a"))
+			Game.say("Four rooms, three minutes. The night watch carry lights. Don't stand in the light.", Color("#5a3a1a"))
+			Game.say("Crack the strongbox, then take the rope out or go on to the next room. If you're caught, you lose the bag.", Color("#5a3a1a"))
 
 static var panel: LockPanel
 static func _lock() -> void:
@@ -175,9 +175,9 @@ static func _stop_job() -> void:
 	_clock = null
 
 static func _crack(o: WorldObject) -> void:
-	if not robbing(): Game.say("Not like this. If you are going to rob her, do it properly: from the vault door."); return
+	if not robbing(): Game.say("Not like this. If you're going to rob her, do it properly: from the vault door."); return
 	var n := int(o.data.room)
-	if n in _job.open: Game.say("You have had this one. The rope is over there, or there is the next room."); return
+	if n in _job.open: Game.say("You've had this one. The rope is over there, or there's the next room."); return
 	var p: Player = Game.player
 	p.face_target = o
 	Game.say("You put your ear to the lock.")
@@ -190,11 +190,11 @@ static func _crack(o: WorldObject) -> void:
 		Sfx.play("steal")
 		var lv := Game.lvl("thieving")
 		Game.add_xp("thieving", (300.0 + lv * lv * 0.5) * SHARE[n])
-		Game.say("Click. Into the bag. That is %d. %s" % [_job.open.size(), "Take the rope, or try the next room." if n < 3 else "That is the last one. Take the rope!"], Color("#7f0000"))
+		Game.say("Click. Into the bag. That's %d. %s" % [_job.open.size(), "Take the rope, or try the next room." if n < 3 else "That's the last one. Take the rope!"], Color("#7f0000"))
 		return false)
 
 static func _leave() -> void:
-	if not robbing(): Actions.travel_fade(hall(), "You climb up, along a pipe, and down again. You are back in front of the vault door."); return
+	if not robbing(): Actions.travel_fade(hall(), "You climb up, along a pipe, and down again. You're back in front of the vault door."); return
 	var n: int = _job.open.size()
 	if n == 0: Game.say("You leave with nothing, which is what you came with.")
 	_stop_job()
@@ -215,7 +215,7 @@ static func _leave() -> void:
 	Game.event("steal")
 	Game.note("steal", "vault_%d" % n)
 	Sfx.play("coins")
-	Game.say("You are out. %d coins%s." % [coins, "" if also.is_empty() else ", and " + ", ".join(also.map(func(a: Array) -> String: return "%s%s" % ["%d x " % a[1] if a[1] > 1 else "", Count.thing(a[0])]))], Color("#7f0000"))
+	Game.say("You're out. %d coins%s." % [coins, "" if also.is_empty() else ", and " + ", ".join(also.map(func(a: Array) -> String: return "%s%s" % ["%d x " % a[1] if a[1] > 1 else "", Count.thing(a[0])]))], Color("#7f0000"))
 
 # ---------------------------------------------------------------- Red Nan
 static var _nan: Npc
@@ -241,7 +241,7 @@ static func fight() -> void:
 	_was_dark = false
 	Game.world._wake()
 	_nan.say("Mind the furniture.", 4.0)
-	Game.say("Red Nan takes off her coat, folds it, and puts it on a chair. If you fall here, she will have you carried out.", Color("#7f0000"))
+	Game.say("Red Nan takes off her coat, folds it, and puts it on a chair. If you fall here, she'll have you carried out.", Color("#7f0000"))
 	var tip := Game.count("coins") / 100
 	if tip > 0: Game.remove_item("coins", tip); Game.say("While you were looking at the coat, she took %s coins off you." % Ui.commas(tip))
 
@@ -253,7 +253,7 @@ static func brain(n: Npc) -> bool:
 		_lamps(false)
 		n.def["acc"] = 16 if North.lit() else 160
 		n.say("Lights out, boys.", 3.0)
-		Game.say("The lamps go out. " + ("Your lantern does not." if North.lit() else "You cannot see her. She can see you."))
+		Game.say("The lamps go out. " + ("Your lantern doesn't." if North.lit() else "You can't see her. She can see you."))
 	if Game.ticks % 17 != 0: return false
 	n.say("Catch!")
 	n.play("slash", 0.7)
@@ -309,7 +309,7 @@ static func tick() -> void:
 		_nan.def["acc"] = DB.NPCS.red_nan.acc
 		Game.say("Somebody lights the lamps again.")
 	if _nan.dead: return
-	if not den().has_point(Game.player.tile): _stop_fight(); Game.say("\"Come back when you have finished running,\" says Nan. \"It is another token.\"" if Quest.done("thieves") else "\"I'll be here,\" says Nan.")
+	if not den().has_point(Game.player.tile): _stop_fight(); Game.say("\"Come back when you've finished running,\" says Nan. \"It's another token.\"" if Quest.done("thieves") else "\"I'll be here,\" says Nan.")
 	elif _nan.target == null and not Game.player.dying: _nan.target = Game.player
 
 static func _stop_fight() -> void:
@@ -368,7 +368,7 @@ static func _colm(t: Talk, who: String) -> void:
 				await t.npc("I can go? Just like that?")
 				await t.npc("I know a lot about locks. I've been standing next to one for six years. I could... sell them. To people. On purpose.")
 			else:
-				await t.me("Nan says that you can stay. You're the new camp cook.")
+				await t.me("Nan says you can stay. You're the new camp cook.")
 				await t.npc("I can't cook.")
 				await t.me("She knows.")
 				await t.npc("...Do I get a different hat?")
@@ -405,14 +405,14 @@ static func _nan_talk(t: Talk) -> void:
 			if await t.ask(["How do I get another fight?", "Goodbye."]) == 0: await t.npc("One vault token, at the vault door. It's for the furniture. Bring a lantern. If you see a keg, kick it, or be somewhere else.")
 
 static func _side(t: Talk) -> void:
-	var i := await t.ask(["I came for Colm. He wants to leave, and I'm taking him.", "Colm sent me. He wants out. I thought that you should know.", "Give me a minute."])
+	var i := await t.ask(["I came for Colm. He wants to leave, and I'm taking him.", "Colm sent me. He wants out. I thought you should know.", "Give me a minute."])
 	if i == 2: await t.npc("One minute. I'm counting. I'm good at it. I haven't got anything else to count."); return
 	if i == 0:
 		await t.npc("Are you. Well. Nobody leaves for nothing. Back room, through the vault. We'll settle it like thieves.")
 		await t.npc("I throw kegs. Kick them back, if you can, or be somewhere else. I'm telling you because it's more fun.")
 		Quest.to("thieves", 5)
 		return
-	await t.npc("Colm? Quiet Colm? He's been here for six years, and I thought that he was a coat stand.")
-	await t.npc("He can't leave. He knows that it's empty. But I won't hurt him. I'll make him cook. That way it hurts everyone.")
+	await t.npc("Colm? Quiet Colm? He's been here for six years, and I thought he was a coat stand.")
+	await t.npc("He can't leave. He knows it's empty. But I won't hurt him. I'll make him cook. That way it hurts everyone.")
 	Game.flags["colm_free"] = 0
 	Quest.to("thieves", 6)

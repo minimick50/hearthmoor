@@ -18,7 +18,7 @@ const ALL: Array[Dictionary] = [
 		"hint": "The bees dance the way across. Watch it, remember it, and put your feet where they put theirs. They sting for spelling mistakes."},
 	{"lv": 30, "name": "The Brothers' Barrow", "where": "The Ogre Hills", "at": [112, 52], "mouth": ["dm_barrow", "Barrow door"], "plan": [3, false, false], "round": false, "floor": T.STONE, "hall": T.CAVE, "wall": "cavewall", "climate": "cave", "track": "under",
 		"props": ["coffin", "tombstone", "pillar"], "small": ["bone_bits", "small_headstone"], "trick": "graves", "skill": "prayer", "item": "dl_brothers_cloak", "boss": "dl_b30",
-		"hint": "Three brothers who never agreed about anything. Give each the thing that he was buried without. Then you will have to fight them all at once."},
+		"hint": "Three brothers who never agreed about anything. Give each the thing he was buried without. Then you'll have to fight them all at once."},
 	{"lv": 35, "name": "The Counterfeit Mint", "where": "Tallowgate", "at": [92, 200], "mouth": ["dm_mint", "Coal hatch"], "plan": [4, false, false], "round": false, "floor": T.SLATE, "hall": T.COBBLE, "wall": "cavewall", "climate": "vaultdark", "track": "under",
 		"props": ["furnace", "strongbox", "crate_stack"], "small": ["ledger_stack", "candle_stand"], "trick": "coins", "skill": "thieving", "item": "dl_penny", "boss": "dl_b35",
 		"hint": "One coin in eight is light, and you only get two goes on the scales. The man who makes them also makes copies of himself."},
@@ -27,13 +27,13 @@ const ALL: Array[Dictionary] = [
 		"hint": "They kept singing when the water came in. Listen to the hymn, then ring it back. When she calls a colour, go and stand in it."},
 	{"lv": 45, "name": "The Runaway", "where": "Ironback Mine", "at": [109, 30], "mouth": ["dl_heading", "Closed heading"], "plan": [1, true, false], "round": false, "floor": T.GRAVEL, "hall": T.ROCKY, "wall": "cavewall", "climate": "minedark", "track": "under",
 		"props": ["pit_prop", "ore_heap", "ore_cart"], "small": ["pebbles", "canary_post"], "trick": "points", "skill": "mining", "item": "dl_gauntlets", "boss": "dl_b45",
-		"hint": "There is a cart down there that has been going round since the mine shut. Throw the points when it reaches them. The Foreman's armour has never met that cart."},
+		"hint": "There's a cart down there that has been going round since the mine shut. Throw the points when it reaches them. The Foreman's armour has never met that cart."},
 	{"lv": 50, "name": "The Sunken Baths", "where": "The Geyser Field, Kettle Hills", "at": [232, 214], "mouth": ["dm_baths", "Bathhouse steps"], "plan": [2, true, false], "round": false, "floor": T.TILES, "hall": T.MARBLE, "wall": "cavewall", "climate": "works", "track": "under",
 		"props": ["bathtub", "boiler", "copper_pipe"], "small": ["towels", "basket"], "trick": "jugs", "skill": "cooking", "item": "dl_back_brush", "boss": "dl_b50",
 		"hint": "The boiler wants exactly four pints. You have a jug for five and a jug for three. The attendant will tell you which half of the bath is hot. Believe him."},
 	{"lv": 55, "name": "The Lens House", "where": "The Glassmoor", "at": [180, 320], "mouth": ["dm_lens", "Glass hatch"], "plan": [3, true, false], "round": true, "floor": T.MARBLE, "hall": T.DESERT, "wall": "cavewall", "climate": "glass_dark", "track": "under_deep",
 		"props": ["glass_mirror", "glass_shards_big", "glass_podium"], "small": ["glass_shards", "glass_lantern"], "trick": "mirrors", "skill": "magic", "item": "dl_prism", "boss": "dl_b55",
-		"hint": "Turn the mirrors until the light gets to the far end. Then you will meet something that does the same thing, faster, and at you."},
+		"hint": "Turn the mirrors until the light gets to the far end. Then you'll meet something that does the same thing, faster, and at you."},
 	{"lv": 60, "name": "The Under-Secretary's Tomb", "where": "The Long Halt, the Long Dry", "at": [424, 107], "mouth": ["dl_sandmouth", "Office door"], "plan": [4, true, false], "round": false, "floor": T.DESERT, "hall": T.SAND, "wall": "cavewall", "climate": "waiting", "track": "under_deep",
 		"props": ["sands_sarcophagus", "sands_jar", "sands_ledgers"], "small": ["sands_bones", "sands_pebbles"], "trick": "weights", "skill": "runecraft", "item": "dl_refusal", "boss": "dl_b60",
 		"hint": "His heart is on the scales. Balance it with the four stones. You may put them on either side, which he would like you to know is irregular."},
@@ -42,25 +42,25 @@ const ALL: Array[Dictionary] = [
 		"hint": "The flowers sleep, and then they look. Walk when they sleep. Stand very still when they look. Afterwards, tread on anything she plants."},
 	{"lv": 70, "name": "The Still Glacier", "where": "Frostholm, by boat", "at": [228, 40], "mouth": ["dm_glacier", "Blue crack"], "plan": [1, false, true], "round": true, "floor": T.SNOW, "hall": T.ICE, "wall": "icewall", "climate": "icecave", "track": "under_deep",
 		"props": ["ice_pillar", "snow_drift", "ice_shard"], "small": ["snow_drift", "bone_bits"], "trick": "ice", "skill": "agility", "item": "dl_woollies", "boss": "dl_b70",
-		"hint": "The floor is so smooth that you do not stop until something stops you. When Auntie breathes in, put a pillar between you and her."},
+		"hint": "The floor is so smooth you don't stop until something stops you. When Auntie breathes in, put a pillar between you and her."},
 	{"lv": 75, "name": "The Cinder Kilns", "where": "Cinder Isle, by boat", "at": [170, 34], "mouth": ["dm_kilns", "Kiln stairs"], "plan": [2, false, true], "round": true, "floor": T.SCORCHED, "hall": T.ASH, "wall": "cavewall", "climate": "lava", "track": "under_deep",
 		"props": ["kiln_lit", "slag_heap", "basalt"], "small": ["bone_bits", "pebbles"], "trick": "gauntlet", "skill": "smithing", "item": "dl_slag_boots", "boss": "dl_b75",
 		"hint": "The floor heats up in stripes. Go through as they fade. What lives at the far end sends out rings, and a ring is mostly gap."},
 	{"lv": 80, "name": "The Long Case", "where": "Eaveswick, the Roof", "at": [417, 379], "just": true, "mouth": ["dm_clock", "Clock door"], "plan": [3, false, true], "round": true, "floor": T.DARKWOOD, "hall": T.WOOD, "wall": "cavewall", "climate": "attic", "track": "under_deep",
 		"props": ["big_gears", "bookshelf", "hall_post"], "small": ["cobweb", "pebbles"], "trick": "clock", "skill": "construction", "item": "dl_pendulum", "boss": "dl_b80",
-		"hint": "You will be inside a clock that stopped. Somebody wrote down when. When he calls the hour, stand on it. Twelve is the one with the candle."},
+		"hint": "You'll be inside a clock that stopped. Somebody wrote down when. When he calls the hour, stand on it. Twelve is the one with the candle."},
 	{"lv": 85, "name": "The Fallen Star", "where": "Starfall, the Glassmoor", "at": [221, 279], "mouth": ["dm_star", "Burnt hole"], "plan": [4, false, true], "round": true, "floor": T.SLATE, "hall": T.SCORCHED, "wall": "cavewall", "climate": "glass_tower", "track": "under_deep",
 		"props": ["glass_shards_big", "star_stone", "rock_starstone"], "small": ["glass_shards", "pebbles"], "trick": "stars", "skill": "crafting", "item": "dl_sky", "boss": "dl_b85",
 		"hint": "Light every tile and never step on one twice. The star at the bottom misses company, and will fetch you. Leave quickly when it does."},
 	{"lv": 90, "name": "The Patient Margaret", "where": "Far Key, by boat", "at": [243, 108], "mouth": ["dm_hull", "Hole in a hull"], "plan": [0, true, true], "round": false, "floor": T.DARKWOOD, "hall": T.WOOD, "wall": "cavewall", "climate": "tide", "track": "under_deep",
 		"props": ["barrel_group", "crate_stack", "ship_wheel"], "small": ["shells", "driftwood", "rum_pile"], "trick": "breath", "skill": "sailing", "item": "dl_purser_coat", "boss": "dl_b90",
-		"hint": "Her hold is still full of water. There is air in it, but not all in one place. And she still rolls, so keep away from whichever side is down."},
+		"hint": "Her hold is still full of water. There's air in it, but not all in one place. And she still rolls, so keep away from whichever side is down."},
 	{"lv": 95, "name": "The Lower Court", "where": "Lot Row, the Forfeit", "at": [318, 308], "mouth": ["dm_court", "Court steps"], "plan": [1, true, true], "round": false, "floor": T.CARPET, "hall": T.MARBLE, "wall": "cavewall", "climate": "hall", "track": "under_deep",
 		"props": ["file_shelf", "clerk_desk", "hall_post"], "small": ["ledger_stack", "candle_stand"], "trick": "witness", "skill": "slayer", "item": "dl_gavel", "boss": "dl_b95",
 		"hint": "Three witnesses. One of them did it, and only one of them is telling the truth. When the Magistrate gives an order, do as you are told."},
 	{"lv": 100, "name": "The Under-Hearth", "where": "Hearthmoor, behind the houses south of the square", "at": [57, 79], "just": true, "mouth": ["dm_hearth", "The door with eighteen lamps"], "plan": [4, true, true], "round": true, "floor": T.MARBLE, "hall": T.SLATE, "wall": "cavewall", "climate": "dl_hearth", "track": "under_deep",
 		"props": ["ember_hearth", "pillar", "brazier"], "small": ["candle_stand", "candle_ring"], "trick": "lamps", "skill": "firemaking", "item": "dl_hearth_cape", "boss": "dl_b100",
-		"hint": "It has been under the town the whole time. The door wants twelve of the other seventeen lamps lit. What is behind it has been to all of them."}]
+		"hint": "It's been under the town the whole time. The door wants twelve of the other seventeen lamps lit. What is behind it's been to all of them."}]
 
 ## Rooms: in, one or two halls, the puzzle, the boss. ways: [points, width]. gate: the tile that is shut, and which way it faces. from: the side that you come into the puzzle by.
 const PLANS: Array[Dictionary] = [
@@ -72,44 +72,44 @@ const PLANS: Array[Dictionary] = [
 
 ## [name, examine, model, how strong compared with the dungeon, more]. Two kinds live in each.
 const MOBS := {
-	15: [["Tallow rat", "It has been eating the candles, and now it burns quite well.", "rat", 0.55, {"tint": {"vc": "#e8d8a0"}, "scale": 1.3}], ["Wick lurker", "It hangs about waiting to be lit.", "human", 0.8, {"look": "dl_wick"}]],
-	20: [["Drain snib", "He calls it the blue lagoon. It is not blue.", "human", 0.6, {"look": "dl_drain"}], ["Pipe slime", "It fits.", "slime", 0.8, {"tint": {"body": "#5a8a5a"}, "scale": 1.4}]],
-	25: [["Wax worker", "Busy. Busy. Busy.", "beetle", 0.6, {"tint": {"body": "#d8a030", "wing": "#f0dca0"}, "scale": 1.0}], ["Honey guard", "It would die for the hive, and would rather that you did.", "beetle", 0.85, {"tint": {"body": "#6a3a14", "wing": "#e8b030"}, "scale": 1.3}]],
+	15: [["Tallow rat", "It's been eating the candles, and now it burns quite well.", "rat", 0.55, {"tint": {"vc": "#e8d8a0"}, "scale": 1.3}], ["Wick lurker", "It hangs about waiting to be lit.", "human", 0.8, {"look": "dl_wick"}]],
+	20: [["Drain snib", "He calls it the blue lagoon. It isn't blue.", "human", 0.6, {"look": "dl_drain"}], ["Pipe slime", "It fits.", "slime", 0.8, {"tint": {"body": "#5a8a5a"}, "scale": 1.4}]],
+	25: [["Wax worker", "Busy. Busy. Busy.", "beetle", 0.6, {"tint": {"body": "#d8a030", "wing": "#f0dca0"}, "scale": 1.0}], ["Honey guard", "It would die for the hive, and would rather you did.", "beetle", 0.85, {"tint": {"body": "#6a3a14", "wing": "#e8b030"}, "scale": 1.3}]],
 	30: [["Barrow bones", "He was a cousin. Nobody remembers whose.", "human", 0.65, {"look": "dl_bones"}], ["Grave moth", "It has eaten three shrouds and a flag.", "bat", 0.8, {"tint": {"body": "#8a8478", "wing": "#b8b0a0", "glow": "#e8e0c0"}, "scale": 1.3}]],
-	35: [["Coiner", "Every one of his pockets clinks.", "human", 0.65, {"look": "dl_coiner"}], ["Brass automaton", "Not real gold. It is sensitive about that.", "automaton", 0.85, {"tint": {"vc": "#e0b860"}, "scale": 0.9}]],
+	35: [["Coiner", "Every one of his pockets clinks.", "human", 0.65, {"look": "dl_coiner"}], ["Brass automaton", "Not real gold. It's sensitive about that.", "automaton", 0.85, {"tint": {"vc": "#e0b860"}, "scale": 0.9}]],
 	40: [["Drowned chorister", "A tenor. You can tell by the look.", "human", 0.65, {"look": "dl_chorister"}], ["Hymn leech", "It hums.", "newt", 0.8, {"tint": {"body": "#28302e", "wing": "#4a7a70"}, "scale": 1.8}]],
 	45: [["Overtime miner", "His shift ended eleven years ago. Nobody has told him.", "human", 0.65, {"look": "dl_miner"}], ["Coal crawler", "It looks like coal until it looks at you.", "sands_beetle", 0.85, {"tint": {"body": "#22222a", "wing": "#3a3a46"}, "scale": 1.2}]],
 	50: [["Lost bather", "He only came in for a quick soak.", "human", 0.65, {"look": "dl_bather"}], ["Suds", "They have a life of their own, and a temper.", "slime", 0.85, {"tint": {"body": "#dceef4"}, "scale": 1.6}]],
 	55: [["Lens grinder", "Everything he sees is slightly too large.", "human", 0.65, {"look": "dl_grinder"}], ["Glare", "A piece of light that nobody is using.", "glass_wraith", 0.85, {"style": "magic", "range": 5, "tint": {"flame": "#fff0b0"}}]],
-	60: [["Junior mummy", "He is wrapped in forms. All of them are filled in wrongly.", "human", 0.65, {"look": "dl_mummy"}], ["Paper scarab", "It files things. In itself.", "sands_beetle", 0.85, {"tint": {"body": "#d8ccaa", "wing": "#b0a078"}, "scale": 1.2}]],
+	60: [["Junior mummy", "He's wrapped in forms. All of them are filled in wrongly.", "human", 0.65, {"look": "dl_mummy"}], ["Paper scarab", "It files things. In itself.", "sands_beetle", 0.85, {"tint": {"body": "#d8ccaa", "wing": "#b0a078"}, "scale": 1.2}]],
 	65: [["Bramble cat", "It purrs, and leaves come out.", "lynx", 0.65, {"tint": {"body": "#4a6a32", "wing": "#7a9a48"}, "scale": 1.3}], ["Walking bulb", "It would like to be planted. In you.", "sporecap", 0.85, {"tint": {"vc": "#b8e0a0"}, "scale": 1.3}]],
 	70: [["Rime wolf", "Its breath hangs in the air and growls by itself.", "wolf", 0.65, {"tint": {"body": "#cfe0ea"}, "scale": 1.15}], ["Frozen sentry", "He was told to wait there.", "human", 0.85, {"look": "dl_sentry"}]],
-	75: [["Kiln imp", "It is very well done.", "ember", 0.65, {"scale": 1.2}], ["Clinker hound", "It fetches. You will not like what.", "wolf", 0.85, {"tint": {"body": "#3a2a26"}, "scale": 1.3}]],
-	80: [["Tick", "There is another one.", "attic_spider", 0.65, {"scale": 1.0}], ["Escapement", "It lets time through a bit at a time.", "automaton", 0.85, {"tint": {"vc": "#c89a5a"}, "scale": 1.1}]],
-	85: [["Stardust mite", "Each one was a wish.", "critter", 0.65, {"tint": {"body": "#c8b8ff", "wing": "#fff0b0"}, "scale": 1.6}], ["Night walker", "It is made of the bits between the stars.", "shade", 0.85, {"style": "magic", "range": 5, "float": true, "tint": {"vc": "#7068b0"}}]],
-	90: [["Drowned deckhand", "He is still waiting for shore leave.", "human", 0.65, {"look": "dl_deckhand"}], ["Bilge crab", "It has taken over the officers' mess.", "crab", 0.85, {"tint": {"body": "#4a6a78"}, "scale": 1.3}]],
-	95: [["Bailiff's ghost", "He has come about the furniture.", "human", 0.65, {"look": "dl_bailiff"}], ["Precedent", "It happened once, so it has to keep happening.", "gargoyle", 0.85, {"tint": {"glow": "#ffd080"}, "scale": 1.2}]],
-	100: [["Hearth shade", "Somebody who once sat by the fire, and stayed.", "shade", 0.6, {"style": "magic", "range": 5, "float": true, "tint": {"vc": "#e0a070"}}], ["Ashen guard", "It has kept the door since before there was a door.", "human", 0.8, {"look": "dl_ashen"}]]}
+	75: [["Kiln imp", "It's very well done.", "ember", 0.65, {"scale": 1.2}], ["Clinker hound", "It fetches. You won't like what.", "wolf", 0.85, {"tint": {"body": "#3a2a26"}, "scale": 1.3}]],
+	80: [["Tick", "There's another one.", "attic_spider", 0.65, {"scale": 1.0}], ["Escapement", "It lets time through a bit at a time.", "automaton", 0.85, {"tint": {"vc": "#c89a5a"}, "scale": 1.1}]],
+	85: [["Stardust mite", "Each one was a wish.", "critter", 0.65, {"tint": {"body": "#c8b8ff", "wing": "#fff0b0"}, "scale": 1.6}], ["Night walker", "It's made of the bits between the stars.", "shade", 0.85, {"style": "magic", "range": 5, "float": true, "tint": {"vc": "#7068b0"}}]],
+	90: [["Drowned deckhand", "He's still waiting for shore leave.", "human", 0.65, {"look": "dl_deckhand"}], ["Bilge crab", "It's taken over the officers' mess.", "crab", 0.85, {"tint": {"body": "#4a6a78"}, "scale": 1.3}]],
+	95: [["Bailiff's ghost", "He's come about the furniture.", "human", 0.65, {"look": "dl_bailiff"}], ["Precedent", "It happened once, so it has to keep happening.", "gargoyle", 0.85, {"tint": {"glow": "#ffd080"}, "scale": 1.2}]],
+	100: [["Hearth shade", "Somebody who once sat by the fire, and stayed.", "shade", 0.6, {"style": "magic", "range": 5, "float": true, "tint": {"vc": "#e0a070"}}], ["Ashen guard", "It's kept the door since before there was a door.", "human", 0.8, {"look": "dl_ashen"}]]}
 
 ## [id, name, examine, model, more]
 const BOSSES := {
 	15: ["The Big Wick", "Two hundred years of dripping, and a very bright idea.", "slump", {"size": 2, "tint": {"vc": "#fff0c0", "glow": "#ffb040"}, "scale": 1.1}],
 	20: ["Grand Plumber Snotwell", "He has a plunger, and he has a dream.", "human", {"look": "dl_plumber", "scale": 1.3}],
-	25: ["The Regent", "She is only looking after the throne. She has been looking after it for a while.", "beetle", {"size": 2, "hp": 58, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
-	30: ["Aldous the Elder", "The eldest. He will tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
+	25: ["The Regent", "She's only looking after the throne. She's been looking after it for a while.", "beetle", {"size": 2, "hp": 58, "tint": {"body": "#c88a1a", "wing": "#fff0b8"}, "scale": 2.3}],
+	30: ["Aldous the Elder", "The eldest. He'll tell you so.", "human", {"look": "dl_aldous", "scale": 1.15}],
 	35: ["The Mintmaster", "The real one. Probably.", "human", {"look": "dl_mint", "scale": 1.15}],
-	40: ["Dame Oriole", "She holds the top note. She has been holding it since the flood.", "human", {"look": "dl_oriole", "hp": 102, "max": 3, "speed": 6, "scale": 1.25, "style": "magic", "range": 6}],
-	45: ["The Foreman", "Under all that iron there is a man who has never once been wrong.", "golem", {"size": 2, "tint": {"vc": "#b0a8a0", "glow": "#ffb040"}, "scale": 1.1}],
-	50: ["Mr. Suds", "He knows how you like your bath, and does not care.", "potman", {"size": 2, "scale": 1.2}],
-	55: ["The Prism", "White light goes in. You do not want to know what comes out.", "glass_sentinel", {"size": 2, "tint": {"flame": "#ffffff"}, "scale": 1.3}],
+	40: ["Dame Oriole", "She holds the top note. She's been holding it since the flood.", "human", {"look": "dl_oriole", "hp": 102, "max": 3, "speed": 6, "scale": 1.25, "style": "magic", "range": 6}],
+	45: ["The Foreman", "Under all that iron there's a man who has never once been wrong.", "golem", {"size": 2, "tint": {"vc": "#b0a8a0", "glow": "#ffb040"}, "scale": 1.1}],
+	50: ["Mr. Suds", "He knows how you like your bath, and doesn't care.", "potman", {"size": 2, "scale": 1.2}],
+	55: ["The Prism", "White light goes in. You don't want to know what comes out.", "glass_sentinel", {"size": 2, "tint": {"flame": "#ffffff"}, "scale": 1.3}],
 	60: ["The Under-Secretary", "He died at his desk, and nobody noticed for three hundred years. Least of all him.", "human", {"look": "dl_secretary", "scale": 1.3}],
-	65: ["The Corpse Lily", "It flowers once in a hundred years. It has been saving up.", "strangler", {"size": 2, "scale": 1.25}],
-	70: ["Auntie Rime", "Wrap up warm, she says. She does not say what in.", "human", {"look": "dl_rime", "scale": 1.5, "style": "magic", "range": 7}],
+	65: ["The Corpse Lily", "It flowers once in a hundred years. It's been saving up.", "strangler", {"size": 2, "scale": 1.25}],
+	70: ["Auntie Rime", "Wrap up warm, she says. She doesn't say what in.", "human", {"look": "dl_rime", "scale": 1.5, "style": "magic", "range": 7}],
 	75: ["Slag", "It was thrown away. It has thought about that a lot.", "clinker", {"size": 2, "tint": {"hot": "#ff7020"}, "scale": 1.5}],
 	80: ["Grandfather Longcase", "He has stood in the hall for ninety years, and now he has something to say.", "human", {"look": "dl_longcase", "scale": 1.6}],
 	85: ["The Fallen Star", "Everybody wished on it. Nobody asked what it wanted.", "glass_wraith", {"size": 2, "tint": {"vc": "#a8b4ff", "flame": "#fff4c0"}, "scale": 1.7, "float": true}],
-	90: ["The Drowned Purser", "The ship went down. The accounts did not.", "human", {"look": "dl_purser", "scale": 1.4}],
-	95: ["The Magistrate", "He will hear your side of it afterwards.", "human", {"look": "dl_magistrate", "scale": 1.5}],
+	90: ["The Drowned Purser", "The ship went down. The accounts didn't.", "human", {"look": "dl_purser", "scale": 1.4}],
+	95: ["The Magistrate", "He'll hear your side of it afterwards.", "human", {"look": "dl_magistrate", "scale": 1.5}],
 	100: ["The First Fire", "Every hearth in the town was lit from this one. It would like them back.", "ember", {"size": 2, "scale": 2.6}]}
 
 const LOOKS := {
@@ -178,7 +178,7 @@ static func npcs(brain: Callable) -> Dictionary:
 	fake.erase("brain")
 	fake.merge({"examine": "The eyes are painted on.", "hp": 1, "max": 2, "always": [], "drops": [], "called": true, "boss": false}, true)
 	out["dl_fake"] = fake
-	out["dl_drone"] = {"name": "Royal jelly drone", "examine": "It has one job, and it is carrying it.", "model": "beetle", "tint": {"body": "#fff0b8", "wing": "#ffffff"}, "scale": 0.7, "level": 9, "hp": 3, "atk": 1, "def": 1, "max": 0, "speed": 9, "respawn": 4, "called": true, "always": [], "drops": []}
+	out["dl_drone"] = {"name": "Royal jelly drone", "examine": "It has one job, and it's carrying it.", "model": "beetle", "tint": {"body": "#fff0b8", "wing": "#ffffff"}, "scale": 0.7, "level": 9, "hp": 3, "atk": 1, "def": 1, "max": 0, "speed": 9, "respawn": 4, "called": true, "always": [], "drops": []}
 	out["dl_sprout"] = {"name": "Lily sprout", "examine": "It takes after its mother.", "model": "rootling", "level": 44, "hp": 18, "atk": 46, "def": 26, "max": 4, "speed": 4, "respawn": 4, "called": true, "always": [], "drops": []}
 	return out
 

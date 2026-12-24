@@ -22,7 +22,7 @@
  },
  "clinker_helm": {
   "name": "Clinker kettle hat",
-  "examine": "It is like wearing a chimney.",
+  "examine": "It's like wearing a chimney.",
   "value": 36000,
   "model": "helm",
   "col": "#5a4a48",
@@ -66,7 +66,7 @@
  },
  "clinker_platelegs": {
   "name": "Clinker greaves",
-  "examine": "You will never have cold knees again.",
+  "examine": "You'll never have cold knees again.",
   "value": 64800,
   "model": "platelegs",
   "col": "#5a4a48",
@@ -109,7 +109,7 @@
  },
  "steel_boots": {
   "name": "Steel boots",
-  "examine": "They do not bend. You will have to.",
+  "examine": "They don't bend. You'll have to.",
   "value": 240,
   "model": "boots",
   "col": "#c3c8cc",
@@ -243,7 +243,7 @@
  },
  "clinker_core": {
   "name": "Clinker core",
-  "examine": "It has not finished cooling. It may never.",
+  "examine": "It hasn't finished cooling. It may never.",
   "value": 18000,
   "model": "core",
   "col": "#ff7a1e",
@@ -268,7 +268,7 @@
  },
  "boiler_plate": {
   "name": "Boiler plate",
-  "examine": "It is flat, and it is staying flat.",
+  "examine": "It's flat, and it's staying flat.",
   "value": 130,
   "model": "plate",
   "col": "#aab0b6",
@@ -285,7 +285,7 @@
  },
  "stout": {
   "name": "Smith's stout",
-  "examine": "It is nearly bread.",
+  "examine": "It's nearly bread.",
   "value": 55,
   "model": "mug",
   "col": "#2f1a10",

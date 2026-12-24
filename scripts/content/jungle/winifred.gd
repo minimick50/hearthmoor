@@ -23,10 +23,10 @@ static func up() -> bool: return is_instance_valid(boss) and not boss.dead
 ## At the label. She comes up when the player goes through the crack in the wall.
 static func water() -> void:
 	var w := Quest.stage("verge_winifred")
-	if w < 2: Game.say("That is exactly what everybody else did."); return
-	if int(Game.flags.get("verge_wet", 0)) == 1: Game.say("She has had her four cups. She is waiting for you on the other side of the crack in the wall."); return
-	if w == 4: Game.say("She is asleep. Auntie Perch would like to hear about it."); return
-	if not Game.has("four_cups"): Game.say("The label says four cups, exactly. There is a rain barrel over there."); return
+	if w < 2: Game.say("That's exactly what everybody else did."); return
+	if int(Game.flags.get("verge_wet", 0)) == 1: Game.say("She's had her four cups. She's waiting for you on the other side of the crack in the wall."); return
+	if w == 4: Game.say("She's asleep. Auntie Perch would like to hear about it."); return
+	if not Game.has("four_cups"): Game.say("The label says four cups, exactly. There's a rain barrel over there."); return
 	if not Quest.done("verge_winifred") and not Game.has("big_bones"): Game.say("\"And bones, if you have any.\" You had better have some. A big set would be polite."); return
 	Game.remove_item("four_cups")
 	Game.give("watering_can")
@@ -58,7 +58,7 @@ static func tick() -> void:
 		return
 	if inside and not Game.player.dying: return
 	away()
-	Game.say("Behind you there is a long, green, disappointed sigh.")
+	Game.say("Behind you there's a long, green, disappointed sigh.")
 
 static func away() -> void:
 	Hazard.clear()
@@ -71,7 +71,7 @@ static func _stop() -> void:
 	running = null
 
 static func shut(o: WorldObject) -> void:
-	if o != running: Game.say("It is off. It drips once, on purpose."); return
+	if o != running: Game.say("It's off. It drips once, on purpose."); return
 	_stop()
 	Game.player.model.play("use", 0.8)
 	Sfx.play("door", 0.6)
@@ -146,9 +146,9 @@ static func killed(n: Npc) -> void:
 	_stop()
 	for r in Game.world.npcs.duplicate(): if r.id == "runner": Game.world.remove_npc(r)
 	Game.flags["verge_wet"] = 0
-	if not _drank: Game.note("kill", "winifred_dry"); Game.say("She did not get a drop.", Color("#7f0000"))
+	if not _drank: Game.note("kill", "winifred_dry"); Game.say("She didn't get a drop.", Color("#7f0000"))
 	if Goals.claimed("verge", "hard"): Game.world.drop_item("long_thorn", 10, n.center_tile())
 	if Quest.at("verge_winifred", 3):
 		Quest.to("verge_winifred", 4)
-		Game.say("She folds up, leaf by leaf, until she is no taller than you are. Mr. Pym falls out. \"First time my map has been the right way up,\" he says.", Color("#7f0000"))
+		Game.say("She folds up, leaf by leaf, until she's no taller than you are. Mr. Pym falls out. \"First time my map has been the right way up,\" he says.", Color("#7f0000"))
 	else: Game.say("Winifred folds up, leaf by leaf, and goes back to sleep. You can hear her sulking.", Color("#7f0000"))

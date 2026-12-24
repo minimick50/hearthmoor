@@ -38,7 +38,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"hesper_jars": Game.say("Red: spider fang, cranberry, brick dust. Green: frog spit, cabbage, mossleaf. White: goose down, flour, wood ash." if not Quest.done("witch") else "Hesper has labelled them all now. They say MINE.")
 		"fish_eel", "fish_pike": Actions.fish(o, opt)
 		"patch":
-			if String(o.data.pid).begins_with("fen_") and not Quest.done("witch"): Game.say("There is a sign: THESE ARE HESPER'S. The frog is watching you read it."); return true
+			if String(o.data.pid).begins_with("fen_") and not Quest.done("witch"): Game.say("There's a sign: THESE ARE HESPER'S. The frog is watching you read it."); return true
 			return false
 		"diary_1", "diary_2", "diary_3": _diary(int(o.id.right(1)))
 		"handbells": _bells()
@@ -75,7 +75,7 @@ func _step(row: int) -> void:
 		Game.say("The board on the %s is %s. You climb out and start again." % [SIDE[i], why]))
 
 # ---------------------------------------------------------------- the abbess and her bell
-const PAGES := {1: "\"The river took four more houses. The Reeve's man says that we are not on his map. I asked him who will know that we were here. He wrote that down, too.\"", 2: "\"A Mr. Quill called. He had such clean hands. He said that he could see to it that we were never forgotten. I only had to have the names cut into the bell. I signed.\"", 3: "\"She rings, and they get up. All of them. They cannot be forgotten, and so they cannot go. If anybody reads this: she only comes for her wedding peal, and she only listens to it backwards.\""}
+const PAGES := {1: "\"The river took four more houses. The Reeve's man says we're not on his map. I asked him who will know we were here. He wrote that down, too.\"", 2: "\"A Mr. Quill called. He had such clean hands. He said he could see to it that we were never forgotten. I only had to have the names cut into the bell. I signed.\"", 3: "\"She rings, and they get up. All of them. They can't be forgotten, and so they can't go. If anybody reads this: she only comes for her wedding peal, and she only listens to it backwards.\""}
 
 func _diary(n: int) -> void:
 	Game.say(PAGES[n], Color("#5a3a1a"))
@@ -92,13 +92,13 @@ static var _called := 0
 func _bells() -> void:
 	if is_instance_valid(_maud) and not _maud.dead: Game.say("She can hear you perfectly well."); return
 	if Quest.stage("bell") < 4: Game.say("Four bells: Ann, Tom, Joan and Maud. You ring one. Something a long way down holds its breath."); return
-	if Quest.at("bell", 5): Game.say("She is quiet now. Granny Sedge ought to hear about it first."); return
+	if Quest.at("bell", 5): Game.say("She's quiet now. Granny Sedge ought to hear about it first."); return
 	_ring([])
 
 func _ring(so_far: Array) -> void:
 	if so_far.size() == PEAL.size():
 		if so_far == PEAL: _rise()
-		else: Game.say("It is a nice tune. It is not the one she is waiting for. Little Ann, then Tom, then Joan. Ann again, then Maud alone. And then backwards.")
+		else: Game.say("It's a nice tune. It isn't the one she's waiting for. Little Ann, then Tom, then Joan. Ann again, then Maud alone. And then backwards.")
 		return
 	Game.hud.choose("Rung so far: %s" % (", ".join(so_far.map(func(i: int) -> String: return NAMES[i])) if not so_far.is_empty() else "nothing"), ["Ring Ann.", "Ring Tom.", "Ring Joan.", "Ring Maud.", "Stop."], func(i: int) -> void:
 		if i == 4: return
@@ -120,7 +120,7 @@ func _rise() -> void:
 	_maud.attack_cd = 4
 	_maud.say("WHO IS IT?", 4.0)
 	Sfx.play("bell")
-	Game.say("The water in the pit goes flat. Then Old Maud comes up out of it, all at once, and she is not happy to be woken.", Color("#7f0000"))
+	Game.say("The water in the pit goes flat. Then Old Maud comes up out of it, all at once, and she isn't happy to be woken.", Color("#7f0000"))
 
 func started() -> void: _maud = null
 
@@ -187,7 +187,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"tam": await _tam(t)
 		"hesper_frog": await _frog(t)
 		"hesper":
-			await t.npc("I'm in. I put up a new note. It says IN. I find that it saves time.")
+			await t.npc("I'm in. I put up a new note. It says IN. I find it saves time.")
 			if await t.ask(["What's on the shelf?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("hesper")
 		"fen_folk": await t.npc(["You get used to the damp. Then you get used to being used to it.", "If you hear a bell tonight, no you didn't.", "The third plank from the end is only there for company.", "My house was over there. It's still over there. It's just lower."][randi() % 4])
 		_: return false
@@ -203,7 +203,7 @@ func _corwin(t: Talk) -> void:
 			await t.npc("No. Need planks.")
 			if await Quest.offer(t, "gap", "I'll help you mend it."):
 				await t.npc("Twelve. Oak. Nails.")
-				await t.note("He holds up his fingers for the nails. It takes him three goes. It is twenty-four.")
+				await t.note("He holds up his fingers for the nails. It takes him three goes. It's twenty-four.")
 		1:
 			if not await t.take([["oak_plank", 12], ["nails", 24]]): await t.npc("Twelve oak. Twenty-four nails."); await t.me("That was four words."); await t.npc("Was it."); return
 			await t.npc("Good planks, those.")
@@ -211,7 +211,7 @@ func _corwin(t: Talk) -> void:
 			await t.npc("\"Rushes hold. Cotton drowns.")
 			await t.npc("\"Moss holds, next to rushes.\" ...That's reading. It doesn't count.")
 			Quest.to("gap", 2)
-			await t.note("Lay the boards from the near side to the far side. Each one must be next to the last, or it will not reach.")
+			await t.note("Lay the boards from the near side to the far side. Each one must be next to the last, or it won't reach.")
 		2: await t.npc("Rushes, not cotton.")
 		_:
 			if flag("corwin_bet") == 0:
@@ -224,7 +224,7 @@ func _corwin(t: Talk) -> void:
 
 func _frog(t: Talk) -> void:
 	if Quest.stage("witch") == 0:
-		await t.note("There is a note on the door. It says NOT IN. On the step is a frog in a very small hat.")
+		await t.note("There's a note on the door. It says NOT IN. On the step is a frog in a very small hat.")
 		await t.me("Are you Hesper?")
 		await t.npc("Ribbit.")
 		await t.me("Are you cross?")
@@ -254,7 +254,7 @@ func _frog(t: Talk) -> void:
 	await t.npc("Ribbit.")
 	Quest.finish("witch")
 	Sfx.play("teleport")
-	await t.note("Everything gets very tall. For a minute you are a frog. You go under the hut, because it seems important, and come back with a pair of spectacles.")
+	await t.note("Everything gets very tall. For a minute you're a frog. You go under the hut, because it seems important, and come back with a pair of spectacles.")
 	await t.other("hesper", "Thank you. I dropped those in March. I couldn't get under there, and I couldn't say why.")
 	await t.me("You could have warned me.")
 	await t.other("hesper", "I did. I said \"ribbit\". The two beds by the hut are yours to use, and I'll show you what hair and leeches do to a draught.")
@@ -263,13 +263,13 @@ func _frog(t: Talk) -> void:
 func _tam(t: Talk) -> void:
 	if Quest.at("bell", 3):
 		await t.me("What was Old Maud's wedding peal?")
-		await t.npc("Who told you that name? We don't... My grandfather's grandfather made her. It's the only bell that we ever made that worked. We've still got the moulds. We've got the shame.")
+		await t.npc("Who told you that name? We don't... My grandfather's grandfather made her. It's the only bell we ever made that worked. We've still got the moulds. We've got the shame.")
 		await t.npc("There's a rhyme. \"Little Ann, then Tom, then Joan. Ann again, then Maud alone.\" We skipped to it.")
 		await t.me("I need to ring it backwards.")
 		await t.npc("Then you need the handbells, in the pit. And you need to be somewhere else straight afterwards.")
 		Quest.to("bell", 4)
 	elif Quest.at("bell", 4): await t.npc("\"Little Ann, then Tom, then Joan. Ann again, then Maud alone.\" Now say it from the other end.")
-	elif Quest.done("bell"): await t.npc("Bring copper, tin and a shard of her to any furnace. It's the family recipe. It's the first time in ninety years that I've wanted to use it.")
+	elif Quest.done("bell"): await t.npc("Bring copper, tin and a shard of her to any furnace. It's the family recipe. It's the first time in ninety years I've wanted to use it.")
 	else: await t.npc("Founder's the name. Bells were the trade. We don't make them. We don't talk about them. Could you stop swinging that?")
 
 func _sedge(t: Talk) -> void:
@@ -281,9 +281,9 @@ func _sedge(t: Talk) -> void:
 			await t.npc("Stop your ears, then. Two candles, softened by the fire. I never bother. It doesn't seem to work on me.")
 		1:
 			if not await t.take([["candle", 2]]): await t.npc("Two candles, dear, for your ears. Tallowgate's full of them."); return
-			await t.note("You push warm wax into your ears and sit by the fire. At midnight you do not hear a bell. You feel it, in your teeth.")
+			await t.note("You push warm wax into your ears and sit by the fire. At midnight you don't hear a bell. You feel it, in your teeth.")
 			await t.note("A door opens. A man walks past in his nightshirt, down off the boards and away to the south-west. Your own feet are pointing the same way. You tell them no.")
-			await t.note("You follow him to a drowned abbey, turn him round and walk him home. He asks if you are the milkman.")
+			await t.note("You follow him to a drowned abbey, turn him round and walk him home. He asks if you're the milkman.")
 			Quest.to("bell", 2)
 			await t.npc("The abbey? Abbess Ysolde's place. She kept a diary. She'd have kept a diary of the end of the world.")
 		2: await t.npc("The abbey's in the south-west. There's a landing for the punts. Three bits of diary: she never could keep to one book.")
@@ -301,6 +301,6 @@ func _sedge(t: Talk) -> void:
 			if flag("maud_hung") == 1: await t.npc("On the hour, and not before eight. Yes. I'd like to hear what time it is. It's been a while.")
 			else: await t.npc("Deep, then. And I'll stay on, if nobody minds. I've got things to do. I've always got things to do.")
 			Quest.finish("bell")
-		_: await t.npc("I'm still here, dear. I asked around, and it turns out that you're allowed." if flag("maud_hung") == 0 else "She rang nine this morning. Everybody grumbled. It was lovely.")
+		_: await t.npc("I'm still here, dear. I asked around, and it turns out you're allowed." if flag("maud_hung") == 0 else "She rang nine this morning. Everybody grumbled. It was lovely.")
 
 func test(t: Node) -> void: await load("res://scripts/content/fen/checks.gd").run(self, t)

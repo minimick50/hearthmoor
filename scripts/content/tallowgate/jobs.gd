@@ -11,7 +11,7 @@ const JOBS := [
 	["firemaking", "light", "normal_logs", 1, 40.0, 4, "Burn %d logs"], ["firemaking", "light", "oak_logs", 15, 60.0, 20, "Burn %d oak logs"], ["firemaking", "light", "willow_logs", 30, 90.0, 40, "Burn %d willow logs"], ["firemaking", "light", "maple_logs", 45, 135.0, 80, "Burn %d maple logs"],
 	["crafting", "craft", "candle", 5, 14.0, 28, "Dip %d batches of candles"], ["prayer", "bury", "bones", 1, 4.5, 10, "Bury %d sets of bones"], ["smithing", "smelt", "bronze_bar", 1, 6.2, 15, "Smelt %d bronze bars"], ["smithing", "smelt", "iron_bar", 15, 12.5, 40, "Smelt %d iron bars"], ["smithing", "smelt", "steel_bar", 30, 17.5, 100, "Smelt %d steel bars"],
 	["thieving", "steal", "villager", 1, 8.0, 6, "Pick %d villagers' pockets, for a survey"], ["thieving", "steal", "stall_fruit", 12, 19.0, 12, "Steal from the fruit stall %d times. The greengrocer wants to know if it works"], ["agility", "lap", "fenn", 1, 120.0, 40, "Run %d laps of Fenn's Course"],
-	["slayer", "kill", "sewer_rat", 1, 9.0, 12, "Deal with %d sewer rats who have not read the treaty"], ["slayer", "kill", "gutter_slime", 20, 36.0, 45, "Clear %d gutter slimes"], ["slayer", "kill", "tallow_golem", 40, 56.0, 110, "Melt down %d tallow golems"]]
+	["slayer", "kill", "sewer_rat", 1, 9.0, 12, "Deal with %d sewer rats who haven't read the treaty"], ["slayer", "kill", "gutter_slime", 20, 36.0, 45, "Clear %d gutter slimes"], ["slayer", "kill", "tallow_golem", 40, 56.0, 110, "Melt down %d tallow golems"]]
 const GOODS := [["Bank scroll", "bank_scroll", 1, 3], ["Bundle of 40 candles", "candle", 40, 4], ["Page of advice", "advice_1", 1, 6], ["Chapter of advice", "advice_2", 1, 25], ["Wickwright's hat", "wick_hat", 1, 150]]
 
 static func now() -> Dictionary: return Game.flags.get("job", {})
@@ -62,7 +62,7 @@ static func noted(kind: String, what: String, n: int) -> void:
 	if r[1] != kind or r[2] != what: return
 	j.left = maxi(0, int(j.left) - n)
 	if int(j.left) == 0:
-		Game.say("That is the odd job done. The board in Tallowgate will pay you.", Color("#7f0000"))
+		Game.say("That's the odd job done. The board in Tallowgate will pay you.", Color("#7f0000"))
 		Sfx.jingle("task_done")
 
 static func pay() -> void:

@@ -10,7 +10,7 @@
  },
  "tr_willow_seed": {
   "name": "Willow seed",
-  "examine": "It is already drooping. Plant it in a timber plot.",
+  "examine": "It's already drooping. Plant it in a timber plot.",
   "value": 120,
   "model": "seeds",
   "col": "#8aa85a",
@@ -37,7 +37,7 @@
  },
  "tr_elder_seed": {
   "name": "Elder seed",
-  "examine": "It is older than you are. Plant it in a timber plot.",
+  "examine": "It's older than you are. Plant it in a timber plot.",
   "value": 1900,
   "model": "seeds",
   "col": "#4a3a6a",
@@ -46,7 +46,7 @@
  },
  "tr_kingswood_seed": {
   "name": "Kingswood seed",
-  "examine": "It is standing to attention. Plant it in a timber plot.",
+  "examine": "It's standing to attention. Plant it in a timber plot.",
   "value": 4200,
   "model": "seeds",
   "col": "#a8542a",
@@ -100,7 +100,7 @@
  },
  "apple": {
   "name": "Apple",
-  "examine": "One a day, they say, and then do not say what happens.",
+  "examine": "One a day, they say, and then don't say what happens.",
   "value": 20,
   "model": "tr_fruit",
   "col": "#c8342a",
@@ -118,7 +118,7 @@
  },
  "quince": {
   "name": "Quince",
-  "examine": "Do not eat it like that. You will want to eat it like that.",
+  "examine": "Don't eat it like that. You'll want to eat it like that.",
   "value": 90,
   "model": "tr_fruit",
   "col": "#e0b830",
@@ -127,7 +127,7 @@
  },
  "cherries": {
   "name": "Cherries",
-  "examine": "They come in twos, and they do not like to be parted.",
+  "examine": "They come in twos, and they don't like to be parted.",
   "value": 160,
   "model": "tr_fruit",
   "col": "#9a1a2e",
@@ -136,7 +136,7 @@
  },
  "lemon": {
   "name": "Lemon",
-  "examine": "It looks cheerful. It is not.",
+  "examine": "It looks cheerful. It isn't.",
   "value": 260,
   "model": "tr_fruit",
   "col": "#f0dc3a",
@@ -145,7 +145,7 @@
  },
  "apple_pie": {
   "name": "Apple pie",
-  "examine": "It is cooling on somebody's windowsill, and the windowsill is you.",
+  "examine": "It's cooling on somebody's windowsill, and the windowsill is you.",
   "value": 130,
   "model": "pie",
   "col": "#d8a050",
@@ -171,7 +171,7 @@
  },
  "quince_jelly": {
   "name": "Quince jelly",
-  "examine": "It steadies the hand. It wobbles so that you do not have to.",
+  "examine": "It steadies the hand. It wobbles so that you don't have to.",
   "value": 420,
   "model": "jar",
   "col": "#e07a2a",
@@ -184,7 +184,7 @@
  },
  "cherry_cake": {
   "name": "Cherry cake",
-  "examine": "All the cherries have sunk. It is traditional.",
+  "examine": "All the cherries have sunk. It's traditional.",
   "value": 640,
   "model": "cake",
   "col": "#c8705a",
@@ -259,7 +259,7 @@
  },
  "tr_bronze_dart": {
   "name": "Bronze dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 5,
   "model": "thorn_dart",
   "col": "#c08a4a",
@@ -290,7 +290,7 @@
  },
  "tr_iron_dart": {
   "name": "Iron dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 8,
   "model": "thorn_dart",
   "col": "#8f8a86",
@@ -321,7 +321,7 @@
  },
  "tr_steel_dart": {
   "name": "Steel dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 17,
   "model": "thorn_dart",
   "col": "#c0c4c8",
@@ -352,7 +352,7 @@
  },
  "tr_cobalt_dart": {
   "name": "Cobalt dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 43,
   "model": "thorn_dart",
   "col": "#4a6fc8",
@@ -383,7 +383,7 @@
  },
  "tr_verdite_dart": {
   "name": "Verdite dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 93,
   "model": "thorn_dart",
   "col": "#4f9a5a",
@@ -414,7 +414,7 @@
  },
  "tr_sunsteel_dart": {
   "name": "Sunsteel dart",
-  "examine": "Throw it. Do not run after it.",
+  "examine": "Throw it. Don't run after it.",
   "value": 223,
   "model": "thorn_dart",
   "col": "#e8b04a",
@@ -492,7 +492,7 @@
  },
  "angler_potion_3": {
   "name": "Angler's draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 64,
   "model": "potion3",
   "col": "#4aa0b8",
@@ -502,7 +502,7 @@
  },
  "angler_potion_2": {
   "name": "Angler's draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 44,
   "model": "potion2",
   "col": "#4aa0b8",
@@ -512,7 +512,7 @@
  },
  "angler_potion_1": {
   "name": "Angler's draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 24,
   "model": "potion1",
   "col": "#4aa0b8",
@@ -522,7 +522,7 @@
  },
  "sneaking_potion_3": {
   "name": "Sneaking draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 84,
   "model": "potion3",
   "col": "#5a5a7a",
@@ -532,7 +532,7 @@
  },
  "sneaking_potion_2": {
   "name": "Sneaking draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 57,
   "model": "potion2",
   "col": "#5a5a7a",
@@ -542,7 +542,7 @@
  },
  "sneaking_potion_1": {
   "name": "Sneaking draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 30,
   "model": "potion1",
   "col": "#5a5a7a",
@@ -552,7 +552,7 @@
  },
  "workshop_potion_3": {
   "name": "Workshop draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 164,
   "model": "potion3",
   "col": "#b87a3a",
@@ -562,7 +562,7 @@
  },
  "workshop_potion_2": {
   "name": "Workshop draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 110,
   "model": "potion2",
   "col": "#b87a3a",
@@ -572,7 +572,7 @@
  },
  "workshop_potion_1": {
   "name": "Workshop draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 57,
   "model": "potion1",
   "col": "#b87a3a",
@@ -582,7 +582,7 @@
  },
  "greater_energy_potion_3": {
   "name": "Strong energy draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 344,
   "model": "potion3",
   "col": "#e8c040",
@@ -592,7 +592,7 @@
  },
  "greater_energy_potion_2": {
   "name": "Strong energy draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 230,
   "model": "potion2",
   "col": "#e8c040",
@@ -602,7 +602,7 @@
  },
  "greater_energy_potion_1": {
   "name": "Strong energy draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 117,
   "model": "potion1",
   "col": "#e8c040",
@@ -612,7 +612,7 @@
  },
  "greater_prayer_potion_3": {
   "name": "Strong candle draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 524,
   "model": "potion3",
   "col": "#60e0d0",
@@ -622,7 +622,7 @@
  },
  "greater_prayer_potion_2": {
   "name": "Strong candle draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 350,
   "model": "potion2",
   "col": "#60e0d0",
@@ -632,7 +632,7 @@
  },
  "greater_prayer_potion_1": {
   "name": "Strong candle draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 177,
   "model": "potion1",
   "col": "#60e0d0",
@@ -642,7 +642,7 @@
  },
  "greater_battle_potion_3": {
   "name": "Battle draught",
-  "examine": "3 doses. It smells like hard work.",
+  "examine": "3 sips. It smells like hard work.",
   "value": 1404,
   "model": "potion3",
   "col": "#c0302a",
@@ -652,7 +652,7 @@
  },
  "greater_battle_potion_2": {
   "name": "Battle draught, 2 sips",
-  "examine": "2 doses. It smells like hard work.",
+  "examine": "2 sips. It smells like hard work.",
   "value": 937,
   "model": "potion2",
   "col": "#c0302a",
@@ -662,7 +662,7 @@
  },
  "greater_battle_potion_1": {
   "name": "Battle draught, 1 sip",
-  "examine": "1 dose. It smells like hard work.",
+  "examine": "1 sip. It smells like hard work.",
   "value": 470,
   "model": "potion1",
   "col": "#c0302a",
@@ -742,7 +742,7 @@
  },
  "tr_ring_guild": {
   "name": "Guild ring",
-  "examine": "Rub it, and stand in front of any orders board that you have been near.",
+  "examine": "Rub it, and stand in front of any orders board you've been near.",
   "value": 1200,
   "model": "ring",
   "col": "#4aa9e8",
@@ -792,7 +792,7 @@
  },
  "tr_amulet_hush": {
   "name": "Amulet of hush",
-  "examine": "Most people look straight past you. It is not personal.",
+  "examine": "Most people look straight past you. It isn't personal.",
   "value": 4200,
   "model": "amulet",
   "col": "#3a3a52",
@@ -819,7 +819,7 @@
  },
  "tr_creel": {
   "name": "Fish creel",
-  "examine": "Fish go into it as you catch them. It holds 28. It will never smell of anything else.",
+  "examine": "Fish go into it as you catch them. It holds 28. It'll never smell of anything else.",
   "value": 0,
   "model": "tr_basket",
   "col": "#b09a5a",
@@ -1047,7 +1047,7 @@
  },
  "tr_grimoire": {
   "name": "Middling grimoire",
-  "examine": "It is trying to be ominous. It is doing its best.",
+  "examine": "It's trying to be ominous. It's doing its best.",
   "value": 5200,
   "model": "book",
   "col": "#5a2a3a",
@@ -1176,7 +1176,7 @@
  },
  "tr_box_3": {
   "name": "Banded strongbox",
-  "examine": "It does not rattle. It is too full.",
+  "examine": "It doesn't rattle. It's too full.",
   "value": 5200,
   "model": "tr_lockbox",
   "col": "#3a3a44",
@@ -1192,7 +1192,7 @@
  },
  "tr_old_bones": {
   "name": "Old bones",
-  "examine": "They have been down there long enough to have opinions.",
+  "examine": "They've been down there long enough to have opinions.",
   "value": 150,
   "model": "bigbone",
   "col": "#c8bc98",

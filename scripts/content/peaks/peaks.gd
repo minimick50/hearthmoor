@@ -86,7 +86,7 @@ func entered(area: String) -> void:
 func noted(kind: String, what: String, _n: int) -> void:
 	match kind:
 		"eat":
-			if what in WARM_FOOD: Game.flags["roof_warm"] = Game.clock + WARM_FOR; Game.say("You are warm all the way down to your feet.")
+			if what in WARM_FOOD: Game.flags["roof_warm"] = Game.clock + WARM_FOR; Game.say("You're warm all the way down to your feet.")
 		"mine":
 			if what == "hoarstone" and Goals.claimed("roof", "medium") and randf() < 1.0 / 6.0 and Game.can_hold("hoarstone"): Game.add_item("hoarstone"); Game.say("It splits in two, neatly, as if it had been waiting to.")
 		"smith": if what == "summer_lantern" and Quest.at("peaks_deposit", 1): Quest.to("peaks_deposit", 2)
@@ -118,17 +118,17 @@ func act(o: WorldObject, opt: String) -> bool:
 		"rent_book": _story(_rents)
 		"roof_strongbox": _dials()
 		"attic_door": _story(_door)
-		"attic_sign": Game.say("\"FLOOR POLISHED DAILY. You will go in a straight line until something stops you. This is also my view of life. - W.\"", Color("#5a3a1a"))
+		"attic_sign": Game.say("\"FLOOR POLISHED DAILY. You'll go in a straight line until something stops you. This is also my view of life. - W.\"", Color("#5a3a1a"))
 		"room_out":
-			if Lodger.fighting(): Game.say("The door closes behind you. It is the only thing up here with any manners.")
+			if Lodger.fighting(): Game.say("The door closes behind you. It's the only thing up here with any manners.")
 			Actions.travel(o, opt)
-		"room_stove": Game.say("It is cold. There is a label: ENGINEER CALLED. The date is 212 years ago." if Lodger._stove != int(o.data.n) else "It is lit! Stay close to it.")
+		"room_stove": Game.say("It's cold. There's a label: ENGINEER CALLED. The date is 212 years ago." if Lodger._stove != int(o.data.n) else "It's lit! Stay close to it.")
 		"slide_start":
 			if opt == "Best-times": Slide.times()
 			else: Slide.ask()
 		"ice_hole": Actions.fish(o, opt)
 		"patch":
-			if o.data.pid == "roof_frame" and not Quest.done("peaks_smoke"): Game.say("Sister Ashpan's herbs. She has labelled them NOT PARSLEY."); return true
+			if o.data.pid == "roof_frame" and not Quest.done("peaks_smoke"): Game.say("Sister Ashpan's herbs. She's labelled them NOT PARSLEY."); return true
 			return false
 		_: return false
 	return true
@@ -151,12 +151,12 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 			_story(_agreement)
 		"tea_tray":
 			if opt != "Admire": return false
-			Game.say("There is a picture of a nicer mountain on it.")
+			Game.say("There's a picture of a nicer mountain on it.")
 		"ash_incense":
 			if opt != "Burn": return false
 			if not Actions.need("prayer", 50, "keep your mind still for that long"): return true
 			if not Game.has_tool("tinderbox"): Game.say("You need a tinderbox."); return true
-			if flag("roof_incense") > 0: Game.say("One at a time. Any more and you would start to hum."); return true
+			if flag("roof_incense") > 0: Game.say("One at a time. Any more and you'd start to hum."); return true
 			Game.remove_item(item)
 			Game.flags["roof_incense"] = 120
 			Game.note("light", item)
@@ -187,7 +187,7 @@ func _story(f: Callable) -> void:
 func _lift(o: WorldObject) -> void:
 	var here: String = o.data.travel[1]
 	if not Quest.done("peaks_lift") and not Quest.at("peaks_lift", 3):
-		Game.say("The wheel does not turn. Hilda Winch, down in Downpipe, looks after it." if here != "downpipe" else "It has stopped, about halfway through a creak. Hilda Winch might know why.")
+		Game.say("The wheel doesn't turn. Hilda Winch, down in Downpipe, looks after it." if here != "downpipe" else "It's stopped, about halfway through a creak. Hilda Winch might know why.")
 		return
 	if Quest.at("peaks_lift", 3):
 		if here == "downpipe": _go(0, 1)
@@ -227,13 +227,13 @@ func _weigh(t: Talk) -> void:
 	if n == 0:
 		Quest.to("peaks_lift", 3)
 		Sfx.play("smith", 0.6)
-		await t.note("Hilda lets go of the brake. Nothing happens. It is the best nothing that you have ever seen.")
+		await t.note("Hilda lets go of the brake. Nothing happens. It's the best nothing you have ever seen.")
 		await t.npc("Both sides the same! Up you go. Take the lift book to Dame Ottilie, in the Long Hall. She likes to know who's been up.")
 		await t.npc("Funny thing. One ride a month to the top stop. Every month. And nobody's ever paid to come down.")
 		return
 	Sfx.play("hit", 0.6)
-	if n > 0: await t.note("The cage drops like a dropped cage. It is %s too heavy, and so, for a moment, are you." % ("a little" if n < 6 else "a lot"))
-	else: await t.note("The cage goes up very fast, and then stops very fast. It is %s too light." % ("a little" if n > -6 else "a lot"))
+	if n > 0: await t.note("The cage drops like a dropped cage. It's %s too heavy, and so, for a moment, are you." % ("a little" if n < 6 else "a lot"))
+	else: await t.note("The cage goes up very fast, and then stops very fast. It's %s too light." % ("a little" if n > -6 else "a lot"))
 	Game.player.hurt(mini(2, Game.hp - 1))
 	await t.npc("Not that, then. You're allowed to put weights on both sides, you know. People forget that.")
 
@@ -250,8 +250,8 @@ func _set_beacons() -> void: for o in Game.world.objects: if o.id == "roof_beaco
 func _beacon(o: WorldObject) -> void:
 	var n := int(o.data.n)
 	if Quest.stage("peaks_smoke") < 4:
-		if n > 0 or not Quest.started("peaks_smoke"): Game.say("It is a beacon, full of snow. The Sweeps say when it is lit, and they are not saying anything."); return
-		if Quest.stage("peaks_smoke") > 1: Game.say("You have sent your message. They have sent one back, more or less."); return
+		if n > 0 or not Quest.started("peaks_smoke"): Game.say("It's a beacon, full of snow. The Sweeps say when it is lit, and they're not saying anything."); return
+		if Quest.stage("peaks_smoke") > 1: Game.say("You've sent your message. They've sent one back, more or less."); return
 		_signal()
 		return
 	if _lit.has(n): Game.say("This one is burning nicely. %d to go." % (Map.BEACONS.size() - _lit.size())); return
@@ -266,7 +266,7 @@ func _beacon(o: WorldObject) -> void:
 	p.model.play("craft", 1.0)
 	p.busy = 3
 	Sfx.play("fire")
-	if _lit.is_empty(): Game.say("The first beacon catches. It will burn for %d seconds. Run!" % int(BURNS * DB.TICK), Color("#7f0000"))
+	if _lit.is_empty(): Game.say("The first beacon catches. It'll burn for %d seconds. Run!" % int(BURNS * DB.TICK), Color("#7f0000"))
 	_lit[n] = Game.ticks + BURNS
 	_set_beacons()
 	Game.add_xp("firemaking", float(DB.LOGS[log][1]))
@@ -285,7 +285,7 @@ func _beacon(o: WorldObject) -> void:
 	for k: int in _lit: _lit[k] = Game.ticks + 20
 	if Quest.at("peaks_smoke", 4):
 		Quest.to("peaks_smoke", 5)
-		Game.say("From up here you can see a small square light, high in the ice above the Chimney. There is no house there. Somebody closes a curtain.", Color("#7f0000"))
+		Game.say("From up here you can see a small square light, high in the ice above the Chimney. There's no house there. Somebody closes a curtain.", Color("#7f0000"))
 
 static func _left() -> int:
 	var first := 1 << 30
@@ -301,7 +301,7 @@ func _beacons() -> void:
 	var all := _lit.size() == Map.BEACONS.size()
 	_lit.clear()
 	_set_beacons()
-	if not all: Game.say("Far off, the first beacon goes out, and the others lose heart. You will have to start again.", Color("#7f0000"))
+	if not all: Game.say("Far off, the first beacon goes out, and the others lose heart. You'll have to start again.", Color("#7f0000"))
 static func _left_ticks() -> int:
 	var first := 1 << 30
 	for k: int in _lit: first = mini(first, int(_lit[k]))
@@ -311,7 +311,7 @@ func _signal(sent: Array = []) -> void:
 	if sent.is_empty():
 		if not Game.has_tool("tinderbox"): Game.say("You need a tinderbox."); return
 		if not Game.has("larch_logs", 3): Game.say("A signal takes 3 larch logs. Larches are the golden ones, in the woods below the town."); return
-	Game.hud.choose("Puffs so far: %s" % (", then ".join(sent) if not sent.is_empty() else "none"), ["A black puff.", "A white puff.", "A yellow puff.", "A blue puff.", "That is the message." if not sent.is_empty() else "Leave it."], func(i: int) -> void:
+	Game.hud.choose("Puffs so far: %s" % (", then ".join(sent) if not sent.is_empty() else "none"), ["A black puff.", "A white puff.", "A yellow puff.", "A blue puff.", "That's the message." if not sent.is_empty() else "Leave it."], func(i: int) -> void:
 		if i < 4:
 			Sfx.play("fire", 0.4)
 			if sent.size() == 3: _sent(sent + [SMOKE[i]])
@@ -327,9 +327,9 @@ func _sent(sent: Array) -> void:
 	var words: Array = read.map(func(c: String) -> String: return MEANS[c])
 	if read == ["black", "white", "yellow"]:
 		Quest.to("peaks_smoke", 2)
-		Game.say("\"Not warm. Come down.\" You wait. High up, the Chimney answers: one long grey puff. Grey is not in the book.", Color("#7f0000"))
+		Game.say("\"Not warm. Come down.\" You wait. High up, the Chimney answers: one long grey puff. Grey isn't in the book.", Color("#7f0000"))
 		return
-	Game.say("The Sweeps read it from the bottom: \"%s.\" %s" % [" ".join(words).capitalize().replace("_", " "), "An hour later a monk arrives with soup. It is good soup. It does not help." if "blue" in sent else "Nothing happens, in a puzzled sort of way."])
+	Game.say("The Sweeps read it from the bottom: \"%s.\" %s" % [" ".join(words).capitalize().replace("_", " "), "An hour later a monk arrives with soup. It's good soup. It doesn't help." if "blue" in sent else "Nothing happens, in a puzzled sort of way."])
 
 func _book(t: Talk) -> void:
 	await t.note("THE BOOK OF SMOKES. Black: \"not\". White: \"warm\". Yellow: \"come down\".")
@@ -338,9 +338,9 @@ func _book(t: Talk) -> void:
 
 # ---------------------------------------------------------------- the Chimney
 func _gate(t: Talk) -> void:
-	if Quest.stage("peaks_smoke") < 2: await t.note("You knock. There is a hatch. It opens, looks at you, and closes."); return
+	if Quest.stage("peaks_smoke") < 2: await t.note("You knock. There's a hatch. It opens, looks at you, and closes."); return
 	await t.other("flue", "Was that you, with the smoke? We've been arguing about it since lunch.")
-	await t.me("It said that the town is freezing.")
+	await t.me("It said the town is freezing.")
 	await t.other("flue", "Oh. I had \"warm soup\". You'd better come in. The Prior's by the Fire. He's always by the Fire. We worry about his eyebrows.")
 	Quest.to("peaks_smoke", 3)
 	Game.world.refresh_conditions()
@@ -349,7 +349,7 @@ func _gate(t: Talk) -> void:
 func _fire() -> void:
 	match Quest.stage("peaks_deposit"):
 		2:
-			if not Game.has("summer_lantern"): Game.say("You need the lantern. If you have lost it, you can make another: 3 hoarsteel bars and 10 blessed ash."); return
+			if not Game.has("summer_lantern"): Game.say("You need the lantern. If you've lost it, you can make another: 3 hoarsteel bars and 10 blessed ash."); return
 			Game.remove_item("summer_lantern")
 			Game.give("summer_lit")
 			Quest.to("peaks_deposit", 3)
@@ -360,7 +360,7 @@ func _fire() -> void:
 		3:
 			if Game.owns("summer_lit"): Game.say("Only embers now. The summer is in your lantern.")
 			else: Game.give("summer_lit"); Game.say("A little of it has crept back into the grate. You catch it again.")
-		_: Game.say("It has burned for 212 years. You hold your hands out. It smells of cut grass, which is odd." if not Quest.done("peaks_deposit") else ("A lantern hangs over the logs. The rent is paid up." if flag("lodger_stays") == 1 else "Just a fire now, with logs on it, like anybody's. The Sweeps are very proud of it."))
+		_: Game.say("It's burned for 212 years. You hold your hands out. It smells of cut grass, which is odd." if not Quest.done("peaks_deposit") else ("A lantern hangs over the logs. The rent is paid up." if flag("lodger_stays") == 1 else "Just a fire now, with logs on it, like anybody's. The Sweeps are very proud of it."))
 
 ## One log and one set of bones at a time. Both skills learn something.
 func _offer(bone := "") -> void:
@@ -388,13 +388,13 @@ func _offer(bone := "") -> void:
 		return true, 1)
 
 func _day_book(t: Talk) -> void:
-	await t.note("\"Year 1. Lit the Fire. Did not put anything on it. It burns anyway. Best not to ask.\"")
-	await t.note("\"Year 87. A new Brother asked what the Fire is made of. Told him: warmth. He was not satisfied. He is on ash duty.\"")
+	await t.note("\"Year 1. Lit the Fire. Didn't put anything on it. It burns anyway. Best not to ask.\"")
+	await t.note("\"Year 87. A new Brother asked what the Fire is made of. Told him: warmth. He wasn't satisfied. He's on ash duty.\"")
 	await t.note("\"Year 212. Is it me, or is it smaller?\"")
 
 # ---------------------------------------------------------------- the Crawlspace
 func _clear(o: WorldObject) -> void:
-	if Quest.stage("peaks_attic") < 2: Game.say("Behind it there is an office. Garth Girdler says that nobody has needed anything from it since his grandfather."); return
+	if Quest.stage("peaks_attic") < 2: Game.say("Behind it there's an office. Garth Girdler says nobody has needed anything from it since his grandfather."); return
 	if not Actions.need("mining", 60, "shift this much ceiling"): return
 	var pick := Game.best_tool("pickaxe", "mining")
 	if pick < 0: Game.say("You need a pickaxe for that."); return
@@ -412,20 +412,20 @@ func _clear(o: WorldObject) -> void:
 		Game.world.refresh_conditions()
 		p.refresh_gear()
 		Quest.to("peaks_attic", 3)
-		Game.say("The last stone rolls away. Behind it is a small, tidy office, and two hundred years of dust that would like to meet you.", Color("#7f0000"))
+		Game.say("The last stone rolls away. Behind it's a small, tidy office, and two hundred years of dust that would like to meet you.", Color("#7f0000"))
 		return false)
 
 func _rents(t: Talk) -> void:
 	await t.note("\"Room 1. Mrs. Ebb. Came on Monday. Paid. Left on Friday.\"   \"Room 2. Mr. Tull. Still here. Paid. Snores.\"")
-	await t.note("\"Room 3. Empty, because of the smell.\"   \"Room 4. Mr. Pock. Still here. Has not paid. Snores.\"")
-	await t.note("\"Room 5. Miss Ledge. Still here. Paid. Says that she does not snore. (She does.)\"")
-	await t.note("\"Top room. A Mr. Winter. Still here. Has not paid. Has never been heard at all, and that worries me.\"")
+	await t.note("\"Room 3. Empty, because of the smell.\"   \"Room 4. Mr. Pock. Still here. Hasn't paid. Snores.\"")
+	await t.note("\"Room 5. Miss Ledge. Still here. Paid. Says she doesn't snore. (She does.)\"")
+	await t.note("\"Top room. A Mr. Winter. Still here. Hasn't paid. Has never been heard at all, and that worries me.\"")
 
 const DIALS := [4, 2, 3]
 func _dials() -> void:
-	if Quest.stage("peaks_attic") < 3: Game.say("It is locked, and it is not yours."); return
+	if Quest.stage("peaks_attic") < 3: Game.say("It's locked, and it isn't yours."); return
 	if Quest.stage("peaks_attic") > 3 and Game.owns("tenancy_agreement"): Game.say("Only dust, and a receipt for the dust."); return
-	if Quest.stage("peaks_attic") > 3: Game.give("tenancy_agreement"); Game.say("There is a copy. Of course there is a copy."); return
+	if Quest.stage("peaks_attic") > 3: Game.give("tenancy_agreement"); Game.say("There's a copy. Of course there's a copy."); return
 	_turn([])
 
 func _turn(so_far: Array) -> void:
@@ -442,7 +442,7 @@ func _turn(so_far: Array) -> void:
 func _agreement(t: Talk) -> void:
 	await t.note("\"One room, top floor. Let to Mr. W. Winter, FOR ONE WINTER. No pets. No loud weather after ten.\"")
 	await t.note("\"Deposit: one (1) summer, in good condition. To be returned when he leaves.\"")
-	await t.note("\"Signed, W. Winter. Signed, O. Grate.\" Then, very small: \"We will just keep it in the chimney for now.\"")
+	await t.note("\"Signed, W. Winter. Signed, O. Grate.\" Then, very small: \"We'll just keep it in the chimney for now.\"")
 
 # ---------------------------------------------------------------- the attic
 ## On the polished floor you go on until something stops you.
@@ -486,7 +486,7 @@ func slide(from: Vector2i, way: Vector2i) -> void:
 
 func _door(t: Talk) -> void:
 	var a := Quest.stage("peaks_attic")
-	if a < 4: await t.note("You knock. There is a light under the door. After a moment, it goes out, and somebody very large holds their breath."); return
+	if a < 4: await t.note("You knock. There's a light under the door. After a moment, it goes out, and somebody very large holds their breath."); return
 	if a == 4:
 		await t.other("lodger", "If it's about the noise, I haven't made any.")
 		await t.me("It's about your agreement. It says one winter.")
@@ -494,7 +494,7 @@ func _door(t: Talk) -> void:
 		await t.me("Then why didn't you leave?")
 		await t.other("lodger", "I want my deposit back. One summer. It was a good one. You don't walk away from a summer.")
 		Quest.to("peaks_attic", 5)
-		await t.note("A piece of paper comes under the door, stiff with frost. It is a receipt: \"One summer. Kept in: the chimney.\"")
+		await t.note("A piece of paper comes under the door, stiff with frost. It's a receipt: \"One summer. Kept in: the chimney.\"")
 		await t.other("lodger", "Each year I write and ask. Each year they burn the letter. I can tell. It gets a tiny bit warmer.")
 		return
 	if Quest.at("peaks_deposit", 3):
@@ -502,7 +502,7 @@ func _door(t: Talk) -> void:
 		await t.me("I've brought your deposit.")
 		await t.other("lodger", "...Come in. Shoes off. Mind the step.")
 		Lodger.enter()
-		await t.note("He is as tall as the room. He looks into the lantern for a long time.")
+		await t.note("He's as tall as the room. He looks into the lantern for a long time.")
 		await t.other("lodger", "That's a fortnight.")
 		await t.me("There was some wear and tear.")
 		await t.other("lodger", "I LENT YOU A SUMMER.")
@@ -522,7 +522,7 @@ func gaffer() -> Array: return [
 	["peaks_lift", "You've been up in a rope lift? In my day we fell up mountains, and we were glad to."],
 	["peaks_smoke", "Smoke signals! I sent one once. It said \"help\". They brought soup."],
 	["peaks_attic", "A lodger who won't leave? I've a cousin like that. Smaller, though."],
-	["peaks_deposit", "You gave Winter his deposit back. And did I get mine, from the sea-front boarding house? I did not."]]
+	["peaks_deposit", "You gave Winter his deposit back. And did I get mine, from the sea-front boarding house? I didn't."]]
 
 # ---------------------------------------------------------------- people
 func talk(t: Talk, who: String, _opt: String) -> bool:
@@ -575,7 +575,7 @@ func _nettie(t: Talk) -> void:
 		1:
 			if not await t.take([["oak_plank", 8], ["rope", 2], ["steel_bar", 4]]): await t.npc("Eight oak planks, two ropes, four steel bars. Marl's got rope. He's got more rope than sense."); return
 			Quest.to("peaks_lift", 2)
-			await t.note("Hilda builds the cage around you. It turns out that you are also the test.")
+			await t.note("Hilda builds the cage around you. It turns out you're also the test.")
 			await t.npc("Now. Both sides the same, or somebody goes up quicker than they wanted. You and the cage are 14 stone heavier than the hook.")
 			await t.npc("Four weights: 1, 3, 9 and 27. In with you, on the hook, or on the floor. Ready?")
 			await _weigh(t)
@@ -609,7 +609,7 @@ func _ottilie(t: Talk) -> void:
 		Quest.finish("peaks_deposit")
 		return
 	if Quest.at("peaks_attic", 1):
-		await t.me("The Prior says that there's a lodger, at the top of the mountain.")
+		await t.me("The Prior says there's a lodger, at the top of the mountain.")
 		await t.npc("There's no lodger. There's a draught. We've always called it \"the lodger\", because it's there all year and it never... pays...")
 		await t.me("Would there be an agreement?")
 		await t.npc("There'd be an agreement if he was a mouse. The old ones are in the mine office, in the Crawlspace. The ceiling fell on it. Take a pickaxe.")
@@ -630,9 +630,9 @@ func _ottilie(t: Talk) -> void:
 func _damper(t: Talk) -> void:
 	match Quest.stage("peaks_smoke"):
 		3:
-			await t.npc("Two hundred and twelve years it has burned, and nobody has ever put a log on it. We took that as a sign that we were doing well.")
+			await t.npc("Two hundred and twelve years it's burned, and nobody has ever put a log on it. We took that as a sign we were doing well.")
 			await t.me("It looks small.")
-			await t.npc("It was over the mantelpiece when I was a boy. I told myself that I'd grown.")
+			await t.npc("It was over the mantelpiece when I was a boy. I told myself I'd grown.")
 			await t.me("What does it burn?")
 			await t.npc("We've a rule about that question. The rule is \"sweep\".")
 			Quest.to("peaks_smoke", 4)
@@ -655,13 +655,13 @@ func _damper(t: Talk) -> void:
 			await t.npc("He was here before the Chimney. The first Prior called him \"the lodger\". Nobody has seen him. We hear him turn over.")
 			await t.npc("The Fire is dying, and the mountain gets colder, and I begin to wonder if I should have asked a question in my life.")
 			if await Quest.offer(t, "peaks_attic", "I'll ask them for you."): await t.npc("Start with Dame Ottilie. If anybody lives anywhere in Eaveswick, a Dame Ottilie has a piece of paper about it.")
-		1: await t.npc("Dame Ottilie, in the Long Hall. She'll say that there's nobody. Wait. She can't bear a silence.")
+		1: await t.npc("Dame Ottilie, in the Long Hall. She'll say there's nobody. Wait. She can't bear a silence.")
 		2, 3: await t.npc("The mine office? I'd take a lamp. And a pickaxe. And a will.")
 		4: await t.npc("\"For one winter\"! Then... go and knock, I suppose. The Cold Attic is north of the lake. It never crossed our minds to knock.")
 		5:
 			await t.me("He's been waiting for his deposit. One summer. The receipt says: \"Kept in the chimney\".")
 			await t.npc("Well, there's nothing in the chimney. Only the...")
-			await t.note("You both look at the Long Fire. It smells of cut grass. Somewhere inside it there is a very small bee.")
+			await t.note("You both look at the Long Fire. It smells of cut grass. Somewhere inside it there's a very small bee.")
 			await t.npc("...Oh, no.")
 			await t.npc("The colder he made it, the more we burned. The more we burned, the less there was to give back. And so he stayed, and it got colder.")
 			Quest.finish("peaks_attic")
@@ -693,7 +693,7 @@ func _lodger(t: Talk) -> void:
 	Game.remove_item("summer_lit")
 	Quest.to("peaks_deposit", 5)
 	if flag("lodger_stays") == 1: await t.npc("Stay? As a... With a key? I've always had to let myself in through the roof."); await t.npc("Hang the lantern back in the Chimney, then. I can see it from my window. Go and tell Dame Whichever.")
-	else: await t.npc("Home. I'd better find my other shirt. I'll leave them the fortnight, once a year, on the way past. Fair's fair."); await t.npc("Tell Dame Whichever. And tell her that I'm not paying for the ceiling.")
+	else: await t.npc("Home. I'd better find my other shirt. I'll leave them the fortnight, once a year, on the way past. Fair's fair."); await t.npc("Tell Dame Whichever. And tell her I'm not paying for the ceiling.")
 
 func _hob(t: Talk) -> void:
 	if Quest.at("peaks_attic", 2) or Quest.at("peaks_attic", 3): await t.npc("The old office? It's at the end of the middle tunnel, under the ceiling. The dials on the box count the tenants. The rent book's on a stand.")
@@ -717,7 +717,7 @@ func _ashpan(t: Talk) -> void:
 	if not Quest.done("peaks_smoke"): await t.npc("Oh! A visitor! Don't touch anything. If you touch it I'll have to clean it. ...Go on, then."); return
 	await t.npc("I do the ash. Somebody has to. You may use the herb bed by the wall. I've done the weeds. I've done them alphabetically.")
 	if Quest.done("peaks_attic"): await t.npc("Two blessed ash and some silverthyme make incense, from level 58 Kindling. Burn it, and your prayers come back while you work.")
-	else: await t.npc("The altar makes blessed ash. I've a use for it, but the Prior says that I'm not to tell anybody until things settle down upstairs.")
+	else: await t.npc("The altar makes blessed ash. I've a use for it, but the Prior says I'm not to tell anybody until things settle down upstairs.")
 
 func shots(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").shots(self, t)
 func test(t: Node) -> void: await load("res://scripts/content/peaks/checks.gd").run(self, t)

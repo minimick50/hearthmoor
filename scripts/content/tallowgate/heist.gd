@@ -19,7 +19,7 @@ static func tables(t: Dictionary) -> void:
 		d.merge(extra, true)
 		return d
 	t.NPCS.merge({
-		"harriet": {"name": "Silk Harriet", "examine": "You are fairly sure that she was over there a moment ago.", "model": "human", "look": "harriet", "options": ["Talk-to", "Trade"], "shop": "night_market", "if": func() -> bool: return Quest.done("night")},
+		"harriet": {"name": "Silk Harriet", "examine": "You're fairly sure she was over there a moment ago.", "model": "human", "look": "harriet", "options": ["Talk-to", "Trade"], "shop": "night_market", "if": func() -> bool: return Quest.done("night")},
 		"bartram": {"name": "Bartram", "examine": "He counts his steps out loud.", "model": "human", "look": "watchman", "options": ["Talk-to"]},
 		"osgood": {"name": "Osgood", "examine": "He counts his steps too, but not as well.", "model": "human", "look": "watchman", "options": ["Talk-to"]}})
 	t.LOOKS["harriet"] = look.call("#b8805a", "#0f0f14", "#2a1f2e", "#1f1f28", "#8a3a7a", ["hair_tail", "jerkin", "sleeves", "trousers", "shoes", "cape"], {"cape": "#4a1f4a", "build": {"chest": [0.88, 1, 0.94], "head": [0.96, 0.97, 0.96]}})
@@ -30,8 +30,8 @@ static func tables(t: Dictionary) -> void:
 		"museum_case": {"name": "Display case", "model": "bookshelf", "opt": ["Look-at", "Donations"], "ex": "Every card in it has your name on.", "h": 1.9},
 		"wall_safe": {"name": "Wall safe", "model": "painting", "opt": ["Crack"], "ex": "A painting of a safe. No. A safe.", "h": 1.8}})
 	t.QUESTS["heist"] = {"giver": "harriet", "name": "One Careful Owner", "points": 2, "region": "Tallowgate", "level": "Medium", "length": "Medium", "start": "Talk to Silk Harriet in the Snuff, the dark house by the Pit in Tallowgate. She only comes out for people who have met the Evening Staff.", "needs": {"quests": ["night"], "skills": {"thieving": 38, "agility": 25, "crafting": 20}}, "icon": "wax_candle",
-		"stages": {1: "The Evening Staff want the First Candle: three hundred years old, never lit, on the top floor of the museum. First I should ask the two guards about their rounds. They stand outside the museum by day.", 2: "Bartram takes twelve steps and turns. Osgood says eight. I need a candle to leave in its place: honey, for the wax, and thread. Honey comes from the hives at Millbrook, or a greengrocer. Then I should tell Harriet that I am ready.", 3: "It is night in the museum. The case is at the far end of the top floor. Guards see five paces in front of them, and nothing behind. I can hide behind a curtain. If I am seen I will be shown to the door, politely.", 4: "I have the First Candle. I should take it to Harriet.", 5: "It is a fake. So is everything else in the museum. I should have a word with Mr. Thackle."},
-		"rewards": {"xp": {"thieving": 5000, "agility": 2500}, "text": ["The night market", "Wall safes in eight houses, from level 50 Sleight", "The museum shows what you have found, and pays you for it"]}}
+		"stages": {1: "The Evening Staff want the First Candle: three hundred years old, never lit, on the top floor of the museum. First I should ask the two guards about their rounds. They stand outside the museum by day.", 2: "Bartram takes twelve steps and turns. Osgood says eight. I need a candle to leave in its place: honey, for the wax, and thread. Honey comes from the hives at Millbrook, or a greengrocer. Then I should tell Harriet I'm ready.", 3: "It's night in the museum. The case is at the far end of the top floor. Guards see five paces in front of them, and nothing behind. I can hide behind a curtain. If I'm seen I'll be shown to the door, politely.", 4: "I have the First Candle. I should take it to Harriet.", 5: "It's a fake. So is everything else in the museum. I should have a word with Mr. Thackle."},
+		"rewards": {"xp": {"thieving": 5000, "agility": 2500}, "text": ["The night market", "Wall safes in eight houses, from level 50 Sleight", "The museum shows what you've found, and pays you for it"]}}
 	t.DIARIES.tallowgate.tiers.medium.tasks.append(["tg_m7", "Finish One Careful Owner", {"do": ["quest", "heist"]}])
 	t.DIARIES.tallowgate.tiers.hard.tasks.append_array([["tg_h6", "Crack 50 wall safes", {"do": ["steal", "wall_safe"], "n": 50}], ["tg_h7", "Reach wave 15 in the Pit", {"do": ["kill", "pit_wave_15"]}]])
 
@@ -54,14 +54,14 @@ static func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
 		"candle_case": _case(opt)
 		"curtain":
-			if not Quest.at("heist", 3): Game.say("You look behind the curtain. There is a wall."); return true
+			if not Quest.at("heist", 3): Game.say("You look behind the curtain. There's a wall."); return true
 			_hidden = true
 			_was = Game.player.tile
 			Game.say("You stand behind the curtain and think thin thoughts. Nobody can see you until you move.")
 		"museum_case":
-			if not Quest.done("heist"): Game.say("Eleven identical pots. The card says that they are all different.")
+			if not Quest.done("heist"): Game.say("Eleven identical pots. The card says they're all different.")
 			elif opt == "Donations": _donate()
-			else: Game.say("The museum shows %d of the %d things that you could find. Your journal keeps the list." % [Game.found.size(), _all()])
+			else: Game.say("The museum shows %d of the %d things you could find. Your journal keeps the list." % [Game.found.size(), _all()])
 		"wall_safe": _crack(o)
 		_: return false
 	return true
@@ -76,7 +76,7 @@ static func _donate() -> void:
 	var paid := flag("museum_paid")
 	if paid >= THANKS.size(): Game.say("Mr. Thackle has run out of money, and very nearly out of thanks."); return
 	var r: Array = THANKS[paid]
-	if Game.found.size() < int(r[0]): Game.say("There is a jar marked FOR THE FINDER. It opens when you have found %d different things. You have found %d." % [r[0], Game.found.size()]); return
+	if Game.found.size() < int(r[0]): Game.say("There's a jar marked FOR THE FINDER. It opens when you've found %d different things. You've found %d." % [r[0], Game.found.size()]); return
 	Game.flags["museum_paid"] = paid + 1
 	Game.give("coins", r[1])
 	Game.give(r[2], r[3])
@@ -134,7 +134,7 @@ static func _post(box: Rect2i) -> void:
 		_guards.append({"who": n, "way": ROUNDS[i], "next": 1, "face": Vector2i(1, 0)})
 	Game.world._wake()
 	Game.world.mood = "night"
-	Game.say("It is very quiet. Two pairs of boots go round, and round.")
+	Game.say("It's very quiet. Two pairs of boots go round, and round.")
 
 static func _clear() -> void:
 	for g: Dictionary in _guards: if is_instance_valid(g.who): Game.world.remove_npc(g.who)
@@ -145,11 +145,11 @@ static func _clear() -> void:
 static func _caught(n: Npc) -> void:
 	n.say("We're closed.")
 	_clear()
-	Actions.travel_fade(Vector2i(114, 181), "\"We're closed,\" says the guard, and shows you to the door. He does not even ask what you were doing. It is almost insulting.")
+	Actions.travel_fade(Vector2i(114, 181), "\"We're closed,\" says the guard, and shows you to the door. He doesn't even ask what you were doing. It's almost insulting.")
 
 # ---------------------------------------------------------------- safes
 static func _crack(o: WorldObject) -> void:
-	if not Quest.done("heist"): Game.say("It is a painting. You are almost sure that it is a painting."); return
+	if not Quest.done("heist"): Game.say("It's a painting. You're almost sure it's a painting."); return
 	if not Actions.need("thieving", 50, "crack this safe"): return
 	var p: Player = Game.player
 	if p.busy > 0: return
@@ -179,7 +179,7 @@ static func talk(t: Talk, who: String) -> bool:
 			_ask(0)
 		"osgood":
 			await t.npc("Eight steps, me. Easily. Quick as a cat.")
-			if Quest.at("heist", 1): await t.note("You watch him do it. It is sixteen, and he stops for a biscuit.")
+			if Quest.at("heist", 1): await t.note("You watch him do it. It's sixteen, and he stops for a biscuit.")
 			_ask(1)
 		"thackle":
 			if not Quest.at("heist", 5): return false
@@ -192,7 +192,7 @@ static func talk(t: Talk, who: String) -> bool:
 			Game.flags["thackle_kept"] = 1 if kept == 0 else 0
 			Quest.finish("heist")
 			await t.npc("Then help me fill it. Properly. Whatever you find out there, tell me about it, and I'll put it in a case with your name on the card." if kept == 0 else "Yes. She'll be very quiet about it, and that's worse. But help me fill it. Whatever you find out there, I'll put it in a case with your name on.")
-			await t.npc("Harriet won't mind. She says that it's the best joke anybody has ever played on her.")
+			await t.npc("Harriet won't mind. She says it's the best joke anybody has ever played on her.")
 		_: return false
 	return true
 
@@ -220,8 +220,8 @@ static func _harriet(t: Talk) -> void:
 			Quest.to("heist", 5)
 			await t.item("first_candle", "Harriet scratches it with a thumbnail, and turns it over. She looks at the bottom for some time.")
 			await t.npc("Fourpence.")
-			await t.note("She laughs until she has to sit down. It is the only noise that anybody has ever heard her make.")
-			await t.npc("Go and ask him. Go on. I want to know if any of it's real.")
+			await t.note("She laughs until she has to sit down. It's the only noise that anybody has ever heard her make.")
+			await t.npc("Go and ask him. Go on. I want to know if any of it is real.")
 		5: await t.npc("Ask Thackle. I'd do it myself, but I'd laugh.")
 		_:
 			await t.npc("The market's open. It's always open. You just have to be somewhere you shouldn't.")

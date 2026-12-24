@@ -15,9 +15,9 @@ const KINDS := {
 	"haze": ["Golden haze", "The air goes thick and gold.", "Your breath comes back faster."],
 	"rain": ["Rain", "It starts to rain.", "Fish bite better, and crops grow faster."],
 	"mist": ["Mist", "Mist comes up off the ground.", "Animals walk into traps, and nobody sees your hands."],
-	"storm": ["Storm", "The sky goes a bad colour, and there is a rumble.", "Spells hit harder. So does the sky."],
+	"storm": ["Storm", "The sky goes a bad colour, and there's a rumble.", "Spells hit harder. So does the sky."],
 	"snow": ["Snow", "It begins to snow.", "Lighting fires teaches you more. You mean it."],
-	"dust": ["Blown sand", "The wind picks up, and the desert comes with it.", "It scours the rocks clean. They are easier to dig."]}
+	"dust": ["Blown sand", "The wind picks up, and the desert comes with it.", "It scours the rocks clean. They're easier to dig."]}
 ## What each kind does, by the thing it does it to.
 const HELP := {"rain": {"fish": 1.25}, "storm": {"fish": 1.1, "spell": 1.12}, "mist": {"trap": 1.25, "steal": 1.35}, "haze": {"breath": 1.8}, "snow": {"kindle": 1.25}, "dust": {"dig": 1.2}, "fair": {}}
 

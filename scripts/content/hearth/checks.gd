@@ -15,13 +15,13 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(not Scene.playing and p.tile == Vector2i(60, 63) and Game.hud.fader.color.a == 0.0, "somebody comes up the road")
 	# ---------------- Keeping the Fire
 	Game.add_xp("mining", 10.0)
-	t.check(int(Hearth.all().day.mining) == 1 and Hearth.warmth() == 0.0, "the ashes keep count, but do not burn")
+	t.check(int(Hearth.all().day.mining) == 1 and Hearth.warmth() == 0.0, "the ashes keep count, but don't burn")
 	for i in 9: Game.add_xp("mining", 1.0)
 	Hearth.all().date = Hearth.today() - 1
 	Game.add_xp("fishing", 1.0)
 	t.check(int(Hearth.all().ever.mining) == 10, "and they still have it the day after")
 	t.near(k.hearth())
-	t.check(k.hearth().options() == ["Look-at"] and k.hearth().model_id == "ha_cold", "it is out")
+	t.check(k.hearth().options() == ["Look-at"] and k.hearth().model_id == "ha_cold", "it's out")
 	await t.talk("ha_wilf", {"something to burn": 1})
 	t.check(Quest.at("keeping", 1), "Wilf is given a hand")
 	await t.talk("ha_wilf", {})
@@ -46,12 +46,12 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(Hearth.warmth() - was > same * 1.8, "a change feeds it better than more of the same: %.0f against %.0f" % [Hearth.warmth() - was, same])
 	was = Hearth.warmth()
 	Game.add_xp("hitpoints", 1.0)
-	t.check(Hearth.warmth() == was, "being hurt is not a skill")
+	t.check(Hearth.warmth() == was, "being hurt isn't a skill")
 	# ---------------- making things
 	t.check(Hearth.offers() == ["table", "lamps", "beds"], "three things to choose from")
 	t.check(not Hearth.begin("hood") and Hearth.begin("table"), "one of them is begun")
 	var site: WorldObject = k._thing("table")
-	t.check(site.visible and site.model_id == "ha_site" and w.is_blocked(site.tile), "and there is a building site")
+	t.check(site.visible and site.model_id == "ha_site" and w.is_blocked(site.tile), "and there's a building site")
 	Game.inv.fill(null)
 	Game.give("normal_plank", 1); Game.give("oak_plank", 1); Game.give("steel_platebody", 1)
 	t.near(site)
@@ -60,7 +60,7 @@ static func run(t: Node, k: Pack) -> void:
 	for i in 6: Game.give("normal_plank")
 	for i in 12: Game.give("bread")
 	k.act(site, "Give")
-	t.check(Hearth.has("table") and Game.count("bread") == 2 and Hearth.site() == "" and site.model_id == "ha_table", "it is finished, and the rest is still yours")
+	t.check(Hearth.has("table") and Game.count("bread") == 2 and Hearth.site() == "" and site.model_id == "ha_table", "it's finished, and the rest is still yours")
 	Game.hp = 1; Game.energy = 5.0
 	k.act(site, "Eat")
 	t.check(Game.hp == Game.max_hp() and Game.energy == 100.0, "a good meal")
@@ -79,7 +79,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(is_equal_approx(float(Game.xp[fav[0]]) - had, 125.0), "which are learned faster")
 	t.check(not Hearth.sit(), "once a day as well")
 	Game.clock += Hours.LONG + 1.0
-	t.check(Hearth.favoured().is_empty() and Hearth.sit() and not Hearth.favoured().any(func(s: String) -> bool: return s in fav), "the next day it is something else")
+	t.check(Hearth.favoured().is_empty() and Hearth.sit() and not Hearth.favoured().any(func(s: String) -> bool: return s in fav), "the next day it's something else")
 	# ---------------- everything
 	Game.xp = Game.xp.duplicate()
 	var paid := false
@@ -120,7 +120,7 @@ static func run(t: Node, k: Pack) -> void:
 	by.spawn = from; by.place(was_at)
 	for n in w.npcs:
 		if not Hearth.in_town(n.tile) or k.PLAYERS.has(n.id): continue
-		if n.id == "ha_ned" or n.max_hp <= 0 and n.present(): t.check(not w.is_blocked(n.tile), "%s is not built into anything" % n.def.name)
+		if n.id == "ha_ned" or n.max_hp <= 0 and n.present(): t.check(not w.is_blocked(n.tile), "%s isn't built into anything" % n.def.name)
 	for q: Array in [["bank", 51, 55], ["bakery", 76, 56], ["smithy", 51, 68], ["shop", 76, 68], ["chapel", 62, 50], ["tower", 60, 76], ["tannery", 68, 76], ["herbs", 50, 77], ["archers", 76, 48], ["Rhea", 50, 47], ["west", 40, 62], ["south", 63, 84], ["east", 92, 62]]:
 		var way := w.find_path(hub, Vector2i(q[1], q[2]))
 		t.check(not way.is_empty() and way[-1] == Vector2i(q[1], q[2]), "the way to the %s is open" % q[0])
@@ -134,14 +134,14 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(int(Game.flags.get("lucky", 0)) == 1, "a wish")
 	for lv: int in [1, 30, 100]:
 		Game.xp.farming = float(DB.xp_for(lv))
-		t.check(k._bunch().all(func(i: Array) -> bool: return DB.items.has(i[0])), "there is something to pick at level %d" % lv)
+		t.check(k._bunch().all(func(i: Array) -> bool: return DB.items.has(i[0])), "there's something to pick at level %d" % lv)
 	p.teleport(hub); Game.energy = 50.0; Game.running = true
 	p.walk_to(Vector2i(56, 62)); t.ticks(4)
 	t.check(Game.energy >= 50.0, "running costs nothing by lantern light")
 	t.check(Actions._care(k._thing("oven")) == 0.0, "nothing burns in the town oven")
 	Game.inv.fill(null)
 	Game.give("steel_sword")
-	t.check(not HearthView.finds(DB.worth("steel_sword")).is_empty(), "there is always something on the shelf")
+	t.check(not HearthView.finds(DB.worth("steel_sword")).is_empty(), "there's always something on the shelf")
 	Game.hud.auto_choose = 0
 	k.act(k._thing("swap"), "Swap")
 	t.check(not Game.has("steel_sword") and Game.free_slots() == Game.INV_SIZE - 1, "leave one, take one")
@@ -170,7 +170,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(seen >= 1 and Game.hp >= Game.max_hp() and ned.tile == Vector2i(70, 48), "Ned swings %d heavy blows, and nobody is hurt" % seen)
 	p.stop()
 	# Words for everything
-	for s: String in DB.SKILLS: t.check(s == "hitpoints" or k.Words.SAYS.has(s), "there is something to say about %s" % s)
+	for s: String in DB.SKILLS: t.check(s == "hitpoints" or k.Words.SAYS.has(s), "there's something to say about %s" % s)
 	var d := JSON.parse_string(JSON.stringify(Game.to_dict())) as Dictionary
 	Game.from_dict(d)
 	k.started()

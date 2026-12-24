@@ -38,7 +38,7 @@ static func _travel(k: Pack, t: Node, w: World, p: Player) -> void:
 		Game.quests["low_road"] = 100
 		t.check(Travel.go("ship", s) and not w.is_blocked(p.tile), "the ship sails to " + s)
 		var bell: Array = w.objects.filter(func(o: WorldObject) -> bool: return o.data.has("travel") and o.data.travel[0] == "ship" and o.data.travel[1] == s)
-		t.check(not bell.is_empty() and (bell[0].beside(p.tile) or not w.path_to_entity(p.tile, bell[0]).is_empty()), "there is a bell to ring at " + s)
+		t.check(not bell.is_empty() and (bell[0].beside(p.tile) or not w.path_to_entity(p.tile, bell[0]).is_empty()), "there's a bell to ring at " + s)
 	Travel.go("ship", "verge")
 	Game.running = true
 	var way: Array = w.find_path(p.tile, k.at(30, 57))
@@ -67,7 +67,7 @@ static func _nearly(k: Pack, t: Node, w: World, p: Player) -> void:
 	p.interact(up, "Climb-up")
 	t.ticks(3)
 	t.check(w.map.zone_at(p.tile).get("kind", "") == "up" and p.position.y > 5.0, "you are Upstairs, %.1f up" % p.position.y)
-	t.check(w.region_name() == "Upstairs", "and it is called %s" % w.region_name())
+	t.check(w.region_name() == "Upstairs", "and it's called %s" % w.region_name())
 	await t.talk("perch", {})
 	t.check(Quest.done("verge_nearly"), "the lost people were upstairs")
 	for q in ["bank_chest", "top_hole", "patch"]: t.check(not w.objects.filter(func(o: WorldObject) -> bool: return o.id == q and w.map.zone_at(o.tile).get("kind", "") == "up" and Rect2i(k.inside("Upstairs"), Map.TOP.size).has_point(o.tile)).is_empty(), "Upstairs has a " + q)
@@ -107,7 +107,7 @@ static func _course(k: Pack, t: Node, p: Player) -> void:
 	t.check(k.flag("verge_laps") == 1, "once round the Long Way Round")
 	var gain: float = Game.xp.agility - before
 	print("    a lap of the Long Way Round: %d XP in %d ticks, %d an hour" % [gain, ticks, int(gain / (ticks * 0.6) * 3600.0)])
-	t.check(gain / (ticks * 0.6) * 3600.0 < 75000.0, "a lap is not worth too much")
+	t.check(gain / (ticks * 0.6) * 3600.0 < 75000.0, "a lap isn't worth too much")
 	Game.xp["agility"] = float(DB.xp_for(40))
 	k._obstacle(k.find("tree_rope"))
 	t.check(p.busy == 0, "level 40 stays on the platform")
@@ -122,7 +122,7 @@ static func _king(k: Pack, t: Node, w: World, p: Player) -> void:
 	var ways := [0]
 	var good := [false]
 	_ways([], k, ways, good)
-	t.check(ways[0] == 1 and good[0], "there is one way over the tiles, and it is the right one (%d)" % ways[0])
+	t.check(ways[0] == 1 and good[0], "there's one way over the tiles, and it's the right one (%d)" % ways[0])
 	for q: Array in [[0, 0], [3, 3]]:
 		p.teleport(o + Vector2i(3, 8))
 		t.ticks(1)
@@ -134,11 +134,11 @@ static func _king(k: Pack, t: Node, w: World, p: Player) -> void:
 	_walk(t, [o + Vector2i(5, -1)])
 	t.check(Quest.at("verge_king", 2), "over the tiles")
 	k.act(k.find("plant_label"), "Read")
-	t.check(Quest.at("verge_king", 3) and Game.has("label_rubbing"), "there is no king")
+	t.check(Quest.at("verge_king", 3) and Game.has("label_rubbing"), "there's no king")
 	_walk(t, [o + Vector2i(3, 9)])
 	t.check(p.tile == o + Vector2i(3, 9), "the tiles are asleep on the way back")
 	await t.talk("orme", {})
-	t.check(Quest.at("verge_king", 4), "it is a flowerpot")
+	t.check(Quest.at("verge_king", 4), "it's a flowerpot")
 	k.act(k.find("verge_sluice"), "Turn-wheel")
 	t.check(Quest.at("verge_king", 4), "the wheel is stuck")
 	Game.give("drumwood_logs", 3)
@@ -281,7 +281,7 @@ static func _winifred(k: Pack, t: Node, w: World, p: Player) -> void:
 	var three := 0
 	var five := 5
 	k._poured(4, three, five)
-	t.check(Quest.at("verge_winifred", 2) and not Game.has("four_cups"), "five cups are not four")
+	t.check(Quest.at("verge_winifred", 2) and not Game.has("four_cups"), "five cups aren't four")
 	for turn in 2:
 		var n := mini(five, 3 - three)
 		three += n

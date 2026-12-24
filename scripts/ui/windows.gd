@@ -81,7 +81,7 @@ func open_bank() -> void:
 func open_day() -> void:
 	open("day", "The Day So Far", Vector2(470, 420), "parchment")
 	var v := Ui.scroll(win, Rect2(24, 50, 428, 346))
-	if hud.chat.lines.is_empty(): Ui.label(v, "Nothing yet. It is early.", Vector2.ZERO, Color.BLACK, 18, 410)
+	if hud.chat.lines.is_empty(): Ui.label(v, "Nothing yet. It's early.", Vector2.ZERO, Color.BLACK, 18, 410)
 	for l: Array in hud.chat.lines: Ui.label(v, l[0] if l[3] == 1 else "%s  (%d times)" % [l[0], l[3]], Vector2.ZERO, l[4], 18, 410)
 	await get_tree().process_frame
 	if win_name == "day" and is_instance_valid(v): (v.get_parent() as ScrollContainer).scroll_vertical = 1 << 20
@@ -111,7 +111,7 @@ func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable)
 
 func _fill_bank() -> void:
 	Ui.clear(bank_grid)
-	bank_info.text = "%d kinds of thing (there is no limit), worth %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
+	bank_info.text = "%d kinds of thing (there's no limit), worth %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
 	# The tabs. Drag an item on to one, or right-click it.
 	Ui.clear(_tab_bar)
 	var last := 0
@@ -224,7 +224,7 @@ func take_back() -> void:
 	if sold.is_empty(): return
 	var cost: int = int(sold[1]) * int(sold[2])
 	var st := stock(shop_id)
-	if Game.count("coins") < cost: Game.say("You have already spent some of what they gave you for that."); return
+	if Game.count("coins") < cost: Game.say("You've already spent some of what they gave you for that."); return
 	if cost > 0: Game.remove_item("coins", cost)
 	st[sold[0]] = maxi(0, int(st.get(sold[0], 0)) - int(sold[1]))
 	Game.give(sold[0], sold[1])
@@ -262,7 +262,7 @@ func shop_buy(id: String, n: int) -> void:
 	if DB.stackable(id):
 		got = mini(most, Game.count("coins") / buy_price(id))
 		if got > 0:
-			if not Game.can_hold(id): Game.no_room("There is not enough room in your satchel."); return
+			if not Game.can_hold(id): Game.no_room("There isn't enough room in your satchel."); return
 			Game.remove_item("coins", got * buy_price(id))
 			Game.add_item(id, got)
 	else:
@@ -270,7 +270,7 @@ func shop_buy(id: String, n: int) -> void:
 			Game.remove_item("coins", buy_price(id))
 			if Game.free_slots() == 0:
 				Game.add_item("coins", buy_price(id))
-				Game.no_room("There is not enough room in your satchel.")
+				Game.no_room("There isn't enough room in your satchel.")
 				break
 			Game.add_item(id)
 			got += 1
@@ -419,7 +419,7 @@ static func unlocks_at(skill: String, level: int) -> Array:
 	for u: Array in unlocks(skill): if int(u[0]) == level and o.size() < 3: o.append(u[1])
 	return o
 
-const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They are made of motes.", "prayer": "Lay bones to rest. Rest by the candles in a chapel, and yours will burn again.",
+const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Rest by the candles in a chapel, and yours will burn again.",
 	"mining": "Dig in the rocks at the Ironback Mine.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Fish at the docks, in the river and in Willow Pond.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Fell trees with an axe.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
 	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
 	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Set traps near animals and check them, or net butterflies. Start at the Trapper's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
@@ -649,7 +649,7 @@ func open_log(section: String) -> void:
 		s.custom_minimum_size = Vector2(48, 44)
 		s.put(id, 1)
 		s.unknown = not Game.found.has(id)
-		s.entries = func() -> Array: return [entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine if Game.found.has(id) else "%s. You have not found one yet." % DB.item_name(id)))]
+		s.entries = func() -> Array: return [entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine if Game.found.has(id) else "%s. You haven't found one yet." % DB.item_name(id)))]
 		g.add_child(s)
 
 ## Every piece of music. Those that have been heard can be played at any time.
@@ -695,15 +695,15 @@ func open_settings() -> void:
 	toggle.call("ink", "Ink lines", "An outline round everything. Turn it off if the game is slow.", func(_on: bool) -> void: Settings.write("ink_asked", true))
 	toggle.call("far_view", "See further", "Draws more of the world. This one costs time too.")
 	toggle.call("grass", "Grass", "Real grass in the meadows near you. It costs a little time.")
-	toggle.call("day_turns", "Day and night", "If off, it is always the middle of the afternoon.")
-	toggle.call("weather", "Weather", "If off, it is always fair.")
+	toggle.call("day_turns", "Day and night", "If off, it's always the middle of the afternoon.")
+	toggle.call("weather", "Weather", "If off, it's always fair.")
 	toggle.call("flashes", "Flashes and jolts", "Lightning, and a shake when something heavy lands.")
 	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
 	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
 	toggle.call("strokes", "Rings while you work", "Press Space as one closes, for an extra go.")
 	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
-	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that is above your level." % Fingers.hold())
+	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that's above your level." % Fingers.hold())
 	var y := 384.0
 	# The other adventurers: how many there are, and how much they say.
 	for q: Array in [["Other adventurers", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["What they say", "crowd_chat", ["All", "Quiet", "Off"]]]:

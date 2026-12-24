@@ -43,7 +43,7 @@ static func run(t: Node, k: Pack) -> void:
 		if p.dist(k._moth.tile) > 3: p.walk_to(k._moth.tile)
 		Game.energy = 100.0; Game.running = true
 		t.ticks(1)
-	t.check(Quest.at("moths", 3) and k.open_now() and _obj("mo_stall_silk").visible, "and there is a market, %d ticks later" % steps)
+	t.check(Quest.at("moths", 3) and k.open_now() and _obj("mo_stall_silk").visible, "and there's a market, %d ticks later" % steps)
 	t.check(w.is_blocked(_obj("mo_stall_silk").tile), "with stalls in the way")
 	for id: String in ["mo_dimity", "mo_sibbe", "mo_cuthbert", "mo_baker"]:
 		var n := _npc(id)

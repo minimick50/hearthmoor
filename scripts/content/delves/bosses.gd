@@ -149,7 +149,7 @@ static func _candles(on: bool) -> void:
 	for o in Game.world.objects: if o.id == "dl_wick": o.set_model("dl_candle_on" if on else "dl_candle_off")
 static func _burning() -> Array: return Game.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "dl_wick" and o.model_id == "dl_candle_on")
 static func snuff(o: WorldObject) -> void:
-	if o.model_id != "dl_candle_on": Game.say("It is already out."); return
+	if o.model_id != "dl_candle_on": Game.say("It's already out."); return
 	o.set_model("dl_candle_off")
 	Game.say("You pinch it out.")
 
@@ -249,7 +249,7 @@ static func _blast(n: Npc) -> void:
 	_later(8, func() -> void:
 		Sfx.play("magic")
 		for q in _floor(): if not hidden(n.center_tile(), q): R.mark(q, "#c0e8ff", 2, "boss")
-		if not hidden(n.center_tile(), Game.player.tile): _hit(1.9, "It is like being hit by February."))
+		if not hidden(n.center_tile(), Game.player.tile): _hit(1.9, "It's like being hit by February."))
 
 static func _rings(n: Npc) -> void:
 	n.play("attack", 1.0)
@@ -259,12 +259,12 @@ static func _rings(n: Npc) -> void:
 static func _hour(n: Npc) -> void:
 	var h := randi_range(1, 12)
 	n.say("IT IS %s." % HOURS[h], 5.0)
-	Game.say("It is %s." % HOURS[h].to_lower(), Color("#7f0000"))
+	Game.say("It's %s." % HOURS[h].to_lower(), Color("#7f0000"))
 	Sfx.play("bell")
 	_go(R.hour(lv, h), 9)
 	_later(9, func() -> void:
 		var d: Vector2i = Game.player.tile - R.hour(lv, h)
-		if maxi(absi(d.x), absi(d.y)) > 1: _hit(1.6, "You are late.")
+		if maxi(absi(d.x), absi(d.y)) > 1: _hit(1.6, "You're late.")
 		else: n.stun = 4; n.say("...so it is."))
 
 static func _pull(n: Npc) -> void:
@@ -297,7 +297,7 @@ static func _tilt() -> void:
 	Game.world.glide(p, p.tile + st.tilt, 1, "slide")
 	if goal != null: p.path = Game.world.find_path(p.tile, goal)
 
-const ORDERS := {"SIT!": "Do not move.", "ALL RISE!": "Keep moving.", "SILENCE!": "Do not attack."}
+const ORDERS := {"SIT!": "Don't move.", "ALL RISE!": "Keep moving.", "SILENCE!": "Don't attack."}
 static func _order(n: Npc) -> void:
 	var o: String = ORDERS.keys().pick_random()
 	n.say(o, 4.0)

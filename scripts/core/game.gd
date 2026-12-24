@@ -169,7 +169,7 @@ func add_xp(skill: String, amount: float) -> void:
 		say("%s is now level %d." % [DB.skill_name(skill), after], Color("#000080"))
 		leveled.emit(skill, after)
 		note("level", skill, after - before)
-		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. It is on the page of what you know."); break
+		for m: int in Knacks.MARKS: if before < m and after >= m: say("You have a knack point to spend. It's on the page of what you know."); break
 	if after >= DB.TOP: Knacks.went_up(skill, past, Knacks.mastery(skill))
 	stats_changed.emit()
 
@@ -430,7 +430,7 @@ func event(id: String) -> void:
 			Sfx.play("coins")
 			if tasks.size() == DB.TASKS.size():
 				give("coins", 5000)
-				say("You have finished every starter task! Bonus reward: 5,000 coins.", Color("#7f0000"))
+				say("You've finished every starter task! Bonus reward: 5,000 coins.", Color("#7f0000"))
 			quests_changed.emit()
 
 ## Tells the rest of the game that the player did something. kind and what:

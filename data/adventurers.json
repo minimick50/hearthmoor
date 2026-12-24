@@ -101,7 +101,7 @@
 		"Garrick says hit it like you mean it. I always mean it.",
 		"That's going to be a sword. Or a very long spoon.",
 		"Mind the sparks.",
-		"I have lost all feeling in this hand. Good progress.",
+		"I've lost all feeling in this hand. Good progress.",
 		"Bars in, nails out. Very glamorous.",
 		"{level} smithing and no eyebrows.",
 		"Strike while it's hot. It's always hot.",
@@ -281,7 +281,7 @@
 	"frost": [
 		"I can't feel my face. How's it looking?",
 		"Sigrun sold me a hat. I'm wearing four.",
-		"Everything here is bigger. Except the daylight.",
+		"Everything here's bigger. Except the daylight.",
 		"My breath fell on the floor and broke."
 	],
 	"cinder": [
@@ -561,7 +561,7 @@
 		"Best of three?",
 		"Fair's fair. Here's your money.",
 		"You're quicker than you look, {you}.",
-		"I let you have that. I did not let you have that."
+		"I let you have that. I didn't let you have that."
 	],
 	"sell": [
 		"I've got {n} {item}. {price} each, fresh today.",

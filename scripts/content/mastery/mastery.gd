@@ -4,7 +4,7 @@ func _init() -> void: id = "mastery"
 
 func tables() -> Dictionary:
 	var capes: Array = DB.SKILLS.map(func(s: String) -> String: return "cape_" + s)
-	return {"NPCS": {"selvedge": {"name": "Madame Selvedge", "examine": "She has measured you already.", "model": "human", "look": "selvedge", "options": ["Talk-to", "Capes"]}},
+	return {"NPCS": {"selvedge": {"name": "Madame Selvedge", "examine": "She's measured you already.", "model": "human", "look": "selvedge", "options": ["Talk-to", "Capes"]}},
 		"LOOKS": {"selvedge": {"skin": "#d9a679", "hair": "#e8e4dc", "shirt": "#5a2a4a", "legs": "#3a1f34", "trim": "#e8c860", "feet": "#2a231c", "cape": "#8a2f4a", "show": [], "parts": ["hair_bun", "bodice", "sleeves", "skirt", "shoes", "necklace", "cape"]}},
 		"DIARIES": {"growing": {"name": "Getting Better", "giver": "selvedge", "tiers": {
 			"easy": {"tasks": [["gb_e1", "Learn your first knack", {"do": ["knack", ""]}], ["gb_e2", "Learn 5 ranks of knacks", {"do": ["knack", ""], "n": 5}], ["gb_e3", "Gain 100 levels", {"do": ["level", ""], "n": 100}]], "rewards": {"items": [["advice_1", 3], ["coins", 3000]]}},
@@ -31,11 +31,11 @@ func _sell() -> void:
 	Game.hud.pick("Which one?", l.map(func(c: String) -> String: return "%s - %s coins" % [DB.item_name(c), Ui.commas(int(DB.items[c].value))]), func(i: int) -> void: buy(l[i]))
 
 func buy(c: String) -> bool:
-	if not Game.remove_item("coins", int(DB.items[c].value)): Game.say("You need %s coins for that. She does not do instalments." % Ui.commas(int(DB.items[c].value))); return false
+	if not Game.remove_item("coins", int(DB.items[c].value)): Game.say("You need %s coins for that. She doesn't do instalments." % Ui.commas(int(DB.items[c].value))); return false
 	Game.give(c)
 	Game.note("cape", c)
 	Sfx.jingle("treasure")
-	Game.say("It fits. Of course it fits. She has been watching you for years.", Color("#7f0000"))
+	Game.say("It fits. Of course it fits. She's been watching you for years.", Color("#7f0000"))
 	return true
 
 func talk(t: Talk, who: String, _opt: String) -> bool:
@@ -45,7 +45,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		await t.npc("Stand still. Hm. No. Not yet.")
 		await t.me("Not yet what?")
 		await t.npc("I make capes for people who have finished something. Properly finished. Ninety-nine levels of it. You're all beginnings.")
-	else: await t.npc("There you are. %s. I cut the cloth last spring. I could see that it was going to happen." % DB.skill_name(done[0]))
+	else: await t.npc("There you are. %s. I cut the cloth last spring. I could see it was going to happen." % DB.skill_name(done[0]))
 	while true:
 		match await t.ask(["Show me the capes.", "What is a knack?", "What comes after ninety-nine?", "Goodbye."]):
 			0: t.leave(); _sell(); return true
@@ -87,7 +87,7 @@ func test(t: Node) -> void:
 	for i in 3: Knacks.buy("strength")
 	var bare := Combat.max_hit("melee")
 	Game.knacks.clear()
-	t.check(bare >= Combat.max_hit("melee"), "Follow Through does not make anybody weaker")
+	t.check(bare >= Combat.max_hit("melee"), "Follow Through doesn't make anybody weaker")
 	Game.equip["cape"] = {"id": "cape_mining", "qty": 1}
 	t.check(Knacks.rank("mining") == 2 and Knacks.rank("fishing") == 0, "a cape is worth two ranks of its own knack")
 	Game.equip["cape"] = {"id": "cape_max", "qty": 1}

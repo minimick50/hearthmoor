@@ -122,7 +122,7 @@ static func use(o: WorldObject, opt: String) -> void:
 	# The trap may have changed while the player was walking to it.
 	if o.trap == "" and opt != "Set-trap": Game.say("The trap is no longer there."); return
 	if o.trap == "full" and opt == "Dismantle": opt = "Check"
-	if o.trap != "full" and opt == "Check": Game.say("There is nothing in the trap."); return
+	if o.trap != "full" and opt == "Check": Game.say("There's nothing in the trap."); return
 	match opt:
 		"Set-trap": set_site(o)
 		"Dismantle":

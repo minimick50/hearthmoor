@@ -98,7 +98,7 @@
  },
  "bronze_platebody": {
   "name": "Bronze hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 160,
   "model": "platebody",
   "col": "#a8703a",
@@ -119,7 +119,7 @@
  },
  "bronze_platelegs": {
   "name": "Bronze greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 80,
   "model": "platelegs",
   "col": "#a8703a",
@@ -160,7 +160,7 @@
  },
  "bronze_axe": {
   "name": "Bronze axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 16,
   "model": "axe",
   "col": "#a8703a",
@@ -179,7 +179,7 @@
  },
  "bronze_pickaxe": {
   "name": "Bronze pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 20,
   "model": "pickaxe",
   "col": "#a8703a",
@@ -198,7 +198,7 @@
  },
  "bronze_arrowtips": {
   "name": "Bronze arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 2,
   "model": "arrowtips",
   "col": "#a8703a",
@@ -207,7 +207,7 @@
  },
  "bronze_arrow": {
   "name": "Bronze arrow",
-  "examine": "Arrows with bronze heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 3,
   "model": "arrow",
   "col": "#a8703a",
@@ -225,7 +225,7 @@
  },
  "bronze_bar": {
   "name": "Bronze bar",
-  "examine": "It's a bar of bronze.",
+  "examine": "Copper and tin that have made up their minds.",
   "value": 12,
   "model": "bar",
   "col": "#a8703a",
@@ -330,7 +330,7 @@
  },
  "iron_platebody": {
   "name": "Iron hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 480,
   "model": "platebody",
   "col": "#8d8986",
@@ -351,7 +351,7 @@
  },
  "iron_platelegs": {
   "name": "Iron greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 240,
   "model": "platelegs",
   "col": "#8d8986",
@@ -392,7 +392,7 @@
  },
  "iron_axe": {
   "name": "Iron axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 48,
   "model": "axe",
   "col": "#8d8986",
@@ -411,7 +411,7 @@
  },
  "iron_pickaxe": {
   "name": "Iron pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 60,
   "model": "pickaxe",
   "col": "#8d8986",
@@ -430,7 +430,7 @@
  },
  "iron_arrowtips": {
   "name": "Iron arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 4,
   "model": "arrowtips",
   "col": "#8d8986",
@@ -439,7 +439,7 @@
  },
  "iron_arrow": {
   "name": "Iron arrow",
-  "examine": "Arrows with iron heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 5,
   "model": "arrow",
   "col": "#8d8986",
@@ -457,7 +457,7 @@
  },
  "iron_bar": {
   "name": "Iron bar",
-  "examine": "It's a bar of iron.",
+  "examine": "Half of it didn't survive the furnace. This half did.",
   "value": 36,
   "model": "bar",
   "col": "#8d8986",
@@ -562,7 +562,7 @@
  },
  "steel_platebody": {
   "name": "Steel hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 1280,
   "model": "platebody",
   "col": "#c3c8cc",
@@ -583,7 +583,7 @@
  },
  "steel_platelegs": {
   "name": "Steel greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 640,
   "model": "platelegs",
   "col": "#c3c8cc",
@@ -624,7 +624,7 @@
  },
  "steel_axe": {
   "name": "Steel axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 128,
   "model": "axe",
   "col": "#c3c8cc",
@@ -643,7 +643,7 @@
  },
  "steel_pickaxe": {
   "name": "Steel pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 160,
   "model": "pickaxe",
   "col": "#c3c8cc",
@@ -662,7 +662,7 @@
  },
  "steel_arrowtips": {
   "name": "Steel arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 9,
   "model": "arrowtips",
   "col": "#c3c8cc",
@@ -671,7 +671,7 @@
  },
  "steel_arrow": {
   "name": "Steel arrow",
-  "examine": "Arrows with steel heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 10,
   "model": "arrow",
   "col": "#c3c8cc",
@@ -689,7 +689,7 @@
  },
  "steel_bar": {
   "name": "Steel bar",
-  "examine": "It's a bar of steel.",
+  "examine": "Iron, after the coal has had a word with it.",
   "value": 96,
   "model": "bar",
   "col": "#c3c8cc",
@@ -795,7 +795,7 @@
  },
  "cobalt_platebody": {
   "name": "Cobalt hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 3520,
   "model": "platebody",
   "col": "#4a62c4",
@@ -816,7 +816,7 @@
  },
  "cobalt_platelegs": {
   "name": "Cobalt greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 1760,
   "model": "platelegs",
   "col": "#4a62c4",
@@ -857,7 +857,7 @@
  },
  "cobalt_axe": {
   "name": "Cobalt axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 352,
   "model": "axe",
   "col": "#4a62c4",
@@ -876,7 +876,7 @@
  },
  "cobalt_pickaxe": {
   "name": "Cobalt pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 440,
   "model": "pickaxe",
   "col": "#4a62c4",
@@ -895,7 +895,7 @@
  },
  "cobalt_arrowtips": {
   "name": "Cobalt arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 23,
   "model": "arrowtips",
   "col": "#4a62c4",
@@ -904,7 +904,7 @@
  },
  "cobalt_arrow": {
   "name": "Cobalt arrow",
-  "examine": "Arrows with cobalt heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 24,
   "model": "arrow",
   "col": "#4a62c4",
@@ -922,7 +922,7 @@
  },
  "cobalt_bar": {
   "name": "Cobalt bar",
-  "examine": "It's a bar of cobalt.",
+  "examine": "Blue all the way through, and colder than it ought to be.",
   "value": 264,
   "model": "bar",
   "col": "#4a62c4",
@@ -1029,7 +1029,7 @@
  },
  "verdite_platebody": {
   "name": "Verdite hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 9600,
   "model": "platebody",
   "col": "#4f9a5c",
@@ -1050,7 +1050,7 @@
  },
  "verdite_platelegs": {
   "name": "Verdite greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 4800,
   "model": "platelegs",
   "col": "#4f9a5c",
@@ -1091,7 +1091,7 @@
  },
  "verdite_axe": {
   "name": "Verdite axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 960,
   "model": "axe",
   "col": "#4f9a5c",
@@ -1110,7 +1110,7 @@
  },
  "verdite_pickaxe": {
   "name": "Verdite pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 1200,
   "model": "pickaxe",
   "col": "#4f9a5c",
@@ -1129,7 +1129,7 @@
  },
  "verdite_arrowtips": {
   "name": "Verdite arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 61,
   "model": "arrowtips",
   "col": "#4f9a5c",
@@ -1138,7 +1138,7 @@
  },
  "verdite_arrow": {
   "name": "Verdite arrow",
-  "examine": "Arrows with verdite heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 62,
   "model": "arrow",
   "col": "#4f9a5c",
@@ -1156,7 +1156,7 @@
  },
  "verdite_bar": {
   "name": "Verdite bar",
-  "examine": "It's a bar of verdite.",
+  "examine": "Green, heavy and slightly proud of itself.",
   "value": 720,
   "model": "bar",
   "col": "#4f9a5c",
@@ -1264,7 +1264,7 @@
  },
  "sunsteel_platebody": {
   "name": "Sunsteel hearthplate",
-  "examine": "There is a little grate over the heart, to put a coal in. It is cold on the moor.",
+  "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 32000,
   "model": "platebody",
   "col": "#e8a33a",
@@ -1285,7 +1285,7 @@
  },
  "sunsteel_platelegs": {
   "name": "Sunsteel greaves",
-  "examine": "You will hear yourself coming.",
+  "examine": "You'll hear yourself coming.",
   "value": 16000,
   "model": "platelegs",
   "col": "#e8a33a",
@@ -1326,7 +1326,7 @@
  },
  "sunsteel_axe": {
   "name": "Sunsteel axe",
-  "examine": "A woodcutter's axe.",
+  "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 3200,
   "model": "axe",
   "col": "#e8a33a",
@@ -1345,7 +1345,7 @@
  },
  "sunsteel_pickaxe": {
   "name": "Sunsteel pickaxe",
-  "examine": "Used for mining.",
+  "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 4000,
   "model": "pickaxe",
   "col": "#e8a33a",
@@ -1364,7 +1364,7 @@
  },
  "sunsteel_arrowtips": {
   "name": "Sunsteel arrowheads",
-  "examine": "I can make some arrows with these.",
+  "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 201,
   "model": "arrowtips",
   "col": "#e8a33a",
@@ -1373,7 +1373,7 @@
  },
  "sunsteel_arrow": {
   "name": "Sunsteel arrow",
-  "examine": "Arrows with sunsteel heads.",
+  "examine": "It wants a bow behind it, and something in front of it.",
   "value": 202,
   "model": "arrow",
   "col": "#e8a33a",
@@ -1391,7 +1391,7 @@
  },
  "sunsteel_bar": {
   "name": "Sunsteel bar",
-  "examine": "It's a bar of sunsteel.",
+  "examine": "It's warm. It's always warm.",
   "value": 2400,
   "model": "bar",
   "col": "#e8a33a",
@@ -1399,7 +1399,7 @@
  },
  "silver_bar": {
   "name": "Silver bar",
-  "examine": "It's a bar of silver.",
+  "examine": "Too soft for swords. Just right for spoons.",
   "value": 100,
   "model": "bar",
   "col": "#dfe3ea",
@@ -1407,7 +1407,7 @@
  },
  "gold_bar": {
   "name": "Gold bar",
-  "examine": "It's a bar of gold.",
+  "examine": "Heavier than it looks, like most good news.",
   "value": 200,
   "model": "bar",
   "col": "#f2cf3d",
@@ -1415,7 +1415,7 @@
  },
  "copper_ore": {
   "name": "Copper ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "Pink where it's been hit. It goes with tin.",
   "value": 3,
   "model": "ore",
   "col": "#b8683a",
@@ -1423,7 +1423,7 @@
  },
  "tin_ore": {
   "name": "Tin ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "Grey and modest. It goes with copper.",
   "value": 3,
   "model": "ore",
   "col": "#a9a7a4",
@@ -1431,7 +1431,7 @@
  },
  "iron_ore": {
   "name": "Iron ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "Rust with ambitions. Half of it crumbles in the furnace.",
   "value": 17,
   "model": "ore",
   "col": "#7a3b2a",
@@ -1439,7 +1439,7 @@
  },
  "silver_ore": {
   "name": "Silver ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "It's only dull until somebody rubs it.",
   "value": 50,
   "model": "ore",
   "col": "#d9dde6",
@@ -1447,7 +1447,7 @@
  },
  "coal": {
   "name": "Coal",
-  "examine": "There is metal in there somewhere.",
+  "examine": "It was a forest once. Now it turns iron into steel.",
   "value": 40,
   "model": "ore",
   "col": "#26262b",
@@ -1455,7 +1455,7 @@
  },
  "gold_ore": {
   "name": "Gold ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "A little bit of gold, and a great deal of rock.",
   "value": 110,
   "model": "ore",
   "col": "#e8c22e",
@@ -1463,7 +1463,7 @@
  },
  "cobalt_ore": {
   "name": "Cobalt ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "The blue bits are the good bits. Bring plenty of coal.",
   "value": 162,
   "model": "ore",
   "col": "#3d56b8",
@@ -1471,7 +1471,7 @@
  },
  "verdite_ore": {
   "name": "Verdite ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "Green, and hard on the elbows. Bring plenty of coal.",
   "value": 400,
   "model": "ore",
   "col": "#458a52",
@@ -1479,7 +1479,7 @@
  },
  "sunsteel_ore": {
   "name": "Sunsteel ore",
-  "examine": "There is metal in there somewhere.",
+  "examine": "It was in the dark for a thousand years, and it's still warm.",
   "value": 2200,
   "model": "ore",
   "col": "#e79a2d",
@@ -1487,7 +1487,7 @@
  },
  "rune_essence": {
   "name": "Raw motestone",
-  "examine": "Uncharged stone for making motes.",
+  "examine": "Blank stone. A mote well will wake it up.",
   "value": 4,
   "model": "essence",
   "col": "#c9ccd6",
@@ -1495,7 +1495,7 @@
  },
  "normal_logs": {
   "name": "Logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "It was a tree until very recently.",
   "value": 4,
   "model": "logs",
   "col": "#8a5f35",
@@ -1503,7 +1503,7 @@
  },
  "normal_shortbow_u": {
   "name": "Unstrung hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 12,
   "model": "shortbow_u",
   "col": "#8a5f35",
@@ -1511,7 +1511,7 @@
  },
  "normal_shortbow": {
   "name": "Hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 36,
   "model": "shortbow",
   "col": "#8a5f35",
@@ -1531,7 +1531,7 @@
  },
  "normal_longbow_u": {
   "name": "Unstrung war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 12,
   "model": "longbow_u",
   "col": "#8a5f35",
@@ -1539,7 +1539,7 @@
  },
  "normal_longbow": {
   "name": "War bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 36,
   "model": "longbow",
   "col": "#8a5f35",
@@ -1559,7 +1559,7 @@
  },
  "oak_logs": {
   "name": "Oak logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "Heavier than it looks, and it looks heavy.",
   "value": 15,
   "model": "logs",
   "col": "#a87a45",
@@ -1567,7 +1567,7 @@
  },
  "oak_shortbow_u": {
   "name": "Unstrung oak hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 34,
   "model": "shortbow_u",
   "col": "#a87a45",
@@ -1575,7 +1575,7 @@
  },
  "oak_shortbow": {
   "name": "Oak hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 80,
   "model": "shortbow",
   "col": "#a87a45",
@@ -1595,7 +1595,7 @@
  },
  "oak_longbow_u": {
   "name": "Unstrung oak war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 34,
   "model": "longbow_u",
   "col": "#a87a45",
@@ -1603,7 +1603,7 @@
  },
  "oak_longbow": {
   "name": "Oak war bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 80,
   "model": "longbow",
   "col": "#a87a45",
@@ -1623,7 +1623,7 @@
  },
  "willow_logs": {
   "name": "Willow logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "Still a bit bendy about it all.",
   "value": 30,
   "model": "logs",
   "col": "#7d7a48",
@@ -1631,7 +1631,7 @@
  },
  "willow_shortbow_u": {
   "name": "Unstrung willow hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 64,
   "model": "shortbow_u",
   "col": "#7d7a48",
@@ -1639,7 +1639,7 @@
  },
  "willow_shortbow": {
   "name": "Willow hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 140,
   "model": "shortbow",
   "col": "#7d7a48",
@@ -1659,7 +1659,7 @@
  },
  "willow_longbow_u": {
   "name": "Unstrung willow war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 64,
   "model": "longbow_u",
   "col": "#7d7a48",
@@ -1667,7 +1667,7 @@
  },
  "willow_longbow": {
   "name": "Willow war bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 140,
   "model": "longbow",
   "col": "#7d7a48",
@@ -1687,7 +1687,7 @@
  },
  "maple_logs": {
   "name": "Maple logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "Red on the inside as well.",
   "value": 60,
   "model": "logs",
   "col": "#a5522e",
@@ -1695,7 +1695,7 @@
  },
  "maple_shortbow_u": {
   "name": "Unstrung maple hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 124,
   "model": "shortbow_u",
   "col": "#a5522e",
@@ -1703,7 +1703,7 @@
  },
  "maple_shortbow": {
   "name": "Maple hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 260,
   "model": "shortbow",
   "col": "#a5522e",
@@ -1723,7 +1723,7 @@
  },
  "maple_longbow_u": {
   "name": "Unstrung maple war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 124,
   "model": "longbow_u",
   "col": "#a5522e",
@@ -1731,7 +1731,7 @@
  },
  "maple_longbow": {
   "name": "Maple war bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 260,
   "model": "longbow",
   "col": "#a5522e",
@@ -1751,7 +1751,7 @@
  },
  "yew_logs": {
   "name": "Yew logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "Slow to grow, slow to burn, good at bows.",
   "value": 160,
   "model": "logs",
   "col": "#6e3a26",
@@ -1759,7 +1759,7 @@
  },
  "yew_shortbow_u": {
   "name": "Unstrung yew hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 324,
   "model": "shortbow_u",
   "col": "#6e3a26",
@@ -1767,7 +1767,7 @@
  },
  "yew_shortbow": {
   "name": "Yew hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 660,
   "model": "shortbow",
   "col": "#6e3a26",
@@ -1787,7 +1787,7 @@
  },
  "yew_longbow_u": {
   "name": "Unstrung yew war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 324,
   "model": "longbow_u",
   "col": "#6e3a26",
@@ -1795,7 +1795,7 @@
  },
  "yew_longbow": {
   "name": "Yew war bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 660,
   "model": "longbow",
   "col": "#6e3a26",
@@ -1815,7 +1815,7 @@
  },
  "elder_logs": {
   "name": "Elder logs",
-  "examine": "Logs cut from a tree.",
+  "examine": "It hums if you put your ear to it. Nobody knows the tune.",
   "value": 500,
   "model": "logs",
   "col": "#4c6f86",
@@ -1823,7 +1823,7 @@
  },
  "elder_shortbow_u": {
   "name": "Unstrung elder hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 1004,
   "model": "shortbow_u",
   "col": "#4c6f86",
@@ -1831,7 +1831,7 @@
  },
  "elder_shortbow": {
   "name": "Elder hunting bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Quick, light and made for things that run away.",
   "value": 2020,
   "model": "shortbow",
   "col": "#4c6f86",
@@ -1851,7 +1851,7 @@
  },
  "elder_longbow_u": {
   "name": "Unstrung elder war bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 1004,
   "model": "longbow_u",
   "col": "#4c6f86",
@@ -1859,7 +1859,7 @@
  },
  "elder_longbow": {
   "name": "Elder war bow",
-  "examine": "A bow made for shooting arrows.",
+  "examine": "Slower, and from much further off. That's the idea.",
   "value": 2020,
   "model": "longbow",
   "col": "#4c6f86",
@@ -1879,7 +1879,7 @@
  },
  "arrow_shaft": {
   "name": "Arrow shaft",
-  "examine": "A wooden arrow shaft.",
+  "examine": "A stick that's going places. It wants feathers next.",
   "value": 1,
   "model": "shaft",
   "col": "#b58a55",
@@ -1888,7 +1888,7 @@
  },
  "headless_arrow": {
   "name": "Pointless arrow",
-  "examine": "A wooden arrow shaft with flights attached.",
+  "examine": "All it needs now is a point.",
   "value": 2,
   "model": "headless",
   "col": "#b58a55",
@@ -1897,7 +1897,7 @@
  },
  "bowstring": {
   "name": "Bowstring",
-  "examine": "I need a bow stave to attach this to.",
+  "examine": "Twang, it says, if you let it. It wants a bow.",
   "value": 60,
   "model": "string",
   "col": "#e6dcc0",
@@ -1905,7 +1905,7 @@
  },
  "flax": {
   "name": "Flax",
-  "examine": "I should use this with a spinning wheel.",
+  "examine": "Blue flowers on top, string underneath. Put it on a spinning wheel.",
   "value": 6,
   "model": "flax",
   "col": "#7d9ad6",
@@ -1913,7 +1913,7 @@
  },
  "feather": {
   "name": "Feather",
-  "examine": "Used for fly-fishing and making arrows.",
+  "examine": "Good for arrows, and for fooling trout. One hen is slightly cooler.",
   "value": 2,
   "model": "feather",
   "col": "#f0eee6",
@@ -1922,7 +1922,7 @@
  },
  "raw_shrimp": {
   "name": "Raw mudlings",
-  "examine": "It is still looking at you.",
+  "examine": "A handful of legs and bad temper.",
   "value": 5,
   "model": "mudling",
   "col": "#e38d74",
@@ -1930,7 +1930,7 @@
  },
  "shrimp": {
   "name": "Mudlings",
-  "examine": "Done just right, for once.",
+  "examine": "Six to a mouthful. Nobody has ever stopped at six.",
   "value": 7,
   "model": "mudling",
   "col": "#c07a3c",
@@ -1939,7 +1939,7 @@
  },
  "raw_anchovies": {
   "name": "Raw slivers",
-  "examine": "It is still looking at you.",
+  "examine": "Thin as a knife, and about as friendly.",
   "value": 12,
   "model": "sliver",
   "col": "#8ea6bf",
@@ -1947,7 +1947,7 @@
  },
  "anchovies": {
   "name": "Slivers",
-  "examine": "Done just right, for once.",
+  "examine": "Salty. You'll want a drink.",
   "value": 16,
   "model": "sliver",
   "col": "#c07a3c",
@@ -1956,7 +1956,7 @@
  },
  "raw_sardine": {
   "name": "Raw buttonfish",
-  "examine": "It is still looking at you.",
+  "examine": "Round, shiny and sewn on to nothing.",
   "value": 10,
   "model": "buttonfish",
   "col": "#93a9b5",
@@ -1964,7 +1964,7 @@
  },
  "sardine": {
   "name": "Buttonfish",
-  "examine": "Done just right, for once.",
+  "examine": "It comes off the bone like a button off a coat.",
   "value": 14,
   "model": "buttonfish",
   "col": "#c07a3c",
@@ -1973,7 +1973,7 @@
  },
  "raw_herring": {
   "name": "Raw herring",
-  "examine": "It is still looking at you.",
+  "examine": "It's still looking at you.",
   "value": 15,
   "model": "herring",
   "col": "#6d8fb0",
@@ -1981,7 +1981,7 @@
  },
  "herring": {
   "name": "Herring",
-  "examine": "Done just right, for once.",
+  "examine": "Old Pike tells the tide by how long these take to fry.",
   "value": 20,
   "model": "herring",
   "col": "#c07a3c",
@@ -1990,7 +1990,7 @@
  },
  "raw_trout": {
   "name": "Raw trout",
-  "examine": "It is still looking at you.",
+  "examine": "It fell for a feather. It would rather that didn't get about.",
   "value": 25,
   "model": "trout",
   "col": "#9a9563",
@@ -1998,7 +1998,7 @@
  },
  "trout": {
   "name": "Trout",
-  "examine": "Done just right, for once.",
+  "examine": "It deserves a better plate than yours.",
   "value": 33,
   "model": "trout",
   "col": "#c07a3c",
@@ -2007,7 +2007,7 @@
  },
  "raw_salmon": {
   "name": "Raw copperside",
-  "examine": "It is still looking at you.",
+  "examine": "It shines like a new pan.",
   "value": 50,
   "model": "copperside",
   "col": "#d9836a",
@@ -2024,7 +2024,7 @@
  },
  "raw_tuna": {
   "name": "Raw barrelfish",
-  "examine": "It is still looking at you.",
+  "examine": "It's the shape of a barrel, and it fills one.",
   "value": 100,
   "model": "barrelfish",
   "col": "#50698f",
@@ -2032,7 +2032,7 @@
  },
  "tuna": {
   "name": "Barrelfish",
-  "examine": "Done just right, for once.",
+  "examine": "Two days of dinners, or one lunch.",
   "value": 131,
   "model": "barrelfish",
   "col": "#c07a3c",
@@ -2041,7 +2041,7 @@
  },
  "raw_lobster": {
   "name": "Raw bellclaw",
-  "examine": "It is still looking at you.",
+  "examine": "Its claws ring when it snaps them. Keep your fingers in.",
   "value": 150,
   "model": "bellclaw",
   "col": "#b5423a",
@@ -2049,7 +2049,7 @@
  },
  "lobster": {
   "name": "Bellclaw",
-  "examine": "Done just right, for once.",
+  "examine": "It rang the whole time it was cooking.",
   "value": 196,
   "model": "bellclaw",
   "col": "#c07a3c",
@@ -2058,7 +2058,7 @@
  },
  "raw_swordfish": {
   "name": "Raw needlenose",
-  "examine": "It is still looking at you.",
+  "examine": "It has sewn itself to the net.",
   "value": 220,
   "model": "swordfish",
   "col": "#6a62a0",
@@ -2066,7 +2066,7 @@
  },
  "swordfish": {
   "name": "Needlenose",
-  "examine": "Done just right, for once.",
+  "examine": "It comes with its own toothpick.",
   "value": 287,
   "model": "swordfish",
   "col": "#c07a3c",
@@ -2075,7 +2075,7 @@
  },
  "raw_shark": {
   "name": "Raw grinner",
-  "examine": "It is still looking at you.",
+  "examine": "It's been smiling since you caught it. That's the worrying part.",
   "value": 700,
   "model": "grinner",
   "col": "#7c8794",
@@ -2083,7 +2083,7 @@
  },
  "shark": {
   "name": "Grinner",
-  "examine": "Done just right, for once.",
+  "examine": "It's still smiling. So are you.",
   "value": 911,
   "model": "grinner",
   "col": "#c07a3c",
@@ -2109,7 +2109,7 @@
  },
  "raw_beef": {
   "name": "Raw beef",
-  "examine": "Not like that, you won't.",
+  "examine": "It wants a fire, and you want it to have one.",
   "value": 4,
   "model": "steak",
   "col": "#b9483f",
@@ -2117,7 +2117,7 @@
  },
  "beef": {
   "name": "Cooked beef",
-  "examine": "Smells better than it looks.",
+  "examine": "Brown on the outside, and a bit surprised in the middle.",
   "value": 7,
   "model": "steak",
   "col": "#94562a",
@@ -2126,7 +2126,7 @@
  },
  "raw_bird": {
   "name": "Raw bird",
-  "examine": "Not like that, you won't.",
+  "examine": "There isn't much of it, and it knows.",
   "value": 14,
   "model": "drumstick",
   "col": "#d9a58a",
@@ -2134,7 +2134,7 @@
  },
  "bird": {
   "name": "Cooked bird",
-  "examine": "Smells better than it looks.",
+  "examine": "Worth all the little bones.",
   "value": 17,
   "model": "drumstick",
   "col": "#94562a",
@@ -2160,7 +2160,7 @@
  },
  "bread_dough": {
   "name": "Bread dough",
-  "examine": "Some uncooked dough.",
+  "examine": "It wants an oven, and ten minutes without being poked.",
   "value": 4,
   "model": "bread",
   "col": "#e9dcb8",
@@ -2168,7 +2168,7 @@
  },
  "cake": {
   "name": "Cake",
-  "examine": "A plain cake.",
+  "examine": "Somebody's gone to some trouble over this.",
   "value": 50,
   "model": "cake",
   "col": "#d9a55c",
@@ -2177,7 +2177,7 @@
  },
  "cake_mix": {
   "name": "Uncooked cake",
-  "examine": "Now all I need to do is cook it.",
+  "examine": "You could just eat it like this. You shouldn't.",
   "value": 20,
   "model": "cake",
   "col": "#efe3c0",
@@ -2185,7 +2185,7 @@
  },
  "wheat": {
   "name": "Wheat",
-  "examine": "Some wheat heads.",
+  "examine": "Bread, eventually. It needs grinding first.",
   "value": 3,
   "model": "flax",
   "col": "#d9b84a",
@@ -2193,7 +2193,7 @@
  },
  "flour": {
   "name": "Pot of flour",
-  "examine": "There is flour in this pot.",
+  "examine": "Most of it is down your front.",
   "value": 10,
   "model": "pot",
   "col": "#f3efe2",
@@ -2201,7 +2201,7 @@
  },
  "pot": {
   "name": "Pot",
-  "examine": "This pot is empty.",
+  "examine": "There's room in it for flour, or for honey.",
   "value": 2,
   "model": "pot",
   "col": "#4a3326",
@@ -2209,7 +2209,7 @@
  },
  "egg": {
   "name": "Egg",
-  "examine": "A nice fresh egg.",
+  "examine": "It's still warm, and somebody's going to miss it.",
   "value": 4,
   "model": "egg",
   "col": "#efe2cc",
@@ -2217,7 +2217,7 @@
  },
  "bucket": {
   "name": "Bucket",
-  "examine": "It's a wooden bucket.",
+  "examine": "It holds exactly one bucketful.",
   "value": 2,
   "model": "bucket",
   "col": "#5a4631",
@@ -2225,7 +2225,7 @@
  },
  "bucket_water": {
   "name": "Bucket of water",
-  "examine": "It's a bucket of water.",
+  "examine": "It's heavier on the way back.",
   "value": 6,
   "model": "bucket",
   "col": "#4f86c9",
@@ -2233,7 +2233,7 @@
  },
  "bucket_milk": {
   "name": "Bucket of milk",
-  "examine": "It's a bucket of milk.",
+  "examine": "Still warm from the cow.",
   "value": 6,
   "model": "bucket",
   "col": "#f7f7f2",
@@ -2241,7 +2241,7 @@
  },
  "potato": {
   "name": "Potato",
-  "examine": "This would taste better cooked.",
+  "examine": "You could eat it raw. People have. They don't talk about it.",
   "value": 4,
   "model": "round",
   "col": "#b08a50",
@@ -2250,7 +2250,7 @@
  },
  "baked_potato": {
   "name": "Baked potato",
-  "examine": "A hot, fluffy potato.",
+  "examine": "Hot, fluffy and wearing its own coat.",
   "value": 12,
   "model": "round",
   "col": "#8a5c2a",
@@ -2259,7 +2259,7 @@
  },
  "onion": {
   "name": "Onion",
-  "examine": "A strong smelling onion.",
+  "examine": "It hasn't done anything yet, and your eyes are already watering.",
   "value": 5,
   "model": "round",
   "col": "#d7b36a",
@@ -2277,7 +2277,7 @@
  },
  "strawberry": {
   "name": "Strawberry",
-  "examine": "A freshly picked strawberry.",
+  "examine": "It's never going to make it home.",
   "value": 24,
   "model": "round",
   "col": "#cf3040",
@@ -2286,7 +2286,7 @@
  },
  "leather": {
   "name": "Leather",
-  "examine": "A piece of prepared hide.",
+  "examine": "Soft enough to sew. You'll want a needle and thread.",
   "value": 10,
   "model": "hide",
   "col": "#a87540",
@@ -2374,7 +2374,7 @@
  },
  "wolfhide": {
   "name": "Tanned wolfhide",
-  "examine": "A piece of prepared hide.",
+  "examine": "It still knows where the moon is. You'll want a needle and thread.",
   "value": 60,
   "model": "hide",
   "col": "#77716b",
@@ -2465,7 +2465,7 @@
  },
  "drakehide": {
   "name": "Tanned drakehide",
-  "examine": "A piece of prepared hide.",
+  "examine": "Fire runs straight off it. You'll want a needle and thread.",
   "value": 260,
   "model": "hide",
   "col": "#a03a34",
@@ -2556,7 +2556,7 @@
  },
  "cowhide": {
   "name": "Shaggy hide",
-  "examine": "I should take this to the tannery.",
+  "examine": "Hesk will tan this for a coin.",
   "value": 6,
   "model": "hide",
   "col": "#d8cfc2",
@@ -2564,7 +2564,7 @@
  },
  "wolf_pelt": {
   "name": "Wolf pelt",
-  "examine": "I should take this to the tannery.",
+  "examine": "Hesk wants fifteen coins to make something of this.",
   "value": 35,
   "model": "hide",
   "col": "#5f5a56",
@@ -2572,7 +2572,7 @@
  },
  "drake_hide_raw": {
   "name": "Raw drake hide",
-  "examine": "The scaly rough hide of a drake.",
+  "examine": "Too tough to cut as it is. Hesk has a way, and it costs sixty coins.",
   "value": 180,
   "model": "hide",
   "col": "#7c2420",
@@ -2588,7 +2588,7 @@
  },
  "ball_of_wool": {
   "name": "Ball of wool",
-  "examine": "Spun from sheep's wool.",
+  "examine": "A sheep, tidied up.",
   "value": 5,
   "model": "wool",
   "col": "#d8cfae",
@@ -2596,7 +2596,7 @@
  },
  "thread": {
   "name": "Thread",
-  "examine": "Use with a needle to craft hides.",
+  "examine": "It goes with a needle, and under every chair.",
   "value": 1,
   "model": "string",
   "col": "#eee8d5",
@@ -2605,7 +2605,7 @@
  },
  "needle": {
   "name": "Needle",
-  "examine": "Used with thread to make clothes.",
+  "examine": "There's always one fewer than you thought.",
   "value": 2,
   "model": "needle",
   "col": "#d5d8dc",
@@ -2637,7 +2637,7 @@
  },
  "chisel": {
   "name": "Chisel",
-  "examine": "Good for detailed crafting.",
+  "examine": "For letting gems out of their stones.",
   "value": 2,
   "model": "chisel",
   "col": "#b9bec4",
@@ -2645,7 +2645,7 @@
  },
  "net": {
   "name": "Hand net",
-  "examine": "Useful for catching small fish.",
+  "examine": "Mudlings swim into it, and then look surprised.",
   "value": 5,
   "model": "net",
   "col": "#cbbf98",
@@ -2653,7 +2653,7 @@
  },
  "fishing_rod": {
   "name": "Worm rod",
-  "examine": "Useful for catching buttonfish or herring.",
+  "examine": "You put a worm on one end and yourself on the other.",
   "value": 5,
   "model": "fishing_rod",
   "col": "#8a5f35",
@@ -2661,7 +2661,7 @@
  },
  "fly_rod": {
   "name": "Feather rod",
-  "examine": "Useful for catching copperside or trout.",
+  "examine": "Trout think that the feather's a fly. Don't tell them.",
   "value": 5,
   "model": "fly_rod",
   "col": "#5f7a3c",
@@ -2669,7 +2669,7 @@
  },
  "lobster_pot": {
   "name": "Bellclaw pot",
-  "examine": "Useful for catching bellclaws.",
+  "examine": "It's easy to get into. That's the whole trick.",
   "value": 20,
   "model": "lobster_pot",
   "col": "#9c7b4a",
@@ -2677,7 +2677,7 @@
  },
  "harpoon": {
   "name": "Fish spear",
-  "examine": "Useful for catching really big fish.",
+  "examine": "For fish that would laugh at a rod.",
   "value": 25,
   "model": "harpoon",
   "col": "#aab0b6",
@@ -2685,7 +2685,7 @@
  },
  "rake": {
   "name": "Rake",
-  "examine": "Use this to clear weeds.",
+  "examine": "Weeds first, seeds after.",
   "value": 6,
   "model": "rake",
   "col": "#8d8986",
@@ -2693,7 +2693,7 @@
  },
  "spade": {
   "name": "Spade",
-  "examine": "A slightly muddy spade.",
+  "examine": "It's spent more time in the ground than most people have.",
   "value": 3,
   "model": "spade",
   "col": "#8d8986",
@@ -2701,7 +2701,7 @@
  },
  "seed_dibber": {
   "name": "Dibber",
-  "examine": "Use this to plant seeds with.",
+  "examine": "A pointed stick with a proper name. It makes holes for seeds.",
   "value": 6,
   "model": "seed_dibber",
   "col": "#a8703a",
@@ -2709,7 +2709,7 @@
  },
  "shears": {
   "name": "Shears",
-  "examine": "For shearing sheep.",
+  "examine": "Sheep go quiet when they see these.",
   "value": 2,
   "model": "shears",
   "col": "#b9bec4",
@@ -2717,7 +2717,7 @@
  },
  "fishing_bait": {
   "name": "Worms",
-  "examine": "For use with a worm rod.",
+  "examine": "They were comfortable where they were.",
   "value": 3,
   "model": "worms",
   "col": "#a86a5a",
@@ -2726,7 +2726,7 @@
  },
  "compost": {
   "name": "Compost",
-  "examine": "Good for plants, helps them grow.",
+  "examine": "It's all somebody's old dinner. Plants love it.",
   "value": 20,
   "model": "bucket",
   "col": "#3b2a1a",
@@ -2734,7 +2734,7 @@
  },
  "weeds": {
   "name": "Weeds",
-  "examine": "A handful of weeds.",
+  "examine": "They were doing very well without you. They make good compost.",
   "value": 1,
   "model": "herb",
   "col": "#7a8a3a",
@@ -2742,7 +2742,7 @@
  },
  "uncut_sapphire": {
   "name": "Rough sapphire",
-  "examine": "An uncut gem.",
+  "examine": "There's a sapphire in there. A chisel would let it out.",
   "value": 125,
   "model": "uncut",
   "col": "#2f57d6",
@@ -2750,7 +2750,7 @@
  },
  "sapphire": {
   "name": "Sapphire",
-  "examine": "This looks valuable.",
+  "examine": "A drop of deep water that stayed where it was.",
   "value": 250,
   "model": "gem",
   "col": "#2f57d6",
@@ -2758,7 +2758,7 @@
  },
  "sapphire_amulet": {
   "name": "Sapphire amulet",
-  "examine": "It hums with a faint power.",
+  "examine": "Spells come easier with it on.",
   "value": 400,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -2774,7 +2774,7 @@
  },
  "uncut_emerald": {
   "name": "Rough emerald",
-  "examine": "An uncut gem.",
+  "examine": "There's an emerald in there. A chisel would let it out.",
   "value": 250,
   "model": "uncut",
   "col": "#24a34b",
@@ -2782,7 +2782,7 @@
  },
  "emerald": {
   "name": "Emerald",
-  "examine": "This looks valuable.",
+  "examine": "Greener than anything has a right to be.",
   "value": 500,
   "model": "gem",
   "col": "#24a34b",
@@ -2790,7 +2790,7 @@
  },
  "emerald_amulet": {
   "name": "Emerald amulet",
-  "examine": "It hums with a faint power.",
+  "examine": "Things tend to miss you, a little.",
   "value": 800,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -2807,7 +2807,7 @@
  },
  "uncut_ruby": {
   "name": "Rough ruby",
-  "examine": "An uncut gem.",
+  "examine": "There's a ruby in there. A chisel would let it out.",
   "value": 500,
   "model": "uncut",
   "col": "#d0233a",
@@ -2815,7 +2815,7 @@
  },
  "ruby": {
   "name": "Ruby",
-  "examine": "This looks valuable.",
+  "examine": "It looks warm. It isn't.",
   "value": 1000,
   "model": "gem",
   "col": "#d0233a",
@@ -2823,7 +2823,7 @@
  },
  "ruby_amulet": {
   "name": "Ruby amulet",
-  "examine": "It hums with a faint power.",
+  "examine": "It makes you want to hit something, and then it helps.",
   "value": 1600,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -2839,7 +2839,7 @@
  },
  "uncut_diamond": {
   "name": "Rough diamond",
-  "examine": "An uncut gem.",
+  "examine": "There's a diamond in there. A chisel would let it out.",
   "value": 1000,
   "model": "uncut",
   "col": "#e2f2fb",
@@ -2847,7 +2847,7 @@
  },
  "diamond": {
   "name": "Diamond",
-  "examine": "This looks valuable.",
+  "examine": "It'll scratch anything, including your opinion of the others.",
   "value": 2000,
   "model": "gem",
   "col": "#e2f2fb",
@@ -2855,7 +2855,7 @@
  },
  "diamond_amulet": {
   "name": "Diamond amulet",
-  "examine": "It hums with a faint power.",
+  "examine": "It makes you a bit better at everything, and it knows.",
   "value": 3200,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -2876,7 +2876,7 @@
  },
  "gold_ring": {
   "name": "Gold ring",
-  "examine": "A valuable ring.",
+  "examine": "It goes round your finger, and there it stops.",
   "value": 350,
   "model": "ring",
   "col": "#f2cf3d",
@@ -2889,7 +2889,7 @@
  },
  "gold_amulet": {
   "name": "Gold amulet",
-  "examine": "A plain gold amulet.",
+  "examine": "Very plain, very heavy and very yellow.",
   "value": 350,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -2902,7 +2902,7 @@
  },
  "holy_symbol": {
   "name": "Promise knot",
-  "examine": "A blessed silver symbol.",
+  "examine": "Silver wire, tied in a knot that you can't find the end of. Your candle burns slower.",
   "value": 300,
   "model": "knot",
   "col": "#dfe3ea",
@@ -2918,7 +2918,7 @@
  },
  "air_rune": {
   "name": "Breeze mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It's trying to leave.",
   "value": 4,
   "model": "rune",
   "col": "#8f8c86",
@@ -2927,7 +2927,7 @@
  },
  "mind_rune": {
   "name": "Thought mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "You forget what you were thinking, and then it tells you.",
   "value": 4,
   "model": "rune",
   "col": "#8f8c86",
@@ -2936,7 +2936,7 @@
  },
  "water_rune": {
   "name": "Rill mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It's never quite still.",
   "value": 5,
   "model": "rune",
   "col": "#8f8c86",
@@ -2945,7 +2945,7 @@
  },
  "earth_rune": {
   "name": "Loam mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It smells of rain on a garden.",
   "value": 5,
   "model": "rune",
   "col": "#8f8c86",
@@ -2954,7 +2954,7 @@
  },
  "fire_rune": {
   "name": "Ember mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "Keep it away from the others.",
   "value": 5,
   "model": "rune",
   "col": "#8f8c86",
@@ -2963,7 +2963,7 @@
  },
  "chaos_rune": {
   "name": "Tangle mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It's in a knot with itself.",
   "value": 70,
   "model": "rune",
   "col": "#8f8c86",
@@ -2972,7 +2972,7 @@
  },
  "nature_rune": {
   "name": "Moss mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It's growing, but only a bit.",
   "value": 120,
   "model": "rune",
   "col": "#8f8c86",
@@ -2981,7 +2981,7 @@
  },
  "law_rune": {
   "name": "Oath mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It makes you want to keep your word.",
   "value": 160,
   "model": "rune",
   "col": "#8f8c86",
@@ -2990,7 +2990,7 @@
  },
  "death_rune": {
   "name": "Hush mote",
-  "examine": "It buzzes faintly in your palm.",
+  "examine": "It's very quiet, in your hand.",
   "value": 190,
   "model": "rune",
   "col": "#8f8c86",
@@ -3018,7 +3018,7 @@
  },
  "staff_air": {
   "name": "Breeze staff",
-  "examine": "Supplies endless breeze motes.",
+  "examine": "There's always a breeze in it. Spells get their breeze motes for nothing.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3040,7 +3040,7 @@
  },
  "staff_water": {
   "name": "Rill staff",
-  "examine": "Supplies endless rill motes.",
+  "examine": "It drips. Spells get their rill motes for nothing.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3062,7 +3062,7 @@
  },
  "staff_earth": {
   "name": "Loam staff",
-  "examine": "Supplies endless loam motes.",
+  "examine": "There's soil in the grain. Spells get their loam motes for nothing.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3084,7 +3084,7 @@
  },
  "staff_fire": {
   "name": "Ember staff",
-  "examine": "Supplies endless ember motes.",
+  "examine": "The end glows. Spells get their ember motes for nothing.",
   "value": 1500,
   "model": "staff",
   "col": "#7a5230",
@@ -3106,7 +3106,7 @@
  },
  "apprentice_hat": {
   "name": "Apprentice hat",
-  "examine": "You can read by it. Do not nod off.",
+  "examine": "You can read by it. Don't nod off.",
   "value": 15,
   "model": "wizhat",
   "col": "#3c55a8",
@@ -3160,7 +3160,7 @@
  },
  "mystic_hat": {
   "name": "Owlfeather hat",
-  "examine": "You can read by it. Do not nod off.",
+  "examine": "You can read by it. Don't nod off.",
   "value": 3000,
   "model": "wizhat",
   "col": "#5a3a86",
@@ -3249,7 +3249,7 @@
  },
  "mossleaf": {
   "name": "Mossleaf",
-  "examine": "A useful herb.",
+  "examine": "It grows on the north side of everything. It goes with a spider fang.",
   "value": 14,
   "model": "herb",
   "col": "#5f8a3a",
@@ -3257,7 +3257,7 @@
  },
  "mossleaf_seed": {
   "name": "Mossleaf seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 7,
   "model": "seeds",
   "col": "#5f8a3a",
@@ -3274,7 +3274,7 @@
  },
  "bitterwort": {
   "name": "Bitterwort",
-  "examine": "A useful herb.",
+  "examine": "You only taste it once.",
   "value": 18,
   "model": "herb",
   "col": "#7c9a2e",
@@ -3282,7 +3282,7 @@
  },
  "bitterwort_seed": {
   "name": "Bitterwort seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 9,
   "model": "seeds",
   "col": "#7c9a2e",
@@ -3299,7 +3299,7 @@
  },
  "silverthyme": {
   "name": "Silverthyme",
-  "examine": "A useful herb.",
+  "examine": "It looks best by moonlight, and smells best at noon.",
   "value": 34,
   "model": "herb",
   "col": "#8fb0a0",
@@ -3307,7 +3307,7 @@
  },
  "silverthyme_seed": {
   "name": "Silverthyme seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 17,
   "model": "seeds",
   "col": "#8fb0a0",
@@ -3324,7 +3324,7 @@
  },
  "emberroot": {
   "name": "Emberroot",
-  "examine": "A useful herb.",
+  "examine": "It's warm to chew. Don't chew it.",
   "value": 54,
   "model": "herb",
   "col": "#b5633a",
@@ -3332,7 +3332,7 @@
  },
  "emberroot_seed": {
   "name": "Emberroot seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 27,
   "model": "seeds",
   "col": "#b5633a",
@@ -3349,7 +3349,7 @@
  },
  "dreamcap": {
   "name": "Dreamcap",
-  "examine": "A useful herb.",
+  "examine": "You're sure that you've seen it somewhere before.",
   "value": 94,
   "model": "herb",
   "col": "#8a6ab0",
@@ -3357,7 +3357,7 @@
  },
  "dreamcap_seed": {
   "name": "Dreamcap seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 47,
   "model": "seeds",
   "col": "#8a6ab0",
@@ -3374,7 +3374,7 @@
  },
  "frostbloom": {
   "name": "Frostbloom",
-  "examine": "A useful herb.",
+  "examine": "It flowers in the snow, to be awkward.",
   "value": 164,
   "model": "herb",
   "col": "#7ab8d8",
@@ -3382,7 +3382,7 @@
  },
  "frostbloom_seed": {
   "name": "Frostbloom seed",
-  "examine": "Plant in a herb patch.",
+  "examine": "It wants a herb patch, and to be left alone.",
   "value": 82,
   "model": "seeds",
   "col": "#7ab8d8",
@@ -3391,7 +3391,7 @@
  },
  "potato_seed": {
   "name": "Potato seed",
-  "examine": "Plant in an allotment patch.",
+  "examine": "Three of these go in an allotment patch.",
   "value": 1,
   "model": "seeds",
   "col": "#c9a86a",
@@ -3400,7 +3400,7 @@
  },
  "onion_seed": {
   "name": "Onion seed",
-  "examine": "Plant in an allotment patch.",
+  "examine": "Three of these go in an allotment patch.",
   "value": 2,
   "model": "seeds",
   "col": "#3a3230",
@@ -3409,7 +3409,7 @@
  },
  "cabbage_seed": {
   "name": "Cabbage seed",
-  "examine": "Plant in an allotment patch.",
+  "examine": "Three of these go in an allotment patch.",
   "value": 3,
   "model": "seeds",
   "col": "#5f8a3a",
@@ -3418,7 +3418,7 @@
  },
  "strawberry_seed": {
   "name": "Strawberry seed",
-  "examine": "Plant in an allotment patch.",
+  "examine": "Three of these go in an allotment patch.",
   "value": 15,
   "model": "seeds",
   "col": "#cf6070",
@@ -3427,7 +3427,7 @@
  },
  "vial": {
   "name": "Vial",
-  "examine": "An empty glass vial.",
+  "examine": "A small bottle with big plans.",
   "value": 2,
   "model": "vial",
   "col": "#cfe3ea",
@@ -3435,7 +3435,7 @@
  },
  "vial_water": {
   "name": "Vial of water",
-  "examine": "A glass vial containing water.",
+  "examine": "Only water, so far. Put a herb in it.",
   "value": 3,
   "model": "potion3",
   "col": "#7fb4e0",
@@ -3443,7 +3443,7 @@
  },
  "spider_fang": {
   "name": "Spider fang",
-  "examine": "An ingredient for draughts.",
+  "examine": "It's still a bit cross. Good in a draught.",
   "value": 5,
   "model": "fang",
   "col": "#d9d4c0",
@@ -3451,7 +3451,7 @@
  },
  "goblin_tooth": {
   "name": "Snib tooth",
-  "examine": "An ingredient for draughts.",
+  "examine": "He had plenty. They don't brush.",
   "value": 8,
   "model": "fang",
   "col": "#d9c98a",
@@ -3459,7 +3459,7 @@
  },
  "wolf_claw": {
   "name": "Wolf claw",
-  "examine": "An ingredient for draughts.",
+  "examine": "Somewhere there's a wolf with a limp. Good in a draught.",
   "value": 20,
   "model": "fang",
   "col": "#4a4540",
@@ -3467,7 +3467,7 @@
  },
  "cave_mushroom": {
   "name": "Cave mushroom",
-  "examine": "An ingredient for draughts.",
+  "examine": "It glows a bit when it thinks that you're not looking. Good in a draught.",
   "value": 30,
   "model": "mushroom",
   "col": "#9a7ac0",
@@ -3475,7 +3475,7 @@
  },
  "grave_dust": {
   "name": "Grave dust",
-  "examine": "An ingredient for draughts.",
+  "examine": "Don't breathe in. It's somebody.",
   "value": 60,
   "model": "seeds",
   "col": "#a8a89a",
@@ -3483,7 +3483,7 @@
  },
  "drake_scale": {
   "name": "Drake scale",
-  "examine": "An ingredient for draughts.",
+  "examine": "As hard as a plate, and still warm underneath. Good in a draught.",
   "value": 150,
   "model": "fang",
   "col": "#b0403a",
@@ -3491,7 +3491,7 @@
  },
  "attack_unf": {
   "name": "Half-made swordplay draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 13,
   "model": "potion3",
   "col": "#38b8c8",
@@ -3499,7 +3499,7 @@
  },
  "attack_potion_3": {
   "name": "Swordplay draught",
-  "examine": "3 doses of swordplay draught.",
+  "examine": "Your sword arm wakes up for a while. 3 sips.",
   "value": 40,
   "model": "potion3",
   "col": "#38b8c8",
@@ -3509,7 +3509,7 @@
  },
  "attack_potion_2": {
   "name": "Swordplay draught, 2 sips",
-  "examine": "2 doses of swordplay draught.",
+  "examine": "Your sword arm wakes up for a while. 2 sips.",
   "value": 26,
   "model": "potion2",
   "col": "#38b8c8",
@@ -3519,7 +3519,7 @@
  },
  "attack_potion_1": {
   "name": "Swordplay draught, 1 sip",
-  "examine": "1 dose of swordplay draught.",
+  "examine": "Your sword arm wakes up for a while. 1 sip.",
   "value": 13,
   "model": "potion1",
   "col": "#38b8c8",
@@ -3529,7 +3529,7 @@
  },
  "strength_unf": {
   "name": "Half-made brawn draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 20,
   "model": "potion3",
   "col": "#d8c23a",
@@ -3537,7 +3537,7 @@
  },
  "strength_potion_3": {
   "name": "Brawn draught",
-  "examine": "3 doses of brawn draught.",
+  "examine": "You hit harder for a while. 3 sips.",
   "value": 60,
   "model": "potion3",
   "col": "#d8c23a",
@@ -3547,7 +3547,7 @@
  },
  "strength_potion_2": {
   "name": "Brawn draught, 2 sips",
-  "examine": "2 doses of brawn draught.",
+  "examine": "You hit harder for a while. 2 sips.",
   "value": 40,
   "model": "potion2",
   "col": "#d8c23a",
@@ -3557,7 +3557,7 @@
  },
  "strength_potion_1": {
   "name": "Brawn draught, 1 sip",
-  "examine": "1 dose of brawn draught.",
+  "examine": "You hit harder for a while. 1 sip.",
   "value": 20,
   "model": "potion1",
   "col": "#d8c23a",
@@ -3567,7 +3567,7 @@
  },
  "defence_potion_3": {
   "name": "Guard draught",
-  "examine": "3 doses of guard draught.",
+  "examine": "Things hurt less for a while. 3 sips.",
   "value": 90,
   "model": "potion3",
   "col": "#48a84a",
@@ -3577,7 +3577,7 @@
  },
  "defence_potion_2": {
   "name": "Guard draught, 2 sips",
-  "examine": "2 doses of guard draught.",
+  "examine": "Things hurt less for a while. 2 sips.",
   "value": 60,
   "model": "potion2",
   "col": "#48a84a",
@@ -3587,7 +3587,7 @@
  },
  "defence_potion_1": {
   "name": "Guard draught, 1 sip",
-  "examine": "1 dose of guard draught.",
+  "examine": "Things hurt less for a while. 1 sip.",
   "value": 30,
   "model": "potion1",
   "col": "#48a84a",
@@ -3597,7 +3597,7 @@
  },
  "energy_unf": {
   "name": "Half-made energy draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 30,
   "model": "potion3",
   "col": "#c86ab8",
@@ -3605,7 +3605,7 @@
  },
  "energy_potion_3": {
   "name": "Energy draught",
-  "examine": "3 doses of energy draught.",
+  "examine": "You get your breath back. 3 sips.",
   "value": 90,
   "model": "potion3",
   "col": "#c86ab8",
@@ -3615,7 +3615,7 @@
  },
  "energy_potion_2": {
   "name": "Energy draught, 2 sips",
-  "examine": "2 doses of energy draught.",
+  "examine": "You get your breath back. 2 sips.",
   "value": 60,
   "model": "potion2",
   "col": "#c86ab8",
@@ -3625,7 +3625,7 @@
  },
  "energy_potion_1": {
   "name": "Energy draught, 1 sip",
-  "examine": "1 dose of energy draught.",
+  "examine": "You get your breath back. 1 sip.",
   "value": 30,
   "model": "potion1",
   "col": "#c86ab8",
@@ -3635,7 +3635,7 @@
  },
  "prayer_potion_3": {
   "name": "Candle draught",
-  "examine": "3 doses of candle draught.",
+  "examine": "It lights your candle again. 3 sips.",
   "value": 250,
   "model": "potion3",
   "col": "#3ac8a0",
@@ -3645,7 +3645,7 @@
  },
  "prayer_potion_2": {
   "name": "Candle draught, 2 sips",
-  "examine": "2 doses of candle draught.",
+  "examine": "It lights your candle again. 2 sips.",
   "value": 166,
   "model": "potion2",
   "col": "#3ac8a0",
@@ -3655,7 +3655,7 @@
  },
  "prayer_potion_1": {
   "name": "Candle draught, 1 sip",
-  "examine": "1 dose of candle draught.",
+  "examine": "It lights your candle again. 1 sip.",
   "value": 83,
   "model": "potion1",
   "col": "#3ac8a0",
@@ -3665,7 +3665,7 @@
  },
  "hunting_unf": {
   "name": "Half-made trapper's draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 36,
   "model": "potion3",
   "col": "#b8783a",
@@ -3673,7 +3673,7 @@
  },
  "hunting_potion_3": {
   "name": "Trapper's draught",
-  "examine": "3 doses of trapper's draught.",
+  "examine": "Animals stop noticing you for a while. 3 sips.",
   "value": 110,
   "model": "potion3",
   "col": "#b8783a",
@@ -3683,7 +3683,7 @@
  },
  "hunting_potion_2": {
   "name": "Trapper's draught, 2 sips",
-  "examine": "2 doses of trapper's draught.",
+  "examine": "Animals stop noticing you for a while. 2 sips.",
   "value": 73,
   "model": "potion2",
   "col": "#b8783a",
@@ -3693,7 +3693,7 @@
  },
  "hunting_potion_1": {
   "name": "Trapper's draught, 1 sip",
-  "examine": "1 dose of trapper's draught.",
+  "examine": "Animals stop noticing you for a while. 1 sip.",
   "value": 36,
   "model": "potion1",
   "col": "#b8783a",
@@ -3703,7 +3703,7 @@
  },
  "seafaring_potion_3": {
   "name": "Sailor's draught",
-  "examine": "3 doses of sailor's draught.",
+  "examine": "Your legs learn about boats for a while. 3 sips.",
   "value": 220,
   "model": "potion3",
   "col": "#3a78c8",
@@ -3713,7 +3713,7 @@
  },
  "seafaring_potion_2": {
   "name": "Sailor's draught, 2 sips",
-  "examine": "2 doses of sailor's draught.",
+  "examine": "Your legs learn about boats for a while. 2 sips.",
   "value": 146,
   "model": "potion2",
   "col": "#3a78c8",
@@ -3723,7 +3723,7 @@
  },
  "seafaring_potion_1": {
   "name": "Sailor's draught, 1 sip",
-  "examine": "1 dose of sailor's draught.",
+  "examine": "Your legs learn about boats for a while. 1 sip.",
   "value": 73,
   "model": "potion1",
   "col": "#3a78c8",
@@ -3733,7 +3733,7 @@
  },
  "ranging_unf": {
   "name": "Half-made archer's draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 100,
   "model": "potion3",
   "col": "#58a0e8",
@@ -3741,7 +3741,7 @@
  },
  "ranging_potion_3": {
   "name": "Archer's draught",
-  "examine": "3 doses of archer's draught.",
+  "examine": "You see a bit further along an arrow for a while. 3 sips.",
   "value": 300,
   "model": "potion3",
   "col": "#58a0e8",
@@ -3751,7 +3751,7 @@
  },
  "ranging_potion_2": {
   "name": "Archer's draught, 2 sips",
-  "examine": "2 doses of archer's draught.",
+  "examine": "You see a bit further along an arrow for a while. 2 sips.",
   "value": 200,
   "model": "potion2",
   "col": "#58a0e8",
@@ -3761,7 +3761,7 @@
  },
  "ranging_potion_1": {
   "name": "Archer's draught, 1 sip",
-  "examine": "1 dose of archer's draught.",
+  "examine": "You see a bit further along an arrow for a while. 1 sip.",
   "value": 100,
   "model": "potion1",
   "col": "#58a0e8",
@@ -3771,7 +3771,7 @@
  },
  "magic_unf": {
   "name": "Half-made spellwork draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 106,
   "model": "potion3",
   "col": "#e8b0a0",
@@ -3779,7 +3779,7 @@
  },
  "magic_potion_3": {
   "name": "Spellwork draught",
-  "examine": "3 doses of spellwork draught.",
+  "examine": "The motes listen to you for a while. 3 sips.",
   "value": 320,
   "model": "potion3",
   "col": "#e8b0a0",
@@ -3789,7 +3789,7 @@
  },
  "magic_potion_2": {
   "name": "Spellwork draught, 2 sips",
-  "examine": "2 doses of spellwork draught.",
+  "examine": "The motes listen to you for a while. 2 sips.",
   "value": 213,
   "model": "potion2",
   "col": "#e8b0a0",
@@ -3799,7 +3799,7 @@
  },
  "magic_potion_1": {
   "name": "Spellwork draught, 1 sip",
-  "examine": "1 dose of spellwork draught.",
+  "examine": "The motes listen to you for a while. 1 sip.",
   "value": 106,
   "model": "potion1",
   "col": "#e8b0a0",
@@ -3809,7 +3809,7 @@
  },
  "coins": {
   "name": "Coins",
-  "examine": "They go further than you think, then they are gone.",
+  "examine": "They go further than you think, then they're gone.",
   "value": 1,
   "model": "coins",
   "col": "#f2cf3d",
@@ -3818,7 +3818,7 @@
  },
  "leather_boots": {
   "name": "Leather boots",
-  "examine": "Comfortable leather boots.",
+  "examine": "They've been broken in. By somebody.",
   "value": 12,
   "model": "boots",
   "col": "#6b4526",
@@ -3834,7 +3834,7 @@
  },
  "red_cape": {
   "name": "Red cape",
-  "examine": "A bright red cape.",
+  "examine": "It's red, and it flaps. What more do you want?",
   "value": 20,
   "model": "cape",
   "col": "#b52a2a",
@@ -3850,7 +3850,7 @@
  },
  "champion_cape": {
   "name": "Champion's cape",
-  "examine": "Worn by the hero of Hearthmoor.",
+  "examine": "For whoever finally got the Hollow King to lie down.",
   "value": 5000,
   "model": "cape",
   "col": "#5a2a8a",
@@ -3870,7 +3870,7 @@
  },
  "silk": {
   "name": "Silk",
-  "examine": "It's a sheet of silk.",
+  "examine": "Cool, slippery and probably stolen.",
   "value": 30,
   "model": "hide",
   "col": "#c84aa8",
@@ -3878,7 +3878,7 @@
  },
  "stolen_ledger": {
   "name": "Stolen ledger",
-  "examine": "The merchant's accounts, a little chewed.",
+  "examine": "What everybody owes Odile, with a bite out of M to P.",
   "value": 0,
   "model": "book",
   "col": "#7a2a2a",
@@ -3887,7 +3887,7 @@
  },
  "crypt_key": {
   "name": "Crypt key",
-  "examine": "A cold iron key. It opens the Hollow Crypt.",
+  "examine": "It's cold, and it stays cold. It opens the Hollow Crypt.",
   "value": 0,
   "model": "key",
   "col": "#7a7f86",
@@ -3896,7 +3896,7 @@
  },
  "hollow_crown": {
   "name": "Hollow crown",
-  "examine": "The crown of the Hollow King.",
+  "examine": "Nobody should have had to wear it for this long.",
   "value": 0,
   "model": "crown",
   "col": "#b8a24a",
@@ -3905,7 +3905,7 @@
  },
  "kingsblade": {
   "name": "Kingsblade",
-  "examine": "The Hollow King's blade, its curse lifted.",
+  "examine": "It was his for three hundred and forty-nine years. It's glad of the change.",
   "value": 120000,
   "model": "sword",
   "col": "#7fe0d8",
@@ -3926,7 +3926,7 @@
  },
  "normal_plank": {
   "name": "Plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "Straight, flat and smelling of Bram.",
   "value": 10,
   "model": "plank",
   "col": "#b98d58",
@@ -3934,7 +3934,7 @@
  },
  "oak_plank": {
   "name": "Oak plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "It'll still be here when the house isn't.",
   "value": 30,
   "model": "plank",
   "col": "#c99a5a",
@@ -3942,7 +3942,7 @@
  },
  "willow_plank": {
   "name": "Willow plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "Light, pale and easily talked round.",
   "value": 60,
   "model": "plank",
   "col": "#a9a266",
@@ -3950,7 +3950,7 @@
  },
  "maple_plank": {
   "name": "Maple plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "Red, and it takes a polish.",
   "value": 120,
   "model": "plank",
   "col": "#c4703f",
@@ -3958,7 +3958,7 @@
  },
  "yew_plank": {
   "name": "Yew plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "Too good for a shelf. People use it for shelves.",
   "value": 300,
   "model": "plank",
   "col": "#8f4f33",
@@ -3966,7 +3966,7 @@
  },
  "elder_plank": {
   "name": "Elder plank",
-  "examine": "Sawn and ready for building.",
+  "examine": "It shines a little in the dark. Don't put it opposite the bed.",
   "value": 800,
   "model": "plank",
   "col": "#6f93ab",
@@ -3974,7 +3974,7 @@
  },
  "nails": {
   "name": "Nails",
-  "examine": "Good for holding planks together.",
+  "examine": "Never throw away a bent one, says Bram. He throws them away.",
   "value": 2,
   "model": "nails",
   "col": "#b9bec4",
@@ -3983,7 +3983,7 @@
  },
  "saw": {
   "name": "Saw",
-  "examine": "Good for cutting wood.",
+  "examine": "Forwards and backwards. It does the rest.",
   "value": 10,
   "model": "saw",
   "col": "#c3c8cc",
@@ -3999,7 +3999,7 @@
  },
  "stone_brick": {
   "name": "Stone brick",
-  "examine": "A well-cut block of stone.",
+  "examine": "Square, grey and dependable.",
   "value": 20,
   "model": "bar",
   "col": "#a5a199",
@@ -4007,7 +4007,7 @@
  },
  "bird_snare": {
   "name": "Twig snare",
-  "examine": "Lay this on the ground to catch birds.",
+  "examine": "Twigs, string and a lot of hoping. Put it down where there are birds.",
   "value": 8,
   "model": "snare",
   "col": "#cbbf98",
@@ -4015,7 +4015,7 @@
  },
  "box_trap": {
   "name": "Crate trap",
-  "examine": "Lay this on the ground to catch small animals.",
+  "examine": "A crate on a stick. It works on anything small and curious.",
   "value": 40,
   "model": "boxtrap",
   "col": "#8a6038",
@@ -4023,7 +4023,7 @@
  },
  "butterfly_net": {
   "name": "Butterfly net",
-  "examine": "Good for catching butterflies.",
+  "examine": "It catches butterflies, and it makes you look like a professor.",
   "value": 24,
   "model": "bfnet",
   "col": "#efe8d0",
@@ -4040,7 +4040,7 @@
  },
  "rope": {
   "name": "Rope",
-  "examine": "A coil of rope.",
+  "examine": "It's always a yard too short.",
   "value": 18,
   "model": "rope",
   "col": "#c8b484",
@@ -4048,7 +4048,7 @@
  },
  "ember_wing": {
   "name": "Emberwing (jar)",
-  "examine": "Release it to lift your Swordplay and Brawn.",
+  "examine": "Open the jar, and your Swordplay and Brawn go up for a while.",
   "value": 40,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4056,7 +4056,7 @@
  },
  "azure_wing": {
   "name": "Azurewing (jar)",
-  "examine": "Release it to lift your Guard.",
+  "examine": "Open the jar, and your Guard goes up for a while.",
   "value": 80,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4064,7 +4064,7 @@
  },
  "frost_wing": {
   "name": "Frostwing (jar)",
-  "examine": "Release it to lift your Spellwork.",
+  "examine": "Open the jar, and your Spellwork goes up for a while.",
   "value": 140,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4072,7 +4072,7 @@
  },
  "dusk_wing": {
   "name": "Duskwing (jar)",
-  "examine": "Release it to heal your wounds.",
+  "examine": "Open the jar, and it mends some of what hurts.",
   "value": 220,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4080,7 +4080,7 @@
  },
  "stoat_fur": {
   "name": "Stoat fur",
-  "examine": "A small, soft fur.",
+  "examine": "Small, soft and once very fast.",
   "value": 25,
   "model": "hide",
   "col": "#a8703f",
@@ -4088,7 +4088,7 @@
  },
  "badger_fur": {
   "name": "Badger fur",
-  "examine": "Thick, striped fur.",
+  "examine": "Black, white and grumpy all over.",
   "value": 70,
   "model": "hide",
   "col": "#6f6f74",
@@ -4096,7 +4096,7 @@
  },
  "lynx_fur": {
   "name": "Lynx fur",
-  "examine": "A fine spotted winter coat.",
+  "examine": "Spots, like snow seen through a window.",
   "value": 160,
   "model": "hide",
   "col": "#d8d2c4",
@@ -4104,7 +4104,7 @@
  },
  "trapper_cap": {
   "name": "Trapper's cap",
-  "examine": "Animals pay you less attention in this.",
+  "examine": "It smells of nothing at all. Animals look straight past you.",
   "value": 80,
   "model": "coif",
   "col": "#a8703f",
@@ -4124,7 +4124,7 @@
  },
  "trapper_coat": {
   "name": "Trapper's coat",
-  "examine": "Animals pay you less attention in this.",
+  "examine": "It smells of nothing at all. Animals look straight past you.",
   "value": 260,
   "model": "leatherbody",
   "col": "#6f6f74",
@@ -4144,7 +4144,7 @@
  },
  "trapper_trousers": {
   "name": "Trapper's trousers",
-  "examine": "Animals pay you less attention in these.",
+  "examine": "They smell of nothing at all. Animals look straight past you.",
   "value": 190,
   "model": "chaps",
   "col": "#6f6f74",
@@ -4164,7 +4164,7 @@
  },
  "lynx_cloak": {
   "name": "Lynx cloak",
-  "examine": "You are nearly invisible in the snow.",
+  "examine": "In the snow, there's nobody there.",
   "value": 560,
   "model": "cape",
   "col": "#d8d2c4",
@@ -4184,7 +4184,7 @@
  },
  "marsh_newt": {
   "name": "Marsh newt",
-  "examine": "Slippery, and useful in draughts.",
+  "examine": "Slippery, and good in a draught.",
   "value": 45,
   "model": "newt",
   "col": "#5f8a4a",
@@ -4192,7 +4192,7 @@
  },
  "ember_newt": {
   "name": "Ember newt",
-  "examine": "Warm to the touch.",
+  "examine": "It's asleep. It's also very hot.",
   "value": 160,
   "model": "newt",
   "col": "#e05a24",
@@ -4200,7 +4200,7 @@
  },
  "ferret": {
   "name": "Ferret",
-  "examine": "Bitey, but worth a few coins.",
+  "examine": "It's up your sleeve already. Somebody might buy it.",
   "value": 90,
   "model": "critter",
   "col": "#b08a5a",
@@ -4252,7 +4252,7 @@
  },
  "small_salvage": {
   "name": "Small salvage",
-  "examine": "Sort through it to see what's inside.",
+  "examine": "Somebody lost this. Sort through it, and see what it was.",
   "value": 30,
   "model": "salvage",
   "col": "#8a6a45",
@@ -4261,7 +4261,7 @@
  },
  "merchant_salvage": {
   "name": "Merchant salvage",
-  "examine": "Sort through it to see what's inside.",
+  "examine": "Somebody was going to sell this. Sort through it, and see what it was.",
   "value": 90,
   "model": "salvage",
   "col": "#9a5a30",
@@ -4270,7 +4270,7 @@
  },
  "frozen_salvage": {
   "name": "Frozen salvage",
-  "examine": "Sort through it to see what's inside.",
+  "examine": "It's been in the ice for years. Sort through it, and see what it was.",
   "value": 220,
   "model": "salvage",
   "col": "#8fc0d8",
@@ -4279,7 +4279,7 @@
  },
  "royal_salvage": {
   "name": "Royal salvage",
-  "examine": "Sort through it to see what's inside.",
+  "examine": "It's got a crest on it. Sort through it, and see what it was.",
   "value": 480,
   "model": "salvage",
   "col": "#c9a23a",
@@ -4288,7 +4288,7 @@
  },
  "coconut": {
   "name": "Coconut",
-  "examine": "It takes a knock on a rock to open.",
+  "examine": "It wants knocking on a rock.",
   "value": 18,
   "model": "coconut",
   "col": "#6a4526",
@@ -4297,7 +4297,7 @@
  },
  "navigator_cape": {
   "name": "Navigator's cape",
-  "examine": "Worn by those who have charted every sea.",
+  "examine": "There's a map of the whole sea on the inside. You drew it.",
   "value": 5000,
   "model": "cape",
   "col": "#1f5a8a",

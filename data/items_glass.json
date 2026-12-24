@@ -17,7 +17,7 @@
  },
  "molten_glass": {
   "name": "Molten glass",
-  "examine": "Do not lick it.",
+  "examine": "Don't lick it.",
   "value": 14,
   "model": "glass_orb",
   "col": "#f0a050",
@@ -41,7 +41,7 @@
  },
  "glass_orb": {
   "name": "Glass orb",
-  "examine": "You can see the future in it. It is the same room, but later.",
+  "examine": "You can see the future in it. It's the same room, but later.",
   "value": 170,
   "model": "glass_orb",
   "col": "#9fd8e0",
@@ -49,7 +49,7 @@
  },
  "star_dust": {
   "name": "Star dust",
-  "examine": "Do not sneeze.",
+  "examine": "Don't sneeze.",
   "value": 40,
   "model": "seeds",
   "col": "#cfd8ff",
@@ -75,7 +75,7 @@
  },
  "beetle_ichor": {
   "name": "Beetle ichor",
-  "examine": "Green. Of course it is green.",
+  "examine": "Green. Of course it's green.",
   "value": 110,
   "model": "jar",
   "col": "#6ad88a",
@@ -99,7 +99,7 @@
  },
  "mirror_shard": {
   "name": "Mirror shard",
-  "examine": "It is a second behind.",
+  "examine": "It's a second behind.",
   "value": 9000,
   "model": "glass_splinter",
   "col": "#d8f4f4",
@@ -107,7 +107,7 @@
  },
  "uncut_starstone": {
   "name": "Rough starstone",
-  "examine": "It is warm on one side.",
+  "examine": "It's warm on one side.",
   "value": 600,
   "model": "uncut",
   "col": "#5a6ad8",
@@ -123,7 +123,7 @@
  },
  "starstone_amulet": {
   "name": "Starstone amulet",
-  "examine": "It is warmer at night.",
+  "examine": "It's warmer at night.",
   "value": 2600,
   "model": "amulet",
   "col": "#f2cf3d",
@@ -145,7 +145,7 @@
  },
  "star_orb": {
   "name": "Star orb",
-  "examine": "There is a very small night in it.",
+  "examine": "There's a very small night in it.",
   "value": 16000,
   "model": "glass_orb",
   "col": "#26305a",
@@ -182,7 +182,7 @@
  },
  "moon_melon": {
   "name": "Moon melon",
-  "examine": "Mostly water. That is the point of it.",
+  "examine": "Mostly water. That's the point of it.",
   "value": 140,
   "model": "glass_melon",
   "col": "#8ac0a8",
@@ -208,7 +208,7 @@
  },
  "greater_ranging_potion_3": {
   "name": "Strong archer's draught",
-  "examine": "3 doses. It is still moving.",
+  "examine": "3 sips. It's still moving.",
   "value": 390,
   "model": "potion3",
   "col": "#9ad84a",
@@ -218,7 +218,7 @@
  },
  "greater_ranging_potion_2": {
   "name": "Strong archer's draught, 2 sips",
-  "examine": "2 doses. It is still moving.",
+  "examine": "2 sips. It's still moving.",
   "value": 260,
   "model": "potion2",
   "col": "#9ad84a",
@@ -228,7 +228,7 @@
  },
  "greater_ranging_potion_1": {
   "name": "Strong archer's draught, 1 sip",
-  "examine": "1 dose. It is still moving.",
+  "examine": "1 sip. It's still moving.",
   "value": 130,
   "model": "potion1",
   "col": "#9ad84a",
@@ -238,7 +238,7 @@
  },
  "greater_magic_potion_3": {
   "name": "Strong spellwork draught",
-  "examine": "3 doses. It is still moving.",
+  "examine": "3 sips. It's still moving.",
   "value": 390,
   "model": "potion3",
   "col": "#7a8af0",
@@ -248,7 +248,7 @@
  },
  "greater_magic_potion_2": {
   "name": "Strong spellwork draught, 2 sips",
-  "examine": "2 doses. It is still moving.",
+  "examine": "2 sips. It's still moving.",
   "value": 260,
   "model": "potion2",
   "col": "#7a8af0",
@@ -258,7 +258,7 @@
  },
  "greater_magic_potion_1": {
   "name": "Strong spellwork draught, 1 sip",
-  "examine": "1 dose. It is still moving.",
+  "examine": "1 sip. It's still moving.",
   "value": 130,
   "model": "potion1",
   "col": "#7a8af0",
@@ -277,7 +277,7 @@
  },
  "shard_arrow": {
   "name": "Shard arrow",
-  "examine": "Mind the pointy end. It is all pointy end.",
+  "examine": "Mind the pointy end. It's all pointy end.",
   "value": 190,
   "model": "arrow",
   "col": "#a8e0e0",
@@ -295,7 +295,7 @@
  },
  "shard_sabre": {
   "name": "Shard sabre",
-  "examine": "Do not run with it.",
+  "examine": "Don't run with it.",
   "value": 110000,
   "model": "glass_sabre",
   "col": "#a8e0e0",
@@ -314,7 +314,7 @@
  },
  "glass_bow": {
   "name": "Glass bow",
-  "examine": "It should not bend. It does.",
+  "examine": "It shouldn't bend. It does.",
   "value": 110000,
   "model": "shortbow",
   "col": "#a8e0e0",
@@ -356,7 +356,7 @@
  },
  "lens_staff": {
   "name": "Lens staff",
-  "examine": "It is looking at something behind you.",
+  "examine": "It's looking at something behind you.",
   "value": 110000,
   "model": "glass_staff",
   "col": "#6a4a30",
@@ -504,7 +504,7 @@
  },
  "stargazer_hat": {
   "name": "Stargazer's hat",
-  "examine": "The stars on it are not in the right places. Yet.",
+  "examine": "The stars on it aren't in the right places. Yet.",
   "value": 18000,
   "model": "wizhat",
   "col": "#26305a",
@@ -525,7 +525,7 @@
  },
  "stargazer_robe_top": {
   "name": "Stargazer's robe",
-  "examine": "The stars on it are not in the right places. Yet.",
+  "examine": "The stars on it aren't in the right places. Yet.",
   "value": 72000,
   "model": "robetop",
   "col": "#26305a",
@@ -546,7 +546,7 @@
  },
  "stargazer_robe_bottom": {
   "name": "Stargazer's skirts",
-  "examine": "The stars on it are not in the right places. Yet.",
+  "examine": "The stars on it aren't in the right places. Yet.",
   "value": 54000,
   "model": "robeskirt",
   "col": "#26305a",
@@ -567,7 +567,7 @@
  },
  "digger_hat": {
   "name": "Digger's hat",
-  "examine": "The Professor's second best. It has been sat on by history.",
+  "examine": "The Professor's second best. It's been sat on by history.",
   "value": 1200,
   "model": "brimhat",
   "col": "#b89a6a",
@@ -585,7 +585,7 @@
  },
  "tally_oriel": {
   "name": "Tally half (Oriel)",
-  "examine": "It is waiting for the other half.",
+  "examine": "It's waiting for the other half.",
   "value": 0,
   "model": "tally",
   "col": "#3a4a8a",
@@ -603,7 +603,7 @@
  },
  "glass_last_page": {
   "name": "Last page",
-  "examine": "You have not looked. It seemed rude.",
+  "examine": "You haven't looked. It seemed rude.",
   "value": 0,
   "model": "letter",
   "col": "#efe4c4",
@@ -666,7 +666,7 @@
  },
  "relic_jar": {
   "name": "Jar marked NOT YOURS",
-  "examine": "It is now.",
+  "examine": "It's now.",
   "value": 150,
   "model": "relic_pot",
   "col": "#5a8a7a",
@@ -684,7 +684,7 @@
  },
  "relic_saltpig": {
   "name": "Salt pig",
-  "examine": "It is a pig, and it held salt. History can be simple.",
+  "examine": "It's a pig, and it held salt. History can be simple.",
   "value": 150,
   "model": "relic_idol",
   "col": "#e0c8b8",
@@ -693,7 +693,7 @@
  },
  "relic_idol": {
   "name": "Small god of doors",
-  "examine": "It is facing the wrong way.",
+  "examine": "It's facing the wrong way.",
   "value": 150,
   "model": "relic_idol",
   "col": "#6a8a5a",
@@ -729,7 +729,7 @@
  },
  "relic_key": {
   "name": "Key to something large",
-  "examine": "Something large has not been found either.",
+  "examine": "Something large hasn't been found either.",
   "value": 150,
   "model": "key",
   "col": "#8a8f96",
@@ -738,7 +738,7 @@
  },
  "relic_spare": {
   "name": "Cog labelled SPARE",
-  "examine": "It has never been used. It looks proud.",
+  "examine": "It's never been used. It looks proud.",
   "value": 150,
   "model": "relic_cog",
   "col": "#8a8f96",
@@ -756,7 +756,7 @@
  },
  "relic_slipper": {
   "name": "Royal slipper, left",
-  "examine": "The right one is in a different museum. They do not speak.",
+  "examine": "The right one is in a different museum. They don't speak.",
   "value": 150,
   "model": "relic_shoe",
   "col": "#8a2a4a",

@@ -1,7 +1,7 @@
 {
  "salt": {
   "name": "Salt",
-  "examine": "Do not put this in a wound.",
+  "examine": "Don't put this in a wound.",
   "value": 14,
   "model": "seeds",
   "col": "#f4f4f4",
@@ -99,7 +99,7 @@
  },
  "moonfish": {
   "name": "Cooked moonfish",
-  "examine": "It has stopped glowing. It has started smelling wonderful.",
+  "examine": "It's stopped glowing. It's started smelling wonderful.",
   "value": 1300,
   "model": "crescent",
   "col": "#94562a",
@@ -108,7 +108,7 @@
  },
  "raw_moonfish": {
   "name": "Raw moonfish",
-  "examine": "It glows. It does not mind you looking.",
+  "examine": "It glows. It doesn't mind you looking.",
   "value": 1000,
   "model": "crescent",
   "col": "#e8d8f0",
@@ -116,7 +116,7 @@
  },
  "cooling_potion_3": {
   "name": "Cooling draught",
-  "examine": "3 doses.",
+  "examine": "3 sips.",
   "value": 280,
   "model": "potion3",
   "col": "#6ac8a8",
@@ -126,7 +126,7 @@
  },
  "cooling_potion_2": {
   "name": "Cooling draught, 2 sips",
-  "examine": "2 doses.",
+  "examine": "2 sips.",
   "value": 186,
   "model": "potion2",
   "col": "#6ac8a8",
@@ -136,7 +136,7 @@
  },
  "cooling_potion_1": {
   "name": "Cooling draught, 1 sip",
-  "examine": "1 dose.",
+  "examine": "1 sip.",
   "value": 93,
   "model": "potion1",
   "col": "#6ac8a8",
@@ -164,7 +164,7 @@
  },
  "smoked_salmon": {
   "name": "Smoked copperside",
-  "examine": "Keeps for ever. You will not let it.",
+  "examine": "Keeps for ever. You won't let it.",
   "value": 90,
   "model": "copperside",
   "col": "#7a4a2a",
@@ -173,7 +173,7 @@
  },
  "smoked_tuna": {
   "name": "Smoked barrelfish",
-  "examine": "Keeps for ever. You will not let it.",
+  "examine": "Keeps for ever. You won't let it.",
   "value": 170,
   "model": "barrelfish",
   "col": "#7a4a2a",
@@ -182,7 +182,7 @@
  },
  "smoked_sturgeon": {
   "name": "Smoked sturgeon",
-  "examine": "Keeps for ever. You will not let it.",
+  "examine": "Keeps for ever. You won't let it.",
   "value": 660,
   "model": "sturgeon",
   "col": "#7a4a2a",
@@ -236,7 +236,7 @@
  },
  "plea_note": {
   "name": "Crumpled note",
-  "examine": "It is written very small, in case somebody is reading over it.",
+  "examine": "It's written very small, in case somebody is reading over it.",
   "value": 0,
   "model": "letter",
   "col": "#e8e0c8",
@@ -315,7 +315,7 @@
  },
  "storm_lantern": {
   "name": "Storm lantern",
-  "examine": "Held in the shield hand. It has never once blown out.",
+  "examine": "Held in the shield hand. It's never once blown out.",
   "value": 2600,
   "model": "s_lamp",
   "col": "#8a7a4a",
@@ -365,7 +365,7 @@
  },
  "raw_squid": {
   "name": "Raw squid",
-  "examine": "It is mostly elbows.",
+  "examine": "It's mostly elbows.",
   "value": 210,
   "model": "s_squid",
   "col": "#d8b8c0",
@@ -391,7 +391,7 @@
  },
  "captains_curry": {
   "name": "Captain's curry",
-  "examine": "Squid, potato and a great deal of spice. It is looking at you.",
+  "examine": "Squid, potato and a great deal of spice. It's looking at you.",
   "value": 640,
   "model": "s_bowl",
   "col": "#7a5230",
@@ -409,7 +409,7 @@
  },
  "bottle_something": {
   "name": "Bottle of something",
-  "examine": "The label says SOMETHING. It is the brand.",
+  "examine": "The label says SOMETHING. It's the brand.",
   "value": 900,
   "model": "s_bottle",
   "col": "#3a5a3a",
@@ -435,7 +435,7 @@
  },
  "mammoth_hide": {
   "name": "Mammoth hide",
-  "examine": "There is a lot of it. There was a lot of mammoth.",
+  "examine": "There's a lot of it. There was a lot of mammoth.",
   "value": 180,
   "model": "hide",
   "col": "#6a4a34",
@@ -491,7 +491,7 @@
  },
  "smoked_swordfish": {
   "name": "Smoked needlenose",
-  "examine": "Keeps for ever. You will not let it.",
+  "examine": "Keeps for ever. You won't let it.",
   "value": 340,
   "model": "swordfish",
   "col": "#7a4a2a",
@@ -500,7 +500,7 @@
  },
  "smoked_shark": {
   "name": "Smoked grinner",
-  "examine": "Keeps for ever. You will not let it.",
+  "examine": "Keeps for ever. You won't let it.",
   "value": 1000,
   "model": "grinner",
   "col": "#6a3f26",
@@ -509,7 +509,7 @@
  },
  "jarl_nightcap": {
   "name": "Jarl's nightcap",
-  "examine": "So soft that you cannot hear yourself complain.",
+  "examine": "So soft you can't hear yourself complain.",
   "value": 30000,
   "model": "s_nightcap",
   "col": "#2a3f5a",

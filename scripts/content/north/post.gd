@@ -7,7 +7,7 @@ const MAIL := {
 	"fisher": ["mail_pike", "It's from my cousin. She's moved to the sea. I live at the sea. We've been neighbours since March."],
 	"baker": ["mail_marla", "An order for forty buns, for the first of last month. Well. That explains the shouting outside."],
 	"sawyer": ["mail_bram", "A glove company. They want to know if I'm satisfied. I've got ten good reasons to be."],
-	"archer": ["mail_wren", "Somebody wants lessons. They say that they keep hitting the wrong target. They don't say what it was."],
+	"archer": ["mail_wren", "Somebody wants lessons. They say they keep hitting the wrong target. They don't say what it was."],
 	"coach": ["mail_fenn", "I won a race! Four weeks ago. I should go and be pleased about it. I'll jog."],
 	"slayer_master": ["mail_rhea", "Hm. An old friend. Says he's well. ...I'm not smiling. It's the light."]}
 const ASK := {"baker": 0, "priest": 1, "slayer_master": 2}
@@ -38,13 +38,13 @@ static func hand_over(t: Talk, who: String, item: String) -> void:
 	Game.remove_item(item)
 	var all := North.tick_off("mail_done", MAIL.keys().find(who), 6)
 	if all: Quest.to("post", 4)
-	await t.item(item, "You hand over the letter. It is only slightly chewed.")
+	await t.item(item, "You hand over the letter. It's only slightly chewed.")
 	await t.npc(MAIL[who][1])
-	if all: await t.note("That is all six. Now the snibs need some post of their own. Marla, Father Aldous and Captain Rhea could each write to them.")
+	if all: await t.note("That's all six. Now the snibs need some post of their own. Marla, Father Aldous and Captain Rhea could each write to them.")
 
 static func write(t: Talk, who: String) -> void:
 	var again := North.has_bit("mail_asked", ASK[who])
-	await t.me("Would you write a letter to the snibs? They never get any." if not again else "I've lost the letter that you wrote to the snibs.")
+	await t.me("Would you write a letter to the snibs? They never get any." if not again else "I've lost the letter you wrote to the snibs.")
 	match who:
 		"baker":
 			await t.npc("To the snibs? What would I say? ...Can they cook?" if not again else "Lost it? In your pocket, or in a snib?")
@@ -58,7 +58,7 @@ static func write(t: Talk, who: String) -> void:
 	Game.give(REPLY[who])
 	if North.tick_off("mail_asked", ASK[who], 3): Quest.to("post", 5)
 	await t.item(REPLY[who], DB.items[REPLY[who]].name + ".")
-	if Quest.at("post", 5) and not again: await t.note("That is all three. Big Snib is waiting by his fire.")
+	if Quest.at("post", 5) and not again: await t.note("That's all three. Big Snib is waiting by his fire.")
 
 # ---------------------------------------------------------------- the goblins
 static func talk(t: Talk, who: String) -> void:

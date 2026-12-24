@@ -46,8 +46,8 @@ func recipes() -> void:
 	DB.recipe("crafting", 73, 240.0, {"glider_skin": 3, "thread": 1}, "glider_cape", 1, "", ["needle"], sew)
 
 # ---------------------------------------------------------------- things to click
-const SLABS := ["", "A lunchbox. The sandwich has been here for two years, and it is still better than Mrs. Potts's.", "Nothing. A worm looks at you as if you have come in without knocking.", "A second map. It is a map of where the first map is."]
-const SIGNS := ["A broom. Everybody who goes in stops under it and brushes the leaves off. Nobody seems to know that they are doing it. Clean?", "A foot, with all its toes. It hangs by the ladder, over a row of muddy sandals. Feet, plainly.", "One roof inside another. A hand holds the door curtain open, and a voice says: \"Don't stand there. Inside.\"", "A drop. There is a barrel of rainwater under it. That one was easy.", "A hand, and a thick line. Lofty says it means \"HOLD ON\", and that people never ask twice."]
+const SLABS := ["", "A lunchbox. The sandwich has been here for two years, and it's still better than Mrs. Potts's.", "Nothing. A worm looks at you as if you've come in without knocking.", "A second map. It's a map of where the first map is."]
+const SIGNS := ["A broom. Everybody who goes in stops under it and brushes the leaves off. Nobody seems to know they're doing it. Clean?", "A foot, with all its toes. It hangs by the ladder, over a row of muddy sandals. Feet, plainly.", "One roof inside another. A hand holds the door curtain open, and a voice says: \"Don't stand there. Inside.\"", "A drop. There's a barrel of rainwater under it. That one was easy.", "A hand, and a thick line. Lofty says it means \"HOLD ON\", and that people never ask twice."]
 
 func act(o: WorldObject, opt: String) -> bool:
 	if o.id.begins_with("verge_sign_"): _sign(int(o.id.right(1))); return true
@@ -55,16 +55,16 @@ func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
 		"verge_slab": _dig(o)
 		"temple_steps":
-			if opt == "Look-at": Game.say("They go up to a door that has never been opened, because it is only carved on. The other door is at the bottom, on the left."); return true
+			if opt == "Look-at": Game.say("They go up to a door that has never been opened, because it's only carved on. The other door is at the bottom, on the left."); return true
 			if Quest.stage("verge_feet") >= 6: Game.say("The door swings in without a sound. Somebody has kept the hinges oiled."); return false
-			Game.say("There is a door here, and it is shut. It has the look of a door that is waiting for you to do something.")
+			Game.say("There's a door here, and it's shut. It has the look of a door that's waiting for you to do something.")
 		"temple_words": _words()
 		"boot_scraper": _scrape(opt)
-		"verge_can": Game.say("There is no tea. There is a note that says IOU ONE TEA, signed by everybody in the camp.")
+		"verge_can": Game.say("There's no tea. There's a note that says IOU ONE TEA, signed by everybody in the camp.")
 		"verge_sluice": _wheel(opt)
 		"plant_label": _label(opt)
 		"rain_barrel": _barrel()
-		"mural_words": Game.say("Five pictures: a seed, a drop of rain, a root, a leaf and a flower. Then an arrow back to the seed. It is how anything grows.")
+		"mural_words": Game.say("Five pictures: a seed, a drop of rain, a root, a leaf and a flower. Then an arrow back to the seed. It's how anything grows.")
 		"pot_crack":
 			if Quest.stage("verge_winifred") >= 3: return false
 			Game.say("The roots are packed tight. When you put your hand on them, they shiver.")
@@ -73,7 +73,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"society_board":
 			if opt == "Spend-stamps": Board.shop()
 			else: Board.open()
-		"winnie_pot": Game.say("She is about as big as a cabbage. She opens her mouth, thinks about it, and eats a fly instead.")
+		"winnie_pot": Game.say("She's about as big as a cabbage. She opens her mouth, thinks about it, and eats a fly instead.")
 		"knuckle": _pick(o)
 		"fish_whisker": Actions.fish(o, opt)
 		_: return false
@@ -98,7 +98,7 @@ func _pick(o: WorldObject) -> void:
 func _dig(o: WorldObject) -> void:
 	var q := Quest.stage("verge_nearly")
 	if q < 2: Game.say("A loose slab. It would come up, if you had a reason."); return
-	if q >= 3: Game.say("You have already looked under here." if int(o.data.n) == 0 else SLABS[int(o.data.n)]); return
+	if q >= 3: Game.say("You've already looked under here." if int(o.data.n) == 0 else SLABS[int(o.data.n)]); return
 	if not Game.has("trowel") and not Game.has("spade"): Game.say("You need something to lift it with. Dame Honoria handed out trowels."); return
 	Game.player.model.play("bend", 0.9)
 	Sfx.play("rake", 0.7)
@@ -116,7 +116,7 @@ func _words() -> void:
 	match Quest.stage("verge_feet"):
 		1:
 			Quest.to("verge_feet", 2)
-			Game.say("A broom. A foot. One small roof inside a big one. They are cut a hand deep, by somebody who was tired of saying it.")
+			Game.say("A broom. A foot. One small roof inside a big one. They're cut a hand deep, by somebody who was tired of saying it.")
 		4: _read(0, true)
 		5, 6, 100: Game.say("\"Clean feet, inside.\"")
 		_: Game.say("A broom. A foot. One small roof inside a big one.")
@@ -143,9 +143,9 @@ func _scrape(opt: String) -> void:
 		5:
 			Quest.to("verge_feet", 6)
 			Sfx.play("door")
-			Game.say("Left boot. Right boot. Behind you there is a click, and the great door opens, just as wide as one tidy person.", Color("#7f0000"))
-		6, 100: Game.say("You clean your boots. It is only polite.")
-		_: Game.say("You clean your boots on it. Dr. Orme, if she is watching, has fainted.")
+			Game.say("Left boot. Right boot. Behind you there's a click, and the great door opens, just as wide as one tidy person.", Color("#7f0000"))
+		6, 100: Game.say("You clean your boots. It's only polite.")
+		_: Game.say("You clean your boots on it. Dr. Orme, if she's watching, has fainted.")
 
 # ---------------------------------------------------------------- the tiled hall, and the long one
 const ORDER := "srolf"
@@ -161,13 +161,13 @@ func _tiles() -> void:
 	if t.y >= 0: Game.running = false
 	if t.y > 6 or p.dying: _step = 0; _last = Vector2i.ZERO; return
 	if t.y < 0:
-		if _step > 0 and Quest.at("verge_king", 1): Quest.to("verge_king", 2); Game.say("The last stone lets you go. Behind you there is a long sigh, and every tile in the hall goes to sleep.", Color("#7f0000"))
+		if _step > 0 and Quest.at("verge_king", 1): Quest.to("verge_king", 2); Game.say("The last stone lets you go. Behind you there's a long sigh, and every tile in the hall goes to sleep.", Color("#7f0000"))
 		return
 	if p.tile == _last: return
 	_last = p.tile
 	var why := ""
-	if not Quest.started("verge_king"): why = "A dart goes past your ear, and then another. You will want a very good reason to be in here."
-	elif Map.PLATES[6 - t.y][t.x] != ORDER[_step % 5]: why = "%s The stone drops an inch, and something in the wall goes \"thup\"." % ("That is not where anything starts." if _step == 0 else "That is not what comes next.")
+	if not Quest.started("verge_king"): why = "A dart goes past your ear, and then another. You'll want a very good reason to be in here."
+	elif Map.PLATES[6 - t.y][t.x] != ORDER[_step % 5]: why = "%s The stone drops an inch, and something in the wall goes \"thup\"." % ("That isn't where anything starts." if _step == 0 else "That isn't what comes next.")
 	if why == "": _step += 1; Sfx.play("craft", 0.5); return
 	_step = 0
 	_last = Vector2i.ZERO
@@ -189,8 +189,8 @@ func _bands() -> void:
 # ---------------------------------------------------------------- the dam, the label and the barrel
 func _wheel(opt: String) -> void:
 	var q := Quest.stage("verge_king")
-	if q >= 5: Game.say("Shut. The pipe drips once, to show that it could."); return
-	if opt == "Look-at" or q < 4: Game.say("A plate says: SOCIETY FOR GOING AND LOOKING. TEMPLE DUST SUPPRESSION. DO NOT TURN OFF. It has been running for four years."); return
+	if q >= 5: Game.say("Shut. The pipe drips once, to show it could."); return
+	if opt == "Look-at" or q < 4: Game.say("A plate says: SOCIETY FOR GOING AND LOOKING. TEMPLE DUST SUPPRESSION. DO NOT TURN OFF. It's been running for four years."); return
 	if not Game.has("drumwood_logs", 3): Game.say("The wheel is stuck fast. Three drumwood logs would make a good long lever."); return
 	Game.remove_item("drumwood_logs", 3)
 	Game.player.model.play("chop", 1.2)
@@ -201,15 +201,15 @@ func _wheel(opt: String) -> void:
 func _label(opt: String) -> void:
 	var k := Quest.stage("verge_king")
 	var w := Quest.stage("verge_winifred")
-	if k < 2: Game.say("You cannot make it out from here."); return
+	if k < 2: Game.say("You can't make it out from here."); return
 	if opt == "Water": Winnie.water(); return
 	if k == 2 or (k == 3 and not Game.owns("label_rubbing")):
 		if not Game.owns("label_rubbing"): Game.give("label_rubbing")
 		Quest.to("verge_king", 3)
-		Game.say("It is wood, painted white, and it comes to a point. It says: \"WINIFRED. WATER SPARINGLY.\" You take a rubbing. You sit down for a moment.", Color("#7f0000"))
+		Game.say("It's wood, painted white, and it comes to a point. It says: \"WINIFRED. WATER SPARINGLY.\" You take a rubbing. You sit down for a moment.", Color("#7f0000"))
 		return
 	if w == 1:
-		if Game.best_tool("axe", "woodcutting") < 0: Game.say("There is more on the back, under a heartvine as thick as your leg. You need an axe."); return
+		if Game.best_tool("axe", "woodcutting") < 0: Game.say("There's more on the back, under a heartvine as thick as your leg. You need an axe."); return
 		Game.player.model.play("chop", 1.0)
 		Sfx.play("chop")
 		if Game.can_hold("heartvine"): Game.give("heartvine")
@@ -220,8 +220,8 @@ func _label(opt: String) -> void:
 
 ## Two stone cups and a barrel: three and five have to make four. Each cup is filled if it is not full, and emptied if it is.
 func _barrel() -> void:
-	if Quest.stage("verge_winifred") < 2: Game.say("You see your own face in it, and behind that, something green that is not a reflection."); return
-	if Game.has("four_cups"): Game.say("You already have four cups. Do not fiddle with it."); return
+	if Quest.stage("verge_winifred") < 2: Game.say("You see your own face in it, and behind that, something green that isn't a reflection."); return
+	if Game.has("four_cups"): Game.say("You already have four cups. Don't fiddle with it."); return
 	if not Game.has("watering_can"): Game.say("You need something to carry it in. Auntie Perch has a can." if not Quest.done("verge_winifred") else "You need the watering can. Auntie Perch keeps the spare."); return
 	if Quest.done("verge_winifred"): _fill(); return
 	_pour(0, 0)
@@ -246,7 +246,7 @@ func _poured(i: int, three: int, five: int) -> void:
 		2: _pour(maxi(0, all - 5), mini(5, all))
 		3: _pour(mini(3, all), maxi(0, all - 3))
 		_:
-			if all != 4: Game.say("That is %d. The label was quite clear. You pour it back and start again." % all); return
+			if all != 4: Game.say("That's %d. The label was quite clear. You pour it back and start again." % all); return
 			_fill()
 			Quest.to("verge_winifred", 3)
 
@@ -294,7 +294,7 @@ func _shortcut(o: WorldObject) -> void:
 func item_options(item: String) -> Array: return ["Read"] if item in ["pym_map", "label_rubbing"] else []
 
 func item_act(item: String, slot: int, opt: String) -> bool:
-	if item == "pym_map" and opt == "Read": Game.say("\"From the stone face: 14 paces NORTH, 9 paces WEST.\" It is very neat. Along the top edge, very small, somebody has written \"bottom\"."); return true
+	if item == "pym_map" and opt == "Read": Game.say("\"From the stone face: 14 paces NORTH, 9 paces WEST.\" It's very neat. Along the top edge, very small, somebody has written \"bottom\"."); return true
 	if item == "label_rubbing" and opt == "Read": Game.say("\"WINIFRED. WATER SPARINGLY.\" Down the side, in pencil, you have written \"oh no\"."); return true
 	if item == "lantern_wing" and opt == "Release":
 		if Game.player.eat_cd > 0: return true

@@ -76,12 +76,12 @@ func act(o: WorldObject, opt: String) -> bool:
 		"worn_stone": Ash.brush(o)
 		"king_stairs": Ash.stairs(o)
 		"candle_ring": Ash.candles()
-		"road_gate": Game.say("A very long carpet, and somebody standing on it. He has been told to wait there. He is waiting.")
+		"road_gate": Game.say("A very long carpet, and somebody standing on it. He's been told to wait there. He's waiting.")
 		"king_tablet": Ash.tablet(o)
 		"toll_chest": Ash.coffer()
 		"lens_lamp": Isles.tend()
 		"undertow":
-			if not Quest.done("light"): Game.say("It is boarded up. The notice says DO NOT. Under that, smaller: I MEAN IT. BRANNICK."); return true
+			if not Quest.done("light"): Game.say("It's boarded up. The notice says DO NOT. Under that, smaller: I MEAN IT. BRANNICK."); return true
 			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You climb down. The rock is wet to well above your head.")
 		"sand_heap": Isles.sand()
 		"kelp_heap": Isles.kelp(o)
@@ -90,16 +90,16 @@ func act(o: WorldObject, opt: String) -> bool:
 		"drowned_chest": Isles.rummage(o, Isles.HOARD, "drowned_chest", 60.0, 400)
 		"fish_squid", "fish_moon": Actions.fish(o, opt)
 		"fish_sturgeon":
-			if o.tile.x < 256 and not Quest.done("jarl"): Game.say("Large shapes hang under the ice, waiting for something. It will not be you, not until this place thaws."); return true
+			if o.tile.x < 256 and not Quest.done("jarl"): Game.say("Large shapes hang under the ice, waiting for something. It won't be you, not until this place thaws."); return true
 			Actions.fish(o, opt)
 		"salt_pan": Isles.rake(o)
-		"goat_post": Game.say("A rope, neatly untied. Goats do not untie ropes. This one might.")
+		"goat_post": Game.say("A rope, neatly untied. Goats don't untie ropes. This one might.")
 		"cove_mouth":
-			if Quest.stage("trade") < 2: Game.say("The lookout stands in the way, looking the other way. \"There is no cove,\" he says."); return true
-			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You go down into the cove that is not there.")
+			if Quest.stage("trade") < 2: Game.say("The lookout stands in the way, looking the other way. \"There's no cove,\" he says."); return true
+			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You go down into the cove that isn't there.")
 		"boot_case": Isles.window(opt)
 		"snow_house": Game.say("Snow, right up to the eaves. Somebody in there has left a lamp on." if not Quest.done("jarl") else "")
-		"snow_hall": Game.say("It has drifted right over the roof. The door and the chimney are the only parts that show.")
+		"snow_hall": Game.say("It's drifted right over the roof. The door and the chimney are the only parts that show.")
 		"hall_door", "hall_chimney": North.into_hall(o)
 		"hall_out": Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You close the door behind you, carefully.")
 		"jarl_throne": Game.say("Wolves down one side and sleeping dogs down the other.")
@@ -109,8 +109,8 @@ func act(o: WorldObject, opt: String) -> bool:
 		"pool_ice": Game.say("The ice is as thick as a door. One of the shapes underneath turns over in its sleep.")
 		"ice_mouth", "ice_exit": Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You climb down into blue light.")
 		"tube_mouth", "clinker_ladder": North.into_tubes(o)
-		"clinker_bench": Game.player.model.play("bend", 1.2); Game.say("You sit down. The sea is black, the sky is orange, and nobody is asking you for anything. It is rather nice.")
-		"cole_stool": Game.say("It is warm. It has speckles. Cole says that it is the most comfortable rock he has ever owned.")
+		"clinker_bench": Game.player.model.play("bend", 1.2); Game.say("You sit down. The sea is black, the sky is orange, and nobody is asking you for anything. It's rather nice.")
+		"cole_stool": Game.say("It's warm. It has speckles. Cole says it's the most comfortable rock he has ever owned.")
 		"lava_a", "lava_b", "lava_c": Game.say("One pace wide, then three, then two. Something the right length would do it.")
 		"step_a", "step_b", "step_c": Game.say("Basalt, and still a bit too warm to stand about on.")
 		"block_1", "block_2", "block_3": North.push(int(o.id.right(1)))
@@ -119,7 +119,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			if opt != "Board" or not Goals.claimed("isles", "easy") or not Sailing.owned() or o.data.port == Game.boat.port or not Game.boat.jobs.is_empty(): return false
 			Game.boat.port = o.data.port
 			Game.world.boat.moor()
-			Game.say("A crew brings your boat round to %s. They will not take your money." % Sea.PORTS[o.data.port].name)
+			Game.say("A crew brings your boat round to %s. They won't take your money." % Sea.PORTS[o.data.port].name)
 		_: return false
 	return true
 
@@ -198,7 +198,7 @@ func noted(kind: String, what: String, _n: int) -> void:
 		"drink":
 			if what == "cooling":
 				Bosses.cool_until = Game.ticks + 300
-				Game.say("Something cold walks down your back. It will last for three minutes.")
+				Game.say("Something cold walks down your back. It'll last for three minutes.")
 		"bury": if what == "bones" and Game.world.is_in("The Ashfields"): Game.note("bury", "ash_bones")
 		"diary": if what == "ashfields_hard": Ash.peace()
 		"cook":
@@ -212,7 +212,7 @@ func _at_sea() -> bool:
 	return t.x >= 128 and t.y < 148 or Bosses.inside("The Undertow")
 
 func gaffer() -> Array: return [
-	["pieces", "Mabry says that the yard's gone quiet. I went up to look. I'll say this for the dead: they listen."],
+	["pieces", "Mabry says the yard's gone quiet. I went up to look. I'll say this for the dead: they listen."],
 	["light", "They tell me that the Gull Rock light stays on all night now. I can see to read. I can't read, but I can see to."],
 	["lorn", "There's a young fellow up at the lodge, trimming a hedge and not singing. You can hear him not doing it."],
 	["trade", "Teva's goat has got a job, and my grandson hasn't. I've told him about the hat."],

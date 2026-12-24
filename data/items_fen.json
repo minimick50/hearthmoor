@@ -9,7 +9,7 @@
  },
  "leech": {
   "name": "Leech",
-  "examine": "It has taken a liking to you.",
+  "examine": "It's taken a liking to you.",
   "value": 26,
   "model": "newt",
   "col": "#3a2a30",
@@ -17,7 +17,7 @@
  },
  "hag_hair": {
   "name": "Hag hair",
-  "examine": "It is still growing.",
+  "examine": "It's still growing.",
   "value": 110,
   "model": "string",
   "col": "#6a7a5a",
@@ -33,7 +33,7 @@
  },
  "raw_eel": {
   "name": "Raw eel",
-  "examine": "It has tied itself in a knot to spite you.",
+  "examine": "It's tied itself in a knot to spite you.",
   "value": 115,
   "model": "eel",
   "col": "#3a4a44",
@@ -41,7 +41,7 @@
  },
  "eel": {
   "name": "Cooked eel",
-  "examine": "It has stopped wriggling. Mostly.",
+  "examine": "It's stopped wriggling. Mostly.",
   "value": 150,
   "model": "eel",
   "col": "#94562a",
@@ -115,7 +115,7 @@
  },
  "heron_bow": {
   "name": "Heron bow",
-  "examine": "It waits. Then it does not.",
+  "examine": "It waits. Then it doesn't.",
   "value": 90000,
   "model": "longbow",
   "col": "#9aa6b0",
@@ -270,7 +270,7 @@
  },
  "greater_attack_potion_3": {
   "name": "Strong swordplay draught",
-  "examine": "3 doses. It is still moving.",
+  "examine": "3 sips. It's still moving.",
   "value": 330,
   "model": "potion3",
   "col": "#6ac8a8",
@@ -280,7 +280,7 @@
  },
  "greater_attack_potion_2": {
   "name": "Strong swordplay draught, 2 sips",
-  "examine": "2 doses. It is still moving.",
+  "examine": "2 sips. It's still moving.",
   "value": 220,
   "model": "potion2",
   "col": "#6ac8a8",
@@ -290,7 +290,7 @@
  },
  "greater_attack_potion_1": {
   "name": "Strong swordplay draught, 1 sip",
-  "examine": "1 dose. It is still moving.",
+  "examine": "1 sip. It's still moving.",
   "value": 110,
   "model": "potion1",
   "col": "#6ac8a8",
@@ -300,7 +300,7 @@
  },
  "greater_strength_potion_3": {
   "name": "Strong brawn draught",
-  "examine": "3 doses. It is still moving.",
+  "examine": "3 sips. It's still moving.",
   "value": 330,
   "model": "potion3",
   "col": "#d86a4a",
@@ -310,7 +310,7 @@
  },
  "greater_strength_potion_2": {
   "name": "Strong brawn draught, 2 sips",
-  "examine": "2 doses. It is still moving.",
+  "examine": "2 sips. It's still moving.",
   "value": 220,
   "model": "potion2",
   "col": "#d86a4a",
@@ -320,7 +320,7 @@
  },
  "greater_strength_potion_1": {
   "name": "Strong brawn draught, 1 sip",
-  "examine": "1 dose. It is still moving.",
+  "examine": "1 sip. It's still moving.",
   "value": 110,
   "model": "potion1",
   "col": "#d86a4a",
@@ -330,7 +330,7 @@
  },
  "greater_defence_potion_3": {
   "name": "Strong guard draught",
-  "examine": "3 doses. It is still moving.",
+  "examine": "3 sips. It's still moving.",
   "value": 330,
   "model": "potion3",
   "col": "#6a8ad8",
@@ -340,7 +340,7 @@
  },
  "greater_defence_potion_2": {
   "name": "Strong guard draught, 2 sips",
-  "examine": "2 doses. It is still moving.",
+  "examine": "2 sips. It's still moving.",
   "value": 220,
   "model": "potion2",
   "col": "#6a8ad8",
@@ -350,7 +350,7 @@
  },
  "greater_defence_potion_1": {
   "name": "Strong guard draught, 1 sip",
-  "examine": "1 dose. It is still moving.",
+  "examine": "1 sip. It's still moving.",
   "value": 110,
   "model": "potion1",
   "col": "#6a8ad8",
@@ -360,7 +360,7 @@
  },
  "bogoak_shield": {
   "name": "Bog oak shield",
-  "examine": "Four hundred years in the mud, and it still will not bend.",
+  "examine": "Four hundred years in the mud, and it still won't bend.",
   "value": 9000,
   "model": "shield",
   "col": "#2f2a26",
@@ -380,7 +380,7 @@
  },
  "maud_clapper": {
   "name": "Small bell",
-  "examine": "Old Maud, but smaller, and she cannot do anything about it.",
+  "examine": "Old Maud, but smaller, and she can't do anything about it.",
   "value": 0,
   "model": "hand_bell",
   "col": "#c9a86a",

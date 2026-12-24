@@ -85,7 +85,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.flags["gi_next"] = Game.clock
 	p.teleport(Vector2i(63, 65))
 	t.ticks(12)
-	t.check(k._now != "" and k.open_to(k._now), "and after a while there is another: %s" % k._now)
+	t.check(k._now != "" and k.open_to(k._now), "and after a while there's another: %s" % k._now)
 	k._end()
 	await t.talk("gi_nettie", {"What sort": 1})
 	Game.hud.auto_choose = 1

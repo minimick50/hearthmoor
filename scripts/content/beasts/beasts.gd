@@ -42,7 +42,7 @@ func test(t: Node) -> void:
 	t.check(float(Game.xp.slayer) == had, "a page is only paid for once")
 	Game.kills["cow"] = 150
 	killed(cow)
-	t.check(Beasts.rank(Beasts.page("cow")) == 3 and Beasts.edge("cow") == 1.05 and Combat.hunting(cow) > 1.04, "a hundred and fifty, and it is understood")
+	t.check(Beasts.rank(Beasts.page("cow")) == 3 and Beasts.edge("cow") == 1.05 and Combat.hunting(cow) > 1.04, "a hundred and fifty, and it's understood")
 	# An old save, full of kills that were never written up.
 	t.fresh(70)
 	for i: String in DB.NPCS: if DB.NPCS[i].has("hp"): Game.kills[i] = 500

@@ -1,7 +1,7 @@
 {
  "jk_logs": {
   "name": "Frozen root",
-  "examine": "It will burn. It will complain first.",
+  "examine": "It'll burn. It'll complain first.",
   "value": 0,
   "model": "logs",
   "col": "#a8b8c4",
@@ -19,7 +19,7 @@
  },
  "jk_parcel": {
   "name": "Jack's parcel",
-  "examine": "It is tied with ribbon. The ribbon is frozen.",
+  "examine": "It's tied with ribbon. The ribbon is frozen.",
   "value": 0,
   "model": "crate_box",
   "col": "#a8c8e0",
@@ -28,7 +28,7 @@
  },
  "jk_globe": {
   "name": "Snow globe",
-  "examine": "There is a very small Hearthmoor in it. It is always February.",
+  "examine": "There's a very small Hearthmoor in it. It's always February.",
   "value": 0,
   "model": "glass_orb",
   "col": "#d8ecf8",
@@ -81,7 +81,7 @@
  },
  "jk_scarf": {
   "name": "Very long scarf",
-  "examine": "Nan knits while she waits. She has done a lot of waiting.",
+  "examine": "Nan knits while she waits. She's done a lot of waiting.",
   "value": 0,
   "model": "scarf",
   "col": "#c83a3a",
@@ -105,7 +105,7 @@
  },
  "jk_mittens": {
   "name": "Fire mittens",
-  "examine": "You can pick up a hot coal in them, and there is no reason to.",
+  "examine": "You can pick up a hot coal in them, and there's no reason to.",
   "value": 0,
   "model": "mitts",
   "col": "#e8702a",

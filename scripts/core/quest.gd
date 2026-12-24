@@ -31,7 +31,7 @@ static func missing(id: String) -> Array: return needs(id).filter(func(r: Array)
 static func begin(id: String) -> void:
 	if started(id): return
 	Game.set_quest(id, 1)
-	Game.say("You have started a quest: %s." % DB.QUESTS[id].name, Color("#7f0000"))
+	Game.say("You've started a quest: %s." % DB.QUESTS[id].name, Color("#7f0000"))
 	Sfx.jingle("new_place")
 
 ## Moves the quest on. Never goes backwards, so a step cannot be repeated.
@@ -93,7 +93,7 @@ static func journal(id: String) -> Array:
 ## Offers the quest in a conversation. Explains what is missing if the player is not ready. Returns true if it was started.
 static func offer(t: Talk, id: String, yes := "I'll help you.", no := "Not right now.") -> bool:
 	if not can_start(id):
-		await t.note("You are not ready for this quest yet. You still need: %s." % ", ".join(missing(id)).to_lower())
+		await t.note("You're not ready for this quest yet. You still need: %s." % ", ".join(missing(id)).to_lower())
 		return false
 	if await t.ask([yes + " (Start quest)", no]) != 0: return false
 	begin(id)

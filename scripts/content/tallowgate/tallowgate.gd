@@ -127,15 +127,15 @@ func act(o: WorldObject, opt: String) -> bool:
 		"tide_bell":
 			Sfx.play("bell")
 			if Quest.done("low_road"): Game.say("You no longer need the bell. Your feet know the tides.")
-			elif tide_in(): Game.say("The road is under water. It will be dry in %d seconds." % tide_left())
+			elif tide_in(): Game.say("The road is under water. It'll be dry in %d seconds." % tide_left())
 			else: Game.say("The road is dry for another %d seconds." % tide_left())
 		"candle_gate": _gate()
 		"manhole_shut", "ladder_shut":
 			if Quest.done("rats"): Actions.travel(o, opt)
-			else: Game.say("It is bolted. A small brass plate says: BY APPOINTMENT TO HIS EXCELLENCY.")
+			else: Game.say("It's bolted. A small brass plate says: BY APPOINTMENT TO HIS EXCELLENCY.")
 		"museum_drawers": _drawers()
 		"odd_board":
-			if not Quest.done("notches"): Game.say("Odd jobs, for people the Provost trusts. She has not heard of you. Mr. Thackle at the museum might put in a word.")
+			if not Quest.done("notches"): Game.say("Odd jobs, for people the Provost trusts. She hasn't heard of you. Mr. Thackle at the museum might put in a word.")
 			elif opt == "Spend-seals": Jobs.shop()
 			else: Jobs.board()
 		"city_lamp": _city_lamp(o)
@@ -159,7 +159,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 	if n.id == "holt" and opt == "Fight": next_bout(); return true
 	if n.id == "excellency_court" and opt == "Duel":
 		if Quest.done("rats"): _duel()
-		else: Game.say("He is far too busy to be hit by you. He says so without looking up.")
+		else: Game.say("He's far too busy to be hit by you. He says so without looking up.")
 		return true
 	return false
 
@@ -210,7 +210,7 @@ func _row_lamp(o: WorldObject) -> void:
 	if street in _walked():
 		_row.clear()
 		_row_lamps([])
-		Game.say("You have already walked that street tonight. Behind you the lamps go out, one by one. You will have to start again.", Color("#7f0000"))
+		Game.say("You've already walked that street tonight. Behind you the lamps go out, one by one. You'll have to start again.", Color("#7f0000"))
 		return
 	_row.append(c)
 	_row_lamps(_row)
@@ -235,7 +235,7 @@ func _city_lamp(o: WorldObject) -> void:
 	if _lit.has(n): Game.say("This one is lit already. %d to go." % (Map.LAMPS.size() - _lit.size())); return
 	if not Actions.need("firemaking", 20, "light the street lamps"): return
 	if not Game.has_tool("tinderbox"): Game.say("You need a tinderbox."); return
-	if not Game.remove_item("candle"): Game.say("You are out of candles. Jory and Tobias Wick sell them."); return
+	if not Game.remove_item("candle"): Game.say("You're out of candles. Jory and Tobias Wick sell them."); return
 	Game.player.model.play("use", 0.8)
 	Game.player.busy = 2
 	Sfx.play("fire", 0.6)
@@ -248,7 +248,7 @@ func _city_lamp(o: WorldObject) -> void:
 	var pay := 1200 if Goals.claimed("tallowgate", "medium") else 600
 	Game.give("coins", pay)
 	Game.note("light", "lamp_round")
-	Game.say("That is all twenty-four. Jory's knees thank you, and so does the city: %d coins." % pay, Color("#7f0000"))
+	Game.say("That's all twenty-four. Jory's knees thank you, and so does the city: %d coins." % pay, Color("#7f0000"))
 	Game.world.later(8, func() -> void: for q in Game.world.objects: if q.id == "city_lamp" and not _lit.has(q.data.lamp): q.set_model("lamp_unlit"))
 
 # ---------------------------------------------------------------- the Pit, and His Excellency
@@ -320,7 +320,7 @@ func _ring_check() -> void:
 	if n.dead: return
 	if not (_fight.box as Rect2i).has_point(Game.player.tile):
 		Game.world.remove_npc(n)
-		Game.say("You leave, and that is that. Nobody says anything. It is quite loud, how they do not say it.")
+		Game.say("You leave, and that's that. Nobody says anything. It's quite loud, how they don't say it.")
 		_end()
 	elif n.target == null and not Game.player.dying: n.target = Game.player
 
@@ -347,12 +347,12 @@ func killed(n: Npc) -> void:
 	var first := rank > flag("pit_rank")
 	var pay := rank * (4 if first else 1) * (2 if Goals.claimed("tallowgate", "hard") else 1)
 	Game.give("pit_mark", pay)
-	Game.say("You beat %s. Sergeant Holt nods, about a millimetre. You are paid %d pit mark%s." % [Rows.FIGHTERS[rank - 1][0], pay, "" if pay == 1 else "s"], Color("#7f0000"))
+	Game.say("You beat %s. Sergeant Holt nods, about a millimetre. You're paid %d pit mark%s." % [Rows.FIGHTERS[rank - 1][0], pay, "" if pay == 1 else "s"], Color("#7f0000"))
 	if not first: return
 	Game.flags["pit_rank"] = rank
 	if rank == Rows.FIGHTERS.size():
 		Game.give("pit_cape")
-		Game.say("You are the champion of the Pit. There is a cape. Nobody mentions what happened to the last person who wore it.", Color("#7f0000"))
+		Game.say("You're the champion of the Pit. There's a cape. Nobody mentions what happened to the last person who wore it.", Color("#7f0000"))
 
 func rescued() -> bool:
 	if not fighting(): return false
@@ -366,7 +366,7 @@ func rescued() -> bool:
 	p.model.shot = ""
 	Game.hud.fade()
 	p.teleport(city(72, 65) if rank > 0 else court().tile + Vector2i(0, 5))
-	Game.say("You wake up under a bucket of water. Sergeant Holt is holding the bucket." if rank > 0 else "\"Do get up,\" says His Excellency. \"You are on the carpet.\"")
+	Game.say("You wake up under a bucket of water. Sergeant Holt is holding the bucket." if rank > 0 else "\"Do get up,\" says His Excellency. \"You're on the carpet.\"")
 	Game.stats_changed.emit()
 	return true
 
@@ -401,7 +401,7 @@ func excellency_brain(n: Npc) -> bool:
 func _drawers() -> void:
 	if not Quest.at("notches", 2) and not Quest.at("notches", 1): Game.say("Row after row of half sticks. Somebody has dusted them."); return
 	Game.hud.choose("Which drawer?", ["349", "394", "439", "934"], func(i: int) -> void:
-		if i != 0: Game.say("A half stick, but its notches do not meet yours. Palm 100, thumb 20, finger 5, barleycorn 1."); return
+		if i != 0: Game.say("A half stick, but its notches don't meet yours. Palm 100, thumb 20, finger 5, barleycorn 1."); return
 		if not Game.has("notched_stick"): Game.say("You need the stick to try it against."); return
 		Quest.to("notches", 3)
 		Game.world.refresh_conditions()
@@ -478,7 +478,7 @@ func _hale(t: Talk) -> void:
 			await t.npc("No. Well. Thank you for telling me. Most people look at the sea and say it's a nice view.")
 		else:
 			Game.flags["hale_truth"] = 0
-			await t.npc("It is slow. It's the tide, I expect. He's a good man, Tobin. He'd not forget.")
+			await t.npc("It's slow. It's the tide, I expect. He's a good man, Tobin. He'd not forget.")
 		await t.npc("You'll want to get into Tallowgate. Take my word with you: that's what it's for. The north gate, and bring a candle. Everyone does.")
 		await t.item("candle", "One candle. Cows give fat, fat melts to tallow, and tallow and thread make candles. Or buy one.")
 		Quest.to("low_road", 3)
@@ -520,7 +520,7 @@ func _jory(t: Talk) -> void:
 
 func _staff(t: Talk) -> void:
 	await t.me("You put my lamps out.")
-	await t.npc("You weren't meant to see that. Nobody's meant to see that. That is the entire point of us.")
+	await t.npc("You weren't meant to see that. Nobody's meant to see that. That's the entire point of us.")
 	await t.npc("We're the Evening Staff. We practise in the dark. It's very hard to find any, here.")
 	await t.me("You could ask Jory.")
 	await t.npc("We're burglars. We don't ask. ...Do you think he'd mind?")

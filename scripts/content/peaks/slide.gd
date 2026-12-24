@@ -249,7 +249,7 @@ static func pay(t: float, m: String) -> void:
 	if first: Game.flags["slide_best"] = snappedf(t, 0.01)
 	Game.note("race", "long_slide" + ("_" + m if m != "" else ""))
 	if m != "": Game.note("race", "long_slide")
-	Game.say("%.1f seconds with the gates taken off%s. You get %d slide token%s.%s" % [t, ": a %s time" % m if m != "" else "", tokens, "" if tokens == 1 else "s", " It is your best yet." if first else ""], Color("#7f0000"))
+	Game.say("%.1f seconds with the gates taken off%s. You get %d slide token%s.%s" % [t, ": a %s time" % m if m != "" else "", tokens, "" if tokens == 1 else "s", " It's your best yet." if first else ""], Color("#7f0000"))
 	Sfx.jingle("task_done")
 
 # ---------------------------------------------------------------- Perrin's side of it
@@ -269,7 +269,7 @@ static func _again(_t: float, _m: String) -> void:
 		if i == 0: go())
 static func top() -> Vector2i: return Map.AT + Vector2i(108, 77)
 
-static func times() -> void: Game.say("Your best is %s. Gold is %.1f, silver %.1f and bronze %.1f. You have been down %d time%s." % ["%.1f seconds" % best() if best() > 0.0 else "still to come", MEDALS[0][1], MEDALS[1][1], MEDALS[2][1], flag("slides"), "" if flag("slides") == 1 else "s"])
+static func times() -> void: Game.say("Your best is %s. Gold is %.1f, silver %.1f and bronze %.1f. You've been down %d time%s." % ["%.1f seconds" % best() if best() > 0.0 else "still to come", MEDALS[0][1], MEDALS[1][1], MEDALS[2][1], flag("slides"), "" if flag("slides") == 1 else "s"])
 
 static func swap() -> void:
 	Game.hud.pick("You have %d slide tokens." % Game.count("slide_token"), PRIZES.map(func(g: Array) -> String: return "%s (%d tokens)" % [g[0], g[3]]) + ["Nothing."], func(i: int) -> void:

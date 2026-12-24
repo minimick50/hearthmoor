@@ -175,10 +175,10 @@ func act(o: WorldObject, opt: String) -> bool:
 		"tr_perch": Grow.act_perch(o, opt)
 		"tr_shrine":
 			if opt == "Tend": Grow.tend(o)
-			else: Game.say("It is for whoever goes past. %s" % ("The candle is lit." if Grow.tended(int(o.data.k)) else "It could do with a candle, or honey, or fruit."))
+			else: Game.say("It's for whoever goes past. %s" % ("The candle is lit." if Grow.tended(int(o.data.k)) else "It could do with a candle, or honey, or fruit."))
 		"tr_mend":
 			if opt == "Mend": Yard.mend(o)
-			else: Game.say("It will do for now. Hob, in the Trades Cellar, knows what needs mending.")
+			else: Game.say("It'll do for now. Hob, in the Trades Cellar, knows what needs mending.")
 		"tr_clamp": _burn(o, opt)
 		"tr_trough": _wash(o)
 		"tr_bench": _bench(o)
@@ -217,7 +217,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 			if not DB.LOGS.has(item): return false
 			_stoke(o, item)
 		"tr_plot_timber", "tr_plot_fruit":
-			if not Grow.kinds(o).has(item): Game.say("That will not grow here."); return true
+			if not Grow.kinds(o).has(item): Game.say("That won't grow here."); return true
 			Grow.plant(o, item)
 		"tr_perch": if R.HOUSES.has(item): Grow.hang(o, item)
 		"tr_shrine": Grow.tend(o)
@@ -238,7 +238,7 @@ func _stoke(o: WorldObject, item := "") -> void:
 		if item != "" and Game.has(item) and Game.lvl("firemaking") >= int(DB.LOGS[item][0]): return item
 		for s: Variant in Game.inv: if s != null and DB.LOGS.has(s.id) and Game.lvl("firemaking") >= int(DB.LOGS[s.id][0]): return s.id
 		return ""
-	if pick.call() == "": Game.say("You need some logs that you know how to burn."); return
+	if pick.call() == "": Game.say("You need some logs you know how to burn."); return
 	var p: Player = Game.player
 	p.face_target = o
 	Game.say("You settle down and feed the fire.")
@@ -263,11 +263,11 @@ func _burn(o: WorldObject, opt: String) -> void:
 		"Load":
 			var l: Array = DB.LOGS.keys().filter(func(q: String) -> bool: return Game.has(q) and Game.lvl("firemaking") >= maxi(10, int(DB.LOGS[q][0])))
 			if not Actions.need("firemaking", 10, "burn charcoal"): return
-			if l.is_empty(): Game.say("You need some logs that you know how to burn."); return
+			if l.is_empty(): Game.say("You need some logs you know how to burn."); return
 			if not Game.has("tinderbox"): Game.say("You need a tinderbox."); return
 			Game.hud.pick("Burn which logs? (up to %d)" % R.CLAMP_HOLDS, l.map(func(q: String) -> String: return "%s (%d)" % [DB.item_name(q), Game.count(q)]), func(i: int) -> void: load_clamp(o, l[i]))
 		"Damp-down":
-			if c.get("flare", 0) == 0: Game.say("It is behaving itself. Leave it."); return
+			if c.get("flare", 0) == 0: Game.say("It's behaving itself. Leave it."); return
 			c.flare = 0
 			Game.add_xp("firemaking", 5.0 + Game.lvl("firemaking") * 0.6)
 			Game.player.play("bend", 0.5)
@@ -287,7 +287,7 @@ func _burn(o: WorldObject, opt: String) -> void:
 			Game.flags.erase("tr_clamp_%d" % k)
 			_opts(o, ["Load", "Look-at"])
 			_look(o)
-		_: Game.say("It wants up to %d logs, and somebody to sit with it." % R.CLAMP_HOLDS if c.is_empty() else ("%d logs in it. It needs about %d more seconds." % [c.logs, maxi(0, roundi((int(c.end) - Game.ticks) * DB.TICK))] if c.st == "burning" else "It is ready to rake out."))
+		_: Game.say("It wants up to %d logs, and somebody to sit with it." % R.CLAMP_HOLDS if c.is_empty() else ("%d logs in it. It needs about %d more seconds." % [c.logs, maxi(0, roundi((int(c.end) - Game.ticks) * DB.TICK))] if c.st == "burning" else "It's ready to rake out."))
 
 func load_clamp(o: WorldObject, kind: String) -> void:
 	if _clamp.has(int(o.data.k)): return
@@ -297,7 +297,7 @@ func load_clamp(o: WorldObject, kind: String) -> void:
 	_clamp[int(o.data.k)] = {"st": "burning", "end": Game.ticks + 30 + n * 4, "logs": n, "kind": kind, "flare": 0, "next": Game.ticks + randi_range(18, 30), "o": o}
 	Game.flags["tr_clamp_%d" % int(o.data.k)] = [kind, n]
 	for i in n: Game.note("light", kind)
-	Game.say("You stack %d logs, cover them and light the middle. Stay close: it will flare, and need damping down." % n)
+	Game.say("You stack %d logs, cover them and light the middle. Stay close: it'll flare, and need damping down." % n)
 	Sfx.play("fire")
 	_opts(o, ["Look-at"])
 	_look(o)
@@ -313,7 +313,7 @@ func _smoulder() -> void:
 			c.st = "done"
 			_opts(o, ["Rake-out"])
 			_look(o)
-			Game.say("The clamp has gone cold. It is ready to rake out.")
+			Game.say("The clamp has gone cold. It's ready to rake out.")
 		elif c.flare > 0:
 			if Game.ticks < int(c.flare): continue
 			var lost := maxi(1, int(c.logs) / 6)
@@ -364,7 +364,7 @@ func _wash(o: WorldObject) -> void:
 		if int(d.get("paydirt", 0)) > 0:
 			d.paydirt = int(d.paydirt) - 1
 			if d.paydirt <= 0: d.erase("paydirt")
-		elif not Game.remove_item("paydirt"): Game.say("That is all of it."); return false
+		elif not Game.remove_item("paydirt"): Game.say("That's all of it."); return false
 		wash_one()
 		Sfx.play("splash", 0.4)
 		return true)
@@ -427,7 +427,7 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 		"Look-in":
 			var d := Charms.inside(item)
 			var l: Array = d.keys().map(func(i: String) -> String: return Count.items(i, int(d[i])))
-			Game.say("It is empty. It takes %s, as you gather them." % Charms.CARRIERS[item] if l.is_empty() else "%d of %d: %s." % [Charms.full(item), Charms.HOLDS, ", ".join(l)])
+			Game.say("It's empty. It takes %s, as you gather them." % Charms.CARRIERS[item] if l.is_empty() else "%d of %d: %s." % [Charms.full(item), Charms.HOLDS, ", ".join(l)])
 		"Empty-into-bag": Charms.empty(item)
 		_: return false
 	return true
@@ -455,7 +455,7 @@ func open_box(item: String) -> void:
 		for q: Array in b[3]:
 			k -= int(q[3])
 			if k <= 0: Game.give(q[0], randi_range(q[1], q[2])); break
-	Game.say("Click. You are in.", Color("#7f0000"))
+	Game.say("Click. You're in.", Color("#7f0000"))
 	Sfx.play("coins")
 	Game.note("box", item)
 
@@ -475,7 +475,7 @@ func _rub() -> void:
 			if n > 0: Game.flags["charm_tr_ring_guild"] = n
 			else: Game.flags.erase("charm_tr_ring_guild"); Game.remove_item("tr_ring_guild"); Game.say("The ring crumbles.")
 		Sfx.play("teleport")
-		Actions.travel_fade(o.tile + Vector2i(0, 1), "You are standing in front of the board."))
+		Actions.travel_fade(o.tile + Vector2i(0, 1), "You're standing in front of the board."))
 
 # ---------------------------------------------------------------- things that turn up while you work
 const FINDERS := {"chop": 170, "mine": 170, "fish": 130, "steal": 90, "hunt": 40}
@@ -535,7 +535,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"tr_bettany":
 			if not Game.flags.has("tr_met"):
 				Game.flags["tr_met"] = true
-				await t.npc("Welcome to the Cellar. Every trade in town meets down here, because it is the only room that none of them could agree to leave.")
+				await t.npc("Welcome to the Cellar. Every trade in town meets down here, because it's the only room that none of them could agree to leave.")
 				await t.npc("The board has orders. Do what it says, anywhere you like, and you're paid on the spot in experience, coins and chits. I swap chits for things. Every fifth order pays three times.")
 			match await t.ask(["What have you got for me to do?", "What do you swap chits for?", "What should I be training?", "Who else is down here?", "Goodbye."]):
 				0: t.leave(); Orders.open()

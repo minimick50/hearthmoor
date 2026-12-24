@@ -93,7 +93,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(Quest.at("laurels", 2), "three people killed one dragon")
 	await t.talk("la_matron", {})
 	await t.talk("la_grizelda", {})
-	t.check(Quest.at("laurels", 3), "and she is not dead")
+	t.check(Quest.at("laurels", 3), "and she isn't dead")
 	t.check(not Actions.can_cast("laurels_tele", true), "no teleport yet")
 	Actions.toggle_prayer("vow_champion")
 	t.check(not Game.active_prayers.has("vow_champion"), "and no vows")

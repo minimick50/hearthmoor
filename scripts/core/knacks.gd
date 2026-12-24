@@ -15,8 +15,8 @@ const RESET := 25000
 const ROWS := {
 	"attack": ["Steady Arm", "Melee attacks are %s%% more accurate.", 3], "hitpoints": ["Hearty", "Food heals %s%% more.", 5], "mining": ["Second Seam", "%s%% chance of a second piece of ore.", 4],
 	"strength": ["Follow Through", "Your biggest melee hit is %s%% bigger.", 2], "agility": ["Light Step", "Running takes %s%% less out of you.", 7], "smithing": ["Waste Not", "%s%% chance to keep the metal when you smelt or smith.", 3],
-	"defence": ["Thick Skin", "%s%% chance that a monster's hit does nothing.", 2], "herblore": ["Small Sips", "%s%% chance that a swig does not use a dose.", 6], "fishing": ["Patient Hook", "%s%% chance of a second fish.", 4],
-	"ranged": ["Frugal Quiver", "%s%% chance that a shot does not use anything up.", 7], "thieving": ["Light Fingers", "Pockets are %s%% easier to pick.", 2], "cooking": ["Steady Flame", "You burn food %s%% less often.", 12],
+	"defence": ["Thick Skin", "%s%% chance that a monster's hit does nothing.", 2], "herblore": ["Small Sips", "%s%% chance that a swig doesn't use a dose.", 6], "fishing": ["Patient Hook", "%s%% chance of a second fish.", 4],
+	"ranged": ["Frugal Quiver", "%s%% chance that a shot doesn't use anything up.", 7], "thieving": ["Light Fingers", "Pockets are %s%% easier to pick.", 2], "cooking": ["Steady Flame", "You burn food %s%% less often.", 12],
 	"prayer": ["Quiet Mind", "Prayers drain %s%% slower.", 6], "crafting": ["Good Eye", "Shops pay you %s%% more.", 5], "firemaking": ["Warm Boots", "Run energy comes back %s%% faster.", 9],
 	"magic": ["Loose Change", "%s%% chance that a spell costs no motes.", 5], "fletching": ["Straight Grain", "%s%% chance to keep the materials when you fletch.", 4], "woodcutting": ["Clean Cut", "%s%% chance of a second log.", 4],
 	"runecraft": ["Full Measure", "%s%% more motes from every well.", 5], "slayer": ["Paperwork", "%s extra Lore points for every job.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
@@ -93,4 +93,4 @@ static func went_up(skill: String, from: int, to: int) -> void:
 	Game.say("%s mastery: %d of %d." % [DB.skill_name(skill), to - DB.TOP, TOP - DB.TOP], Color("#7f0000"))
 	Game.note("mastery", skill)
 	Sfx.jingle("level_99" if to == TOP else "rare_drop")
-	if to == TOP: Game.say("There is nothing left for %s to teach you. It would like some tips." % DB.skill_name(skill), Color("#7f0000"))
+	if to == TOP: Game.say("There's nothing left for %s to teach you. It would like some tips." % DB.skill_name(skill), Color("#7f0000"))

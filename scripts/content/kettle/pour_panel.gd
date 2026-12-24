@@ -51,7 +51,7 @@ func step(d: float) -> void:
 	heat = clampf(heat + part + drift * d, 0.0, 1.0)
 	if heat >= LOW and heat <= HIGH: held += d
 	else: slack += d
-	_head.text = "Too cold! It is going lumpy." if heat < LOW else ("Too hot! It is spitting." if heat > HIGH else ("The Kettle breathes out." if drift > 0.0 else "The Kettle breathes in."))
+	_head.text = "Too cold! It's going lumpy." if heat < LOW else ("Too hot! It's spitting." if heat > HIGH else ("The Kettle breathes out." if drift > 0.0 else "The Kettle breathes in."))
 	queue_redraw()
 	if held >= NEED: _end("perfect" if slack < CLEAN else "good")
 	elif slack >= CRACK: _end("crack")

@@ -13,7 +13,7 @@ static func room(x: int, z: int) -> Vector2i: return Settle.zone("The Long Table
 static func started() -> void: _d.clear()
 
 static func door(o: WorldObject) -> void:
-	if not Quest.done("settle"): Game.say("Behind the door, seven people are not talking to each other. It is not your turn to eat."); return
+	if not Quest.done("settle"): Game.say("Behind the door, seven people aren't talking to each other. It isn't your turn to eat."); return
 	Sfx.play("door")
 	Actions.travel(o, "")
 
@@ -92,7 +92,7 @@ static func chosen(i: int, w: Array) -> void:
 			Game.restore_prayer(Game.lvl("prayer") / 3.0)
 			_d.ate = true
 			Sfx.play("eat")
-			Game.say("It is very good. Nobody will tell you what it is.")
+			Game.say("It's very good. Nobody will tell you what it is.")
 		1:
 			_d.stars = int(_d.stars) + 1
 			_d.twist = w[2]
@@ -111,7 +111,7 @@ static func _finish() -> void:
 	Game.note("kill", "long_table")
 	if hungry: Game.note("kill", "long_table_hungry")
 	Game.give("forfeit_crate", 2 + stars)
-	Game.say("Dinner is over, in %d:%02d. You are given %d crates, one for each star and two for manners." % [secs / 60, secs % 60, 2 + stars], Color("#7f0000"))
+	Game.say("Dinner is over, in %d:%02d. You're given %d crates, one for each star and two for manners." % [secs / 60, secs % 60, 2 + stars], Color("#7f0000"))
 	# His own things turn up here too, more often the harder you made it.
 	for r: Array in [["final_notice", 90], ["last_word", 90], ["quill", 90], ["ring_fortune", 40]]:
 		if randf() * float(r[1]) < 0.5 + 0.25 * stars:
@@ -172,7 +172,7 @@ static func brain(n: Npc) -> bool:
 		var up := int(n.max_hp * 0.4)
 		n.hp += up
 		n.say("I PAID.", 3.0)
-		Game.say("He remembers that he cannot die, and gets %d of his Health back. It only works once." % up, Color("#7f0000"))
+		Game.say("He remembers he can't die, and gets %d of his Health back. It only works once." % up, Color("#7f0000"))
 		return true
 	if Game.ticks < int(_d.mark): return false
 	n.attack_cd = maxi(n.attack_cd, 3)
@@ -189,7 +189,7 @@ static func brain(n: Npc) -> bool:
 			_d.mark = Game.ticks + 18
 			_d.quiet = Game.ticks + 6 + fast
 			n.say("Shh.", 3.0)
-			Game.say("Shh. Do not touch him until he looks up again.", Color("#7f0000"))
+			Game.say("Shh. Don't touch him until he looks up again.", Color("#7f0000"))
 			if p.target == n: p.stop()
 		"guest_3":
 			_d.mark = Game.ticks + 16

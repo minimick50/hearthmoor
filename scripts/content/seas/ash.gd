@@ -22,14 +22,14 @@ const SAID := {"low": ["\"The ceilings are higher where you are.\"", "\"You hit 
 static func grave(o: WorldObject, opt: String) -> void:
 	var g: Array = GRAVES[o.data.grave]
 	if flag("graves") & int(g[1]): Game.say("%s Everything is where it should be." % g[2]); return
-	if opt == "Read" or not Quest.at("pieces", 1): Game.say(g[2] + ("" if Quest.stage("pieces") > 0 else " There is nobody in it.")); return
+	if opt == "Read" or not Quest.at("pieces", 1): Game.say(g[2] + ("" if Quest.stage("pieces") > 0 else " There's nobody in it.")); return
 	var have: Array = GRAVES.values().filter(func(q: Array) -> bool: return Game.has(q[0])).map(func(q: Array) -> String: return q[0])
 	if have.is_empty(): Game.say("You have nobody to put in it. The skeletons in the yard have bits of everybody."); return
 	Game.hud.choose(g[2], have.map(func(i: String) -> String: return DB.item_name(i) + ".") + ["Nothing yet."], func(i: int) -> void:
 		if i >= have.size(): return
 		if have[i] != g[0]:
 			Sfx.play("bury")
-			Game.say("The ground thinks about it, and hands them back. Politely. That is somebody else.")
+			Game.say("The ground thinks about it, and hands them back. Politely. That's somebody else.")
 			return
 		_words(o, g))
 
@@ -48,11 +48,11 @@ static func _words(o: WorldObject, g: Array) -> void:
 
 static func coffin() -> void:
 	match Quest.stage("pieces"):
-		0, 1: Game.say("The lid is nailed down. You lift one end. It is much too light.")
+		0, 1: Game.say("The lid is nailed down. You lift one end. It's much too light.")
 		2:
 			Game.give("half_tally")
 			Quest.to("pieces", 3)
-			Game.say("There is nobody in it. There never was. Inside is half a tally stick with a date: twenty-one years ago, Hearthmoor.", Color("#7f0000"))
+			Game.say("There's nobody in it. There never was. Inside is half a tally stick with a date: twenty-one years ago, Hearthmoor.", Color("#7f0000"))
 		_:
 			if Quest.active("pieces") and not Game.owns("half_tally"): Game.give("half_tally")
 			Game.say("Empty. Somebody paid for a very good coffin and put half a stick in it.")
@@ -72,7 +72,7 @@ static func skeleton_down() -> void:
 static func power() -> float: return 3.25 if Goals.claimed("ashfields", "medium") else 3.0
 
 static func lay(id: String) -> void:
-	if not Quest.done("pieces"): Game.say("Every shelf has a name on it. You should not move in with strangers. Sexton Mabry would know."); return
+	if not Quest.done("pieces"): Game.say("Every shelf has a name on it. You shouldn't move in with strangers. Sexton Mabry would know."); return
 	if id == "":
 		for b: String in ["drake_bones", "big_bones", "bones"]: if Game.has(b): id = b; break
 	if id == "": Game.say("You have no bones to lay here."); return
@@ -86,7 +86,7 @@ static func lay(id: String) -> void:
 		Sfx.play("prayer", 0.5)
 		return Game.has(id), 1)
 
-const EPITAPHS := ["\"PRU HATCH. She said that it was only a cough.\"", "\"OLD MR. BELL. At last, a lie-in.\"", "\"ANNA WREN, who was right about the bridge.\"", "\"NOBODY YOU KNEW. But thank you for asking.\"", "\"THE TWINS. We have checked. Both of them.\"", "\"BARTLE PEG, inventor. See also the next eleven stones.\"", "\"SMITH.\"", "\"HERE LIES THE LAST SEXTON. He inherited the filing.\""]
+const EPITAPHS := ["\"PRU HATCH. She said it was only a cough.\"", "\"OLD MR. BELL. At last, a lie-in.\"", "\"ANNA WREN, who was right about the bridge.\"", "\"NOBODY YOU KNEW. But thank you for asking.\"", "\"THE TWINS. We've checked. Both of them.\"", "\"BARTLE PEG, inventor. See also the next eleven stones.\"", "\"SMITH.\"", "\"HERE LIES THE LAST SEXTON. He inherited the filing.\""]
 
 static func brush(o: WorldObject) -> void:
 	var bit := 1 << int(o.data.stone)
@@ -112,7 +112,7 @@ static func votive() -> void:
 	Game.say(["You light it for somebody in particular.", "You light it for nobody in particular. It burns just as well.", "The flame leans towards you, as if to hear better."].pick_random())
 
 static func tea() -> void:
-	if not Game.remove_item("bucket_water"): Game.say("It is empty. Bring a bucket of water and Mabry's kettle does the rest."); return
+	if not Game.remove_item("bucket_water"): Game.say("It's empty. Bring a bucket of water and Mabry's kettle does the rest."); return
 	Game.give("bucket")
 	Game.give("mug_tea")
 	Game.note("open", "mabry_kettle")
@@ -134,7 +134,7 @@ static func drink_tea(slot: int) -> void:
 static func acolyte_down() -> void:
 	if not Quest.done("king") or Quest.started("lorn") or Game.owns("plea_note") or randf() > 0.4: return
 	Game.give("plea_note")
-	Game.say("A crumpled note falls out of a sleeve. It does not seem to be this one's writing.", Color("#7f0000"))
+	Game.say("A crumpled note falls out of a sleeve. It doesn't seem to be this one's writing.", Color("#7f0000"))
 
 static func note() -> void:
 	Game.say("\"HELP. ALSO DO YOU HAVE ANY SOCKS. -- Bro. L. (far south-east room, behind the chest)\"", Color("#5a3a1a"))
@@ -150,8 +150,8 @@ static func robed() -> bool: return Game.equip.has("body") and Game.equip.body.i
 static func stairs(o: WorldObject) -> void:
 	if not Quest.done("lorn"):
 		if Quest.stage("lorn") < 2: Game.say("Two voices from the dark: \"Service is for members.\" Brother Lorn might know how to look like one." if Quest.started("lorn") else "Two voices from the dark: \"Service is for members.\""); return
-		if Quest.stage("lorn") < 4 and not robed(): Game.say("You should wear the borrowed robe first. They may be hollow, but they are not blind."); return
-	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You go down. The singing gets nearer. It is the one song.")
+		if Quest.stage("lorn") < 4 and not robed(): Game.say("You should wear the borrowed robe first. They may be hollow, but they're not blind."); return
+	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You go down. The singing gets nearer. It's the one song.")
 
 ## What the Precentor sings. The answer is always his last two words, the other way round.
 const SONG := [["\"The king sleeps deep.\"", ["\"Deep sleeps.\"", "\"Sleeps deep.\"", "\"King deep.\"", "\"Deep king.\""]], ["\"No foot shall fall.\"", ["\"Shall fall.\"", "\"Foot fall.\"", "\"Fall shall.\"", "\"No fall.\""]], ["\"The candles burn low.\"", ["\"Low candles.\"", "\"Low burn.\"", "\"Burn low.\"", "\"Candles low.\""]], ["\"And nobody counts the stairs.\"", ["\"The stairs.\"", "\"Counts stairs.\"", "\"Nobody counts.\"", "\"Stairs the.\""]]]
@@ -232,7 +232,7 @@ static func _lorn(t: Talk) -> void:
 					if not Game.owns("borrowed_robe"): Game.give("borrowed_robe")
 					Quest.to("lorn", 2)
 				await t.npc("Oh. Oh, that's lovely. It's a stone floor, you see. Ninety years. Nobody mentions the floor.")
-				await t.item("borrowed_robe", "He gives you a spare robe. It is not spare. It is his.")
+				await t.item("borrowed_robe", "He gives you a spare robe. It isn't spare. It's his.")
 				await t.npc("They won't let anybody resign. But if the service goes wrong, it stops, and I can just walk out.")
 				await t.npc("Wear that, go down, and take my place. Get every answer right. Then swap the last two candles, and stand well back.")
 				return
@@ -249,7 +249,7 @@ static func _lorn(t: Talk) -> void:
 			await t.me("The king can sleep now. Nobody will be trying to wake him.")
 			await t.npc("Wake him? We weren't waking him. It's a lullaby. We kept him asleep. Ninety years, and never a night off.")
 			await t.me("So somebody else woke him?")
-			await t.npc("Somebody did. In soft shoes. We heard him go past. We thought that it was the Precentor.")
+			await t.npc("Somebody did. In soft shoes. We heard him go past. We thought it was the Precentor.")
 			await t.me("...Right.")
 			Quest.finish("lorn")
 			Game.world.refresh_conditions()

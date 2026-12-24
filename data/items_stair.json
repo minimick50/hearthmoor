@@ -48,7 +48,7 @@
  },
  "stair_ring": {
   "name": "Ring of the last step",
-  "examine": "There is always one more than you think.",
+  "examine": "There's always one more than you think.",
   "value": 110000,
   "model": "ring",
   "col": "#c8a040",
@@ -74,7 +74,7 @@
  },
  "stair_newel": {
   "name": "The newel post",
-  "examine": "It held up nine floors. Now you have it, and they are managing.",
+  "examine": "It held up nine floors. Now you have it, and they're managing.",
   "value": 200000,
   "model": "maul",
   "col": "#5a3a2a",

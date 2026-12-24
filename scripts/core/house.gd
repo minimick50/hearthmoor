@@ -118,7 +118,7 @@ static func build(o: WorldObject, t: int) -> void:
 	p.start("smith", 3, func() -> bool:
 		if not missing(b[2]).is_empty() or tier(o.data.pid) == t: return Actions._end_gather()
 		var kept := Knacks.lucky("construction")
-		if kept: Game.say("Measure Twice: you find that you already had the pieces.")
+		if kept: Game.say("Measure Twice: you find you already had the pieces.")
 		for i: String in ({} if kept else b[2]):
 			Game.remove_item(i, b[2][i])
 			if i == "bucket_water": Game.give("bucket", b[2][i])
@@ -166,7 +166,7 @@ static func use(o: WorldObject, opt: String) -> void:
 		"Wash-herbs": wash()
 		"Take-food":
 			var w := wait_left(pid, 300.0)
-			if w > 0: Game.say("The larder is empty. It will be full again in %d seconds." % w); return
+			if w > 0: Game.say("The larder is empty. It'll be full again in %d seconds." % w); return
 			for i: String in ["flour", "bucket_milk", "egg", "potato"]: Game.give(i, t)
 			Game.house.used[pid] = Game.clock
 			p.model.play("use", 0.6)
@@ -197,7 +197,7 @@ static func use(o: WorldObject, opt: String) -> void:
 		"Light-lamp": Game.say("The lamp burns steadily. Bones offered at your altar now give %s times the XP." % str(altar_power()))
 		"Tend":
 			var w := wait_left(pid, 300.0)
-			if w > 0: Game.say("The flowers look happy. They will need you again in %d seconds." % w); return
+			if w > 0: Game.say("The flowers look happy. They'll need you again in %d seconds." % w); return
 			Game.house.used[pid] = Game.clock
 			p.model.play("bend", 0.8)
 			Game.add_xp("farming", 40.0 + Game.lvl("farming") * 4.0)
@@ -234,7 +234,7 @@ static func wash() -> void:
 		var s = Game.inv[i]
 		if s == null or not String(s.id).begins_with("grimy_"): continue
 		if Actions.clean_herb(i, true): n += 1
-	Game.say("You wash %d herbs." % n if n > 0 else "You have no muddy herbs that you can clean.")
+	Game.say("You wash %d herbs." % n if n > 0 else "You have no muddy herbs you can clean.")
 	if n > 0: Sfx.play("splash", 0.6)
 
 static func tools(t: int) -> void:
@@ -259,8 +259,8 @@ static func portal(t: int) -> void:
 	Game.hud.pick("Where to?", list.map(func(q: Array) -> String: return q[0]), func(i: int) -> void: go.call(list[i]))
 
 static func read(t: int) -> void:
-	var books := [["Bram's Guide to Building", "Saw logs into planks at the Timber Yard. Better wood means far more XP per plank, so build with the best you can afford."], ["Knots and Snares", "Animals only come to a trap if it is close by. Set it, step back and wait. More traps can be set at levels 20, 40, 60 and 80."], ["The Young Mariner", "Trim your sails when a gust blows and you will fly along. Chart the glowing spots: each one can only be done once."],
-		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody fishes for salvage there without a good hook."], ["Hoppers: a Warning", "Do not shake the hopper. Do not drop the hopper. Throw the hopper, and run."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
+	var books := [["Bram's Guide to Building", "Saw logs into planks at the Timber Yard. Better wood means far more XP per plank, so build with the best you can afford."], ["Knots and Snares", "Animals only come to a trap if it's close by. Set it, step back and wait. More traps can be set at levels 20, 40, 60 and 80."], ["The Young Mariner", "Trim your sails when a gust blows and you'll fly along. Chart the glowing spots: each one can only be done once."],
+		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody fishes for salvage there without a good hook."], ["Hoppers: a Warning", "Don't shake the hopper. Don't drop the hopper. Throw the hopper, and run."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
 	var n: int = [3, 5, 7][t - 1]
 	Game.hud.choose("Choose a book", books.slice(0, n).map(func(b: Array) -> String: return b[0]) if n <= 5 else books.slice(2, 7).map(func(b: Array) -> String: return b[0]), func(i: int) -> void:
 		var b: Array = books[i if n <= 5 else i + 2]

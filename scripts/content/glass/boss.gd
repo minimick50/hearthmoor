@@ -87,7 +87,7 @@ static func brain(n: Npc) -> bool:
 		Sfx.play("magic")
 		if DisplayServer.get_name() != "headless": Fx.column(Game.world.effects, n.position, Color("#c8f4ff"))
 		if hid: Game.say("The light goes past on both sides. The screen is a good deal shinier than it was.")
-		else: looked = true; Game.player.hurt(randi_range(30, 38)); Game.say("She looks at you, and for a moment you are very, very clear.", Color("#7f0000"))
+		else: looked = true; Game.player.hurt(randi_range(30, 38)); Game.say("She looks at you, and for a moment you're very, very clear.", Color("#7f0000"))
 		n.attack_cd = 4
 		return true
 	if n.hp < n.max_hp * (2 - _big) / 3 and _big < 2:
@@ -99,7 +99,7 @@ static func brain(n: Npc) -> bool:
 		n.say("LET ME SEE ALL OF IT.", 5.0)
 		n.play("cast", 2.0)
 		Sfx.play("bell", 1.6)
-		Game.say("She is going to look at everything! Get behind a screen.", Color("#7f0000"))
+		Game.say("She's going to look at everything! Get behind a screen.", Color("#7f0000"))
 		return true
 	var beat := (Game.ticks - _began) % 18
 	if beat == 6:
@@ -128,5 +128,5 @@ static func beaten() -> void:
 	var best := int(Game.flags.get("glass_oriel_best", 0))
 	if best == 0 or secs < best: Game.flags["glass_oriel_best"] = secs
 	Game.say("The lens shuts. That took %d:%02d. Your best is %d:%02d." % [secs / 60, secs % 60, int(Game.flags.glass_oriel_best) / 60, int(Game.flags.glass_oriel_best) % 60])
-	if not looked: Game.note("kill", "glass_oriel_unseen"); Game.say("She did not once catch you looking.", Color("#7f0000"))
+	if not looked: Game.note("kill", "glass_oriel_unseen"); Game.say("She didn't once catch you looking.", Color("#7f0000"))
 	if Quest.at("oriel", 4): Quest.to("oriel", 5)

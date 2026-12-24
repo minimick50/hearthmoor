@@ -13,7 +13,7 @@ static func underground() -> bool: return Game.world.region_name().begins_with("
 static func act(o: Entity, opt: String) -> void:
 	match o.id:
 		"pithead_lift":
-			if opt == "Look-at": Game.say("A very tall wooden tower with a wheel on top. The wheel is for show. The rope is not."); return
+			if opt == "Look-at": Game.say("A very tall wooden tower with a wheel on top. The wheel is for show. The rope isn't."); return
 			_ride(0)
 		"deep_lift": _ride(int((o as WorldObject).data.level))
 		"tunnel_mouth": _sniff(o as WorldObject, opt)
@@ -43,10 +43,10 @@ static func _ride(here: int) -> void:
 
 static func ride(level: int) -> bool:
 	var why := _why_not(level)
-	if why != "": Game.say("The lift will not go there. It needs %s." % why if level == 3 else "Best not. So far, %s down there." % why); return false
+	if why != "": Game.say("The lift won't go there. It needs %s." % why if level == 3 else "Best not. So far, %s down there." % why); return false
 	Sfx.play("mine", 0.6)
 	Game.note("open", "lift")
-	Actions.travel_fade(_landing(level), ["The lift goes up, complaining. Daylight.", "The lift drops, stops, thinks about it, and drops again.", "Down past level 1. It is warmer here, and something is chewing.", "All the way down. The walls are green, where they are not black."][level])
+	Actions.travel_fade(_landing(level), ["The lift goes up, complaining. Daylight.", "The lift drops, stops, thinks about it, and drops again.", "Down past level 1. It's warmer here, and something is chewing.", "All the way down. The walls are green, where they're not black."][level])
 	if level == 1 and Quest.at("canary", 2): Game.say("The first fork is just ahead. Hold the canary up at the mouth of each tunnel.")
 	return true
 
@@ -55,7 +55,7 @@ static func ride(level: int) -> bool:
 static func bad(fork: int, side: String) -> bool: return side == ["n", "s", "e"][fork]
 
 static func _sniff(o: WorldObject, opt: String) -> void:
-	if Quest.done("canary"): Game.say("There is a good draught now. The miners have opened all the doors."); return
+	if Quest.done("canary"): Game.say("There's a good draught now. The miners have opened all the doors."); return
 	var wrong := bad(int(o.data.fork), o.data.side)
 	if opt == "Hold-up-canary":
 		if not Game.has("canary_cage"): Game.say("You have no canary. Tilda keeps a spare in the office."); return
@@ -64,7 +64,7 @@ static func _sniff(o: WorldObject, opt: String) -> void:
 		return
 	if not Game.has("candle") or not Game.has("tinderbox"): Game.say("You need a candle and a tinderbox for that."); return
 	Sfx.play("fire", 0.4)
-	Game.say("The candle burns low and blue. That is bad air." if wrong else "The candle burns tall and yellow. The air is good.")
+	Game.say("The candle burns low and blue. That's bad air." if wrong else "The candle burns tall and yellow. The air is good.")
 
 static func _gas() -> void:
 	if not (Quest.at("canary", 2) or Quest.at("canary", 3) or Quest.at("canary", 4)): _choke = 0; return
@@ -88,15 +88,15 @@ static func tick() -> void:
 
 # ---------------------------------------------------------------- tea
 static func _tea() -> void:
-	if not Quest.done("canary"): Game.say("The label says TEA. Somebody has added \"IF YOU SAY SO\". It is hot water, brown."); return
-	if int(Game.flags.get("tea_at", 0)) > Game.ticks and int(Game.flags.get("tea_at", 0)) < Game.ticks + 200: Game.say("You are still full of tea. Give it a minute."); return
+	if not Quest.done("canary"): Game.say("The label says TEA. Somebody has added \"IF YOU SAY SO\". It's hot water, brown."); return
+	if int(Game.flags.get("tea_at", 0)) > Game.ticks and int(Game.flags.get("tea_at", 0)) < Game.ticks + 200: Game.say("You're still full of tea. Give it a minute."); return
 	if flag("tea") == 2 and not Game.remove_item("coins", 3): Game.say("\"Three coins,\" says a voice from under the counter. \"We're a business now.\""); return
 	Game.flags["tea_at"] = Game.ticks + 150
 	Game.energy = minf(100.0, Game.energy + 50.0)
 	Game.boost("mining", 2)
 	Game.player.model.play("eat", 0.6)
 	Sfx.play("drink")
-	Game.say("Real tea. You feel as if you could lift something." if flag("tea") == 1 else "Three coins, and worth it. It is much better than Tilda's.")
+	Game.say("Real tea. You feel as if you could lift something." if flag("tea") == 1 else "Three coins, and worth it. It's much better than Tilda's.")
 
 # ---------------------------------------------------------------- people
 static func talk(t: Talk, who: String) -> void:
@@ -140,14 +140,14 @@ static func _tilda(t: Talk) -> void:
 					await t.npc("Tell them this. I've written it down. I was very fair. I said \"regards\".")
 					Quest.to("canary", 4)
 					Game.give("tilda_letter")
-					await t.item("tilda_letter", "Tilda gives you a letter. It is not a long one.")
+					await t.item("tilda_letter", "Tilda gives you a letter. It isn't a long one.")
 		4:
 			if not Game.has("tilda_letter") and not Game.has("tea_tin"):
 				Game.give("tilda_letter")
 				await t.npc("Lost it? I've got a copy. I've got nine copies.")
 			else: await t.npc("Well? Take it down to them. I'm not going. They'll want to talk about it.")
 		_:
-			await t.npc("They're back at work. They say that the tea's lovely. I don't see the difference." if flag("tea") == 1 else "They've opened a tea stall in my own tea hut. It's making more than the mine. I've had a cup. Don't tell them.")
+			await t.npc("They're back at work. They say the tea's lovely. I don't see the difference." if flag("tea") == 1 else "They've opened a tea stall in my own tea hut. It's making more than the mine. I've had a cup. Don't tell them.")
 			match await t.ask(["What's down there?", "Can I see your wares?", "Goodbye."]):
 				0: await t.npc("Level one has the old faces. Two has cobalt, gems and the fine motestone. Three has verdite, but you'd want level 60 Delving, and a hat.")
 				1: t.leave(); Game.hud.open_shop("pithead")
@@ -157,7 +157,7 @@ static func _club(t: Talk, who: String) -> void:
 		2:
 			Quest.to("canary", 3)
 			await t.other("miner_1", "Hold on. It's Dot's turn, and she cheats if you talk.")
-			await t.me("Everybody thinks that you're dead.")
+			await t.me("Everybody thinks you're dead.")
 			await t.other("miner_2", "We're not dead. We're a club. We've got rules, minutes and a treasurer. I'm the treasurer.")
 			await t.me("What do you want?")
 			await t.other("miner_1", "Tea.")
@@ -181,11 +181,11 @@ static func _settle(t: Talk) -> void:
 		await t.me("Tilda has written you a letter.")
 		Game.remove_item("tilda_letter")
 		Game.flags["tea"] = 2
-		await t.item("tilda_letter", "Bert reads it out. He does the voice. It is a very good voice.")
+		await t.item("tilda_letter", "Bert reads it out. He does the voice. It's a very good voice.")
 		await t.other("miner_1", "Sacked. All three of us.")
 		await t.other("miner_2", "Then we can do what we like. I've got four biscuits. That's capital, that is.")
 		await t.other("miner_1", "A tea stall. Right next to her office. Three coins a cup. She'll have to smell it.")
-	else: await t.npc("You said that you had something for us. Was it tea? Say it was tea."); return
+	else: await t.npc("You said you had something for us. Was it tea? Say it was tea."); return
 	Game.remove_item("canary_cage")
 	Quest.finish("canary")
 	Game.world.refresh_conditions()

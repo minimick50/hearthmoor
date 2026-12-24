@@ -9,7 +9,7 @@
  },
  "heartvine": {
   "name": "Heartvine",
-  "examine": "A length of red vine. It is warm.",
+  "examine": "A length of red vine. It's warm.",
   "value": 260,
   "model": "rope",
   "col": "#9a4c3c",
@@ -59,7 +59,7 @@
  },
  "moonfern_seed": {
   "name": "Moonfern spores",
-  "examine": "Do not sneeze.",
+  "examine": "Don't sneeze.",
   "value": 110,
   "model": "seeds",
   "col": "#a8c8d8",
@@ -68,7 +68,7 @@
  },
  "moonfern_unf": {
   "name": "Half-made moonfern draught",
-  "examine": "I need another ingredient.",
+  "examine": "Half a draught. It still wants something odd in it.",
   "value": 165,
   "model": "potion3",
   "col": "#a8c8d8",
@@ -76,7 +76,7 @@
  },
  "bark_grub": {
   "name": "Bark grub",
-  "examine": "It was asleep. It is going to be difficult about this.",
+  "examine": "It was asleep. It's going to be difficult about this.",
   "value": 130,
   "model": "grub",
   "col": "#d8c890",
@@ -84,7 +84,7 @@
  },
  "climbing_potion_3": {
   "name": "Climber's draught",
-  "examine": "3 doses. Your hands feel sticky.",
+  "examine": "3 sips. Your hands feel sticky.",
   "value": 300,
   "model": "potion3",
   "col": "#7ac86a",
@@ -94,7 +94,7 @@
  },
  "climbing_potion_2": {
   "name": "Climber's draught, 2 sips",
-  "examine": "2 doses. Your hands feel sticky.",
+  "examine": "2 sips. Your hands feel sticky.",
   "value": 200,
   "model": "potion2",
   "col": "#7ac86a",
@@ -104,7 +104,7 @@
  },
  "climbing_potion_1": {
   "name": "Climber's draught, 1 sip",
-  "examine": "1 dose. Your hands feel sticky.",
+  "examine": "1 sip. Your hands feel sticky.",
   "value": 100,
   "model": "potion1",
   "col": "#7ac86a",
@@ -114,7 +114,7 @@
  },
  "felling_potion_3": {
   "name": "Feller's draught",
-  "examine": "3 doses. It tastes of sawdust and ambition.",
+  "examine": "3 sips. It tastes of sawdust and ambition.",
   "value": 330,
   "model": "potion3",
   "col": "#c8783a",
@@ -124,7 +124,7 @@
  },
  "felling_potion_2": {
   "name": "Feller's draught, 2 sips",
-  "examine": "2 doses. It tastes of sawdust and ambition.",
+  "examine": "2 sips. It tastes of sawdust and ambition.",
   "value": 220,
   "model": "potion2",
   "col": "#c8783a",
@@ -134,7 +134,7 @@
  },
  "felling_potion_1": {
   "name": "Feller's draught, 1 sip",
-  "examine": "1 dose. It tastes of sawdust and ambition.",
+  "examine": "1 sip. It tastes of sawdust and ambition.",
   "value": 110,
   "model": "potion1",
   "col": "#c8783a",
@@ -144,7 +144,7 @@
  },
  "greater_hunting_potion_3": {
   "name": "Strong trapper's draught",
-  "examine": "3 doses. You smell of nothing at all.",
+  "examine": "3 sips. You smell of nothing at all.",
   "value": 420,
   "model": "potion3",
   "col": "#c8a83a",
@@ -154,7 +154,7 @@
  },
  "greater_hunting_potion_2": {
   "name": "Strong trapper's draught, 2 sips",
-  "examine": "2 doses. You smell of nothing at all.",
+  "examine": "2 sips. You smell of nothing at all.",
   "value": 280,
   "model": "potion2",
   "col": "#c8a83a",
@@ -164,7 +164,7 @@
  },
  "greater_hunting_potion_1": {
   "name": "Strong trapper's draught, 1 sip",
-  "examine": "1 dose. You smell of nothing at all.",
+  "examine": "1 sip. You smell of nothing at all.",
   "value": 140,
   "model": "potion1",
   "col": "#c8a83a",
@@ -199,7 +199,7 @@
  },
  "glider_skin": {
   "name": "Glider silk",
-  "examine": "The loose bit from between the arms and the legs. It is shed, not taken.",
+  "examine": "The loose bit from between the arms and the legs. It's shed, not taken.",
   "value": 300,
   "model": "cloth",
   "col": "#b8a890",
@@ -224,7 +224,7 @@
  },
  "barkshell": {
   "name": "Barkshell",
-  "examine": "It has turned a machete. There is a machete in it.",
+  "examine": "It's turned a machete. There's a machete in it.",
   "value": 380,
   "model": "plate_shard",
   "col": "#3f6a5a",
@@ -280,7 +280,7 @@
  },
  "drumwood_shortbow_u": {
   "name": "Unstrung drumwood hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 1100,
   "model": "shortbow_u",
   "col": "#a08464",
@@ -348,7 +348,7 @@
  },
  "dapplehide_vambraces": {
   "name": "Dapplehide bracers",
-  "examine": "Spotted. You, however, are not.",
+  "examine": "Spotted. You, however, aren't.",
   "value": 1400,
   "model": "gloves",
   "col": "#d8963a",
@@ -368,7 +368,7 @@
  },
  "dapplehide_coif": {
   "name": "Dapplehide hood",
-  "examine": "It has little ears. They are load-bearing.",
+  "examine": "It has little ears. They're load-bearing.",
   "value": 1400,
   "model": "coif",
   "col": "#d8963a",
@@ -410,7 +410,7 @@
  },
  "dapplehide_body": {
   "name": "Dapplehide body",
-  "examine": "In dappled shade you are nowhere at all.",
+  "examine": "In dappled shade you're nowhere at all.",
   "value": 4200,
   "model": "leatherbody",
   "col": "#d8963a",
@@ -431,7 +431,7 @@
  },
  "plume_hat": {
   "name": "Plumed hat",
-  "examine": "The birds think that you are one of them. A big one.",
+  "examine": "The birds think you're one of them. A big one.",
   "value": 1800,
   "model": "plume_hat",
   "col": "#6a4a2e",
@@ -510,7 +510,7 @@
  },
  "pitcher_staff": {
   "name": "Pitcher staff",
-  "examine": "There is something in the cup. Do not drink it.",
+  "examine": "There's something in the cup. Don't drink it.",
   "value": 26000,
   "model": "pitcher_staff",
   "col": "#6b5236",
@@ -532,7 +532,7 @@
  },
  "winifreds_thorn": {
   "name": "Winifred's thorn",
-  "examine": "It is only one of the small ones.",
+  "examine": "It's only one of the small ones.",
   "value": 90000,
   "model": "thorn_spear",
   "col": "#6b5236",
@@ -572,7 +572,7 @@
  },
  "winifred_cutting": {
   "name": "Little Winifred",
-  "examine": "A cutting in a pot. It has your finger. It is only playing.",
+  "examine": "A cutting in a pot. It has your finger. It's only playing.",
   "value": 0,
   "model": "potted",
   "col": "#5a943a",
@@ -684,7 +684,7 @@
  },
  "watering_can": {
   "name": "Small watering can",
-  "examine": "It holds eight cups. She would like all of them.",
+  "examine": "It holds eight cups. She'd like all of them.",
   "value": 0,
   "model": "wcan",
   "col": "#6f8a86",
@@ -693,7 +693,7 @@
  },
  "four_cups": {
   "name": "Can with four cups in it",
-  "examine": "Exactly four. You have checked twice.",
+  "examine": "Exactly four. You've checked twice.",
   "value": 0,
   "model": "wcan",
   "col": "#4f8ab0",

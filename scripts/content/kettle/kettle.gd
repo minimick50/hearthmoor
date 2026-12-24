@@ -46,7 +46,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"split_pipe":
 			if Quest.at("pressure", 1) and Game.has("boiler_plate", 2): _mend()
 			elif Quest.at("pressure", 1): Game.say("Two boiler plates would hold it. Any anvil will do: one steel bar makes one plate.")
-			else: Game.say("It is split from end to end, and it is shouting." if Quest.stage("pressure") < 2 else "Your plates are holding. You feel quite proud of them.")
+			else: Game.say("It's split from end to end, and it's shouting." if Quest.stage("pressure") < 2 else "Your plates are holding. You feel quite proud of them.")
 		"steam_gate": Game.say("You put one hand in, and take it out again quickly. Wilf Carraway, by the road, has been here longer than you.")
 		"bath_pool", "hot_spring": bathe(o)
 		"casting": pour()
@@ -56,7 +56,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			Game.say("It whistles. Everybody in the square stops, checks something, and starts again.")
 		"archive_shelf": _archive(o.data.book)
 		"letter_boiler": _letters()
-		"boiler_door": Game.say(["You listen. Somebody inside is humming. They stop when you do.", "It is a door in a boiler. There is no way in from the boiler, either.", "A voice says, very quietly, \"Nobody in here but us boilers.\""][randi() % 3])
+		"boiler_door": Game.say(["You listen. Somebody inside is humming. They stop when you do.", "It's a door in a boiler. There's no way in from the boiler, either.", "A voice says, very quietly, \"Nobody in here but us boilers.\""][randi() % 3])
 		"tor_lift": _lift(o)
 		"town_sign": Game.say("KETTLEBECK. BATHS. Somebody has added: ASK FIRST.")
 		"south_sign": Game.say("THE GLASSMOOR, SOUTH. BRING WATER. THE FORFEIT, SOUTH-EAST. BRING NOTHING THAT YOU WOULD MISS." if o.tile.x < at(80, 0).x else "THE FORFEIT. NO REFUNDS.")
@@ -75,7 +75,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"coal_hopper": _stoke()
 		"cold_tap":
 			if Game.has("bucket") or Game.has("vial"): Actions.fill_all()
-			elif Game.can_hold("bucket_water"): Game.give("bucket_water"); Sfx.play("splash"); Game.say("There is a bucket under the tap. You take it, full.")
+			elif Game.can_hold("bucket_water"): Game.give("bucket_water"); Sfx.play("splash"); Game.say("There's a bucket under the tap. You take it, full.")
 			else: Game.no_room()
 		"ember_bath", "ember_hearth":
 			if opt == "Cook": _cook(o)
@@ -94,7 +94,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 		"split_pipe":
 			if item != "boiler_plate": return false
 			if Quest.at("pressure", 1): _mend()
-			else: Game.say("It has all the plates that it needs." if Quest.stage("pressure") > 1 else "Wilf ought to know what you are doing to his pipe first.")
+			else: Game.say("It has all the plates it needs." if Quest.stage("pressure") > 1 else "Wilf ought to know what you are doing to his pipe first.")
 		"bath_pool", "hot_spring":
 			if item == "bath_salts": _salts(e)
 			elif item in ["bucket", "vial"]: Game.say("People have been in that.")
@@ -153,13 +153,13 @@ static func pressure(order: Array) -> int:
 	return g
 
 func _gauge() -> String:
-	if Quest.stage("pressure") >= 3: return "It says 60. Then it says 61. You did not touch anything."
+	if Quest.stage("pressure") >= 3: return "It says 60. Then it says 61. You didn't touch anything."
 	if Quest.stage("pressure") < 2: return "The needle is lying at the bottom, as if it had fainted."
 	return "The gauge says %d. The mark is at 60. Turned so far: %s." % [pressure(_turned), ", ".join(_turned) if not _turned.is_empty() else "none"]
 
 func _mend() -> void:
 	if not Game.has("hammer"): Game.say("You need a hammer to rivet them on."); return
-	if not Game.remove_item("boiler_plate", 2): Game.say("It will take two boiler plates."); return
+	if not Game.remove_item("boiler_plate", 2): Game.say("It'll take two boiler plates."); return
 	Game.player.model.hold("hammer", "")
 	Game.player.model.play("smash", 0.8)
 	Game.world.later(3, func() -> void: Game.player.refresh_gear())
@@ -169,8 +169,8 @@ func _mend() -> void:
 	Game.say("Two plates, sixteen rivets and some language. The pipe is one pipe again. Now for the pressure.", Color("#7f0000"))
 
 func _valve(v: String) -> void:
-	if Quest.stage("pressure") >= 3: Game.say("It is exactly where it should be. Leave it."); return
-	if Quest.stage("pressure") < 2: Game.say("It spins freely. There is nothing in the main to turn on or off until the split is mended."); return
+	if Quest.stage("pressure") >= 3: Game.say("It's exactly where it should be. Leave it."); return
+	if Quest.stage("pressure") < 2: Game.say("It spins freely. There's nothing in the main to turn on or off until the split is mended."); return
 	if v in _turned: Game.say("That one is already open. They only turn once."); return
 	Sfx.play("trap")
 	Game.player.model.play("use", 0.6)
@@ -198,7 +198,7 @@ func _valve(v: String) -> void:
 # ---------------------------------------------------------------- baths
 func bathe(o: WorldObject) -> void:
 	if not Quest.done("pressure"):
-		Game.say("You put a toe in. It is stone cold. Somebody behind you says, \"Yes. ISN'T it.\"" if o.id == "bath_pool" else "It is lukewarm, and it looks embarrassed. Umber at the bath-house might know why.")
+		Game.say("You put a toe in. It's stone cold. Somebody behind you says, \"Yes. ISN'T it.\"" if o.id == "bath_pool" else "It's lukewarm, and it looks embarrassed. Umber at the bath-house might know why.")
 		return
 	if Game.player.under_attack_by != null: Game.say("Not while something is trying to join you."); return
 	Game.hud.fade()
@@ -270,7 +270,7 @@ func poured(metal: String, how: String) -> void:
 		Game.remove_item(metal + "_bar", BARS / 2)
 		Game.add_xp("smithing", xp * 0.2)
 		Sfx.play("block")
-		Game.say("There is a sound like a plate being dropped in church. The casting has cracked. You save half the metal.")
+		Game.say("There's a sound like a plate being dropped in church. The casting has cracked. You save half the metal.")
 		return
 	Game.remove_item(metal + "_bar", BARS)
 	Game.give(metal + "_platebody", 2)
@@ -281,7 +281,7 @@ func poured(metal: String, how: String) -> void:
 	Game.note("smith", "casting")
 	if how == "perfect": Game.note("smith", "casting_perfect"); Game.note("smith", "casting_perfect_" + metal)
 	Sfx.play("smith")
-	Game.say("Two %s hearthplates, with no waste at all. Gerda nods. It is a small nod, and it is yours." % metal if how == "perfect" else "Two %s hearthplates come out of the mould, only slightly lumpy." % metal)
+	Game.say("Two %s hearthplates, with no waste at all. Gerda nods. It's a small nod, and it's yours." % metal if how == "perfect" else "Two %s hearthplates come out of the mould, only slightly lumpy." % metal)
 	if back > 0: Game.say("%s left over." % ("One bar is" if back == 1 else "Two bars are"))
 
 # ---------------------------------------------------------------- the geyser steps
@@ -352,12 +352,12 @@ func _dress() -> void:
 # ---------------------------------------------------------------- Model Nine
 func _letters() -> void:
 	if Quest.at("suitor", 1):
-		if not Game.can_hold("love_letters"): Game.say("There is a great deal of paper in here. You will need a space in your satchel."); return
+		if not Game.can_hold("love_letters"): Game.say("There's a great deal of paper in here. You'll need a space in your satchel."); return
 		Game.give("love_letters")
 		Quest.to("suitor", 2)
 		Game.say("You open the hatch and are hit by four hundred letters. They all begin DEAR GERDA. None of them says who from.", Color("#7f0000"))
 	elif Quest.at("suitor", 2) and not Game.has("love_letters"): Game.give("love_letters"); Game.say("There are more of them. You take those, too.")
-	elif Quest.stage("suitor") == 0: Game.say("It is full of paper. A boiler should not rustle.")
+	elif Quest.stage("suitor") == 0: Game.say("It's full of paper. A boiler shouldn't rustle.")
 	else: Game.say("Empty, and a little sad about it.")
 
 func open_hatch() -> void:
@@ -406,7 +406,7 @@ func nine_saw() -> void:
 	_paid()
 	Sfx.play("saw")
 	Game.note("saw", "plank", made)
-	Game.say("There is a short, loud noise. %d plank%s. \"I HAVE COUNTED MY FINGERS. GOOD NEWS.\"" % [made, "" if made == 1 else "s"])
+	Game.say("There's a short, loud noise. %d plank%s. \"I HAVE COUNTED MY FINGERS. GOOD NEWS.\"" % [made, "" if made == 1 else "s"])
 
 func nine_cook() -> void:
 	var made := 0
@@ -430,7 +430,7 @@ func nine_cook() -> void:
 # ---------------------------------------------------------------- the founder, the spring and the pipes
 const BOOKS := {
 	"births": "Births. In the year 1: a daughter, a son, a son, and one FIRE. The clerk has crossed out \"weight\" and written \"yes\".",
-	"complaints": "Complaints. Year 2: the fire is too hot. Year 3: the fire is hotter. Year 4: \"I know. I am sorry. I did ask for it. B. Clinker, smith.\"",
+	"complaints": "Complaints. Year 2: the fire is too hot. Year 3: the fire is hotter. Year 4: \"I know. I'm sorry. I did ask for it. B. Clinker, smith.\"",
 	"debts": "Debts. \"To Brenna Clinker, smith: one fire, that never goes out. Lent by a gentleman, very polite. She signed. He broke a stick in half.\"",
 	"weather": "Weather. \"Year 9: the cold spring in the wood is capped. It kept putting people off. The fire has been much happier since.\""}
 
@@ -439,14 +439,14 @@ func _archive(book: String) -> void:
 	if not Quest.at("kettle", 1): return
 	if book == "debts": Game.flags["kettle_books"] = flag("kettle_books") | 1
 	elif book == "weather": Game.flags["kettle_books"] = flag("kettle_books") | 2
-	else: Game.say("Interesting, but it does not say who lit the fire, or what kept it cool."); return
-	if flag("kettle_books") != 3: Game.say("That is half of it. %s" % ("Now, what used to keep it cool?" if book == "debts" else "Now, who asked for it in the first place?")); return
+	else: Game.say("Interesting, but it doesn't say who lit the fire, or what kept it cool."); return
+	if flag("kettle_books") != 3: Game.say("That's half of it. %s" % ("Now, what used to keep it cool?" if book == "debts" else "Now, who asked for it in the first place?")); return
 	Quest.to("kettle", 2)
 	Game.say("A fire that was asked for, and a spring that was shut. Gerda ought to hear this.", Color("#7f0000"))
 
 func _spring() -> void:
 	if flag("spring_open") == 1: Game.say("You can hear it running away under your feet, towards the town. It sounds pleased."); return
-	if not Quest.at("kettle", 3): Game.say("A wheel on an iron lid. It is ice cold, and it has not moved for a very long time."); return
+	if not Quest.at("kettle", 3): Game.say("A wheel on an iron lid. It's ice cold, and it hasn't moved for a very long time."); return
 	Game.flags["spring_open"] = 1
 	Game.player.model.play("use", 1.0)
 	Sfx.play("splash")
@@ -456,7 +456,7 @@ func _spring() -> void:
 func _pipes() -> void:
 	if Quest.stage("kettle") < 3: Game.say("Twenty-five pieces of pipe in a frame. COLD on one side, KETTLE on the other. Nothing joins up. It looks deliberate."); return
 	if flag("pipes_done") == 1: Game.say("Cold water is going through it, and the frame has frost on it. Best not to touch."); return
-	if flag("spring_open") == 0: Game.say("The board is dry. There is no point in joining the pipes until the capped spring in the Coldwood is open."); return
+	if flag("spring_open") == 0: Game.say("The board is dry. There's no point in joining the pipes until the capped spring in the Coldwood is open."); return
 	if is_instance_valid(panel): return
 	var q := PipesPanel.new()
 	_open_panel(q, 408)
@@ -465,7 +465,7 @@ func _pipes() -> void:
 func piped(how: String) -> void:
 	panel = null
 	match how:
-		"spilt": Game.say("The water comes out of the wrong end of something, and into your boots. The pipes spin round again. It is colder than you expected.")
+		"spilt": Game.say("The water comes out of the wrong end of something, and into your boots. The pipes spin round again. It's colder than you expected.")
 		"won":
 			Game.flags["pipes_done"] = 1
 			Sfx.jingle("treasure")
@@ -474,21 +474,21 @@ func piped(how: String) -> void:
 func _joined() -> void:
 	if flag("spring_open") == 0 or flag("pipes_done") == 0: return
 	Quest.to("kettle", 4)
-	Game.say("The water goes in. There is a very long hiss. Then, from behind the round door in the south, somebody says: \"WHO DID THAT?\"", Color("#7f0000"))
+	Game.say("The water goes in. There's a very long hiss. Then, from behind the round door in the south, somebody says: \"WHO DID THAT?\"", Color("#7f0000"))
 
 func _coffee() -> void:
-	if flag("coffee_day") == int(Game.ticks / 1500) + 1: Game.say("You are still awake from the last one. You may always be."); return
+	if flag("coffee_day") == int(Game.ticks / 1500) + 1: Game.say("You're still awake from the last one. You may always be."); return
 	Game.flags["coffee_day"] = int(Game.ticks / 1500) + 1
 	Game.energy = minf(100.0, Game.energy + 50.0)
 	Game.player.hurt(mini(1, Game.hp - 1))
 	Game.stats_changed.emit()
 	Sfx.play("drink")
-	Game.say("You bite off a sip. It is older than most countries. Your legs would like to go somewhere, now.")
+	Game.say("You bite off a sip. It's older than most countries. Your legs would like to go somewhere, now.")
 
 func _stoke() -> void:
-	if Clinker.awake(): Game.say("She is quite warm enough."); return
-	if Quest.at("kettle", 5): Game.say("There is only one small flame in here. It is looking at the shovel."); return
-	if not Quest.done("kettle"): Game.say("The hopper is empty. The fire has not needed any help."); return
+	if Clinker.awake(): Game.say("She's quite warm enough."); return
+	if Quest.at("kettle", 5): Game.say("There's only one small flame in here. It's looking at the shovel."); return
+	if not Quest.done("kettle"): Game.say("The hopper is empty. The fire hasn't needed any help."); return
 	if not Game.has("coal", 20): Game.say("It takes 20 coal to wake what is left in the walls. You have %d." % Game.count("coal")); return
 	Game.hud.choose("Shovel in 20 coal? Something will get up.", ["Yes. Wake her.", "No."], func(i: int) -> void:
 		if i != 0 or not Game.remove_item("coal", 20): return

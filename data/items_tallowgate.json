@@ -17,7 +17,7 @@
  },
  "mitts_1": {
   "name": "Scorched oven mitts",
-  "examine": "Property of Crumb's. Please do not fight in them.",
+  "examine": "Property of Crumb's. Please don't fight in them.",
   "value": 0,
   "model": "gloves",
   "col": "#7a5a3a",
@@ -40,7 +40,7 @@
  },
  "mitts_2": {
   "name": "Patched oven mitts",
-  "examine": "Property of Crumb's. Please do not fight in them.",
+  "examine": "Property of Crumb's. Please don't fight in them.",
   "value": 0,
   "model": "gloves",
   "col": "#8a6a5a",
@@ -63,7 +63,7 @@
  },
  "mitts_3": {
   "name": "Quilted oven mitts",
-  "examine": "Property of Crumb's. Please do not fight in them.",
+  "examine": "Property of Crumb's. Please don't fight in them.",
   "value": 0,
   "model": "gloves",
   "col": "#a03a3a",
@@ -86,7 +86,7 @@
  },
  "mitts_4": {
   "name": "Reliable oven mitts",
-  "examine": "Property of Crumb's. Please do not fight in them.",
+  "examine": "Property of Crumb's. Please don't fight in them.",
   "value": 0,
   "model": "gloves",
   "col": "#3a6a8a",
@@ -109,7 +109,7 @@
  },
  "mitts_5": {
   "name": "Prized oven mitts",
-  "examine": "Property of Crumb's. Please do not fight in them.",
+  "examine": "Property of Crumb's. Please don't fight in them.",
   "value": 0,
   "model": "gloves",
   "col": "#d8b040",
@@ -190,7 +190,7 @@
  },
  "notched_stick": {
   "name": "Notched stick",
-  "examine": "Somebody was counting something, and did not want to forget it.",
+  "examine": "Somebody was counting something, and didn't want to forget it.",
   "value": 0,
   "model": "tally",
   "col": "#a87a48",
@@ -227,7 +227,7 @@
  },
  "bank_scroll": {
   "name": "Bank scroll",
-  "examine": "Opens your bank, wherever you are. The bank does not like it.",
+  "examine": "Opens your bank, wherever you are. The bank doesn't like it.",
   "value": 400,
   "model": "letter",
   "col": "#d8e4c8",
@@ -256,7 +256,7 @@
  },
  "pit_wraps": {
   "name": "Pit wraps",
-  "examine": "They have been washed. Once.",
+  "examine": "They've been washed. Once.",
   "value": 0,
   "model": "gloves",
   "col": "#c8a878",

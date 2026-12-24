@@ -103,7 +103,7 @@ static func chart(o: WorldObject) -> void:
 	Game.say("Charted: %d of %d." % [Game.boat.chart.size(), Sea.CHARTS.size()], Color("#000080"))
 	if Game.boat.chart.size() == Sea.CHARTS.size() and not Game.owns("navigator_cape"):
 		Game.give("navigator_cape")
-		Game.say("You have charted every sea! You are given a Navigator's cape.", Color("#7f0000"))
+		Game.say("You've charted every sea! You're given a Navigator's cape.", Color("#7f0000"))
 
 static func salvage(o: WorldObject) -> void:
 	var kind := o.id.trim_prefix("wreck_")
@@ -124,7 +124,7 @@ static func salvage(o: WorldObject) -> void:
 			Game.say("You haul up some %s." % Count.thing(item))
 			if randf() < 0.1:
 				o.deplete(70)
-				Game.say("The wreck slips under. There is nothing more to pull up here for now.")
+				Game.say("The wreck slips under. There's nothing more to pull up here for now.")
 				return false
 			if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more salvage."); return false
 		return true)
@@ -202,7 +202,7 @@ static func _reward(j: Dictionary) -> void:
 	Game.add_xp("sailing", float(j.xp))
 	Game.give("coins", int(j.coins))
 	Sfx.play("coins")
-	Game.say("Port task complete: %s. You are paid %s coins." % ["%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name] if j.kind == "courier" else "supplies for " + Sea.PORTS[j.to].name, Ui.commas(int(j.coins))], Color("#7f0000"))
+	Game.say("Port task complete: %s. You're paid %s coins." % ["%s for %s" % [String(j.goods).capitalize(), Sea.PORTS[j.to].name] if j.kind == "courier" else "supplies for " + Sea.PORTS[j.to].name, Ui.commas(int(j.coins))], Color("#7f0000"))
 	Game.event("port")
 	Game.note("port", j.to)
 

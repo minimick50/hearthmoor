@@ -14,7 +14,7 @@ static func run(t: Node, k: Pack) -> void:
 	k.started()
 	# Before
 	var cut := w.find_path(west, east)
-	t.check(cut.is_empty() or cut[-1] != east, "there is no way across before it is built")
+	t.check(cut.is_empty() or cut[-1] != east, "there's no way across before it's built")
 	t.check(not w.sea_path(Vector2i(275, 190), Vector2i(275, 226)).is_empty(), "a boat can get round it")
 	t.near(_obj("vd_face"))
 	k.act(_obj("vd_face"), "Cut")
@@ -52,7 +52,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.ticks(8)
 	t.check(Game.has("vd_key"), "a block and twenty motes make a keystone")
 	t.near(arch)
-	t.check(not "Set-keystone" in arch.options(), "which does not go in first")
+	t.check(not "Set-keystone" in arch.options(), "which doesn't go in first")
 	k.act(arch, "Build")
 	t.check(t.until(func() -> bool: return k.ready_for_key(0), 300), "the arch can be filled")
 	p.stop()
@@ -63,7 +63,7 @@ static func run(t: Node, k: Pack) -> void:
 	k.act(arch, "Say-a-few-words")
 	t.ticks(8)
 	t.check(k.built() == 1 and not w.is_blocked(arch.tile), "the first arch stands, and can be walked on")
-	t.check(w.is_blocked(k._arch(1).tile), "and the second does not yet")
+	t.check(w.is_blocked(k._arch(1).tile), "and the second doesn't yet")
 	t.check(k._arch(1).options()[0] == "Build" and k.wants(3).is_empty(), "they go one at a time")
 	# The other seven
 	for n in range(1, k.ARCHES):
@@ -111,7 +111,7 @@ static func run(t: Node, k: Pack) -> void:
 	# Loading, and starting again
 	Game.flags["vd"] = JSON.parse_string(JSON.stringify(Game.flags.vd))
 	k.started()
-	t.check(k.built() == k.ARCHES and not w.is_blocked(k._arch(7).tile), "it is still there after a save")
+	t.check(k.built() == k.ARCHES and not w.is_blocked(k._arch(7).tile), "it's still there after a save")
 	Game.flags.erase("vd")
 	k.started()
 	t.check(w.is_blocked(k._arch(0).tile) and k._arch(0).model_id == "vd_stub", "and not there in a new game")

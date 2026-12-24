@@ -10,7 +10,7 @@ static func list() -> Array:
 	var cb := Game.combat_level()
 	# ---------------- waiting for you
 	for d: String in DB.DIARIES: for tier: String in DB.DIARIES[d].tiers:
-		if Goals.tier_done(d, tier) and not Goals.claimed(d, tier): out.append(["coins", "Claim a reward: %s, %s" % [DB.DIARIES[d].name, tier], "You have finished all of its tasks.", func() -> void: win.open_tasks(d)])
+		if Goals.tier_done(d, tier) and not Goals.claimed(d, tier): out.append(["coins", "Claim a reward: %s, %s" % [DB.DIARIES[d].name, tier], "You've finished all of its tasks.", func() -> void: win.open_tasks(d)])
 	var pts := Knacks.points()
 	if pts > 0 and DB.SKILLS.any(func(s: String) -> bool: return Knacks.why_not(s) == ""): out.append(["advice_1", "Spend %d knack point%s" % [pts, "" if pts == 1 else "s"], "Every skill has something it can get better at.", func() -> void: win.open_knacks()])
 	if Hearth.lit():
@@ -36,9 +36,9 @@ static func list() -> Array:
 		out.append(["stolen_ledger", "Carry on with \"%s\"" % DB.QUESTS[going[0]].name, "%d quest%s under way." % [going.size(), "" if going.size() == 1 else "s"], func() -> void: win.open_quest(going[0])])
 	# ---------------- something to do
 	var big := Packs.named("giants")
-	if big != null and big._now != "": out.append(["gi_sack", "%s is about" % DB.NPCS[big._now].name, "%s. There is a crowd, and anybody can join in." % big.BIG[big._now].place, Callable()])
+	if big != null and big._now != "": out.append(["gi_sack", "%s is about" % DB.NPCS[big._now].name, "%s. There's a crowd, and anybody can join in." % big.BIG[big._now].place, Callable()])
 	var run := Packs.named("runaway")
-	if run != null and run.on(): out.append(["ra_cup_daisy", "Dolly has got away again", "She is on the road to %s, and she could do with a hand. Bring logs." % run.R.WAYS[run.r.k].to, Callable()])
+	if run != null and run.on(): out.append(["ra_cup_daisy", "Dolly has got away again", "She's on the road to %s, and she could do with a hand. Bring logs." % run.R.WAYS[run.r.k].to, Callable()])
 	var q := Quest.suggested()
 	if q != "": out.append(["old_letter", "Start \"%s\"" % DB.QUESTS[q].name, DB.QUESTS[q].get("start", ""), func() -> void: win.open_quest(q)])
 	if cb >= 12:

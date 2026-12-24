@@ -34,8 +34,8 @@ static func talk(t: Talk, who: String) -> bool:
 			await t.me("You're an actor.")
 			await t.npc("I am THE actor. Somebody from Tallowgate paid me to be you till noon. How's the walk? I based it on a duck.")
 		"glass_double_3":
-			await t.note("You walk round it. It is your second best shirt, on a scarecrow, holding things up with string.")
-			await t.note("There is a note pinned to it, in a neat, left-handed hand: \"Aired your washing for you.\"")
+			await t.note("You walk round it. It's your second best shirt, on a scarecrow, holding things up with string.")
+			await t.note("There's a note pinned to it, in a neat, left-handed hand: \"Aired your washing for you.\"")
 		_: return false
 	return true
 
@@ -48,7 +48,7 @@ static func _clue(t: Talk, i: int) -> bool:
 			await t.npc("There. Lovely writing. All sloping the wrong way, like it was done with the other hand.")
 		1:
 			await t.npc("Yesterday you brought soup to everybody on the east side. I said, watch your shield, dear, you've got it on the wrong arm.")
-			await t.npc("You said that you always wore it like that. And you smiled. I went and lay down.")
+			await t.npc("You said you always wore it like that. And you smiled. I went and lay down.")
 		2:
 			await t.npc("I told you the one about the tanner and the bishop. Second time this week. You laughed, this time.")
 			await t.me("I did?")
@@ -56,7 +56,7 @@ static func _clue(t: Talk, i: int) -> bool:
 	Game.flags["glass_other"] = _bits() | (1 << i)
 	if _bits() == 7:
 		Quest.to("other", 2)
-		await t.note("The wrong hand, the wrong arm, and a moment late. There is a small crowd in the square, and it seems to be round you.")
+		await t.note("The wrong hand, the wrong arm, and a moment late. There's a small crowd in the square, and it seems to be round you.")
 	return true
 
 static func _dorrit(t: Talk) -> void:
@@ -68,7 +68,7 @@ static func _dorrit(t: Talk) -> void:
 			await t.npc("You fixed my gate. You said good morning. You asked after my knee, and then you waited for the answer.")
 			if await Quest.offer(t, "other", "That wasn't me."): await t.npc("Well, whoever it was, they've been busy. Ask at the general store, and the herbalist's, and the tanner's.")
 		1: await t.npc("Did you ask Odile at the store? And Yarrow, for the herbs? And the tanner? I'd ask the other you, but you're never in the same place.")
-		2: await t.npc("Three of you, in the square. I don't mind telling you that it's a lot. Which one has the shield on the wrong arm?")
+		2: await t.npc("Three of you, in the square. I don't mind telling you it's a lot. Which one has the shield on the wrong arm?")
 		3: await t.npc("Well, go on. Ask yourself.")
 		_: await t.npc("The other one brought me a cabbage. I'm not saying anything. I'm only saying: a cabbage." if int(Game.flags.get("glass_double", 0)) == 1 else "It's very quiet, without the other one. My gate's gone again.")
 
@@ -141,7 +141,7 @@ static func _job(t: Talk) -> void:
 	if i == 0: await t.npc("%s ... I sang to them." % farm())
 	else:
 		Game.bank_add(list[i - 1][1], 40)
-		await t.npc("Back! ... Forty of them. I put them in your bank. The banker said that I'd lost weight.")
+		await t.npc("Back! ... Forty of them. I put them in your bank. The banker said I'd lost weight.")
 
 ## Weeds out, sick crops cured, and everything that was planted is ready to pick.
 static func farm() -> String:

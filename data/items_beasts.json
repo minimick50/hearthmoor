@@ -26,7 +26,7 @@
  },
  "bk_beasts": {
   "name": "Book of beasts",
-  "examine": "It has a chapter on you. It is quite complimentary.",
+  "examine": "It has a chapter on you. It's quite complimentary.",
   "value": 0,
   "col": "#7a3a2a",
   "col2": "#c8a040",

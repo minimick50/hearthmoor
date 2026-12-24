@@ -4,9 +4,9 @@ extends RefCounted
 
 ## skill, what the game reports, which thing, level, XP for one, fewest, most, words
 const WANTS := [
-	["hunter", "hunt", "parrot", 56, 196.0, 3, 6, "Catch %d shouting parrots. Muffle them"], ["hunter", "hunt", "lanternwing", 58, 68.0, 5, 9, "Net %d lanternwings, for reading by"], ["hunter", "hunt", "dapplecat", 64, 292.0, 3, 5, "Catch %d dapplecats. Dr. Orme says that they are the same one"], ["hunter", "hunt", "paint_newt", 67, 312.0, 3, 5, "Catch %d painted newts, for a colour chart"], ["hunter", "hunt", "glider", 71, 318.0, 3, 5, "Catch %d pocket gliders. Check your pockets"],
+	["hunter", "hunt", "parrot", 56, 196.0, 3, 6, "Catch %d shouting parrots. Muffle them"], ["hunter", "hunt", "lanternwing", 58, 68.0, 5, 9, "Net %d lanternwings, for reading by"], ["hunter", "hunt", "dapplecat", 64, 292.0, 3, 5, "Catch %d dapplecats. Dr. Orme says they're the same one"], ["hunter", "hunt", "paint_newt", 67, 312.0, 3, 5, "Catch %d painted newts, for a colour chart"], ["hunter", "hunt", "glider", 71, 318.0, 3, 5, "Catch %d pocket gliders. Check your pockets"],
 	["woodcutting", "chop", "drumwood_logs", 54, 142.0, 8, 14, "Cut %d drumwood logs. Mrs. Potts wants a table"], ["woodcutting", "chop", "heartvine", 66, 192.0, 6, 10, "Cut %d lengths of heartvine, warm"], ["fishing", "fish", "raw_whiskerfish", 62, 130.0, 8, 14, "Spear %d whiskerfish. Measure the whiskers"],
-	["agility", "lap", "verge", 52, 250.0, 4, 8, "Go %d times round the Long Way Round, and say what you saw"], ["slayer", "kill", "parade_ant", 1, 44.0, 10, 16, "Count %d parade ants. They keep still once they are defeated"], ["slayer", "kill", "howler", 1, 48.0, 8, 14, "Ask %d howlers to stop it. Ask firmly"], ["slayer", "kill", "bark_beetle", 40, 74.0, 6, 10, "Bring down %d bark beetles"], ["slayer", "kill", "sporecap", 55, 88.0, 5, 9, "Pick %d sporecaps. Do not breathe in"]]
+	["agility", "lap", "verge", 52, 250.0, 4, 8, "Go %d times round the Long Way Round, and say what you saw"], ["slayer", "kill", "parade_ant", 1, 44.0, 10, 16, "Count %d parade ants. They keep still once they're defeated"], ["slayer", "kill", "howler", 1, 48.0, 8, 14, "Ask %d howlers to stop it. Ask firmly"], ["slayer", "kill", "bark_beetle", 40, 74.0, 6, 10, "Bring down %d bark beetles"], ["slayer", "kill", "sporecap", 55, 88.0, 5, 9, "Pick %d sporecaps. Don't breathe in"]]
 const GOODS := [["Page of advice", "advice_1", 1, 5], ["Five moonfern spores", "moonfern_seed", 5, 9], ["Chapter of advice", "advice_2", 1, 24], ["Explorer's hat", "society_hat", 1, 45], ["Explorer's shorts", "society_shorts", 1, 60], ["Explorer's jacket", "society_jacket", 1, 75]]
 
 static func now() -> Dictionary: return Game.flags.get("verge_job", {})
@@ -37,8 +37,8 @@ static func open() -> void:
 			if i == 1: Game.flags.erase("verge_job"); Game.flags.erase("verge_offer"); Game.say("You pin the card back up. Somebody has already drawn a moustache on it."))
 		return
 	var list := offers()
-	if list.is_empty(): Game.say("Every card here wants something that you cannot do yet. It is a very optimistic board."); return
-	Game.hud.choose("Three cards, in three kinds of handwriting." if list.size() == 3 else "The cards that you could manage:", list.map(func(o: Dictionary) -> String: return text(o)) + ["None of these."], func(i: int) -> void: if i < list.size(): take(list[i]))
+	if list.is_empty(): Game.say("Every card here wants something you can't do yet. It's a very optimistic board."); return
+	Game.hud.choose("Three cards, in three kinds of handwriting." if list.size() == 3 else "The cards you could manage:", list.map(func(o: Dictionary) -> String: return text(o)) + ["None of these."], func(i: int) -> void: if i < list.size(): take(list[i]))
 
 static func take(o: Dictionary) -> void:
 	Game.flags["verge_job"] = o
@@ -52,7 +52,7 @@ static func noted(kind: String, what: String, n: int) -> void:
 	if r[1] != kind or r[2] != what: return
 	j.left = maxi(0, int(j.left) - n)
 	if int(j.left) == 0:
-		Game.say("That is the last specimen. The board at Camp Nearly will pay you.", Color("#7f0000"))
+		Game.say("That's the last specimen. The board at Camp Nearly will pay you.", Color("#7f0000"))
 		Sfx.jingle("task_done")
 
 static func pay() -> void:

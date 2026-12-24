@@ -499,10 +499,10 @@ func _settings() -> void:
 		var full := DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED)
 		Settings.write("fullscreen", full))
-	Ui.button(c, "Save game", Rect2(14, y + 36, 208, 30), func() -> void: Game.say("Game saved." if Game.save_game() else "The game could not be saved."))
+	Ui.button(c, "Save game", Rect2(14, y + 36, 208, 30), func() -> void: Game.say("Game saved." if Game.save_game() else "The game couldn't be saved."))
 	Ui.button(c, "Save and quit to title", Rect2(14, y + 70, 208, 30), func() -> void:
 		if Game.save_game(): get_tree().reload_current_scene()
-		else: Game.say("The game could not be saved, so you have not been logged out."))
+		else: Game.say("The game couldn't be saved, so you haven't been logged out."))
 	Ui.button(c, "More settings", Rect2(14, y + 104, 122, 30), func() -> void: hud.windows.open_settings())
 	Ui.button(c, "Music", Rect2(140, y + 104, 82, 30), func() -> void: hud.windows.open_music())
 	if Together.offered(): Ui.patch(c, "Play with friends", Rect2(14, y + 146, 208, 38), FriendsView.open, "ember", 19)

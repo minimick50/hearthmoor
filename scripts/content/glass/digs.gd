@@ -32,8 +32,8 @@ static func dig(o: WorldObject) -> void:
 	if not Quest.done("water"): Game.say("A student puts a hand up. \"Sorry. No water, no digging. It's a rule. It's mostly about us fainting.\""); return
 	if not Actions.need("mining", 60, "dig here without breaking history"): return
 	var pick := Game.best_tool("pickaxe", "mining")
-	if pick < 0: Game.say("You need a pickaxe. The students have the brushes, and they are not sharing."); return
-	if Game.free_slots() == 0: Game.no_room("There is no room in your satchel for the past."); return
+	if pick < 0: Game.say("You need a pickaxe. The students have the brushes, and they're not sharing."); return
+	if Game.free_slots() == 0: Game.no_room("There's no room in your satchel for the past."); return
 	var p: Player = Game.player
 	Game.say("You start to dig, politely.")
 	p.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
@@ -48,7 +48,7 @@ static func dig(o: WorldObject) -> void:
 				o.deplete(50)
 				Game.say("That square is finished. It was a very good square.")
 				return Actions._end_gather()
-			if Game.free_slots() == 0: Game.no_room("There is no room in your satchel for the past."); return Actions._end_gather()
+			if Game.free_slots() == 0: Game.no_room("There's no room in your satchel for the past."); return Actions._end_gather()
 		return true)
 
 static func _turn_up() -> void:
@@ -61,7 +61,7 @@ static func _turn_up() -> void:
 		Sfx.jingle("log_entry")
 	elif r < 0.27: var n := randi_range(20, 95); Game.give("coins", n); Game.say("You turn up %d old coins. The Professor has enough coins." % n)
 	elif r < 0.39: Game.give("star_dust", randi_range(1, 4)); Game.say("Something glitters in the dirt: star dust.")
-	elif r < 0.43: Game.give(["uncut_sapphire", "uncut_emerald", "uncut_ruby"].pick_random()); Game.say("A stone that is worth more than a stone.")
+	elif r < 0.43: Game.give(["uncut_sapphire", "uncut_emerald", "uncut_ruby"].pick_random()); Game.say("A stone that's worth more than a stone.")
 	elif r < 0.45: Game.give("lens"); Game.say("A lens, and not a scratch on it.")
 	else: Game.say(["Dirt. Good dirt, though.", "A stone. You put it with the other stones.", "Somebody's lunch. Quite recent.", "The handle of something. Only the handle."][randi() % 4])
 
@@ -72,7 +72,7 @@ static func table(o: WorldObject, opt: String) -> void:
 	for s: Array in SETS: Game.say("%s: %s" % [s[1], ", ".join(s[2].map(func(r: String) -> String: return Count.thing(r) + (" (there)" if r in handed() else " (missing)")))])
 
 static func hand_in() -> void:
-	if not Quest.done("water"): Game.say("There is nothing on the table yet but labels."); return
+	if not Quest.done("water"): Game.say("There's nothing on the table yet but labels."); return
 	var had := false
 	var spare := 0
 	var there := handed()
@@ -86,7 +86,7 @@ static func hand_in() -> void:
 				else: there = there + [r]; Game.flags["glass_relics"] = there; Game.say("You put the %s in its place." % Count.thing(r))
 		if not before and set_done(s): _pay(s)
 	if spare > 0: Game.give("coins", spare * 1500); Game.say("The Professor buys %d you already had, for %s coins. Other museums are lonely, too." % [spare, Ui.commas(spare * 1500)])
-	if not had: Game.say("You have no relics on you. They are in the ground, mostly.")
+	if not had: Game.say("You have no relics on you. They're in the ground, mostly.")
 
 static func _pay(s: Array) -> void:
 	Game.note("open", "relic_set")

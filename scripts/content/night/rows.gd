@@ -20,25 +20,25 @@ const KEEP := ["n13_slippers", "n13_lamp", "n13_keys", "n13_poker", "n13_broom",
 
 static func tables(step: Callable) -> Dictionary:
 	var npcs := {
-		"n13_pym": {"name": "Mr. Pym", "examine": "The lodger. He pays his rent, and he does not ask.", "model": "human", "look": "n13_pym", "options": ["Talk-to", "Go-in", "Best-times"]},
+		"n13_pym": {"name": "Mr. Pym", "examine": "The lodger. He pays his rent, and he doesn't ask.", "model": "human", "look": "n13_pym", "options": ["Talk-to", "Go-in", "Best-times"]},
 		"n13_mate": {"name": "Adventurer", "examine": "They said yes before they had heard the question.", "model": "human", "look": "gi_helper", "options": ["Feed", "Cheer-on"], "called": true},
-		"n13_sheet": {"name": "Restless dust sheet", "examine": "There is nothing under it. It is quite hurt that you looked.", "model": "dust_sheet", "float": true, "level": 40, "hp": 24, "speed": 4, "style": "magic", "range": 5, "element": "fire"},
+		"n13_sheet": {"name": "Restless dust sheet", "examine": "There's nothing under it. It's quite hurt you looked.", "model": "dust_sheet", "float": true, "level": 40, "hp": 24, "speed": 4, "style": "magic", "range": 5, "element": "fire"},
 		"n13_chair": {"name": "The good armchair", "examine": "Nobody is allowed to sit in it. It sees to that.", "model": "armchair", "level": 45, "hp": 55, "speed": 6, "style": "melee", "element": "fire", "guard": {"ranged": 1.3}},
 		"n13_left": {"name": "Miss Left", "examine": "She does everything first.", "model": "human", "look": "n13_left", "scale": 0.86, "level": 48, "hp": 75, "speed": 4, "style": "melee"},
 		"n13_right": {"name": "Miss Right", "examine": "She does everything second, and better.", "model": "human", "look": "n13_right", "scale": 0.86, "level": 48, "hp": 75, "speed": 4, "style": "ranged", "range": 6},
-		"n13_rat": {"name": "Cellar rat", "examine": "It has been eating coal. It is mostly coal now.", "model": "rat", "tint": {"body": "#26221f"}, "scale": 1.3, "level": 36, "hp": 15, "speed": 4, "style": "melee", "element": "water"},
-		"n13_lady": {"name": "The Landlady", "examine": "She has heard that you are not on the list.", "model": "human", "look": "n13_lady", "scale": 1.9, "size": 2, "level": 60, "hp": 430, "speed": 5, "style": "melee", "alt": "magic", "range": 8, "boss": true}}
+		"n13_rat": {"name": "Cellar rat", "examine": "It's been eating coal. It's mostly coal now.", "model": "rat", "tint": {"body": "#26221f"}, "scale": 1.3, "level": 36, "hp": 15, "speed": 4, "style": "melee", "element": "water"},
+		"n13_lady": {"name": "The Landlady", "examine": "She's heard you're not on the list.", "model": "human", "look": "n13_lady", "scale": 1.9, "size": 2, "level": 60, "hp": 430, "speed": 5, "style": "melee", "alt": "magic", "range": 8, "boss": true}}
 	for k: String in ["n13_sheet", "n13_chair", "n13_left", "n13_right", "n13_rat", "n13_lady"]: npcs[k].merge({"called": true, "atk": 40, "def": 30, "max": 5, "respawn": 5, "always": [], "drops": [], "where": "Number Thirteen, in Tallowgate, some of the time"})
 	var things := {
-		"n13_door": {"name": "Number Thirteen", "model": "n13_front", "opt": ["Knock", "Look-at"], "ex": "There is a door here. There was not one a moment ago.", "h": 2.6},
-		"n13_out": {"name": "Front door", "model": "n13_in", "opt": ["Leave"], "ex": "It is a good deal further from this side.", "h": 2.6},
+		"n13_door": {"name": "Number Thirteen", "model": "n13_front", "opt": ["Knock", "Look-at"], "ex": "There's a door here. There wasn't one a moment ago.", "h": 2.6},
+		"n13_out": {"name": "Front door", "model": "n13_in", "opt": ["Leave"], "ex": "It's a good deal further from this side.", "h": 2.6},
 		"n13_larder": {"name": "Larder", "model": "cupboard", "opt": ["Take-trays"], "ex": "Four shelves of somebody else's supper.", "h": 2.2},
 		"n13_stove": {"name": "Kitchen stove", "model": "stove_lit", "opt": ["Cook"], "ex": "It has two settings: OFF, and SORRY.", "h": 1.8},
-		"n13_table": {"name": "Supper table", "model": "n13_supper", "opt": ["Serve"], "ex": "It is laid for eleven. There is nobody here.", "h": 1.2, "size": [2, 1]},
+		"n13_table": {"name": "Supper table", "model": "n13_supper", "opt": ["Serve"], "ex": "It's laid for eleven. There's nobody here.", "h": 1.2, "size": [2, 1]},
 		"n13_coal": {"name": "Coal heap", "model": "slag_heap", "opt": ["Mine"], "ex": "The rats have had the best of it.", "h": 1.4, "scale": 0.6},
-		"n13_boiler": {"name": "House boiler", "model": "boiler", "opt": ["Stoke"], "ex": "It wants to be at a hundred. It is not at a hundred.", "h": 2.6, "size": [2, 1]},
-		"n13_pipe": {"name": "Hot pipe", "model": "tap_off", "opt": ["Mend"], "ex": "It is holding. For now.", "h": 1.4},
-		"n13_plant": {"name": "House plant", "model": "planter", "opt": ["Water", "Feed", "Prune"], "ex": "It is not well, and it is not going to be brave about it.", "h": 1.2},
+		"n13_boiler": {"name": "House boiler", "model": "boiler", "opt": ["Stoke"], "ex": "It wants to be at a hundred. It isn't at a hundred.", "h": 2.6, "size": [2, 1]},
+		"n13_pipe": {"name": "Hot pipe", "model": "tap_off", "opt": ["Mend"], "ex": "It's holding. For now.", "h": 1.4},
+		"n13_plant": {"name": "House plant", "model": "planter", "opt": ["Water", "Feed", "Prune"], "ex": "It isn't well, and it isn't going to be brave about it.", "h": 1.2},
 		"n13_frame": {"name": "Portrait", "model": "framed_threat", "opt": ["Lift"], "ex": "His eyes follow you round the room. So do hers. So does the dog's.", "h": 2.2},
 		"n13_word": {"name": "Lectern", "model": "podium", "opt": ["Say"], "ex": "One word, in a very large book.", "h": 1.5},
 		"n13_globe": {"name": "Listening globe", "model": "f_globe_1", "opt": ["Listen"], "ex": "Put your ear to it, and it says things in order.", "h": 1.6},

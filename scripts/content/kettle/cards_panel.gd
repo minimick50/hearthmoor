@@ -3,7 +3,7 @@ extends Panel
 ## Model Nine's six punched cards. Click two to swap them, then shut the hatch.
 
 const RIGHT := ["WAKE", "WASH", "WRITE", "WALK", "GIVE", "WAIT"]
-const NOTES := "On the backs, in Nib's writing:  \"Nothing happens until it wakes.\"  \"It washes just before it writes.\"  \"It writes before it walks.\"  \"It gives after it walks.\"  \"It waits last. That is the hard part.\""
+const NOTES := "On the backs, in Nib's writing:  \"Nothing happens until it wakes.\"  \"It washes just before it writes.\"  \"It writes before it walks.\"  \"It gives after it walks.\"  \"It waits last. That's the hard part.\""
 var cards: Array = ["WRITE", "GIVE", "WAIT", "WAKE", "WALK", "WASH"]
 var picked := -1
 var done := Callable()
@@ -42,7 +42,7 @@ func click(i: int) -> void:
 
 func shut() -> void:
 	if cards == RIGHT: _end(true); return
-	var why := "It does nothing at all. It is still asleep."
+	var why := "It does nothing at all. It's still asleep."
 	if cards[0] == "WAKE":
 		why = "It wakes up, thinks about it, and stops in the wrong place."
 		if cards[5] != "WAIT": why = "It waits. You wait. It seems to have started waiting much too early."

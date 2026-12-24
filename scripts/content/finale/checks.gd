@@ -99,7 +99,7 @@ static func _straw(k: Pack, t: Node) -> void:
 	t.fresh(80)
 	w.refresh_conditions()
 	t.check(Packs.all[0] == k, "this pack is asked first")
-	t.check(not Travel.go("coach", "straw"), "the coach does not take just anybody")
+	t.check(not Travel.go("coach", "straw"), "the coach doesn't take just anybody")
 	for q: String in BEFORE: Game.quests[q] = 100
 	Game.flags["candle_gate"] = true
 	w.refresh_conditions()
@@ -112,12 +112,12 @@ static func _straw(k: Pack, t: Node) -> void:
 	await t.talk("norris", {})
 	for from: Vector2i in [Vector2i(228, 295), Vector2i(252, 248)]:
 		var road: Array = w.find_path(from, k.at(14, 46))
-		t.check(not road.is_empty() and road.back() == k.at(14, 46), "there is a road to the inn from %s" % from)
+		t.check(not road.is_empty() and road.back() == k.at(14, 46), "there's a road to the inn from %s" % from)
 	p.teleport(k.at(16, 41))
 	t.ticks(1)
 	p.walk_to(k.at(27, 44))
 	t.ticks(9)
-	t.check(not Rent.inside(p.tile), "without an account you are put back over the line")
+	t.check(not Rent.inside(p.tile), "without an account you're put back over the line")
 	Game.xp["strength"] = float(DB.xp_for(50))
 	await t.talk("bettany", {"find out how": 1})
 	t.check(not Quest.started("straw"), "Bettany wants somebody stronger")
@@ -139,7 +139,7 @@ static func _straw(k: Pack, t: Node) -> void:
 	var before := Rent.line(42)
 	Game.hud.auto_choose = 0
 	Folk.stone(0, "Push")
-	t.check(Quest.at("straw", 3), "a stone that has not moved stays where it is")
+	t.check(Quest.at("straw", 3), "a stone that hasn't moved stays where it is")
 	Folk.stone(1, "Push")
 	Folk.stone(6, "Push")
 	Game.hud.auto_choose = 1
@@ -175,7 +175,7 @@ static func _arrears(k: Pack, t: Node) -> void:
 	k.killed(t.npc("bailiff"))
 	Actions.item_action(t.slot("prayer_potion_3"), "Drink")
 	t.ticks(1)
-	t.check(Rent.haul().is_empty(), "drinking is not finding")
+	t.check(Rent.haul().is_empty(), "drinking isn't finding")
 	Game.give("uncut_diamond", 3)
 	t.ticks(1)
 	t.check(Rent.haul().get("uncut_diamond", 0) == 3 and int(Game.flags.rent.v) == 3 * int(DB.items.uncut_diamond.value), "finds go on the account")
@@ -188,7 +188,7 @@ static func _arrears(k: Pack, t: Node) -> void:
 	var here := p.tile
 	p.teleport(Vector2i(63, 65))
 	Game.note("teleport", "home")
-	t.check(p.tile == here, "you cannot leave with the account open")
+	t.check(p.tile == here, "you can't leave with the account open")
 	Game.note("chop", "elder_logs"); Game.note("mine", "sunsteel_ore"); Game.note("harvest", "black_apple")
 	Game.give("sunsteel_platebody")
 	t.ticks(1)
@@ -196,7 +196,7 @@ static func _arrears(k: Pack, t: Node) -> void:
 	var v := Rent.value(Rent.haul())
 	p.teleport(k.at(20, 45))
 	t.ticks(1)
-	t.check(not Rent.open() and Rent.collectors().is_empty() and DB.NPCS.bailiff.acc == 80, "back over the line, it is over")
+	t.check(not Rent.open() and Rent.collectors().is_empty() and DB.NPCS.bailiff.acc == 80, "back over the line, it's over")
 	t.check(coins - Game.count("coins") == ceili(v * 0.02 * 3), "the fee is what the sign says: %d for a haul of %d" % [coins - Game.count("coins"), v])
 	t.check(Game.has("forfeit_crate"), "three notices and a real haul earn a crate")
 	for id: String in ["ff_e1", "ff_e2", "ff_m1", "ff_m3"]: t.check(Goals.is_done(id), "area task done: " + id)
@@ -322,7 +322,7 @@ static func _demand(k: Pack, t: Node) -> void:
 	for q: String in BEFORE: Game.quests[q] = 100
 	k.started()
 	t.check(Quest.needs("demand").size() >= 5 and int(DB.QUESTS.demand.needs.points) >= 20, "Final Demand asks for %d favours" % int(DB.QUESTS.demand.needs.points))
-	t.check(Siege.friends().size() >= 6, "%d friends come with only the quests that you must have done" % (Siege.friends().size() + 1))
+	t.check(Siege.friends().size() >= 6, "%d friends come with only the quests you must have done" % (Siege.friends().size() + 1))
 	Game.quests["straw"] = 100
 	var few := Siege.friends().size()
 	for q: String in ["witch", "pike", "goose", "rats", "crumb", "night", "magpie"]: Game.quests[q] = 100
@@ -354,7 +354,7 @@ static func _demand(k: Pack, t: Node) -> void:
 	var ate := [0]
 	p.teleport(Vector2i(63, 55))
 	t.ticks(2)
-	t.check(World.CLIMATES.mild[0] == "#0f1430", "it is dark")
+	t.check(World.CLIMATES.mild[0] == "#0f1430", "it's dark")
 	for g in 3:
 		var d: Dictionary = Siege.PLACE[Siege.GATES[g]]
 		var at := Vector2i(d.at)
@@ -404,7 +404,7 @@ static func _settle(k: Pack, t: Node) -> void:
 	p.teleport(k.at(86, 25))
 	Rent._close()
 	var way: Array = w.find_path(k.at(14, 46), k.at(85, 21))
-	t.check(not way.is_empty() and way.back() == k.at(85, 21), "there is a road from the inn to the Counting House")
+	t.check(not way.is_empty() and way.back() == k.at(85, 21), "there's a road from the inn to the Counting House")
 	Game.hud.auto_talk = func(_o: Array) -> int: return 0
 	Settle.enter(_obj("counting_door"))
 	for i in 20: await t.get_tree().process_frame
@@ -430,7 +430,7 @@ static func _settle(k: Pack, t: Node) -> void:
 	p.teleport(hall + Vector2i(14, 33))
 	Settle.match_halves()
 	var panel: MatchPanel = Game.hud.root.find_children("*", "MatchPanel", true, false)[0]
-	t.check(not panel.choose(panel.mine.find(2)), "a break that fits is not enough")
+	t.check(not panel.choose(panel.mine.find(2)), "a break that fits isn't enough")
 	for i in 6: panel.choose(panel.mine.find(i))
 	await t.get_tree().process_frame
 	t.check(Quest.at("settle", 3) and not Game.has("tally_bundle") and not w.is_blocked(hall + Vector2i(14, 21)), "six debts are closed")
@@ -442,7 +442,7 @@ static func _settle(k: Pack, t: Node) -> void:
 	t.check(bad == 1, "one sum of twelve is wrong")
 	p.teleport(hall + Vector2i(14, 13))
 	Settle.knock(_obj("office_door"))
-	t.check(Settle.zone("The Counting House").has_point(p.tile), "he will not see you until you have read it")
+	t.check(Settle.zone("The Counting House").has_point(p.tile), "he won't see you until you've read it")
 	Settle._checked(0)
 	t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "c_auditor"), "a wrong answer is looked into")
 	Rent._dismiss()
@@ -450,7 +450,7 @@ static func _settle(k: Pack, t: Node) -> void:
 	t.check(Quest.at("settle", 4), "ten over")
 	await t.talk("quill_desk", {})
 	Settle.knock(_obj("office_door"))
-	t.check(Settle.zone("The Tallyman's Office").has_point(p.tile) and t.npc("tallyman_seat").present(), "he is in")
+	t.check(Settle.zone("The Tallyman's Office").has_point(p.tile) and t.npc("tallyman_seat").present(), "he's in")
 	await t.talk("tallyman_seat", {"nobody I know": 1})
 	t.check(Settle.fighting() and not t.npc("tallyman_seat").present(), "the Tallyman stands up")
 	p.teleport(hall + Vector2i(14, 8))
@@ -480,7 +480,7 @@ static func _settle(k: Pack, t: Node) -> void:
 		var r := _bout(t, false, 17, false)
 		lost += 0 if r[0] else 1
 		print("    the Tallyman, combat %d, careless: %s in %d seconds" % [Game.combat_level(), "won" if r[0] else "lost", int(r[2] * 0.6)])
-	t.check(lost == 2, "somebody who stands on the marks does not")
+	t.check(lost == 2, "somebody who stands on the marks doesn't")
 	# The three endings
 	for e in 3:
 		Game.quests["settle"] = 5
@@ -564,7 +564,7 @@ static func _letter(k: Pack, t: Node) -> void:
 	var first := ""
 	for l: String in ["In a cold bowl, beat the butter.", "Whisk in the sugar.", "Add the eggs, one at a time.", "Introduce the flour as if it were shy.", "Tin, oven, forty minutes.", "Eat none of it.", "Deliver it warm."]: first += l[0]
 	t.check(first == "IWAITED", "the card says what it always said")
-	t.check(FileAccess.get_file_as_string("res://scripts/content/vale/vale.gd").contains("Introduce the flour as if it were shy.") or not FileAccess.file_exists("res://scripts/content/vale/vale.gd"), "and it is the same card that Marla gave you")
+	t.check(FileAccess.get_file_as_string("res://scripts/content/vale/vale.gd").contains("Introduce the flour as if it were shy.") or not FileAccess.file_exists("res://scripts/content/vale/vale.gd"), "and it's the same card that Marla gave you")
 	await t.talk("quill_bench", {"find out": 1})
 	t.check(Quest.at("letter", 1), "Mr. Quill is on the bench")
 	await t.talk("quill_bench", {})
@@ -573,7 +573,7 @@ static func _letter(k: Pack, t: Node) -> void:
 	await t.talk("baker", {})
 	t.check(k.flag("edda_asked") == 1, "Marla knows whose oven it is")
 	await t.talk("quill_bench", {"Show him": 1, "she was cross": 1})
-	t.check(Quest.at("letter", 1), "that is not the last line")
+	t.check(Quest.at("letter", 1), "that isn't the last line")
 	await t.talk("quill_bench", {"Show him": 1, "Read down": 1})
 	t.check(Quest.done("letter") and Game.has("old_letter"), "I waited")
 	t.ticks(8)
@@ -586,7 +586,7 @@ static func _letter(k: Pack, t: Node) -> void:
 	t.check(Game.has("birthday_slice") and not _obj("bench_slice").visible, "it can be taken")
 	Game.clock += 4000.0
 	w.refresh_conditions()
-	t.check(_obj("bench_slice").visible, "and there is another, in the end")
+	t.check(_obj("bench_slice").visible, "and there's another, in the end")
 	k.act(_obj("quill_seat"), "Sit")
 	t.check(p.tile == Map.BENCH, "you can sit on the bench")
 	await t.talk("reeve_shop", {})

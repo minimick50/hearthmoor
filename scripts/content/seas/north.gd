@@ -21,15 +21,15 @@ static func into_hall(o: WorldObject) -> void:
 			Game.say("You climb the snow, sit on the chimney, and let go.")
 		else:
 			if not Actions.need("mining", 50, "dig through snow that has been here for 140 years"): return
-			if Game.best_tool("pickaxe", "mining") < 0: Game.say("You need a pickaxe. It is less like snow, and more like opinion."); return
+			if Game.best_tool("pickaxe", "mining") < 0: Game.say("You need a pickaxe. It's less like snow, and more like opinion."); return
 			Game.say("You dig. Under the first foot of snow is a second, older foot of snow.")
 		Game.flags["hall_way"] = flag("hall_way") | (2 if chimney else 1)
 	_creaks = 0
-	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It is very quiet in here.")
+	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It's very quiet in here.")
 	_last = Game.player.tile
 	if Quest.at("jarl", 1):
 		Quest.to("jarl", 2)
-		Game.say("A long hall, and a throne at the far end. There is frost on some of the boards, as if nobody ever steps there. You should walk, not run.", Color("#7f0000"))
+		Game.say("A long hall, and a throne at the far end. There's frost on some of the boards, as if nobody ever steps there. You should walk, not run.", Color("#7f0000"))
 
 static func hall_tick() -> void:
 	if not Quest.at("jarl", 2) or not Bosses.inside("The Quiet Hall"): return
@@ -50,16 +50,16 @@ static func hall_tick() -> void:
 	_creaks = 0
 	p.teleport(Bosses.at("The Quiet Hall", 12, 18))
 	_last = p.tile
-	Game.say("The whole hall sighs. A wind that was not there before picks you up, turns you round, and puts you back by the door.")
+	Game.say("The whole hall sighs. A wind that wasn't there before picks you up, turns you round, and puts you back by the door.")
 
 ## Three bits of "Knots and Snares". The dullest one does it.
 const BOOK := [["You open it at random.", ["\"Chapter four. A short history of string.\"", "\"Chapter nine. The night of the wolves.\"", "\"Chapter two. How I lost the thumb.\""], 0],
-	["He is listening. That will not do.", ["\"And then it looked straight at me.\"", "\"There was blood on the butter.\"", "\"A snare has five parts. I shall describe each part.\""], 2],
+	["He's listening. That won't do.", ["\"And then it looked straight at me.\"", "\"There was blood on the butter.\"", "\"A snare has five parts. I shall describe each part.\""], 2],
 	["His beard is going up and down.", ["\"I never told anybody this, but...\"", "\"For other widths of twig, see table eleven.\"", "\"RUN, said the note.\""], 1]]
 
 static func _jarl(t: Talk) -> void:
 	match Quest.stage("jarl"):
-		0, 1, 2: await t.note("He has stopped half way through a yawn. There is an icicle on his tongue.")
+		0, 1, 2: await t.note("He's stopped half way through a yawn. There's an icicle on his tongue.")
 		3:
 			await t.npc("I asked for a bit of peace and quiet.")
 			await t.me("How is it?")
@@ -73,13 +73,13 @@ static func _jarl(t: Talk) -> void:
 							await t.note(b[0])
 							if await t.ask(b[1]) != b[2]:
 								await t.npc("What happened next?")
-								await t.note("He is wide awake. You had better start again, with something duller.")
+								await t.note("He's wide awake. You had better start again, with something duller.")
 								return
 						Game.remove_item("warm_milk")
 						Game.flags["jarl_read"] = 1
 						Quest.to("jarl", 4)
 						await t.npc("...Table eleven... I never wanted it silent. I only wanted those two to stop.")
-						await t.note("He is asleep. Properly, this time, with snoring. By the door, very slowly, one of the statues says a word.")
+						await t.note("He's asleep. Properly, this time, with snoring. By the door, very slowly, one of the statues says a word.")
 						return
 					1:
 						await t.npc("Then do it QUIETLY.")
@@ -94,10 +94,10 @@ static func fight() -> void:
 	if Quest.stage("jarl") < 3: return
 	Bosses.rise("jarl", "The Quiet Hall", 11, 7, "WHO. IS. MAKING. THAT. NOISE.")
 	Game.world.refresh_conditions()
-	Game.say("Spells, flourishes and eating make noise. When he has had enough, stand on a frosted board: it keeps the sound out.", Color("#7f0000"))
+	Game.say("Spells, flourishes and eating make noise. When he's had enough, stand on a frosted board: it keeps the sound out.", Color("#7f0000"))
 
 static func gong() -> void:
-	if not Quest.done("jarl"): Game.say("Oh, you would like to. Not today."); return
+	if not Quest.done("jarl"): Game.say("Oh, you'd like to. Not today."); return
 	if Bosses.busy(): Game.say("He heard it the first time."); return
 	Sfx.play("bell")
 	fight()
@@ -112,10 +112,10 @@ static func statue(o: WorldObject) -> void:
 	if Quest.stage("jarl") < 4: Game.say("You listen. After a very long time, the statue says: \"%s\"" % ("It's" if girl else "Was")); return
 	if not Quest.at("jarl", 4): Game.say(["\"I can see Coconut Key from here.\"", "\"I'm not looking out of it. I just like having it.\"", "\"He started it.\" ...\"I know.\""].pick_random()); return
 	Game.hud.choose("\"It's my turn by the window,\" says the girl. \"You had it yesterday,\" says the boy. Yesterday was 140 years ago.", ["You should take turns.", "There are two windows.", "Your father says stop it."], func(i: int) -> void:
-		if i != 1: Game.say(["\"We ARE taking turns,\" they say. \"It's MY turn.\"", "", "\"He always says that,\" they say. It is the first thing that they have agreed on."][i]); return
+		if i != 1: Game.say(["\"We ARE taking turns,\" they say. \"It's MY turn.\"", "", "\"He always says that,\" they say. It's the first thing they've agreed on."][i]); return
 		Quest.to("jarl", 5)
 		Sfx.jingle("new_tune")
-		Game.say("Two stone heads turn, very slowly, to the left and to the right. There is a long silence. \"Oh,\" they both say. Outside, it stops snowing.", Color("#7f0000")))
+		Game.say("Two stone heads turn, very slowly, to the left and to the right. There's a long silence. \"Oh,\" they both say. Outside, it stops snowing.", Color("#7f0000")))
 
 static func _sigrun(t: Talk) -> bool:
 	match Quest.stage("jarl"):
@@ -132,12 +132,12 @@ static func _sigrun(t: Talk) -> bool:
 				1: t.leave(); Game.hud.open_shop("furs")
 			return true
 		1: await t.npc("The hall's just south-east of here. Dig, if you can dig. Climb, if you can't.")
-		2: await t.npc("Walk, in there. My gran ran, once. She said that the floor told on her.")
+		2: await t.npc("Walk, in there. My gran ran, once. She said the floor told on her.")
 		3:
 			await t.npc("He's awake? How is he?")
 			await t.me("Tired.")
 			await t.npc("There's a trapper over on the big island, Sable. Wrote a book. Nobody has ever got to the end of it with their eyes open.")
-		4: await t.npc("Children? He did have two. They're by the door. I always thought that they were coat stands.")
+		4: await t.npc("Children? He did have two. They're by the door. I always thought they were coat stands.")
 		5:
 			await t.npc("It's stopped. Listen. That's a door. That's a DOOR. There's somebody coming out of a DOOR.")
 			await t.me("He only wanted his children to stop arguing.")
@@ -148,7 +148,7 @@ static func _sigrun(t: Talk) -> bool:
 			Game.world.refresh_conditions()
 			await t.npc("Asta will want her smokehouse going, and there'll be sturgeon in the pool that haven't been bothered since my gran. Laugh all you like.")
 		_:
-			await t.npc(["Somebody sneezed this morning. Nobody even looked round. It was wonderful.", "It snowed a bit. Only the ordinary sort.", "They've asked me to be Jarl while he's asleep. I've said that I'll think about it. Loudly."].pick_random())
+			await t.npc(["Somebody sneezed this morning. Nobody even looked round. It was wonderful.", "It snowed a bit. Only the ordinary sort.", "They've asked me to be Jarl while he's asleep. I've said I'll think about it. Loudly."].pick_random())
 			if await t.ask(["What do you sell?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("furs")
 	return true
 
@@ -159,12 +159,12 @@ static func _sable(t: Talk) -> bool:
 	await t.me("I've got somebody who needs to get to sleep.")
 	await t.npc("That's what they all say. Four hundred pages. There's a table for every width of twig.")
 	Game.give("knots_book")
-	await t.item("knots_book", "It is heavier than it looks. You read the first line, and wake up a moment later.")
+	await t.item("knots_book", "It's heavier than it looks. You read the first line, and wake up a moment later.")
 	return true
 
 # ---------------------------------------------------------------- smoking fish
 static func smoke(o: WorldObject) -> void:
-	if not Quest.done("jarl"): Game.say("The racks are frozen to the wall, and there is nobody here to light them."); return
+	if not Quest.done("jarl"): Game.say("The racks are frozen to the wall, and there's nobody here to light them."); return
 	var list: Array[Dictionary] = []
 	for r in DB.recipes_for_station("smokehouse"): if Actions.can_make(r): list.append(r)
 	if list.is_empty(): Game.say("Bring raw copperside, barrelfish, needlenose, sturgeon or grinner, and a pinch of salt for each."); return
@@ -187,12 +187,12 @@ static func push(n: int) -> void:
 		Game.say(["The short block tips over the edge and fits, exactly.", "The long block slides all the way, over the first gap, and fits the second as if it had been cut for it.", "The last block drops in. Three gaps, three blocks. You can walk across."][done], Color("#7f0000"))
 	else:
 		_sunk[n] = Game.ticks + 33
-		Game.say("It is too short. It sinks, slowly, with a sort of sigh. Something underneath will push it back up in a while." if n < GAPS[done] else "It is too long. It jams across the edge, cracks, and slides back out of sight. Give it a while.")
+		Game.say("It's too short. It sinks, slowly, with a sort of sigh. Something underneath will push it back up in a while." if n < GAPS[done] else "It's too long. It jams across the edge, cracks, and slides back out of sight. Give it a while.")
 	Game.world.refresh_conditions()
 
 static func into_tubes(o: WorldObject) -> void:
-	if not Quest.started("cole"): Game.say("Hot air comes out of it, and a tune. It is the same eleven notes, again and again. Old Cole would know about it."); return
-	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It is like climbing into a kettle.")
+	if not Quest.started("cole"): Game.say("Hot air comes out of it, and a tune. It's the same eleven notes, again and again. Old Cole would know about it."); return
+	Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It's like climbing into a kettle.")
 	if not mild() and not Bosses.cooled(): Game.say("The heat is hurting you. A cooling draught would help.")
 	if Quest.at("cole", 1): Quest.to("cole", 2)
 
@@ -205,7 +205,7 @@ static func heat_tick() -> void:
 			if Game.ticks >= int(_sunk[n]): _sunk.erase(n); Game.world.refresh_conditions()
 	if Game.ticks % 10 != 0 or mild() or Bosses.cooled() or not Bosses.inside("The Lava Tubes") or Game.player.dying or Game.hp <= 2: return
 	Game.player.hurt(2)
-	if Game.ticks % 60 == 0: Game.say("You are cooking, slowly. A cooling draught would help.")
+	if Game.ticks % 60 == 0: Game.say("You're cooking, slowly. A cooling draught would help.")
 
 static func paint() -> void:
 	for o in Game.world.objects: if o.id == "ember_nest": o.set_model("nest_egg" if flag("egg_home") == 1 else "nest")
@@ -213,15 +213,15 @@ static func paint() -> void:
 static func _matriarch(t: Talk) -> void:
 	match Quest.stage("cole"):
 		2:
-			await t.note("She is curled round an empty nest, as large as a barn, and she is humming. Eleven notes, and then again.")
+			await t.note("She's curled round an empty nest, as large as a barn, and she's humming. Eleven notes, and then again.")
 			await t.me("Um. Excuse me. It's about the tune.")
 			await t.npc("(She stops. She looks at the nest. She looks at you.)")
-			await t.note("It is a lullaby. She is singing to an egg, and the egg is not there.")
+			await t.note("It's a lullaby. She's singing to an egg, and the egg isn't there.")
 			await t.me("What did it look like?")
 			await t.note("She draws it in the ash with one claw. Round. Speckled. About as high as... a stool.")
 			Quest.to("cole", 3)
 			await t.me("...Oh, no.")
-		3: await t.npc("(She hums it again, more quietly. She has got the drawing the right way up for you.)")
+		3: await t.npc("(She hums it again, more quietly. She's got the drawing the right way up for you.)")
 		4:
 			if not Game.has("ember_egg"): await t.note("You should bring the egg. She can smell it on you."); return
 			if await t.ask(["Put the egg back in the nest.", "Hold on to it."]) != 0 or not Game.remove_item("ember_egg"): return
@@ -230,11 +230,11 @@ static func _matriarch(t: Talk) -> void:
 			Quest.to("cole", 5)
 			paint()
 			await t.note("You put it down in the ash. It rocks once. The whole mountain lets out a breath, and the air goes cool.")
-			await t.npc("(It is a different tune. It has a second part. It is much, much louder.)")
-		_: await t.npc("(She is singing to the egg. You are allowed to listen.)" if mild() else "(She looks at the empty nest, and then at your pockets.)")
+			await t.npc("(It's a different tune. It has a second part. It's much, much louder.)")
+		_: await t.npc("(She's singing to the egg. You're allowed to listen.)" if mild() else "(She looks at the empty nest, and then at your pockets.)")
 
 static func challenge() -> void:
-	if not Quest.done("cole"): Game.say("She is singing to something that is not there. This is not the moment."); return
+	if not Quest.done("cole"): Game.say("She's singing to something that isn't there. This isn't the moment."); return
 	if not Actions.need("slayer", 70, "challenge her"): return
 	DB.NPCS.matriarch["max"] = 18 if flag("egg_sold") == 1 else 16
 	Bosses.rise("matriarch", "The Lava Tubes", 9, 10, "(The humming stops.)")
@@ -263,10 +263,10 @@ static func _cole(t: Talk) -> bool:
 			Game.give("ember_egg")
 			Quest.to("cole", 4)
 			Game.world.refresh_conditions()
-			await t.item("ember_egg", "You have the ember egg. It is as warm as a loaf.")
+			await t.item("ember_egg", "You have the ember egg. It's as warm as a loaf.")
 			await _egg(t)
 		4:
-			if not Game.owns("ember_egg"): Game.give("ember_egg"); await t.npc("It rolled back here. I think that it likes me. Take it. Take it.")
+			if not Game.owns("ember_egg"): Game.give("ember_egg"); await t.npc("It rolled back here. I think it likes me. Take it. Take it.")
 			await _egg(t)
 		5:
 			if flag("egg_home") == 1:
@@ -283,7 +283,7 @@ static func _cole(t: Talk) -> bool:
 
 static func _egg(t: Talk) -> void:
 	await t.npc("There's a man at the museum in Tallowgate who'd pay 50,000 for that. He writes to me every month about rocks.")
-	if await t.ask(["I'm taking it back to her.", "Sell it to the museum. (50,000 coins, and she will never forgive you)"]) == 0: await t.npc("Right. Yes. Of course. ...Could you leave the cushion?"); return
+	if await t.ask(["I'm taking it back to her.", "Sell it to the museum. (50,000 coins, and she'll never forgive you)"]) == 0: await t.npc("Right. Yes. Of course. ...Could you leave the cushion?"); return
 	if await t.ask(["No. I'll take it home.", "Yes. Sell it."]) == 0 or not Game.remove_item("ember_egg"): return
 	Game.flags["egg_sold"] = 1
 	Game.flags["egg_home"] = 0
@@ -302,11 +302,11 @@ static func talk(t: Talk, who: String) -> bool:
 			await t.npc("Shh. I'm counting. One, two, three... there's always one behind you.")
 			match await t.ask(["What is that in the ice?", "What do I do with a hide?", "What do you sell?", "Goodbye."]):
 				0: await t.npc("That's the first one. My gran's gran named it. It's called Gerald. It isn't dead. It's just waiting for somebody to apologise.")
-				1: await t.npc("Three hides, a needle and a lot of thread make a cloak that you could sleep under in a gale. A tusk and an elder plank make a spear.")
+				1: await t.npc("Three hides, a needle and a lot of thread make a cloak you could sleep under in a gale. A tusk and an elder plank make a spear.")
 				2: t.leave(); Game.hud.open_shop("tove")
 		"asta":
 			await t.npc("Raw fish, a pinch of salt, and an hour. It'll last you till you eat it. Mine lasted 140 years. I had one this morning.")
 			if await t.ask(["What do you sell?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("asta")
-		"frost_folk": await t.npc(["What year is it? ...No, I don't think that I'll say how old I am.", "I'd left a pie out. It's still good. That's the frightening part.", "I was half way through a joke when it happened. Do you want the end?", "My neighbour owes me a goose. He says that it was too long ago."].pick_random())
+		"frost_folk": await t.npc(["What year is it? ...No, I don't think I'll say how old I am.", "I'd left a pie out. It's still good. That's the frightening part.", "I was half way through a joke when it happened. Do you want the end?", "My neighbour owes me a goose. He says it was too long ago."].pick_random())
 		_: return false
 	return true

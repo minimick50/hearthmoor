@@ -45,5 +45,5 @@ func _draw() -> void:
 	var at := a.lerp(b, float(r.i) / last)
 	Ui.spot(self, at, 9.0, Color("#1c1328")); Ui.spot(self, at, 7.0, Color("#3aa0a8")); Ui.spot(self, at + Vector2(0, -8), 2.5, Color("#c8443a"))
 	draw_circle(b, 4.0, Color("#ffe39a"))
-	var word: String = "Leaving for %s in %d" % [pack.R.WAYS[r.k].to, ceili(int(r.wait) * DB.TICK)] if int(r.wait) > 0 and r.over == "" else ("" if r.over != "" else ("She has gone cold! Stoke her, or push" if r.steam <= 0.0 else ""))
+	var word: String = "Leaving for %s in %d" % [pack.R.WAYS[r.k].to, ceili(int(r.wait) * DB.TICK)] if int(r.wait) > 0 and r.over == "" else ("" if r.over != "" else ("She's gone cold! Stoke her, or push" if r.steam <= 0.0 else ""))
 	if word != "": Overlay._mid(self, Vector2(W / 2.0, 78), word, Color("#ffe39a"), 17)

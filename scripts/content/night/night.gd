@@ -49,7 +49,7 @@ func _anybody() -> Mover: return party().pick_random()
 func ask() -> void:
 	if not _offered().is_empty(): _join(); return
 	Game.hud.pick("How much of the night?", R.TIERS.map(func(t: Array) -> String: return "%s (renown %d or so)" % t), func(i: int) -> void:
-		if Game.combat_level() < int(R.TIERS[i][1]) - 12: Game.hud.choose("That is for about level %d, and you are level %d. All the same?" % [R.TIERS[i][1], Game.combat_level()], ["Not yet.", "All the same."], func(k: int) -> void: if k == 1: enter(i))
+		if Game.combat_level() < int(R.TIERS[i][1]) - 12: Game.hud.choose("That's for about level %d, and you're level %d. All the same?" % [R.TIERS[i][1], Game.combat_level()], ["Not yet.", "All the same."], func(k: int) -> void: if k == 1: enter(i))
 		else: enter(i))
 
 func _offered() -> Dictionary: return offer if not offer.is_empty() and Company.friends().has(int(offer.who)) and Game.ticks - int(offer.when) < 60 else {}
@@ -65,7 +65,7 @@ static func _unpack(n: int) -> Array:
 ## In with a friend, who has already knocked.
 func _join() -> void:
 	var o := _offered()
-	if o.is_empty(): Game.say("The door is not there any more."); return
+	if o.is_empty(): Game.say("The door isn't there any more."); return
 	if Game.player.dying or Game.aboard or Game.player.under_attack_by != null or Spar.busy(): Game.say("Not in the middle of this."); return
 	enter(int(o.tier), _unpack(int(o.rooms)), int(o.who))
 
@@ -80,7 +80,7 @@ func enter(t: int, rooms: Array = [], host := 0) -> void:
 	r = {"host": host, "party": {}, "lifted": [], "tier": t, "rooms": rooms, "i": -1, "t": 0, "since": 0, "points": 0, "falls": 0, "team": [], "mobs": [], "things": [], "wait": 14, "solved": false, "own": 0, "work": 0.0, "quiet": 0, "dead": [0, 0], "wave": 0, "calls": 0, "won": false, "last": 0}
 	step = 0
 	Game.world.refresh_conditions()
-	Actions.travel_fade(org() + Vector2i(6, 8), "The door opens before you have finished knocking. It closes in much the same way.")
+	Actions.travel_fade(org() + Vector2i(6, 8), "The door opens before you've finished knocking. It closes in much the same way.")
 	if host > 0:
 		r.party[host] = true
 		r.wait = 0
@@ -104,7 +104,7 @@ func enter(t: int, rooms: Array = [], host := 0) -> void:
 		r.team.append({"n": n, "me": m, "far": not m.is_empty() and m.kind in ["archer", "mage"], "cd": 3 + i, "down": 0, "dressed": false, "path": [] as Array[Vector2i]})
 	Game.world._wake()
 	Game.say("With you: %s. The first door opens when everybody has stopped looking at the wallpaper." % ", ".join(r.team.map(func(h: Dictionary) -> String: return h.n.def.name)), Color("#2050a0"))
-	if Company.together(): Game.say("Your friends have been asked, and have half a minute to say yes. Try the door if you would rather not wait.", Color("#2050a0"))
+	if Company.together(): Game.say("Your friends have been asked, and have half a minute to say yes. Try the door if you'd rather not wait.", Color("#2050a0"))
 
 func _clear() -> void:
 	for n: Npc in Game.world.npcs.duplicate(): if n.id.begins_with("n13_") and n.id != "n13_pym": Game.world.remove_npc(n)
@@ -120,7 +120,7 @@ func _clear() -> void:
 ## Her things stay in her house.
 func _empty_pockets() -> void: for i: String in ["n13_tray", "n13_dish", "n13_dinner", "n13_lump"]: if Game.count(i) > 0: Game.remove_item(i, Game.count(i))
 
-func leave(msg := "It is much later than it was. The door is not there any more.") -> void:
+func leave(msg := "It's much later than it was. The door isn't there any more.") -> void:
 	if not r.is_empty() and not r.won and Company.together(): Company.tell("night", "left")
 	_clear()
 	Actions.travel_fade(home(), msg)
@@ -129,7 +129,7 @@ func started() -> void:
 	r = {}
 	step = 99
 	_empty_pockets()
-	if here(): Game.player.teleport(home()); Game.say("You wake up on the step of a house that is not there.")
+	if here(): Game.player.teleport(home()); Game.say("You wake up on the step of a house that isn't there.")
 
 ## Falling over costs points, and nothing else. After four times the others carry you out.
 func rescued() -> bool:
@@ -145,7 +145,7 @@ func rescued() -> bool:
 	for n: Npc in r.mobs: if is_instance_valid(n): n.target = null
 	if int(r.falls) >= 4 and r.party.is_empty(): leave("The others carry you out. \"We nearly had her,\" says somebody, kindly."); Game.stats_changed.emit(); return true
 	p.teleport(org() + Vector2i(15 + maxi(0, int(r.i)) * R.STEP, 8) + Vector2i(1, 0) if int(r.i) >= 0 else org() + Vector2i(6, 8))
-	Game.say("Somebody has propped you up by the door. That is %d%s." % [r.falls, " of 4" if r.party.is_empty() else ", and nobody is counting but you"], Color("#7f0000"))
+	Game.say("Somebody has propped you up by the door. That's %d%s." % [r.falls, " of 4" if r.party.is_empty() else ", and nobody is counting but you"], Color("#7f0000"))
 	Game.stats_changed.emit()
 	return true
 
@@ -272,7 +272,7 @@ func _fill() -> void:
 		"cellar": r.wave = 0
 		"pantry":
 			_thing("n13_larder", o + Vector2i(2, 1)); _thing("n13_stove", o + Vector2i(6, 0)); _thing("n13_stove", o + Vector2i(8, 0)); _thing("n13_table", o + Vector2i(6, 8))
-			Game.say("There is a table laid for eleven, and nothing on it. Take trays from the larder, cook them, and serve %d dishes." % _goal(6), Color("#2050a0"))
+			Game.say("There's a table laid for eleven, and nothing on it. Take trays from the larder, cook them, and serve %d dishes." % _goal(6), Color("#2050a0"))
 		"boiler":
 			_thing("n13_coal", o + Vector2i(1, 2)); _thing("n13_boiler", o + Vector2i(6, 5))
 			for k in 3: _thing("n13_pipe", o + [Vector2i(4, 0), Vector2i(9, 0), Vector2i(11, 9)][k], {"k": k})
@@ -459,7 +459,7 @@ func _invite(f: Friend) -> void:
 	var o := offer
 	var text := "%s is going into Number Thirteen (%s, renown %d or so)." % ([f.called] + [String(R.TIERS[o.tier][0]).to_lower(), R.TIERS[o.tier][1]])
 	if Game.player.dying or Game.aboard or Game.player.under_attack_by != null or Scene.playing or Spar.busy() or Game.hud.talk_state != "":
-		Game.say(text + " Knock at the door in Chandlers' Row if you would like to go as well.", Color("#2050a0"))
+		Game.say(text + " Knock at the door in Chandlers' Row if you'd like to go as well.", Color("#2050a0"))
 		return
 	Game.hud.choose(text + " Shall you go as well?", ["Wait for me!", "Not tonight."], func(i: int) -> void: if i == 0: _join())
 
@@ -467,7 +467,7 @@ func _invite(f: Friend) -> void:
 func _gone(n: int) -> void:
 	if not r.party.has(n): return
 	r.party.erase(n)
-	Game.say("%s is not in the house any more." % Company.called(n), Color("#2050a0"))
+	Game.say("%s isn't in the house any more." % Company.called(n), Color("#2050a0"))
 	if int(r.host) != n: return
 	# It was their house. The lowest number of those who are left has it now, and the room begins again.
 	r.host = 0
@@ -530,7 +530,7 @@ func _lady() -> void:
 	if n.target == null and not Game.player.dying: n.target = p
 	if n.hp * 3 < n.max_hp * (2 - int(r.calls)) and int(r.calls) < 2:
 		r.calls += 1
-		n.say("LODGERS! There is a PERSON in the HOUSE!", 4.0)
+		n.say("LODGERS! There's a PERSON in the HOUSE!", 4.0)
 		var l := floor_of(5)
 		for i in 2 + tier(): _mob("n13_sheet", l.pick_random(), 0.7)
 		return
@@ -546,7 +546,7 @@ func _lady() -> void:
 
 func _hush() -> void:
 	r.quiet = 9
-	Game.say("She is listening. Stop fighting until she has finished.", Color("#7f0000"))
+	Game.say("She's listening. Stop fighting until she's finished.", Color("#7f0000"))
 	Sfx.play("bell", 0.3)
 ## Nobody makes a noise while she is listening. Each of you answers for your own.
 func _hushed(n: Npc) -> bool:
@@ -572,7 +572,7 @@ func _win() -> void:
 	Game.say("\"Well,\" says the Landlady, from the floor. \"You had better take your things.\" %s, %d points." % [clock(secs), r.points], Color("#7f0000"))
 	var best: Dictionary = Game.flags.get("n13_best", {})
 	var k := str(tier())
-	if not best.has(k) or secs < int(best[k]): best[k] = secs; Game.say("That is your best time.", Color("#000080"))
+	if not best.has(k) or secs < int(best[k]): best[k] = secs; Game.say("That's your best time.", Color("#000080"))
 	Game.flags["n13_best"] = best
 	Game.flags["n13_wins"] = flag("n13_wins") + 1
 	Game.note("n13", k)
@@ -587,7 +587,7 @@ static func clock(s: int) -> String: return "%d:%02d" % [s / 60, s % 60]
 # ---------------------------------------------------------------- the rooms that want work
 func _supper() -> void:
 	for i in 3: Game.give("n13_dinner")
-	Game.say("There are three left over. They are still hot.", Color("#005f00"))
+	Game.say("There are three left over. They're still hot.", Color("#005f00"))
 
 func _boiler() -> void:
 	var burst := 0
@@ -639,7 +639,7 @@ func _gallery() -> void:
 	if int(r.t) % 18 == 0: for z in R.ROOM.y: beam.append(Vector2i(p.x, o.y + z))
 	else: for x in R.ROOM.x: beam.append(Vector2i(o.x + x, p.y))
 	Hazard.strike(beam.filter(func(q: Vector2i) -> bool: return not Game.world.is_blocked(q)), 4, 2 + tier() * 3, 6 + tier() * 5, "#ffe070", func(hit: bool) -> void:
-		if hit: Game.say("The light finds you. So does the thing that is holding it.")
+		if hit: Game.say("The light finds you. So does the thing that's holding it.")
 		elif not r.is_empty(): Game.add_xp("agility", 6.0 + _lv("agility") * 2.2))
 ## The others have taken one down.
 func _hang() -> void:
@@ -672,8 +672,8 @@ func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
 		"n13_door":
 			if opt == "Knock": ask()
-			else: Game.say("%s You have been all the way through %d times." % [o.def.examine, flag("n13_wins")])
-		"n13_out": Game.hud.choose("Leave now? The others will understand. They will talk about it, but they will understand.", ["Stay.", "Leave."], func(i: int) -> void: if i == 1: leave())
+			else: Game.say("%s You've been all the way through %d times." % [o.def.examine, flag("n13_wins")])
+		"n13_out": Game.hud.choose("Leave now? The others will understand. They'll talk about it, but they'll understand.", ["Stay.", "Leave."], func(i: int) -> void: if i == 1: leave())
 		"n13_chest": _open_chest()
 		"n13_larder":
 			if r.solved: Game.say("That was the last of it."); return true
@@ -682,7 +682,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"n13_stove": _cook()
 		"n13_table":
 			var n := Game.count("n13_dish")
-			if n == 0: Game.say("There is nothing to serve yet."); return true
+			if n == 0: Game.say("There's nothing to serve yet."); return true
 			Game.remove_item("n13_dish", n)
 			Game.add_xp("cooking", n * (10.0 + _lv("cooking") * 4.0))
 			r.points += n * 4
@@ -698,7 +698,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			Sfx.play("fire")
 			_work(n * (7.0 - tier()))
 		"n13_pipe":
-			if not o.data.get("burst", false): Game.say("It is holding."); return true
+			if not o.data.get("burst", false): Game.say("It's holding."); return true
 			p.start("smith", 3, func() -> bool:
 				if is_instance_valid(o) and o.data.get("burst", false): _burst(o, false); Game.add_xp("construction", 30.0 + _lv("construction") * 8.0); Sfx.play("smith"); r.points += 10
 				return false)
@@ -710,7 +710,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"n13_gate_0" when int(r.get("i", 0)) < 0:
 			if ours(): r.wait = 1
 			else: Company.tell("night", "now")
-		_: if o.id.begins_with("n13_gate_"): Game.say("It is shut. It opens when this room is finished with you.")
+		_: if o.id.begins_with("n13_gate_"): Game.say("It's shut. It opens when this room is finished with you.")
 	return true
 
 func use_on(e: Entity, item: String, _slot: int) -> bool:
@@ -735,11 +735,11 @@ func _mine(_o: WorldObject) -> void:
 		return true)
 
 func _tend(o: WorldObject, opt: String) -> void:
-	if int(o.data.need) < 0: Game.say("It is feeling much better, thank you."); return
+	if int(o.data.need) < 0: Game.say("It's feeling much better, thank you."); return
 	Game.player.start("bend", 2, func() -> bool:
 		if not is_instance_valid(o) or r.is_empty() or int(o.data.need) < 0: return false
 		if opt != ["Water", "Feed", "Prune"][int(o.data.need)]:
-			Game.say("It did not want that. It says so, with a leaf.")
+			Game.say("It didn't want that. It says so, with a leaf.")
 			Game.player.hurt(randi_range(1, 4 + tier() * 4))
 			return false
 		_well(o)
@@ -782,7 +782,7 @@ func _spoken(k: int, who: int) -> void:
 	var n: int = r.said.size()
 	if int(r.order[n - 1]) != k:
 		r.said = []
-		Game.say("The books slam. %s was not it." % ("That" if you else "What %s said" % Company.called(who)))
+		Game.say("The books slam. %s wasn't it." % ("That" if you else "What %s said" % Company.called(who)))
 		if you: Game.player.hurt(randi_range(2, 5 + tier() * 5))
 		_recite()
 		return
@@ -821,7 +821,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 func _open_chest() -> void:
 	if not r.get("won", false): return
 	loot(tier(), int(r.points))
-	leave("You take your things, and one or two that might have been. The door is not there any more.")
+	leave("You take your things, and one or two that might have been. The door isn't there any more.")
 
 func loot(t: int, points: int) -> void:
 	var pool: Array = [["coins", [1500, 6000, 15000][t], [4000, 15000, 40000][t]], ["coins", [1500, 6000, 15000][t], [4000, 15000, 40000][t]], [["lobster", "shark", "shark"][t], 5, 12], [["grimy_emberroot", "grimy_dreamcap", "grimy_frostbloom"][t], 4, 10], [["steel_bar", "cobalt_bar", "verdite_bar"][t], 6, 14],

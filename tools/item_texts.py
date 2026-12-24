@@ -16,7 +16,7 @@ BY_ID = {
  "raw_swordfish": "It has sewn itself to the net.", "swordfish": "It comes with its own toothpick.", "raw_shark": "It's been smiling since you caught it. That's the worrying part.", "shark": "It's still smiling. So are you.",
  "raw_beef": "It wants a fire, and you want it to have one.", "beef": "Brown on the outside, and a bit surprised in the middle.", "raw_bird": "There isn't much of it, and it knows.", "bird": "Worth all the little bones.",
  "bread_dough": "It wants an oven, and ten minutes without being poked.", "cake": "Somebody's gone to some trouble over this.", "cake_mix": "You could just eat it like this. You shouldn't.", "wheat": "Bread, eventually. It needs grinding first.",
- "flour": "Most of it's down your front.", "pot": "There's room in it for flour, or for honey.", "egg": "It's still warm, and somebody's going to miss it.", "bucket": "It holds exactly one bucketful.", "bucket_water": "It's heavier on the way back.",
+ "flour": "Most of it is down your front.", "pot": "There's room in it for flour, or for honey.", "egg": "It's still warm, and somebody's going to miss it.", "bucket": "It holds exactly one bucketful.", "bucket_water": "It's heavier on the way back.",
  "bucket_milk": "Still warm from the cow.", "potato": "You could eat it raw. People have. They don't talk about it.", "baked_potato": "Hot, fluffy and wearing its own coat.", "onion": "It hasn't done anything yet, and your eyes are already watering.",
  "strawberry": "It's never going to make it home.",
  "leather": "Soft enough to sew. You'll want a needle and thread.", "wolfhide": "It still knows where the moon is. You'll want a needle and thread.", "drakehide": "Fire runs straight off it. You'll want a needle and thread.",

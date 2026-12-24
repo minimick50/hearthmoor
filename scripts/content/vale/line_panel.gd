@@ -39,7 +39,7 @@ func step(d: float) -> void:
 	tight = clampf(tight + ((0.16 if pulling else -0.16) + (-0.11 if towards else 0.11)) * d, 0.0, 1.0)
 	if tight >= LOW and tight <= HIGH: held += d; slack = maxf(0.0, slack - d * 0.5)
 	else: slack += d
-	_head.text = "He is swimming at you!" if towards else "He has turned!"
+	_head.text = "He's swimming at you!" if towards else "He's turned!"
 	_btn.text = "Pulling (click to let go)" if pulling else "Letting go (click to pull)"
 	queue_redraw()
 	if held >= NEED: _end(true)

@@ -8,8 +8,8 @@ const CAVE := "The Trophy Room"
 const PARLOUR := "Grizelda's Parlour"
 const GREEN := [T.GRASS, T.DARKGRASS, T.DIRT]
 ## The Constitutional: [where the thing is, where you come down, how, what it is]
-const COURSE := [[20, 37, 20, 34, "jump", "Privet hedge", "hedge", "It has been clipped into the shape of a slightly larger hedge."], [23, 21, 23, 18, "climb", "Trellis", "la_trellis", "Roses, thorns and a surprising amount of rust."], [30, 15, 34, 15, "balance", "Washing line", "washing_line", "Somebody's good tights are on it."],
-	[45, 19, 48, 19, "jump", "Low wall", "stonewall", "It was built to keep rabbits out. The rabbits have opinions about that."], [52, 27, 52, 30, "jump", "Lily pads", "stepping_stone", "They hold, if you do not stop to think."], [66, 36, 66, 39, "climb", "Potting shed", "la_shed", "Up one side, and down the other, and not through the glass."], [43, 53, 40, 53, "jump", "Occupied bench", "bench", "He is asleep. Over you go."]]
+const COURSE := [[20, 37, 20, 34, "jump", "Privet hedge", "hedge", "It's been clipped into the shape of a slightly larger hedge."], [23, 21, 23, 18, "climb", "Trellis", "la_trellis", "Roses, thorns and a surprising amount of rust."], [30, 15, 34, 15, "balance", "Washing line", "washing_line", "Somebody's good tights are on it."],
+	[45, 19, 48, 19, "jump", "Low wall", "stonewall", "It was built to keep rabbits out. The rabbits have opinions about that."], [52, 27, 52, 30, "jump", "Lily pads", "stepping_stone", "They hold, if you don't stop to think."], [66, 36, 66, 39, "climb", "Potting shed", "la_shed", "Up one side, and down the other, and not through the glass."], [43, 53, 40, 53, "jump", "Occupied bench", "bench", "He's asleep. Over you go."]]
 const PLINTHS := [[33, 47], [39, 47], [33, 50], [39, 50], [33, 53], [39, 53]]
 
 static func at(x: int, z: int) -> Vector2i: return AT + Vector2i(x, z)

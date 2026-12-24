@@ -56,7 +56,7 @@ static func _water(k: Pack, t: Node) -> void:
 	t.fresh(90)
 	w.refresh_conditions()
 	t.check(not _leads(fen, k.at(37, 45)), "nobody crosses the causeway before the quest")
-	for a: Vector2i in [Vector2i(92, 240), Vector2i(120, 248), Vector2i(140, 248)]: t.check(w.is_blocked(a) or not _leads(a, k.at(37, 45)), "and there is no way round from %s" % a)
+	for a: Vector2i in [Vector2i(92, 240), Vector2i(120, 248), Vector2i(140, 248)]: t.check(w.is_blocked(a) or not _leads(a, k.at(37, 45)), "and there's no way round from %s" % a)
 	await t.talk("glass_eamon_gate", {"go across": 1, "look into it": 1})
 	t.check(not Quest.started("water"), "Mind the Gap comes first")
 	_others(); Game.quests["gap"] = 100
@@ -98,7 +98,7 @@ static func _water(k: Pack, t: Node) -> void:
 	p.teleport(k.at(37, 45))
 	Game.flags["glass_sip"] = 0
 	t.ticks(40)
-	t.check(Game.hp >= 50 and k.Water.sips() == 1, "there is no glare in the camp")
+	t.check(Game.hp >= 50 and k.Water.sips() == 1, "there's no glare in the camp")
 	Game.give("coins", 40)
 	var purse := Game.count("coins")
 	_use(t, _obj("glass_well"), "Draw-water")
@@ -151,7 +151,7 @@ static func _gathering(k: Pack, t: Node) -> void:
 		for i: String in ["sunsteel_axe", "sunsteel_pickaxe", "fly_rod"]: Game.give(i)
 		Game.give("feather", 100)
 		t.gather(_obj(q[0]), q[1], q[2], q[3])
-		if q[0] == "petrified_tree": t.check(Game.xp.mining > DB.xp_for(92) + 50.0, "a pickaxe helps with a tree that is a rock")
+		if q[0] == "petrified_tree": t.check(Game.xp.mining > DB.xp_for(92) + 50.0, "a pickaxe helps with a tree that's a rock")
 	for r: Dictionary in DB.recipes:
 		if not r.out in ["star_orb", "glasswing_body", "glasswing_coif", "glasswing_chaps", "glasswing_vambraces", "starstone", "starstone_amulet", "shard_arrowtips", "glass_hammer", "shard_arrow", "mirror_carp", "glare_drops", "greater_ranging_potion_3", "greater_magic_potion_3", "lens", "glass_orb"]: continue
 		t.fresh(99)
@@ -239,7 +239,7 @@ static func _tower(k: Pack, t: Node) -> void:
 		match n:
 			1:
 				for i: int in [2, 1, 0]: Tower._pull(i)
-				t.check(not Tower.solved(1), "the notice is not read forwards")
+				t.check(not Tower.solved(1), "the notice isn't read forwards")
 				for i: int in Tower.ORDER: Tower._pull(i)
 			2, 5, 8:
 				var marks: int = "".join(k.Panels.BOARDS[n].rows).count("m")
@@ -296,9 +296,9 @@ static func _tower(k: Pack, t: Node) -> void:
 	Tower.act(_obj("glass_novel"), "Read"); Tower.act(_obj("glass_musicbox"), "Wind-up")
 	t.check(k.flag("glass_clues") == 3, "two clues")
 	await t.talk("glass_oriel", {"The sea": 1})
-	t.check(Quest.at("oriel", 2), "she has seen the sea")
+	t.check(Quest.at("oriel", 2), "she's seen the sea")
 	await t.talk("glass_oriel", {"An ending": 1})
-	t.check(Quest.at("oriel", 3), "she has never seen an ending")
+	t.check(Quest.at("oriel", 3), "she's never seen an ending")
 	Tower.act(_obj("glass_novel"), "Read")
 	t.check(Quest.at("oriel", 4) and Game.has("glass_last_page"), "the last page")
 	Game.inv.fill(null)
@@ -353,7 +353,7 @@ static func _fight(k: Pack, t: Node, dodge: bool) -> void:
 		return false, 2400)
 	print("    Oriel Vane, level 88, %s the marks: %d damage in %d seconds, looked at: %s" % ["stepping off" if dodge else "standing in", lost[0], int(clock[0] * 0.6), k.Boss.looked])
 	if dodge: t.check(not k.Boss.looked and Goals.is_done("glass_x2"), "she never catches somebody who moves")
-	else: t.check(k.Boss.looked, "and always catches somebody who does not")
+	else: t.check(k.Boss.looked, "and always catches somebody who doesn't")
 	t.ticks(14)
 
 # ---------------------------------------------------------------- what the quests open
@@ -411,15 +411,15 @@ static func _other(k: Pack, t: Node) -> void:
 		for q: Array in k.Other.questions(): right["%s." % q[1][0]] = 1
 		right[["One a day", "somebody else"][pick]] = 1
 		await t.talk("glass_double", right)
-		t.check(Quest.done("other") and k.flag("glass_double") == pick + 1, "you are you")
+		t.check(Quest.done("other") and k.flag("glass_double") == pick + 1, "you're you")
 		if pick == 1:
 			t.check(Game.count("mirror_shard") == 3 and not t.npc("glass_double").present(), "it goes off to be somebody else")
 			k.Other.wave()
-		t.check(t.npc("glass_double").present(), "it is by the fountain")
+		t.check(t.npc("glass_double").present(), "it's by the fountain")
 		Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock, "dies_at": 1}
 		await t.talk("glass_double", {"farming patches": 1} if pick == 0 else {"some ore": 1})
-		if pick == 0: t.check(Farming.state(Game.patches["herb_1"]) == "ready" and Farming.state(Game.patches.get("herb_2", {})) == "empty", "it has been round the patches")
-		else: t.check(Game.bank_index("verdite_ore") >= 0, "it has been down a mine")
+		if pick == 0: t.check(Farming.state(Game.patches["herb_1"]) == "ready" and Farming.state(Game.patches.get("herb_2", {})) == "empty", "it's been round the patches")
+		else: t.check(Game.bank_index("verdite_ore") >= 0, "it's been down a mine")
 		Game.bank.clear()
 		await t.talk("glass_double", {"some logs": 1})
 		t.check(Game.bank.is_empty(), "once a day")

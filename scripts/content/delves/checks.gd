@@ -20,12 +20,12 @@ static func run(t: Node, pack: Pack) -> void:
 		t.check(way.dist(p.tile) <= 1, "%s: the way in can be reached" % d.name)
 		pack.enter(lv)
 		t.check(R.which(p.tile) == lv and not w.is_blocked(p.tile), "%s: you can go in" % d.name)
-		t.check(reaches(p.tile, R.at(lv, 1, 5)), "%s: there is a way to the puzzle" % d.name)
+		t.check(reaches(p.tile, R.at(lv, 1, 5)), "%s: there's a way to the puzzle" % d.name)
 		if lv != 100: t.check(w.is_blocked(R.gate(lv)) and not reaches(p.tile, R.middle(lv) + Vector2i(0, 3)), "%s: the door is shut" % d.name)
 		var most := 0
 		solve(t, lv)
 		t.check(Tricks.done() and not w.is_blocked(R.gate(lv)), "%s: the puzzle opens the door" % d.name)
-		t.check(reaches(R.at(lv, 10, 5), R.middle(lv) + Vector2i(0, 3)), "%s: there is a way to the boss" % d.name)
+		t.check(reaches(R.at(lv, 10, 5), R.middle(lv) + Vector2i(0, 3)), "%s: there's a way to the boss" % d.name)
 		# Several fights, to see that it can be done at this level, and that it is not a stroll.
 		var won := 0
 		var food := 0
@@ -120,7 +120,7 @@ static func solve(t: Node, lv: int) -> void:
 					b += mv[1]
 		"dance":
 			step(t, R.at(lv, 4, 9))
-			t.check(not Tricks.done(), "guessing does not get you across")
+			t.check(not Tricks.done(), "guessing doesn't get you across")
 			full.call()
 			var way: Array = s.way
 			step(t, R.at(lv, 2, way[0].y))
@@ -196,7 +196,7 @@ static func _glacier(t: Node, lv: int) -> void:
 			var n := Tricks.slid(q, d, shut)
 			if not from.has(n): from[n] = [q, d]; edge.append(n)
 			if n.x > 8 and end == null: end = n
-	t.check(end != null, "there is a way over the ice")
+	t.check(end != null, "there's a way over the ice")
 	if end == null: return
 	var moves: Array = []
 	while from[end] != null: moves.push_front(from[end]); end = from[end][0]

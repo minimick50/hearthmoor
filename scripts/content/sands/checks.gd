@@ -62,7 +62,7 @@ static func _supper(k: Pack, t: Node, w: World, p: Player) -> void:
 	t.check(Quest.at("supper", 2), "no fish, no supper")
 	Game.give("trout")
 	k._lay([1, 0, 2, 3, 4])
-	t.check(Quest.at("supper", 2) and Game.has("trout"), "a badly laid table is not his table")
+	t.check(Quest.at("supper", 2) and Game.has("trout"), "a badly laid table isn't his table")
 	# The three notes allow exactly one way to lay it: spoon 0, napkin 1, plate 2, knife 3, cup 4.
 	var ways := 0
 	for n in 3125:
@@ -85,7 +85,7 @@ static func _supper(k: Pack, t: Node, w: World, p: Player) -> void:
 	await t.talk("dosh", {})
 	t.check(Quest.done("supper") and Game.has("tagine_pot"), "Supper for Nobody is finished")
 	w.refresh_conditions()
-	t.check(_obj("kitchen_chest").visible, "there is a shelf in the pantry")
+	t.check(_obj("kitchen_chest").visible, "there's a shelf in the pantry")
 
 static func _camel(k: Pack, t: Node, w: World, p: Player) -> void:
 	await t.talk("regent", {"take it to her": 1})
@@ -125,7 +125,7 @@ static func _camel(k: Pack, t: Node, w: World, p: Player) -> void:
 	t.check(k._ambush.size() == 3 and Quest.at("camel", 3), "raiders wait at the far side")
 	p.teleport(k.at(66, 62))
 	t.ticks(2)
-	t.check(k._ambush.is_empty(), "they do not follow you home")
+	t.check(k._ambush.is_empty(), "they don't follow you home")
 	p.teleport(k.at(k.Map.CAIRNS[4][0], k.Map.CAIRNS[4][1] + 1))
 	Game.hud.auto_choose = k.READING[4][1]
 	k._cairn(_obj("dune_cairn", 4))
@@ -166,7 +166,7 @@ static func _sunset(k: Pack, t: Node, w: World, p: Player) -> void:
 	t.check(Quest.at("sunset", 4) and not Game.has("silver_bar"), "the mirrors are bright again")
 	k._tomb("Enter")
 	t.check(p.tile.y < MapData.SURFACE_H, "the door opens in the morning")
-	t.check(not k.Light.lit(), "the light does not reach it at first")
+	t.check(not k.Light.lit(), "the light doesn't reach it at first")
 	var good: Array = []
 	for bits in 64:
 		Game.flags["sands_mirrors"] = bits
@@ -178,7 +178,7 @@ static func _sunset(k: Pack, t: Node, w: World, p: Player) -> void:
 		if ((51 ^ int(good[0])) & (1 << i)) == 0: continue
 		k._mirror(_obj("sun_mirror", i))
 		turns += 1
-	t.check(Quest.at("sunset", 5), "after %d turns it is morning" % turns)
+	t.check(Quest.at("sunset", 5), "after %d turns it's morning" % turns)
 	await t.talk("sprake", {})
 	t.check(Quest.done("sunset"), "Not After Sunset is finished")
 	p.teleport(k.at(174, 45))
@@ -187,7 +187,7 @@ static func _sunset(k: Pack, t: Node, w: World, p: Player) -> void:
 	Actions.perform(_obj("tomb_steps"), "Climb-up")
 	t.check(p.tile.y < MapData.SURFACE_H and not w.is_blocked(p.tile), "the steps lead back up")
 	k._slot("Go-through")
-	t.check(w.map.zone_at(p.tile).get("name", "") == "The Waiting City", "there is a short cut from the palace")
+	t.check(w.map.zone_at(p.tile).get("name", "") == "The Waiting City", "there's a short cut from the palace")
 
 static func _latecomer(k: Pack, t: Node, w: World, p: Player) -> void:
 	var inside: Vector2i = k.Temper.hall().position + Vector2i(11, 11)
@@ -204,11 +204,11 @@ static func _latecomer(k: Pack, t: Node, w: World, p: Player) -> void:
 	t.check(k.flag("sands_stamps") == 0, "every desk wants another desk")
 	k.act(_obj("queue_rules"), "Read")
 	await t.talk("clerk_names", {"Rule three": 1})
-	t.check(k.flag("sands_stamps") == 0, "the queue does not start at a wall")
+	t.check(k.flag("sands_stamps") == 0, "the queue doesn't start at a wall")
 	await t.talk("clerk_hours", {"Rule three": 1})
 	await t.talk("clerk_names", {})
 	await t.talk("clerk_reasons", {"urgent": 1})
-	t.check(k.flag("sands_stamps") == 3, "a mood is not a reason")
+	t.check(k.flag("sands_stamps") == 3, "a mood isn't a reason")
 	await t.talk("clerk_reasons", {"morning": 1})
 	t.check(Quest.at("latecomer", 2) and Game.has("stamped_ticket"), "three stamps")
 	way = w.find_path(hall, inside)
@@ -267,7 +267,7 @@ static func _latecomer(k: Pack, t: Node, w: World, p: Player) -> void:
 	await t.talk("old_king", {})
 	await _flush(t, 160)
 	t.check(Quest.done("latecomer") and not Scene.playing, "the King comes home")
-	t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "king_ghost" and n.present() and not n.temp), "he is at his supper")
+	t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "king_ghost" and n.present() and not n.temp), "he's at his supper")
 	await t.talk("king_ghost", {})
 	Game.hud.close_windows()
 	p.teleport(inside)
@@ -353,7 +353,7 @@ static func _races(k: Pack, t: Node, _w: World, p: Player) -> void:
 	# Whoever only shouts at her comes last.
 	k.Race.begin(0)
 	while k.Race.racing(): k.Race.now.urge = true; t.ticks(1)
-	t.check(int(Game.record.race.get("camel_win", 0)) == wins[0] + wins[1] + wins[2], "shouting at a camel does not win races")
+	t.check(int(Game.record.race.get("camel_win", 0)) == wins[0] + wins[1] + wins[2], "shouting at a camel doesn't win races")
 	k.Race.begin(0)
 	t.ticks(12)
 	Game.give("camel_treat")
@@ -395,6 +395,6 @@ static func _perks(k: Pack, t: Node) -> void:
 	t.check(Travel.go("ship", "saltwhistle") and Travel.go("ship", "tamarisk"), "after the easy tasks the ship costs nothing")
 	for tier: String in ["easy", "medium", "hard"]: Game.goals.erase("claim_sands_" + tier)
 	k._fares()
-	t.check(not Travel.go("ship", "saltwhistle"), "and before them it does not")
+	t.check(not Travel.go("ship", "saltwhistle"), "and before them it doesn't")
 	# No line is too long to read, and everybody who should talk does.
 	for id: String in ["bassa", "zaffer", "fig", "oum", "hamm", "dray", "tibb", "wadi", "harbourmaster", "noon", "brine", "halfpenny", "gate_guard", "digger", "sands_folk", "sands_merchant", "sands_noble", "umber", "regret"]: await t.talk(id, {})

@@ -18,12 +18,12 @@ static func reset() -> void:
 static func act(o: Entity, opt: String) -> bool:
 	match o.id:
 		"elder_hollow":
-			if opt == "Look-up": Game.say("The crown broke off long ago. There is a boot in one of the branches. There is no way to know whose."); return true
+			if opt == "Look-up": Game.say("The crown broke off long ago. There's a boot in one of the branches. There's no way to know whose."); return true
 			if not Quest.started("spiders"): Game.say("A stair goes down between the roots. The dark at the bottom of it moves. Old Wendel, over there, is shaking his head."); return true
-			if not North.lit(): Game.say("It is as dark as the inside of a boot. You want a lantern. Nettie's marsh light would do, or the one they sell at the pithead."); return true
+			if not North.lit(): Game.say("It's as dark as the inside of a boot. You want a lantern. Nettie's marsh light would do, or the one they sell at the pithead."); return true
 			return false
 		"web_wall_1", "web_wall_2", "web_wall_3":
-			if opt == "Look-at": Game.say("It is thicker than your arm in places. A lit candle would do it. You need a tinderbox, too."); return true
+			if opt == "Look-at": Game.say("It's thicker than your arm in places. A lit candle would do it. You need a tinderbox, too."); return true
 			_burn(o as WorldObject)
 		"bundle": _cut(o as WorldObject)
 		"web_strand":
@@ -34,7 +34,7 @@ static func act(o: Entity, opt: String) -> bool:
 
 # ---------------------------------------------------------------- walls of web, and what hangs behind them
 static func _burn(o: WorldObject) -> void:
-	if not Game.has("candle"): Game.say("You need a candle. Pull it with your hands and you would be here for a very long time."); return
+	if not Game.has("candle"): Game.say("You need a candle. Pull it with your hands and you'd be here for a very long time."); return
 	if not Game.has("tinderbox"): Game.say("You need a tinderbox to light the candle."); return
 	var n := int(o.id.right(1)) - 1
 	Game.flags["webs"] = flag("webs") | (1 << n)
@@ -58,14 +58,14 @@ static func _cut(o: WorldObject) -> void:
 			5:
 				Game.give("pims_boot")
 				Quest.to("spiders", 3)
-				Game.say("There is nobody in this one. There is a boot. It is a left boot, and somebody has polished it this week.", Color("#7f0000"))
-			_: _wake_husk(o); Game.say("The bundle opens its eyes. It is not Pim, and it is cross about it.")
+				Game.say("There's nobody in this one. There's a boot. It's a left boot, and somebody has polished it this week.", Color("#7f0000"))
+			_: _wake_husk(o); Game.say("The bundle opens its eyes. It isn't Pim, and it's cross about it.")
 		return
 	var r := randf()
 	if r < 0.30: _wake_husk(o); Game.say("Somebody was asleep in there.")
 	elif r < 0.75: var n := randi_range(1, 2); Game.give("spidersilk", n); Game.say("Empty. You wind up %s of good silk." % ("one length" if n == 1 else "two lengths"))
 	elif r < 0.97: Game.give("coins", randi_range(40, 260)); Game.say("No one you know. They had some coins, and no more use for them.")
-	else: Game.give("scrap_medium" if randf() < 0.3 else "scrap_easy"); Game.say("There is a scrap of paper pinned to the inside.")
+	else: Game.give("scrap_medium" if randf() < 0.3 else "scrap_easy"); Game.say("There's a scrap of paper pinned to the inside.")
 
 static func _wake_husk(o: WorldObject) -> void:
 	var n := Game.world._add_npc("husk_out", o.tile + Vector2i(0, 1), 5)
@@ -118,14 +118,14 @@ static func _on_web() -> void:
 		show_way()
 	if lair_box().has_point(p.tile) and Quest.at("spiders", 3):
 		Quest.to("spiders", 4)
-		Game.say("You are across. Nothing woke up. Above you, something the size of a hay cart breathes in, and out.")
+		Game.say("You're across. Nothing woke up. Above you, something the size of a hay cart breathes in, and out.")
 	if not b.has_point(p.tile) or Quest.stage("spiders") > 3: return
 	var row := b.end.y - 1 - p.tile.y
 	if way()[row] == p.tile.x - b.position.x: return
 	p.teleport(Vector2i(b.position.x + 2, b.end.y + 1))
 	p.hurt(mini(2, Game.hp - 1))
 	Sfx.play("trap")
-	Game.say("The strand twangs. Every other strand in the room answers it. You are flung back, and small feet come running.")
+	Game.say("The strand twangs. Every other strand in the room answers it. You're flung back, and small feet come running.")
 	for i in 2:
 		var n := Game.world._add_npc("brood_young", p.tile + Vector2i(i * 2 - 1, 1), 5)
 		n.temp = true
@@ -143,8 +143,8 @@ static var _up_since := 0
 
 static func _shake() -> void:
 	if is_instance_valid(_mother) and not _mother.dead: Game.say("You have her attention."); return
-	if Quest.stage("spiders") == 5 or Quest.stage("spiders") == 6: Game.say("It is quiet. Somebody is humming in the room behind."); return
-	if Quest.stage("spiders") < 4: Game.say("Best not. You have not even crossed her web properly."); return
+	if Quest.stage("spiders") == 5 or Quest.stage("spiders") == 6: Game.say("It's quiet. Somebody is humming in the room behind."); return
+	if Quest.stage("spiders") < 4: Game.say("Best not. You haven't even crossed her web properly."); return
 	_mother = Game.world._add_npc("broodmother", lair_box().position + Vector2i(9, 7), 5)
 	_mother.temp = true
 	_touched = false
@@ -162,7 +162,7 @@ static func brain(n: Npc) -> bool:
 		_touched = true
 		Game.player.stop()
 		Game.player.stunned = 3
-		Game.say("The thread wraps round your legs. You are stuck.")
+		Game.say("The thread wraps round your legs. You're stuck.")
 	if n.hp < n.max_hp * (2 - _climbs) / 3.0 and _climbs < 2:
 		_climbs += 1
 		_up = true
@@ -205,7 +205,7 @@ static func tick() -> void:
 		_mother.scripted = false
 		_mother.target = Game.player
 		_mother.attack_cd = 3
-		Game.say("She drops back down. She has counted them.")
+		Game.say("She drops back down. She's counted them.")
 
 static func _dismiss() -> void:
 	Hazard.clear()
@@ -243,8 +243,8 @@ static func _wendel(t: Talk) -> void:
 		2: await t.npc("Wrapped up, are they? He never liked a tight collar. Cut them down gently.")
 		3:
 			await t.me("I found a boot.")
-			await t.npc("Left foot. That's Pim's. He always polished the left one. He said that people come at you from the left.")
-		4, 5: await t.npc("There was a noise, just now. The oaks all pretended that it wasn't them.")
+			await t.npc("Left foot. That's Pim's. He always polished the left one. He said people come at you from the left.")
+		4, 5: await t.npc("There was a noise, just now. The oaks all pretended it wasn't them.")
 		6:
 			if flag("pim_home") == 1:
 				await t.npc("You're late.")
@@ -260,7 +260,7 @@ static func _wendel(t: Talk) -> void:
 			Quest.finish("spiders")
 			Game.world.refresh_conditions()
 			await t.npc("I'm obliged to you. Go up and down as you like. The tree won't stop you. I've had a word with it.")
-		_: await t.npc(["Forty years, and he still won't admit that he forgot the firewood.", "That birch is copying me.", "I told the oak about Pim. It said nothing. It's jealous."].pick_random())
+		_: await t.npc(["Forty years, and he still won't admit he forgot the firewood.", "That birch is copying me.", "I told the oak about Pim. It said nothing. It's jealous."].pick_random())
 
 static func _pim(t: Talk) -> void:
 	if Quest.stage("spiders") < 5: await t.npc("Shh. She's asleep. Come back when she's... when it's quieter."); return
@@ -281,7 +281,7 @@ static func _pim(t: Talk) -> void:
 		await t.npc("I'll bring my wool. It isn't wool. You go and tell him. I need a minute to think of what to say.")
 	else:
 		await t.npc("Pay? For this? I've got eleven rooms of it. I've got a door made of it.")
-		await t.npc("I'll put a table out at the bottom of the stairs. Tell Wendel that I'm not lost. I'm in trade.")
+		await t.npc("I'll put a table out at the bottom of the stairs. Tell Wendel I'm not lost. I'm in trade.")
 
 static func _shop(t: Talk, who: String) -> void:
 	await t.npc((["It did stop raining, then. I'd got used to thinking of it.", "Wendel talks to the trees. I used to talk to a spider. We're a quiet family, really."] if who == "pim_home" else ["Best silk there is. I collect it in the mornings, before they're up.", "Mind the third step. She never liked the third step."]).pick_random())

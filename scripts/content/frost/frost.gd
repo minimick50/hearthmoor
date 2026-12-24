@@ -19,14 +19,14 @@ static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 
 func tables() -> Dictionary: return {
 	"NPCS": {
-		"jk_jack": {"name": "Old Jack", "examine": "He is not cruel. He is just sitting down for a bit. He is minus forty.", "model": "slump", "size": 3, "scale": 1.7, "tint": {"vc": "#d8ecff", "glow": "#80c8ff"}, "options": ["Look-at"]},
-		"jk_nan": {"name": "Nan Tinder", "examine": "She has lit more fires than you have had hot dinners. She made the dinners as well.", "model": "human", "look": "jk_nan", "options": ["Talk-to", "Trade"]},
+		"jk_jack": {"name": "Old Jack", "examine": "He isn't cruel. He's just sitting down for a bit. He's minus forty.", "model": "slump", "size": 3, "scale": 1.7, "tint": {"vc": "#d8ecff", "glow": "#80c8ff"}, "options": ["Look-at"]},
+		"jk_nan": {"name": "Nan Tinder", "examine": "She has lit more fires than you've had hot dinners. She made the dinners as well.", "model": "human", "look": "jk_nan", "options": ["Talk-to", "Trade"]},
 		"jk_helper": {"name": "Helper", "examine": "They came for the parcels, and stayed because their boots froze.", "model": "human", "look": "jk_helper", "options": ["Thaw", "Look-at"], "called": true}},
 	"LOOKS": {"jk_nan": {"skin": "#d8a080", "hair": "#e8e8e4", "shirt": "#a8402a", "legs": "#4a3a34", "feet": "#2a1f18", "trim": "#f0d890", "show": [], "parts": ["hair_bun", "bodice", "sleeves", "apron", "skirt", "boots"]},
 		"jk_helper": {"skin": "#d8a880", "hair": "#4a3424", "shirt": "#3f6a8a", "legs": "#3a3a42", "feet": "#2a231c", "trim": "#d8d0b8", "show": [], "parts": ["hood", "tunic", "sleeves", "gauntlets", "trousers", "boots"], "head": "#3f6a8a", "variants": [{"shirt": "#8a3a30", "head": "#8a3a30"}, {"shirt": "#4a7a3a", "head": "#4a7a3a", "skin": "#8a5a3a"}, {"shirt": "#6a4a8a", "head": "#6a4a8a"}, {"shirt": "#b08a3a", "head": "#b08a3a", "skin": "#5f3d28"}, {"shirt": "#3f6a8a"}]}},
 	"OBJECTS": {
 		"jk_gate": {"name": "Frozen gate", "model": "way_frost", "opt": ["Go-through", "Look-at"], "ex": "Cold comes out of it like water. Somebody has written BRING AN AXE.", "h": 2.4},
-		"jk_out": {"name": "Way out", "model": "way_up", "opt": ["Climb-out"], "ex": "It is warmer up there. It is warmer everywhere.", "h": 2.4},
+		"jk_out": {"name": "Way out", "model": "way_up", "opt": ["Climb-out"], "ex": "It's warmer up there. It's warmer everywhere.", "h": 2.4},
 		"jk_fire": {"name": "Brazier", "model": "jk_brazier_cold", "opt": ["Light"], "ex": "One of four.", "h": 1.6},
 		"jk_roots": {"name": "Frozen roots", "model": "big_root", "opt": ["Chop"], "ex": "Dead wood, and a lot of it.", "h": 1.4}},
 	"CLIMATES": {"jk_yard": ["#8aa8c8", "#c8dcec", 14.0, 44.0, "#b0c4dc", 0.74, "#e8f0ff", 0.60]},
@@ -269,9 +269,9 @@ func _go(h: Dictionary, o: WorldObject) -> void:
 func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
 		"jk_gate":
-			if opt == "Look-at": Game.say("%s You have seen him off %d times." % [o.def.examine, flag("jk_wins")])
-			else: Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It is like walking into a wall, if the wall were February.")
-		"jk_out": Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You can feel your ears again. You wish that you could not.")
+			if opt == "Look-at": Game.say("%s You've seen him off %d times." % [o.def.examine, flag("jk_wins")])
+			else: Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "It's like walking into a wall, if the wall were February.")
+		"jk_out": Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You can feel your ears again. You wish you couldn't.")
 		"jk_roots": _chop(o)
 		"jk_fire": _tend(o)
 		_: return false
@@ -296,7 +296,7 @@ func use_items(a: String, b: String, _x: int, _y: int) -> bool:
 	return false
 
 func _chop(o: WorldObject) -> void:
-	if not running(): Game.say("Wait until he has sat down."); return
+	if not running(): Game.say("Wait until he's sat down."); return
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe. Nan has a spare one."); return
 	if Game.free_slots() == 0: Game.no_room(); return
@@ -325,7 +325,7 @@ func _carve() -> void:
 
 func _tend(o: WorldObject) -> void:
 	var i := int(o.data.k)
-	if not running(): Game.say("Wait until he has sat down."); return
+	if not running(): Game.say("Wait until he's sat down."); return
 	var p: Player = Game.player
 	p.face_target = o
 	var f: Dictionary = _fires[i]
@@ -370,7 +370,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 	match [n.id, opt]:
 		["jk_helper", "Thaw"]: _thaw(n)
 		["jk_helper", "Look-at"]: Game.say(n.def.examine)
-		["jk_jack", "Look-at"]: Game.say("%s He is about %d%% as cold as he was when he sat down." % [n.def.examine, roundi(_cold / COLD * 100.0)])
+		["jk_jack", "Look-at"]: Game.say("%s He's about %d%% as cold as he was when he sat down." % [n.def.examine, roundi(_cold / COLD * 100.0)])
 		["jk_nan", "Trade"]: _swap()
 		_: return false
 	return true
@@ -424,7 +424,7 @@ func _open() -> void:
 func _swap() -> void:
 	Game.hud.pick("You have %d snowflakes." % flag("jk_flakes"), SHOP.map(func(q: Array) -> String: return "%s: %d" % [DB.item_name(q[0]), q[1]]), func(i: int) -> void: buy(i))
 func buy(i: int) -> bool:
-	if flag("jk_flakes") < int(SHOP[i][1]): Game.say("That is %d snowflakes. See him off a few more times." % SHOP[i][1]); return false
+	if flag("jk_flakes") < int(SHOP[i][1]): Game.say("That's %d snowflakes. See him off a few more times." % SHOP[i][1]); return false
 	Game.flags["jk_flakes"] = flag("jk_flakes") - int(SHOP[i][1])
 	Game.give(SHOP[i][0])
 	Game.say("Nan wraps it up for you: %s." % Count.thing(SHOP[i][0]))

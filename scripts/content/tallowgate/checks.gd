@@ -10,7 +10,7 @@ static func run(k: Pack, t: Node) -> void:
 	t.check(w.find_path(Vector2i(63, 65), city.call(39, 11)).back() == city.call(39, 11), "the causeway joins the isle to the mainland")
 	t.check(w.is_blocked(city.call(39, 14)), "the city gate is shut at first")
 	var inside: Array = w.find_path(city.call(39, 11), city.call(52, 47))
-	t.check(inside.is_empty() or inside.back() != city.call(52, 47), "there is no other way into the city")
+	t.check(inside.is_empty() or inside.back() != city.call(52, 47), "there's no other way into the city")
 	Game.quests["cake"] = 100
 	await t.talk("guide", {"past the beach": 1, "Start quest": 1})
 	t.check(not Quest.started("low_road"), "the Low Road needs 2 favours")
@@ -242,7 +242,7 @@ static func run(k: Pack, t: Node) -> void:
 	p.teleport(box.position + Vector2i(12, 3))
 	Game.hud.auto_choose = 0
 	var route := _sneak(H, w, box, box.position + Vector2i(12, 3))
-	t.check(not route.is_empty(), "there is a way past the guards, %d ticks long" % route.size())
+	t.check(not route.is_empty(), "there's a way past the guards, %d ticks long" % route.size())
 	k.act(w.objects.filter(func(o: WorldObject) -> bool: return o.id == "candle_case")[0], "Open")
 	t.check(Quest.at("heist", 4) and Game.has("first_candle") and not Game.has("wax_candle"), "the candles are swapped")
 	await t.talk("harriet", {})

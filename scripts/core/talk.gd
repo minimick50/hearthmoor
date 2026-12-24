@@ -75,7 +75,7 @@ func run(id: String, opt: String) -> void:
 			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("smithy"); return
 		"gardener":
 			await npc("Hello, dear! These patches are free for anyone to use.")
-			await npc("Rake the weeds, plant a seed with a dibber, then come back when it has grown. Vegetables need a spade to dig up.")
+			await npc("Rake the weeds, plant a seed with a dibber, then come back when it's grown. Vegetables need a spade to dig up.")
 			await npc("Compost keeps crops from dying. The bin over there turns weeds into compost.")
 			if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("farming"); return
 		"herbalist":
@@ -106,7 +106,7 @@ func run(id: String, opt: String) -> void:
 			await npc("Grey hoppers live in the long grass. Crate traps work best. The smugglers on the far beach are less friendly.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("key"); return
 		"furrier":
-			await npc("Close the door, you're letting the cold in! Oh, there is no door. That explains a lot.")
+			await npc("Close the door, you're letting the cold in! Oh, there's no door. That explains a lot.")
 			await npc("Snow lynx hunt west of here. Their fur makes the finest cloak there is. Mind the wolves to the east.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("furs"); return
 		"hermit":
@@ -196,7 +196,7 @@ func trapper() -> void:
 		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "Goodbye."]):
 			0:
 				await npc("Start with a twig snare. Lay it on open ground near the red finches, just south of here, then step back and wait.")
-				await npc("If the trap has caught something, check it. If it has fallen, reset it. Leave it too long and it falls apart.")
+				await npc("If the trap has caught something, check it. If it's fallen, reset it. Leave it too long and it falls apart.")
 				if not Game.tasks.has("trap") and not Game.owns("bird_snare") and Hunter.active_traps().is_empty():
 					Game.give("bird_snare")
 					await npc("Here, take one of mine to get started.")
@@ -253,7 +253,7 @@ func guide() -> void:
 				elif q != "":
 					await npc("There's one that would suit somebody like you. \"%s\", they're calling it." % DB.QUESTS[q].name)
 					await npc(DB.QUESTS[q].get("start", "Ask around. Somebody will know."))
-				else: await npc("Nothing that you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
+				else: await npc("Nothing you're ready for. Your journal says what each one still needs. Come back when you've grown a bit.")
 			4:
 				await npc("Go down the steps on the west side of the square. That's the Trades Cellar. Bettany has orders for sixteen trades, and she pays for all of them.")
 				await npc("If you're stuck on one skill, click it in your skills tab and press Where to train. For fighting, Orla, by Patch and Thread, knows a dungeon for everybody.")
@@ -290,15 +290,15 @@ func priest() -> void:
 				await npc("Something troubles me, but I need someone the town trusts. Help Marla and Odile first, then come back.")
 				return
 			await npc("You've helped Marla and Odile. Then I can trust you. The dead walk in the Ashfields.")
-			await npc("Long ago a king was buried there. He bargained for endless life and got only hunger. I fear he is awake.")
+			await npc("Long ago a king was buried there. He bargained for endless life and got only hunger. I fear he's awake.")
 			if await ask(["I'll deal with him. (Start quest)", "That sounds dangerous."]) == 0:
 				Quest.begin("king")
 				await npc("Brave soul. His crypt is sealed. Ask Maelis the wizard, south of the square, how to open it.")
 		1: await npc("Speak to Maelis. Her house is south of the square.")
 		2: await npc("Has Maelis made the key yet?")
-		3: await npc("Take food, a good weapon, and pray for a ward if you are able. He uses both blade and magic.")
+		3: await npc("Take food, a good weapon, and pray for a ward if you're able. He uses both blade and magic.")
 		4:
-			await me("It is done. Here is his crown.")
+			await me("It's done. Here's his crown.")
 			if Quest.at("king", 4):
 				Game.remove_item("hollow_crown")
 				Quest.finish("king")
@@ -326,7 +326,7 @@ func wizard() -> void:
 				await npc("There. Take this key. The crypt is at the far east of the dungeon beneath the graveyard. Try not to die.")
 		else: await npc("I need 5 grave dust. You have %d." % Game.count("grave_dust"))
 		return
-	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It will open for you.")
+	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It'll open for you.")
 	await npc("Motes are power, you know. Mine motestone at the Ironback Mine, then carry it to a mote well.")
 	await npc("The breeze well is south-west, near the coast. The thought well is in the trees north-west of town.")
 	if await ask(["Can I see your wares?", "Thanks."]) == 0: Game.hud.open_shop("magic")

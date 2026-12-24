@@ -83,7 +83,7 @@ func _hire(t: Talk, who: String) -> void:
 ## From the helm: sends somebody back to where they were hired.
 func send_ashore() -> void:
 	var l: Array = Game.flags.get("crew", [])
-	if l.is_empty(): Game.say("There is nobody aboard but you."); return
+	if l.is_empty(): Game.say("There's nobody aboard but you."); return
 	Game.hud.pick("Who goes ashore?", l.map(func(c: String) -> String: return "%s (%s)" % [Rows.CREW[c].name, Rows.CREW[c].job]), func(i: int) -> void:
 		var k: Array = l.duplicate()
 		var who: String = k.pop_at(i)
@@ -122,7 +122,7 @@ func _captain(t: Talk) -> void:
 			await t.npc("...All nine?")
 			await t.me("One each. She holds the last corner down herself. That's why there's an arm missing when she fights.")
 			await t.note("Captain Marrable looks at the water for a long time.")
-			await t.npc("Forty years I've told people that it was a monster. It's a lot of rope, is what it is. It's somebody holding on.")
+			await t.npc("Forty years I've told people it was a monster. It's a lot of rope, is what it is. It's somebody holding on.")
 			await t.npc("I'll tell the owners it was whales.")
 			Quest.finish("anchors")
 		_:
@@ -138,7 +138,7 @@ func _crew_talk(t: Talk) -> void:
 func item_options(item: String) -> Array: return ["Fit"] if item == "deck_gun" else []
 func item_act(item: String, _slot: int, opt: String) -> bool:
 	if item != "deck_gun" or opt != "Fit": return false
-	if not Sailing.owned(): Game.say("It needs a boat under it, or it is only a very heavy hat stand."); return true
+	if not Sailing.owned(): Game.say("It needs a boat under it, or it's only a very heavy hat stand."); return true
 	if flag("gun") == 1: Game.say("Your boat has one already. Two would be showing off."); return true
 	Game.remove_item(item)
 	Game.flags["gun"] = 1
@@ -148,7 +148,7 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 
 func act(o: WorldObject, _opt: String) -> bool:
 	if not o.def.sea or not (o.id.begins_with("shoal_") or o.id in ["flotsam", "loose_rope", "whirlpool"]): return false
-	Game.say("You would need to be in a boat for that.")
+	Game.say("You'd need to be in a boat for that.")
 	return true
 
 func sea_act(e: Entity, opt: String) -> bool:
@@ -177,7 +177,7 @@ func _at(o: WorldObject) -> void:
 func _rope(o: WorldObject) -> void:
 	for r: Array in Rows.ROPES:
 		if r[0] != o.data.rope: continue
-		Game.say(r[3] if Quest.started("anchors") else "A rope with nothing on the end of it. That is somebody else's problem. For now.")
+		Game.say(r[3] if Quest.started("anchors") else "A rope with nothing on the end of it. That's somebody else's problem. For now.")
 	if not Quest.at("anchors", 1): return
 	var seen: Array = Game.flags.get("ropes", []).duplicate()
 	if o.data.rope in seen: return
@@ -203,7 +203,7 @@ func _flotsam(o: WorldObject) -> void:
 		Game.add_xp("sailing", 100.0 + lv * 10.0)
 		Game.give("coins", pay)
 		Game.note("castaway", "")
-		Game.say("There is somebody on it! They had been playing cards against a gull, and losing. They give you %s coins and ask you not to mention the gull." % Ui.commas(pay), Color("#7f0000"))
+		Game.say("There's somebody on it! They had been playing cards against a gull, and losing. They give you %s coins and ask you not to mention the gull." % Ui.commas(pay), Color("#7f0000"))
 		return
 	var tot := 0
 	for l: Array in FLOTSAM: tot += int(l[3])
@@ -235,7 +235,7 @@ func _spot_flotsam() -> void:
 		var t := Vector2i((b.at + ahead.rotated(randf_range(-0.7, 0.7)) * randf_range(9.0, 14.0)).floor())
 		if not open_round(t, 1): continue
 		_drift = Game.world._add_object({"id": "flotsam", "x": t.x, "z": t.y, "rot": randi() % 4, "until": Game.ticks + 70})
-		Game.say("There is something in the water%s." % (", says Wren, before you can see it" if has_crew("wren") else " ahead"), Color("#000080"))
+		Game.say("There's something in the water%s." % (", says Wren, before you can see it" if has_crew("wren") else " ahead"), Color("#000080"))
 		return
 
 static func open_round(t: Vector2i, r: int) -> bool:
@@ -286,7 +286,7 @@ func _trawl(o: WorldObject) -> void:
 			for f: Array in s.fish:
 				roll -= float(f[1])
 				if roll > 0.0: continue
-				if not _stow(f[0]): Game.no_room("There is no room for another fish."); return false
+				if not _stow(f[0]): Game.no_room("There's no room for another fish."); return false
 				Game.note("fish", f[0])
 				break
 		Game.note("trawl", k)
@@ -320,7 +320,7 @@ static func _unload() -> void:
 	Game.say("The catch is carried up to your bank: %s." % ", ".join(what), Color("#000080"))
 
 func noted(kind: String, what: String, _n: int) -> void:
-	if kind == "salvage" and has_crew("wren") and randf() < 0.2 and Game.free_slots() > 0 and Game.aboard: Game.add_item(what + "_salvage"); Game.say("Wren finds another piece that you had missed.")
+	if kind == "salvage" and has_crew("wren") and randf() < 0.2 and Game.free_slots() > 0 and Game.aboard: Game.add_item(what + "_salvage"); Game.say("Wren finds another piece you had missed.")
 	if kind == "smith" and what == "cannonball" and Goals.claimed("far", "hard"): Game.add_item("cannonball", 4)
 
 # ---------------------------------------------------------------- every tick
@@ -372,13 +372,13 @@ static func pool() -> Vector2: return Vector2(Rows.POOL) + Vector2(0.5, 0.5)
 func fighting() -> bool: return _left > 0 or not _foes.is_empty() or is_instance_valid(_head)
 
 func _lower() -> void:
-	if fighting(): Game.say("She has noticed you."); return
-	if flag("gun") == 0: Game.say("Whatever is down there, you would like to have a gun when it comes up."); return
+	if fighting(): Game.say("She's noticed you."); return
+	if flag("gun") == 0: Game.say("Whatever is down there, you'd like to have a gun when it comes up."); return
 	if Quest.at("anchors", 4):
 		if not Game.remove_item("great_anchor"): Game.say("You need a great anchor to lower."); return
-		Game.say("You lower the anchor. The rope runs out, and out. Then it stops. Then it is pulled.", Color("#7f0000"))
+		Game.say("You lower the anchor. The rope runs out, and out. Then it stops. Then it's pulled.", Color("#7f0000"))
 	elif Quest.done("anchors"): Game.say("You knock on the hull three times. Far below, somebody puts down what they were holding.", Color("#7f0000"))
-	else: Game.say("It goes round, and down. You have nothing that it wants."); return
+	else: Game.say("It goes round, and down. You have nothing it wants."); return
 	Sfx.play("splash")
 	_left = ARMS
 	_load = 0
@@ -408,7 +408,7 @@ func _rise(who: String, t: Vector2i) -> Npc:
 
 func _battle() -> void:
 	var b := boat()
-	if b.at.distance_to(pool()) > RING: _end("The water goes flat behind you. She does not chase. She has things to hold."); return
+	if b.at.distance_to(pool()) > RING: _end("The water goes flat behind you. She doesn't chase. She has things to hold."); return
 	_foes = _foes.filter(func(n: Variant) -> bool: return is_instance_valid(n) and not n.dead)
 	while _foes.size() < (3 if not is_instance_valid(_head) else 0) and _left > 0: _raise()
 	if _foes.is_empty() and _left == 0 and not is_instance_valid(_head):
@@ -464,7 +464,7 @@ func _shoot() -> void:
 		# Out of reach after a dodge: sail back into range by itself.
 		if boat().way.is_empty(): _chase()
 		return
-	if not Game.remove_item("cannonball"): Game.say("You are out of cannonballs. You could try shouting."); _aim = null; return
+	if not Game.remove_item("cannonball"): Game.say("You're out of cannonballs. You could try shouting."); _aim = null; return
 	var gunner := has_crew("dunmore")
 	_load = 2 if gunner else 3
 	var n := _aim
@@ -508,9 +508,9 @@ func _won(n: Npc) -> void:
 		if d.size() > 2: Game.say("Something rare: %s. Fights so far: %d." % [Count.thing(d[0]), int(Game.kills.ninefingers)], Color("#7f0000")); Game.note("rare", d[0]); Sfx.jingle("rare_drop")
 	if Quest.at("anchors", 4):
 		Quest.to("anchors", 5)
-		Game.say("She sinks, slowly, looking at you. The water clears. Far down there is a nest as big as a church, with an anchor on every corner. One corner has no anchor. She puts her ninth arm back on it, and holds.", Color("#7f0000"))
+		Game.say("She sinks, slowly, looking at you. The water clears. Far down there's a nest as big as a church, with an anchor on every corner. One corner has no anchor. She puts her ninth arm back on it, and holds.", Color("#7f0000"))
 		Game.say("You cut the rope, and let her keep yours.", Color("#7f0000"))
-	else: Game.say("She waves, with the arm that she never uses, and goes back to work.", Color("#7f0000"))
+	else: Game.say("She waves, with the arm she never uses, and goes back to work.", Color("#7f0000"))
 
 func _end(why: String) -> void:
 	Hazard.clear()

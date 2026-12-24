@@ -27,7 +27,7 @@ static func rise() -> void:
 	foe.attack_cd = 4
 	foe.say("FOUR HUNDRED YEARS.", 4.0)
 	Sfx.play("wind")
-	Game.say("Behind the chair something very large stands up. It has been sat on for four hundred years, and it is not pleased.", Color("#7f0000"))
+	Game.say("Behind the chair something very large stands up. It's been sat on for four hundred years, and it isn't pleased.", Color("#7f0000"))
 
 static func dismiss() -> void:
 	Hazard.clear()
@@ -90,7 +90,7 @@ static func brain(n: Npc) -> bool:
 ## A bucket of water over it.
 static func cool(item: String) -> void:
 	if not here(): return
-	if _wet > 0: Game.say("It is still steaming from the last one. Give it a moment."); return
+	if _wet > 0: Game.say("It's still steaming from the last one. Give it a moment."); return
 	Game.remove_item(item)
 	Game.give("waterskin" if item == "waterskin_full" else "bucket")
 	_wet = 24
@@ -100,7 +100,7 @@ static func cool(item: String) -> void:
 	foe.say("...OH.", 3.0)
 	Sfx.play("splashspell")
 	if foe.awake: Game.world.burst(foe.position + Vector3(0, 1.6, 0), Color("#8fd0f0"), 18)
-	Game.say("You throw the water over it. For a moment it cannot remember what it was angry about.")
+	Game.say("You throw the water over it. For a moment it can't remember what it was angry about.")
 
 static func fell(n: Npc) -> bool:
 	if n != foe: return false

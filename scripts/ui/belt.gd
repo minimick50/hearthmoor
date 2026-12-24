@@ -108,7 +108,7 @@ func add(what: String) -> void:
 	var i := Game.belt.find("")
 	var was := title(LOOPS - 1) if i < 0 else ""
 	put(i if i >= 0 else LOOPS - 1, what)
-	Game.say("%s is on your belt, on %d.%s" % [title(Game.belt.find(what)), Game.belt.find(what) + 1, "" if i >= 0 else " There are only %d loops, so it has taken the place of %s." % [LOOPS, was.to_lower()]])
+	Game.say("%s is on your belt, on %d.%s" % [title(Game.belt.find(what)), Game.belt.find(what) + 1, "" if i >= 0 else " There are only %d loops, so it's taken the place of %s." % [LOOPS, was.to_lower()]])
 
 func use(i: int) -> void:
 	var w := loops[i].what()

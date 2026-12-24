@@ -10,20 +10,24 @@ NOTS = [("do", "don't"), ("does", "doesn't"), ("did", "didn't"), ("is", "isn't")
 def like(new, old): return new[0].upper() + new[1:] if old[:1].isupper() else new
 # After one of these the verb is the end of the thought: "what it is", "as deep as it is wide", "wherever you are".
 GAP = re.compile(r"\b(?:what|where|how|who|whatever|wherever|whoever|whichever|as|than|which|when|why)\b(?: [\w'-]+){0,2} ?$", re.I)
-def free(m): return not GAP.search(re.split(r"[.,;:!?/]", m.string[:m.start()])[-1])
+# "The dust on it is thick": there it is not the "it" that is anything.
+OFF = re.compile(r"\b(?:of|on|in|to|with|for|at|from|by|under|behind|inside|round|about|near|down|up|out|over|like|through|beside|above|below|in) $", re.I)
+def free(m):
+    before = re.split(r"[.,;:!?/]", m.string[:m.start()])[-1]
+    return not GAP.search(before) and not OFF.search(before)
 def rule(pattern, new): return (re.compile(pattern), new)
 R = [rule(r"\b(I) am not\b(?! [A-Z]{2})", lambda m: "I'm not"), rule(r"\b(You|you|We|we|They|they) are not\b(?! [A-Z]{2})", lambda m: m.group(1) + "'re not"),
     rule(r"\b([Cc])an ?not\b", lambda m: m.group(1) + "an't"), rule(r"\b(I|We|He|She|They) will not(?=[.!])", lambda m: m.group(0)[:-9] + " will  not")]
 R += [rule(r"\b(%s|%s) not\b(?! only\b| [A-Z]{2})" % (a, a.capitalize()), lambda m, b=b: like(b, m.group(1))) for a, b in NOTS]
 R += [rule(r"\bI am" + NEXT, lambda m: "I'm" if free(m) else m.group(0)),
-    rule(r"\b(It|it|He|he|She|she|That|that|There|there|Here|here) is" + NEXT, lambda m: m.group(1) + "'s" if free(m) else m.group(0)),
+    rule(r"\b(It|it|He|he|She|she|That|that|There|there|Here) is" + NEXT, lambda m: m.group(1) + "'s" if free(m) else m.group(0)),
     rule(r"\b(You|you|We|we|They|they) are" + NEXT, lambda m: m.group(1) + "'re" if free(m) else m.group(0)),
     rule(r"\b(I|You|you|We|we|They|they) have (?=" + DONE + ")", lambda m: m.group(1) + "'ve "),
-    rule(r"\b(It|it|He|he|She|she|There|there|That) has (?=" + DONE + ")", lambda m: m.group(1) + "'s "),
+    rule(r"\b(It|it|He|he|She|she|There|there|That) has (?=" + DONE + ")", lambda m: m.group(1) + "'s " if free(m) else m.group(0)),
     rule(r"\b(I|It|it|He|he|She|she|You|you|We|we|They|they|That|There|there) will" + NEXT, lambda m: m.group(1) + "'ll" if free(m) else m.group(0)),
     rule(r"\b(I|He|he|She|she|You|you|We|we|They|they) would" + NEXT, lambda m: m.group(1) + "'d" if free(m) else m.group(0))]
 # "He says that he's here", "the best one that you've ever seen": nobody says the "that".
-KEEP = {"after", "under", "before", "behind", "over", "near", "beside", "beyond", "inside", "it", "since", "without", "so", "now", "and", "but", "or", "is", "was", "are", "not", "in", "except", "given", "provided", "such", "that", "it's", "that's", "isn't", "wasn't", "just", "only", "than", "as", "all", "of", "about", "at", "with", "for", "on", "by", "to", "from", "if", "when", "like", "just", "tell", "what", "even", "this", "do", "doing", "has"}
+KEEP = {"writes", "wrote", "after", "under", "before", "behind", "over", "near", "beside", "beyond", "inside", "it", "since", "without", "so", "now", "and", "but", "or", "is", "was", "are", "not", "in", "except", "given", "provided", "such", "that", "it's", "that's", "isn't", "wasn't", "just", "only", "than", "as", "all", "of", "about", "at", "with", "for", "on", "by", "to", "from", "if", "when", "like", "just", "tell", "what", "even", "this", "do", "doing", "has"}
 TOLD = r"(?:say|says|said|think|thinks|thought|know|knows|knew|believe|suppose|hope|hopes|sure|turns out|afraid|told (?:me|you|him|her|us|them|people)|tell (?:him|her|them|people)|find|found|feel|remember|remembers|heard|bet|swear|swears|notice|decided|decide|wish)"
 def loose(m): return m.group(0) if m.group(1).lower() in KEEP or m.group(1).endswith(("'s", "s'")) else m.group(1) + " " + m.group(2)
 THAT = [rule(r"([\w%']+) that ((?:I|you|he|she|it|we|they)(?:'\w+)?)(?= [a-z])", loose), rule(r"\b(" + TOLD + r") that (?=(?:nobody|somebody|everybody|everything|nothing|there|there's|the|a|an|my|your|his|her|our|their|this|these|those|people|%s)\b)", lambda m: m.group(1) + " ")]

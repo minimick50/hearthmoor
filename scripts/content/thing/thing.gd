@@ -7,8 +7,8 @@ const QUEST := "ate"
 const SEEN := {
 	"gaffer": [["It was a GOOSE. My grandad saw it. It was the size of a barn, and it had a look in its eye.", "It put its head down the hearth, and it swallowed, and that was that. You could see the glow going down its neck.", "Don't tell Tansy. She'll want to keep it."], ["goose", 3.2, "melee", 4, "goose"]],
 	"baker": [["All mouth. My great-aunt always said so. No legs, no tail. It was a mouth, and it was coming up through the cobbles.", "It ate the fire, and then it ate four loaves, and then it said EXCUSE ME.", "So we've always been a bit careful, as a family, about what we leave out overnight."], ["sands_maw", 1.5, "magic", 5, "mouth"]],
-	"smith": [["Iron. It was made of iron, and it rang when it walked. My grandfather hit it with a hammer.", "He said that it was a good note. A sort of an E.", "Took the fire in both hands, like a loaf, and put it in its chest. That's how I was told it."], ["golem", 1.5, "melee", 5, "iron man"]],
-	"priest": [["It is written down, in fact. My predecessor saw it from the porch. It had wings, he says, and a very disapproving face.", "It perched on the edge, and breathed in.", "He preached about it every week for a year. The chapel was never so full. ...I do sometimes wonder about that."], ["gargoyle", 1.5, "magic", 4, "angel"]]}
+	"smith": [["Iron. It was made of iron, and it rang when it walked. My grandfather hit it with a hammer.", "He said it was a good note. A sort of an E.", "Took the fire in both hands, like a loaf, and put it in its chest. That's how I was told it."], ["golem", 1.5, "melee", 5, "iron man"]],
+	"priest": [["It's written down, in fact. My predecessor saw it from the porch. It had wings, he says, and a very disapproving face.", "It perched on the edge, and breathed in.", "He preached about it every week for a year. The chapel was never so full. ...I do sometimes wonder about that."], ["gargoyle", 1.5, "magic", 4, "angel"]]}
 const NAMES := {"gaffer": "Gaffer Bly", "baker": "Marla", "smith": "Garrick", "priest": "Father Aldous"}
 
 func _init() -> void: id = "thing"
@@ -16,15 +16,15 @@ func _init() -> void: id = "thing"
 func tables() -> Dictionary:
 	return {
 		"NPCS": {
-			"wh_thing": {"name": "The Thing That Ate the Fire", "examine": "It is whatever they said it was.", "model": "goose", "scale": 3.2, "level": 60, "hp": 200, "atk": 60, "def": 50, "max": 12, "speed": 4, "aggressive": true, "style": "melee", "respawn": 9999, "size": 1, "boss": true, "called": true, "every": 3, "always": [], "drops": [], "brain": func(n: Npc) -> bool: return _brain(n)},
-			"wh_fib": {"name": "The Fib", "examine": "It is about as big as a cat, and it is not telling you the truth about that either.", "model": "dust_sheet", "tint": {"body": "#6a5c84", "wing": "#8a7aa6"}, "scale": 0.5, "options": ["Talk-to"], "if": func() -> bool: return Quest.done(QUEST)}},
-		"QUESTS": {"ate": {"giver": "ha_wilf", "name": "Who Ate the Fire?", "points": 3, "region": "Hearthmoor", "level": "Hard", "length": "Medium", "start": "Talk to Wilf Tallow, by the Hearth, once it has become a very good fire.",
+			"wh_thing": {"name": "The Thing That Ate the Fire", "examine": "It's whatever they said it was.", "model": "goose", "scale": 3.2, "level": 60, "hp": 200, "atk": 60, "def": 50, "max": 12, "speed": 4, "aggressive": true, "style": "melee", "respawn": 9999, "size": 1, "boss": true, "called": true, "every": 3, "always": [], "drops": [], "brain": func(n: Npc) -> bool: return _brain(n)},
+			"wh_fib": {"name": "The Fib", "examine": "It's about as big as a cat, and it isn't telling you the truth about that either.", "model": "dust_sheet", "tint": {"body": "#6a5c84", "wing": "#8a7aa6"}, "scale": 0.5, "options": ["Talk-to"], "if": func() -> bool: return Quest.done(QUEST)}},
+		"QUESTS": {"ate": {"giver": "ha_wilf", "name": "Who Ate the Fire?", "points": 3, "region": "Hearthmoor", "level": "Hard", "length": "Medium", "start": "Talk to Wilf Tallow, by the Hearth, once it's become a very good fire.",
 			"needs": {"quests": ["keeping"], "combat": 35},
-			"stages": {1: "Something is walking round the Hearth at night, leaving sooty footprints. Wilf thinks that it is the Thing That Ate the Fire, eighty years ago. I should ask the oldest families in Hearthmoor what it looked like: Gaffer Bly, Marla the baker, Garrick the smith and Father Aldous.",
-				2: "Four people, and four completely different monsters. I should tell Wilf.", 3: "Wilf's grandmother was the Keeper that night, and there is a page torn out of her book. She never threw anything away. She used to say that a loose stone was as good as a drawer. I should look under the Hearth.",
-				4: "The page says that nothing ate the fire. Gran Tallow was making soup, and it boiled over. She told the town a story, and she told it to the ashes, and it has been true ever since. After dark, I should read out what really happened, by the Hearth, where it can hear. I do not think that it is going to like it.",
+			"stages": {1: "Something is walking round the Hearth at night, leaving sooty footprints. Wilf thinks it's the Thing That Ate the Fire, eighty years ago. I should ask the oldest families in Hearthmoor what it looked like: Gaffer Bly, Marla the baker, Garrick the smith and Father Aldous.",
+				2: "Four people, and four completely different monsters. I should tell Wilf.", 3: "Wilf's grandmother was the Keeper that night, and there's a page torn out of her book. She never threw anything away. She used to say a loose stone was as good as a drawer. I should look under the Hearth.",
+				4: "The page says nothing ate the fire. Gran Tallow was making soup, and it boiled over. She told the town a story, and she told it to the ashes, and it's been true ever since. After dark, I should read out what really happened, by the Hearth, where it can hear. I don't think it's going to like it.",
 				5: "The Thing is much smaller now. I should talk to Wilf."},
-			"rewards": {"xp": {"firemaking": 6000, "attack": 5000, "defence": 5000, "slayer": 4000}, "items": [["keeper_coat", 1], ["gran_ladle", 1]], "text": ["Wilf's coat. He says that you've earned it more than he has"]}}},
+			"rewards": {"xp": {"firemaking": 6000, "attack": 5000, "defence": 5000, "slayer": 4000}, "items": [["keeper_coat", 1], ["gran_ladle", 1]], "text": ["Wilf's coat. He says you've earned it more than he has"]}}},
 		"COLLECTION": {"Hearthmoor's Own": ["keeper_coat", "gran_ladle"]}}
 
 func gifts() -> Array: return ["torn_page", "keeper_coat", "gran_ladle"]
@@ -104,7 +104,7 @@ func tick() -> void:
 	if p.dying: return
 	if not Rect2i(48, 46, 32, 34).has_point(p.tile):
 		stop()
-		Game.say("Behind you, the square goes quiet. It has gone to think of something bigger to have been.", Color("#7f0000"))
+		Game.say("Behind you, the square goes quiet. It's gone to think of something bigger to have been.", Color("#7f0000"))
 		Packs.named("hearth").call("dress")
 
 func killed(n: Npc) -> void:
@@ -113,7 +113,7 @@ func killed(n: Npc) -> void:
 	_foe = null
 	Quest.to(QUEST, 5)
 	Packs.named("hearth").call("dress")
-	Game.world.later(3, func() -> void: Game.say("It gets smaller, and smaller, and then it is about the size of a cat, and it will not look at anybody.", Color("#7f0000")))
+	Game.world.later(3, func() -> void: Game.say("It gets smaller, and smaller, and then it's about the size of a cat, and it won't look at anybody.", Color("#7f0000")))
 	for f in Game.world.npcs: if f.awake and f.max_hp <= 0 and f.dist(Game.player.tile) < 9 and randf() < 0.5: f.play("clap", 1.6)
 
 ## Nobody dies of a story.
@@ -124,7 +124,7 @@ func rescued() -> bool:
 	Game.player.model.shot = ""
 	Game.hp = Game.max_hp()
 	Game.player.teleport(Vector2i(63, 70))
-	Game.say("You wake up by the fountain. Somebody has put a blanket on you. It was only a story, and it is not finished.", Color("#7f0000"))
+	Game.say("You wake up by the fountain. Somebody has put a blanket on you. It was only a story, and it isn't finished.", Color("#7f0000"))
 	Packs.named("hearth").call("dress")
 	return true
 
@@ -140,7 +140,7 @@ func act(o: WorldObject, opt: String) -> bool:
 				if not Quest.at(QUEST, 3): return false
 				Game.give("torn_page")
 				Quest.to(QUEST, 4)
-				Game.say("One of the stones is loose. Behind it there are three buttons, a very good spoon, and a page out of a book, scorched along one edge. There is soup on it.", Color("#7f0000"))
+				Game.say("One of the stones is loose. Behind it there are three buttons, a very good spoon, and a page out of a book, scorched along one edge. There's soup on it.", Color("#7f0000"))
 				read()
 				Packs.named("hearth").call("dress")
 				return false)
@@ -154,15 +154,15 @@ func item_act(item: String, _slot: int, opt: String) -> bool:
 	read()
 	return true
 func read() -> void:
-	Game.hud.windows.open_book("The scorched page", "I was making SOUP.\n\nIt was the big pot, for the whole street, and I turned round to talk to Agnes, and it boiled over. All of it. It was a very wet soup. Out it went. A fire that had been in for six hundred years.\n\nThey all came running, and they said, Tallow, what HAPPENED? And I said, something ate it. I don't know why. It just came out.\n\nAnd they said, what did it look like?\n\nAnd I said, big.\n\nI told the ashes, too. I said it so often that I very nearly saw it. I'm sorry. I'd light it again, but it won't take. I think that it knows.")
+	Game.hud.windows.open_book("The scorched page", "I was making SOUP.\n\nIt was the big pot, for the whole street, and I turned round to talk to Agnes, and it boiled over. All of it. It was a very wet soup. Out it went. A fire that had been in for six hundred years.\n\nThey all came running, and they said, Tallow, what HAPPENED? And I said, something ate it. I don't know why. It just came out.\n\nAnd they said, what did it look like?\n\nAnd I said, big.\n\nI told the ashes, too. I said it so often I very nearly saw it. I'm sorry. I'd light it again, but it won't take. I think it knows.")
 
 func _aloud() -> void:
 	if not Game.has("torn_page"): Game.give("torn_page")
-	if not Hours.night(): Game.say("Not in broad daylight. It is only ever there after dark, and it ought to hear this."); return
+	if not Hours.night(): Game.say("Not in broad daylight. It's only ever there after dark, and it ought to hear this."); return
 	Game.hud.choose("You stand in front of the fire, with everybody looking at you, and unfold the page.", ["\"She was making soup.\"", "Not yet."], func(i: int) -> void:
 		if i != 0: return
 		Game.player.say("She was making soup!", 3.0)
-		Game.say("There is a silence. Then something behind the fire says, quite distinctly, \"NO.\"", Color("#7f0000"))
+		Game.say("There's a silence. Then something behind the fire says, quite distinctly, \"NO.\"", Color("#7f0000"))
 		Game.world.later(4, func() -> void: if Quest.at(QUEST, 4) and not out(): begin(); Packs.named("hearth").call("_flame")))
 
 # ---------------------------------------------------------------- talk
@@ -186,7 +186,7 @@ func _wilf(t: Talk) -> bool:
 			await t.me("What do you think it is?")
 			await t.npc("I think it's come back. The Thing That Ate the Fire. Eighty years ago. My gran was the Keeper. She SAW it.")
 			if await Quest.offer(t, QUEST, "What did it look like?", "I'm sure it's a dog."):
-				await t.npc("That's just it. She'd only ever say that it was big. But she wasn't the only one there. The old families would know. Gaffer Bly. Marla. Garrick, at the forge. Father Aldous has it written down somewhere.")
+				await t.npc("That's just it. She'd only ever say it was big. But she wasn't the only one there. The old families would know. Gaffer Bly. Marla. Garrick, at the forge. Father Aldous has it written down somewhere.")
 				await t.npc("You ask them. If we know what it is, we'll know what to... hide behind.")
 			return true
 		1:
@@ -199,11 +199,11 @@ func _wilf(t: Talk) -> bool:
 			await t.npc("What, all FOUR of them?")
 			await t.me("Nobody saw the same thing. Nobody saw it at all. It was always somebody's grandmother.")
 			await t.npc("But she wrote it down. Gran wrote everything down. It's all in the Keeper's book, what they had for dinner, who came by... Only, there's a page gone. That night. It's been torn out.")
-			await t.npc("She never threw anything away. She'd say, a loose stone's as good as a drawer. ...She'd say that a LOT, now that I think about it. Usually when she was sitting on that.")
+			await t.npc("She never threw anything away. She'd say, a loose stone's as good as a drawer. ...She'd say a LOT, now that I think about it. Usually when she was sitting on that.")
 			Quest.to(QUEST, 3)
 			Packs.named("hearth").call("dress")
 			return true
-		3: await t.npc("Under there? I've sat on that stone for forty years. It ROCKS. I thought that it was me."); return true
+		3: await t.npc("Under there? I've sat on that stone for forty years. It ROCKS. I thought it was me."); return true
 		4:
 			await t.me("It was soup, Wilf.")
 			await t.npc("...Soup.")
@@ -213,10 +213,10 @@ func _wilf(t: Talk) -> bool:
 			return true
 		5:
 			await t.npc("I heard all of it. Everybody did. There was a bit of a silence, and then Marla laughed. And then all of them did. I've never heard this square laugh like that.")
-			await t.npc("I thought that I'd mind. But somebody came up and said, a six-hundred-year-old fire, and she put it out with SOUP, and shook my hand. I think she's a hero.")
+			await t.npc("I thought I'd mind. But somebody came up and said, a six-hundred-year-old fire, and she put it out with SOUP, and shook my hand. I think she's a hero.")
 			await t.me("What about the Thing?")
-			await t.npc("It's behind the bench. It's about so big. It told me that it was a duke. I gave it a bun.")
-			await t.npc("Here. You have the coat. It says KEEPER on it, and I reckon that's you. And that's her ladle. Marla says that there's a dent in it the shape of my dad.")
+			await t.npc("It's behind the bench. It's about so big. It told me it was a duke. I gave it a bun.")
+			await t.npc("Here. You have the coat. It says KEEPER on it, and I reckon that's you. And that's her ladle. Marla says there's a dent in it the shape of my dad.")
 			if Game.has("torn_page"): Game.remove_item("torn_page")
 			Quest.finish(QUEST)
 			Hearth.told("SOUP! It was SOUP! I've told everybody. I've told people who already knew.", 40.0)

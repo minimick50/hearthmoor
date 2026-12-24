@@ -32,7 +32,7 @@ static func fill(w: Panel) -> void:
 	# ---------------- the favour
 	Ui.label(w, "It favours", Vector2(316, 104), Color("#7f0000"), 18)
 	var fav := Hearth.favoured()
-	if fav.is_empty(): Ui.label(w, "Nothing at the moment. Sit down by it once a day, and it picks a few skills that you have been neglecting. You learn those faster until the next day." if lit else "Nothing. It is out.", Vector2(316, 128), Color("#5a4a30"), 16, 264)
+	if fav.is_empty(): Ui.label(w, "Nothing at the moment. Sit down by it once a day, and it picks a few skills you've been neglecting. You learn those faster until the next day." if lit else "Nothing. It's out.", Vector2(316, 128), Color("#5a4a30"), 16, 264)
 	for i in fav.size():
 		var at := Vector2(316 + (i % 2) * 138, 128 + (i / 2) * 27)
 		Ui.icon(w, Game.hud.skill_icon(fav[i]), at, 22)
@@ -43,9 +43,9 @@ static func fill(w: Panel) -> void:
 	Ui.label(w, "What the town has made: %d of %d" % [made, Hearth.MAKE.size()], Vector2(24, 232), Color("#7f0000"), 18)
 	if not lit: Ui.label(w, "Nothing, for eighty years.", Vector2(24, 258), Color("#5a4a30"), 16); return
 	if Hearth.site() != "": _site(w); return
-	if made == Hearth.MAKE.size(): Ui.label(w, "Everything they could think of. Now and then there will be something for you by the fire.", Vector2(24, 262), Color("#3a3020"), 17, 550); return
+	if made == Hearth.MAKE.size(): Ui.label(w, "Everything they could think of. Now and then there'll be something for you by the fire.", Vector2(24, 262), Color("#3a3020"), 17, 550); return
 	var may := Hearth.owed() > 0
-	Ui.label(w, "Choose what they make next." if may else "When the fire has grown, they will want to make one of these.", Vector2(24, 256), Color("#5a4a30"), 16)
+	Ui.label(w, "Choose what they make next." if may else "When the fire has grown, they'll want to make one of these.", Vector2(24, 256), Color("#5a4a30"), 16)
 	var l := Hearth.offers()
 	for i in l.size():
 		var m: Dictionary = Hearth.MAKE[l[i]]
@@ -79,19 +79,19 @@ static func open_far() -> void:
 
 static func _site(w: Panel) -> void:
 	var m: Dictionary = Hearth.MAKE[Hearth.site()]
-	Ui.label(w, "They are making %s now." % m.name, Vector2(24, 258), Color("#3a3020"), 18)
+	Ui.label(w, "They're making %s now." % m.name, Vector2(24, 258), Color("#3a3020"), 18)
 	Ui.label(w, m.good, Vector2(24, 284), Color("#5a4a30"), 16, 550)
 	var y := 330.0
 	for s: String in m.needs:
 		Ui.label(w, "%d of %d %s" % [int(Hearth.all().got.get(s, 0)), int(m.needs[s]), Hearth.STUFF[s][1]], Vector2(24, y), Color("#4b6a24") if Hearth.short(s) == 0 else Color("#3a3020"), 17)
 		y += 25.0
-	Ui.label(w, "Any kind will do. They take the cheapest that you have on you.", Vector2(24, 412), Color("#5a4a30"), 15, 550)
+	Ui.label(w, "Any kind will do. They take the cheapest you have on you.", Vector2(24, 412), Color("#5a4a30"), 15, 550)
 	if not Hearth.beside(): Ui.label(w, "Come to the fire to help.", Vector2(24, 448), Color("#7f0000"), 17); return
 	Ui.patch(w, "Give what I have", Rect2(24, 444, 180, 38), func() -> void:
-		if Hearth.give() == 0: Game.say("You have nothing on you that it wants.")
+		if Hearth.give() == 0: Game.say("You have nothing on you it wants.")
 		open(), "ember", 18)
 	Ui.patch(w, "Send for the rest: %s coins" % Ui.commas(Hearth.price()), Rect2(216, 444, 300, 38), func() -> void:
-		if not Hearth.pay(): Game.say("You cannot afford that. Coins in the bank count too.")
+		if not Hearth.pay(): Game.say("You can't afford that. Coins in the bank count too.")
 		open(), "heather", 18)
 
 ## The swap shelf: pick something to leave, and see what is there.

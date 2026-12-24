@@ -38,8 +38,8 @@ static func _read(n: int) -> void:
 	Game.say(ROCKS[n], Color("#5a3a1a"))
 	if Quest.started("ogre"): return
 	North.chat(null, func(t: Talk) -> void:
-		await t.note("\"%s\" It has been carved with a chisel, deeply, by somebody who meant it." % ROCKS[n])
-		await t.me("These are reviews. Somebody is reviewing everything that they eat. Including... Hm.")
+		await t.note("\"%s\" It's been carved with a chisel, deeply, by somebody who meant it." % ROCKS[n])
+		await t.me("These are reviews. Somebody is reviewing everything they eat. Including... Hm.")
 		if await Quest.offer(t, "ogre", "I should find this critic a proper meal.", "I should be somewhere else."):
 			North.calm()
 			await t.note("The chips lead south-east. You carry a pan where it can be seen. The ogres look at it, and then at you, and let you by."))
@@ -50,7 +50,7 @@ static func talk(t: Talk) -> void:
 		0: await t.npc("SMALL. BONY. WOULD NEED SAUCE."); await t.note("He goes back to his chisel. There are carved rocks all over these hills. Perhaps you should read one.")
 		1:
 			await t.npc("YOU ARE NOT DINNER. YOU HAVE PAN.")
-			await t.me("I thought that I might cook something. For you. Instead of... me.")
+			await t.me("I thought I might cook something. For you. Instead of... me.")
 			await t.npc("NOBODY OFFERED BEFORE. THEY SCREAM. THEN GRUMBOLD REVIEWS SCREAM.")
 			await t.npc("THREE COURSE. TWO PLATE OF EACH. GRUMBOLD WILL NOT SAY WHAT. GRUMBOLD WILL DESCRIBE.")
 			Quest.to("ogre", 2)
@@ -74,10 +74,10 @@ static func _clues(t: Talk) -> void:
 
 static func _lay() -> void:
 	match Quest.stage("ogre"):
-		0, 1: Game.say("It is somebody's table. You should ask him first. He is looking at you as if you were on it already."); return
+		0, 1: Game.say("It's somebody's table. You should ask him first. He's looking at you as if you were on it already."); return
 		2: pass
 		3: Game.say("It looks very nice. Tell Grumbold."); return
-		_: Game.say("There are two seats at it now. The second one is a bit small. It is about your size."); return
+		_: Game.say("There are two seats at it now. The second one is a bit small. It's about your size."); return
 	var right := COURSES.filter(func(c: Array) -> bool: return Game.has(c[0], c[1])).size()
 	if right < 3 or not Game.has("candle"):
 		Game.say("Going by what he said, you have %s of the three courses, two plates of each%s." % [["none", "one", "two", "all"][right], "" if Game.has("candle") else ", and no candle"])
@@ -96,12 +96,12 @@ static func _eat(t: Talk) -> void:
 	await t.npc("FOOD WAS GOOD.")
 	await t.me("How many stars?")
 	await t.npc("...")
-	await t.note("He does not pick up the chisel. He does not get up, either. He was not hungry. He does not like eating alone.")
+	await t.note("He doesn't pick up the chisel. He doesn't get up, either. He wasn't hungry. He doesn't like eating alone.")
 	await t.npc("SIT DOWN. THEN STARS.")
 	Quest.finish("ogre")
 	North.calm()
 	paint()
-	await t.note("You sit down. Nobody says anything for a while. It is a good while.")
+	await t.note("You sit down. Nobody says anything for a while. It's a good while.")
 	await t.npc("FIVE. DO NOT TELL ANYBODY. USE THE POT. USE THE OLD TUNNEL. BRING GRUMBOLD THINGS THAT GRUMBOLD HAS NOT HAD.")
 
 # ---------------------------------------------------------------- star ratings
@@ -123,10 +123,10 @@ static func _fancy(t: Talk) -> void:
 	await t.npc("YES. THAT. %d COINS. FROM THE TAX COLLECTOR." % pay)
 
 static func serve_menu() -> void:
-	if not Quest.done("ogre"): Game.say("He would only start with your arm. He needs a proper invitation to dinner."); return
+	if not Quest.done("ogre"): Game.say("He'd only start with your arm. He needs a proper invitation to dinner."); return
 	var list: Array = []
 	for s: Variant in Game.inv: if s != null and DB.items[s.id].has("heal") and not s.id in dishes() and not s.id in list: list.append(s.id)
-	if list.is_empty(): Game.say("You have nothing that he has not had. He has had: %d dishes." % dishes().size()); return
+	if list.is_empty(): Game.say("You have nothing he hasn't had. He's had: %d dishes." % dishes().size()); return
 	Game.hud.pick("What will Grumbold try?", list.map(func(i: String) -> String: return DB.item_name(i)) + ["Nothing."], func(i: int) -> void: if i < list.size(): serve(list[i]))
 
 static func serve(id: String) -> void:
@@ -142,7 +142,7 @@ static func serve(id: String) -> void:
 	for g: Npc in Game.world.npcs: if g.id == "grumbold": g.say(_star_text(n) + ".", 3.0); g.play("slash", 0.8)
 	Game.say("\"%s %s.\" He carves it on a rock. Dishes reviewed: %d." % [WORDS[n].pick_random(), _star_text(n), dishes().size()], Color("#5a3a1a"))
 	paint()
-	if dishes().size() == 8: Game.give("tasting_spoon"); Game.say("Grumbold gives you his second-best spoon. It is as long as your arm. \"FOR TASTING,\" he says. \"OR HITTING.\"", Color("#7f0000"))
+	if dishes().size() == 8: Game.give("tasting_spoon"); Game.say("Grumbold gives you his second-best spoon. It's as long as your arm. \"FOR TASTING,\" he says. \"OR HITTING.\"", Color("#7f0000"))
 	if dishes().size() == 20: Game.give("star_hat"); Game.say("Grumbold puts a very tall hat on your head, with one finger. Everything you eat will do you a little more good.", Color("#7f0000"))
 
 # ---------------------------------------------------------------- the pot
@@ -151,7 +151,7 @@ static func _recipe(raw: String) -> Dictionary:
 	return {}
 
 static func _pot_menu() -> void:
-	if not Quest.done("ogre"): Game.say("Something in it looks back at you. It is Grumbold's pot. You would want to be asked."); return
+	if not Quest.done("ogre"): Game.say("Something in it looks back at you. It is Grumbold's pot. You'd want to be asked."); return
 	var list: Array = []
 	for s: Variant in Game.inv: if s != null and not s.id in list and not _recipe(s.id).is_empty(): list.append(s.id)
 	if list.is_empty(): Game.say("You have nothing raw to put in it."); return
@@ -160,9 +160,9 @@ static func _pot_menu() -> void:
 
 ## Five at a time, never burned. The pot does part of the work, so each one teaches a little less.
 static func cook_five(raw: String) -> void:
-	if not Quest.done("ogre"): Game.say("It is Grumbold's pot. You would want to be asked."); return
+	if not Quest.done("ogre"): Game.say("It is Grumbold's pot. You'd want to be asked."); return
 	var r := _recipe(raw)
-	if r.is_empty(): Game.say("That does not want boiling."); return
+	if r.is_empty(): Game.say("That doesn't want boiling."); return
 	if not Actions.need("cooking", r.level, "cook that"): return
 	var p: Player = Game.player
 	p.stop()

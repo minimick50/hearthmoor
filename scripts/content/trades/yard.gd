@@ -12,7 +12,7 @@ static func start(mode: String) -> void:
 	stop()
 	g = {"mode": mode, "lit": null, "streak": 0, "miss": 0, "done": 0, "until": 0, "xp": 0.0, "at": Game.ticks}
 	g.posts = _posts()
-	Game.say("Touch the post that lights up. Three misses and it is over." if mode == "rungs" else "\"HIT WHAT I TELL YOU TO, WHEN I TELL YOU TO!\"", Color("#7f0000"))
+	Game.say("Touch the post that lights up. Three misses and it's over." if mode == "rungs" else "\"HIT WHAT I TELL YOU TO, WHEN I TELL YOU TO!\"", Color("#7f0000"))
 	_next()
 
 static func _next() -> void:
@@ -80,7 +80,7 @@ static func tick(inside: bool) -> void:
 	if Game.ticks <= int(g.until): return
 	g.miss += 1
 	g.streak = 0
-	if g.miss >= 3: Game.say("That is three. You touched %d, for %s XP. Touch any one to go again." % [g.done, Ui.commas(int(g.xp))] if g.mode == "rungs" else "\"FALL OUT!\" You hit %d, for %s XP." % [g.done, Ui.commas(int(g.xp))]); stop(); return
+	if g.miss >= 3: Game.say("That's three. You touched %d, for %s XP. Touch any one to go again." % [g.done, Ui.commas(int(g.xp))] if g.mode == "rungs" else "\"FALL OUT!\" You hit %d, for %s XP." % [g.done, Ui.commas(int(g.xp))]); stop(); return
 	Game.say("Too slow." if g.mode == "rungs" else "\"TOO SLOW! MY GRANDMOTHER IS QUICKER, AND SHE'S A STATUE!\"")
 	_next()
 
@@ -128,7 +128,7 @@ static func mend(o: WorldObject) -> void:
 	p.model.hold("hammer", "")
 	p.start("smith", 5, func() -> bool:
 		if not Game.has(j.wood, int(j.n)) or not Game.has("nails", 4) or job().is_empty(): return Actions._end_gather()
-		if Knacks.lucky("construction"): Game.say("%s: you did not need the wood after all." % Knacks.ROWS.construction[0])
+		if Knacks.lucky("construction"): Game.say("%s: you didn't need the wood after all." % Knacks.ROWS.construction[0])
 		else: Game.remove_item(j.wood, int(j.n)); Game.remove_item("nails", 4)
 		j.left = (j.left as Array).filter(func(v: Variant) -> bool: return int(v) != int(o.data.k))
 		Game.flags["tr_job"] = j
@@ -147,6 +147,6 @@ static func _paid(j: Dictionary) -> void:
 	Game.add_xp("construction", House.xp_of({j.wood: int(j.n)}) * 1.5)
 	Game.give("coins", 100 + lv * 60)
 	Game.flags["tr_chits"] = int(Game.flags.get("tr_chits", 0)) + 2 + lv / 30
-	Game.say("That is the job done. Somebody presses money on you, and tells you about the roof.", Color("#7f0000"))
+	Game.say("That's the job done. Somebody presses money on you, and tells you about the roof.", Color("#7f0000"))
 	Sfx.jingle("task_done")
-	Game.hud.choose("There is always another job.", ["Give me the next one.", "That will do for now."], func(i: int) -> void: if i == 0: new_job())
+	Game.hud.choose("There's always another job.", ["Give me the next one.", "That'll do for now."], func(i: int) -> void: if i == 0: new_job())

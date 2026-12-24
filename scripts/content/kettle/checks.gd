@@ -59,7 +59,7 @@ static func _pressure(k: Pack, t: Node) -> void:
 	t.check(Quest.at("pressure", 1), "Wilf asks for help")
 	_make(t, "boiler_plate")
 	_use(t, _obj("split_pipe"), "Look-at")
-	t.check(Quest.at("pressure", 1), "one plate is not enough")
+	t.check(Quest.at("pressure", 1), "one plate isn't enough")
 	Game.give("boiler_plate", 1)
 	_use(t, _obj("split_pipe"), "Look-at")
 	t.check(Quest.at("pressure", 2) and not Game.has("boiler_plate") and _obj("split_pipe").model_id == "mended_pipe", "the pipe is mended")
@@ -150,7 +150,7 @@ static func _kettle(k: Pack, t: Node) -> void:
 	await t.talk("gerda", {"something wrong": 1, "find out why": 1})
 	t.check(Quest.at("kettle", 1), "Gerda has done the sums")
 	for b: String in ["births", "complaints", "debts"]: _use(t, _obj("archive_shelf", "book", b), "Search")
-	t.check(Quest.at("kettle", 1), "three books are not enough")
+	t.check(Quest.at("kettle", 1), "three books aren't enough")
 	_use(t, _obj("archive_shelf", "book", "weather"), "Search")
 	t.check(Quest.at("kettle", 2), "the debts and the weather are")
 	await t.talk("gerda", {})
@@ -181,7 +181,7 @@ static func _kettle(k: Pack, t: Node) -> void:
 		else:
 			b.solve()
 			for s in 3000: if is_instance_valid(k.panel): b.step(0.1)
-	t.check(lost >= 9, "a board that is left alone spills: %d of 11" % lost)
+	t.check(lost >= 9, "a board that's left alone spills: %d of 11" % lost)
 	t.check(Quest.at("kettle", 4) and k.flag("pipes_done") == 1, "the fire has noticed")
 	# The fight: somebody at level 75 in sunsteel, who does or does not step off the marks.
 	for dodge: bool in [true, false]:
@@ -340,7 +340,7 @@ static func _works(k: Pack, t: Node) -> void:
 	while not k.erupting(0): t.ticks(1)
 	var hp := Game.hp
 	k._hop(_obj("geyser_step", "step", 0))
-	t.check(Game.hp < hp and p.tile == k.at(74, 71), "a geyser that is going off throws you back")
+	t.check(Game.hp < hp and p.tile == k.at(74, 71), "a geyser that's going off throws you back")
 	p.stunned = 0
 	# The lift
 	Game.inv.fill(null)

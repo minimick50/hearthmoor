@@ -79,7 +79,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			if not Quest.at("magpie", 4): return false
 			Game.give("tiny_tongs")
 			Quest.to("magpie", 5)
-			Game.say("Under the millstone, wrapped in a third scrap: a very small pair of tongs. The scrap has no writing on it, but it is warm.", Color("#7f0000"))
+			Game.say("Under the millstone, wrapped in a third scrap: a very small pair of tongs. The scrap has no writing on it, but it's warm.", Color("#7f0000"))
 		"small_headstone", "museum_painting": Doors.rule(o.id)
 		"cupboard": Doors.cupboard(o, opt)
 		"cupboard_out": Actions.travel(o, opt)
@@ -138,14 +138,14 @@ func _dig() -> void:
 		Game.give("hand_bell")
 		Game.give("bravery_medal")
 		Quest.to("magpie", 6)
-		Game.say("A hand bell, and a medal: \"Sergeant Peck, for valour.\" There is a picture of a chicken on it.", Color("#7f0000"))
+		Game.say("A hand bell, and a medal: \"Sergeant Peck, for valour.\" There's a picture of a chicken on it.", Color("#7f0000"))
 	elif not Hunts.dug(): Game.say("You dig a small hole, find nothing in it, and fill it in again.")
 
 # ---------------------------------------------------------------- the goose
 static var _leading := false
 
 func _shoo(n: Npc) -> void:
-	if Quest.done("goose"): Game.say("The goose is at work. It does not have time for this."); return
+	if Quest.done("goose"): Game.say("The goose is at work. It doesn't have time for this."); return
 	n.play("attack", 0.5)
 	n.say("HONK")
 	Game.player.hurt(mini(1, Game.hp - 1))
@@ -153,14 +153,14 @@ func _shoo(n: Npc) -> void:
 	Quest.to("goose", 2)
 
 func _honk(n: Npc) -> void:
-	if Quest.done("goose"): Game.say("The goose honks back. You are colleagues now."); return
+	if Quest.done("goose"): Game.say("The goose honks back. You're colleagues now."); return
 	if not Quest.at("goose", 3): Game.say("The goose looks at you until you stop."); return
-	if not Game.equip.has("body") or Game.equip.body.id != "goose_costume": Game.say("Geese follow the biggest goose. You do not look like a goose at all."); return
-	if Game.running: Game.say("You are bouncing about too much. Geese walk. Turn your run off."); return
+	if not Game.equip.has("body") or Game.equip.body.id != "goose_costume": Game.say("Geese follow the biggest goose. You don't look like a goose at all."); return
+	if Game.running: Game.say("You're bouncing about too much. Geese walk. Turn your run off."); return
 	_leading = true
 	n.scripted = true
 	n.say("Honk?")
-	Game.say("The goose looks you up and down, and falls in behind. Walk, do not run, to the east side of Willow Pond.")
+	Game.say("The goose looks you up and down, and falls in behind. Walk, don't run, to the east side of Willow Pond.")
 
 func _goose() -> Npc:
 	for n in Game.world.npcs: if n.id == "the_goose": return n
@@ -172,7 +172,7 @@ func _lead() -> void:
 	var p: Player = Game.player
 	var why := ""
 	if not Game.equip.has("body") or Game.equip.body.id != "goose_costume": why = "The goose sees who you really are."
-	elif Game.running: why = "You ran. Geese do not run. They are chased."
+	elif Game.running: why = "You ran. Geese don't run. They're chased."
 	elif n.dist(p.tile) > 5: why = "You got too far ahead, and the goose has lost interest."
 	if why != "":
 		_leading = false
@@ -192,7 +192,7 @@ func _lead() -> void:
 		Quest.finish("goose")
 
 func _hive(o: WorldObject) -> void:
-	if not Quest.done("goose"): Game.say("There is a goose between you and the honey."); return
+	if not Quest.done("goose"): Game.say("There's a goose between you and the honey."); return
 	if not Actions.need("farming", 20, "take honey"): return
 	if not Game.remove_item("pot"): Game.say("You need an empty pot to put it in."); return
 	Game.give("honey")
@@ -209,7 +209,7 @@ func _knock() -> void:
 	if not Quest.at("cake", 2):
 		Game.say("You knock. Something moves, a long way back in the house. Nobody comes." if not Quest.done("cake") else "\"Not today,\" says the door. \"Next year. Same day.\"")
 		return
-	if not Game.has("reeve_cake"): Game.say("You should bring the cake. Marla will not bake it twice without a word or two."); return
+	if not Game.has("reeve_cake"): Game.say("You should bring the cake. Marla won't bake it twice without a word or two."); return
 	var t := Talk.new()
 	t.who = null
 	Game.hud.begin_talk(t)
@@ -235,7 +235,7 @@ func talk(t: Talk, who: String, opt: String) -> bool:
 			await t.npc("The Reeve orders one cake a year. Always today, always the same one. He never says why, and he never says thank you either, but he pays.")
 			if not await Quest.offer(t, "cake", "I have arms. What do you need?", "Not today."): return true
 			Game.give("recipe_card")
-			await t.item("recipe_card", "Marla gives you her family's recipe card. It is soft at the corners.")
+			await t.item("recipe_card", "Marla gives you her family's recipe card. It's soft at the corners.")
 			await t.npc("My gran used it, and hers. Butter, sugar, two eggs, patience. Flour I've got. It's a bakery.")
 			await t.npc("Butter comes out of the churn, by the sheep pen. It wants a bucket of milk from the dairy cow. Odile sells buckets.")
 			await t.npc("Sugar comes out of beets. There's a patch east of the farm. Boil two of them down on a range or a fire. Eggs come out of hens.")
@@ -247,7 +247,7 @@ func talk(t: Talk, who: String, opt: String) -> bool:
 				return true
 			Game.give("reeve_cake")
 			Quest.to("cake", 2)
-			await t.item("reeve_cake", "Marla bakes. It takes forty minutes, and she does not let you talk for any of them.")
+			await t.item("reeve_cake", "Marla bakes. It takes forty minutes, and she doesn't let you talk for any of them.")
 			await t.npc("There. Now you take it to him: the shuttered house by the river, east of the farm. Knock, and don't push.")
 			await t.me("How many candles is that?")
 			await t.npc("Twenty-one. It's one more every year. I only started counting at twenty.")
@@ -288,7 +288,7 @@ func _test_cake(t: Node) -> void:
 	t.check(Game.has("sugar"), "beets boil down to sugar")
 	Game.give("egg")
 	await t.talk("baker", {})
-	t.check(Quest.at("cake", 1) and Game.has("butter"), "one egg is not enough, and nothing is taken")
+	t.check(Quest.at("cake", 1) and Game.has("butter"), "one egg isn't enough, and nothing is taken")
 	Game.give("egg")
 	await t.talk("baker", {})
 	t.check(Quest.at("cake", 2) and Game.has("reeve_cake") and not Game.has("butter"), "Marla bakes the cake")

@@ -166,10 +166,10 @@ func item_options(item: String) -> Array:
 	return []
 
 const READ := {"policy": "\"This policy covers the holder against all perils, except spiders, webs, caves, and trees with doors.\"", "tilda_letter": "\"Dear all. Tea is not a human right. I looked it up. You are sacked. Regards, T. Crake.\"", "receipts": "\"Received with thanks.\" There are forty of them, all signed with a row of notches: wide ones, thin ones, and four like barleycorns.",
-	"reply_marla": "\"Dear snibs. One: wash your hands. Two: no, really. Three: flour...\" It goes on to a very decent loaf.", "reply_aldous": "\"May your fires be warm and your roofs be yours.\" He has crossed out \"and not somebody else's\".", "reply_rhea": "\"Behave. Or else. Rhea.\""}
+	"reply_marla": "\"Dear snibs. One: wash your hands. Two: no, really. Three: flour...\" It goes on to a very decent loaf.", "reply_aldous": "\"May your fires be warm and your roofs be yours.\" He's crossed out \"and not somebody else's\".", "reply_rhea": "\"Behave. Or else. Rhea.\""}
 
 func item_act(item: String, slot: int, opt: String) -> bool:
-	if opt == "Read" and item.begins_with("mail_"): Game.say("It says: \"%s\"" % DB.items[item].examine if item != "mail_reeve" else "\"The Reeve. By hand.\" The writing is perfect. The ink has not dried, and it has been in a bag for a month.", Color("#5a3a1a")); return true
+	if opt == "Read" and item.begins_with("mail_"): Game.say("It says: \"%s\"" % DB.items[item].examine if item != "mail_reeve" else "\"The Reeve. By hand.\" The writing is perfect. The ink hasn't dried, and it's been in a bag for a month.", Color("#5a3a1a")); return true
 	if opt == "Read" and READ.has(item): Game.say(READ[item], Color("#5a3a1a")); return true
 	if item == "mail_reeve" and opt == "Open": Post.open_reeve(); return true
 	if item == "nest" and opt == "Search": Greyoak.nest(slot); return true
@@ -182,11 +182,11 @@ static func sack_size() -> int: return 36 if Goals.claimed("eastbank", "hard") e
 static func _sack(out: bool) -> void:
 	var have := flag("coal_sack")
 	var n := mini(have, Game.free_slots()) if out else mini(sack_size() - have, Game.count("coal"))
-	if n <= 0: Game.say(("There is nothing in it but dust." if have == 0 else "You have no room.") if out else ("The sack is full: %d coal." % have if have >= sack_size() else "You have no coal to put in. There is %d in the sack." % have)); return
+	if n <= 0: Game.say(("There's nothing in it but dust." if have == 0 else "You have no room.") if out else ("The sack is full: %d coal." % have if have >= sack_size() else "You have no coal to put in. There's %d in the sack." % have)); return
 	Game.flags["coal_sack"] = have - n if out else have + n
 	if out: Game.add_item("coal", n)
 	else: Game.remove_item("coal", n)
-	Game.say("There is %d coal in the sack." % flag("coal_sack"))
+	Game.say("There's %d coal in the sack." % flag("coal_sack"))
 
 func _fine_runes(o: WorldObject) -> bool:
 	var n := Game.count("fine_essence")

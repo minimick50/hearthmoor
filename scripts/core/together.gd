@@ -13,8 +13,8 @@ const SLOTS := ["head", "body", "legs", "weapon", "shield", "cape", "feet", "han
 ## How long a thing can be said in one go, and the colour of everything that real people say.
 const MOST := 90
 const VOICE := Color("#0f7a5c")
-const WHY := {4001: "There is nobody in that room. Check the code, or ask them to make a new one.", 4002: "That room is full. Eight is the most.", 4003: "", 4004: "Your game and theirs are not the same version. Refresh the page, or get the newest download.",
-	4005: "The room could not keep up with you.", 4006: "The room could not make sense of that.", 4007: "You came into the room from somewhere else."}
+const WHY := {4001: "There's nobody in that room. Check the code, or ask them to make a new one.", 4002: "That room is full. Eight is the most.", 4003: "", 4004: "Your game and theirs aren't the same version. Refresh the page, or get the newest download.",
+	4005: "The room couldn't keep up with you.", 4006: "The room couldn't make sense of that.", 4007: "You came into the room from somewhere else."}
 ## How long to wait before trying a line that has gone dead again.
 const AGAIN := [2.0, 4.0, 8.0, 15.0, 30.0, 30.0, 60.0, 60.0]
 
@@ -104,7 +104,7 @@ func leave() -> void:
 	_drop()
 	state = "off"
 	trouble = ""
-	if was in ["in", "again"]: Game.say("You have left the room.")
+	if was in ["in", "again"]: Game.say("You've left the room.")
 	changed.emit()
 
 func _drop() -> void:
@@ -117,7 +117,7 @@ func _drop() -> void:
 func _dead() -> void:
 	line = null
 	if state == "calling" or _tries >= AGAIN.size():
-		if trouble == "": trouble = "The rooms cannot be reached just now. Your own game carries on as usual."
+		if trouble == "": trouble = "The rooms can't be reached just now. Your own game carries on as usual."
 		for id: int in friends.keys(): _gone(id, true)
 		state = "off"
 	else:
@@ -178,7 +178,7 @@ func hear(m: Dictionary) -> void:
 			if m.get("who") is Array: for w: Variant in (m.who as Array).slice(0, 8): if w is Dictionary: _come(w, true)
 			Company.begin(_int(m.get("id"), 1), m.get("co") != null)
 			if fresh and not Company.on: Game.say("The rooms are still the old kind: you can see each other and talk, but not fight side by side yet.")
-			if fresh: Game.say("You are in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], VOICE)
+			if fresh: Game.say("You're in the room %s%s." % [code, "" if friends.is_empty() else ", with %s" % " and ".join(PackedStringArray(names()))], VOICE)
 			changed.emit()
 		"in": _come(m, false); changed.emit()
 		"out": _gone(_int(m.get("id"), -1), false); changed.emit()
@@ -352,7 +352,7 @@ func speak(text: String) -> void:
 	if now - _alone < 40.0: return
 	_alone = now
 	var how := "press Play with friends in the settings" if Fingers.used else "press G"
-	if state in ["calling", "again"]: Game.say("The room cannot hear you just now. It is being called again.")
+	if state in ["calling", "again"]: Game.say("The room can't hear you just now. It's being called again.")
 	elif state == "in": Game.say("Nobody else is in the room yet. To send somebody the code, %s." % how)
 	elif offered(): Game.say("Nobody is with you to hear that. To play with a friend, %s." % how)
 
@@ -379,7 +379,7 @@ func do(f: Friend, what: String) -> void:
 		"Follow":
 			Game.player.stop()
 			Game.player.trail = f
-		"Hush": hushed[f.called] = true; f.overhead = ""; Game.say("You will not hear anything that %s says." % f.called)
+		"Hush": hushed[f.called] = true; f.overhead = ""; Game.say("You won't hear anything that %s says." % f.called)
 		"Listen to": hushed.erase(f.called); Game.say("You can hear %s again." % f.called)
 
 # ---------------------------------------------------------------- the link

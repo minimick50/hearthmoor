@@ -23,7 +23,7 @@ static func reset() -> void: _left = 0
 
 static func tend() -> void:
 	match Quest.stage("light"):
-		0: Game.say("The great lamp. Close up, there is a crack in it that you could post a letter through. Brannick should know.")
+		0: Game.say("The great lamp. Close up, there's a crack in it that you could post a letter through. Brannick should know.")
 		1:
 			Quest.to("light", 2)
 			Game.say("The lens is cracked right through. No wonder it goes out. It needs a new one: sand and kelp ash make glass, in the furnace in Brannick's shed.")
@@ -37,9 +37,9 @@ static func tend() -> void:
 		3:
 			_from = Game.player.tile
 			_left = WATCH
-			Game.say("You sit down in the shadow of the lamp, and keep very, very still. Do not take a step.")
+			Game.say("You sit down in the shadow of the lamp, and keep very, very still. Don't take a step.")
 		4:
-			if not Game.remove_item("wax_candle"): Game.say("The wick is tallow. Admiral likes tallow. A beeswax candle would put him off: beeswax and thread. There is a wild hive on the island."); return
+			if not Game.remove_item("wax_candle"): Game.say("The wick is tallow. Admiral likes tallow. A beeswax candle would put him off: beeswax and thread. There's a wild hive on the island."); return
 			Quest.to("light", 5)
 			paint()
 			Sfx.play("fire", 0.5)
@@ -50,12 +50,12 @@ static func watch_tick() -> void:
 	if _left <= 0: return
 	if Game.player.tile != _from:
 		_left = 0
-		Game.say("Your boot scrapes. Wings, somewhere above you, and then nothing. You will have to start again.")
+		Game.say("Your boot scrapes. Wings, somewhere above you, and then nothing. You'll have to start again.")
 		return
 	_left -= 1
 	match _left:
 		30: Game.say("The lamp turns. The sea breathes in and out.")
-		20: Game.say("A key turns in the window. It is a very small key.")
+		20: Game.say("A key turns in the window. It's a very small key.")
 		10: Game.say("Wet footsteps cross the floor. Flat ones.")
 		0: _caught()
 
@@ -165,7 +165,7 @@ static func surge_tick() -> void:
 static func window(opt: String) -> void:
 	if opt == "Look-at": Game.say("A left boot, on a stand. The label says: \"Caught 40 fathoms down. Put up quite a fight. NOT FOR SALE.\""); return
 	if not Quest.at("trade", 3): Game.say("\"Not for sale,\" says Old Pike's voice, from inside. \"I just like people to ask.\""); return
-	if Game.owns("bess_boot"): Game.say("There is a boot-shaped patch in the dust."); return
+	if Game.owns("bess_boot"): Game.say("There's a boot-shaped patch in the dust."); return
 	aside(func(t: Talk) -> void:
 		await t.me("The boot in your window. I know who it belongs to.")
 		await t.other("fisher", "It belongs to me. I caught it. Forty fathoms. It took me two hours.")
@@ -174,10 +174,10 @@ static func window(opt: String) -> void:
 			await t.other("fisher", "...You caught the Duke. You found my ring. Go on, then. I've got a better story now.")
 		else:
 			await t.other("fisher", "It fought like a grinner. I'd want a grinner for it. A raw one. Fair's fair.")
-			if not Game.has("raw_shark"): await t.note("You do not have a raw grinner."); return
+			if not Game.has("raw_shark"): await t.note("You don't have a raw grinner."); return
 			if await t.ask(["Here. One grinner.", "I'll think about it."]) != 0 or not Game.remove_item("raw_shark"): return
 		Game.give("bess_boot")
-		await t.item("bess_boot", "He takes it off the stand with both hands, and does not quite let go for a moment."))
+		await t.item("bess_boot", "He takes it off the stand with both hands, and doesn't quite let go for a moment."))
 
 # ---------------------------------------------------------------- smugglers' prices
 const FENCE := ["silk", "small_salvage", "merchant_salvage", "frozen_salvage", "royal_salvage", "uncut_sapphire", "uncut_emerald", "uncut_ruby", "uncut_diamond", "sapphire", "emerald", "ruby", "diamond", "mammoth_tusk", "drake_scale"]
@@ -195,7 +195,7 @@ static func fence() -> int:
 
 # ---------------------------------------------------------------- the signal lamp
 static func shine() -> void:
-	if not Game.aboard: Game.say("The big light on Gull Rock winks back. You are already on dry land."); return
+	if not Game.aboard: Game.say("The big light on Gull Rock winks back. You're already on dry land."); return
 	if Game.world.boat.race != "" : Game.say("Not in the middle of a race. It would be noticed."); return
 	if Run.chased(): Game.say("With a customs boat behind you? You may as well ring a bell."); return
 	var port: String = Game.boat.port
@@ -243,7 +243,7 @@ static func _brannick(t: Talk) -> bool:
 		1: await t.npc("Up the tower, and look at the lamp. Count the steps for me. I like to know they're all there.")
 		2:
 			await t.npc("Cracked? Well. Glass is only sand that's had a bad day. Sand from the heaps, ash from the kelp, and my furnace.")
-			if not Game.has("bucket"): Game.give("bucket"); await t.item("bucket", "He gives you a bucket. There is a hole in it, but it is quite high up.")
+			if not Game.has("bucket"): Game.give("bucket"); await t.item("bucket", "He gives you a bucket. There's a hole in it, but it's quite high up.")
 		3: await t.npc("Now sit up there with it, and don't move a foot. Whoever it is, they can hear a boot from here to Saltwhistle.")
 		4:
 			await t.npc("It's Admiral. I told you. It's the gull.")
@@ -306,23 +306,23 @@ static func _teva(t: Talk) -> bool:
 
 static func _lookout(t: Talk) -> void:
 	if Quest.at("trade", 1):
-		await t.npc("There is no cove.")
+		await t.npc("There's no cove.")
 		await t.me("There's a sign.")
-		await t.npc("The sign says that there's no cove. I painted it. What do you want?")
+		await t.npc("The sign says there's no cove. I painted it. What do you want?")
 		await t.me("A goat.")
 		await t.npc("Ah. You'll want to talk to people. I'd let you in for a rope. I've been up here since May, and I'd like to get down.")
 		if not Game.has("rope"): return
 		if await t.ask(["Here's a rope.", "I'll come back."]) != 0 or not Game.remove_item("rope"): return
 		Quest.to("trade", 2)
 		await t.npc("Lovely. In you go. The cook wants something for his chair, and the mate wants... well. He'll tell you. At length.")
-	elif Quest.stage("trade") == 0: await t.npc("There is no cove. Move along. Not that way.")
+	elif Quest.stage("trade") == 0: await t.npc("There's no cove. Move along. Not that way.")
 	else: await t.npc("There's still no cove. Mind the first step. It isn't there either.")
 
 static func _cook(t: Talk) -> void:
 	if Quest.at("trade", 2) and flag("cook_fur") == 0:
 		await t.npc("You're here about the goat. Everybody has to give a little something. That's fair trade, that is.")
 		await t.npc("I want a badger fur. For the chair. It's a cold chair.")
-		if not Game.has("badger_fur"): await t.note("You do not have a badger fur. Badgers live south-east of Hearthmoor, over the river. Sigrun sells the furs too."); return
+		if not Game.has("badger_fur"): await t.note("You don't have a badger fur. Badgers live south-east of Hearthmoor, over the river. Sigrun sells the furs too."); return
 		if await t.ask(["Here's a badger fur.", "Not yet."]) != 0 or not Game.remove_item("badger_fur"): return
 		Game.flags["cook_fur"] = 1
 		await t.npc("Ooh. That's a warm badger.")
@@ -332,9 +332,9 @@ static func _cook(t: Talk) -> void:
 static func _both() -> void: if flag("cook_fur") == 1 and flag("mate_letter") == 1: Quest.to("trade", 3)
 
 ## The letter: three lines, each about her and not about him.
-const LETTER := [["How does it start?", ["\"Dear Merrin, I am very lonely.\"", "\"Dear Merrin, here are some roses.\"", "\"Dear Merrin, there are no flowers with this.\""], 2],
-	["And in the middle?", ["\"You have two pencils behind your ears. I counted.\"", "\"I am quite tall, in the right boots.\"", "\"Your eyes are like the sea. It is wet.\""], 0],
-	["And at the end?", ["\"I would let you win.\"", "\"You would beat me at everything. I should like to watch.\"", "\"Yours, unless you say no.\""], 1]]
+const LETTER := [["How does it start?", ["\"Dear Merrin, I'm very lonely.\"", "\"Dear Merrin, here are some roses.\"", "\"Dear Merrin, there are no flowers with this.\""], 2],
+	["And in the middle?", ["\"You have two pencils behind your ears. I counted.\"", "\"I'm quite tall, in the right boots.\"", "\"Your eyes are like the sea. It's wet.\""], 0],
+	["And at the end?", ["\"I'd let you win.\"", "\"You'd beat me at everything. I should like to watch.\"", "\"Yours, unless you say no.\""], 1]]
 
 static func _mate(t: Talk) -> void:
 	if Quest.at("trade", 2) and flag("mate_letter") == 0:
@@ -355,14 +355,14 @@ static func _mate(t: Talk) -> void:
 		_both()
 		return
 	if not Quest.done("trade"): await t.npc("*sigh*" if Quest.stage("trade") >= 3 else "We're not open. We're not anything. Ask the lookout."); return
-	await t.npc(["She wrote back. She says that my bilges want looking at.", "The Cove's yours to use. Don't tell anybody about the Cove. What Cove?", "I counted her pencils again. Three. I think that's a sign."].pick_random())
+	await t.npc(["She wrote back. She says my bilges want looking at.", "The Cove's yours to use. Don't tell anybody about the Cove. What Cove?", "I counted her pencils again. Three. I think that's a sign."].pick_random())
 	match await t.ask(["What do you sell?", "I've got some things to sell.", "Any cargo that isn't on a list?", "Goodbye."]):
 		0: t.leave(); Game.hud.open_shop("cove")
 		1:
 			await t.npc("Silk, gems, salvage, tusks. Nothing with a name on it. I'll pay %d for every hundred." % int(fence_rate() * 100.0))
 			if await t.ask(["Take the lot.", "No, thanks."]) != 0: return
 			var got := fence()
-			if got > 0: await t.npc("Done. You never saw me. %s coins that you never saw." % Ui.commas(got))
+			if got > 0: await t.npc("Done. You never saw me. %s coins you never saw." % Ui.commas(got))
 			else: await t.npc("You've got none of it. I respect that. Very discreet.")
 		2: await Run.offer(t)
 
@@ -378,7 +378,7 @@ static func _bess(t: Talk) -> void:
 				Game.flags["bess_friend"] = 1
 				Quest.to("trade", 4)
 				await t.npc("That's... that's him. That's Left. I'd given up. Twelve years, I've walked in circles.")
-				await t.npc("The goat's yours, if he'll go. Tell the mate that you get my rates. Nobody gets my rates.")
+				await t.npc("The goat's yours, if he'll go. Tell the mate you get my rates. Nobody gets my rates.")
 			1:
 				await t.npc("With one boot? That's not a fair fight. For you.")
 				t.leave()
@@ -411,5 +411,5 @@ static func _goat(t: Talk) -> void:
 		await t.me("Come on, Biscuit. Teva wants you home.")
 		await t.note("Biscuit looks at you. He looks at his clipboard. He eats the corner of it, and stays where he is.")
 		await t.me("...You don't want to go.")
-		await t.note("There is a small brass plate on his hat. It says DEPUTY QUARTERMASTER.")
-	else: await t.note(["Biscuit counts the barrels. He gets a different number, and looks at you.", "Biscuit signs for something by standing on it.", "Biscuit has found a form that you should have filled in."].pick_random())
+		await t.note("There's a small brass plate on his hat. It says DEPUTY QUARTERMASTER.")
+	else: await t.note(["Biscuit counts the barrels. He gets a different number, and looks at you.", "Biscuit signs for something by standing on it.", "Biscuit has found a form you should have filled in."].pick_random())

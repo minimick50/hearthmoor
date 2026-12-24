@@ -11,9 +11,9 @@ const FOR_LOCALS := 1.05
 ## The towns: name, the land that feeds it, where the stone is, where to stand, the lanterns, the soup, the proud thing and its corner, what can be
 ## done with it once a day, which skill that teaches, and what is said.
 const TOWNS := {
-	"tallow": {"name": "Tallowgate", "land": Rect2i(40, 156, 112, 96), "at": Vector2i(84, 202), "strings": "em_strings", "soup": Vector2i(81, 203), "thing": ["em_candles", Vector2i(88, 202), "The candle garden", "Light-one", "prayer", "You light a candle for somebody. You do not say who. The candle seems to know."]},
-	"kettle": {"name": "Kettlebeck", "land": Rect2i(152, 150, 112, 102), "at": Vector2i(202, 196), "strings": "em_strings", "soup": Vector2i(200, 198), "thing": ["em_organ", Vector2i(194, 196), "The steam organ", "Play", "crafting", "You play it. It is a hymn, or a kettle. People take off their hats, to be safe."]},
-	"sands": {"name": "Tamarisk", "land": Rect2i(300, 16, 190, 140), "at": Vector2i(348, 70), "strings": "em_strings_low", "soup": Vector2i(341, 71), "thing": ["em_garden", Vector2i(337, 70), "The water garden", "Tend", "farming", "You take off two dead leaves, and drink out of your hands. It is the coldest thing for ninety miles."]},
+	"tallow": {"name": "Tallowgate", "land": Rect2i(40, 156, 112, 96), "at": Vector2i(84, 202), "strings": "em_strings", "soup": Vector2i(81, 203), "thing": ["em_candles", Vector2i(88, 202), "The candle garden", "Light-one", "prayer", "You light a candle for somebody. You don't say who. The candle seems to know."]},
+	"kettle": {"name": "Kettlebeck", "land": Rect2i(152, 150, 112, 102), "at": Vector2i(202, 196), "strings": "em_strings", "soup": Vector2i(200, 198), "thing": ["em_organ", Vector2i(194, 196), "The steam organ", "Play", "crafting", "You play it. It's a hymn, or a kettle. People take off their hats, to be safe."]},
+	"sands": {"name": "Tamarisk", "land": Rect2i(300, 16, 190, 140), "at": Vector2i(348, 70), "strings": "em_strings_low", "soup": Vector2i(341, 71), "thing": ["em_garden", Vector2i(337, 70), "The water garden", "Tend", "farming", "You take off two dead leaves, and drink out of your hands. It's the coldest thing for ninety miles."]},
 	"roof": {"name": "Eaveswick", "land": Rect2i(372, 298, 132, 138), "at": Vector2i(413, 385), "strings": "em_strings", "soup": Vector2i(410, 387), "thing": ["em_mast", Vector2i(405, 383), "The flag mast", "Tie-a-flag", "agility", "You go up it, tie on a flag, and come down it, not in that order."]},
 	"verge": {"name": "Camp Nearly", "land": Rect2i(372, 166, 128, 128), "at": Vector2i(396, 226), "strings": "em_strings", "soup": Vector2i(393, 228), "thing": ["em_lookout", Vector2i(405, 227), "The lookout", "Climb-up", "hunter", "From the top you can see the whole jungle. You can see where the camp was SUPPOSED to be."]}}
 
@@ -49,7 +49,7 @@ static func fed(skill: String) -> void:
 	if step(t) > was or proud(t): _grew(t)
 
 static func _grew(t: String) -> void:
-	Game.say("The fire in %s has grown. %s" % [TOWNS[t].name, "There are lanterns up, and there is soup." if not proud(t) else "They have built something, and they want you to see it. You can follow the smoke from here now."], Color("#7f0000"))
+	Game.say("The fire in %s has grown. %s" % [TOWNS[t].name, "There are lanterns up, and there's soup." if not proud(t) else "They've built something, and they want you to see it. You can follow the smoke from here now."], Color("#7f0000"))
 	Sfx.jingle("task_done" if proud(t) else "new_place")
 	var k := Packs.named("embers")
 	if k != null: k.call("dress")

@@ -1,7 +1,7 @@
 {
  "gi_sack": {
   "name": "Share of the spoils",
-  "examine": "It is tied up with string, and it is still a bit warm.",
+  "examine": "It's tied up with string, and it's still a bit warm.",
   "model": "sack",
   "col": "#a88a5a",
   "col2": "#6b4a2b",
@@ -10,7 +10,7 @@
  },
  "gi_hat": {
   "name": "Goose hat",
-  "examine": "It does not look like a goose. It looks like your head has been swallowed by one.",
+  "examine": "It doesn't look like a goose. It looks like your head has been swallowed by one.",
   "model": "plume_hat",
   "col": "#f4f4f0",
   "col2": "#f0902a",
@@ -50,7 +50,7 @@
  },
  "gi_tusk": {
   "name": "Barrow tusk",
-  "examine": "It has been a tooth, a landmark and a doorstop.",
+  "examine": "It's been a tooth, a landmark and a doorstop.",
   "model": "s_spear",
   "col": "#e8dcc0",
   "col2": "#6b4a2b",
@@ -120,7 +120,7 @@
  },
  "gi_cloak": {
   "name": "White Weight cloak",
-  "examine": "It is like being hugged by somebody who has not decided about you yet.",
+  "examine": "It's like being hugged by somebody who hasn't decided about you yet.",
   "model": "cape",
   "col": "#f0f4f8",
   "col2": "#a8c0d8",

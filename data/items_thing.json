@@ -1,7 +1,7 @@
 {
  "torn_page": {
   "name": "Scorched page",
-  "examine": "It was under the hearth for eighty years. It is in Gran Tallow's handwriting, and there is soup on it.",
+  "examine": "It was under the hearth for eighty years. It's in Gran Tallow's handwriting, and there's soup on it.",
   "value": 0,
   "model": "letter",
   "col": "#e8dcc0",

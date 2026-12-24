@@ -1,7 +1,7 @@
 {
  "hd_nettle": {
   "name": "Nettles",
-  "examine": "They are looking for a way through the bag.",
+  "examine": "They're looking for a way through the bag.",
   "model": "herb",
   "col": "#7a9a2a",
   "col2": "#4a6a1a",
@@ -10,7 +10,7 @@
  },
  "hd_frost": {
   "name": "Unmelted frost",
-  "examine": "It is nice and cool in there. It says so.",
+  "examine": "It's nice and cool in there. It says so.",
   "model": "icicles",
   "col": "#d8f0fa",
   "col2": "#a8d8ec",
@@ -19,7 +19,7 @@
  },
  "hd_down": {
   "name": "Thistledown",
-  "examine": "It weighs nothing, and it is thinking about leaving.",
+  "examine": "It weighs nothing, and it's thinking about leaving.",
   "model": "feather",
   "col": "#f0e4f4",
   "col2": "#c8a8d0",
@@ -28,7 +28,7 @@
  },
  "hd_ivy": {
   "name": "Old ivy",
-  "examine": "It has hold of the strap. Leave it, it is happy.",
+  "examine": "It has hold of the strap. Leave it, it's happy.",
   "model": "herb",
   "col": "#2f5a34",
   "col2": "#1f3a24",

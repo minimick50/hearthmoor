@@ -77,7 +77,7 @@ static func answer(how: String) -> void:
 	var n := coming()
 	var p: Player = Game.player
 	if n == null or n.tell.answer != "" or p.dying or p.stunned > 0: return
-	if how == "step" and Game.energy < BREATH: Game.say("You are too out of breath to step anywhere."); return
+	if how == "step" and Game.energy < BREATH: Game.say("You're too out of breath to step anywhere."); return
 	n.tell.answer = how
 	n.tell.good = 1.0 if left(n) <= late() else 0.0
 	match how:

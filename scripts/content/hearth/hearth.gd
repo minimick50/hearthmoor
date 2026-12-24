@@ -12,26 +12,26 @@ const HOUR_NAMES := [["First light", 0.03], ["Midday", 0.26], ["Late afternoon",
 ## through it, and any other tiles that it closes.
 const PLACES := {
 	"table": [Vector2i(57, 71), [5, 1], "ha_table", ["Eat", "Look-at"], "Everybody has a place. Nobody has ever agreed on which.", 1.0, false, []],
-	"lamps": [Vector2i(62, 64), [1, 1], "ha_lamps", [], "Somebody has to go up and light them all. It is always the same somebody.", 0.1, true, []],
+	"lamps": [Vector2i(62, 64), [1, 1], "ha_lamps", [], "Somebody has to go up and light them all. It's always the same somebody.", 0.1, true, []],
 	"beds": [Vector2i(65, 70), [5, 1], "ha_beds", ["Pick", "Look-at"], "The bees are doing the difficult part.", 0.8, false, []],
-	"oven": [Vector2i(71, 59), [2, 2], "ha_oven", ["Cook", "Look-at"], "It is always lit, and nothing ever burns in it. It smells of Sunday.", 2.2, false, []],
+	"oven": [Vector2i(71, 59), [2, 2], "ha_oven", ["Cook", "Look-at"], "It's always lit, and nothing ever burns in it. It smells of Sunday.", 2.2, false, []],
 	"swap": [Vector2i(54, 67), [2, 1], "ha_swap", ["Swap", "Look-at"], "LEAVE ONE, TAKE ONE. Under that, in another hand: NOT YOU, KEITH.", 2.1, false, []],
 	"ring": [Vector2i(68, 46), [5, 5], "ha_ring", [], "Sand, a rope, and a great deal of straw.", 1.0, true, []],
 	"band": [Vector2i(57, 57), [3, 3], "ha_band", ["Listen", "Look-at"], "Built for a brass band. They got two fiddles and a drum.", 2.6, false, []],
 	"tree": [Vector2i(54, 65), [1, 1], "ha_tree", ["Tie-a-ribbon", "Look-at"], "Nobody planted it. It was there in the morning, with the ribbons on.", 2.8, false, []],
 	"bench": [Vector2i(71, 66), [2, 1], "ha_bench", ["Look-at"], "Between them, the people who sit here have done everything at least once.", 1.0, false, []],
-	"arch": [Vector2i(53, 62), [1, 1], "ha_arch", [], "Two fires and a lantern, so that nobody can say they did not see it.", 0.1, true, [Vector2i(53, 60), Vector2i(53, 64)]],
+	"arch": [Vector2i(53, 62), [1, 1], "ha_arch", [], "Two fires and a lantern, so that nobody can say they didn't see it.", 0.1, true, [Vector2i(53, 60), Vector2i(53, 64)]],
 	"clock": [Vector2i(55, 51), [2, 2], "ha_clock", ["Wait", "Look-at"], "It says twenty to four. Give it time.", 7.5, false, []]}
 const FOLK := {
-	"ha_folk_1": ["Dilys Fennimore", "She has brought a cushion, and has not offered to share it.", Vector2i(60, 62), ["hair_bun", "bodice", "sleeves", "skirt", "shoes"], ["#e0b898", "#b8b4ac", "#6a4a7a", "#4a3a5a"]],
-	"ha_folk_2": ["Corin Latch", "He has a story. It is about a bucket.", Vector2i(64, 61), ["hair_side", "beard", "vest", "sleeves", "trousers", "boots"], ["#8a5a3a", "#2a1f18", "#8a5a2a", "#4a4438"]],
+	"ha_folk_1": ["Dilys Fennimore", "She has brought a cushion, and hasn't offered to share it.", Vector2i(60, 62), ["hair_bun", "bodice", "sleeves", "skirt", "shoes"], ["#e0b898", "#b8b4ac", "#6a4a7a", "#4a3a5a"]],
+	"ha_folk_2": ["Corin Latch", "He has a story. It's about a bucket.", Vector2i(64, 61), ["hair_side", "beard", "vest", "sleeves", "trousers", "boots"], ["#8a5a3a", "#2a1f18", "#8a5a2a", "#4a4438"]],
 	"ha_folk_3": ["Young Wenna", "She should be in bed. Nobody is going to be the one to say it.", Vector2i(61, 63), ["hair_tail", "tunic", "sleeves_short", "forearms", "trousers", "shoes"], ["#d8a078", "#8a4a2a", "#5f7a4a", "#5a4638"]],
 	"ha_folk_4": ["Mr Prosser", "He came for five minutes, a week ago.", Vector2i(63, 63), ["hair_bald", "moust", "jerkin", "sleeves", "trousers", "boots"], ["#c98a60", "#d8d4cc", "#3f6f8c", "#3a3440"]],
-	"ha_folk_5": ["Nan Thripp", "She has toasted something. It is not clear what it was.", Vector2i(60, 60), ["hair_long", "bodice", "sleeves", "apron", "skirt", "shoes"], ["#b07850", "#6f6f74", "#a8433a", "#4a2a2a"]]}
+	"ha_folk_5": ["Nan Thripp", "She's toasted something. It isn't clear what it was.", Vector2i(60, 60), ["hair_long", "bodice", "sleeves", "apron", "skirt", "shoes"], ["#b07850", "#6f6f74", "#a8433a", "#4a2a2a"]]}
 const PLAYERS := {
 	"ha_fiddle": ["Fiddler", "One of the two fiddles. The other one is only ever nearly here.", Vector2i(57, 58), ["hair_curly", "vest", "sleeves", "trousers", "shoes"], ["#8a5a3a", "#2a1f18", "#574271", "#2f2138"]],
 	"ha_drum": ["Drummer", "He knows one tune. He can do it at any speed.", Vector2i(59, 58), ["hair_crop", "goatee", "vest", "sleeves", "trousers", "shoes"], ["#e0b898", "#8a4a2a", "#574271", "#2f2138"]],
-	"ha_pipe": ["Piper", "Do not make her laugh.", Vector2i(58, 59), ["hair_tail", "vest", "sleeves", "skirt", "shoes"], ["#c98a60", "#c9a23a", "#574271", "#2f2138"]]}
+	"ha_pipe": ["Piper", "Don't make her laugh.", Vector2i(58, 59), ["hair_tail", "vest", "sleeves", "skirt", "shoes"], ["#c98a60", "#c9a23a", "#574271", "#2f2138"]]}
 
 func _init() -> void: id = "hearth"
 
@@ -40,9 +40,9 @@ static func evening() -> bool: return Hours.real() >= 0.56 and Hours.real() < 0.
 func tables() -> Dictionary:
 	var npcs := {
 		"ha_wilf": {"name": "Wilf Tallow", "examine": "Keeper of the Fire, it says on his coat. The coat has never been near one.", "model": "human", "look": "ha_wilf", "options": ["Talk-to"]},
-		"ha_old": {"name": "Hepzibah Crane", "examine": "She has been the best in the world at four things, and is tired of all of them.", "model": "human", "look": "ha_old", "options": ["Talk-to"], "if": func() -> bool: return Hearth.has("bench")},
-		"ha_pedlar": {"name": "Pedlar", "examine": "It is a different one every day. They all have the same hat.", "model": "human", "look": "ha_pedlar", "options": ["Talk-to", "Trade"], "shop": "ha_pedlar", "if": func() -> bool: return Hearth.has("arch")},
-		"ha_ned": {"name": "Straw Ned", "examine": "Forty years a scarecrow. He says that this is more sociable.", "model": "human", "look": "ha_ned", "options": ["Attack"], "level": 5, "hp": 9999, "atk": 1, "def": 1, "max": 2, "speed": 4, "aggressive": false, "style": "melee", "respawn": 5, "spar": true, "always": [], "drops": [], "if": func() -> bool: return Hearth.has("ring")}}
+		"ha_old": {"name": "Hepzibah Crane", "examine": "She's been the best in the world at four things, and is tired of all of them.", "model": "human", "look": "ha_old", "options": ["Talk-to"], "if": func() -> bool: return Hearth.has("bench")},
+		"ha_pedlar": {"name": "Pedlar", "examine": "It's a different one every day. They all have the same hat.", "model": "human", "look": "ha_pedlar", "options": ["Talk-to", "Trade"], "shop": "ha_pedlar", "if": func() -> bool: return Hearth.has("arch")},
+		"ha_ned": {"name": "Straw Ned", "examine": "Forty years a scarecrow. He says this is more sociable.", "model": "human", "look": "ha_ned", "options": ["Attack"], "level": 5, "hp": 9999, "atk": 1, "def": 1, "max": 2, "speed": 4, "aggressive": false, "style": "melee", "respawn": 5, "spar": true, "always": [], "drops": [], "if": func() -> bool: return Hearth.has("ring")}}
 	var looks := {
 		"ha_wilf": {"skin": "#e0b898", "hair": "#c9b8a0", "shirt": "#7a3a2a", "legs": "#3a3440", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_side", "moustache", "jerkin", "sleeves", "trousers", "boots"]},
 		"ha_old": {"skin": "#8a5a3a", "hair": "#e8e4dc", "shirt": "#3f6f8c", "legs": "#2f4a5a", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_bun", "bodice", "sleeves", "skirt", "shoes", "necklace"]},
@@ -53,8 +53,8 @@ func tables() -> Dictionary:
 			var here := d == FOLK
 			npcs[k] = {"name": d[k][0], "examine": d[k][1], "model": "human", "look": k, "options": ["Talk-to"], "if": (func() -> bool: return Hearth.step() >= 1 and evening()) if here else (func() -> bool: return Hearth.has("band") and evening())}
 			looks[k] = {"skin": d[k][4][0], "hair": d[k][4][1], "shirt": d[k][4][2], "legs": d[k][4][3], "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": d[k][3]}
-	var things := {"ha_hearth": {"name": "The Hearth", "model": "ha_cold", "opt": ["Look-at"], "ex": "The town is named after it. There is a bird's nest in it.", "size": [3, 3], "h": 1.4},
-		"ha_hive": {"name": "Beehive", "model": "ha_hive", "opt": ["Look-at"], "ex": "They are very busy, and they would like you to know it.", "h": 1.2, "gate": true, "if": func() -> bool: return Hearth.has("beds")}}
+	var things := {"ha_hearth": {"name": "The Hearth", "model": "ha_cold", "opt": ["Look-at"], "ex": "The town is named after it. There's a bird's nest in it.", "size": [3, 3], "h": 1.4},
+		"ha_hive": {"name": "Beehive", "model": "ha_hive", "opt": ["Look-at"], "ex": "They're very busy, and they'd like you to know it.", "h": 1.2, "gate": true, "if": func() -> bool: return Hearth.has("beds")}}
 	for m: String in PLACES:
 		var q: Array = PLACES[m]
 		things["ha_" + m] = {"name": Hearth.MAKE[m].name, "model": q[2], "opt": q[3], "ex": q[4], "size": q[1], "h": q[5], "free": q[6] or not q[7].is_empty(), "station": "range" if m == "oven" else "", "if": func() -> bool: return Hearth.has(m) or Hearth.site() == m}
@@ -143,7 +143,7 @@ func _flame() -> void:
 	o.pick_height = [0.9, 1.4, 1.9, 2.0, 5.0][big]
 	o.def.options = ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if Embers.TOWNS.keys().any(Embers.proud) else []) if burning else (["Light", "Look-at"] if Quest.at("keeping", 2) or Tales.cold("home") else ["Look-at"])
 	if burning and Packs.named("thing") != null: o.def.options = Packs.named("thing").call("at_hearth") + o.def.options
-	o.def.examine = "Everything that anybody has done lately is in there somewhere." if burning else "It has gone out. People are standing round it, not saying so." if Hearth.lit() else "The town is named after it. There is a bird's nest in it."
+	o.def.examine = "Everything that anybody has done lately is in there somewhere." if burning else "It's gone out. People are standing round it, not saying so." if Hearth.lit() else "The town is named after it. There's a bird's nest in it."
 	Game.world.set_fire("hearth", o.position + Vector3(0, 1.3, 0), [0.0, 7.0 + s * 0.7, 1.6 + s * 0.12, "#ff9a4a"] if big > 0 else [])
 	for m: String in ["oven", "clock", "arch", "lamps"]:
 		var q := _thing(m)
@@ -223,12 +223,12 @@ func act(o: WorldObject, opt: String) -> bool:
 	if opt == "Give":
 		var n := Hearth.give()
 		if n == 0: Game.say("It still wants %s. You have none of that on you." % Hearth.wanted()); View.open()
-		elif Hearth.site() == m: Game.say("That is %d thing%s in. It still wants %s." % [n, "" if n == 1 else "s", Hearth.wanted()])
+		elif Hearth.site() == m: Game.say("That's %d thing%s in. It still wants %s." % [n, "" if n == 1 else "s", Hearth.wanted()])
 		return true
-	if opt == "Look-at": Game.say(o.def.examine if Hearth.has(m) else "It is going to be %s. It still wants %s." % [Hearth.MAKE[m].name, Hearth.wanted()]); return true
+	if opt == "Look-at": Game.say(o.def.examine if Hearth.has(m) else "It's going to be %s. It still wants %s." % [Hearth.MAKE[m].name, Hearth.wanted()]); return true
 	if opt == "Cook": return false
 	if opt != "Wait" and opt != "Listen" and Hearth.used(m):
-		Game.say({"table": "You have had yours today. People are looking.", "beds": "Leave some for the bees. There will be more tomorrow.", "swap": "One a day. It says so, and then it says KEITH.", "tree": "One wish a day. It is a small tree."}[m])
+		Game.say({"table": "You've had yours today. People are looking.", "beds": "Leave some for the bees. There'll be more tomorrow.", "swap": "One a day. It says so, and then it says KEITH.", "tree": "One wish a day. It's a small tree."}[m])
 		return true
 	match m:
 		"table":
@@ -254,7 +254,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			Game.say("You tie a ribbon on, and wish. It would be bad luck to say what for, but it was for something rare off something large.")
 		"band":
 			p.model.play(["dance", "clap"].pick_random(), 2.4)
-			Game.say("It is a jig, or possibly two." if evening() else "There is nobody in it. They start at dusk, or when they find the drum.")
+			Game.say("It's a jig, or possibly two." if evening() else "There's nobody in it. They start at dusk, or when they find the drum.")
 		"swap": View.swap()
 		"clock": _wait()
 	return true
@@ -278,7 +278,7 @@ func catch() -> void:
 	Sfx.play("fire")
 	dress()
 	Game.world.burst(hearth().position + Vector3(0, 1.0, 0), Color("#ffb050"), 40)
-	for n in Game.world.npcs: if n.id == "ha_wilf": n.say("Oh. Oh, that's HOT. Nobody said that it'd be hot.", 5.0); n.play("cheer", 1.6)
+	for n in Game.world.npcs: if n.id == "ha_wilf": n.say("Oh. Oh, that's HOT. Nobody said it'd be hot.", 5.0); n.play("cheer", 1.6)
 
 func _light() -> void:
 	if not Quest.at("keeping", 2): return
@@ -304,14 +304,14 @@ func _sit() -> void:
 
 func _wait() -> void:
 	var names: Array = HOUR_NAMES.map(func(h: Array) -> String: return h[0])
-	Game.hud.choose("The porch is dry, and there is a seat in it. Wait until when?", names + ["Never mind"], func(i: int) -> void:
+	Game.hud.choose("The porch is dry, and there's a seat in it. Wait until when?", names + ["Never mind"], func(i: int) -> void:
 		if i >= HOUR_NAMES.size(): return
 		var by := fposmod(float(HOUR_NAMES[i][1]) - Hours.real(), 1.0)
 		await Scene.fade_out(0.6)
 		Game.flags["waited"] = fposmod(float(Game.flags.get("waited", 0.0)) + by, 1.0)
 		Sfx.play("bell")
 		await Scene.fade_in(0.8)
-		Game.say("The clock strikes something. It is %s." % Hours.title().to_lower()))
+		Game.say("The clock strikes something. It's %s." % Hours.title().to_lower()))
 
 # ---------------------------------------------------------------- the first minute
 ## A new game begins here: the town, the fire that is out, and somebody coming up the road.
@@ -330,7 +330,7 @@ func arrive() -> void:
 	await Scene.look(Vector2i(62, 61), 62.0, 15.0, 9.0, 0.0)
 	Scene.look(Vector2i(62, 61), 24.0, 17.0, 7.5, 9.0)
 	await Scene.fade_in(1.6)
-	await Scene.caption("There is a town on the moor that was named after its fire.", 3.8)
+	await Scene.caption("There's a town on the moor that was named after its fire.", 3.8)
 	await Scene.caption("The fire has been out for eighty years.", 3.4)
 	Scene.walk(p, Vector2i(59, 62))
 	await Scene.look(Vector2i(56, 62), 78.0, 13.0, 9.0, 3.0)
@@ -375,9 +375,9 @@ func _wilf(t: Talk) -> void:
 		0:
 			await t.npc("Afternoon. I keep the fire.")
 			await t.me("There isn't a fire.")
-			await t.npc("No. I was taken on to KEEP it. Nobody said that it'd be out. It went out eighty years ago, and there's been a Keeper every day since. It's a very quiet job.")
+			await t.npc("No. I was taken on to KEEP it. Nobody said it'd be out. It went out eighty years ago, and there's been a Keeper every day since. It's a very quiet job.")
 			await t.me("Couldn't you just light it?")
-			await t.npc("We've tried. It isn't wood that it wants. My gran said that it burns on what folk have been DOING, and then they tell it. And what do we do? We stand about in the same place and say the same three things.")
+			await t.npc("We've tried. It isn't wood it wants. My gran said it burns on what folk have been DOING, and then they tell it. And what do we do? We stand about in the same place and say the same three things.")
 			await t.npc("You, though. I've been watching you. You go off. You come back with FISH.")
 			if await Quest.offer(t, "keeping", "I'll give it something to burn.", "I like it cold."):
 				await t.npc("Do a bit of three different things. Anything at all. Chop, dig, cook, hit somebody. Ten goes at each'd be plenty. Then come and tell me, and we'll see if it catches.")
@@ -402,7 +402,7 @@ func _wilf(t: Talk) -> void:
 				1:
 					await t.npc("Something different. The first few goes at a thing, it leaps up. By the hundredth it's only being polite. Then you do something else, and up it goes again.")
 					await t.npc("It does like a big story, mind. A quest. Something enormous falling over.")
-				2: await t.npc("Sit down by it once a day and tell it what you've done. It'll pick a few things that you've been neglecting, and you'll learn those faster until the next day. Gran called it nagging.")
+				2: await t.npc("Sit down by it once a day and tell it what you've done. It'll pick a few things you've been neglecting, and you'll learn those faster until the next day. Gran called it nagging.")
 				3: pass
 
 func _old(t: Talk) -> void:

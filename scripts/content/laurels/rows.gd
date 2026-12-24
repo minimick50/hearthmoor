@@ -17,12 +17,12 @@ static func tables() -> Dictionary:
 	var steps := {}
 	for i in Map.COURSE.size(): steps["la_step_%d" % i] = {"name": Map.COURSE[i][5], "model": Map.COURSE[i][6], "opt": [{"jump": "Hop-over", "climb": "Climb-over", "balance": "Walk-along"}[Map.COURSE[i][4]], "Look-at"], "ex": Map.COURSE[i][7], "h": 1.4}
 	var things := {
-		"kingswood": {"name": "Kingswood tree", "model": "la_kingswood", "opt": ["Chop down"], "ex": "Very tall, very straight, and it does not think much of you.", "h": 4.2, "stump": "stump_big"},
-		"laurel": {"name": "Great laurel", "model": "la_laurel", "opt": ["Chop down"], "ex": "Wreaths have been cut from it for six hundred years. It has kept count.", "h": 3.2, "stump": "stump_big"},
+		"kingswood": {"name": "Kingswood tree", "model": "la_kingswood", "opt": ["Chop down"], "ex": "Very tall, very straight, and it doesn't think much of you.", "h": 4.2, "stump": "stump_big"},
+		"laurel": {"name": "Great laurel", "model": "la_laurel", "opt": ["Chop down"], "ex": "Wreaths have been cut from it for six hundred years. It's kept count.", "h": 3.2, "stump": "stump_big"},
 		"fish_doze": {"name": "Snoring water", "model": "", "opt": ["Doze"], "ex": "Something down there is asleep. It seems like a good idea.", "far": 3, "h": 0.6, "icon": "fishing"},
-		"fish_regal": {"name": "Golden swirl", "model": "", "opt": ["Present-fly"], "ex": "It is waiting to be asked properly.", "far": 3, "h": 0.6, "icon": "fishing"},
+		"fish_regal": {"name": "Golden swirl", "model": "", "opt": ["Present-fly"], "ex": "It's waiting to be asked properly.", "far": 3, "h": 0.6, "icon": "fishing"},
 		"la_stairs": {"name": "Cellar steps", "model": "stairs_down", "opt": ["Climb-down"], "ex": "THE TROPHY ROOM. PLEASE DO NOT FEED THE TROPHIES.", "h": 1.0},
-		"la_door": {"name": "Very large door", "model": "la_bigdoor", "opt": ["Go-through"], "ex": "There is a brass plate: GRIZELDA. DO NOT RING. I WILL KNOW.", "h": 3.0},
+		"la_door": {"name": "Very large door", "model": "la_bigdoor", "opt": ["Go-through"], "ex": "There's a brass plate: GRIZELDA. DO NOT RING. I WILL KNOW.", "h": 3.0},
 		"la_door_back": {"name": "Very large door", "model": "la_bigdoor", "opt": ["Go-through"], "ex": "The way out. Nobody would blame you.", "h": 3.0},
 		"la_bell": {"name": "Visitors' book", "model": "podium", "opt": ["Read"], "ex": "Nine signatures. Eight are slightly burnt.", "h": 1.4},
 		"la_plinth": {"name": "Empty plinth", "model": "la_plinth", "opt": ["Work-on", "Look-at"], "ex": "Somebody is supposed to be on top of it.", "h": 1.6},
@@ -60,7 +60,7 @@ static func tables() -> Dictionary:
 	"RESTS": {"laurels": ["laurels_lawn"]},
 	"COLLECTION": {"The Laurels": ["kingswood_logs", "laurel_logs", "gloam_ore", "raw_dozer", "raw_regal", "la_velvet", "la_brush", "gloam_axe", "gloam_pickaxe", "gloam_shield", "la_kingsbow", "la_kingslong", "la_cloak", "la_mitts", "la_wreath", "la_slippers", "la_toothpick", "la_scale"]},
 	"QUESTS": {"laurels": {"giver": "la_matron", "name": "Resting on Their Laurels", "points": 3, "region": "The Laurels", "level": "Hard", "length": "Medium", "start": "Take the ship from Saltwhistle Docks to the Laurels, and talk to Matron Plumtree in the clubhouse.", "needs": {"quests": ["king"], "points": 15, "skills": {"cooking": 60, "agility": 50}, "combat": 70}, "bring": ["cake", "shark"], "icon": "la_wreath",
-		"stages": {1: "It is the Founders' Dinner, and nobody will sit with anybody. Matron Plumtree wants me to find out why. I should talk to Sir Barnaby on the lawn, Dame Hesper by the altar and Old Nock at the pond.", 2: "It is all one argument. Forty years ago the three of them killed a dragon called Grizelda, and each says that it was them who did it. Matron looked at me oddly, and said that I should ask Grizelda. She is in the Trophy Room, under the north-west of the island, behind the very large door.", 3: "Grizelda is alive, retired, and very cross about it. She will come to dinner if somebody fights her properly first. Nobody has, for forty years. I should bring good food, and ask her for a match.", 4: "She lost, and she has not been so happy in years. Now for the dinner. Matron needs three cakes and three cooked grinners.", 5: "Everybody is in the clubhouse. I should talk to Matron Plumtree when I am ready to sit down."},
+		"stages": {1: "It's the Founders' Dinner, and nobody will sit with anybody. Matron Plumtree wants me to find out why. I should talk to Sir Barnaby on the lawn, Dame Hesper by the altar and Old Nock at the pond.", 2: "It's all one argument. Forty years ago the three of them killed a dragon called Grizelda, and each says it was them who did it. Matron looked at me oddly, and said I should ask Grizelda. She's in the Trophy Room, under the north-west of the island, behind the very large door.", 3: "Grizelda is alive, retired, and very cross about it. She'll come to dinner if somebody fights her properly first. Nobody has, for forty years. I should bring good food, and ask her for a match.", 4: "She lost, and she hasn't been so happy in years. Now for the dinner. Matron needs three cakes and three cooked grinners.", 5: "Everybody is in the clubhouse. I should talk to Matron Plumtree when I am ready to sit down."},
 		"rewards": {"xp": {"hitpoints": 12000, "cooking": 9000, "prayer": 9000}, "items": [["la_wreath", 1]], "text": ["The Vows of the Champion, the Falcon and the Moon, from levels 70, 74 and 77 Vows", "Road to the Laurels, from level 84 Spellwork", "Grizelda will fight you again whenever you like"]}}},
 	"DIARIES": {"laurels": {"name": "The Laurels", "giver": "la_steward", "tiers": {
 		"easy": {"tasks": [["la_e1", "Rest in the hammock", {"do": ["rest", "laurels"]}], ["la_e2", "Talk to Sir Barnaby", {"do": ["talk", "la_barnaby"]}]], "rewards": {"items": [["advice_2", 1], ["coins", 5000]]}},
@@ -78,23 +78,23 @@ static func _npcs() -> Dictionary:
 		d.merge(extra, true)
 		return d
 	return {
-	"la_matron": here.call("la_matron", "Matron Plumtree", "She has faced down eleven dragons' worth of heroes, before breakfast.", ["Talk-to"]),
+	"la_matron": here.call("la_matron", "Matron Plumtree", "She's faced down eleven dragons' worth of heroes, before breakfast.", ["Talk-to"]),
 	"la_steward": here.call("la_steward", "Crumpsall", "The steward. He was a henchman, once. He misses the hours.", ["Talk-to", "Trade"], {"shop": "laurels"}),
 	"la_loam": here.call("la_loam", "Professor Loam", "He once talked a forest out of a war. Now he does onions.", ["Talk-to", "Trade"], {"shop": "laurels_garden"}),
-	"la_barnaby": here.call("la_barnaby", "Sir Barnaby Strake", "He killed nine dragons. He will tell you about all twelve.", ["Talk-to"]),
-	"la_hesper": here.call("la_hesper", "Dame Hesper Locke", "She turned back an army with one word. She will not say which.", ["Talk-to"]),
+	"la_barnaby": here.call("la_barnaby", "Sir Barnaby Strake", "He killed nine dragons. He'll tell you about all twelve.", ["Talk-to"]),
+	"la_hesper": here.call("la_hesper", "Dame Hesper Locke", "She turned back an army with one word. She won't say which.", ["Talk-to"]),
 	"la_nock": here.call("la_nock", "Old Nock", "He could shoot the wings off a fly. The fly's family have never forgotten it.", ["Talk-to"]),
 	"la_mabel": here.call("la_mabel", "Fingers Mabel", "Check your pockets. No, the other ones.", ["Talk-to", "Pickpocket"]),
 	"la_crabtree": here.call("la_crabtree", "Bosun Crabtree", "He rowed round the world to get away from the sea.", ["Talk-to", "Travel"], {"travel": ["ship", "laurels"]}),
 	"la_mate": here.call("la_mate", "Crabtree's mate", "She holds the boat, and the opinions.", ["Talk-to", "Travel"], {"travel": ["ship", "saltwhistle"]}),
-	"la_knight": here.call("la_knight", "Retired knight", "He is not asleep. He is resting his visor.", ["Pickpocket", "Talk-to"]),
-	"la_grizelda": {"name": "Grizelda", "examine": "She is knitting something with four arms.", "model": "ridge_drake", "scale": 1.5, "size": 3, "options": ["Talk-to", "Spar"], "if": func() -> bool: return not Grizel.out()},
-	"la_boss": fight.call(158, 430, 124, 104, 19, {"name": "Grizelda, Dragon", "examine": "She has put her knitting down.", "model": "ridge_drake", "scale": 1.7, "size": 3, "boss": true, "called": true, "acc": 40, "brain": Grizel.brain, "always": [["gloam_bones", 1, 1]], "drops": [["coins", 9000, 26000, 30], ["sunsteel_platebody", 1, 1, 8], ["gloam_ore", 2, 5, 14], ["uncut_diamond", 3, 6, 12], ["dusk_rune", 40, 90, 14], ["evenbell_seed", 1, 3, 10], ["shark", 6, 12, 12]], "rare": [["la_slippers", 40], ["la_toothpick", 60], ["la_scale", 60], ["pet_knit", 120]]}),
+	"la_knight": here.call("la_knight", "Retired knight", "He isn't asleep. He's resting his visor.", ["Pickpocket", "Talk-to"]),
+	"la_grizelda": {"name": "Grizelda", "examine": "She's knitting something with four arms.", "model": "ridge_drake", "scale": 1.5, "size": 3, "options": ["Talk-to", "Spar"], "if": func() -> bool: return not Grizel.out()},
+	"la_boss": fight.call(158, 430, 124, 104, 19, {"name": "Grizelda, Dragon", "examine": "She's put her knitting down.", "model": "ridge_drake", "scale": 1.7, "size": 3, "boss": true, "called": true, "acc": 40, "brain": Grizel.brain, "always": [["gloam_bones", 1, 1]], "drops": [["coins", 9000, 26000, 30], ["sunsteel_platebody", 1, 1, 8], ["gloam_ore", 2, 5, 14], ["uncut_diamond", 3, 6, 12], ["dusk_rune", 40, 90, 14], ["evenbell_seed", 1, 3, 10], ["shark", 6, 12, 12]], "rare": [["la_slippers", 40], ["la_toothpick", 60], ["la_scale", 60], ["pet_knit", 120]]}),
 	"la_kin": fight.call(60, 34, 60, 30, 5, {"name": "Grandchild", "examine": "Sticky, loud and slightly on fire.", "model": "drake", "scale": 0.45, "called": true, "always": [], "drops": [], "speed": 4}),
 	"la_ogre": fight.call(112, 140, 92, 80, 13, {"name": "Semi-retired ogre", "examine": "He only smashes at weekends now.", "model": "human", "look": "la_ogre", "scale": 1.6, "size": 2, "always": [["big_bones", 1, 1]], "drops": DROPS.la_ogre}),
-	"la_lich": fight.call(126, 118, 108, 82, 14, {"name": "Emeritus lich", "examine": "He keeps his soul in a biscuit tin. It is a different tin each week, and he has lost track.", "model": "human", "look": "la_lich", "style": "magic", "range": 6, "slayer": 85, "guard": {"melee": 1.0, "ranged": 0.8, "magic": 1.5}, "always": [["tr_old_bones", 1, 1]], "drops": DROPS.la_lich}),
+	"la_lich": fight.call(126, 118, 108, 82, 14, {"name": "Emeritus lich", "examine": "He keeps his soul in a biscuit tin. It's a different tin each week, and he's lost track.", "model": "human", "look": "la_lich", "style": "magic", "range": 6, "slayer": 85, "guard": {"melee": 1.0, "ranged": 0.8, "magic": 1.5}, "always": [["tr_old_bones", 1, 1]], "drops": DROPS.la_lich}),
 	"la_drake": fight.call(138, 172, 116, 98, 16, {"name": "Gloam drake", "examine": "A niece.", "model": "ridge_drake", "scale": 1.0, "size": 2, "slayer": 92, "element": "water", "alt": "magic", "range": 4, "always": [["gloam_bones", 1, 1]], "drops": DROPS.la_drake}),
-	"la_hare": {"name": "Velvet hare", "examine": "It has never been hurried in its life.", "model": "hopper", "tint": {"body": "#9a6a8a"}, "scale": 1.0, "respawn": 25},
+	"la_hare": {"name": "Velvet hare", "examine": "It's never been hurried in its life.", "model": "hopper", "tint": {"body": "#9a6a8a"}, "scale": 1.0, "respawn": 25},
 	"la_badger": {"name": "Gentleman badger", "examine": "He looks as if he is about to complain to somebody.", "model": "critter", "tint": {"body": "#2a2a30", "wing": "#f0f0ec"}, "scale": 1.7, "respawn": 28}}
 
 static func _looks() -> Dictionary: return {

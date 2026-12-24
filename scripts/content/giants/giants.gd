@@ -22,14 +22,14 @@ static func flag(k: String) -> float: return float(Game.flags.get(k, 0.0))
 
 func tables() -> Dictionary:
 	var npcs := {
-		"gi_goose": {"name": "The Great Goose", "examine": "It is the same as a goose, but it has thought about it.", "where": "the fields of Millbrook Farm", "model": "goose", "scale": 6.0, "size": 3, "level": 25, "hp": 420, "atk": 26, "def": 12, "max": 5, "speed": 5, "element": "fire"},
-		"gi_crab": {"name": "Old Shellback", "examine": "There is a small tree growing on it. It has a bird in it.", "where": "Pincer Beach", "model": "crab", "tint": {"body": "#c8623a", "wing": "#7a3324"}, "scale": 3.6, "size": 3, "level": 45, "hp": 800, "atk": 44, "def": 34, "max": 8, "speed": 5, "element": "air", "guard": {"magic": 0.8}},
+		"gi_goose": {"name": "The Great Goose", "examine": "It's the same as a goose, but it has thought about it.", "where": "the fields of Millbrook Farm", "model": "goose", "scale": 6.0, "size": 3, "level": 25, "hp": 420, "atk": 26, "def": 12, "max": 5, "speed": 5, "element": "fire"},
+		"gi_crab": {"name": "Old Shellback", "examine": "There's a small tree growing on it. It has a bird in it.", "where": "Pincer Beach", "model": "crab", "tint": {"body": "#c8623a", "wing": "#7a3324"}, "scale": 3.6, "size": 3, "level": 45, "hp": 800, "atk": 44, "def": 34, "max": 8, "speed": 5, "element": "air", "guard": {"magic": 0.8}},
 		"gi_boar": {"name": "The Barrow Hog", "examine": "The barrow is still on it, in places.", "where": "Greyoak Forest", "model": "barrow_hog", "scale": 3.2, "size": 3, "level": 65, "hp": 1250, "atk": 62, "def": 48, "max": 11, "speed": 5, "element": "fire"},
-		"gi_boiler": {"name": "Big Bertha", "examine": "She used to heat a town. She would like to again.", "where": "the Tor, in the Kettle Hills", "model": "automaton", "scale": 2.8, "size": 3, "level": 85, "hp": 1800, "atk": 78, "def": 66, "max": 14, "speed": 5, "element": "water", "guard": {"ranged": 1.2}},
-		"gi_scorpion": {"name": "Grandmother Sting", "examine": "She has had four thousand children, and you are not one of them.", "where": "the Walking Dunes", "model": "sands_scorpion", "tint": {"body": "#7a3626", "wing": "#3f1d1a"}, "scale": 3.4, "size": 3, "level": 100, "hp": 2300, "atk": 90, "def": 78, "max": 16, "speed": 5, "element": "water"},
-		"gi_bear": {"name": "The White Weight", "examine": "From a distance you had thought that it was a hill.", "where": "the Slates, on the Roof", "model": "snow_bear", "tint": {"body": "#eef0ee"}, "scale": 2.9, "size": 3, "level": 120, "hp": 3000, "atk": 102, "def": 90, "max": 19, "speed": 5, "element": "fire"},
+		"gi_boiler": {"name": "Big Bertha", "examine": "She used to heat a town. She'd like to again.", "where": "the Tor, in the Kettle Hills", "model": "automaton", "scale": 2.8, "size": 3, "level": 85, "hp": 1800, "atk": 78, "def": 66, "max": 14, "speed": 5, "element": "water", "guard": {"ranged": 1.2}},
+		"gi_scorpion": {"name": "Grandmother Sting", "examine": "She's had four thousand children, and you're not one of them.", "where": "the Walking Dunes", "model": "sands_scorpion", "tint": {"body": "#7a3626", "wing": "#3f1d1a"}, "scale": 3.4, "size": 3, "level": 100, "hp": 2300, "atk": 90, "def": 78, "max": 16, "speed": 5, "element": "water"},
+		"gi_bear": {"name": "The White Weight", "examine": "From a distance you had thought it was a hill.", "where": "the Slates, on the Roof", "model": "snow_bear", "tint": {"body": "#eef0ee"}, "scale": 2.9, "size": 3, "level": 120, "hp": 3000, "atk": 102, "def": 90, "max": 19, "speed": 5, "element": "fire"},
 		"gi_helper": {"name": "Adventurer", "examine": "They ran all the way here.", "model": "human", "look": "gi_helper", "options": ["Feed", "Cheer-on"], "called": true},
-		"gi_nettie": {"name": "Nettie Bellows", "examine": "She can be heard in Tallowgate. She has checked.", "model": "human", "look": "gi_nettie", "options": ["Talk-to", "Big-ones"]}}
+		"gi_nettie": {"name": "Nettie Bellows", "examine": "She can be heard in Tallowgate. She's checked.", "model": "human", "look": "gi_nettie", "options": ["Talk-to", "Big-ones"]}}
 	for k: String in BIG: npcs[k].merge({"boss": true, "called": true, "style": "melee", "respawn": 999999, "always": [], "drops": []})
 	return {
 		"NPCS": npcs,
@@ -336,7 +336,7 @@ func killed(n: Npc) -> void:
 func _pay(name: String) -> void:
 	var s := share() + _fed * 0.04
 	for h: Dictionary in _team: if is_instance_valid(h.n): h.n.play("cheer", 1.5)
-	if s < 0.015 and _seen < 60: Game.say("%s is down. You did not have much to do with it." % name, Color("#2050a0"))
+	if s < 0.015 and _seen < 60: Game.say("%s is down. You didn't have much to do with it." % name, Color("#2050a0"))
 	else:
 		var sacks := 1 + (1 if s >= 0.12 else 0) + (1 if s >= 0.33 else 0)
 		var bag := _now
@@ -401,14 +401,14 @@ func _cart() -> void:
 	var ring := Hazard.around(c, 7, true)
 	var home := _room(c)
 	ring = ring.filter(func(q: Vector2i) -> bool: return Game.world.paths.same_area(q, home))
-	Actions.travel_fade(ring.pick_random() if not ring.is_empty() else home, "It is a very fast cart. You arrive slightly before your stomach does.")
+	Actions.travel_fade(ring.pick_random() if not ring.is_empty() else home, "It's a very fast cart. You arrive slightly before your stomach does.")
 
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	if who != "gi_nettie": return false
 	await t.npc("OH! HELLO! ...Sorry. Hello. I do the shouting. When something big turns up, I tell people, and people come.")
 	match await t.ask(["What sort of big?", "Is there one now?", "What do I get?", "Goodbye."]):
 		0:
-			await t.npc("A goose. A crab. A hog. A boiler with legs. There are six that I know of. They don't stay dead, they just stay down for a bit.")
+			await t.npc("A goose. A crab. A hog. A boiler with legs. There are six I know of. They don't stay dead, they just stay down for a bit.")
 			await t.npc("Never mind your level. They go easy on you if you're new. If you can't hit it, bring sandwiches: there's always somebody who needs one, and that counts.")
 		1: t.leave(); _ask()
 		2: await t.npc("A sack. More than one, if you do a lot of it. Everybody gets a share. That's the only rule, and I made it up, and nobody's argued, because I'd only shout.")

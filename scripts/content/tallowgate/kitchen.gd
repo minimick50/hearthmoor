@@ -4,13 +4,13 @@ extends RefCounted
 const DISHES := {
 	"Baked trout": ["Something that used to swim and would rather not talk about it.", "I want to be looked at while I eat."],
 	"Baked potato": ["Whatever is brown and hot and came out of the ground.", "It should have a jacket. I don't, and look at me."],
-	"Cake": ["I am not hungry. I am sad.", "It's my birthday and nobody has said anything."],
+	"Cake": ["I'm not hungry. I'm sad.", "It's my birthday and nobody has said anything."],
 	"Bread and butter": ["Whatever is cheapest, and then the bill.", "I'd like to hear a crust."],
 	"Boiled egg": ["Something that was nearly somebody.", "I'll need a very small spoon."],
-	"Onion soup": ["I would like to cry, but for a reason.", "Something with layers. In a bowl."],
+	"Onion soup": ["I'd like to cry, but for a reason.", "Something with layers. In a bowl."],
 	"Steak": ["It should have had a name.", "I want to hear it was told about me."],
 	"Strawberries": ["Red, sweet, and wearing its seeds on the outside.", "Something I could eat on a lawn."],
-	"Cabbage": ["My doctor chose it. I am being punished.", "Green. I'd like it to squeak."],
+	"Cabbage": ["My doctor chose it. I'm being punished.", "Green. I'd like it to squeak."],
 	"Lobster": ["Something expensive that puts up a fight.", "I'll need a hammer and a bib."],
 	"Glass of milk": ["I'm not eating. I'm waiting for my teeth.", "White, cold, and no trouble to anyone."],
 	"Roast chicken": ["A bird that has stopped arguing.", "Two of us want a leg and we've brought a third."]}
@@ -72,7 +72,7 @@ static func talk(t: Talk) -> void:
 			await t.me("It's a salad.")
 			await t.npc("Then warm it up and call it something else.")
 			while await t.ask(["I'll work a shift. (Eight orders)", "How am I doing?", "Goodbye."]) < 2:
-				await t.note("You have served %s dishes. Mitts are given at 50, 150, 400, 900 and 2,000." % Ui.commas(served()))
+				await t.note("You've served %s dishes. Mitts are given at 50, 150, 400, 900 and 2,000." % Ui.commas(served()))
 				if await t.ask(["Start the shift.", "Not now."]) != 0: return
 				var right := await shift(t)
 				Game.add_xp("cooking", right * (12.0 + Game.lvl("cooking") * 1.2))
@@ -90,7 +90,7 @@ static func _evening(t: Talk) -> void:
 
 static func _critic(t: Talk) -> void:
 	await t.note("The critic is a very large man in a very small false moustache. He looks at the Trout in an Embarrassing Sauce for some time.")
-	await t.note("\"It is red,\" he writes. \"It was sorry. So was I.\" He eats the plate as well.")
+	await t.note("\"It's red,\" he writes. \"It was sorry. So was I.\" He eats the plate as well.")
 	await t.npc("He ate the plate. Nobody has ever eaten the plate. Come back whenever you want a shift. I'll shout, but I'll mean it nicely.")
 	Quest.finish("crumb")
 	await _mitts(t)

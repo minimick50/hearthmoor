@@ -1,7 +1,7 @@
 {
  "final_notice": {
   "name": "Final Notice",
-  "examine": "There will be no further letters.",
+  "examine": "There'll be no further letters.",
   "value": 320000,
   "model": "sword",
   "col": "#2a2a33",
@@ -53,7 +53,7 @@
  },
  "last_word": {
   "name": "The Last Word",
-  "examine": "Everybody wants it. It fires arrows, and it is not fussy which.",
+  "examine": "Everybody wants it. It fires arrows, and it isn't fussy which.",
   "value": 320000,
   "model": "crossbow",
   "col": "#2a2a33",
@@ -96,7 +96,7 @@
  },
  "page_seven": {
   "name": "Page seven",
-  "examine": "Twelve sums, in very neat ink. Somebody was in a hurry, or was not.",
+  "examine": "Twelve sums, in very neat ink. Somebody was in a hurry, or wasn't.",
   "value": 0,
   "model": "letter",
   "col": "#f0e8d0",
@@ -132,7 +132,7 @@
  },
  "carpet_bag": {
   "name": "Carpet bag",
-  "examine": "It keeps the six best things that you find in the Forfeit safe. Nobody has ever been allowed to search it.",
+  "examine": "It keeps the six best things you find in the Forfeit safe. Nobody has ever been allowed to search it.",
   "value": 0,
   "model": "bag",
   "col": "#8a3a4a",
@@ -150,7 +150,7 @@
  },
  "ledger_shield": {
   "name": "Paperweight",
-  "examine": "A door-sized iron book. It is all bad news, and none of it gets through.",
+  "examine": "A door-sized iron book. It's all bad news, and none of it gets through.",
   "value": 190000,
   "model": "slab",
   "col": "#5a5a62",
@@ -213,7 +213,7 @@
  },
  "good_cushion": {
   "name": "A very good cushion",
-  "examine": "It has soaked up a lot, over the years.",
+  "examine": "It's soaked up a lot, over the years.",
   "value": 70000,
   "model": "cushion",
   "col": "#7a2f4a",
@@ -293,7 +293,7 @@
  },
  "gilt_carp": {
   "name": "Cooked gilt carp",
-  "examine": "It was somebody's pride and joy. Now it is lunch.",
+  "examine": "It was somebody's pride and joy. Now it's lunch.",
   "value": 460,
   "model": "carp",
   "col": "#a8662a",
@@ -321,7 +321,7 @@
  },
  "bond_order": {
   "name": "Final reminder",
-  "examine": "It is printed in red. It is always printed in red.",
+  "examine": "It's printed in red. It's always printed in red.",
   "value": 260,
   "model": "letter",
   "col": "#d86a5a",

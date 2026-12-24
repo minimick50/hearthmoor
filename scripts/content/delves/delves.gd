@@ -23,13 +23,13 @@ static func shut(lv: int) -> bool: return cleared(lv) == 0 and not (Tricks.lv ==
 func tables() -> Dictionary:
 	var things := {
 		"dl_out": {"name": "Rope", "model": "dl_rope", "opt": ["Climb-out"], "ex": "Orla's rope. It has knots in it, and a biscuit.", "h": 2.4},
-		"dl_chest": {"name": "Heavy chest", "model": "strongbox", "opt": ["Open"], "ex": "It opens for whoever beat the last person to say that it was theirs.", "h": 1.0},
-		"dl_cache": {"name": "Delver's cache", "model": "crate", "opt": ["Search"], "ex": "Somebody left this for the next person, and then did not come back.", "h": 0.9}}
+		"dl_chest": {"name": "Heavy chest", "model": "strongbox", "opt": ["Open"], "ex": "It opens for whoever beat the last person to say it was theirs.", "h": 1.0},
+		"dl_cache": {"name": "Delver's cache", "model": "crate", "opt": ["Search"], "ex": "Somebody left this for the next person, and then didn't come back.", "h": 0.9}}
 	things.merge(Tricks.OBJECTS)
 	things.merge(Bosses.OBJECTS)
 	for d in R.ALL:
 		things["dl_in_%d" % d.lv] = {"name": "%s (level %d)" % [d.mouth[1], d.lv], "model": d.mouth[0], "opt": ["Enter", "Look-at"], "ex": "%s. Orla has chalked %d on it." % [d.name, d.lv], "h": TALL.get(d.mouth[0], 1.6), "size": WIDE.get(d.mouth[0], [3, 2])}
-		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It is waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
+		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It's waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
 	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % d.name, {"do": ["delve", str(d.lv)]}])
 	return {"NPCS": R.npcs(Bosses.brain), "LOOKS": R.LOOKS, "OBJECTS": things,
 		"GLOW": {"dl_out": [2.2, 7.0, 1.7, "#ffe9b8"], "lt_honey": [1.4, 6.5, 2.2, "#ffb040"], "lt_drowned": [1.4, 6.5, 2.0, "#8fe8d8"], "lt_star": [0.9, 6.0, 1.9, "#c8b0ff"], "lt_ice": [0.9, 6.0, 1.6, "#a8e0ff"]},
@@ -209,10 +209,10 @@ func act(o: WorldObject, opt: String) -> bool:
 	if o.id.begins_with("dl_in_"):
 		var lv := int(o.id.trim_prefix("dl_in_"))
 		var d := R.spec(lv)
-		if opt == "Look-at": Game.say("%s, for about renown %d. You are level %d. %s" % [d.name, lv, Game.combat_level(), "You have beaten it %d times." % cleared(lv) if cleared(lv) > 0 else "You have not beaten it."]); return true
-		if Game.combat_level() < lv - 7: Game.hud.choose("This is for about renown %d, and you are level %d. Go in anyway?" % [lv, Game.combat_level()], ["Not yet.", "Go in."], func(i: int) -> void: if i == 1: enter(lv))
+		if opt == "Look-at": Game.say("%s, for about renown %d. You're level %d. %s" % [d.name, lv, Game.combat_level(), "You've beaten it %d times." % cleared(lv) if cleared(lv) > 0 else "You haven't beaten it."]); return true
+		if Game.combat_level() < lv - 7: Game.hud.choose("This is for about renown %d, and you're level %d. Go in anyway?" % [lv, Game.combat_level()], ["Not yet.", "Go in."], func(i: int) -> void: if i == 1: enter(lv))
 		else: enter(lv)
-	elif o.id.begins_with("dl_gate_"): Game.say("It is shut, and it has no keyhole. It wants something done in this room.")
+	elif o.id.begins_with("dl_gate_"): Game.say("It's shut, and it has no keyhole. It wants something done in this room.")
 	elif o.id == "dl_out": leave()
 	elif o.id == "dl_chest": _open(o)
 	elif o.id == "dl_cache": _cache()
@@ -228,7 +228,7 @@ func enter(lv: int) -> void:
 	Game.player.teleport(_landing(lv))
 	Game.world.region_check(true)
 	_arrive()
-	Game.say(R.spec(lv).name + ". " + ("The doors know you here." if cleared(lv) > 0 else "You are holding the end of a rope."), Color("#7f0000"))
+	Game.say(R.spec(lv).name + ". " + ("The doors know you here." if cleared(lv) > 0 else "You're holding the end of a rope."), Color("#7f0000"))
 
 func leave() -> void:
 	var lv := R.which(Game.player.tile)
@@ -281,7 +281,7 @@ func _brothers() -> void: for n in Game.world.npcs: if n.id.begins_with("dl_b30"
 
 func _open(_o: WorldObject) -> void:
 	var lv := R.which(Game.player.tile)
-	if flag("dl_owed_%d" % lv) <= 0: Game.say("It is shut. It is waiting to see who wins."); return
+	if flag("dl_owed_%d" % lv) <= 0: Game.say("It's shut. It's waiting to see who wins."); return
 	Game.flags["dl_owed_%d" % lv] = flag("dl_owed_%d" % lv) - 1
 	pay(lv)
 
@@ -293,7 +293,7 @@ func pay(lv: int) -> void:
 	var marks := lv / 5 * (3 if first else 1)
 	Game.flags["dl_marks"] = flag("dl_marks") + marks
 	for i in (3 if first else 2): _roll(lv)
-	Game.say("You have beaten %s %s. Orla will give you %d marks for it." % [d.name, "for the first time" if first else "%d times" % cleared(lv), marks], Color("#7f0000"))
+	Game.say("You've beaten %s %s. Orla will give you %d marks for it." % [d.name, "for the first time" if first else "%d times" % cleared(lv), marks], Color("#7f0000"))
 	if not Game.owns(d.item) and (first or randf() < 0.2):
 		Game.give(d.item)
 		Game.hud.toast("The Unders", DB.item_name(d.item))
@@ -316,7 +316,7 @@ func _roll(lv: int) -> void:
 
 func _cache() -> void:
 	var key := "dl_cache_%d" % _here
-	if Game.clock < float(Game.flags.get(key, -9999.0)): Game.say("You have already had what was in it. Leave it a while."); return
+	if Game.clock < float(Game.flags.get(key, -9999.0)): Game.say("You've already had what was in it. Leave it a while."); return
 	Game.flags[key] = Game.clock + 1200.0
 	Game.give(R.food(_here), 3)
 	Game.say("Three meals, wrapped in a map of somewhere else.")
@@ -352,9 +352,9 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 
 ## Once the ropes have been joined up, Orla can lower somebody straight into any dungeon that they have beaten.
 func _ropes() -> void:
-	if not Quest.done("stairs"): Game.say("Orla has one rope, and she is using it. Her brother has ideas about more."); return
+	if not Quest.done("stairs"): Game.say("Orla has one rope, and she's using it. Her brother has ideas about more."); return
 	var l: Array = R.ALL.filter(func(d: Dictionary) -> bool: return cleared(d.lv) > 0)
-	if l.is_empty(): Game.say("She will only lower you into places that you have come out of."); return
+	if l.is_empty(): Game.say("She'll only lower you into places you've come out of."); return
 	Game.hud.pick("Which one?", l.map(func(d: Dictionary) -> String: return "%d  %s" % [d.lv, d.name]), func(i: int) -> void: enter(l[i].lv))
 
 func _sell() -> void:

@@ -7,7 +7,7 @@ const NOTICES := [100, 250, 450, 700, 1000]
 const GAP := [110, 95, 85, 75, 60]
 const CROWD := [1, 2, 2, 3, 3]
 const WHO := [["c_bailiff"], ["c_hound", "c_hound"], ["c_repo"], ["c_wraith", "c_wraith"], ["c_auditor"]]
-const WORDS := ["Your account is overdue. Somebody has been told.", "A second notice. It has a picture of a dog on it.", "A third notice. The word \"sofa\" is underlined.", "A fourth notice. It is cold to the touch.", "FINAL, it says. It has been stamped by something heavy."]
+const WORDS := ["Your account is overdue. Somebody has been told.", "A second notice. It has a picture of a dog on it.", "A third notice. The word \"sofa\" is underlined.", "A fourth notice. It's cold to the touch.", "FINAL, it says. It's been stamped by something heavy."]
 const LOCAL := ["bailiff", "sitting_tenant", "final_reminder", "arrears_hound", "debt_wraith", "repossessor", "iron_auditor"]
 
 static var _safe := Vector2i.ZERO
@@ -131,7 +131,7 @@ static func tick() -> void:
 	if k > before:
 		Game.say("Notice %d of 5. %s" % [k, WORDS[k - 1]], Color("#a00000"))
 		Sfx.play("bell", 0.5)
-		if k == 3: Game.say("You cannot leave by magic with the account like this. You will have to walk.", Color("#a00000"))
+		if k == 3: Game.say("You can't leave by magic with the account like this. You'll have to walk.", Color("#a00000"))
 		_sharpen()
 	if at_refuge(): _calm()
 	elif out and k > 0 and Game.ticks >= _next: _collect(k)
@@ -224,10 +224,10 @@ static func settle() -> void:
 			while short > 0 and Game.has(id) and id != "coins":
 				Game.remove_item(id)
 				short -= maxi(1, _worth(id))
-		Game.say("You could not cover it, so he took the rest out of the haul.")
+		Game.say("You couldn't cover it, so he took the rest out of the haul.")
 	if k >= 3 and v >= 3000 * k:
 		Game.give("forfeit_crate", k - 2)
-		Game.say("Somebody has left %s by the line, marked PAID. He is very annoyed, and very fair." % ("a crate" if k == 3 else "%d crates" % (k - 2)), Color("#7f0000"))
+		Game.say("Somebody has left %s by the line, marked PAID. He's very annoyed, and very fair." % ("a crate" if k == 3 else "%d crates" % (k - 2)), Color("#7f0000"))
 
 # ---------------------------------------------------------------- things that happen in there
 static func noted(kind: String, what: String) -> void:
@@ -242,7 +242,7 @@ static func noted(kind: String, what: String) -> void:
 	if bit > 0: Game.flags.rent.did = int(Game.flags.rent.did) | bit
 	if (bit > 0 or kind == "fish") and notices() > 0 and randf() < notices() * 0.1 and Game.can_hold(what):
 		Game.add_item(what)
-		Game.say("You find a second one behind it. It has been put on your account.")
+		Game.say("You find a second one behind it. It's been put on your account.")
 
 ## Better odds on rare things: with every notice, and with a ring of fortune anywhere.
 static func luck(n: Npc) -> void:
@@ -301,7 +301,7 @@ static func death() -> void:
 	if not room.is_empty(): Game.flags["pawn"] = room
 	_close()
 	wake(local(12, 40))
-	Game.say("You wake up on Bettany's floor. He has kept %s coins' worth of the haul.%s" % [Ui.commas(lost), " Your own things are in her back room." if not room.is_empty() else ""], Color("#7f0000"))
+	Game.say("You wake up on Bettany's floor. He's kept %s coins' worth of the haul.%s" % [Ui.commas(lost), " Your own things are in her back room." if not room.is_empty() else ""], Color("#7f0000"))
 
 static func pawn_price() -> int:
 	var v := 0

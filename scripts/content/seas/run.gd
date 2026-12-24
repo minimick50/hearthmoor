@@ -22,7 +22,7 @@ static func offer(t: Talk) -> void:
 	if await t.ask(["Load it up.", "What cheese?"]) != 0: return
 	Game.flags["contraband"] = {"to": dest, "coins": int(pay[1] * k), "xp": pay[0] * 1.5}
 	Sfx.play("pickup")
-	Game.say("The crate goes under a blanket on your boat. Sail straight to %s. If you dawdle, they will catch you." % Sea.PORTS[dest].name, Color("#7f0000"))
+	Game.say("The crate goes under a blanket on your boat. Sail straight to %s. If you dawdle, they'll catch you." % Sea.PORTS[dest].name, Color("#7f0000"))
 
 static func tick() -> void:
 	var c := cargo()
@@ -54,7 +54,7 @@ static func tick() -> void:
 	_move()
 	var gap := _at.distance_to(b.at)
 	if gap < 2.4: _caught(c)
-	elif Game.ticks % 14 == 0 and gap < 9.0: Game.say(["\"Heave to! We only want to look at it!\"", "\"Is that cheese?\"", "\"There is a form!\""].pick_random())
+	elif Game.ticks % 14 == 0 and gap < 9.0: Game.say(["\"Heave to! We only want to look at it!\"", "\"Is that cheese?\"", "\"There's a form!\""].pick_random())
 
 static func _spawn(at: Vector2) -> void:
 	_at = at
@@ -67,7 +67,7 @@ static func _spawn(at: Vector2) -> void:
 	Game.world.surface.add_child(_node)
 	_node.position = Vector3(at.x, -0.42, at.y)
 	Sfx.play("bell")
-	Game.say("A blue sail comes up behind you. Customs! Do not stop, and trim your sails when the wind blows.", Color("#7f0000"))
+	Game.say("A blue sail comes up behind you. Customs! Don't stop, and trim your sails when the wind blows.", Color("#7f0000"))
 
 static func _move() -> void:
 	var to := Vector3(_at.x, -0.42, _at.y)
@@ -89,7 +89,7 @@ static func _paid(c: Dictionary) -> void:
 	Game.event("port")
 	Game.note("port", "contraband")
 	Sfx.play("coins")
-	Game.say("Somebody you do not see takes the crate off your boat, and leaves %s coins in its place." % Ui.commas(int(c.coins)), Color("#7f0000"))
+	Game.say("Somebody you don't see takes the crate off your boat, and leaves %s coins in its place." % Ui.commas(int(c.coins)), Color("#7f0000"))
 
 static func _gone() -> void:
 	if is_instance_valid(_node): _node.queue_free()

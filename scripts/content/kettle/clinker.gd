@@ -42,7 +42,7 @@ static func rise(id: String) -> void:
 	_glow()
 	boss.say("WHO DID THAT?" if id == "clinker_first" else "OH. YOU. GOOD.", 4.0)
 	Sfx.play("fire")
-	Game.say("The coals pull themselves together and stand up. They have a face, and it is not in a good mood." if id == "clinker_first" else "The coals pull themselves together and stand up. \"FOR OLD TIMES' SAKE,\" says what is left in the walls.", Color("#7f0000"))
+	Game.say("The coals pull themselves together and stand up. They have a face, and it isn't in a good mood." if id == "clinker_first" else "The coals pull themselves together and stand up. \"FOR OLD TIMES' SAKE,\" says what is left in the walls.", Color("#7f0000"))
 
 ## The cracks go from red to white as she heats up.
 static func _glow() -> void:
@@ -87,7 +87,7 @@ static func brain(n: Npc) -> bool:
 		heat += 1
 		_glow()
 		if heat == 3: n.say("WARMER.")
-		if heat == 5: n.say("THAT'S BETTER."); Game.say("She is white hot. Cold water would crack her now.")
+		if heat == 5: n.say("THAT'S BETTER."); Game.say("She's white hot. Cold water would crack her now.")
 	n.def["max"] = int(int(row.max) * (1.0 + 0.1 * heat))
 	n.def["def"] = int(int(row.def) * (0.6 if Game.ticks < cracked else 1.0))
 	var hard := int(row.max)
@@ -118,7 +118,7 @@ static func _tired(n: Npc, c: Vector2i) -> bool:
 		burst = Game.ticks - 5
 		Hazard.clear()
 		n.say("I AM SO TIRED.", 5.0)
-		Game.say("She has stopped. You could stop, too. It would only take a moment.", Color("#7f0000"))
+		Game.say("She's stopped. You could stop, too. It would only take a moment.", Color("#7f0000"))
 	if n.hp < tired_hp:
 		tired_hp = n.hp
 		tired = Game.ticks
@@ -140,7 +140,7 @@ static func douse(e: Npc) -> bool:
 	if not e.id in ["clinker_first", "old_clinker"]: return false
 	if e != boss or not awake(): return true
 	if tired > 0: Game.say("She looks at the bucket, and then at you. You put it down."); return true
-	if heat < 2: Game.say("She is not hot enough to crack. It would only run off. Wait until she glows."); return true
+	if heat < 2: Game.say("She isn't hot enough to crack. It would only run off. Wait until she glows."); return true
 	Game.remove_item("bucket_water")
 	Game.give("bucket")
 	heat -= 2
@@ -156,7 +156,7 @@ static func douse(e: Npc) -> bool:
 	Game.world.hitsplat(boss, n)
 	boss.say(["COLD.", "THAT IS CHEATING.", "I HAD FORGOTTEN COLD."].pick_random())
 	Game.add_xp("hitpoints", n * 1.33)
-	Game.say("She cracks from top to bottom. For a moment she is much easier to hit.")
+	Game.say("She cracks from top to bottom. For a moment she's much easier to hit.")
 	if boss.hp <= 0: Combat.kill(Game.player, boss, "water")
 	return true
 

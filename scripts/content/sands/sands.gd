@@ -80,11 +80,11 @@ func act(o: WorldObject, opt: String) -> bool:
 		"gnomon_plate": _gnomon()
 		"palace_well":
 			if opt == "Climb-down" and Quest.stage("supper") >= 3: return false
-			Game.say("It is dry, and dark, and it goes down a long way. Something at the bottom goes clink." if Quest.stage("supper") < 3 else "There is a light down there, and a small voice, counting.")
+			Game.say("It's dry, and dark, and it goes down a long way. Something at the bottom goes clink." if Quest.stage("supper") < 3 else "There's a light down there, and a small voice, counting.")
 		"supper_table": _table()
 		"supper_slot": _slot(opt)
 		"dune_cairn": _cairn(o)
-		"haze_gate": Game.say("You climb for a while. When you get to the top you are at the bottom, on the same side. You would need somebody who knows the way.")
+		"haze_gate": Game.say("You climb for a while. When you get to the top you're at the bottom, on the same side. You'd need somebody who knows the way.")
 		"night_shelf": _shelf()
 		"sun_mirror": _mirror(o)
 		"sunstone": Game.say("It drinks the sun in at the top and pours it out to the east, about as high as your chin.")
@@ -93,7 +93,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"queue_rules":
 			Game.flags["queue_rules"] = 1
 			for l: String in ["1. NO STAMP WITHOUT THE STAMP BEFORE IT.", "2. WHOEVER IS FIRST IN THE QUEUE NEEDS NO STAMP BEFORE THEM.", "3. THE QUEUE STARTS AT THE DESK THAT FACES THE KING'S DOOR."]: Game.say(l, Color("#5a3a1a"))
-		"temper_gate": Game.say("The rope is only a rope. You find that you cannot bring yourself to do it. You do not have three stamps.")
+		"temper_gate": Game.say("The rope is only a rope. You find you can't bring yourself to do it. You don't have three stamps.")
 		"temper_seat": _seat(opt)
 		_: return false
 	return true
@@ -112,7 +112,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 			else: return false
 		"regret", "regret_walk", "camel":
 			if opt != "Pat": return false
-			Game.say(["The camel lets you. It is keeping a list.", "It is like patting a warm carpet that dislikes you.", "The camel leans on you. You are now part of the camel's plans.", "It looks over your head at something better."].pick_random())
+			Game.say(["The camel lets you. It's keeping a list.", "It's like patting a warm carpet that dislikes you.", "The camel leans on you. You're now part of the camel's plans.", "It looks over your head at something better."].pick_random())
 		_: return false
 	return true
 
@@ -124,11 +124,11 @@ func item_options(item: String) -> Array:
 func item_act(item: String, slot: int, opt: String) -> bool:
 	if opt == "Read":
 		match item:
-			"clay_ticket": Game.say("Lines and dots, pressed in with a thumb. At the top there is a small crown." if Quest.stage("camel") < 5 else "PLEASE WAIT. You will be seen SHORTLY.")
-			"stamped_ticket": Game.say("NAME: yes. HOUR: yes. REASON: it is morning.")
+			"clay_ticket": Game.say("Lines and dots, pressed in with a thumb. At the top there's a small crown." if Quest.stage("camel") < 5 else "PLEASE WAIT. You will be seen SHORTLY.")
+			"stamped_ticket": Game.say("NAME: yes. HOUR: yes. REASON: it's morning.")
 			"night_page": 
-				Game.say("\"Sunset. Gate shut. One minute after: a man, wet, says he is the King. Read him the rule.\"", Color("#5a3a1a"))
-				Game.say("\"He said he wrote it. Told him that in that case he would know. He said thank you, and went to sit down.\"", Color("#5a3a1a"))
+				Game.say("\"Sunset. Gate shut. One minute after: a man, wet, says he's the King. Read him the rule.\"", Color("#5a3a1a"))
+				Game.say("\"He said he wrote it. Told him that in that case he'd know. He said thank you, and went to sit down.\"", Color("#5a3a1a"))
 			_: return false
 		return true
 	if opt != "Drink" or not item in ["waterskin_full", "cardamom_coffee"]: return false
@@ -143,7 +143,7 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 	if item == "waterskin_full":
 		Game.give("waterskin")
 		Game.note("drink", "water")
-		Game.say("It is warm, and it tastes of leather, and it is the best thing you have ever drunk.")
+		Game.say("It's warm, and it tastes of leather, and it's the best thing you have ever drunk.")
 	else:
 		Game.note("drink", "coffee")
 		Game.say("Your hair stands up. Then the rest of you does.")
@@ -171,7 +171,7 @@ func _dates(o: WorldObject) -> void:
 
 func _clay(o: WorldObject) -> void:
 	if DB.recipes_for_station(o.id).any(func(r: Dictionary) -> bool: return Actions.can_make(r)): Actions.station(o)
-	else: Game.say("You need fine clay for the wheel. Tibb sells some, and there is more in the Dry Throat." if o.id == "potters_wheel" else "You have nothing to fire. Shape some clay on a potter's wheel first.")
+	else: Game.say("You need fine clay for the wheel. Tibb sells some, and there's more in the Dry Throat." if o.id == "potters_wheel" else "You have nothing to fire. Shape some clay on a potter's wheel first.")
 
 func _well(o: WorldObject) -> void:
 	if o.tile != at(47, 84): Game.say("It says: WELL. Somebody has added: ENOUGH."); return
@@ -186,7 +186,7 @@ func _gnomon() -> void:
 func _learn(bit: int) -> void:
 	if not Quest.at("sunset", 1) or flag("sunset_know") & bit != 0: return
 	Game.flags["sunset_know"] = flag("sunset_know") | bit
-	Game.say("That is worth writing down." if flag("sunset_know") != 7 else "That is all three: the year, the month and the hour. Now for the night books, upstairs in the House of Hours.", Color("#7f0000"))
+	Game.say("That's worth writing down." if flag("sunset_know") != 7 else "That's all three: the year, the month and the hour. Now for the night books, upstairs in the House of Hours.", Color("#7f0000"))
 
 # ---------------------------------------------------------------- the rule at the gate
 const CARVED := ["", "MICE", "MONDAYS", "MOST PEOPLE"]
@@ -203,7 +203,7 @@ func _rule() -> void:
 		Game.player.play("craft", 1.2)
 		Sfx.play("mine")
 		Quest.to("latecomer", 5)
-		Game.say(["You carve it neatly. It no longer says anything at all about kings.", "You carve it neatly. Nobody has ever arrived on a Monday on purpose.", "You carve it neatly. Strictly speaking, a king is not most people."][i], Color("#7f0000")))
+		Game.say(["You carve it neatly. It no longer says anything at all about kings.", "You carve it neatly. Nobody has ever arrived on a Monday on purpose.", "You carve it neatly. Strictly speaking, a king isn't most people."][i], Color("#7f0000")))
 
 # ---------------------------------------------------------------- the King's table
 const PLACES := ["the far left", "the left, beside the plate", "the middle", "the right, beside the plate", "the far right"]
@@ -214,7 +214,7 @@ func _table() -> void:
 		0: Game.say("One plate, one cup, one very old napkin. The chair has never been sat in. The food looks good.")
 		1:
 			Quest.to("supper", 2)
-			Game.say("The plate is clean, and there is clay dust on the cloth. Under the plate are three notes, all in capitals:")
+			Game.say("The plate is clean, and there's clay dust on the cloth. Under the plate are three notes, all in capitals:")
 			for l: String in ["THE CUP GOES ON THE FAR RIGHT.", "KNIFE BESIDE THE CUP.", "SPOON FARTHEST FROM THE KNIFE. PLATE IN THE MIDDLE."]: Game.say(l, Color("#5a3a1a"))
 		2:
 			if fish() == "": Game.say("The table wants laying properly, and it wants a supper: any cooked fish would do."); return
@@ -223,7 +223,7 @@ func _table() -> void:
 
 func _lay(so_far: Array) -> void:
 	if so_far.size() == 5:
-		if so_far != [0, 1, 2, 3, 4]: Game.say("You step back. It is a table. It is not HIS table. The notes were quite clear."); return
+		if so_far != [0, 1, 2, 3, 4]: Game.say("You step back. It's a table. It is not HIS table. The notes were quite clear."); return
 		Game.remove_item(fish())
 		Quest.to("supper", 3)
 		_midnight()
@@ -258,10 +258,10 @@ func _midnight() -> void:
 
 func _slot(opt: String) -> void:
 	if Quest.stage("sunset") >= 5:
-		if opt == "Go-through": Actions.travel_fade(_spring(), "The door is open now. There is a cool wind, and the sound of water.")
+		if opt == "Go-through": Actions.travel_fade(_spring(), "The door is open now. There's a cool wind, and the sound of water.")
 		else: Game.say("The slot is empty. The door stands open. GOOD MORNING, it says.")
 		return
-	Game.say("A slot, a plate wide. You put your ear to it. A long way off, somebody is saying \"any moment now\"." if opt == "Look-at" else "It is shut. A line of small letters says WE OPEN IN THE MORNING.")
+	Game.say("A slot, a plate wide. You put your ear to it. A long way off, somebody is saying \"any moment now\"." if opt == "Look-at" else "It's shut. A line of small letters says WE OPEN IN THE MORNING.")
 
 static func _spring() -> Vector2i:
 	for o in Game.world.objects: if o.id == "spring_way": return o.tile + Vector2i(0, 1)
@@ -270,22 +270,22 @@ static func _spring() -> Vector2i:
 # ---------------------------------------------------------------- across the dunes
 ## What Regret does at each cairn, and which way is right: 0 left, 1 straight on, 2 right.
 const READING := [
-	["Regret looks left. She looks straight ahead. She will not look right.", 2, "north-east"],
-	["Regret admires the view on the right. She admires the view in front. There is nothing on the left, says Regret.", 0, "north-west"],
+	["Regret looks left. She looks straight ahead. She won't look right.", 2, "north-east"],
+	["Regret admires the view on the right. She admires the view in front. There's nothing on the left, says Regret.", 0, "north-west"],
 	["Regret stares straight ahead, and only straight ahead. Then she spits on your boot.", 1, "north-east"],
-	["Regret looks left. She looks right. She looks at the sky. She does not mention what is in front of her.", 1, "south-east"],
+	["Regret looks left. She looks right. She looks at the sky. She doesn't mention what is in front of her.", 1, "south-east"],
 	["Regret spits. Then she gazes to the left, like somebody in a painting.", 0, "east"]]
 static var _regret: Npc
 static var _ambush: Array[Npc] = []
 
 func _cairn(o: WorldObject) -> void:
 	var n: int = o.data.n
-	if Quest.stage("camel") < 3: Game.say("A heap of stones. There is another one over there, or there was a moment ago."); return
-	if Quest.stage("camel") > 3: Game.say("It is only a heap of stones, now that you know where it is."); return
+	if Quest.stage("camel") < 3: Game.say("A heap of stones. There's another one over there, or there was a moment ago."); return
+	if Quest.stage("camel") > 3: Game.say("It's only a heap of stones, now that you know where it is."); return
 	var now := flag("camel_at")
 	if n < now: Game.say("Regret has already given this one her opinion. The next cairn is to the %s." % READING[now - 1][2]); return
-	if n > now: Game.say("Regret sits down. She has not finished with the last cairn, and neither have you."); return
-	if not _ambush.is_empty(): Game.say("This is not the moment."); return
+	if n > now: Game.say("Regret sits down. She hasn't finished with the last cairn, and neither have you."); return
+	if not _ambush.is_empty(): Game.say("This isn't the moment."); return
 	Game.hud.choose(READING[n][0], ["Go left.", "Go straight on.", "Go right.", "Ask her again."], func(i: int) -> void:
 		if i == 3: return
 		if i != READING[n][1]:
@@ -293,7 +293,7 @@ func _cairn(o: WorldObject) -> void:
 			Game.hud.fade()
 			Game.player.teleport(at(Map.CAIRNS[0][0], Map.CAIRNS[0][1] + 1))
 			_drop_regret()
-			Game.say("You walk for an hour and arrive at a heap of stones. It is the first one. Regret looks at you for some time.")
+			Game.say("You walk for an hour and arrive at a heap of stones. It's the first one. Regret looks at you for some time.")
 			return
 		if n < 4:
 			Game.flags["camel_at"] = n + 1
@@ -303,7 +303,7 @@ func _cairn(o: WorldObject) -> void:
 		_raid())
 
 func _raid() -> void:
-	Game.say("The sand thins out. There is a gap in the rocks, and in the gap there are three people with scarves on, waiting for a caravan.", Color("#7f0000"))
+	Game.say("The sand thins out. There's a gap in the rocks, and in the gap there are three people with scarves on, waiting for a caravan.", Color("#7f0000"))
 	for d: Vector2i in [Vector2i(2, -2), Vector2i(3, 0), Vector2i(2, 2)]:
 		var n := Game.world._add_npc("ambush_raider", at(Map.CAIRNS[4][0], Map.CAIRNS[4][1]) + d, 6)
 		n.temp = true
@@ -340,20 +340,20 @@ const MONTHS := ["The month of Kites.", "The month of Onions.", "The month of Du
 const HOURS := ["Dawn.", "Noon.", "Sunset.", "Midnight."]
 
 func _shelf() -> void:
-	if not Quest.at("sunset", 1): Game.say("\"Night. Nothing.\" \"Night. Nothing.\" \"Night. A cat.\" \"Night. Nothing.\" It is oddly soothing."); return
+	if not Quest.at("sunset", 1): Game.say("\"Night. Nothing.\" \"Night. Nothing.\" \"Night. A cat.\" \"Night. Nothing.\" It's oddly soothing."); return
 	Game.hud.choose("Which year?", YEARS, func(y: int) -> void:
 		Game.hud.choose("Which month?", MONTHS, func(m: int) -> void:
 			Game.hud.choose("Which hour?", HOURS, func(h: int) -> void:
 				if [y, m, h] != [1, 2, 2]: Game.say("\"%s\" It was a quiet one. The answer is written down somewhere old: the Gnomon, the oldest well, the west gate." % ["Night. Nothing.", "A cat. It was let in.", "Nothing. Then rain, but only on Dennet.", "Nothing, and a good deal of it."][(y + m + h) % 4]); return
 				Quest.to("sunset", 2)
 				Game.give("night_page")
-				Game.say("Here it is. \"Sunset. Gate shut. One minute after: a man, wet, says he is the King. Read him the rule.\" You copy out the whole page.", Color("#7f0000")))))
+				Game.say("Here it is. \"Sunset. Gate shut. One minute after: a man, wet, says he's the King. Read him the rule.\" You copy out the whole page.", Color("#7f0000")))))
 
 # ---------------------------------------------------------------- the mirrors and the door
 func _mirror(o: WorldObject) -> void:
 	match Quest.stage("sunset"):
 		0, 1, 2, 3: Game.say("The silver has gone black. You can see the outline of somebody who needs a hat."); return
-	if Quest.stage("sunset") >= 5: Game.say("It is morning, and it had better stay that way. You leave it alone."); return
+	if Quest.stage("sunset") >= 5: Game.say("It's morning, and it had better stay that way. You leave it alone."); return
 	Light.turn(o.data.n)
 	if not Light.lit(): Game.say("You swing the mirror round, and the light goes with it."); return
 	Quest.to("sunset", 5)
@@ -364,18 +364,18 @@ func _mirror(o: WorldObject) -> void:
 func _tomb(opt: String) -> void:
 	if Quest.stage("sunset") >= 5:
 		if opt == "Knock": Game.say("\"GOOD MORNING,\" says the door. \"WE ARE OPEN. PLEASE TAKE A TICKET.\""); return
-		for o in Game.world.objects: if o.id == "tomb_steps": Actions.travel_fade(o.tile + Vector2i(0, -1), "The steps go down and down. At the bottom there is a queue.")
+		for o in Game.world.objects: if o.id == "tomb_steps": Actions.travel_fade(o.tile + Vector2i(0, -1), "The steps go down and down. At the bottom there's a queue.")
 		return
-	Game.say("You knock. After a while a voice says: \"WE OPEN IN THE MORNING.\"" if opt == "Knock" else "It is shut. WE OPEN IN THE MORNING, it says, in letters as long as your arm. It is the middle of the day.")
+	Game.say("You knock. After a while a voice says: \"WE OPEN IN THE MORNING.\"" if opt == "Knock" else "It's shut. WE OPEN IN THE MORNING, it says, in letters as long as your arm. It's the middle of the day.")
 
 func _seat(opt: String) -> void:
-	if Temper.here(): Game.say("It is not in the chair any more. It is behind you."); return
+	if Temper.here(): Game.say("It isn't in the chair any more. It's behind you."); return
 	if Quest.at("latecomer", 3) or Quest.done("latecomer") and opt == "Disturb": Temper.rise(); return
-	Game.say("The King has gone home. He left his temper here. It is still waiting, if you want to be shouted at." if Quest.done("latecomer") else "There is something under the cushion. It is growling.")
+	Game.say("The King has gone home. He left his temper here. It's still waiting, if you want to be shouted at." if Quest.done("latecomer") else "There's something under the cushion. It's growling.")
 
 # ---------------------------------------------------------------- the dig
 func _sift(o: WorldObject) -> void:
-	if not Quest.done("camel"): Game.say("Dr. Sprake says that nobody digs until she has read your ticket."); return
+	if not Quest.done("camel"): Game.say("Dr. Sprake says nobody digs until she's read your ticket."); return
 	if not Actions.need("mining", 35, "sift this without breaking it"): return
 	if not Game.has_tool("spade"): Game.say("You need a spade. Wadi sells them in Tamarisk."); return
 	if Game.free_slots() == 0: Game.no_room("Your satchel is full of the past already."); return

@@ -117,7 +117,7 @@ func _carve(o: WorldObject) -> void:
 		Game.note("build", "la_statue_%d" % k)
 		Sfx.jingle("task_done")
 		_statue(o)
-		Game.say("%s. It is very like, and nobody will ever say so." % s[0], Color("#7f0000"))
+		Game.say("%s. It's very like, and nobody will ever say so." % s[0], Color("#7f0000"))
 		return Actions._end_gather())
 
 # ---------------------------------------------------------------- what is clicked
@@ -130,7 +130,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"fish_doze", "fish_regal": Actions.fish(o, opt)
 		"la_plinth":
 			if opt == "Work-on": _carve(o)
-			else: Game.say(("%s." % STATUES[int(o.data.k)][0]) if _built(int(o.data.k)) else "It is waiting for: %s. Level %d Building." % [STATUES[int(o.data.k)][0], STATUES[int(o.data.k)][1]])
+			else: Game.say(("%s." % STATUES[int(o.data.k)][0]) if _built(int(o.data.k)) else "It's waiting for: %s. Level %d Building." % [STATUES[int(o.data.k)][0], STATUES[int(o.data.k)][1]])
 		"la_bed":
 			var p: Player = Game.player
 			p.stop()
@@ -140,8 +140,8 @@ func act(o: WorldObject, opt: String) -> bool:
 			Game.energy = 100.0
 			Game.stats_changed.emit()
 			Game.note("rest", "laurels")
-			Game.say("You close your eyes for a moment. It is six o'clock. It was six o'clock before, too.")
-		"la_bell": Game.say("\"Lovely afternoon. Lost my eyebrows. Would recommend.\" That is the most recent one, from %d years ago." % (40 if Quest.stage("laurels") < 4 else 0))
+			Game.say("You close your eyes for a moment. It's six o'clock. It was six o'clock before, too.")
+		"la_bell": Game.say("\"Lovely afternoon. Lost my eyebrows. Would recommend.\" That's the most recent one, from %d years ago." % (40 if Quest.stage("laurels") < 4 else 0))
 		_: return false
 	return true
 
@@ -155,8 +155,8 @@ func npc_act(n: Npc, opt: String) -> bool:
 	return true
 
 func _spar() -> void:
-	if Quest.stage("laurels") < 3: Game.say("She looks at you over her glasses. You have not even been introduced."); return
-	Game.hud.choose("She is level 158. She breathes, she sits on people, and the grandchildren are visiting.", ["Put your knitting down.", "On second thoughts."], func(i: int) -> void: if i == 0: Grizel.start())
+	if Quest.stage("laurels") < 3: Game.say("She looks at you over her glasses. You haven't even been introduced."); return
+	Game.hud.choose("She's level 158. She breathes, she sits on people, and the grandchildren are visiting.", ["Put your knitting down.", "On second thoughts."], func(i: int) -> void: if i == 0: Grizel.start())
 
 func tick() -> void: Grizel.tick()
 
@@ -185,13 +185,13 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 				await t.npc("Barnaby was behind a rock at the time. Nock had shot the rock. I will not sit between them and be told about helmets.")
 				_heard(2)
 			elif Quest.done("laurels"): await t.npc("We compared notes. It turns out that my word means \"bless you\" in Dragon. She had been about to sneeze.")
-			else: await t.npc("The well behind me does dusk motes, if you have the level. It has never been known to do anything in a hurry.")
+			else: await t.npc("The well behind me does dusk motes, if you have the level. It's never been known to do anything in a hurry.")
 		"la_nock":
 			if Quest.at("laurels", 1):
 				await t.npc("One arrow. Four hundred paces, into the wind. She dropped like a sack. Then THEY turn up, shouting, and stab a thing that's already lying down.")
 				await t.npc("I'm not having dinner with that. I'll have it here. With the fish. The fish were never at the battle, and don't pretend to have been.")
 				_heard(4)
-			elif Quest.done("laurels"): await t.npc("She showed me the arrow. She'd kept it. Said that it was the only one that itched.")
+			elif Quest.done("laurels"): await t.npc("She showed me the arrow. She'd kept it. Said it was the only one that itched.")
 			else: await t.npc("Fish here are asleep. You put your line in, shut your eyes, and wait for one of you to wake up. Level 86. It isn't as easy as it looks.")
 		"la_mabel": await t.npc("Lovely to meet you, dear. That's a nice purse. Would you like it back?")
 		"la_steward": await t.npc("Very good to see somebody with both knees. The shop is on trust. I count it twice a day.")
@@ -212,7 +212,7 @@ func _matron(t: Talk) -> void:
 			await Quest.offer(t, "laurels", "What's the matter with them?", "I'll leave you to it.")
 		1: await t.npc("Sir Barnaby's on the lawn. Dame Hesper's up by the altar. Old Nock's at the pond, sulking. Find out what it is this time.")
 		2:
-			await t.me("They all say that they killed the same dragon.")
+			await t.me("They all say they killed the same dragon.")
 			await t.npc("Grizelda. Yes.")
 			await t.npc("Do you know, in forty years, not one of them has thought to go and ask her?")
 			await t.me("Ask her? But she's...")
@@ -227,14 +227,14 @@ func _matron(t: Talk) -> void:
 		5:
 			if await t.ask(["I'm ready.", "I need to wash my hands."]) != 0: return
 			await t.note("The clubhouse is full. Sir Barnaby is at one end of the table, and Dame Hesper is at the other. Old Nock has brought a fish. Then the floor shakes, and the door opens, and has to be opened again, wider.")
-			await t.other("la_grizelda", "Good evening. I believe that you have all been telling people that I'm dead.")
+			await t.other("la_grizelda", "Good evening. I believe you have all been telling people I'm dead.")
 			await t.note("Nobody has ever heard anything as quiet as that room.")
 			await t.other("la_barnaby", "...Madam. You look very well.")
 			await t.other("la_grizelda", "The sword tickled. The word was kind. The arrow itched for a month. I went to sleep, because it was a Tuesday and I was tired, and when I woke up there was a SONG.")
 			await t.other("la_hesper", "Two songs.")
 			await t.other("la_nock", "...I've still got my bow. If you ever wanted. For old times.")
 			await t.other("la_grizelda", "Pass the grinner, dear.")
-			await t.note("Later there is singing. They change the words.")
+			await t.note("Later there's singing. They change the words.")
 			await t.npc("Nine sat down, and nine got up again. That's never happened before. They've had a whip-round. It's leaves, mostly, but they mean it.")
 			Quest.finish("laurels")
 		_:
@@ -247,10 +247,10 @@ func _grizelda(t: Talk) -> void:
 		2:
 			await t.npc("Yes? Speak up. If it's about the smoke, it's a kettle.")
 			await t.me("Are you Grizelda? The dead one?")
-			await t.npc("Ha! Is THAT what they're saying? Forty years I've lived under their feet. I knock on the ceiling when they sing. They think that it's the pipes.")
-			await t.me("They won't have dinner together. Each of them says that they killed you.")
+			await t.npc("Ha! Is THAT what they're saying? Forty years I've lived under their feet. I knock on the ceiling when they sing. They think it's the pipes.")
+			await t.me("They won't have dinner together. Each of them says they killed you.")
 			await t.npc("Nobody has so much as given me a proper fight. They poked me, they shouted, and I had a nap.")
-			await t.npc("I would come to dinner. I'd like that. But I'd want to arrive as somebody who had LOST to somebody, and could be gracious about it.")
+			await t.npc("I'd come to dinner. I'd like that. But I'd want to arrive as somebody who had LOST to somebody, and could be gracious about it.")
 			await t.npc("Bring food. Your own, I mean. I hit quite hard. Then ask me for a match.")
 			Quest.to("laurels", 3)
 		3: await t.npc("When you're ready, dear. Say the word, and I'll move the good vase.")

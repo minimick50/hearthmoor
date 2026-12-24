@@ -23,21 +23,21 @@ static func talk(k: Pack, t: Talk, who: String) -> bool:
 		"kesh": await _kesh(t)
 		"clerk_names", "clerk_hours", "clerk_reasons": await _clerk(t, who)
 		"old_king": await _king(k, t)
-		"king_ghost": await say_one(t, ["Sit down, sit down. No, not there, that's the napkin's side.", "I asked for salt. They have been bringing me salt for four hundred years. It turns out that I was sitting under it.", "The Regent does it very well. I shall let her carry on. For the time being.", "What time is it? No, don't tell me. I'm trying to give it up."])
+		"king_ghost": await say_one(t, ["Sit down, sit down. No, not there, that's the napkin's side.", "I asked for salt. They've been bringing me salt for four hundred years. It turns out I was sitting under it.", "The Regent does it very well. I shall let her carry on. For the time being.", "What time is it? No, don't tell me. I'm trying to give it up."])
 		"brine": await _brine(t)
 		"halfpenny": await _bath(t)
 		"gate_guard": await _warden(t)
 		"digger": await say_one(t, ["We found a wall. Then we found the other side of it. Dr. Sprake cried.", "You pass the bucket to the left. That's the whole job. I've been doing it wrong for a month.", "It's mostly teaspoons. Nobody likes to say so.", "Don't touch the big hand. It isn't cursed. It's just very hard to stop talking about."])
 		"sands_folk": await _folk(t)
 		"sands_merchant": await say_one(t, ["For you, a special price. It's the same price, but I'll whisper it.", "Everything on this table is one of a kind. I have eleven more in the back.", "You're looking at my purse. Everybody does. It's a very nice purse.", "Buy now and I'll throw in the other one."])
-		"sands_noble": await say_one(t, ["I am the Holder of the King's Towel. I have never been needed. I am always ready.", "One does not ask when the King will be back. One asks how his errand is going.", "My family have been about to be promoted for four hundred years.", "I am only here to be seen. You may look."] if not Quest.done("latecomer") else ["He came in, he asked for the towel, and I DROPPED it. Four hundred years of practice!", "The King is back. Nobody knows what to do with their hands."])
+		"sands_noble": await say_one(t, ["I'm the Holder of the King's Towel. I've never been needed. I'm always ready.", "One doesn't ask when the King will be back. One asks how his errand is going.", "My family have been about to be promoted for four hundred years.", "I'm only here to be seen. You may look."] if not Quest.done("latecomer") else ["He came in, he asked for the towel, and I DROPPED it. Four hundred years of practice!", "The King is back. Nobody knows what to do with their hands."])
 		"bassa": await _shop(t, "sands_inn", ["This is the Second Camel. The first camel ate the sign.", "You want soup? Everybody wants soup. Don't ask it any questions."])
 		"zaffer": await _shop(t, "sands_spice", ["Smell this. No, further away. FURTHER. There, now you'll be fine by Tuesday.", "Cardamom! It goes in the coffee, in the fish and in the ears of people who doubt me."])
 		"fig": await _shop(t, "sands_dates", ["I'm eleven. I own the stall, the table and half of my uncle.", "Dates. They're good. If you say they aren't, I'll cry, and I'm really good at it."])
 		"oum": await _shop(t, "sands_silk", ["Those socks are from Hearthmoor. I'm so sorry.", "Three sheets of silk and one duskwing, on my loom, and you'll have cloth the colour of late."])
 		"hamm": await _shop(t, "sands_arms", ["Please be careful. I sell these, and then I lie awake.", "The curved one's a sabre. It's for people who are nearly sure."])
 		"dray": await _shop(t, "sands_gems", ["Dray and Nobody. It was Dray and Nephew. We don't talk about Nephew.", "Turquoise comes out of the Dry Throat. So do people, usually, in a hurry."])
-		"tibb": await _shop(t, "sands_pots", ["Clay's easy. You let it think that it's going round, and then you ask it for a jar.", "Throw it on the wheel, fire it in the kiln. If it says GOOD MORNING, put it back in."])
+		"tibb": await _shop(t, "sands_pots", ["Clay's easy. You let it think it's going round, and then you ask it for a jar.", "Throw it on the wheel, fire it in the kiln. If it says GOOD MORNING, put it back in."])
 		"wadi": await _shop(t, "sands_general", ["We have everything but water. The water's outside. It's quite large.", "Fish spears are for the sand carp. I know. I KNOW. Just try it."])
 		_: return false
 	return true
@@ -51,7 +51,7 @@ const TALES := [
 	["We once sailed for nine days towards a light.", "It was the moon. We'd have caught it, too, but we ran out of biscuits."],
 	["My first mate was a very good sailor and a very bad cook.", "Then it turned out to be two people. We'd been paying the wrong one."],
 	["I met a man on an island who'd been waiting thirty years for a ship.", "So I stopped. He said, \"Not that one.\" I still think about him."],
-	["There's a whale who follows the Eventually. I thought that it was love.", "It's the paint. It thinks we're its mother's purse."],
+	["There's a whale who follows the Eventually. I thought it was love.", "It's the paint. It thinks we're its mother's purse."],
 	["I was born on this ship. So was my mother. So was the cat.", "The cat's the only one of us who's ever been on time."],
 	["People ask why I called her the Eventually.", "I say, \"You'll see.\" Then two days go past, and they do."],
 	["We carried a cargo of clocks once. Four hundred of them, all ticking.", "By the third night they'd agreed on something. We never found out what."],
@@ -101,7 +101,7 @@ static func _dosh(t: Talk) -> void:
 		0:
 			await t.npc("Shh. The King's supper is upstairs. He'll be back any moment.")
 			await t.me("Where did he go?")
-			await t.npc("Out for water. He said that he wouldn't be long. That was four hundred years ago.")
+			await t.npc("Out for water. He said he wouldn't be long. That was four hundred years ago.")
 			await t.npc("We've laid his supper every night since. And every night for a week, somebody has EATEN it.")
 			if not await Quest.offer(t, "supper", "I'll find out who."): return
 			await t.npc("It's upstairs. Look at the table, but don't sit in the chair. I've dusted that chair for thirty years.")
@@ -117,7 +117,7 @@ static func _dosh(t: Talk) -> void:
 			Quest.finish("supper")
 			await t.npc("There's a shelf for you in the pantry, and his own recipe. The Regent will want to hear about this. Bring something for her to hold.")
 		_:
-			if Quest.done("latecomer"): await say_one(t, ["He said that it was cold. He said that it was PERFECT. I've had it embroidered.", "He eats with his elbows on the table. Four hundred years, and nobody wrote that down."])
+			if Quest.done("latecomer"): await say_one(t, ["He said it was cold. He said it was PERFECT. I've had it embroidered.", "He eats with his elbows on the table. Four hundred years, and nobody wrote that down."])
 			else: await say_one(t, ["Fish, onion, salt and cardamom, in a tagine. It's in his own handwriting. He underlined SALT.", "We send it down at midnight now, with a proper lid on. It comes back with a thank-you note."])
 
 static func _nine(t: Talk) -> void:
@@ -143,11 +143,11 @@ static func _regent(t: Talk) -> void:
 		await t.npc("So he's alive.")
 		await t.me("He's in a queue.")
 		await t.npc("...Whose queue?")
-		await t.me("I think that it might be his.")
-		await t.note("Regent Tull looks at the throne for a while. She has never sat in it. There is a cushion next to it, with a dent.")
+		await t.me("I think it might be his.")
+		await t.note("Regent Tull looks at the throne for a while. She's never sat in it. There's a cushion next to it, with a dent.")
 		await t.npc("Thirty-one years I've been doing this for the time being. I'd like to know what time it is being. Keep digging.")
 		Quest.finish("camel")
-		await t.npc("Ride with the caravans whenever you like. Every post in the desert will take you. Tell them that I'm good for it.")
+		await t.npc("Ride with the caravans whenever you like. Every post in the desert will take you. Tell them I'm good for it.")
 		return
 	if Quest.stage("camel") in [1, 2, 3, 4]:
 		if not Game.owns("clay_ticket"): Game.give("clay_ticket"); await t.npc("You've lost the ticket? Nine had another. He has four hundred years of them.")
@@ -163,7 +163,7 @@ static func _regent(t: Talk) -> void:
 		await t.npc("On the far side of the Walking Dunes. The dunes walk. The signposts walk with them. We've lost four postmen.")
 		if not await Quest.offer(t, "camel", "I'll take it to her."): return
 		Game.give("clay_ticket")
-		await t.item("clay_ticket", "It is warm, like something that has been held for a long time.")
+		await t.item("clay_ticket", "It's warm, like something that has been held for a long time.")
 		await t.npc("Find Dagmar Sool at the Long Halt, east of the city. She has a camel that has never been wrong. It's insufferable.")
 		return
 	if not Quest.done("sunset"): await t.npc("Dr. Sprake writes that she wants to know what happened that night. So do I. I've got a chair in there that's waiting for an answer."); return
@@ -191,7 +191,7 @@ static func _sool(t: Talk) -> void:
 		0: await t.npc("Dagmar Sool. Caravans. We go to the city and back. We don't go over the dunes, because nobody comes back to complain." if Quest.stage("camel") == 0 else "")
 		1:
 			await t.npc("Over the dunes? Nobody goes over the dunes. The map's wrong by lunchtime.")
-			await t.me("The Regent says that you have a camel.")
+			await t.me("The Regent says you have a camel.")
 			await t.npc("I have forty. But you mean Regret. She crossed it once, on her own, to get away from a song.")
 			Quest.to("camel", 2)
 			await t.npc("She hates water. Remember that. And bring me three full waterskins. That's one each, and one for the argument.")
@@ -207,10 +207,10 @@ static func _sool(t: Talk) -> void:
 		3: await t.npc("Go where she won't look. If she spits, go where she does. Get it wrong and you'll be back at the first cairn, and she'll tell the others.")
 		4: await t.npc("You got across? With raiders? She'll want paying for that. Go and see Dr. Sprake. Regret can find her own way home.")
 		_:
-			await say_one(t, ["The posts are all yours. City, Halt, Throat, Salt and Dig. Don't tip the camels. It goes to their heads.", "Regret says hello. She didn't, but that's how she looks when she would have.", "You want to race one? Umber Pock, south of the city wall. Tell him that I said he came third."])
+			await say_one(t, ["The posts are all yours. City, Halt, Throat, Salt and Dig. Don't tip the camels. It goes to their heads.", "Regret says hello. She didn't, but that's how she looks when she would have.", "You want to race one? Umber Pock, south of the city wall. Tell him I said he came third."])
 
 static func _regret(t: Talk) -> void:
-	await t.note(["Regret looks at you as if you were a long book with no camels in it.", "Regret has heard about you. She was hoping for somebody taller.", "Regret chews, stops, considers you, and goes on chewing. It is a no."].pick_random())
+	await t.note(["Regret looks at you as if you were a long book with no camels in it.", "Regret has heard about you. She was hoping for somebody taller.", "Regret chews, stops, considers you, and goes on chewing. It's a no."].pick_random())
 	if Quest.at("camel", 2): await t.note("She looks at the waterskins on your belt. She takes one step back.")
 
 # ---------------------------------------------------------------- the dig
@@ -222,7 +222,7 @@ static func _sprake(t: Talk) -> void:
 			await t.npc("Mind the string! Is that... Give me that. Wipe your hands. Wipe MY hands.")
 			await t.npc("It's a number. It says, \"One person. PLEASE WAIT. You will be seen SHORTLY.\" And that's the King's own seal.")
 			await t.me("What does it mean?")
-			await t.npc("It means that he made his clay men the way he made everything. Early, and with rules. And now they're keeping them.")
+			await t.npc("It means he made his clay men the way he made everything. Early, and with rules. And now they're keeping them.")
 			Quest.to("camel", 5)
 			await t.npc("He isn't lost. He's in a QUEUE. Oh, tell the Regent. Tell her to sit down first.")
 			return
@@ -245,7 +245,7 @@ static func _sprake(t: Talk) -> void:
 			await t.npc("Then what happened?")
 			await t.me("He was one minute late, and the gate was shut. The warden read him the rule. NO EXCEPTIONS.")
 			await t.npc("But he WROTE the... oh. Oh, no.")
-			await t.me("He said that he quite understood, and he'd wait for the morning.")
+			await t.me("He said he quite understood, and he'd wait for the morning.")
 			await t.note("Dr. Sprake takes off her hat. A good deal of sand falls out of it. Neither of you says anything.")
 			await t.npc("There was a storm that night. It buried all of this. He's down there. And it's never been morning, has it? Not down there.")
 			Quest.to("sunset", 3)
@@ -257,7 +257,7 @@ static func _sprake(t: Talk) -> void:
 			Light.show()
 			await t.npc("Look at that! There's somebody in this one! ...It's me. I need a new hat.")
 			await t.npc("The sunstone sends the light east. Turn the mirrors, one by one, until it gets to the door. Every mirror turns it a corner.")
-		4: await t.npc("Follow the light from the sunstone. Where it stops, turn the last mirror that it touched. The pillar's in the way of the short road.")
+		4: await t.npc("Follow the light from the sunstone. Where it stops, turn the last mirror it touched. The pillar's in the way of the short road.")
 		5:
 			await t.npc("It said GOOD MORNING. I heard it. It sounded so relieved.")
 			await t.me("Are you going in?")
@@ -267,7 +267,7 @@ static func _sprake(t: Talk) -> void:
 			await t.npc("Tell the Regent. She's family, in a way. She's been keeping his chair.")
 		_: await _finds(t)
 
-const SPOONS := [[5, "", 0, "FIVE! It's a set! It's nearly a set. I'll need a drawer."], [15, "dig_hat", 1, "Fifteen! You're one of us now. This is the hat. There isn't a ceremony. I just did it."], [40, "camel_treat", 40, "FORTY. Who needed forty? Who was stirring? I'll be up all night. Here, for the camels."], [80, "cut_turquoise", 5, "Eighty teaspoons. I think that this was a teashop. I've spent eleven years digging up a teashop. It's the happiest day of my life."]]
+const SPOONS := [[5, "", 0, "FIVE! It's a set! It's nearly a set. I'll need a drawer."], [15, "dig_hat", 1, "Fifteen! You're one of us now. This is the hat. There isn't a ceremony. I just did it."], [40, "camel_treat", 40, "FORTY. Who needed forty? Who was stirring? I'll be up all night. Here, for the camels."], [80, "cut_turquoise", 5, "Eighty teaspoons. I think this was a teashop. I've spent eleven years digging up a teashop. It's the happiest day of my life."]]
 static func _finds(t: Talk) -> void:
 	if Game.has("teaspoon"):
 		var n := Game.count("teaspoon")
@@ -287,15 +287,15 @@ static func _finds(t: Talk) -> void:
 		Game.add_xp("crafting", sets * Game.lvl("crafting") * 3.0)
 		Game.give("coins", 130 * sets)
 		Game.note("search", "sherds", sets)
-		await t.note("You fit the blue, the red and the green together, with glue and some bad language. It is a jar. She looks at it as if it were a baby.")
+		await t.note("You fit the blue, the red and the green together, with glue and some bad language. It's a jar. She looks at it as if it were a baby.")
 		await t.npc("%s. The museum in Tallowgate pays me by the jar, so I pay you by the jar." % ("One whole jar" if sets == 1 else "%d whole jars" % sets))
 		return
-	await say_one(t, ["Dig wherever there's a red flag. Blue, red and green sherds make a jar. And bring me any teaspoons. ANY teaspoons.", "People ask what's the best thing that I've found. It's a teaspoon. It's always a teaspoon.", "The colossus is the King. He's looking at his wrist. We don't know why. There's nothing on it."])
+	await say_one(t, ["Dig wherever there's a red flag. Blue, red and green sherds make a jar. And bring me any teaspoons. ANY teaspoons.", "People ask what's the best thing I've found. It's a teaspoon. It's always a teaspoon.", "The colossus is the King. He's looking at his wrist. We don't know why. There's nothing on it."])
 
 static func _quarter(t: Talk) -> void:
 	match Quest.stage("sunset"):
 		1: await t.npc("The night books are upstairs. A year, a month and an hour, please. We don't browse.")
-		2: await t.npc("You read it. So you know. We've always known. It isn't the sort of thing that you say to a Regent.")
+		2: await t.npc("You read it. So you know. We've always known. It isn't the sort of thing you say to a Regent.")
 		_:
 			if Quest.done("latecomer"): await t.npc("Last night's entry says: \"Sunset. Gate shut. A man, dry. Let him in.\" I wrote it myself. The ink ran a bit.")
 			else: await say_one(t, ["This is the House of Hours. You've been here for nineteen seconds. I'm not complaining. I'm counting.", "My sister is Sister Half. My brother is Brother Noon. My mother had a system."])
@@ -353,7 +353,7 @@ static func _clerk(t: Talk, who: String) -> void:
 		await t.npc("THAT IS THE WRONG SHAPE FOR THE BOX. I WILL MAKE THE BOX BIGGER. DO NOT TELL ANYBODY.")
 	elif who == "clerk_reasons":
 		await t.npc("HE MAY ONLY BE SEEN FOR A REASON. REASON?")
-		if await t.ask(["It's urgent.", "I've come a long way.", "It is morning."]) != 2:
+		if await t.ask(["It's urgent.", "I've come a long way.", "It's morning."]) != 2:
 			await t.npc("THAT IS NOT A REASON. THAT IS A MOOD. HE IS WAITING FOR ONE THING ONLY.")
 			return
 		await t.npc("IT IS... SAY THAT AGAIN. SLOWLY. I WANT TO WRITE IT DOWN.")
@@ -372,8 +372,8 @@ static func _king(k: Pack, t: Talk) -> void:
 		2:
 			await t.npc("Is it morning?")
 			await t.me("Yes. It's been morning about a hundred and forty-six thousand times.")
-			await t.npc("Ah. I did think that it was a long night.")
-			await t.npc("I found the water, you know. I sat down here, and it came up under me. I expect that it's wet the floor.")
+			await t.npc("Ah. I did think it was a long night.")
+			await t.npc("I found the water, you know. I sat down here, and it came up under me. I expect it's wet the floor.")
 			await t.me("That's the oasis. The whole city drinks it.")
 			await t.npc("Then it wasn't a wasted trip. I'm not angry, you understand. I've never once lost my temper.")
 			await t.note("He says this very quietly. Behind the chair, something creaks.")
@@ -383,7 +383,7 @@ static func _king(k: Pack, t: Talk) -> void:
 			Temper.rise()
 		3:
 			if Temper.here(): await t.npc("I should move, if I were you. It doesn't listen to me, either."); return
-			await t.npc("It's sat down again. It will want to finish what it was saying. Are you ready?")
+			await t.npc("It's sat down again. It'll want to finish what it was saying. Are you ready?")
 			if await t.ask(["Ready.", "Give me a minute."]) == 0: Temper.rise()
 			else: await t.npc("A minute. Yes. Take one. Everybody else did.")
 		4:
@@ -400,8 +400,8 @@ static func _king(k: Pack, t: Talk) -> void:
 			await t.me("I've been to the west gate. It doesn't say that any more.")
 			await t.npc("What does it say?")
 			await t.me("NOT EVEN %s." % k.CARVED[clampi(flag("sands_rule"), 1, 3)])
-			await t.note("The King laughs. It has been a while, and it comes out mostly as sand.")
-			await t.npc("Then I believe I'm free this evening. Would you walk with me? I expect that it's all moved a little to the left.")
+			await t.note("The King laughs. It's been a while, and it comes out mostly as sand.")
+			await t.npc("Then I believe I'm free this evening. Would you walk with me? I expect it's all moved a little to the left.")
 			t.leave()
 			Game.hud.close_over()
 			await k.homecoming()
@@ -409,7 +409,7 @@ static func _king(k: Pack, t: Talk) -> void:
 # ---------------------------------------------------------------- everybody else
 static func _brine(t: Talk) -> void:
 	await say_one(t, ["This was the sea. Lovely it was, they say. I've got my towel and everything.", "The heaps of salt that don't move are salt. The other ones are why I sit over here.", "Mind the big ship. It's waiting for the tide. I haven't had the heart."])
-	if Quest.done("supper") and await t.ask(["Did you know that the King liked salt?", "Goodbye."]) == 0: await t.npc("Two spoons. We've sent it every week since. My father did, and his. \"By return,\" it says on the order. There's been no return.")
+	if Quest.done("supper") and await t.ask(["Did you know the King liked salt?", "Goodbye."]) == 0: await t.npc("Two spoons. We've sent it every week since. My father did, and his. \"By return,\" it says on the order. There's been no return.")
 
 static func _bath(t: Talk) -> void:
 	await t.npc("Welcome to the baths. Take off your boots, your hat and your worries. There's a shelf for each.")
@@ -419,7 +419,7 @@ static func _bath(t: Talk) -> void:
 	Game.heal(10)
 	Game.stats_changed.emit()
 	Sfx.play("splash")
-	await t.note("You lie in warm water and look at the ceiling. There is a small painting of a camel up there, looking back. You feel ready to run.")
+	await t.note("You lie in warm water and look at the ceiling. There's a small painting of a camel up there, looking back. You feel ready to run.")
 
 static func _warden(t: Talk) -> void:
 	if Quest.done("latecomer"): await say_one(t, ["He walked straight past me and said \"Good evening\". I said \"Sir\". I'd practised something longer.", "The gate still shuts at sunset. We just look the other way a bit."])
@@ -427,6 +427,6 @@ static func _warden(t: Talk) -> void:
 	else: await say_one(t, ["The gate shuts at sunset. It doesn't shut on YOU. It only shuts. Please don't take it personally.", "No exceptions. I once kept out my own mother. She brought soup. She threw it."])
 
 static func _folk(t: Talk) -> void:
-	var lines := ["You're looking for the bazaar? You're in it. You're looking for the way out? Good luck.", "Never buy a rug before lunch. You'll say yes to anything.", "The oasis has never gone dry. Nobody knows where the water comes from. It's rude to ask it.", "Don't be late. It isn't a crime. It just goes very quiet.", "They say that a camel won the Noon Cup once with nobody on it.", "If you see a heap of salt breathing, that's private."]
-	if Quest.done("latecomer"): lines = ["Did you see him? He waved! He waved at ME! I was early!", "They've changed the sign. My aunt says that it's the end of civilisation. My aunt is having a lovely time.", "The King was in the bazaar this morning. He bought a rug. Of COURSE he bought a rug.", "He's asked for a clock with no hands on it. Nobody dares to ask."]
+	var lines := ["You're looking for the bazaar? You're in it. You're looking for the way out? Good luck.", "Never buy a rug before lunch. You'll say yes to anything.", "The oasis has never gone dry. Nobody knows where the water comes from. It's rude to ask it.", "Don't be late. It isn't a crime. It just goes very quiet.", "They say a camel won the Noon Cup once with nobody on it.", "If you see a heap of salt breathing, that's private."]
+	if Quest.done("latecomer"): lines = ["Did you see him? He waved! He waved at ME! I was early!", "They've changed the sign. My aunt says it's the end of civilisation. My aunt is having a lovely time.", "The King was in the bazaar this morning. He bought a rug. Of COURSE he bought a rug.", "He's asked for a clock with no hands on it. Nobody dares to ask."]
 	await say_one(t, lines)

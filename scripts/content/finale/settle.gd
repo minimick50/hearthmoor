@@ -94,8 +94,8 @@ static func bundle(t: Talk) -> void:
 	await t.npc("Match them by the break first, and then by the grain. Two of them break the same. They do that on purpose.")
 
 static func match_halves() -> void:
-	if Quest.stage("settle") > 2: Game.say("There is nothing on it but six clean rectangles in the dust."); return
-	if not Game.has("tally_bundle"): Game.say("You have left your halves in the bank." if Game.owns("tally_bundle") else "You need the other six halves. Crispin Dole might have them."); return
+	if Quest.stage("settle") > 2: Game.say("There's nothing on it but six clean rectangles in the dust."); return
+	if not Game.has("tally_bundle"): Game.say("You've left your halves in the bank." if Game.owns("tally_bundle") else "You need the other six halves. Crispin Dole might have them."); return
 	var p := MatchPanel.new()
 	Game.hud.root.add_child(p)
 	p.position = ((p.get_viewport_rect().size - Vector2(Hud.RIGHT + 420, 316 + 150)) / 2.0).max(Vector2(4, 4))

@@ -1,7 +1,7 @@
 {
  "tl_plumb": {
   "name": "Plumb line",
-  "examine": "It hangs straight down. That is its whole job, and it has started to have doubts.",
+  "examine": "It hangs straight down. That's its whole job, and it's started to have doubts.",
   "value": 0,
   "model": "rope",
   "col": "#d8ccaa",
@@ -10,7 +10,7 @@
  },
  "tl_ember": {
   "name": "The last ember",
-  "examine": "It is no bigger than a walnut. It is a bit embarrassed about that.",
+  "examine": "It's no bigger than a walnut. It's a bit embarrassed about that.",
   "value": 0,
   "model": "ore",
   "col": "#ff8030",
@@ -19,7 +19,7 @@
  },
  "tl_lantern": {
   "name": "Home fire lantern",
-  "examine": "There is a bit of every hearth in it, and they get on very well.",
+  "examine": "There's a bit of every hearth in it, and they get on very well.",
   "value": 120000,
   "model": "warm_lantern",
   "col": "#8a5a2a",

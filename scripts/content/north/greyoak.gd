@@ -26,7 +26,7 @@ static func act(o: Entity, opt: String) -> void:
 		"cold_camp": _camp(o as WorldObject)
 		"kiln": _stack(o as WorldObject)
 		"mushroom_ring":
-			if flag("ring_day") == North.day(): Game.say("You have had today's."); return
+			if flag("ring_day") == North.day(): Game.say("You've had today's."); return
 			Game.flags["ring_day"] = North.day()
 			Game.player.model.play("bend", 0.7)
 			Sfx.play("pickup")
@@ -42,18 +42,18 @@ static func act(o: Entity, opt: String) -> void:
 # ---------------------------------------------------------------- the quest
 static func _camp(o: WorldObject) -> void:
 	if not Quest.at("charcoal", 1): Game.say("Cold ash and grey sticks. It never burned at all." if not Quest.done("charcoal") else "It was only trying to be seen."); return
-	if North.has_bit("camps", o.data.camp): Game.say("You have looked here. It is as cold as it was."); return
+	if North.has_bit("camps", o.data.camp): Game.say("You've looked here. It's as cold as it was."); return
 	var all := North.tick_off("camps", o.data.camp, 3)
 	paint()
 	Sfx.play("magic", 0.5)
 	if DisplayServer.get_name() != "headless": Game.world.burst(o.position + Vector3(0, 0.8, 0), Color("#9fd8ff"), 14)
-	Game.say(["The ashes are cold. The smoke stops as you bend down, as if it was embarrassed.", "Something small and bright goes round the back of a tree. When you look, it is only a tree.", "The blue smoke spells something, nearly. Then a little light drops out of it and is gone."][int(o.data.camp)], Color("#1a3a8a"))
-	if all: Quest.to("charcoal", 2); Game.say("That is all three. Nettie will want to know.")
+	Game.say(["The ashes are cold. The smoke stops as you bend down, as if it was embarrassed.", "Something small and bright goes round the back of a tree. When you look, it's only a tree.", "The blue smoke spells something, nearly. Then a little light drops out of it and is gone."][int(o.data.camp)], Color("#1a3a8a"))
+	if all: Quest.to("charcoal", 2); Game.say("That's all three. Nettie will want to know.")
 
 static func nettie(t: Talk) -> void:
 	match Quest.stage("charcoal"):
 		0:
-			await t.npc("If it's not smoking, it's sulking. If it is smoking, it's mine. Except this week.")
+			await t.npc("If it's not smoking, it's sulking. If it's smoking, it's mine. Except this week.")
 			await t.me("What happened this week?")
 			await t.npc("Somebody's lighting fires in my wood. Smoke with no fire. Blue smoke. That's just showing off.")
 			if await Quest.offer(t, "charcoal", "I'll find out who it is."): await t.npc("Follow the blue. There's one north of here by the water, one to the north-east, and one down south-west. Bring back a name.")
@@ -102,10 +102,10 @@ static func stop() -> void:
 
 static func _stack(o: WorldObject) -> void:
 	if is_instance_valid(panel): return
-	if not Quest.done("charcoal") and not Quest.at("charcoal", 3): Game.say("You would only spoil it. Nettie has a way of doing this, and she is watching you."); return
+	if not Quest.done("charcoal") and not Quest.at("charcoal", 3): Game.say("You'd only spoil it. Nettie has a way of doing this, and she's watching you."); return
 	var kinds: Array = DB.LOGS.keys().filter(func(l: String) -> bool: return Game.has(l, 8) and Game.lvl("firemaking") >= int(DB.LOGS[l][0]))
 	if Quest.at("charcoal", 3): kinds = kinds.filter(func(l: String) -> bool: return l == "oak_logs")
-	if kinds.is_empty(): Game.say("You need eight %slogs of one kind that you know how to burn." % ("oak " if Quest.at("charcoal", 3) else "")); return
+	if kinds.is_empty(): Game.say("You need eight %slogs of one kind you know how to burn." % ("oak " if Quest.at("charcoal", 3) else "")); return
 	if kinds.size() == 1: burn(o, kinds[0]); return
 	Game.hud.pick("Stack which logs?", kinds.map(func(l: String) -> String: return DB.item_name(l)), func(i: int) -> void: burn(o, kinds[i]))
 
@@ -168,7 +168,7 @@ static func _sniff(o: WorldObject) -> void:
 	if int(o.data.spot) != int(_trail[0]): _point("Nothing has been here today. The trail still goes"); return
 	_trail.pop_front()
 	Sfx.play("pickup", 0.5)
-	if not _trail.is_empty(): _point(["It stopped to roll here. Then it went", "It has doubled back. The prints go", "It knows. It went, faster,"][_trail.size() - 1]); return
+	if not _trail.is_empty(): _point(["It stopped to roll here. Then it went", "It's doubled back. The prints go", "It knows. It went, faster,"][_trail.size() - 1]); return
 	var lv := Game.lvl("hunter")
 	Game.add_xp("hunter", 40.0 + 4.0 * lv)
 	Game.give("fox_fur")

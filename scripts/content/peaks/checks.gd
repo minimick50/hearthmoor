@@ -75,14 +75,14 @@ static func _lift(k: Pack, t: Node) -> void:
 	for n in 81:
 		var w := [n % 3, n / 3 % 3, n / 9 % 3, n / 27]
 		if k.balance(w) == 0: ways += 1; t.check(w == [1, 1, 1, 2], "the weights balance as Hilda's lift needs them")
-	t.check(ways == 1, "there is exactly one way to balance the lift, found %d" % ways)
+	t.check(ways == 1, "there's exactly one way to balance the lift, found %d" % ways)
 
 static func _going_up(k: Pack, t: Node) -> void:
 	await t.talk("roof_nettie", {"help you mend": 1})
 	t.check(not Quest.started("peaks_lift"), "the Low Road comes first")
 	_done(["low_road"])
 	k._lift(_obj("roof_lift"))
-	t.check(not Quest.done("peaks_lift"), "the lift does not move yet")
+	t.check(not Quest.done("peaks_lift"), "the lift doesn't move yet")
 	await t.talk("roof_nettie", {"help you mend": 1})
 	Game.give("oak_plank", 8); Game.give("rope", 2); Game.give("steel_bar", 4)
 	await t.talk("roof_nettie", {"The 1 stone weight: leave": 1, "The 3 stone weight: leave": 1, "The 9 stone weight: on": 1, "The 27 stone weight: leave": 1})
@@ -233,7 +233,7 @@ static func _smoke(k: Pack, t: Node) -> void:
 	t.check(Quest.at("peaks_smoke", 5), "all six beacons in one round")
 	t.ticks(4)
 	await t.talk("damper", {})
-	t.check(Quest.done("peaks_smoke") and k._go(0, 3), "the Prior lets it slip that there is somebody upstairs, and the lift goes to the top")
+	t.check(Quest.done("peaks_smoke") and k._go(0, 3), "the Prior lets it slip that there's somebody upstairs, and the lift goes to the top")
 	p.busy = 0
 
 ## Plays a conversation that belongs to an object.
@@ -281,7 +281,7 @@ static func _attic(k: Pack, t: Node) -> void:
 	t.check(not office.is_empty() and office.back() == _obj("roof_strongbox").tile + Vector2i(0, 1), "you can walk into the office")
 	await _hear(t, k._rents)
 	k._turn([4, 3, 3])
-	t.check(Quest.at("peaks_attic", 3), "Mrs. Ebb has left, so she does not count")
+	t.check(Quest.at("peaks_attic", 3), "Mrs. Ebb has left, so she doesn't count")
 	k._turn(k.DIALS.duplicate())
 	t.check(Quest.at("peaks_attic", 4) and Game.has("tenancy_agreement"), "the strongbox opens")
 	await _hear(t, k._agreement)
@@ -315,7 +315,7 @@ static func _attic(k: Pack, t: Node) -> void:
 	await _hear(t, k._door)
 	t.check(Quest.at("peaks_attic", 5), "the Lodger wants his deposit back")
 	await t.talk("damper", {})
-	t.check(Quest.done("peaks_attic"), "and it is the Long Fire")
+	t.check(Quest.done("peaks_attic"), "and it's the Long Fire")
 
 # ---------------------------------------------------------------- Fair Wear and Tear
 static func _deposit(k: Pack, t: Node) -> void:
@@ -328,7 +328,7 @@ static func _deposit(k: Pack, t: Node) -> void:
 	Game.give("hoarsteel_bar", 3); Game.give("blessed_ash", 10); Game.give("hammer")
 	Actions.produce(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "summer_lantern")[0], 1)
 	t.ticks(8)
-	t.check(Quest.at("peaks_deposit", 2) and Game.has("summer_lantern"), "a lantern that cannot melt")
+	t.check(Quest.at("peaks_deposit", 2) and Game.has("summer_lantern"), "a lantern that can't melt")
 	k._fire()
 	t.check(Quest.at("peaks_deposit", 3) and Game.has("summer_lit") and _obj("long_fire").model_id == "long_embers", "two weeks of summer, and a dark hall")
 	Game.remove_item("summer_lit"); k._fire()
@@ -378,7 +378,7 @@ static func _deposit(k: Pack, t: Node) -> void:
 	await t.talk("ottilie", {})
 	t.check(Quest.done("peaks_deposit") and _obj("long_fire").model_id == "long_fire", "and Dame Ottilie will knock from now on")
 	await _hear(t, k._door, {"A fight": 1})
-	t.check(Lodger.fighting(), "he is always glad of a rematch")
+	t.check(Lodger.fighting(), "he's always glad of a rematch")
 	p.teleport(k.at(44, 43))
 	t.ticks(2)
 	Game.give("law_rune", 2); Game.give("water_rune", 4); Game.give("air_rune", 4)

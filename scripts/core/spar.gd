@@ -61,15 +61,15 @@ static func _over(won: int) -> void:
 	Game.hp = maxi(1, _hp)
 	Game.player.stop()
 	Game.stats_changed.emit()
-	if won == 0: Game.say("That is enough of that. Nobody won."); return
+	if won == 0: Game.say("That's enough of that. Nobody won."); return
 	var tally: Array = Game.flags.get("spars", [0, 0])
 	tally[0 if won > 0 else 1] = int(tally[0 if won > 0 else 1]) + 1
 	Game.flags["spars"] = tally
 	if won > 0:
-		Game.say("You have beaten %s! That is %d won and %d lost." % [name, int(tally[0]), int(tally[1])], Company.GREEN)
+		Game.say("You've beaten %s! That's %d won and %d lost." % [name, int(tally[0]), int(tally[1])], Company.GREEN)
 		Game.player.play("cheer", 1.4); Sfx.jingle("task_done")
 	else:
-		Game.say("%s has beaten you. That is %d won and %d lost." % [name, int(tally[0]), int(tally[1])], Company.GREEN)
+		Game.say("%s has beaten you. That's %d won and %d lost." % [name, int(tally[0]), int(tally[1])], Company.GREEN)
 		Game.player.play("bow_low", 1.4)
 	Game.note("spar", "won" if won > 0 else "lost")
 

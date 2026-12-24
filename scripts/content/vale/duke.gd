@@ -30,7 +30,7 @@ static func _landed() -> void:
 	Game.remove_item("silver_lure")
 	Game.give("wedding_ring")
 	Quest.to("pike", 3)
-	Game.say("The Duke of Saltwhistle comes up out of the water and looks at you. He is the size of a dog. There is a ring round his fin.", Color("#7f0000"))
+	Game.say("The Duke of Saltwhistle comes up out of the water and looks at you. He's the size of a dog. There's a ring round his fin.", Color("#7f0000"))
 	Game.hud.choose("What will you do with the Duke?", ["Keep him.", "Let him go."], func(i: int) -> void:
 		if i == 0: Game.give("duke"); Game.say("You keep the Duke. He seems disappointed, but not surprised.")
 		else: Game.give("duke_hat"); Game.say("You let him go. He turns, tips his hat, and it comes off in your hand."))

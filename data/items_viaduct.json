@@ -10,7 +10,7 @@
  },
  "vd_lime": {
   "name": "Bag of mortar",
-  "examine": "It is soft now, and will be hard later. It is the opposite of most things.",
+  "examine": "It's soft now, and will be hard later. It's the opposite of most things.",
   "model": "sack",
   "col": "#d8d2c4",
   "col2": "#8a7a5a",
@@ -19,7 +19,7 @@
  },
  "vd_beam": {
   "name": "Shaped beam",
-  "examine": "It used to be a plank. It has been promoted.",
+  "examine": "It used to be a plank. It's been promoted.",
   "model": "plank",
   "col": "#8a6338",
   "col2": "#5f4226",
@@ -28,7 +28,7 @@
  },
  "vd_key": {
   "name": "Keystone",
-  "examine": "Everything leans on it. It has not been told.",
+  "examine": "Everything leans on it. It hasn't been told.",
   "model": "essence",
   "col": "#e8dcb0",
   "col2": "#7a6a3a",

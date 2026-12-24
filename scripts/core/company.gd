@@ -233,13 +233,13 @@ static func join(f: Friend) -> void:
 	var p: Player = Game.player
 	if p.dying or p.under_attack_by != null or Game.aboard or Spar.busy() or not Packs.named("night").r.is_empty(): Game.say("Not in the middle of this."); return
 	if f.aboard(): Game.say("%s is at sea." % f.called); return
-	if f.tile.y >= MapData.SURFACE_H: Game.say("%s is under the ground, or upstairs. You will have to find your own way there." % f.called); return
+	if f.tile.y >= MapData.SURFACE_H: Game.say("%s is under the ground, or upstairs. You'll have to find your own way there." % f.called); return
 	var place := FriendsView.place_of(f)
-	if not known(f.tile): Game.say("You have never been to %s. The first time, you have to find it yourself." % place); return
+	if not known(f.tile): Game.say("You've never been to %s. The first time, you have to find it yourself." % place); return
 	if Game.ticks - _carted < 50: Game.say("The cart is still on its way back. Give it half a minute."); return
 	_carted = Game.ticks
 	for r in range(1, 6): for t: Vector2i in Hazard.around(f.tile, r, true):
-		if Game.world.paths.same_area(t, f.tile): Actions.travel_fade(t, "Nettie knows somebody with a cart. It is a very fast cart."); return
+		if Game.world.paths.same_area(t, f.tile): Actions.travel_fade(t, "Nettie knows somebody with a cart. It's a very fast cart."); return
 
 ## Whether you have been to the place that a tile is in.
 static func known(t: Vector2i) -> bool:
@@ -273,7 +273,7 @@ static func give(f: Friend, slot: int, n: int) -> void:
 static func feed(f: Friend, slot: int) -> void:
 	var s: Variant = Game.inv[slot]
 	if s == null or not DB.items[s.id].has("heal") or not _reach(f): return
-	if f.hp >= f.max_hp: Game.say("%s is not hurt." % f.called); return
+	if f.hp >= f.max_hp: Game.say("%s isn't hurt." % f.called); return
 	var good := int(DB.items[s.id].heal)
 	var id: String = s.id
 	Game.remove_at(slot, 1)
@@ -291,7 +291,7 @@ static func food() -> int:
 	return best
 
 static func _reach(f: Friend) -> bool:
-	if not together(): Game.say("The room cannot pass things on just now."); return false
+	if not together(): Game.say("The room can't pass things on just now."); return false
 	if f.dist(Game.player.tile) > 6 or not Game.world.same_floor(f.tile, Game.player.tile): Game.say("Get a bit closer to %s." % f.called); return false
 	return true
 
@@ -317,7 +317,7 @@ static func tick() -> void:
 	if not together(): _out.clear(); return
 	Spar.tick()
 	var w := Game.world
-	for k: int in _giving.keys(): if Game.ticks - int(_giving[k][3]) > 15: _back(k, "It did not reach %s, so you still have it.")
+	for k: int in _giving.keys(): if Game.ticks - int(_giving[k][3]) > 15: _back(k, "It didn't reach %s, so you still have it.")
 	# How you are.
 	var h := [maxi(0, Game.hp), Game.max_hp()]
 	if h != _health: _health = h; _out.append(["v", h[0], h[1]])
@@ -458,11 +458,11 @@ static func _one(f: Friend, e: Array) -> void:
 			var g: Array = _giving[_i(e, 2)]
 			_giving.erase(_i(e, 2))
 			Game.say("You give %s %s." % [g[2], _some(g[0], g[1])], GREEN)
-		"z": if _i(e, 1) == me: _back(_i(e, 2), "%s cannot take that.")
+		"z": if _i(e, 1) == me: _back(_i(e, 2), "%s can't take that.")
 		"e":
 			if _i(e, 1) != me or Game.player.dying: return
 			Game.heal(_i(e, 2, 1, 60))
-			Game.say("%s gives you something to eat. That is better." % f.called, GREEN)
+			Game.say("%s gives you something to eat. That's better." % f.called, GREEN)
 			Sfx.play("eat", 0.6)
 		"c":
 			if f.number != friends().keys().min() or f.number > me: return

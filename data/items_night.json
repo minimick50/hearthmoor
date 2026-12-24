@@ -1,7 +1,7 @@
 {
  "n13_tray": {
   "name": "Uncooked supper",
-  "examine": "It is grey. It has been grey for some time.",
+  "examine": "It's grey. It's been grey for some time.",
   "model": "pie",
   "col": "#c8b898",
   "col2": "#8a8a84",
@@ -10,7 +10,7 @@
  },
  "n13_dish": {
   "name": "Hot supper",
-  "examine": "It is brown. This is an improvement.",
+  "examine": "It's brown. This is an improvement.",
   "model": "pie",
   "col": "#c88a3a",
   "col2": "#8a5a2a",
@@ -38,7 +38,7 @@
  },
  "n13_slippers": {
   "name": "Guest slippers",
-  "examine": "One size. It is never your size.",
+  "examine": "One size. It's never your size.",
   "model": "slippers",
   "col": "#7a3a5a",
   "col2": "#e8d8c0",
@@ -64,7 +64,7 @@
  },
  "n13_lamp": {
   "name": "Landing light",
-  "examine": "It has been left on for you. It has been left on for somebody.",
+  "examine": "It's been left on for you. It's been left on for somebody.",
   "model": "warm_lantern",
   "col": "#5a4a6a",
   "col2": "#ffe0a0",
@@ -89,7 +89,7 @@
  },
  "n13_keys": {
   "name": "The Landlady's keys",
-  "examine": "There are thirteen. You have counted twelve, twice.",
+  "examine": "There are thirteen. You've counted twelve, twice.",
   "model": "amulet",
   "col": "#c8a040",
   "col2": "#5a4a3a",
@@ -137,7 +137,7 @@
  },
  "n13_broom": {
   "name": "Landing broom",
-  "examine": "She did not fly on it. She was very firm about that.",
+  "examine": "She didn't fly on it. She was very firm about that.",
   "model": "staff",
   "col": "#6b4a2b",
   "col2": "#d8b060",

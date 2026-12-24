@@ -236,7 +236,7 @@ func _ride() -> void:
 func npc_act(n: Npc, opt: String) -> bool:
 	if n.id == "ra_bart" and opt == "Dolly": _ask(); return true
 	if not on() or not R.JOBS.has(opt): return false
-	if r.over != "": Game.say("She is all right now. You can put that down."); return true
+	if r.over != "": Game.say("She's all right now. You can put that down."); return true
 	var p: Player = Game.player
 	var anim: String = {"Stoke": "use", "Mend": "smith", "Push": "use"}.get(opt, R.BLOCKS.get(n.id, ["", "use"])[1])
 	p.face_target = n
@@ -257,7 +257,7 @@ func _job(n: Npc, opt: String) -> bool:
 	var better := 1.0 + 0.05 * dressed()
 	match opt:
 		"Stoke":
-			if r.steam >= 97.0: Game.say("She is as hot as she will go. Her lid is humming."); return false
+			if r.steam >= 97.0: Game.say("She's as hot as she will go. Her lid is humming."); return false
 			var fuel := ""
 			for l: String in DB.LOGS: if Game.has(l) and int(DB.LOGS[l][0]) <= lv and fuel == "": fuel = l
 			if fuel != "":
@@ -268,17 +268,17 @@ func _job(n: Npc, opt: String) -> bool:
 			else:
 				_tell(0, (4.0 + lv / 40.0) * better)
 				Game.add_xp(skill, 4.0 + lv * 0.6); r.points += 1.0
-				if Game.ticks - int(r.said) > 60: r.said = Game.ticks; Game.say("There is only the coal dust at the bottom of the box. Logs would do her more good.")
+				if Game.ticks - int(r.said) > 60: r.said = Game.ticks; Game.say("There's only the coal dust at the bottom of the box. Logs would do her more good.")
 			Sfx.play("fire", 0.5)
 			Game.world.burst(n.position + Vector3(0, 1.2, 0), Color("#ff9a3a"), 6)
 		"Mend":
-			if n.hp >= n.max_hp: Game.say("There is not a dent on her."); return false
+			if n.hp >= n.max_hp: Game.say("There isn't a dent on her."); return false
 			_tell(1, (3.0 + lv / 25.0) * better)
 			Game.add_xp(skill, 5.0 + lv * 0.9); r.points += 1.5
 			Sfx.play("smith", 0.5)
 		"Push":
 			if r.steam > 0.0: Game.say("She has enough steam to be going on with. Pushing only annoys her."); return false
-			if r.wait > 0 or _blocked(): Game.say("She is not going anywhere just now."); return false
+			if r.wait > 0 or _blocked(): Game.say("She isn't going anywhere just now."); return false
 			_tell(2, 2.0 * better)
 			Game.add_xp(skill, 4.0 + lv * 0.5); r.points += 1.0
 		_:
@@ -286,7 +286,7 @@ func _job(n: Npc, opt: String) -> bool:
 			Company.work(n, maxi(1, roundi(randf_range(0.6, 1.4) * (4.0 + lv / 8.0) * better)))
 			Game.add_xp(skill, 7.0 + lv * 1.0); r.points += 1.5
 			Sfx.play({"Break-up": "mine", "Chop-up": "chop"}.get(opt, "saw"), 0.6)
-			if was > 0 and n.dead: Game.say("That is out of the way."); Game.note("clearway"); return false
+			if was > 0 and n.dead: Game.say("That's out of the way."); Game.note("clearway"); return false
 	return true
 
 func _blocked() -> bool: return Game.world.npcs.any(func(n: Npc) -> bool: return R.BLOCKS.has(n.id) and not n.dead and n.dist(r.tiles[r.i]) <= 4)
@@ -311,10 +311,10 @@ func _pay(won: bool, lowest: int) -> void:
 		Sfx.jingle("treasure")
 		var d := dolly()
 		if d != null: for k in 3: Game.world.later(k * 2, func() -> void: if is_instance_valid(d): Game.world.burst(d.position + Vector3(0, 3.0, 0), Color(["#ffd860", "#6ff0c8", "#ff8a70"][k]), 26))
-	if p < 5.0: Game.say("Dolly has %s. You did not have much to do with it." % ("got to " + where if won else "sat down in the road"), Color("#2050a0")); return
+	if p < 5.0: Game.say("Dolly has %s. You didn't have much to do with it." % ("got to " + where if won else "sat down in the road"), Color("#2050a0")); return
 	var n := (1 + (1 if p >= 24.0 else 0) + (1 if p >= 55.0 else 0)) if won else (1 if p >= 24.0 else 0)
 	if won: Game.say("Dolly has got to %s! For your trouble: %s." % [where, "a tea chest" if n == 1 else "%d tea chests" % n], Color("#a02010"))
-	else: Game.say("Dolly has sat down in the road, and that is that.%s" % (" There is a tea chest for you all the same." if n > 0 else ""), Color("#a02010"))
+	else: Game.say("Dolly has sat down in the road, and that's that.%s" % (" There's a tea chest for you all the same." if n > 0 else ""), Color("#a02010"))
 	if n > 0: Game.give("ra_chest", n)
 	if not won: return
 	Game.player.play("cheer", 1.4)
@@ -329,7 +329,7 @@ func item_options(item: String) -> Array: return ["Open"] if item == "ra_chest" 
 func item_act(item: String, slot: int, opt: String) -> bool:
 	if item in R.CUPS and opt == "Drink-from":
 		Game.player.play("drink", 1.0)
-		Game.say("You are not to use that one. It tastes like being told off." if item == "ra_cup_gold" else "It is a nice cup of tea.")
+		Game.say("You're not to use that one. It tastes like being told off." if item == "ra_cup_gold" else "It's a nice cup of tea.")
 		return true
 	if item != "ra_chest" or opt != "Open": return false
 	Game.remove_at(slot)
@@ -349,7 +349,7 @@ func open_chest() -> void:
 	var cups := R.CUPS.filter(func(c: String) -> bool: return not Game.owns(c))
 	if cups.is_empty() and not Game.owns("ra_cosy"):
 		Game.give("ra_cosy")
-		Game.say("You have the whole set now, so somebody has knitted you something. It is a tea cosy. It is also a cloak.", Color("#7f0000"))
+		Game.say("You have the whole set now, so somebody has knitted you something. It's a tea cosy. It's also a cloak.", Color("#7f0000"))
 		Sfx.jingle("rare_drop")
 	if not cups.is_empty() and randf() < 0.34:
 		var c: String = cups.pick_random() if cups.size() == 1 else cups.filter(func(q: String) -> bool: return q != "ra_cup_gold").pick_random()
@@ -363,10 +363,10 @@ func open_chest() -> void:
 # ---------------------------------------------------------------- Bartleby
 func _ask() -> void:
 	if on():
-		Game.say("Dolly is %s, and %s." % ["about to leave" if r.wait > 0 else "%d steps from %s" % [r.tiles.size() - 1 - int(r.i), R.WAYS[r.k].to], "she would be glad of the company"]); return
+		Game.say("Dolly is %s, and %s." % ["about to leave" if r.wait > 0 else "%d steps from %s" % [r.tiles.size() - 1 - int(r.i), R.WAYS[r.k].to], "she'd be glad of the company"]); return
 	var wait := flag("ra_last") + SOON - Game.clock if Game.flags.has("ra_last") else 0.0
-	if wait > 0.0: Game.say("Dolly is cooling down. Bartleby thinks that she will be ready again in %d minutes." % ceili(wait / 60.0)); return
-	if not Company.lead() and Company.friends().size() > 0 and Packs.named("giants")._now != "": Game.say("Not while there is something that big about."); return
+	if wait > 0.0: Game.say("Dolly is cooling down. Bartleby thinks she'll be ready again in %d minutes." % ceili(wait / 60.0)); return
+	if not Company.lead() and Company.friends().size() > 0 and Packs.named("giants")._now != "": Game.say("Not while there's something that big about."); return
 	Game.hud.pick("Where would Dolly like to go?", R.WAYS.map(func(w: Dictionary) -> String: return "To %s" % w.to), func(i: int) -> void:
 		if on(): return
 		Game.flags["ra_last"] = Game.clock

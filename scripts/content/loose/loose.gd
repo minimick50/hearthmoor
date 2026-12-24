@@ -10,39 +10,39 @@ static func _look(skin: String, hair: String, shirt: String, legs: String, trim:
 	d.merge(more, true)
 	return d
 
-const TRACKS := [["track_1", 20, 60, "Three toes, and they point the wrong way. Whatever this is, it scratches backwards."], ["track_2", 104, 44, "The ground is still cold, and so are the prints. It was here before the sun was. The ogres slept through it, with the light on."], ["track_3", 55, 22, "Half a loaf. It has left the bread, and picked every seed off the crust."], ["track_4", 27, 50, "It came back. It always comes back. There is a tall oak here with a good view and, forty feet up, a pair of boots. They are Rhea's size."]]
+const TRACKS := [["track_1", 20, 60, "Three toes, and they point the wrong way. Whatever this is, it scratches backwards."], ["track_2", 104, 44, "The ground is still cold, and so are the prints. It was here before the sun was. The ogres slept through it, with the light on."], ["track_3", 55, 22, "Half a loaf. It's left the bread, and picked every seed off the crust."], ["track_4", 27, 50, "It came back. It always comes back. There's a tall oak here with a good view and, forty feet up, a pair of boots. They are Rhea's size."]]
 
 func tables() -> Dictionary: return {
 	"NPCS": {
-		"adelaide": {"name": "Miss Adelaide Finch", "examine": "You can see the wallpaper through her. She does not think much of the wallpaper.", "model": "human", "look": "adelaide", "float": true, "options": ["Talk-to"], "if": func() -> bool: return House.tier("bed") > 0},
+		"adelaide": {"name": "Miss Adelaide Finch", "examine": "You can see the wallpaper through her. She doesn't think much of the wallpaper.", "model": "human", "look": "adelaide", "float": true, "options": ["Talk-to"], "if": func() -> bool: return House.tier("bed") > 0},
 		"peck": {"name": "Sergeant Peck", "examine": "Three metres of chicken, and every inch of it on duty.", "model": "chicken", "scale": 4.6, "options": ["Talk-to", "Salute"], "called": true, "if": func() -> bool: return Quest.done("rhea") and flag("peck_home") == 1},
 		"peck_farm": {"name": "Sergeant Peck", "examine": "Three metres of chicken. The goose has asked for a transfer.", "model": "chicken", "scale": 4.6, "options": ["Talk-to", "Salute"], "called": true, "if": func() -> bool: return Quest.done("rhea") and flag("peck_home") == 2},
-		"will": {"name": "Will", "examine": "He is not lost. He is extremely found, and would like that to stop.", "model": "human", "look": "will", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("wisp") >= 3}},
+		"will": {"name": "Will", "examine": "He isn't lost. He's extremely found, and would like that to stop.", "model": "human", "look": "will", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("wisp") >= 3}},
 	"LOOKS": {
 		"adelaide": _look("#c8dce8", "#dfeaf0", "#9ab4c8", "#7f98ac", "#dfeaf0", ["hair_bun", "bodice", "sleeves", "skirt", "shoes"], {"build": {"head": [0.95, 0.98, 0.95]}}),
 		"will": _look("#b8805a", "#3a2418", "#6a7a3a", "#4a3a2a", "#c8b070", ["hair_curly", "shirt", "vest", "sleeves", "trousers", "boots"], {"build": {"legL": [1, 0.85, 1], "legR": [1, 0.85, 1], "chest": [0.88, 0.95, 0.9]}})},
 	"OBJECTS": {
 		"crooked_shelf": {"name": "Crooked shelf", "model": "bookshelf", "opt": ["Level", "Look-at"], "ex": "Everything on it has gone to one end, for company.", "h": 1.9},
 		"old_cases": {"name": "Old bookcase", "model": "bookshelf", "opt": ["Search", "Go-up"], "ex": "It was here when you bought the place.", "h": 1.9},
-		"finch_portrait": {"name": "Portrait of a lady", "model": "painting", "opt": ["Straighten", "Look-at"], "ex": "It is looking at how you have hung it.", "h": 2.2},
+		"finch_portrait": {"name": "Portrait of a lady", "model": "painting", "opt": ["Straighten", "Look-at"], "ex": "It's looking at how you have hung it.", "h": 2.2},
 		"finch_stairs": {"name": "Stairs down", "model": "stairs_down", "opt": ["Climb-down"], "ex": "Back to the parlour.", "h": 0.5},
-		"trophy_wall": {"name": "Trophy wall", "model": "f_trophy_3", "opt": ["Bosses", "Collection"], "ex": "There is room for everybody that you have ever annoyed.", "h": 2.2},
+		"trophy_wall": {"name": "Trophy wall", "model": "f_trophy_3", "opt": ["Bosses", "Collection"], "ex": "There's room for everybody you have ever annoyed.", "h": 2.2},
 		"beast_track": {"name": "Scratched ground", "model": "beast_track", "opt": ["Inspect"], "ex": "Something large has been unhappy with this bit of ground.", "h": 0.4, "free": true},
 		"tall_oak": {"name": "Watching oak", "model": "tree_oak", "opt": ["Climb"], "ex": "There are boots in it.", "h": 3.4},
-		"fog_edge": {"name": "Edge of the fog", "model": "lamp_post", "opt": ["Follow-lights"], "ex": "The boards stop here. The fog does not.", "h": 2.2},
+		"fog_edge": {"name": "Edge of the fog", "model": "lamp_post", "opt": ["Follow-lights"], "ex": "The boards stop here. The fog doesn't.", "h": 2.2},
 		"will_tent": {"name": "Small tent", "model": "tent", "opt": ["Look-in"], "ex": "It smells of biscuits.", "h": 1.6},
 		"abbey_lamp": {"name": "Abbey lamp", "model": "lamp_post", "opt": ["Light"], "ex": "Nobody has lit it for three hundred years. Nobody has needed to find the abbey.", "h": 2.6},
-		"wisp_glow": {"name": "Wisp", "model": "wisp", "opt": ["Jar"], "ex": "It comes nearer when you are not trying.", "h": 1.2, "free": true}},
+		"wisp_glow": {"name": "Wisp", "model": "wisp", "opt": ["Jar"], "ex": "It comes nearer when you're not trying.", "h": 1.2, "free": true}},
 	"SPELLS": [{"id": "rootsnare", "name": "Rootsnare", "level": 48, "runes": {"earth_rune": 4, "nature_rune": 2}, "xp": 52.0, "type": "combat", "max": 6, "col": "#5a8a3a", "quest": "wisp", "hold": 5, "text": "Holds a monster still for three seconds."}],
 	"QUESTS": {
 		"bones": {"giver": "adelaide", "name": "Good Bones", "points": 2, "region": "Hearthmoor", "level": "Medium", "length": "Short", "start": "Build a bed in your own house, and see who turns up to complain about it.", "needs": {"skills": {"construction": 30}}, "icon": "maple_plank",
-			"stages": {1: "My house has a ghost. Miss Adelaide Finch built it, and never finished it. First she wants the shelf in the parlour put level. It is four thumbs too low on the left. There are wedges of 1, 2, 5 and 8 thumbs, and one has to go under each side.", 2: "She boarded up a staircase and cannot remember which bookcase it is behind. It will be the one that has never needed dusting.", 3: "There is an upstairs. Her portrait hangs there, and it is crooked. I should put it straight.", 4: "The portrait is straight. I should see what she says."},
+			"stages": {1: "My house has a ghost. Miss Adelaide Finch built it, and never finished it. First she wants the shelf in the parlour put level. It's four thumbs too low on the left. There are wedges of 1, 2, 5 and 8 thumbs, and one has to go under each side.", 2: "She boarded up a staircase and can't remember which bookcase it is behind. It'll be the one that has never needed dusting.", 3: "There's an upstairs. Her portrait hangs there, and it's crooked. I should put it straight.", 4: "The portrait is straight. I should see what she says."},
 			"rewards": {"xp": {"construction": 3500}, "text": ["The upstairs of your house: a trophy wall, a greenhouse with two herb patches, and somewhere for your pets to walk about"]}},
 		"rhea": {"giver": "slayer_master", "name": "Rhea's Last Contract", "points": 3, "region": "Hearthmoor", "level": "Hard", "length": "Medium", "start": "Talk to Captain Rhea.", "needs": {"quests": ["magpie"], "skills": {"slayer": 35}, "combat": 55}, "bring": ["wheat"], "icon": "bronze_sword",
-			"stages": {1: "Captain Rhea has hunted the Beast of Greyoak for twenty years. Now her knee has gone, and it is my job. The trail goes from the middle of Greyoak to the ogre hills, then the Ashfields, then back to the north of Greyoak. I should look at the scratched ground in each place, in that order.", 2: "It scratches backwards. It is up before the sun. It leaves the bread and eats the seeds. There is a tall oak by the last tracks. I should lay the right bait, at the right time, and wait in it. Wheat grows at Millbrook.", 3: "The Beast of Greyoak is three metres tall. It is a chicken. It saluted. I should tell Captain Rhea."},
-			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against your Lore assignment", "Up to two creatures that she will never send you after again"]}},
+			"stages": {1: "Captain Rhea has hunted the Beast of Greyoak for twenty years. Now her knee has gone, and it's my job. The trail goes from the middle of Greyoak to the ogre hills, then the Ashfields, then back to the north of Greyoak. I should look at the scratched ground in each place, in that order.", 2: "It scratches backwards. It's up before the sun. It leaves the bread and eats the seeds. There's a tall oak by the last tracks. I should lay the right bait, at the right time, and wait in it. Wheat grows at Millbrook.", 3: "The Beast of Greyoak is three metres tall. It's a chicken. It saluted. I should tell Captain Rhea."},
+			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against your Lore assignment", "Up to two creatures she'll never send you after again"]}},
 		"wisp": {"giver": "tam", "name": "Will and the Wisp", "points": 2, "region": "The Sallowfen", "level": "Medium", "length": "Medium", "start": "Talk to Tam Founder in Stiltwick. Bring the lantern with the light in it.", "needs": {"quests": ["gap", "charcoal"], "skills": {"magic": 42}}, "icon": "wisp_lantern",
-			"stages": {1: "A boy called Will has been in the fog for four days. The light in my lantern gets excited when I say his name. I should take it to the edge of the fog, east of Stiltwick, and let it out.", 2: "Two more lights have joined it, and at every fork the three of them disagree. A light that is always wrong is as good as a map.", 3: "I have found Will. He has a tent, a week of biscuits and no intention of being found. I should talk to him.", 4: "It is the light that is lost, not Will. Home is the lamp by the drowned abbey, which has been out for three hundred years. I should light it.", 5: "The lamp is lit, and there is somebody in it. I should tell Will."},
+			"stages": {1: "A boy called Will has been in the fog for four days. The light in my lantern gets excited when I say his name. I should take it to the edge of the fog, east of Stiltwick, and let it out.", 2: "Two more lights have joined it, and at every fork the three of them disagree. A light that's always wrong is as good as a map.", 3: "I've found Will. He has a tent, a week of biscuits and no intention of being found. I should talk to him.", 4: "It's the light that's lost, not Will. Home is the lamp by the drowned abbey, which has been out for three hundred years. I should light it.", 5: "The lamp is lit, and there's somebody in it. I should tell Will."},
 			"rewards": {"xp": {"magic": 7000, "agility": 3000}, "text": ["Rootsnare, a spell that holds a monster still", "Wisps to catch in jars, from level 52 Trapping", "The lantern staff, from level 60 Handcraft"]}}},
 	"COLLECTION": {"Loose ends": ["rhea_helm", "wisp_jar", "lantern_staff"]}}
 
@@ -99,7 +99,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"abbey_lamp": _lamp()
 		"wisp_glow": _jar(o)
 		"patch":
-			if String(o.data.pid).begins_with("attic_") and not Quest.done("bones"): Game.say("There is a card in the soil. It says ASK FIRST. A.F."); return true
+			if String(o.data.pid).begins_with("attic_") and not Quest.done("bones"): Game.say("There's a card in the soil. It says ASK FIRST. A.F."); return true
 			return false
 		_: return false
 	return true
@@ -107,7 +107,7 @@ func act(o: WorldObject, opt: String) -> bool:
 # ---- Good Bones
 const WEDGES := [1, 2, 5, 8]
 func _shelf(opt: String) -> void:
-	if opt == "Look-at" or not Quest.at("bones", 1): Game.say("It is four thumbs lower on the left. A marble would be frightened of it." if not Quest.started("bones") or Quest.at("bones", 1) else "It is perfectly level. You are quietly proud of that."); return
+	if opt == "Look-at" or not Quest.at("bones", 1): Game.say("It's four thumbs lower on the left. A marble would be frightened of it." if not Quest.started("bones") or Quest.at("bones", 1) else "It's perfectly level. You're quietly proud of that."); return
 	Game.hud.choose("Which wedge goes under the left?", WEDGES.map(func(w: int) -> String: return "The %d-thumb wedge." % w), func(a: int) -> void:
 		var rest: Array = WEDGES.filter(func(w: int) -> bool: return w != WEDGES[a])
 		Game.hud.choose("And under the right?", rest.map(func(w: int) -> String: return "The %d-thumb wedge." % w), func(b: int) -> void: wedge(WEDGES[a], rest[b])))
@@ -117,7 +117,7 @@ func wedge(left: int, right: int) -> void:
 		Quest.to("bones", 2)
 		Sfx.play("smith", 0.6)
 		Game.say("You put down a marble. It stays where it is, and looks surprised.")
-	else: Game.say("You put down a marble. It rolls off the %s end. Somewhere behind you, somebody who is not breathing sighs." % ("left" if left - right < 4 else "right"))
+	else: Game.say("You put down a marble. It rolls off the %s end. Somewhere behind you, somebody who isn't breathing sighs." % ("left" if left - right < 4 else "right"))
 
 func _cases(opt: String) -> void:
 	if Quest.stage("bones") >= 3:
@@ -126,19 +126,19 @@ func _cases(opt: String) -> void:
 		Game.world.region_check(true)
 		return
 	if opt == "Go-up": Game.say("Up what?"); return
-	if not Quest.at("bones", 2): Game.say("Three old bookcases, side by side. You have been meaning to sort them out."); return
-	Game.hud.choose("There are three of them, side by side.", ["The left one. The dust on it is as thick as a blanket.", "The middle one. There is no dust on it at all.", "The right one. Somebody has written HELLO in the dust."], func(i: int) -> void: pull(i))
+	if not Quest.at("bones", 2): Game.say("Three old bookcases, side by side. You've been meaning to sort them out."); return
+	Game.hud.choose("There are three of them, side by side.", ["The left one. The dust on it is as thick as a blanket.", "The middle one. There's no dust on it at all.", "The right one. Somebody has written HELLO in the dust."], func(i: int) -> void: pull(i))
 
 func pull(i: int) -> void:
 	if i != 1: Game.say("You pull. You get a face full of dust, and a book called Knots."); return
 	Quest.to("bones", 3)
 	Sfx.play("door")
-	Game.say("No dust. There is a draught behind it that has been blowing for sixty years. You pull, and the whole thing swings out. There are stairs.", Color("#7f0000"))
+	Game.say("No dust. There's a draught behind it that has been blowing for sixty years. You pull, and the whole thing swings out. There are stairs.", Color("#7f0000"))
 
 var _tilt := 7
 func _portrait(opt: String) -> void:
 	if opt == "Look-at": Game.say("Miss Adelaide Finch, with a hammer. The painter has got the hammer exactly right."); return
-	if not Quest.at("bones", 3): Game.say("It is straight. You would hear about it if it were not."); return
+	if not Quest.at("bones", 3): Game.say("It's straight. You'd hear about it if it weren't."); return
 	Game.hud.choose("It leans %d degrees to the %s." % [absi(_tilt), "right" if _tilt > 0 else "left"], ["A bit to the left. (3)", "A lot to the left. (5)", "A bit to the right. (3)", "A lot to the right. (5)"], func(i: int) -> void: nudge([-3, -5, 3, 5][i]))
 
 func nudge(d: int) -> void:
@@ -154,7 +154,7 @@ func _track(o: WorldObject) -> void:
 	for i in TRACKS.size(): if TRACKS[i][0] == o.data.track: n = i
 	if not Quest.at("rhea", 1): Game.say("Something has been scratching here. Something with opinions about soil." if not Quest.started("rhea") else TRACKS[n][3]); return
 	var seen := flag("beast_seen")
-	if n > seen: Game.say("There are tracks, but you do not know yet which way they are going. The trail is colder than this somewhere else."); return
+	if n > seen: Game.say("There are tracks, but you don't know yet which way they are going. The trail is colder than this somewhere else."); return
 	Game.say(TRACKS[n][3], Color("#5a3a1a"))
 	if n < seen: return
 	Game.flags["beast_seen"] = n + 1
@@ -162,14 +162,14 @@ func _track(o: WorldObject) -> void:
 	else: Sfx.jingle("task_done")
 
 func _oak() -> void:
-	if not Quest.at("rhea", 2): Game.say("It is a good tree for waiting in. You have nothing to wait for."); return
+	if not Quest.at("rhea", 2): Game.say("It's a good tree for waiting in. You have nothing to wait for."); return
 	Game.hud.choose("What do you leave at the bottom?", ["A joint of beef.", "A handful of wheat.", "A pot of honey.", "Yourself."], func(a: int) -> void:
 		Game.hud.choose("And when do you want to be up there?", ["At noon.", "At midnight.", "Just before sunrise."], func(b: int) -> void: wait_up(a, b)))
 
 func wait_up(bait: int, when: int) -> void:
 	if bait == 1 and not Game.has("wheat"): Game.say("You have no wheat. Millbrook has fields of it."); return
 	if bait != 1 or when != 2:
-		Game.say(["You wait. A fox eats it, looks up at you, and says nothing.", "You wait. Nothing comes. Your leg goes to sleep, and does not invite you.", "You wait. Wasps.", "You wait. You are not very good bait. A boar sniffs you and goes home."][bait] if bait != 1 else "You wait. It has been and gone, or it has not been yet. The wheat is still there.")
+		Game.say(["You wait. A fox eats it, looks up at you, and says nothing.", "You wait. Nothing comes. Your leg goes to sleep, and doesn't invite you.", "You wait. Wasps.", "You wait. You're not very good bait. A boar sniffs you and goes home."][bait] if bait != 1 else "You wait. It's been and gone, or it hasn't been yet. The wheat is still there.")
 		return
 	Game.remove_item("wheat")
 	Quest.to("rhea", 3)
@@ -182,10 +182,10 @@ func wait_up(bait: int, when: int) -> void:
 	n.scripted = true
 	n.face_target = Game.player
 	Game.world._wake()
-	Game.say("The dark is just starting to go grey. Something comes through the trees that is as tall as the trees.", Color("#7f0000"))
+	Game.say("The dark is just starting to go grey. Something comes through the trees that's as tall as the trees.", Color("#7f0000"))
 	Game.world.later(7, func() -> void:
 		if is_instance_valid(n): n.say("...Buk.")
-		Game.say("It is three metres tall. It is a chicken. There are three faded stripes on its wing. It looks up at you, puts its heels together, and salutes.", Color("#7f0000")))
+		Game.say("It's three metres tall. It's a chicken. There are three faded stripes on its wing. It looks up at you, puts its heels together, and salutes.", Color("#7f0000")))
 	Game.world.later(18, func() -> void:
 		Game.world.mood = ""
 		Game.world.region_check()
@@ -201,7 +201,7 @@ var _fork := 0
 
 func _fog() -> void:
 	if Quest.at("wisp", 1):
-		if not Game.has("wisp_lantern"): Game.say("You need the lantern with the light in it. Nettie Thorn, in Greyoak, may know where it has got to."); return
+		if not Game.has("wisp_lantern"): Game.say("You need the lantern with the light in it. Nettie Thorn, in Greyoak, may know where it's got to."); return
 		Quest.to("wisp", 2)
 		Game.say("You open the lantern. The light goes round your head twice. Out in the fog a blue one comes on, and then a gold one. The first one was green all the time. You had never asked.", Color("#7f0000"))
 	if not Quest.at("wisp", 2): Game.say("Fog, all the way up." if not Quest.done("wisp") else "The fog has a way through it now, if you know who to ask."); return
@@ -220,7 +220,7 @@ func step(way: int) -> void:
 	if not Quest.at("wisp", 2): return
 	if way != FORKS[_fork]:
 		_fork = 0
-		Game.say("The boards run out. You turn round, and you are where you started. The blue light looks extremely pleased with itself.")
+		Game.say("The boards run out. You turn round, and you're where you started. The blue light looks extremely pleased with itself.")
 		return
 	_fork += 1
 	if _fork < FORKS.size(): _ask(); return
@@ -228,10 +228,10 @@ func step(way: int) -> void:
 	Game.world.refresh_conditions()
 	Game.hud.fade()
 	Game.player.teleport(Vector2i(91, 357))
-	Game.say("The fog thins. There is a small tent, and somebody in front of it with a biscuit half way to his mouth.", Color("#7f0000"))
+	Game.say("The fog thins. There's a small tent, and somebody in front of it with a biscuit half way to his mouth.", Color("#7f0000"))
 
 func _lamp() -> void:
-	if not Quest.at("wisp", 4): Game.say("It is cold, and has been for three hundred years." if Quest.stage("wisp") < 4 else "It is lit. If you wave, it goes a little brighter."); return
+	if not Quest.at("wisp", 4): Game.say("It's cold, and has been for three hundred years." if Quest.stage("wisp") < 4 else "It's lit. If you wave, it goes a little brighter."); return
 	Quest.to("wisp", 5)
 	Game.remove_item("wisp_lantern")
 	Sfx.jingle("new_place")
@@ -265,7 +265,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 	n.play("attack", 0.8)
 	n.say("Buk.")
 	Game.player.model.play("cheer", 1.0)
-	Game.say("Sergeant Peck returns the salute. It is a better one than yours.")
+	Game.say("Sergeant Peck returns the salute. It's a better one than yours.")
 	return true
 
 func talk(t: Talk, who: String, opt: String) -> bool:
@@ -311,7 +311,7 @@ static func _advice() -> String:
 		if next >= House.BUILDS[k].size(): continue
 		var b: Array = House.BUILDS[k][next]
 		if Game.lvl("construction") >= int(b[1]) and (best.is_empty() or int(b[1]) < int(best[1])): best = b
-	if best.is_empty(): return "There's nothing here that you're good enough to improve. Come back with better hands."
+	if best.is_empty(): return "There's nothing here you're good enough to improve. Come back with better hands."
 	return "The %s, next. You need %s. And measure it. I'll be watching." % [String(best[0]).to_lower(), ", ".join(best[2].keys().map(func(i: String) -> String: return "%d %s" % [best[2][i], Count.thing(i)]))]
 
 func _rhea(t: Talk) -> bool:
@@ -340,13 +340,13 @@ func _rhea(t: Talk) -> bool:
 			await t.note("Captain Rhea sits down on the floor, all at once, like a dropped coat.")
 			await t.npc("...Peck?")
 			await t.npc("We were on Cinder Isle. She ate something that glowed. I told her not to. Then there was the storm. I looked for her for a month. Then something enormous started following me about, and I...")
-			await t.npc("Twenty years. I've been hunting my best friend for twenty years. She must have thought that it was a very long game.")
+			await t.npc("Twenty years. I've been hunting my best friend for twenty years. She must have thought it was a very long game.")
 			var home := await t.ask(["There's room for her in the ogre hills.", "Bring her to Millbrook. There's a goose who needs a sergeant."])
 			Game.flags["peck_home"] = 1 if home == 0 else 2
 			await t.npc("She'd like that. Tell her... no. I'll tell her. I'll walk. It's only a knee.")
 			Quest.finish("rhea")
 			Game.world.refresh_conditions()
-			await t.npc("Here. It's my helm. It works better on the thing you're actually looking for. I should know. And if there's anything that you never want to be sent after again, say so. I'll understand.")
+			await t.npc("Here. It's my helm. It works better on the thing you're actually looking for. I should know. And if there's anything you never want to be sent after again, say so. I'll understand.")
 			return true
 	# Afterwards: she will leave two kinds of creature off the list for good.
 	var off: Array = Game.flags.get("slayer_blocks", [])
@@ -366,7 +366,7 @@ func _tam(t: Talk) -> bool:
 			if not Quest.can_start("wisp"): return false
 			await t.npc("You haven't seen a boy, have you? Will. My nephew. He went into the fog four days ago, just before bell practice.")
 			await t.note("The light in your lantern throws itself against the glass at the sound of the name.")
-			if await Quest.offer(t, "wisp", "I'll look for him."): await t.npc("There's a post at the edge of the fog, east of here, where the boards stop. Whatever you've got in that lantern, I'd say that it knows him.")
+			if await Quest.offer(t, "wisp", "I'll look for him."): await t.npc("There's a post at the edge of the fog, east of here, where the boards stop. Whatever you've got in that lantern, I'd say it knows him.")
 			return true
 		1, 2:
 			await t.npc("The post at the edge of the fog, east of here. If the lights all tell you different things... my gran said there's one that has never been right in its life. That's a sort of help.")
@@ -420,7 +420,7 @@ func tick() -> void:
 	if _pets.is_empty(): _pets.append(null)
 	Game.world._wake()
 
-func gaffer() -> Array: return [["rhea", "I saw a chicken go by the window. The upstairs window. I've decided not to mention it."], ["bones", "Old Miss Finch! She built this bench. She told me that I was sitting on it wrong."], ["wisp", "There's a green light down in the fen, of a night. First time in my life I've known which way was south."]]
+func gaffer() -> Array: return [["rhea", "I saw a chicken go by the window. The upstairs window. I've decided not to mention it."], ["bones", "Old Miss Finch! She built this bench. She told me I was sitting on it wrong."], ["wisp", "There's a green light down in the fen, of a night. First time in my life I've known which way was south."]]
 
 func shots(t: Node) -> void:
 	Game.house.rooms = ["parlour", "bedroom", "kitchen"]
@@ -445,7 +445,7 @@ func test(t: Node) -> void:
 	var p: Player = t.p
 	# Good Bones
 	t.fresh(40)
-	t.check(not t.npc("adelaide").present(), "nobody is there before there is a bed")
+	t.check(not t.npc("adelaide").present(), "nobody is there before there's a bed")
 	Game.house.rooms = ["parlour", "bedroom"]; Game.house.built["bed"] = 1
 	Game.world.refresh_conditions()
 	await t.talk("adelaide", {"needs doing": 1})
@@ -458,7 +458,7 @@ func test(t: Node) -> void:
 	t.check(Quest.at("bones", 2), "two bookcases with dust on them")
 	pull(1)
 	act(t.obj("old_cases"), "Go-up")
-	t.check(Quest.at("bones", 3) and p.tile == up() + Vector2i(4, 12), "there is an upstairs")
+	t.check(Quest.at("bones", 3) and p.tile == up() + Vector2i(4, 12), "there's an upstairs")
 	for d: int in [-5, 3, -5]: nudge(d)
 	t.check(Quest.at("bones", 4), "the portrait hangs straight")
 	act(t.obj("finch_stairs"), "Climb-down")

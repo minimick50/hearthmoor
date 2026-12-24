@@ -40,7 +40,7 @@ static func _door(w: Panel, t: Together) -> void:
 	for b: Button in [make, join]: b.disabled = busy
 	if busy: Ui.label(w, "Knocking...", Vector2(28, 286), RED, 18, 464)
 	elif t.trouble != "": Ui.label(w, t.trouble, Vector2(28, 286), RED, 17, 464)
-	Ui.label(w, "They will know you as", Vector2(28, 344), RED, 18)
+	Ui.label(w, "They'll know you as", Vector2(28, 344), RED, 18)
 	var me := LineEdit.new()
 	me.position = Vector2(222, 338)
 	me.size = Vector2(200, 34)

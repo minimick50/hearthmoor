@@ -10,25 +10,25 @@ static func run(k: Pack, t: Talk, who: String, _opt: String) -> bool:
 		"pym": await _pym(t)
 		"orme": await _orme(t)
 		"stew": await _stew(t)
-		"explorer": await t.npc(["I've been here for two years. I came for the weekend.", "We had a balloon. We don't talk about the balloon.", "Is it me, or was that tree over there yesterday?", "Dame Honoria says we're nearly there. She said it in spring, too.", "I packed eleven umbrellas and no socks."][randi() % 5] if not Quest.done("verge_king") else ["A flowerpot. I wrote home about it. They think that I have a fever.", "I dug that temple with a teaspoon. It turns out that was about right.", "We've stopped watering it. Everybody keeps looking at the taps."][randi() % 3])
+		"explorer": await t.npc(["I've been here for two years. I came for the weekend.", "We had a balloon. We don't talk about the balloon.", "Is it me, or was that tree over there yesterday?", "Dame Honoria says we're nearly there. She said it in spring, too.", "I packed eleven umbrellas and no socks."][randi() % 5] if not Quest.done("verge_king") else ["A flowerpot. I wrote home about it. They think I have a fever.", "I dug that temple with a teaspoon. It turns out that was about right.", "We've stopped watering it. Everybody keeps looking at the taps."][randi() % 3])
 		"perch": await _perch(t)
 		"lofty": await _lofty(k, t)
 		"twill": await _twill(t)
 		"bramble": await _bramble(t)
 		"thimble": await _thimble(t)
 		"wren_kid": await _pip(t)
-		"upstairs_folk": await t.npc(["You're from downstairs! You're very clean for downstairs.", "Mind the edge. Everybody minds the edge once.", "We used to live down there. Then the carrots got too big.", "I lost a chair last night. Just the one. It went over the side with a sort of slurp.", "The people in the hats? We thought that they'd come up when they were ready."][randi() % 5] if not Quest.done("verge_winifred") else ["Four chairs came back this morning. Nobody wants to ask.", "She's a lot better since she had a word with you.", "It's quiet at night. You can hear people not falling off things."][randi() % 3])
+		"upstairs_folk": await t.npc(["You're from downstairs! You're very clean for downstairs.", "Mind the edge. Everybody minds the edge once.", "We used to live down there. Then the carrots got too big.", "I lost a chair last night. Just the one. It went over the side with a sort of slurp.", "The people in the hats? We thought they'd come up when they were ready."][randi() % 5] if not Quest.done("verge_winifred") else ["Four chairs came back this morning. Nobody wants to ask.", "She's a lot better since she had a word with you.", "It's quiet at night. You can hear people not falling off things."][randi() % 3])
 		_: return false
 	return true
 
 static func _dab(t: Talk) -> void:
-	if not Quest.done("low_road"): await t.npc("No papers, no passage. Come back when you have been as far as Tallowgate."); return
+	if not Quest.done("low_road"): await t.npc("No papers, no passage. Come back when you've been as far as Tallowgate."); return
 	await t.npc("Welcome to the Verge. It was called that when it was a strip of grass by a field. Nobody has liked to change it.")
 	match await t.ask(["Take me home.", "What is there to do here?", "Goodbye."]):
 		0: t.leave(); Travel.open("ship", "verge")
 		1:
-			await t.npc("There's a camp up the path. They are looking for the lost people of the Verge. Dame Honoria's in charge. She's nearly there.")
-			await t.npc("There is good hunting in the south-east, and drumwood for the axe. Keep out of the mud in the south-west. The logs bite.")
+			await t.npc("There's a camp up the path. They're looking for the lost people of the Verge. Dame Honoria's in charge. She's nearly there.")
+			await t.npc("There's good hunting in the south-east, and drumwood for the axe. Keep out of the mud in the south-west. The logs bite.")
 
 static func _tansley(t: Talk) -> void:
 	await t.npc("Dry goods! Well. They were dry when they left.")
@@ -44,40 +44,40 @@ static func _blunt(t: Talk) -> void:
 		match Quest.stage("verge_nearly"):
 			0:
 				await t.npc("Dame Honoria Blunt, Society for Going and Looking. Don't sit on the piano. It's holding up the roof.")
-				await t.npc("There was a great people here once. They built that temple, and then they vanished. I have been looking for them for four years.")
+				await t.npc("There was a great people here once. They built that temple, and then they vanished. I've been looking for them for four years.")
 				await t.me("How is it going?")
-				await t.npc("We are nearly there.")
+				await t.npc("We're nearly there.")
 				if not await Quest.offer(t, "verge_nearly", "I'll help you look."): return
 				if not Game.owns("trowel"): Game.give("trowel")
 				await t.item("trowel", "She gives you a trowel. It has \"Property of the Society\" on it, twice.")
-				await t.npc("Mr. Pym has worked out where their front door is. Talk to him. He is the one looking at the back of a map.")
+				await t.npc("Mr. Pym has worked out where their front door is. Talk to him. He's the one looking at the back of a map.")
 			1, 2:
-				if not Game.owns("trowel") and not Game.has("spade"): Game.give("trowel"); await t.npc("Lost the trowel? Everybody does. Here. That is why it says it twice.")
-				await t.npc("Mr. Pym has the map. Follow it to the letter, and you cannot go wrong. We have followed it to the letter for four years.")
-			3: await t.npc("A ladder? Coming down? Out of a tree? Well, don't stand there! Go up it, and ask them if they have seen the lost people.")
+				if not Game.owns("trowel") and not Game.has("spade"): Game.give("trowel"); await t.npc("Lost the trowel? Everybody does. Here. That's why it says it twice.")
+				await t.npc("Mr. Pym has the map. Follow it to the letter, and you can't go wrong. We've followed it to the letter for four years.")
+			3: await t.npc("A ladder? Coming down? Out of a tree? Well, don't stand there! Go up it, and ask them if they've seen the lost people.")
 		return
 	match Quest.stage("verge_king"):
 		0:
-			await t.npc("Upstairs! Two hundred yards away, for four years! They could hear the piano! They thought that we were shy.")
-			if not Quest.done("verge_feet"): await t.npc("But who built the temple, and for whom? Dr. Orme has a theory. She would like somebody with boots to test it."); return
+			await t.npc("Upstairs! Two hundred yards away, for four years! They could hear the piano! They thought we were shy.")
+			if not Quest.done("verge_feet"): await t.npc("But who built the temple, and for whom? Dr. Orme has a theory. She'd like somebody with boots to test it."); return
 			await t.npc("Now that the door is open, I want the king. Dr. Orme has found his name everywhere. King Watterspa Ringley!")
-			await t.npc("There is a tiled hall in the north of the Under-temple. Gordon stepped on a tile, and it shot his hat off. A king is behind that.")
+			await t.npc("There's a tiled hall in the north of the Under-temple. Gordon stepped on a tile, and it shot his hat off. A king is behind that.")
 			if not await Quest.offer(t, "verge_king", "I'll bring you a king."): return
-			await t.npc("There is an old painting by the way in. Gordon said that it was about gardening, but he was upset about the hat.")
+			await t.npc("There's an old painting by the way in. Gordon said it was about gardening, but he was upset about the hat.")
 		1: await t.npc("The tiled hall, in the north. The painting is just outside it. Bring me a crown, or a hat. A hat would cheer up Gordon.")
 		2: await t.npc("You got across? And there's something tall in there? Then go and read it! Read everything!")
 		3: await _truth(t)
-		4: await t.npc("The dam gate is by the Long Drop, in the north-east. It is stuck. Take three drumwood logs, and turn it off. Quickly. And quietly.")
+		4: await t.npc("The dam gate is by the Long Drop, in the north-east. It's stuck. Take three drumwood logs, and turn it off. Quickly. And quietly.")
 		5: await t.npc("It's off? Good. Somebody ought to tell the people Upstairs what we did. I think it had better be somebody nice.")
 		_:
-			if Quest.active("verge_winifred"): await t.npc("She has got Mr. Pym. He is a dreadful map-maker, but he is our dreadful map-maker. Do bring him back."); return
-			if Quest.done("verge_winifred"): await t.npc("I have written it all up. \"The Temple That Was a Flowerpot.\" The Society has asked if I would like a long rest."); return
+			if Quest.active("verge_winifred"): await t.npc("She's got Mr. Pym. He's a dreadful map-maker, but he's our dreadful map-maker. Do bring him back."); return
+			if Quest.done("verge_winifred"): await t.npc("I have written it all up. \"The Temple That Was a Flowerpot.\" The Society has asked if I'd like a long rest."); return
 			await t.npc("I came to find a lost city. I found a pot plant, and I watered it. I shall have to be very careful how I put that.")
 
 ## The moment that two clever people understand what they have been doing.
 static func _truth(t: Talk) -> void:
 	if not Game.has("label_rubbing"): await t.npc("You wrote it down? On paper? Where is the paper? Go back and take another rubbing."); return
-	await t.me("There is no king. It's a sign. It says \"Winifred. Water sparingly.\"")
+	await t.me("There's no king. It's a sign. It says \"Winifred. Water sparingly.\"")
 	await t.other("orme", "Watterspa Ringley.")
 	await t.me("Water sparingly.")
 	await t.other("orme", "Oh. Oh, no.")
@@ -89,7 +89,7 @@ static func _truth(t: Talk) -> void:
 	await t.other("blunt", "Four years ago.")
 	await t.note("Nobody says anything for a while. Something green comes up through the floor of the tent, looks round, and goes back down.")
 	Quest.to("verge_king", 4)
-	await t.other("blunt", "The gate is by the Long Drop. The wheel has stuck. You will want three drumwood logs for a lever. Please hurry.")
+	await t.other("blunt", "The gate is by the Long Drop. The wheel has stuck. You'll want three drumwood logs for a lever. Please hurry.")
 
 static func _pym(t: Talk) -> void:
 	match Quest.stage("verge_nearly"):
@@ -98,27 +98,27 @@ static func _pym(t: Talk) -> void:
 			await t.npc("The front door of a lost people! I have it to the inch. It took me two years. It would have been one, but the page blew over.")
 			if not Game.owns("pym_map"): Game.give("pym_map")
 			Quest.to("verge_nearly", 2)
-			await t.item("pym_map", "He gives you the map. It is beautifully drawn.")
-			await t.npc("From the great stone face, north of here: fourteen paces north, nine paces west. There is a loose slab. Dig under it.")
+			await t.item("pym_map", "He gives you the map. It's beautifully drawn.")
+			await t.npc("From the great stone face, north of here: fourteen paces north, nine paces west. There's a loose slab. Dig under it.")
 			await t.me("Have you tried it?")
-			await t.npc("Several times. The door is never there. I think that they keep moving it.")
+			await t.npc("Several times. The door is never there. I think they keep moving it.")
 			return
 		2:
 			if not Game.owns("pym_map"): Game.give("pym_map"); await t.npc("I made a spare. I always make a spare. Read it carefully.")
-			await t.npc("I hold it the way that is comfortable. Do you find that the writing at the top is always very small?")
+			await t.npc("I hold it the way that's comfortable. Do you find the writing at the top is always very small?")
 			return
-	if Quest.done("verge_winifred"): await t.npc("I was in there for nine days. It was roomy. I have drawn a map of it. You will want to hold it like this.")
-	elif Quest.done("verge_nearly"): await t.npc("Upside down. Four years. I have turned the map round now, and everything is where it is. It has taken all the fun out of it.")
-	else: await t.npc("A ladder? South-east of the face? No, no, that can't be right. That is where I have been standing.")
+	if Quest.done("verge_winifred"): await t.npc("I was in there for nine days. It was roomy. I've drawn a map of it. You'll want to hold it like this.")
+	elif Quest.done("verge_nearly"): await t.npc("Upside down. Four years. I've turned the map round now, and everything is where it is. It's taken all the fun out of it.")
+	else: await t.npc("A ladder? South-east of the face? No, no, that can't be right. That's where I've been standing.")
 
 static func _orme(t: Talk) -> void:
 	match Quest.stage("verge_feet"):
 		0:
 			await t.npc("Dr. Orme. I have a chair in dead languages. It was in that tent, until last night.")
-			if not Quest.done("verge_nearly"): await t.npc("I am busy with the temple. If you want to be useful, help Dame Honoria. She is looking for the lost people."); return
-			await t.npc("I have read every word on that temple but three. They are by the door. I cannot go near them. I believe that they are a curse.")
+			if not Quest.done("verge_nearly"): await t.npc("I'm busy with the temple. If you want to be useful, help Dame Honoria. She's looking for the lost people."); return
+			await t.npc("I've read every word on that temple but three. They're by the door. I can't go near them. I believe they're a curse.")
 			if not await Quest.offer(t, "verge_feet", "I'll look at them for you."): return
-			await t.npc("They are cut in a slab by the steps, on the east side of the river. Touch nothing. Do not go near the altar. It has a blade on it.")
+			await t.npc("They're cut in a slab by the steps, on the east side of the river. Touch nothing. Don't go near the altar. It has a blade on it.")
 		1: await t.npc("The slab is by the temple steps. Look at the three signs, and come and tell me. Then stand over there while I faint.")
 		2:
 			await t.me("A broom, a foot, and one roof inside another.")
@@ -128,20 +128,20 @@ static func _orme(t: Talk) -> void:
 			await t.npc("Well, yes. But I could hardly ask them. It would be cheating.")
 			Quest.to("verge_feet", 3)
 			await t.note("Upstairs, small signs hang outside the houses. Some of them looked a bit like a broom, a foot and a roof.")
-		3: await t.npc("You want to look at signs outside people's houses? As if they were still in use? I suppose that they are still in use.")
+		3: await t.npc("You want to look at signs outside people's houses? As if they were still in use? I suppose they're still in use.")
 		4: await t.npc("You look as if you know something. Go and read it again, then. I shall watch from behind this easel.")
 		5: await t.npc("\"Clean feet, inside\"? Then what is the altar for? ...No. No, don't tell me.")
 		6:
 			await t.me("It says \"Wipe your feet.\"")
-			await t.npc("I have published a book about that curse. There is a second edition. People have it on their walls.")
+			await t.npc("I've published a book about that curse. There's a second edition. People have it on their walls.")
 			await t.me("I wiped my feet, and the door opened.")
 			await t.npc("Four years. We blew a hole in the west side. We lost a balloon. And all that time it only wanted us to have some manners.")
 			Quest.finish("verge_feet")
 			await t.npc("Mind how you go in there. And moonfern grows in the damp. Put it in a vial. Bramble will tell you the rest, if you wipe your feet.")
 		_:
 			if Quest.at("verge_king", 3): await _truth(t)
-			elif Quest.done("verge_king"): await t.npc("I have written to my publisher. \"King Watterspa Ringley: A Correction.\" It is one page long. I have never been so clear.")
-			else: await t.npc("The king's name is on every wall in there. Watterspa Ringley! Sometimes there is a small picture of a watering can. His symbol, I think.")
+			elif Quest.done("verge_king"): await t.npc("I have written to my publisher. \"King Watterspa Ringley: A Correction.\" It's one page long. I've never been so clear.")
+			else: await t.npc("The king's name is on every wall in there. Watterspa Ringley! Sometimes there's a small picture of a watering can. His symbol, I think.")
 
 # ---------------------------------------------------------------- Upstairs
 static func _perch(t: Talk) -> void:
@@ -150,7 +150,7 @@ static func _perch(t: Talk) -> void:
 		await t.me("Are you the lost people of the Verge?")
 		await t.npc("Lost? No, dear. We moved upstairs.")
 		await t.me("The people in the camp have been looking for you for four years.")
-		await t.npc("We know. We wave. We thought that they must like the exercise.")
+		await t.npc("We know. We wave. We thought they must like the exercise.")
 		Quest.finish("verge_nearly")
 		await t.npc("Come and go as you like. Lofty has a course, if you want to see the edges. And mind your chair, if you bring one. They've been going.")
 		return
@@ -172,7 +172,7 @@ static func _perch(t: Talk) -> void:
 				await t.npc("Eleven chairs, now. And that nice man with the map. She's thirsty, so she's looking for something with water in it. People are mostly water.")
 				if not await Quest.offer(t, "verge_winifred", "I'll go and see her."): return
 				if not Game.owns("watering_can"): Game.give("watering_can")
-				await t.item("watering_can", "She gives you a small watering can. It is three hundred years old, and has a dent in it shaped like a tooth.")
+				await t.item("watering_can", "She gives you a small watering can. It's three hundred years old, and has a dent in it shaped like a tooth.")
 				await t.npc("There's more on the back of her label. I don't remember it. Something about cups. It'll be grown over by now, so take an axe.")
 		1: await t.npc("The label, dear. The back of it. Take an axe, and don't let her see it.")
 		2:
@@ -190,7 +190,7 @@ static func _after(t: Talk) -> void:
 	await t.npc("I felt it from here. It all let go at once. The whole village dropped two inches, and somebody's soup went out of the window.")
 	await t.me("She isn't wicked. She's been in the same pot for three hundred years.")
 	await t.npc("She was only ever meant to be on a windowsill.")
-	await t.note("You are still holding the piece of her that came off in the fight. It has one leaf, one tooth and an opinion.")
+	await t.note("You're still holding the piece of her that came off in the fight. It has one leaf, one tooth and an opinion.")
 	var k := await t.ask(["She should have a windowsill. Here, with you.", "I'll take her home with me."])
 	Game.flags["verge_cutting"] = 1 if k == 0 else 2
 	if k == 0: await t.npc("The good windowsill. In a small pot. And this time somebody is going to write it down where people will look.")

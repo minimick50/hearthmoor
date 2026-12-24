@@ -13,31 +13,31 @@ static var PETS := {
 	"pet_tenth": {"npc": {"model": "tentacle", "scale": 0.24}, "says": ["Tenth waves. You wave back. It waves again.", "Tenth is holding your bootlace, in case you drift off."], "kill": ["ninefingers", 120]},
 	"pet_clink": {"npc": {"model": "clinker", "scale": 0.5}, "says": ["Clink lets off a very small amount of steam.", "Clink would like some coal. One piece. Warm."], "kill": ["old_clinker", 150]},
 	"pet_sprig": {"npc": {"model": "winifred", "scale": 0.2}, "says": ["Sprig leans towards the light. The light is you.", "Sprig has eaten a fly and is very proud."], "kill": ["winifred", 130]},
-	"pet_tantrum": {"npc": {"model": "sands_temper", "scale": 0.3}, "says": ["FOUR MINUTES.", "Tantrum has not forgiven the stairs."], "kill": ["kings_temper", 150]},
-	"pet_blot": {"npc": {"model": "critter", "tint": {"body": "#15131a", "wing": "#3a3a5c"}, "scale": 0.8}, "says": ["Blot leaves a small dark mark on the floor, and looks at it for a while.", "Blot has crossed something out. You will never know what."], "kill": ["tallyman", 200]},
-	"pet_kid": {"npc": {"model": "goat", "scale": 0.5}, "says": ["Kid has eaten your receipt.", "Kid is standing on something it should not be standing on."], "kill": ["bess_boss", 200]},
+	"pet_tantrum": {"npc": {"model": "sands_temper", "scale": 0.3}, "says": ["FOUR MINUTES.", "Tantrum hasn't forgiven the stairs."], "kill": ["kings_temper", 150]},
+	"pet_blot": {"npc": {"model": "critter", "tint": {"body": "#15131a", "wing": "#3a3a5c"}, "scale": 0.8}, "says": ["Blot leaves a small dark mark on the floor, and looks at it for a while.", "Blot has crossed something out. You'll never know what."], "kill": ["tallyman", 200]},
+	"pet_kid": {"npc": {"model": "goat", "scale": 0.5}, "says": ["Kid has eaten your receipt.", "Kid is standing on something it shouldn't be standing on."], "kill": ["bess_boss", 200]},
 	"pet_wee": {"npc": {"model": "human", "look": "jarl", "scale": 0.42}, "says": ["HA! ...sorry. Ha.", "Shhh. The snow."], "kill": ["jarl", 200]},
 	"pet_cole": {"npc": {"model": "drake", "scale": 0.22}, "says": ["Coal has warmed your boots. From the inside.", "Coal is asleep in the fire, and snoring sparks."], "kill": ["matriarch", 200]},
-	"pet_knit": {"npc": {"model": "drake", "scale": 0.24}, "says": ["Purl has knitted you something. It has five sleeves.", "Purl breathes on your tea. It is warm again."], "kill": ["la_boss", 120]},
+	"pet_knit": {"npc": {"model": "drake", "scale": 0.24}, "says": ["Purl has knitted you something. It has five sleeves.", "Purl breathes on your tea. It's warm again."], "kill": ["la_boss", 120]},
 	"pet_moth": {"npc": {"model": "butterfly", "tint": {"body": "#5a2f6a", "wing": "#b48ae0"}, "scale": 1.1, "float": true}, "says": ["Bombazine has a look at your ear.", "Bombazine bumps gently into the nearest light."], "from": "Mother Dimity, in the Moth Market"},
-	"pet_flake": {"npc": {"model": "slump", "scale": 0.34}, "says": ["Flake has sat on your foot. You cannot feel your foot.", "Flake waves at a cloud."], "kill": ["jk_jack", 999999]},
-	"pet_dinky": {"npc": {"model": "ra_dinky", "scale": 1.0}, "says": ["Dinky boils, very quietly, to show that she can.", "Dinky has seen a hill. She is thinking about it.", "Toot."]},
-	"pet_barnacle": {"npc": {"model": "crab", "scale": 0.3}, "says": ["Barnacle has your shoelace, and will not be discussing it.", "Barnacle waves the big claw. You wave back. It was not waving at you."], "kill": ["gi_crab", 999999]},
-	"pet_smudge": {"npc": {"model": "dust_sheet", "scale": 0.42}, "says": ["Smudge has gone under the table, and thinks that you cannot see it.", "Smudge says boo. You say boo. Everybody is very happy."], "kill": ["n13_lady", 999999]},
+	"pet_flake": {"npc": {"model": "slump", "scale": 0.34}, "says": ["Flake has sat on your foot. You can't feel your foot.", "Flake waves at a cloud."], "kill": ["jk_jack", 999999]},
+	"pet_dinky": {"npc": {"model": "ra_dinky", "scale": 1.0}, "says": ["Dinky boils, very quietly, to show she can.", "Dinky has seen a hill. She's thinking about it.", "Toot."]},
+	"pet_barnacle": {"npc": {"model": "crab", "scale": 0.3}, "says": ["Barnacle has your shoelace, and won't be discussing it.", "Barnacle waves the big claw. You wave back. It wasn't waving at you."], "kill": ["gi_crab", 999999]},
+	"pet_smudge": {"npc": {"model": "dust_sheet", "scale": 0.42}, "says": ["Smudge has gone under the table, and thinks you can't see it.", "Smudge says boo. You say boo. Everybody is very happy."], "kill": ["n13_lady", 999999]},
 	"pet_twig": {"npc": {"model": "critter", "tint": {"body": "#6a4a2a", "wing": "#4a7a2f"}, "scale": 0.9}, "says": ["Twig is watching you hold that axe.", "Twig has buried something. It was yours."], "do": ["chop", 3500]},
 	"pet_pebble": {"npc": {"model": "crab", "tint": {"body": "#8f8a80", "wing": "#6a655c"}, "scale": 0.4}, "says": ["Pebble sits very still until you stop looking.", "Pebble has met your pickaxe, and has notes."], "do": ["mine", 3500]},
 	"pet_nip": {"npc": {"model": "crab", "tint": {"body": "#d86a3a", "wing": "#a8482a"}, "scale": 0.42}, "says": ["Nip offers you a very small claw to shake.", "Nip goes left. Nip always goes left."], "do": ["fish", 3500]},
-	"pet_shiny": {"npc": {"model": "bird", "tint": {"body": "#1a1c24", "wing": "#e8ecf0"}, "scale": 0.8}, "says": ["Shiny has found you a button. It is yours.", "Shiny looks at your ring and thinks."], "do": ["steal", 3000]},
-	"pet_tuft": {"npc": {"model": "lynx", "scale": 0.4}, "says": ["Tuft pounces on your shadow and wins.", "Tuft is asleep on her feet. She will deny it."], "do": ["hunt", 1500]},
+	"pet_shiny": {"npc": {"model": "bird", "tint": {"body": "#1a1c24", "wing": "#e8ecf0"}, "scale": 0.8}, "says": ["Shiny has found you a button. It's yours.", "Shiny looks at your ring and thinks."], "do": ["steal", 3000]},
+	"pet_tuft": {"npc": {"model": "lynx", "scale": 0.4}, "says": ["Tuft pounces on your shadow and wins.", "Tuft is asleep on her feet. She'll deny it."], "do": ["hunt", 1500]},
 	"pet_hop": {"npc": {"model": "frog", "tint": {"body": "#6a9a3a"}, "scale": 0.7}, "says": ["Ribbit.", "Ribbit ribbit."], "do": ["harvest", 1500]},
 	"pet_skipper": {"npc": {"model": "bird", "tint": {"body": "#f0f0ec", "wing": "#8a9098"}, "scale": 0.95}, "says": ["Skipper would have tacked by now.", "Skipper is counting the biscuits."], "do": ["salvage", 700]},
-	"pet_ember": {"npc": {"model": "newt", "tint": {"body": "#e8682a", "wing": "#f0b040"}, "scale": 0.8}, "says": ["Ember has made the kettle boil by sitting near it.", "Ember is toasting something. You hope it is bread."], "do": ["light", 3500]}}
+	"pet_ember": {"npc": {"model": "newt", "tint": {"body": "#e8682a", "wing": "#f0b040"}, "scale": 0.8}, "says": ["Ember has made the kettle boil by sitting near it.", "Ember is toasting something. You hope it's bread."], "do": ["light", 3500]}}
 
 func tables() -> Dictionary:
 	var npcs := {}
 	for p: String in PETS:
 		var row: Dictionary = PETS[p].npc.duplicate()
-		row.merge({"name": DB_NAMES[p], "examine": "It has decided that you are its person.", "options": ["Pet", "Pick-up"], "called": true})
+		row.merge({"name": DB_NAMES[p], "examine": "It's decided you're its person.", "options": ["Pet", "Pick-up"], "called": true})
 		npcs[p] = row
 	return {"NPCS": npcs, "COLLECTION": {"Pets": PETS.keys()},
 		"LOOKS": {"pet_ossie": {"skin": "#e4e0d0", "hair": "#e4e0d0", "shirt": "#4a2a5a", "legs": "#4a2a5a", "head": "#e8c040", "trim": "#e8c040", "feet": "#3a2a20", "cape": "#5a2a6a", "show": [], "parts": ["skull_head", "ribs", "limb_bones", "crown", "cape"]}}}
@@ -61,7 +61,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 		n.play("attack", 0.6)
 		if line.begins_with(n.def.name): Game.say(line)
 		else: n.say(line)
-	elif not Game.can_hold(n.id): Game.no_room("There is no room in your satchel, and it is not going in on top of the fish.")
+	elif not Game.can_hold(n.id): Game.no_room("There's no room in your satchel, and it isn't going in on top of the fish.")
 	else:
 		Game.flags.erase("pet")
 		Game.give(n.id)
@@ -109,10 +109,10 @@ func _meet(id: String) -> void:
 	if Game.flags.get("pet", "") == "" and not Game.aboard:
 		Game.flags["pet"] = id
 		Game.find(id)
-		Game.say("You have a funny feeling that you are being followed. It is %s." % DB.item_name(id), Color("#7f0000"))
+		Game.say("You have a funny feeling you're being followed. It's %s." % DB.item_name(id), Color("#7f0000"))
 	else:
 		Game.give(id)
-		Game.say("Something climbs into your satchel and makes itself at home. It is %s." % DB.item_name(id), Color("#7f0000"))
+		Game.say("Something climbs into your satchel and makes itself at home. It's %s." % DB.item_name(id), Color("#7f0000"))
 	Sfx.jingle("rare_drop")
 
 func killed(n: Npc) -> void:
@@ -177,7 +177,7 @@ func test(t: Node) -> void:
 	t.check(Game.special_on, "the flourish is armed")
 	p.interact(cow, "Attack")
 	t.until(func() -> bool: return not Game.special_on, 20)
-	t.check(int(Game.special_energy) <= 51 and (cow.hp < cow.max_hp or cow.dead), "Toll costs half the energy and cannot miss")
+	t.check(int(Game.special_energy) <= 51 and (cow.hp < cow.max_hp or cow.dead), "Toll costs half the energy and can't miss")
 	Combat.arm(); Game.special_on = false; Game.special_energy = 20.0; Combat.arm()
 	t.check(not Game.special_on, "and needs enough energy")
 	t.ticks(50)

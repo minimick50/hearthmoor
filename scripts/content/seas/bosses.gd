@@ -125,7 +125,7 @@ static func matriarch(n: Npc) -> bool:
 	var hard := 1.1 if int(Game.flags.get("egg_sold", 0)) == 1 else 1.0
 	if n.hp < n.max_hp / 4 and _step == 0:
 		_step = 1
-		n.say("(She hums. It is the same tune.)", 4.0)
+		n.say("(She hums. It's the same tune.)", 4.0)
 		n.attack_cd = 6
 		_mend(n, 45, 4, "(Something warm goes through the floor.)", "(The tune breaks off.)")
 		return true

@@ -31,7 +31,7 @@ static func run(t: Node, k: Pack) -> void:
 		p.teleport(Vector2i(63, 65)); w.region_check(true)
 		k.act(hearth.call("hearth"), "Read-it-out"); t.ticks(8)
 		Game.hud.auto_choose = -1
-		t.check(k.out() and k._foe.max_hp == 50 + clampi(Game.combat_level(), 30, 110) * 4, "it does not like that")
+		t.check(k.out() and k._foe.max_hp == 50 + clampi(Game.combat_level(), 30, 110) * 4, "it doesn't like that")
 		# Losing is not the end of it.
 		if lv == 60:
 			Game.hp = 1
@@ -60,7 +60,7 @@ static func run(t: Node, k: Pack) -> void:
 			if Game.hp < Game.max_hp() * 0.45: Game.hp += 12 + lv / 6; ate += 1
 			if p.target == null: p.interact(n, "Attack")
 		t.check(Quest.at("ate", 5) and shapes.size() == 4, "level %d beats it, in all four shapes: %d ticks, %d things eaten" % [lv, turns, ate])
-		t.check(ate < 40 and turns < 700, "and it is a fair fight")
+		t.check(ate < 40 and turns < 700, "and it's a fair fight")
 		await t.talk("ha_wilf", {})
 		t.check(Quest.done("ate") and Game.has("keeper_coat") and Game.has("gran_ladle") and not Game.has("torn_page"), "it was soup")
 	var was := Beat.late()

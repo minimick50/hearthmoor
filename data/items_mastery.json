@@ -22,7 +22,7 @@
  },
  "cape_hitpoints": {
   "name": "Heart mantle",
-  "examine": "It has been mended, and mended, and mended.",
+  "examine": "It's been mended, and mended, and mended.",
   "value": 99000,
   "model": "cape",
   "col": "#c23b2e",
@@ -43,7 +43,7 @@
  },
  "cape_mining": {
   "name": "Delving mantle",
-  "examine": "It will never be clean again.",
+  "examine": "It'll never be clean again.",
   "value": 99000,
   "model": "cape",
   "col": "#6f8a93",
@@ -85,7 +85,7 @@
  },
  "cape_agility": {
   "name": "Footwork mantle",
-  "examine": "It has never once caught on anything.",
+  "examine": "It's never once caught on anything.",
   "value": 99000,
   "model": "cape",
   "col": "#3a47a0",
@@ -169,7 +169,7 @@
  },
  "cape_fishing": {
   "name": "Angling mantle",
-  "examine": "It is dry. It is suspicious about that.",
+  "examine": "It's dry. It's suspicious about that.",
   "value": 99000,
   "model": "cape",
   "col": "#5a82a8",
@@ -190,7 +190,7 @@
  },
  "cape_ranged": {
   "name": "Archery mantle",
-  "examine": "There is one small hole in it. That was the first day.",
+  "examine": "There's one small hole in it. That was the first day.",
   "value": 99000,
   "model": "cape",
   "col": "#4f7a1e",
@@ -253,7 +253,7 @@
  },
  "cape_prayer": {
   "name": "Vows mantle",
-  "examine": "It is very quiet.",
+  "examine": "It's very quiet.",
   "value": 99000,
   "model": "cape",
   "col": "#c9c4a0",
@@ -358,7 +358,7 @@
  },
  "cape_woodcutting": {
   "name": "Woodcraft mantle",
-  "examine": "There are splinters in it, and they are staying.",
+  "examine": "There are splinters in it, and they're staying.",
   "value": 99000,
   "model": "cape",
   "col": "#4a7a3a",
@@ -400,7 +400,7 @@
  },
  "cape_slayer": {
   "name": "Lore mantle",
-  "examine": "There is a list on the inside.",
+  "examine": "There's a list on the inside.",
   "value": 99000,
   "model": "cape",
   "col": "#4a4444",
@@ -463,7 +463,7 @@
  },
  "cape_hunter": {
   "name": "Trapping mantle",
-  "examine": "It is the colour of whatever is behind you.",
+  "examine": "It's the colour of whatever is behind you.",
   "value": 99000,
   "model": "cape",
   "col": "#7a6a3a",
@@ -484,7 +484,7 @@
  },
  "cape_sailing": {
   "name": "Seafaring mantle",
-  "examine": "It has been round the world and back, and so have you.",
+  "examine": "It's been round the world and back, and so have you.",
   "value": 99000,
   "model": "cape",
   "col": "#2f7fa8",

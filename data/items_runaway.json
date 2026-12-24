@@ -10,7 +10,7 @@
  },
  "ra_cap": {
   "name": "Stoker's cap",
-  "examine": "It has been on fire twice, and only one of those was your fault.",
+  "examine": "It's been on fire twice, and only one of those was your fault.",
   "model": "cap",
   "col": "#3b3d46",
   "col2": "#c8443a",
@@ -28,7 +28,7 @@
  },
  "ra_apron": {
   "name": "Stoker's apron",
-  "examine": "There is a spanner in the pocket. There is always a spanner in the pocket.",
+  "examine": "There's a spanner in the pocket. There's always a spanner in the pocket.",
   "model": "leatherbody",
   "col": "#6b4a32",
   "col2": "#e0b04a",
@@ -64,7 +64,7 @@
  },
  "ra_clogs": {
   "name": "Stoker's clogs",
-  "examine": "They are extremely loud, so that people know who saved them.",
+  "examine": "They're extremely loud, so that people know who saved them.",
   "model": "boots",
   "col": "#4a3524",
   "col2": "#8a8690",
@@ -100,7 +100,7 @@
  },
  "pet_dinky": {
   "name": "Dinky",
-  "examine": "Dolly says that she is a niece. Nobody has asked how.",
+  "examine": "Dolly says she's a niece. Nobody has asked how.",
   "model": "crate_box",
   "col": "#2f7f86",
   "col2": "#e0b04a",
@@ -118,7 +118,7 @@
  },
  "ra_cup_soot": {
   "name": "Sooty cup",
-  "examine": "It will not come clean. It has been asked.",
+  "examine": "It won't come clean. It's been asked.",
   "model": "teacup",
   "col": "#4a4650",
   "col2": "#8a8690",
@@ -154,7 +154,7 @@
  },
  "ra_cup_sun": {
   "name": "Sunny side cup",
-  "examine": "It is a little smug.",
+  "examine": "It's a little smug.",
   "model": "teacup",
   "col": "#ffe28a",
   "col2": "#e08a2a",
@@ -172,7 +172,7 @@
  },
  "ra_cup_gold": {
   "name": "The good cup",
-  "examine": "You are not to use it. It is the good cup.",
+  "examine": "You're not to use it. It's the good cup.",
   "model": "teacup",
   "col": "#fff4d0",
   "col2": "#e0b04a",

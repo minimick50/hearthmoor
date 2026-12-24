@@ -33,7 +33,7 @@
  },
  "shortbread": {
   "name": "Shortbread",
-  "examine": "It is short because people keep eating it.",
+  "examine": "It's short because people keep eating it.",
   "value": 60,
   "model": "bread",
   "col": "#e2b866",
@@ -42,7 +42,7 @@
  },
  "reeve_cake": {
   "name": "The Reeve's cake",
-  "examine": "Twenty-one candles. It is still warm.",
+  "examine": "Twenty-one candles. It's still warm.",
   "value": 0,
   "model": "cake",
   "col": "#f2e2c0",
@@ -60,7 +60,7 @@
  },
  "silver_spoon": {
   "name": "Marla's good spoon",
-  "examine": "It has stirred better things than you.",
+  "examine": "It's stirred better things than you.",
   "value": 0,
   "model": "knife",
   "col": "#dfe4e8",
@@ -105,7 +105,7 @@
  },
  "scrap_medium": {
   "name": "Shinier scrap",
-  "examine": "It is torn more neatly, by somebody cleverer.",
+  "examine": "It's torn more neatly, by somebody cleverer.",
   "value": 0,
   "model": "letter",
   "col": "#d8f0e8",
@@ -123,7 +123,7 @@
  },
  "casket_medium": {
   "name": "Heavy casket",
-  "examine": "It does not rattle. It is too full.",
+  "examine": "It doesn't rattle. It's too full.",
   "value": 0,
   "model": "tinderbox",
   "col": "#3a6a6a",
@@ -181,7 +181,7 @@
  },
  "green_cape": {
   "name": "Mossy cape",
-  "examine": "It has been outdoors longer than you have.",
+  "examine": "It's been outdoors longer than you have.",
   "value": 3500,
   "model": "cape",
   "col": "#4a7a3a",
@@ -215,7 +215,7 @@
  },
  "yellow_boots": {
   "name": "Yellow boots",
-  "examine": "You will be seen from space.",
+  "examine": "You'll be seen from space.",
   "value": 4500,
   "model": "boots",
   "col": "#e8c030",
@@ -250,7 +250,7 @@
  },
  "runner_boots": {
   "name": "Runner's boots",
-  "examine": "They would like to leave.",
+  "examine": "They'd like to leave.",
   "value": 24000,
   "model": "boots",
   "col": "#d8562a",
@@ -290,7 +290,7 @@
  },
  "clever_hat": {
   "name": "Clever hat",
-  "examine": "You feel cleverer. You are not.",
+  "examine": "You feel cleverer. You're not.",
   "value": 26000,
   "model": "wizhat",
   "col": "#5a2f7a",
@@ -397,7 +397,7 @@
  },
  "paper": {
   "name": "Paper",
-  "examine": "Imps throw it. It is rarely important.",
+  "examine": "Imps throw it. It's rarely important.",
   "value": 4,
   "model": "letter",
   "col": "#f4f0e4",
@@ -406,7 +406,7 @@
  },
  "scrap_hard": {
   "name": "Shiniest scrap",
-  "examine": "It has been folded into a small, smug square.",
+  "examine": "It's been folded into a small, smug square.",
   "value": 0,
   "model": "letter",
   "col": "#e8d0e8",
@@ -424,7 +424,7 @@
  },
  "casket_hard": {
   "name": "Iron-bound casket",
-  "examine": "It hums when you are not looking.",
+  "examine": "It hums when you're not looking.",
   "value": 0,
   "model": "tinderbox",
   "col": "#5a3a6a",
@@ -433,7 +433,7 @@
  },
  "casket_elite": {
   "name": "Old kingdom casket",
-  "examine": "It is warm, and it has your initials on. Nobody knows how.",
+  "examine": "It's warm, and it has your initials on. Nobody knows how.",
   "value": 0,
   "model": "tinderbox",
   "col": "#1f1f2a",
@@ -442,7 +442,7 @@
  },
  "gilded_helm": {
   "name": "Gilded kettle hat",
-  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
   "model": "helm",
   "col": "#e8c040",
@@ -481,7 +481,7 @@
  },
  "gilded_platebody": {
   "name": "Gilded hearthplate",
-  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
   "model": "platebody",
   "col": "#e8c040",
@@ -520,7 +520,7 @@
  },
  "gilded_platelegs": {
   "name": "Gilded greaves",
-  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
   "model": "platelegs",
   "col": "#e8c040",
@@ -559,7 +559,7 @@
  },
  "gilded_shield": {
   "name": "Gilded round shield",
-  "examine": "It is gold on the outside. Do not ask about the inside.",
+  "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
   "model": "shield",
   "col": "#e8c040",
@@ -673,7 +673,7 @@
  },
  "map_cloak": {
   "name": "Cloak of maps",
-  "examine": "It is the whole world. You are standing on the hem.",
+  "examine": "It's the whole world. You're standing on the hem.",
   "value": 140000,
   "model": "cape",
   "col": "#d8c090",

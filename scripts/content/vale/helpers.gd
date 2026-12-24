@@ -16,7 +16,7 @@ static func rare(who: String, item: String, n: int) -> void:
 const LOST := {
 	"baker": ["My good spoon. The silver one. I've been stirring with a fork, like an animal.", "silver_spoon", "My spoon! Oh, it's been somewhere. I won't ask it where."],
 	"smith": ["Small tongs. For small jobs. I've been using the big ones, and everything's coming out big.", "tiny_tongs", "There they are. Now I can stop making nails you could moor a boat with."],
-	"priest": ["The hand bell. I have been clearing my throat instead. It lacks something.", "hand_bell", "Bless you. The congregation will be able to sleep again, and be woken."],
+	"priest": ["The hand bell. I've been clearing my throat instead. It lacks something.", "hand_bell", "Bless you. The congregation will be able to sleep again, and be woken."],
 	"slayer_master": ["I'm not missing anything.", "bravery_medal", ""]}
 
 static func talk(t: Talk, who: String, opt: String) -> bool:
@@ -49,7 +49,7 @@ static func _pip(t: Talk) -> void:
 		2:
 			await t.npc("A spoon, some tongs and a bell. And Rhea says nothing? She always says nothing. She says it very loudly.")
 			await t.npc("Duchess doesn't tell me where she puts things. She leaves me scraps. Here, this one's a drawing. It's the well, and a cross five steps south.")
-			if not Game.has_tool("spade"): Game.give("spade"); await t.item("spade", "Pip gives you a spade that is taller than Pip.")
+			if not Game.has_tool("spade"): Game.give("spade"); await t.item("spade", "Pip gives you a spade that's taller than Pip.")
 			await t.npc("Stand on the spot and dig with the spade. It's in your satchel. She'll have left another scrap with it. She likes things done properly.")
 			Quest.to("magpie", 3)
 		3: await t.npc("Five steps south of the well. Then choose Dig on your spade. Your steps, not mine. Mine are smaller.")

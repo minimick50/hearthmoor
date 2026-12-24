@@ -38,7 +38,7 @@ func step(d: float) -> void:
 	heat = clampf(heat + (0.050 if wind else -0.040) * d, 0.0, 1.0)
 	if heat >= LOW and heat <= HIGH: held += d; bad = maxf(0.0, bad - d * 0.5)
 	else: bad += d
-	_head.text = "The wind is getting in! Add turf." if wind and heat > 0.58 else ("It is sulking. Add a log." if heat < 0.47 else ("The wind is getting in." if wind else "It is burning quietly."))
+	_head.text = "The wind is getting in! Add turf." if wind and heat > 0.58 else ("It's sulking. Add a log." if heat < 0.47 else ("The wind is getting in." if wind else "It's burning quietly."))
 	queue_redraw()
 	if held >= NEED: _end(true)
 	elif bad >= 7.0: _end(false)

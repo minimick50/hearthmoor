@@ -18,12 +18,12 @@ const MAKE := {
 	"beds": {"name": "Flower beds, and bees", "good": "Pick a bunch once a day: seeds and herbs that suit your Growing.", "needs": {"log": 10, "bone": 12}},
 	"oven": {"name": "The town oven", "good": "Nothing burns in it. Nobody knows why, and nobody is going to ask.", "needs": {"bar": 6, "food": 15}},
 	"swap": {"name": "The swap shelf", "good": "Leave something, take something, once a day. It tends to come out in your favour.", "needs": {"plank": 12, "bar": 3}},
-	"ring": {"name": "The practice ring", "good": "Straw Ned swings heavy blows that do not hurt. Wherever you fight, just in time comes a little sooner.", "needs": {"log": 25, "hide": 8}},
-	"band": {"name": "The bandstand", "good": "There is music in the evenings. You keep time better too: the swing of a fight lasts twice as long.", "needs": {"plank": 20, "bar": 8}},
+	"ring": {"name": "The practice ring", "good": "Straw Ned swings heavy blows that don't hurt. Wherever you fight, just in time comes a little sooner.", "needs": {"log": 25, "hide": 8}},
+	"band": {"name": "The bandstand", "good": "There's music in the evenings. You keep time better too: the swing of a fight lasts twice as long.", "needs": {"plank": 20, "bar": 8}},
 	"tree": {"name": "The wishing tree", "good": "Tie a ribbon once a day. The next great creature you bring down gives up its rare things twice as easily.", "needs": {"bone": 25, "rune": 120}},
-	"bench": {"name": "The Old Hands' bench", "good": "The fire's favour names four skills and not three, and there is somebody to ask about them.", "needs": {"plank": 15, "hide": 12}},
+	"bench": {"name": "The Old Hands' bench", "good": "The fire's favour names four skills and not three, and there's somebody to ask about them.", "needs": {"plank": 15, "hide": 12}},
 	"arch": {"name": "The west gate", "good": "Word gets about. A pedlar calls each day, with something from a long way off.", "needs": {"bar": 15, "rune": 150, "plank": 10}},
-	"clock": {"name": "The clock tower", "good": "It is right once a day. You can wait in its porch until whatever hour you like.", "needs": {"bar": 25, "plank": 25, "gem": 3}},
+	"clock": {"name": "The clock tower", "good": "It's right once a day. You can wait in its porch until whatever hour you like.", "needs": {"bar": 25, "plank": 25, "gem": 3}},
 	"hood": {"name": "The great copper hood", "good": "The Hearth gets a roof, and its favour is worth a third more XP and not a quarter.", "needs": {"bar": 40, "rune": 250, "food": 40}}}
 ## Things that go into a making: what they are called, for one and for many, and what it costs to send for one.
 const STUFF := {"log": ["log", "logs", 40], "plank": ["plank", "planks", 160], "bar": ["bar of metal", "bars of metal", 160], "food": ["thing to eat", "things to eat", 60], "bone": ["bone", "bones", 60], "hide": ["hide", "hides", 90], "rune": ["mote", "motes", 14], "gem": ["cut gem", "cut gems", 900]}
@@ -110,7 +110,7 @@ static func begin(id: String) -> bool:
 	if owed() <= 0 or site() != "" or not id in offers(): return false
 	all().site = id
 	all().got = {}
-	Game.say("They have started on it already: %s. It wants %s." % [MAKE[id].name.to_lower() if not MAKE[id].name.begins_with("The ") else "t" + MAKE[id].name.substr(1), wanted()], Color("#7f0000"))
+	Game.say("They've started on it already: %s. It wants %s." % [MAKE[id].name.to_lower() if not MAKE[id].name.begins_with("The ") else "t" + MAKE[id].name.substr(1), wanted()], Color("#7f0000"))
 	Sfx.play("smith", 0.6)
 	changed()
 	return true

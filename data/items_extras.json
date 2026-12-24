@@ -1,7 +1,7 @@
 {
  "pet_ossie": {
   "name": "Ossie",
-  "examine": "A very small king. He has kept the crown.",
+  "examine": "A very small king. He's kept the crown.",
   "value": 0,
   "model": "crown",
   "col": "#d8b040",
@@ -28,7 +28,7 @@
  },
  "pet_ding": {
   "name": "Ding",
-  "examine": "Old Maud's youngest. She cannot do it quietly.",
+  "examine": "Old Maud's youngest. She can't do it quietly.",
   "value": 0,
   "model": "hand_bell",
   "col": "#c9a86a",
@@ -46,7 +46,7 @@
  },
  "pet_pebble": {
   "name": "Pebble",
-  "examine": "It has legs. You would rather it did not.",
+  "examine": "It has legs. You'd rather it didn't.",
   "value": 0,
   "model": "ore",
   "col": "#8f8a80",
@@ -73,7 +73,7 @@
  },
  "pet_tuft": {
   "name": "Tuft",
-  "examine": "A lynx kitten. It is hunting your bootlace.",
+  "examine": "A lynx kitten. It's hunting your bootlace.",
   "value": 0,
   "model": "critter",
   "col": "#c8b8a0",
@@ -91,7 +91,7 @@
  },
  "pet_skipper": {
   "name": "Skipper",
-  "examine": "It thinks that it is the captain.",
+  "examine": "It thinks it's the captain.",
   "value": 0,
   "model": "coconut",
   "col": "#e8e4d8",
@@ -100,7 +100,7 @@
  },
  "pet_ember": {
   "name": "Ember",
-  "examine": "A small warm newt. Do not let it sleep in your satchel.",
+  "examine": "A small warm newt. Don't let it sleep in your satchel.",
   "value": 0,
   "model": "newt",
   "col": "#e8682a",
@@ -109,7 +109,7 @@
  },
  "pet_tenth": {
   "name": "Tenth",
-  "examine": "One of hers. It has counted your fingers and is not impressed.",
+  "examine": "One of hers. It's counted your fingers and isn't impressed.",
   "value": 0,
   "model": "critter",
   "col": "#a86a86",
@@ -118,7 +118,7 @@
  },
  "pet_clink": {
   "name": "Clink",
-  "examine": "It ticks when it is happy. It ticks when it is not.",
+  "examine": "It ticks when it is happy. It ticks when it isn't.",
   "value": 0,
   "model": "ore",
   "col": "#e8682a",
@@ -127,7 +127,7 @@
  },
  "pet_sprig": {
   "name": "Sprig",
-  "examine": "Somebody said that it would stay about this big.",
+  "examine": "Somebody said it would stay about this big.",
   "value": 0,
   "model": "herb",
   "col": "#5a9a3a",
@@ -163,7 +163,7 @@
  },
  "pet_wee": {
   "name": "Wee Hroald",
-  "examine": "A very small jarl. Do not laugh. Laugh quietly.",
+  "examine": "A very small jarl. Don't laugh. Laugh quietly.",
   "value": 0,
   "model": "critter",
   "col": "#5a7a9a",
@@ -172,7 +172,7 @@
  },
  "pet_cole": {
   "name": "Coal",
-  "examine": "The Matriarch's smallest. It is not Cinder. Do not call it Cinder.",
+  "examine": "The Matriarch's smallest. It isn't Cinder. Don't call it Cinder.",
   "value": 0,
   "model": "fang",
   "col": "#3a2a2a",
@@ -190,7 +190,7 @@
  },
  "pet_flake": {
   "name": "Flake",
-  "examine": "It sits down wherever it likes. It is a bit chilly.",
+  "examine": "It sits down wherever it likes. It's a bit chilly.",
   "value": 0,
   "model": "critter",
   "col": "#d8ecff",
@@ -199,7 +199,7 @@
  },
  "pet_barnacle": {
   "name": "Barnacle",
-  "examine": "It is holding on to your finger. It may be shaking hands.",
+  "examine": "It's holding on to your finger. It may be shaking hands.",
   "value": 0,
   "model": "critter",
   "col": "#d86a3a",
@@ -208,7 +208,7 @@
  },
  "pet_smudge": {
   "name": "Smudge",
-  "examine": "It is a pillowcase, really. Do not tell it.",
+  "examine": "It's a pillowcase, really. Don't tell it.",
   "value": 0,
   "model": "cloth",
   "col": "#e8e4dc",

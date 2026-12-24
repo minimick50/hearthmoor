@@ -30,7 +30,7 @@ static func solved(n: int) -> bool: return Quest.done("oriel") or int(Game.flags
 static func solve(n: int) -> void:
 	if solved(n): return
 	Game.flags["glass_floors"] = int(Game.flags.get("glass_floors", 0)) | (1 << n)
-	Game.say("The stairs unlock. That is the %s floor." % Map.FLOORS[n - 1], Color("#7f0000"))
+	Game.say("The stairs unlock. That's the %s floor." % Map.FLOORS[n - 1], Color("#7f0000"))
 	Sfx.jingle("new_place")
 	Game.add_xp("magic", 150.0 * n)
 
@@ -51,8 +51,8 @@ static func act(o: WorldObject, opt: String) -> bool:
 		"glass_stairs_down": return _down(o, opt)
 		"glass_lift", "glass_lift_top":
 			if Quest.stage("oriel") < 2 and o.id == "glass_lift_top": Game.say("You pull the rope. Nine floors down, somebody ties a knot in it."); return true
-			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You fold yourself in with the tea things. There is a bump at the end.")
-		"glass_plaque": Game.say("\"ROOD TNORF NEHT ,MOORKAOLC NEHT ,NEHCTIK :STNAVRES EHT ROF GNIR\"", Color("#5a3a1a")); if not solved(1): Game.say("You try it standing on your head. It does not help much.")
+			Actions.travel_fade(Vector2i(o.data.to[0], o.data.to[1]), "You fold yourself in with the tea things. There's a bump at the end.")
+		"glass_plaque": Game.say("\"ROOD TNORF NEHT ,MOORKAOLC NEHT ,NEHCTIK :STNAVRES EHT ROF GNIR\"", Color("#5a3a1a")); if not solved(1): Game.say("You try it standing on your head. It doesn't help much.")
 		"glass_chain": _pull(int(o.data.pull))
 		"glass_light_table": _table(int(o.data.floor))
 		"glass_tins": _tins()
@@ -65,19 +65,19 @@ static func act(o: WorldObject, opt: String) -> bool:
 			Game.say("The dancer goes round. The tune comes to its last note, and somebody has bent that pin flat, so that it never plays.")
 			_clue(2)
 		"glass_lens": _lens()
-		"glass_tea": Game.say("There are two cups. One has a small card against it, with your name on." if not Quest.done("oriel") else "There are two cups. Yours has a chip in it now. She says that she knew it would.")
+		"glass_tea": Game.say("There are two cups. One has a small card against it, with your name on." if not Quest.done("oriel") else "There are two cups. Yours has a chip in it now. She says she knew it would.")
 		_: return false
 	return true
 
 static func _telescope() -> void:
-	if Quest.started("oriel"): Game.say("Nine floors down there is a lit window. Somebody in it is waving, at exactly the right moment."); return
-	if not Quest.can_start("oriel"): Game.say("Nine floors down there is a lit window, and somebody in it is shaking their head. You still need: %s." % ", ".join(Quest.missing("oriel")).to_lower()); return
+	if Quest.started("oriel"): Game.say("Nine floors down there's a lit window. Somebody in it is waving, at exactly the right moment."); return
+	if not Quest.can_start("oriel"): Game.say("Nine floors down there's a lit window, and somebody in it is shaking their head. You still need: %s." % ", ".join(Quest.missing("oriel")).to_lower()); return
 	Game.hud.choose("Nine floors down, somebody has put the kettle on. There are two cups.", ["Go and see who the other one is for. (Start quest)", "Not right now."], func(i: int) -> void: if i == 0: Quest.begin("oriel"))
 
 static func _down(o: WorldObject, opt: String) -> bool:
 	var n := floor_at(o.tile)
 	if not solved(n):
-		Game.say(["", "The stairs have a gate across them. Three bell pulls hang on the wall, and there is a notice.", "The gate has a lock with no keyhole, only a round glass eye. There is a light table by the wall.", "The gate says: NOBODY COMES DOWN WITHOUT TEA.", "The gate is shut. Nine star lamps are looking at you, and not all of them are awake.", "Another glass eye, another light table. This one looks harder.", "You will have to get across the floor first. If there is one.", "This gate is painted on. The real way on must be through one of the clocks.", "A third glass eye. It looks tired."][n])
+		Game.say(["", "The stairs have a gate across them. Three bell pulls hang on the wall, and there's a notice.", "The gate has a lock with no keyhole, only a round glass eye. There's a light table by the wall.", "The gate says: NOBODY COMES DOWN WITHOUT TEA.", "The gate is shut. Nine star lamps are looking at you, and not all of them are awake.", "Another glass eye, another light table. This one looks harder.", "You'll have to get across the floor first. If there's one.", "This gate is painted on. The real way on must be through one of the clocks.", "A third glass eye. It looks tired."][n])
 		return true
 	if opt == "Climb-down": _run = -1; return false
 	if not Actions.need("agility", SLIDE, "slide down the banister and stay on it"): return true
@@ -108,7 +108,7 @@ static func _pull(i: int) -> void:
 		else: Game.say("%s. A bell rings, and something in the wall goes click." % PULLS[i])
 		return
 	_pulled = [i] if i == ORDER[0] else []
-	Game.say("%s. A bell rings, and something in the wall goes clunk. That was not the order." % PULLS[i])
+	Game.say("%s. A bell rings, and something in the wall goes clunk. That wasn't the order." % PULLS[i])
 
 static func _table(n: int) -> void:
 	if solved(n): Game.say("The light is still on the lock. You leave the handles alone, like a grown-up."); return
@@ -122,7 +122,7 @@ static func _tins() -> void:
 		if i == 4: return
 		if i != TEA:
 			Game.player.hurt(mini(4, Game.hp - 1))
-			Game.say("Pepper! You sneeze so hard that you see the fourth floor.")
+			Game.say("Pepper! You sneeze so hard you see the fourth floor.")
 			return
 		if not Game.owns("glass_tea_leaves"): Game.give("glass_tea_leaves")
 		Game.say("Tea. You take the tin. Somebody down there has put the kettle on, after all.")
@@ -156,14 +156,14 @@ static func _novel() -> void:
 			else: Game.say("The book is two hundred years old and one page short.")
 		100: Game.say("The last page is back, with a tea ring on it. She has written in the margin: \"Well!\"")
 		_:
-			Game.say("There is a bookmark in it, one page from the end. The last page has never been cut open.")
-			Game.say("You look at the next book. And the next. They are all like that.")
+			Game.say("There's a bookmark in it, one page from the end. The last page has never been cut open.")
+			Game.say("You look at the next book. And the next. They're all like that.")
 			_clue(1)
 
 static func _clue(bit: int) -> void:
 	if not Quest.at("oriel", 2) or int(Game.flags.get("glass_clues", 0)) & bit: return
 	Game.flags["glass_clues"] = int(Game.flags.get("glass_clues", 0)) | bit
-	Game.say("That is worth thinking about." if int(Game.flags.glass_clues) != 3 else "You think you know what she has never seen. She is on the ninth floor.", Color("#7f0000"))
+	Game.say("That's worth thinking about." if int(Game.flags.glass_clues) != 3 else "You think you know what she's never seen. She's on the ninth floor.", Color("#7f0000"))
 
 ## The sixth floor: tiles that are really there, as map tiles.
 static func _dark(x: int, z: int) -> Vector2i:
@@ -188,9 +188,9 @@ static func _clock(i: int, opt: String) -> void:
 		var t := Time.get_time_dict_from_system()
 		var h := (int(t.hour) + off + 24) % 12
 		Game.say("This clock says %d:%02d." % [12 if h == 0 else h, int(t.minute)])
-		if not Game.flags.get("glass_clock_hint", false): Game.flags["glass_clock_hint"] = true; Game.say("Under it is a card: ONE OF US IS HONEST. You could ask what the time is where you are.")
+		if not Game.flags.get("glass_clock_hint", false): Game.flags["glass_clock_hint"] = true; Game.say("Under it's a card: ONE OF US IS HONEST. You could ask what the time is where you are.")
 		return
-	if off == 0: Game.say("It is exactly that time. The door in the clock opens, and so does the one by the stairs."); solve(7); return
+	if off == 0: Game.say("It's exactly that time. The door in the clock opens, and so does the one by the stairs."); solve(7); return
 	Game.flags["glass_clock"] = (int(Game.flags.glass_clock) + 1 + randi() % 3) % 4
 	Game.player.hurt(mini(randi_range(6, 10), Game.hp - 1))
 	Sfx.play("bell", 0.8)
@@ -198,7 +198,7 @@ static func _clock(i: int, opt: String) -> void:
 
 static func _lens() -> void:
 	if Boss.fighting(): return
-	if not Quest.done("oriel"): Game.say("It is as wide as a barn door. You have the feeling that it blinked first, and is cross about it."); return
+	if not Quest.done("oriel"): Game.say("It's as wide as a barn door. You have the feeling it blinked first, and is cross about it."); return
 	if Game.world.is_in(Map.floor_name(9)): Game.hud.choose("The lens would like another look at you.", ["Look into it. (Fight)", "Look at your boots."], func(i: int) -> void: if i == 0: Boss.rise())
 
 ## Walking over floor that is not there, and lighting the lamps when somebody comes in.
@@ -221,4 +221,4 @@ static func tick() -> void:
 	p.hurt(mini(randi_range(5, 9), Game.hp - 1))
 	p.teleport(_dark(12, 17))
 	Sfx.play("stun")
-	Game.say("There was no floor there. You land on the ledge you started from, which is below it. Do not think about that.")
+	Game.say("There was no floor there. You land on the ledge you started from, which is below it. Don't think about that.")

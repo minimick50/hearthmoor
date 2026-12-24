@@ -39,7 +39,7 @@ static func run(t: Node, k: Pack) -> void:
 	Weather.held = "fair"
 	var n := 0
 	while Game.has("ember_pot") and n < 3000: k.tick(); n += 1
-	t.check(not Game.has("ember_pot") and n > 1000, "it lasts a while, and then it does not")
+	t.check(not Game.has("ember_pot") and n > 1000, "it lasts a while, and then it doesn't")
 	await t.talk("ha_wilf", {})
 	t.check(Game.has("ember_pot"), "Wilf has more")
 	Game.remove_item("ember_pot"); k.tick()
@@ -66,7 +66,7 @@ static func run(t: Node, k: Pack) -> void:
 	for s: String in ["cooking", "fishing", "crafting", "thieving", "smithing"]: for i in 30: Game.add_xp(s, 1.0)
 	t.check(Embers.step("tallow") == 2 and Embers.warmth("kettle") == before[1], "but on what is done there: %d" % int(Embers.warmth("tallow")))
 	var soup: WorldObject = k._thing("em_soup_tallow")
-	t.check(soup.visible and w.is_blocked(soup.tile) and w.object_at(soup.tile) == soup, "there is soup")
+	t.check(soup.visible and w.is_blocked(soup.tile) and w.object_at(soup.tile) == soup, "there's soup")
 	Game.hp = 1
 	k.act(soup, "Eat")
 	t.check(Game.hp > 1, "which does you good")
@@ -79,9 +79,9 @@ static func run(t: Node, k: Pack) -> void:
 		t.check(th.visible and not w.path_to_entity(Embers.TOWNS[town].at + Vector2i(0, 2), th).is_empty(), "%s: %s is there" % [town, th.def.name])
 		var was := float(Game.xp[Embers.TOWNS[town].thing[4]])
 		k.act(th, Embers.TOWNS[town].thing[3]); k.act(th, Embers.TOWNS[town].thing[3])
-		t.check(float(Game.xp[Embers.TOWNS[town].thing[4]]) > was and Hearth.used("proud_" + town), "%s: and it is good for something" % town)
+		t.check(float(Game.xp[Embers.TOWNS[town].thing[4]]) > was and Hearth.used("proud_" + town), "%s: and it's good for something" % town)
 		var out := w.find_path(Embers.TOWNS[town].at + Vector2i(0, 2), Embers.TOWNS[town].at + Vector2i(0, -3))
-		t.check(not out.is_empty(), "%s: there is a way round it" % town)
+		t.check(not out.is_empty(), "%s: there's a way round it" % town)
 	# The smoke
 	p.teleport(Vector2i(63, 64)); p.under_attack_by = null
 	t.check("Follow-the-smoke" in Packs.named("hearth").call("hearth").options(), "the Hearth's smoke goes somewhere")
@@ -101,6 +101,6 @@ static func run(t: Node, k: Pack) -> void:
 	HearthView.open_far(); HearthView.open()
 	var d := JSON.parse_string(JSON.stringify(Game.to_dict())) as Dictionary
 	Game.from_dict(d); k.started()
-	t.check(Embers.proud("roof") and k.stone("roof").model_id == "em_3", "they are saved")
+	t.check(Embers.proud("roof") and k.stone("roof").model_id == "em_3", "they're saved")
 	t.fresh(); k.started()
 	t.check(k.stone("roof").model_id == "em_cold" and not w.is_blocked(Embers.TOWNS.roof.soup), "and a new game starts cold")

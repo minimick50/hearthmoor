@@ -48,7 +48,7 @@ static func _alone(t: Node, k: Pack, level: int) -> void:
 		if n % 150 == 149: print("  AT %d: you %s, step %d, steam %d, shape %d, blocks %s" % [n, t.p.tile, k.r.i, k.r.steam, d.hp, blocks.map(func(q: Npc) -> String: return "%s %s hp %d dist %d way %d" % [q.id, q.tile, q.hp, q.dist(t.p.tile), t.w.path_to_entity(t.p.tile, q).size()])])
 		t.w.tick()
 	t.check(k.on() and k.r.over == "won", "alone at level %d she gets there (%s after %d ticks, step %d, steam %d, shape %d, %d fights, %d things moved, %d points)" % [level, k.r.get("over", "gone"), n, k.r.get("i", -1), k.r.get("steam", -1), d.hp if is_instance_valid(d) else -1, fought, cleared, k.r.get("points", 0)])
-	t.check(Game.count("ra_chest") > 0, "there is a tea chest for it (%d)" % Game.count("ra_chest"))
+	t.check(Game.count("ra_chest") > 0, "there's a tea chest for it (%d)" % Game.count("ra_chest"))
 	var now: float = Game.xp.firemaking + Game.xp.smithing + Game.xp.mining + Game.xp.woodcutting + Game.xp.construction
 	print("  DOLLY level %d: %d ticks, %.0f skill xp, %.0f an hour, lowest shape %d" % [level, n, now - xp, (now - xp) / (n * DB.TICK) * 3600.0, k.r.get("lowest", -1)])
 	k._end()
@@ -80,7 +80,7 @@ static func _left(t: Node, k: Pack) -> void:
 	t.check(not k.on(), "odd messages do nothing")
 	k.go(0, 0, 50)
 	k.heard(f, "do", [0, 99999, 0, 0]); t.check(k.r.steam <= 100.0, "nobody can make her hotter than hot")
-	k.heard(f, "over", [1, 100, 0, 0]); t.check(k.r.over == "", "nobody else can say that it is over")
+	k.heard(f, "over", [1, 100, 0, 0]); t.check(k.r.over == "", "nobody else can say it's over")
 	f.free()
 	k._end()
 

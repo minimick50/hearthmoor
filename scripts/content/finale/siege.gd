@@ -5,36 +5,36 @@ const Rent := preload("arrears.gd")
 
 const GATES := ["north", "farm", "docks"]
 const PLACE := {
-	"north": {"name": "the north road", "need": "strong", "at": Vector2i(62, 42), "from": [Vector2i(62, 32), Vector2i(60, 32)], "crew": [Vector2i(60, 41), Vector2i(65, 41)], "come": "They are on the north road, by the timber yard!"},
-	"farm": {"name": "the farm road", "need": "loud", "at": Vector2i(63, 83), "from": [Vector2i(63, 95), Vector2i(65, 95)], "crew": [Vector2i(61, 83), Vector2i(65, 83)], "come": "They have gone round! The farm road, south of the square!"},
-	"docks": {"name": "the docks", "need": "fast", "at": Vector2i(70, 101), "from": [Vector2i(70, 113), Vector2i(71, 112)], "crew": [Vector2i(68, 101), Vector2i(72, 101)], "come": "Boats! The docks! They have come in boats, and they have brought him with them!"}}
+	"north": {"name": "the north road", "need": "strong", "at": Vector2i(62, 42), "from": [Vector2i(62, 32), Vector2i(60, 32)], "crew": [Vector2i(60, 41), Vector2i(65, 41)], "come": "They're on the north road, by the timber yard!"},
+	"farm": {"name": "the farm road", "need": "loud", "at": Vector2i(63, 83), "from": [Vector2i(63, 95), Vector2i(65, 95)], "crew": [Vector2i(61, 83), Vector2i(65, 83)], "come": "They've gone round! The farm road, south of the square!"},
+	"docks": {"name": "the docks", "need": "fast", "at": Vector2i(70, 101), "from": [Vector2i(70, 113), Vector2i(71, 112)], "crew": [Vector2i(68, 101), Vector2i(72, 101)], "come": "Boats! The docks! They've come in boats, and they have brought him with them!"}}
 ## Everybody who might come: quest that they come from, person, what they are good at, how much they count for, and what they say about it.
 const FRIENDS := [
 	["bell", "sedge", "strong", 1, "Granny Sedge. \"What are they going to do, dear? I drowned ninety years ago.\""],
 	["king", "slayer_master", "strong", 1, "Captain Rhea. She has fought everything twice, and is looking forward to three."],
-	["bell", "tam", "loud", 1, "Tam Founder. He has made a bell. It works."],
+	["bell", "tam", "loud", 1, "Tam Founder. He's made a bell. It works."],
 	["gap", "corwin", "loud", 1, "Corwin Punt. He has seven years of talking saved up."],
-	["ledger", "trader", "loud", 1, "Odile. She will read out what everybody owes her."],
-	["low_road", "hale", "fast", 1, "Warden Hale. He has been sitting down since spring, and he is very well rested."],
+	["ledger", "trader", "loud", 1, "Odile. She'll read out what everybody owes her."],
+	["low_road", "hale", "fast", 1, "Warden Hale. He's been sitting down since spring, and he's very well rested."],
 	["straw", "crispin", "fast", 1, "Crispin Dole. He knows which way a bailiff runs, because he used to."],
 	["witch", "hesper", "strong", 2, "Hesper Quag. Anybody who gets past her will do it by hopping."],
 	["pike", "fisher", "strong", 2, "Old Pike, with Edna behind him. Forty years of rowing, both of them."],
-	["goose", "the_goose", "loud", 2, "The goose. It was not asked. It has taken charge."],
+	["goose", "the_goose", "loud", 2, "The goose. It wasn't asked. It's taken charge."],
 	["rats", "excellency_court", "loud", 2, "His Excellency, with nine pages of objections, and four hundred squeaks to read them."],
-	["crumb", "crumb", "loud", 2, "Perpetua Crumb. She has shouted at worse, for less."],
-	["night", "jory", "fast", 2, "Jory, and the Evening Staff. You cannot see the Evening Staff. That is the point."],
-	["magpie", "pip", "fast", 2, "Pip Marrow and Duchess. If it is shiny and on a belt, it is already gone."],
+	["crumb", "crumb", "loud", 2, "Perpetua Crumb. She's shouted at worse, for less."],
+	["night", "jory", "fast", 2, "Jory, and the Evening Staff. You can't see the Evening Staff. That's the point."],
+	["magpie", "pip", "fast", 2, "Pip Marrow and Duchess. If it's shiny and on a belt, it's already gone."],
 	["post", "snib", "loud", 2, "Snib and Grubble, who have brought all the undelivered complaints."],
-	["ogre", "grumbold", "strong", 2, "Grumbold. He has been told that they are guests, and that he may not eat them."],
+	["ogre", "grumbold", "strong", 2, "Grumbold. He's been told they're guests, and that he may not eat them."],
 	["trade", "bess", "strong", 2, "One-Boot Bess. The other boot is in her hand."],
 	["jarl", "jarl", "strong", 2, "Jarl Hroald. He was asleep, and somebody is going to be sorry."],
 	["lorn", "lorn", "loud", 2, "Brother Lorn, in full voice."],
 	["rhea", "peck", "fast", 2, "Sergeant Peck. Three metres tall, and faster than she looks."],
 	["thieves", "colm", "fast", 2, "Colm, who knows every way out of a town, and so every way in."],
-	["suitor", "nine", "strong", 2, "Model Nine. It has been oiled for this."],
+	["suitor", "nine", "strong", 2, "Model Nine. It's been oiled for this."],
 	["water", "glass_eamon", "fast", 1, "Eamon the Careful. He walks backwards, quicker than you would think."],
 	["kettle", "gerda", "strong", 2, "Gerda Brazen, with the big tongs. She has held on to hotter things than a bailiff."],
-	["oriel", "glass_oriel", "strong", 2, "Oriel Vane. She will only have to look at them. She has promised to do it one at a time."],
+	["oriel", "glass_oriel", "strong", 2, "Oriel Vane. She'll only have to look at them. She's promised to do it one at a time."],
 	["wisp", "will", "fast", 2, "Will, and something bright that keeps ahead of him."]]
 
 ## The gate being fought over: {i, left, live, crew, on, wait}.
@@ -54,7 +54,7 @@ static func friends() -> Array:
 		var who: String = DB.QUESTS[q].get("giver", "")
 		if seen.has(q) or who == "" or not Quest.done(q) or not DB.NPCS.has(who) or q in ["straw", "settle", "letter", "cake"] or FRIENDS.any(func(f: Array) -> bool: return f[1] == who) or out.any(func(f: Array) -> bool: return f[0] == who): continue
 		var kind: String = ["strong", "loud", "fast"][absi(hash(who)) % 3]
-		out.append([who, kind, 1, "%s. %s" % [DB.NPCS[who].name, {"strong": "They have rolled their sleeves up. It took a while.", "loud": "You could hear them coming from the square.", "fast": "They ran all the way here, and they are not out of breath."}[kind]]])
+		out.append([who, kind, 1, "%s. %s" % [DB.NPCS[who].name, {"strong": "They've rolled their sleeves up. It took a while.", "loud": "You could hear them coming from the square.", "fast": "They ran all the way here, and they're not out of breath."}[kind]]])
 	return out
 
 static func posts() -> Dictionary: return Game.flags.get("posts", {})
@@ -83,11 +83,11 @@ static func knock() -> void:
 		1: await _plan(t)
 		2: await t.other("reeve_face", "%s. I can hear it from here. Go on. I'll be behind you. Well behind you." % _cap(PLACE[GATES[mini(2, int(Game.flags.get("gate", 0)))]].name))
 		3: await _morning(t)
-		_: await t.note("The door is open. There is a doorstop. It is new, and he is rather proud of it.")
+		_: await t.note("The door is open. There's a doorstop. It's new, and he's rather proud of it.")
 	Game.hud.end_talk(t)
 
 static func _open_door(t: Talk) -> void:
-	await t.note("The door is open. It has not been open for twenty-one years. A man looks out at you, all of him at once.")
+	await t.note("The door is open. It hasn't been open for twenty-one years. A man looks out at you, all of him at once.")
 	await t.other("reeve_face", "You brought the cake. That was you. Come in. No, don't. It's a mess. I've been in here since I was nineteen.")
 	await t.me("Everybody in town has a ticket pinned on them.")
 	await t.other("reeve_face", "Yes. That's my fault. That's all my fault.")
@@ -118,7 +118,7 @@ static func _plan(t: Talk) -> void:
 	await t.other("reeve_face", "And the docks need somebody fast. There's a lot of dock. Two for each. Who have you got?")
 	while true:
 		var left := friends()
-		await t.note("%d people have turned up. They are standing in the square, pretending not to be cold." % left.size())
+		await t.note("%d people have turned up. They're standing in the square, pretending not to be cold." % left.size())
 		var got := {}
 		for g: String in GATES:
 			got[g] = []
@@ -174,7 +174,7 @@ static func tick() -> void:
 		return
 	if off > 30:
 		reset()
-		Game.say("They stop at the edge of the light, and wait for you to come back. They are very patient.")
+		Game.say("They stop at the edge of the light, and wait for you to come back. They're very patient.")
 		return
 	_w.live = (_w.live as Array).filter(func(n: Variant) -> bool: return is_instance_valid(n) and not n.dead)
 	# No more than two at a time, and at the docks one of them is large.
@@ -203,7 +203,7 @@ static func tick() -> void:
 	Quest.to("demand", 3)
 	_dark(false)
 	Game.world.refresh_conditions()
-	Game.say("The last of them drops his list in the water, and goes after it. It is getting light. Nobody has a ticket on.", Color("#7f0000"))
+	Game.say("The last of them drops his list in the water, and goes after it. It's getting light. Nobody has a ticket on.", Color("#7f0000"))
 	Sfx.jingle("new_place")
 
 ## Your friends join in. They cannot be hurt; they are too cross.
@@ -252,8 +252,8 @@ static func _morning(t: Talk) -> void:
 	Quest.finish("demand")
 	Game.world.refresh_conditions()
 	await t.other("reeve_face", "Good. I'll pay for it. I've got twenty-one years of wages in here, and I've only ever bought cake.")
-	await t.note("Somebody coughs. It is a gentleman in grey, who has been standing beside you for as long as you can remember.")
+	await t.note("Somebody coughs. It's a gentleman in grey, who has been standing beside you for as long as you can remember.")
 	await t.other("quill_desk", "I am so sorry. That is the end of the list. I believe that this is his copy of the... no. Oh dear. Please forget that I gave you that.")
-	await t.item("page_seven", "It is page seven of something: twelve sums, in very neat ink. When you look up, he has gone.")
+	await t.item("page_seven", "It's page seven of something: twelve sums, in very neat ink. When you look up, he's gone.")
 	await t.other("reeve_face", "He'll send the rest, won't he? The gentleman. He always collects.")
 	await t.me("Then I'd better go and see him first.")

@@ -214,7 +214,7 @@ static func _light(k: Pack, t: Node) -> void:
 	k.Isles.tend(); t.ticks(45)
 	for i in 40: await t.get_tree().process_frame
 	Game.hud.auto_talk = Callable()
-	t.check(Quest.at("light", 4), "it is the gull")
+	t.check(Quest.at("light", 4), "it's the gull")
 	var hv := _obj("wild_hive"); t.near(hv); p.interact(hv, "Take-wax"); t.ticks(4); t.check(Game.has("beeswax"), "wax from the hive")
 	_make(t, "wax_candle", "", {"beeswax": 1, "thread": 1})
 	k.Isles.tend(); t.check(Quest.at("light", 5), "he hates beeswax")
@@ -255,7 +255,7 @@ static func _trade(k: Pack, t: Node) -> void:
 	Game.quests.light = 100
 	await t.talk("islander", {"took your goat": 1, "get Biscuit back": 1})
 	t.check(Quest.at("trade", 1), "Fair Trade starts")
-	k.act(_obj("cove_mouth"), "Climb-down"); t.check(p.tile.y < MapData.SURFACE_H, "there is no cove")
+	k.act(_obj("cove_mouth"), "Climb-down"); t.check(p.tile.y < MapData.SURFACE_H, "there's no cove")
 	Game.give("coconut")
 	await t.talk("keeper", {"Swap you": 1})
 	t.check(Game.has("rope") and not Game.has("coconut"), "a rope for a coconut")
@@ -267,7 +267,7 @@ static func _trade(k: Pack, t: Node) -> void:
 	await t.talk("cove_cook", {"badger fur": 1})
 	await t.talk("mate", {"What is she like": 1})
 	await t.talk("mate", {"Let me write": 1, "very lonely": 1})
-	t.check(k.flag("mate_letter") == 0, "a letter about himself will not do")
+	t.check(k.flag("mate_letter") == 0, "a letter about himself won't do")
 	await t.talk("mate", {"Let me write": 1, "no flowers": 1, "two pencils": 1, "beat me at everything": 1})
 	t.check(Quest.at("trade", 3), "fur and letter are done")
 	Game.hud.auto_talk = func(o: Array) -> int: return 0
@@ -295,7 +295,7 @@ static func _trade(k: Pack, t: Node) -> void:
 	await t.talk("islander", {})
 	t.check(Quest.done("trade"), "Biscuit has been promoted")
 	p.teleport(k.spot("The Smugglers' Cove", 20, 12))
-	k.Isles.challenge(); t.check(k.Bosses.busy(), "she will fight again"); p.teleport(Vector2i(63, 65)); t.ticks(2)
+	k.Isles.challenge(); t.check(k.Bosses.busy(), "she'll fight again"); p.teleport(Vector2i(63, 65)); t.ticks(2)
 	t.check(not k.Bosses.busy(), "leaving ends the fight")
 	Game.inv.fill(null); Game.give("silk", 10); Game.give("uncut_diamond")
 	var got: int = k.Isles.fence(); t.check(got == Game.count("coins") and got == 10 * int(30 * 0.72) + 720, "smugglers' prices: %d" % got)
@@ -324,7 +324,7 @@ static func _run(k: Pack, t: Node) -> void:
 		t.ticks(2)
 		t.check(seen[0], "customs gives chase")
 		if dawdle: t.check(k.Run.cargo().is_empty() and Game.aboard, "somebody who stops is caught"); Sailing.dock("coconut")
-		else: t.check(k.Run.cargo().is_empty() and Game.count("coins") - had >= int(c.coins), "somebody who does not is paid %d" % int(c.coins))
+		else: t.check(k.Run.cargo().is_empty() and Game.count("coins") - had >= int(c.coins), "somebody who doesn't is paid %d" % int(c.coins))
 
 # ---------------------------------------------------------------- Frostholm
 static func _jarl(k: Pack, t: Node) -> void:
@@ -354,7 +354,7 @@ static func _jarl(k: Pack, t: Node) -> void:
 		if q.y - k.spot("The Quiet Hall", 0, 0).y <= 6: goal = q; break
 		for s: Vector2i in Paths.STEPS:
 			if not prev.has(q + s) and w.can_step(q, s) and not k.Bosses.frosted(q + s): prev[q + s] = q; queue.append(q + s)
-	t.check(goal != Vector2i.ZERO, "there is a quiet way across")
+	t.check(goal != Vector2i.ZERO, "there's a quiet way across")
 	var steps: Array = []
 	while goal != from: steps.push_front(goal); goal = prev[goal]
 	p.teleport(from); k.North._last = from; k.North._creaks = 0
@@ -366,7 +366,7 @@ static func _jarl(k: Pack, t: Node) -> void:
 	_make(t, "warm_milk", "fire", {"bucket_milk": 1})
 	Game.give("knots_book")
 	await t.talk("jarl_asleep", {"Read to him": 1, "wolves": 1})
-	t.check(Quest.at("jarl", 3) and Game.has("warm_milk"), "wolves are not restful")
+	t.check(Quest.at("jarl", 3) and Game.has("warm_milk"), "wolves aren't restful")
 	# Fight first, then the book.
 	_arm("sunsteel")
 	for dodge: bool in [true, false]:
@@ -384,7 +384,7 @@ static func _jarl(k: Pack, t: Node) -> void:
 	p.teleport(Vector2i(63, 65)); t.ticks(2)
 	await t.talk("jarl_asleep", {"Read to him": 1, "history of string": 1, "five parts": 1, "table eleven": 1})
 	t.check(Quest.at("jarl", 4) and k.flag("jarl_read") == 1, "or read to sleep")
-	Game.hud.auto_choose = 0; k.North.statue(_obj("frost_child")); t.check(Quest.at("jarl", 4), "they are taking turns")
+	Game.hud.auto_choose = 0; k.North.statue(_obj("frost_child")); t.check(Quest.at("jarl", 4), "they're taking turns")
 	Game.hud.auto_choose = 1; k.North.statue(_obj("frost_child_b")); Game.hud.auto_choose = -1
 	t.check(Quest.at("jarl", 5), "there are two windows")
 	await t.talk("furrier", {})
@@ -422,7 +422,7 @@ static func _cole(k: Pack, t: Node) -> void:
 	t.check(k.flag("tubes") == 3 and cross.call(), "one, three, two")
 	p.teleport(k.spot("The Lava Tubes", 14, 14))
 	await t.talk("matriarch_song", {})
-	t.check(Quest.at("cole", 3), "it is a lullaby")
+	t.check(Quest.at("cole", 3), "it's a lullaby")
 	t.check(_obj("cole_stool").visible, "Cole is sitting down")
 	await t.talk("hermit", {"taking it back": 1})
 	t.check(Quest.at("cole", 4) and Game.has("ember_egg") and not _obj("cole_stool").visible, "Cole stands up")

@@ -81,7 +81,7 @@ func _account() -> void:
 	if not Quest.done("settle"):
 		Game.active_prayers.erase("open_account")
 		Game.prayers_changed.emit()
-		Game.say("There is no account in your name yet. Finish Settling Up first.")
+		Game.say("There's no account in your name yet. Finish Settling Up first.")
 		return
 	var n: Npc = Game.player.target as Npc if Game.player.target is Npc else (_foe if is_instance_valid(_foe) else null)
 	if n == null: _foe = null; return
@@ -104,35 +104,35 @@ func act(o: WorldObject, opt: String) -> bool:
 		"sold_door": Game.say("You knock. Nobody answers. Somebody has bought the echo as well." if not Rent.gone() else "You knock. A long way off, very politely, something knocks back.")
 		"fish_carp": Actions.fish(o, opt)
 		"black_tree": _apple(o, opt)
-		"refuge": Game.say("It is warm. Nothing can touch you while you stand next to it." if Goals.claimed("forfeit", "easy") else "It hums, but not for you. Bettany says that it has to know you first. (Easy area tasks for the Forfeit)")
+		"refuge": Game.say("It's warm. Nothing can touch you while you stand next to it." if Goals.claimed("forfeit", "easy") else "It hums, but not for you. Bettany says it has to know you first. (Easy area tasks for the Forfeit)")
 		"patch":
 			var pid: String = o.data.pid
-			if pid.begins_with("straw_bed") and not Rent.garden(): Game.say("Somebody has dug a flower bed on the wrong side of the line. It has a ticket on it: PENDING." if not Quest.done("straw") else "It is a good bed, but the line is still too close for anything to dare."); return true
+			if pid.begins_with("straw_bed") and not Rent.garden(): Game.say("Somebody has dug a flower bed on the wrong side of the line. It has a ticket on it: PENDING." if not Quest.done("straw") else "It's a good bed, but the line is still too close for anything to dare."); return true
 			return false
 		"garden_bench", "quill_seat", "your_chair": Folk.sit(o)
 		"bench_slice":
-			if not Game.can_hold("birthday_slice"): Game.no_room("You have no room for cake. That is a terrible thing to hear yourself think."); return true
+			if not Game.can_hold("birthday_slice"): Game.no_room("You have no room for cake. That's a terrible thing to hear yourself think."); return true
 			Game.give("birthday_slice")
 			Game.flags["slice_at"] = Game.clock + 3600.0
 			Game.world.refresh_conditions()
 			Game.say("You take the slice. Somebody will leave another. Somebody always does.")
 		"statue_plinth": Folk.plaque()
-		"altar_gate": Game.say("It is chained shut. There is a contract on it, face down. Whoever holds the keys is in the office with the lit window.")
+		"altar_gate": Game.say("It's chained shut. There's a contract on it, face down. Whoever holds the keys is in the office with the lit window.")
 		"rune_altar":
 			if o.data.rune != "bond": return false
 			_sign(o)
 		"counting_door": Settle.enter(o)
 		"counting_out", "office_out", "table_out": Actions.travel(o, ""); Sfx.play("door")
 		"hall_gate_a": Game.say("\"By number only,\" says somebody at the desk. \"Do take a number.\"")
-		"hall_gate_b": Game.say("It will not open while anything is owing. The six halves on the table look at you.")
+		"hall_gate_b": Game.say("It won't open while anything is owing. The six halves on the table look at you.")
 		"office_door": Settle.knock(o)
 		"table_door": Table.door(o)
 		"number_post": Settle.number()
-		"clerk_window": Game.say("NOW SERVING: %s." % ("39" if Quest.stage("settle") < 2 else ("40" if not Quest.done("settle") else "NOBODY. It has been underlined, twice, by somebody in a very good mood")))
+		"clerk_window": Game.say("NOW SERVING: %s." % ("39" if Quest.stage("settle") < 2 else ("40" if not Quest.done("settle") else "NOBODY. It's been underlined, twice, by somebody in a very good mood")))
 		"halves_table": Settle.match_halves()
-		"great_grate": Game.say("It is warm, and it does not crackle. It would be rude." if Quest.stage("settle") < 3 else "It has six names in it now, and it burns much better.")
+		"great_grate": Game.say("It's warm, and it doesn't crackle. It would be rude." if Quest.stage("settle") < 3 else "It has six names in it now, and it burns much better.")
 		"page_desk": Settle.audit()
-		"tally_desk": Game.say("A pen, some ink, a pair of scales and a list. You are at the bottom of the list." if Quest.stage("settle") < 5 else "A pen, some ink and a pair of scales. The list has been turned over. He is drawing something on the back. It may be a boat.")
+		"tally_desk": Game.say("A pen, some ink, a pair of scales and a list. You're at the bottom of the list." if Quest.stage("settle") < 5 else "A pen, some ink and a pair of scales. The list has been turned over. He's drawing something on the back. It may be a boat.")
 		"office_grate": Settle.burn(o)
 		"host_bell": Table.ring()
 		_: return false
@@ -167,12 +167,12 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 		"place_card" when opt == "Read": Game.say("\"%s.\" And under it, in smaller writing: \"Please do not get up.\"" % Game.player_name, Color("#5a3a1a"))
 		"forfeit_crate" when opt == "Open": Table.open_crate(slot)
 		"bond_order" when opt == "Read":
-			if not Rent.open(): Game.say("It is addressed to The Occupier. In the Forfeit, you could sign it with somebody else's name, and owe a little less."); return true
+			if not Rent.open(): Game.say("It's addressed to The Occupier. In the Forfeit, you could sign it with somebody else's name, and owe a little less."); return true
 			Game.remove_at(slot)
 			Game.flags.rent.n = maxf(0.0, Rent.arrears() - 60.0)
 			Game.say("You sign it \"Mr. A. Nother\". Your arrears go down by 60.")
 			Rent._sharpen()
-		"carpet_bag" when opt == "Look-in": Game.say("It keeps %d finds safe. If you fall in the Forfeit, the best %d things that you have picked up stay in here." % [Rent.slots(), Rent.slots()])
+		"carpet_bag" when opt == "Look-in": Game.say("It keeps %d finds safe. If you fall in the Forfeit, the best %d things you've picked up stay in here." % [Rent.slots(), Rent.slots()])
 		_: return false
 	return true
 
@@ -197,7 +197,7 @@ func _locker(o: WorldObject) -> void:
 			Game.add_xp("thieving", 210.0)
 			Game.note("steal", "lot_lockers")
 			Sfx.play("steal")
-			Game.say("It opens. Somebody's %s. You decide that it was going to be thrown away." % Count.thing(l[0]))
+			Game.say("It opens. Somebody's %s. You decide it was going to be thrown away." % Count.thing(l[0]))
 			o.deplete(55)
 			return false
 		if randf() < 0.35:
@@ -239,7 +239,7 @@ func _sign(o: WorldObject) -> void:
 	Game.give("bond_rune", n)
 	Game.add_xp("runecraft", n * 18.0)
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d bond motes settle in your hands. They are a little heavier than they should be." % n)
+	Game.say("%d bond motes settle in your hands. They're a little heavier than they should be." % n)
 	Game.event("essence")
 	Game.note("rune", "bond_rune", n)
 	Sfx.play("magic")

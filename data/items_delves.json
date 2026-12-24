@@ -1,7 +1,7 @@
 {
  "dl_snuffer": {
   "name": "The Snuffer",
-  "examine": "It has put out bigger things than you.",
+  "examine": "It's put out bigger things than you.",
   "value": 900,
   "model": "maul",
   "col": "#c8a040",
@@ -64,7 +64,7 @@
  },
  "dl_brothers_cloak": {
   "name": "The brothers' cloak",
-  "examine": "It is one third red, one third green and one third blue. They would not budge.",
+  "examine": "It's one third red, one third green and one third blue. They wouldn't budge.",
   "value": 5000,
   "model": "cape",
   "col": "#6a2a2a",
@@ -135,7 +135,7 @@
  },
  "dl_gauntlets": {
   "name": "The Foreman's gauntlets",
-  "examine": "They are still pointing at something that you should be doing.",
+  "examine": "They're still pointing at something you should be doing.",
   "value": 15000,
   "model": "gloves",
   "col": "#8a8078",
@@ -227,7 +227,7 @@
  },
  "dl_stamen": {
   "name": "Stamen bow",
-  "examine": "Do not sniff it.",
+  "examine": "Don't sniff it.",
   "value": 45000,
   "model": "shortbow",
   "col": "#7a9a48",
@@ -249,7 +249,7 @@
  },
  "dl_woollies": {
   "name": "Auntie's woollies",
-  "examine": "They itch. They have stopped three axes.",
+  "examine": "They itch. They've stopped three axes.",
   "value": 52000,
   "model": "platelegs",
   "col": "#d8e4ec",
@@ -269,7 +269,7 @@
  },
  "dl_slag_boots": {
   "name": "Slag boots",
-  "examine": "Do not stand on a rug.",
+  "examine": "Don't stand on a rug.",
   "value": 60000,
   "model": "boots",
   "col": "#3a2a26",
@@ -314,7 +314,7 @@
  },
  "dl_sky": {
   "name": "A piece of sky",
-  "examine": "It is night in there.",
+  "examine": "It's night in there.",
   "value": 100000,
   "model": "amulet",
   "col": "#2a2a6a",
@@ -385,7 +385,7 @@
  },
  "dl_hearth_cape": {
   "name": "Hearth cape",
-  "examine": "It is always just come in from the cold, and just sat down.",
+  "examine": "It's always just come in from the cold, and just sat down.",
   "value": 200000,
   "model": "cape",
   "col": "#c8482a",
@@ -477,7 +477,7 @@
  },
  "dl_trews": {
   "name": "Delver's trousers",
-  "examine": "The knees have been replaced so often that they are mostly knees.",
+  "examine": "The knees have been replaced so often they're mostly knees.",
   "value": 12000,
   "model": "chaps",
   "col": "#4a4438",

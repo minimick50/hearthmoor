@@ -133,7 +133,7 @@ func test_rules() -> void:
 	Game.xp["hitpoints"] = float(DB.xp_for(10))
 	check(Game.combat_level() == 3, "new character is combat 3, got %d" % Game.combat_level())
 	fresh(99)
-	check(Game.combat_level() in [118, 119, 120], "the most renown there is is about 120, got %d" % Game.combat_level())
+	check(Game.combat_level() in [118, 119, 120], "the most renown there's is about 120, got %d" % Game.combat_level())
 	check(DB.SKILLS.size() == 24, "24 skills")
 	Game.combat_style = 1
 	check(Combat.max_hit("melee") == int(((99 + 3 + 8) * 64 + 320) / 640.0), "max hit formula")
@@ -334,7 +334,7 @@ func test_skills() -> void:
 		if d.bait != "": Game.add_item(d.bait, 100)
 		var ob: WorldObject = null
 		for q in w.objects: if f in q.def.options: ob = q; break
-		check(ob != null, "there is somewhere to use " + f)
+		check(ob != null, "there's somewhere to use " + f)
 		gather(ob, f, d["catch"][0][0], "fishing")
 	# Level and tool checks.
 	fresh(1)
@@ -430,7 +430,7 @@ func test_make() -> void:
 		var cost := 0.0
 		for i: String in r["in"]: cost += DB.worth(i) * int(r["in"][i])
 		var got := maxf(DB.worth(r.out) * 1.1 * 0.98, DB.worth(r.out) * 0.6) * int(r.qty)
-		check(got - cost <= cost * 0.75 + 90.0 + 0.05 * int(r.ticks) * int(r.level) * int(r.level), "%s does not pay too well: %d from %d" % [r.out, got, cost])
+		check(got - cost <= cost * 0.75 + 90.0 + 0.05 * int(r.ticks) * int(r.level) * int(r.level), "%s doesn't pay too well: %d from %d" % [r.out, got, cost])
 	for id: String in DB.items: check(DB.worth(id) <= maxi(1, int(DB.items[id].value)) and Exchange.sell_price(id) <= Exchange.guide_price(id), "nobody pays more for %s than it costs to buy" % id)
 	for r in DB.recipes:
 		fresh()
@@ -1087,7 +1087,7 @@ func test_sailing() -> void:
 		var l := Sailing.parts(k)
 		for i in range(int(Game.boat[k]) + 1, l.size()):
 			Game.inv.fill(null)
-			Sailing.upgrade(k); check(int(Game.boat[k]) == i - 1, "parts are not free: " + l[i].name)
+			Sailing.upgrade(k); check(int(Game.boat[k]) == i - 1, "parts aren't free: " + l[i].name)
 			for it: String in l[i].needs: check(Game.add_item(it, l[i].needs[it]) == 0, "%s for a %s fits in one satchel" % [it, l[i].name])
 			check(Game.add_item("coins", maxi(1, l[i].coins)) == 0, "coins fit too")
 			Sailing.upgrade(k)
@@ -1127,7 +1127,7 @@ func test_fixes() -> void:
 	fresh(50)
 	Game.add_item("bread", Game.INV_SIZE)
 	Game.give("champion_cape"); Game.give("coins", 5000)
-	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to your bank" in log_lines[-1], "what does not fit goes to the bank, with a message")
+	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to your bank" in log_lines[-1], "what doesn't fit goes to the bank, with a message")
 	fresh(70); Game.quests.king = 100
 	await talk("priest", {})
 	check(Game.has("champion_cape"), "Father Aldous replaces a lost cape")
@@ -1157,7 +1157,7 @@ func test_fixes() -> void:
 	check(left >= 2 and w.ground_items.filter(func(g: GroundItem) -> bool: return g.mine).size() == left, "%d items left at death come back after loading" % left)
 	for g in w.ground_items.duplicate(): w.remove_ground(g)
 	fresh(50); Game.add_item("coins", 1000); Game.add_item("shark", 5); p.teleport(Vector2i(30, 40)); p.hurt(999); Game.save_game()
-	check(not p.dying and p.tile == Vector2i(63, 65) and Game.count("shark") < 5, "closing the game while dying does not save you")
+	check(not p.dying and p.tile == Vector2i(63, 65) and Game.count("shark") < 5, "closing the game while dying doesn't save you")
 	ticks(8)
 	# Protect Item
 	for on in [false, true]:
@@ -1191,7 +1191,7 @@ func test_fixes() -> void:
 	fresh(); Game.add_item("shears"); var sh := npc("sheep"); near(sh); Actions.shear(sh); Actions.shear(sh); Actions.shear(sh)
 	check(Game.count("wool") == 1, "a shorn sheep gives no more wool")
 	fresh(); Game.add_item("compost"); var pa: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch")[0]; near(pa); p.interact(pa, "Use", slot("compost")); ticks(3)
-	check(Game.has("compost") and Farming.state(Game.patches.get(pa.data.pid, {})) == "weeds", "compost is not wasted on weeds")
+	check(Game.has("compost") and Farming.state(Game.patches.get(pa.data.pid, {})) == "weeds", "compost isn't wasted on weeds")
 	fresh(); Game.equip["ammo"] = {"id": "bronze_arrow", "qty": 10}; Game.add_item("bronze_arrow", 5); Game.add_item("iron_arrow", 20); Actions.item_action(slot("iron_arrow"), "Wield")
 	check(Game.inv.filter(func(i: Variant) -> bool: return i != null and i.id == "bronze_arrow").size() == 1 and Game.count("bronze_arrow") == 15, "arrows taken off join the stack in the bag")
 	fresh(); Game.add_item("iron_sword"); Game.equip_slot(0); Game.combat_style = 1; Game.add_item("steel_sword"); Game.equip_slot(slot("steel_sword"))
@@ -1303,7 +1303,7 @@ func test_sound() -> void:
 	for q in ["quest_small", "quest_medium", "quest_grand", "level_99"]: ids["jingle:" + q] = "rewards"
 	for id: String in ids:
 		var p := id.split(":")
-		check(not Sfx.takes(p[1]).is_empty() if p[0] == "play" else ResourceLoader.exists("res://assets/audio/jingle_%s.ogg" % p[1]), "there is a file for %s, used in %s" % [id, ids[id]])
+		check(not Sfx.takes(p[1]).is_empty() if p[0] == "play" else ResourceLoader.exists("res://assets/audio/jingle_%s.ogg" % p[1]), "there's a file for %s, used in %s" % [id, ids[id]])
 	for t: String in Sfx.TRACKS: check(ResourceLoader.exists("res://assets/audio/music_%s.ogg" % t), "music for " + t)
 	for l: String in Sfx.LOOPS: check(ResourceLoader.exists("res://assets/audio/%s.ogg" % Sfx.LOOPS[l][0]), "loop for " + l)
 	for a in w.map.areas + w.map.zones: check(a.track == "" or Sfx.TRACKS.has(a.track), "%s has music that exists: %s" % [a.name, a.track])
@@ -1436,7 +1436,7 @@ func _crowd_data() -> void:
 	check(lines >= 200, "at least 200 lines")
 	for s: String in d.tips:
 		check(s in DB.SKILLS, "tips are for a real skill: " + s)
-		check(int(d.tips[s][0][0]) == 1, "there is advice for a beginner in " + s)
+		check(int(d.tips[s][0][0]) == 1, "there's advice for a beginner in " + s)
 	for m: Dictionary in Game.folk:
 		check(m.xp.size() == DB.SKILLS.size(), "%s has every skill" % m.name)
 		for sl: String in m.gear: check(DB.items.has(m.gear[sl]) and Crowd._can_wear(m, m.gear[sl]), "%s may wear the %s" % [m.name, m.gear[sl]])
@@ -1451,7 +1451,7 @@ func _crowd_places() -> void:
 		if s.has("bank") and s.bank != "": check(Crowd.SITES.has("bank_" + s.bank), "%s has a bank" % id)
 		if s.act == "fight": check(w.npcs.any(func(n: Npc) -> bool: return n.id == s.what and n.spawn.distance_to(at) <= int(s.r) + 3), "there are monsters at " + id)
 		elif not s.act in ["lap", "burn"]:
-			check(not Crowd.spots(id).is_empty(), "there is somewhere to stand at " + id)
+			check(not Crowd.spots(id).is_empty(), "there's somewhere to stand at " + id)
 			for q: Array in Crowd.spots(id): check(not w.is_blocked(q[0]), "standing room at %s is open" % id)
 	check(Crowd.course().size() == 6, "the agility course has six obstacles")
 
@@ -1480,7 +1480,7 @@ func _crowd_life() -> void:
 	check(after > before, "adventurers gain XP")
 	var idle := 0
 	for a in Crowd.out: if start.has(a) and a.trips == start[a] and a.trips == 0: idle += 1
-	check(idle <= 6, "nearly everybody finishes a trip in 50 minutes (%d did not)" % idle)
+	check(idle <= 6, "nearly everybody finishes a trip in 50 minutes (%d didn't)" % idle)
 	for m: Dictionary in Game.folk:
 		for sl: String in m.gear: check(Crowd._can_wear(m, m.gear[sl]), "%s still wears only what their levels allow" % m.name)
 	# Talk: not too much, and no line twice in a row.
@@ -1489,7 +1489,7 @@ func _crowd_life() -> void:
 	var rep := 0
 	for i in range(8, said.size()):
 		for j in range(i - 8, i): if String(said[i]).get_slice(": ", 1) == String(said[j]).get_slice(": ", 1) and String(said[i]).length() > 24: rep += 1
-	check(rep <= 2, "lines do not repeat close together (%d did)" % rep)
+	check(rep <= 2, "lines don't repeat close together (%d did)" % rep)
 	# Places: the player is never alone in town, and never crowded out of a resource.
 	for id: String in Crowd.SITES: if Crowd.SITES[id].has("cap"): worst = maxi(worst, Crowd.users(id) - int(Crowd.SITES[id].cap))
 	check(worst <= 2, "no place is badly overfull (%d over)" % worst)
@@ -1517,7 +1517,7 @@ func _crowd_player() -> void:
 		Game.add_xp("cooking", float(DB.xp_for(l) - DB.xp_for(l - 1)) + 1.0)
 		ticks(6)
 	var fuss := log_lines.filter(func(t: String) -> bool: return "Grats Adv" in t or "Well done Adv" in t or "Adventurer" in t).size()
-	check(fuss <= 8, "nineteen quick levels are not nineteen rounds of applause (%d)" % fuss)
+	check(fuss <= 8, "nineteen quick levels aren't nineteen rounds of applause (%d)" % fuss)
 	# Left-click never lands on a person.
 	p.teleport(Vector2i(63, 64))
 	ticks(40)
@@ -1553,7 +1553,7 @@ func _crowd_player() -> void:
 	Actions._npc(a, "Follow")
 	a.set_out(Vector2i(63, 80), "rest"); a.site = "square"
 	until(func() -> bool: return p.tile.y > 70, 40)
-	check(p.tile.y > 70 and p.trail == a and p.tile.distance_to(a.tile) < 8.0, "following somebody keeps up with them (%s, they are at %s)" % [p.tile, a.tile])
+	check(p.tile.y > 70 and p.trail == a and p.tile.distance_to(a.tile) < 8.0, "following somebody keeps up with them (%s, they're at %s)" % [p.tile, a.tile])
 	p.walk_to(Vector2i(63, 70))
 	check(p.trail == null, "walking away stops following")
 	# Friends stay
@@ -1561,7 +1561,7 @@ func _crowd_player() -> void:
 	a.leaves = 0
 	a.phase = "rest"
 	Crowd.decide(a)
-	check(a.phase != "off", "friends do not log off while you are playing")
+	check(a.phase != "off", "friends don't log off while you're playing")
 	# A race
 	crowd("Few")
 	p.teleport(Vector2i(100, 57))
@@ -1745,31 +1745,31 @@ func test_together() -> void:
 	tell.call({"t": "you", "id": 1, "who": [{"id": 2, "name": "Tamsin", "rank": 12, "at": [55, 66], "look": {"skin": "#8a5a3a", "style": "hair_curly", "carry": "scarf pack"}, "gear": {"head": "steel_helm", "weapon": "steel_sword"}, "l": "chop", "w": ["bronze_axe", ""]}]})
 	check(t.here() and w.friends.size() == 1, "a room with somebody in it")
 	var f: Friend = w.friends[0]; ticks(1)
-	check(f.called == "Tamsin" and f.tile == Vector2i(55, 66) and f.visible and f.model != null and f.doing == "chop" and f.model.held[0] == "bronze_axe" and f.gear.head.id == "steel_helm", "they are where they are, wearing what they wear, doing what they do")
+	check(f.called == "Tamsin" and f.tile == Vector2i(55, 66) and f.visible and f.model != null and f.doing == "chop" and f.model.held[0] == "bronze_axe" and f.gear.head.id == "steel_helm", "they're where they are, wearing what they wear, doing what they do")
 	tell.call({"t": "s", "id": 2, "m": [[56, 66], [57, 66]], "l": ""}); tell.call({"t": "s", "id": 2, "m": [[58, 66]]}); ticks(1)
 	check(f.tile == Vector2i(57, 66), "one walk at a time: %s" % f.tile); ticks(1)
 	check(f.tile == Vector2i(58, 66) and f.doing == "", "and then the next")
-	check(w.map.blocked == stood, "a friend is not in anybody's way")
+	check(w.map.blocked == stood, "a friend isn't in anybody's way")
 	tell.call({"t": "say", "id": 2, "s": "Hello  there\nyou"}); check(f.overhead == "Hello there you", "what they say is over their head: " + f.overhead)
-	t.do(f, "Hush"); f.overhead = ""; tell.call({"t": "say", "id": 2, "s": "Again"}); check(f.overhead == "" and "Listen to" in f.options(), "unless you would rather not hear it")
+	t.do(f, "Hush"); f.overhead = ""; tell.call({"t": "say", "id": 2, "s": "Again"}); check(f.overhead == "" and "Listen to" in f.options(), "unless you'd rather not hear it")
 	t.do(f, "Listen to"); t.do(f, "Follow"); tell.call({"t": "s", "id": 2, "at": [50, 66]}); ticks(12)
 	check(p.tile.distance_to(Vector2i(50, 66)) < 3.0, "a friend can be followed, to %s" % p.tile); p.stop()
 	tell.call({"t": "emote", "id": 2, "a": "dance"}); check(f.model.played == "dance", "and seen dancing")
 	tell.call({"t": "s", "id": 2, "b": [2, 1, 800, 1240, 90]}); ticks(1); check(f.aboard() and f.tile == Vector2i(80, 124) and f.hull != null, "they can sail")
 	tell.call({"t": "s", "id": 2, "b": [], "at": [58, 66]}); ticks(1); check(not f.aboard() and f.tile == Vector2i(58, 66), "and come ashore")
-	tell.call({"t": "s", "id": 2, "at": [300, 200]}); ticks(1); check(not f.visible and f.model == null, "far away they cost nothing"); check(FriendsView.place_of(f) != "", "but it is still known where they are: " + FriendsView.place_of(f))
+	tell.call({"t": "s", "id": 2, "at": [300, 200]}); ticks(1); check(not f.visible and f.model == null, "far away they cost nothing"); check(FriendsView.place_of(f) != "", "but it's still known where they are: " + FriendsView.place_of(f))
 	tell.call({"t": "s", "id": 2, "at": [58, 66]}); ticks(1)
 	# Somebody who means no good.
 	for m: Dictionary in [{"t": "s", "id": 2, "m": [[-5, 9e9], ["a", {}], null]}, {"t": "s", "id": 2, "m": "x", "at": [1], "l": "res://x", "a": 5, "w": ["no_such_axe", 7], "f": "north", "b": [1, 2]}, {"t": "s", "id": 2, "b": [-4, 999, 1e30, -1e30, "x"]}, {"t": "gear", "id": 2, "gear": {"head": "steel_sword", "weapon": "../../etc", "body": ["x"], "cape": null}, "look": {"skin": "javascript", "style": "no", "carry": 9, "hair": "#zzzzzz", "beard": "yes"}},
 		{"t": "say", "id": 2, "s": {"a": 1}}, {"t": "say", "id": "2", "s": "x"}, {"t": "emote", "id": 2, "a": "death"}, {"t": "in", "id": 3}, {"t": "in", "id": 3, "name": "\u200b", "at": [1, 1]}, {"t": "?"}, {"t": "out", "id": 99}, {}, {"t": ["s"]}]: tell.call(m)
 	ticks(3)
-	check(f.gear.is_empty() and f.look.skin == "#d9a679" and f.look.style == "hair" and w.friends.size() == 1, "nonsense is not worn, and nobody without a name comes in")
+	check(f.gear.is_empty() and f.look.skin == "#d9a679" and f.look.style == "hair" and w.friends.size() == 1, "nonsense isn't worn, and nobody without a name comes in")
 	tell.call({"t": "s", "id": 2, "b": []}); tell.call({"t": "s", "id": 2, "at": [58, 66]}); ticks(2)
 	for i in 30: tell.call({"t": "s", "id": 2, "m": [[58 + i % 2, 66]]})
 	ticks(8); check(f.todo.is_empty(), "somebody who is behind catches up")
 	for i in range(3, 20): tell.call({"t": "in", "id": i, "name": "Tamsin", "at": [62, 66]})
 	check(w.friends.size() == 8 and t.names().size() == 8 and "Tamsin 2" in t.names(), "eight at most, and all told apart: %s" % [t.names()])
-	check(Game.count("coins") == money and JSON.stringify(Game.inv) == bag and JSON.stringify(Game.xp) == xp and Game.hp == Game.max_hp(), "and none of it has touched anything of yours")
+	check(Game.count("coins") == money and JSON.stringify(Game.inv) == bag and JSON.stringify(Game.xp) == xp and Game.hp == Game.max_hp(), "and none of it's touched anything of yours")
 	tell.call({"t": "out", "id": 2}); check(w.friends.size() == 7 and p.trail == null, "people leave")
 	# What is said about you.
 	t._forget(); p.teleport(Vector2i(60, 67)); ticks(1); t._forget(); t.news(); check(t.news().size() == 1, "somebody who stands still says nothing")
@@ -1782,15 +1782,15 @@ func test_together() -> void:
 	t.emote("sit"); check(t.news().get("l") == "sit", "sitting down"); p.walk_to(Vector2i(60, 66)); check(t.news().get("l") == "", "and getting up")
 	var h := t._hello(); check(JSON.stringify(h).length() < 1500 and h.name == Game.player_name and not "email" in JSON.stringify(h), "a hello is short")
 	t.state = "again"; t._shut(4007); check(t.state == "off" and w.friends.is_empty() and t.trouble != "", "when it is over, everybody is gone"); t.trouble = ""
-	t.state = "calling"; t._shut(1006); check(t.state == "off" and t.trouble != "", "rooms that cannot be reached are said to be so"); t.trouble = ""
+	t.state = "calling"; t._shut(1006); check(t.state == "off" and t.trouble != "", "rooms that can't be reached are said to be so"); t.trouble = ""
 	# Talking works with nobody there, and says so.
 	var told: Array = []; var ear := func(s: String, _c: Color) -> void: told.append(s)
 	Game.message.connect(ear); t._said = []; t._alone = -100.0; p.overhead = ""
 	t.speak("  Is anybody\nthere?  "); check(p.overhead == "Is anybody there?" and told.size() == 2 and told[0].ends_with(": Is anybody there?") and "Nobody is with you" in told[1], "talking alone is said out loud: %s" % [told])
-	t.speak("Hello?"); check(told.size() == 3, "and it is not explained every time")
-	t.speak("   "); check(told.size() == 3, "nothing at all is not said")
+	t.speak("Hello?"); check(told.size() == 3, "and it isn't explained every time")
+	t.speak("   "); check(told.size() == 3, "nothing at all isn't said")
 	Game.message.disconnect(ear)
-	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there is a page for it"); hud.close_windows()
+	var hud: Hud = main.hud; FriendsView.open(); check(hud.windows.any_open(), "there's a page for it"); hud.close_windows()
 
 ## One world for everybody in a room: what Marigold's game does with what Tamsin's game says, and what it says itself.
 func test_company() -> void:
@@ -1818,13 +1818,13 @@ func test_company() -> void:
 	cow.attack_cd = 0; cow.place(f.tile + Vector2i(1, 0)); Company._out.clear(); for i in 6: cow.tick()
 	check(not (sent.call("a") + sent.call("b")).filter(func(r: Array) -> bool: return r[2] == 2).is_empty() and Game.hp == Game.max_hp(), "it hits them and not you: %s" % [Company._out])
 	Game.kills.erase("cow"); says.call([["h", cow.mark, 500, 0]]); check(cow.dead and int(Game.kills.get("cow", 0)) == 0, "one they killed alone is theirs")
-	cow._respawn(); cow.hp = 5; cow.mine = 2; var before: int = w.ground_items.size(); says.call([["h", cow.mark, 5, 0]]); check(cow.dead and int(Game.kills.get("cow", 0)) == 1 and w.ground_items.size() > before, "one that you both hit is both of yours")
+	cow._respawn(); cow.hp = 5; cow.mine = 2; var before: int = w.ground_items.size(); says.call([["h", cow.mark, 5, 0]]); check(cow.dead and int(Game.kills.get("cow", 0)) == 1 and w.ground_items.size() > before, "one you both hit is both of yours")
 	cow._respawn(); ticks(1)
 	# Things, and a little help.
 	fresh(40); Game.give("coins", 100); Game.give("bread", 2); Company._out.clear(); f.place(p.tile + Vector2i(1, 0))
 	Company.give(f, slot("coins"), 40); var g: Array = sent.call("g")[0]; check(Game.count("coins") == 60 and g[3] == "coins" and g[4] == 40, "forty coins are on their way")
 	says.call([["y", 1, g[2]]]); check(Company._giving.is_empty() and Game.count("coins") == 60, "and have got there")
-	Company._out.clear(); Company.give(f, slot("coins"), 10); says.call([["z", 1, sent.call("g")[0][2]]]); check(Game.count("coins") == 60, "what cannot be taken comes back")
+	Company._out.clear(); Company.give(f, slot("coins"), 10); says.call([["z", 1, sent.call("g")[0][2]]]); check(Game.count("coins") == 60, "what can't be taken comes back")
 	Company.give(f, slot("coins"), 10); for i in 18: Game.ticks += 1; Company.tick()
 	check(Game.count("coins") == 60, "and so does what never arrived")
 	says.call([["g", 1, 9, "steel_axe", 1]]); check(Game.has("steel_axe") and sent.call("y").size() == 1, "a present")
@@ -1832,16 +1832,16 @@ func test_company() -> void:
 	Company._out.clear(); Company.feed(f, slot("bread")); check(Game.count("bread") == 1 and sent.call("e").size() == 1, "something to eat"); Game.hp = 5; says.call([["e", 1, 9999]]); check(Game.hp > 5 and Game.hp <= Game.max_hp(), "and being fed")
 	# A tree is everybody's, and so is a fire.
 	var tree: WorldObject = w.marked.filter(func(o: WorldObject) -> bool: return o.id == "tree" and not o.depleted)[0]
-	Company._out.clear(); says.call([["o", tree.mark, 20]]); check(tree.depleted and sent.call("o").is_empty(), "a tree that they cut is down here too"); tree.respawn = 1; tree.tick()
+	Company._out.clear(); says.call([["o", tree.mark, 20]]); check(tree.depleted and sent.call("o").is_empty(), "a tree they cut is down here too"); tree.respawn = 1; tree.tick()
 	tree.deplete(10); check(sent.call("o") == [["o", tree.mark, 10]], "and yours is down there"); tree.respawn = 1; tree.tick()
 	var chest: Array = w.marked.filter(func(o: WorldObject) -> bool: return not Company._common(o)); says.call([["o", chest[0].mark, 20]]); check(not chest[0].depleted, "but not everything is")
 	# Number 2, whose creatures are looked after by number 1.
 	t._forget(); tell.call({"t": "out", "id": 2}); tell.call({"t": "you", "id": 2, "co": 1, "who": [{"id": 1, "name": "Marigold", "at": [cow.spawn.x, cow.spawn.y]}]}); f = w.friends[0]; p.teleport(cow.spawn + Vector2i(1, 0)); ticks(1)
-	check(Company.keeper(cow) == 1 and not Company.ours(cow), "it is looked after somewhere else")
+	check(Company.keeper(cow) == 1 and not Company.ours(cow), "it's looked after somewhere else")
 	var at := cow.tile; for i in 30: cow.tick()
-	check(cow.tile == at, "so it does nothing by itself"); says.call([["n", cow.mark, at.x + 1, at.y, 6, 1]], 1); check(cow.tile == at + Vector2i(1, 0) and cow.hp == 6 and cow.target == f, "until it is said to")
-	Company._out.clear(); Combat.land(p, cow, 100, "melee", true); check(not cow.dead and sent.call("h").size() == 1, "your blow is sent off, and does not decide it")
-	Game.kills.erase("cow"); says.call([["n", cow.mark, at.x, at.y, 0, -1]], 1); check(cow.dead and int(Game.kills.get("cow", 0)) == 1, "and then you hear that it is down")
+	check(cow.tile == at, "so it does nothing by itself"); says.call([["n", cow.mark, at.x + 1, at.y, 6, 1]], 1); check(cow.tile == at + Vector2i(1, 0) and cow.hp == 6 and cow.target == f, "until it's said to")
+	Company._out.clear(); Combat.land(p, cow, 100, "melee", true); check(not cow.dead and sent.call("h").size() == 1, "your blow is sent off, and doesn't decide it")
+	Game.kills.erase("cow"); says.call([["n", cow.mark, at.x, at.y, 0, -1]], 1); check(cow.dead and int(Game.kills.get("cow", 0)) == 1, "and then you hear it's down")
 	says.call([["n", cow.mark, at.x, at.y, 8, 0]], 1); check(not cow.dead and cow.hp == 8 and cow.mine == 0, "and up again")
 	var wolf := npc("wolf"); fresh(10); p.teleport(wolf.tile + Vector2i(1, 0)); f.place(wolf.tile); wolf.attack_cd = 0; Game.hp = Game.max_hp(); var most := Game.hp
 	for i in 80:
@@ -1855,7 +1855,7 @@ func test_company() -> void:
 	says.call([["-", 100001]], 1); check(w.npcs.size() == many and not guest in w.npcs, "and it goes again")
 	for r: Array in [["n"], ["n", "x"], ["n", cow.mark, 1e30, -5, {}, []], ["zz", 1], [], ["h", cow.mark], ["k", cow.mark, 77], ["s", cow.mark, 9e9], ["c"], ["f", -1, -1, -1], ["g"], ["e"], ["v"], ["y", 2, 55], ["+", 1, 2, 3]]: says.call([r], 1)
 	ticks(3); check(Game.world.map.inside(cow.tile.x, cow.tile.y), "nonsense does no harm")
-	says.call([["c", 5000, 25000]], 1); check(absf(Hours.real() - 0.25) < 0.02 or Hours.held >= 0.0, "it is the same time of day: %.2f" % Hours.real())
+	says.call([["c", 5000, 25000]], 1); check(absf(Hours.real() - 0.25) < 0.02 or Hours.held >= 0.0, "it's the same time of day: %.2f" % Hours.real())
 	_company_more(f, says, sent, tell)
 	# When they go, everything is yours again.
 	cow.target = f; tell.call({"t": "out", "id": 1}); check(cow.target == null and Company.ours(cow) and not Company.together() and Crowd.out.size() > 5, "on your own again")
@@ -1865,34 +1865,34 @@ func test_company() -> void:
 func _company_more(f: Friend, says: Callable, sent: Callable, _tell: Callable) -> void:
 	fresh(50); Hazard.clear(); w.boat.visible = false; p.teleport(Vector2i(50, 97)); f.place(Vector2i(51, 97)); Company._out.clear()
 	Game.hp = 20; Spar.ask(f); check(sent.call("d") == [["d", 1, 1]] and not Spar.busy(), "asking for a duel"); says.call([["d", 2, 3]], 1); check(Spar.asked == 0, "no is no")
-	says.call([["i", 2, 0, 99999, 50]], 1); check(Game.hp == 20, "nobody can hit somebody who has not said yes")
+	says.call([["i", 2, 0, 99999, 50]], 1); check(Game.hp == 20, "nobody can hit somebody who hasn't said yes")
 	Spar.ask(f); says.call([["d", 2, 2]], 1); check(Spar.busy() and Game.hp == Game.max_hp() and "Attack" in f.options(), "and yes is yes, with full health")
 	Company._out.clear(); p.interact(f, "Attack"); for i in 8: Game.ticks += 1; p.tick()
 	check(not sent.call("i").is_empty() and sent.call("i")[0][1] == 1, "a blow goes to them")
 	for i in 200:
 		if not Spar.busy(): break
 		Game.ticks += 3; says.call([["i", 2, 0, 150000, 60]], 1)
-	check(not Spar.busy() and not p.dying and Game.hp == 20 and Game.flags.spars == [0, 1], "losing costs nothing"); check(sent.call("d").any(func(r: Array) -> bool: return r[2] == 4), "and they are told")
+	check(not Spar.busy() and not p.dying and Game.hp == 20 and Game.flags.spars == [0, 1], "losing costs nothing"); check(sent.call("d").any(func(r: Array) -> bool: return r[2] == 4), "and they're told")
 	says.call([["d", 2, 1]], 1); check(Spar.asked == 1 and not Spar.busy(), "being asked"); Spar.asked = 1; Spar._when = Game.ticks; says.call([["d", 2, 2]], 1); says.call([["d", 2, 4]], 1); check(Game.flags.spars == [1, 1], "and winning")
 	Game.hud.close() if Game.hud.has_method("close") else null; p.stop(); Game.hp = Game.max_hp()
 	# Pointing.
 	Company._out.clear(); Company.point(w.map.world_pos(50.0, 90.0)); check(sent.call("p") == [["p", 500, 900]] and Game.hud.overlay.pings.size() == 1, "you point"); says.call([["p", 520, 950]], 1)
 	check(Game.hud.overlay.pings.size() == 2 and Game.hud.overlay.pings[1][0] == f.called and absf(Game.hud.overlay.pings[1][1].x - 52.0) < 0.1, "and they do"); Game.hud.overlay.pings = []
 	# A cart, to somewhere you have been.
-	f.place(Vector2i(24, 115)); check(Company.far(f) and "Catch-up" in f.options(), "a friend a long way off"); Game.record["visit"] = {}; Company._carted = -999; Company.join(f); check(p.tile == Vector2i(50, 97), "not to a place you have never found")
+	f.place(Vector2i(24, 115)); check(Company.far(f) and "Catch-up" in f.options(), "a friend a long way off"); Game.record["visit"] = {}; Company._carted = -999; Company.join(f); check(p.tile == Vector2i(50, 97), "not to a place you've never found")
 	Game.record["visit"] = {"Pincer Beach": 1}; Company.join(f); for i in 6: w.tick()
 	check(p.tile.distance_to(f.tile) < 9.0, "a cart to them, at %s" % p.tile)
 	# Bad ground.
 	Company._out.clear(); Hazard.clear(); f.place(p.tile + Vector2i(2, 0)); Hazard.strike(Hazard.around(p.tile, 1), 4, 3, 3); check(sent.call("m").size() == 1 and not sent.call("t").is_empty(), "what is coming at you is coming at them")
 	var rows: Array = sent.call("m") + sent.call("t"); Hazard.clear(); check(sent.call("u").size() == 1, "and when it is called off"); Company._out.clear(); says.call(rows, 1)
-	check(Hazard.live.size() == 1 and sent.call("m").is_empty(), "theirs is here too, and is not sent back"); says.call([["u"]], 1); check(Hazard.live.is_empty(), "until they say so")
+	check(Hazard.live.size() == 1 and sent.call("m").is_empty(), "theirs is here too, and isn't sent back"); says.call([["u"]], 1); check(Hazard.live.is_empty(), "until they say so")
 	# Dungeon doors, giants, and Dolly.
 	var D: Pack = Packs.named("delves"); var G: Pack = Packs.named("giants"); var K: Pack = Packs.named("runaway")
-	D.enter(15); ticks(3); f.place(p.tile + Vector2i(1, 0)); check(D._here == 15 and not D.Tricks.done(), "a door that is shut"); says.call([["x", "delves", "solved", 20, 0, 0, 0]], 1); check(not D.Tricks.done(), "somebody else's door is not yours")
-	Company._out.clear(); says.call([["x", "delves", "solved", 15, 0, 0, 0]], 1); check(D.Tricks.done(), "one opens it for everybody"); Company._out.clear(); says.call([["x", "delves", "in", 15, 0, 0, 0]], 1); check(sent.call("x").size() == 1, "and it is open for whoever comes later"); D.leave()
+	D.enter(15); ticks(3); f.place(p.tile + Vector2i(1, 0)); check(D._here == 15 and not D.Tricks.done(), "a door that's shut"); says.call([["x", "delves", "solved", 20, 0, 0, 0]], 1); check(not D.Tricks.done(), "somebody else's door isn't yours")
+	Company._out.clear(); says.call([["x", "delves", "solved", 15, 0, 0, 0]], 1); check(D.Tricks.done(), "one opens it for everybody"); Company._out.clear(); says.call([["x", "delves", "in", 15, 0, 0, 0]], 1); check(sent.call("x").size() == 1, "and it's open for whoever comes later"); D.leave()
 	G._end(); says.call([["x", "giants", "call", 1, 0, 0, 0]], 1); check(G._now == G.BIG.keys()[1] and G._host == 0, "one Big One for everybody"); says.call([["x", "giants", "here", 1, 0, 0, 0]], 1); check(G._host == 1, "in their game")
 	G._hurt = 60.0; var sacks := Game.count("gi_sack"); says.call([["x", "giants", "down", 1, 300, 0, 0]], 1); sacks = Game.count("gi_sack") - sacks; says.call([["x", "giants", "down", 1, 300, 0, 0]], 1); check(sacks > 0 and Game.count("gi_sack") == sacks, "and a share of it, once"); G._end()
-	says.call([["x", "runaway", "go", 2, 90, 0, 0]], 1); check(K.on() and int(K.r.host) == 1 and not K.ours(), "Dolly is in their game"); says.call([["x", "runaway", "at", 7, 555, 0, 100]], 1); check(K.r.i == 7 and absf(K.r.steam - 55.5) < 0.1, "and she is where they say")
+	says.call([["x", "runaway", "go", 2, 90, 0, 0]], 1); check(K.on() and int(K.r.host) == 1 and not K.ours(), "Dolly is in their game"); says.call([["x", "runaway", "at", 7, 555, 0, 100]], 1); check(K.r.i == 7 and absf(K.r.steam - 55.5) < 0.1, "and she's where they say")
 	K.r.points = 30.0; var chests := Game.count("ra_chest"); says.call([["x", "runaway", "over", 1, 90, 0, 0]], 1); check(Game.count("ra_chest") == chests + 2, "chests for what you did"); K._clear()
 	for r: Array in [["x"], ["x", "no_such", "go", 1], ["x", "giants", "here", 99], ["x", "giants", "down", -4, 1], ["x", "delves", "solved"], ["m", 1], ["t", 5, 1, 2], ["p"], ["d", 2, 77], ["d"], ["i"], ["i", 2, 9, -5, -5], ["u"]]: says.call([r], 1)
 	ticks(2); check(not Spar.busy() and G._now == "" and not K.on(), "nonsense changes nothing here either"); fresh(40)
@@ -1963,7 +1963,7 @@ func test_text() -> void:
 			var r := c.get_global_rect()
 			var box: Rect2 = root.get_global_rect() if up == root else (up as Control).get_global_rect()
 			if up is ScrollContainer: box.position.y = -99999.0; box.size.y = 999999.0
-			if not box.grow(1.5).encloses(r): bad["%s: %s cannot be reached at %s" % [name, c.text if c is Button else c.get_class(), r]] = true
+			if not box.grow(1.5).encloses(r): bad["%s: %s can't be reached at %s" % [name, c.text if c is Button else c.get_class(), r]] = true
 		for b: Button in root.find_children("*", "Button", true, false):
 			if b.is_visible_in_tree() and b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x > b.size.x - 2.0 and not "\n" in b.text: bad["%s: a button cuts off: %s" % [name, b.text]] = true
 	for s: String in DB.SKILLS: win.open_guide(s); await look.call("guide " + s); win.open_guide(s, true); await look.call("ways " + s)
@@ -1984,7 +1984,7 @@ func test_text() -> void:
 		Packs.named("giants").call_out("gi_goose")
 		Game.slayer = {"npc": "wolf", "left": 12, "points": 0, "streak": 0}
 		win.open_next(); await look.call("what next, level %d" % lv)
-		check(Advice.list().size() >= 5 and Advice.list().all(func(q: Array) -> bool: return q[1] != "" and q[2] != "" and DB.icon(q[0]) != null), "there is always something to do at level %d: %d things" % [lv, Advice.list().size()])
+		check(Advice.list().size() >= 5 and Advice.list().all(func(q: Array) -> bool: return q[1] != "" and q[2] != "" and DB.icon(q[0]) != null), "there's always something to do at level %d: %d things" % [lv, Advice.list().size()])
 		Packs.named("giants")._end()
 	fresh(99)
 	for s: String in ["attack", "construction", "sailing"]: win.open_rankings(s); await look.call("rankings " + s)
@@ -2211,7 +2211,7 @@ func test_exchange() -> void:
 		var nm := DB.item_name(id)
 		var r: Array = Exchange.search(nm).ids
 		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
-		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there is room for the name " + nm)
+		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there's room for the name " + nm)
 	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["grinnr", "shark"], ["lobster", "lobster"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel hearthplate", "steel_platebody"], ["steel round shield", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
 		var r: Array = Exchange.search(q[0]).ids
 		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
@@ -2227,10 +2227,10 @@ func test_exchange() -> void:
 	check(Exchange.search("", "All", false).ids.has("shark") and not Exchange.search("", "All", false).ids.has("coins"), "what is in the bank can be sold")
 	check(not Exchange.place(0, true, "coal", 100, 52), "5,200 coins is more than there is")
 	check(Game.owned("coins") == 5100, "and nothing was taken")
-	check(Exchange.place(0, true, "coal", 100, 51), "5,100 is not")
+	check(Exchange.place(0, true, "coal", 100, 51), "5,100 isn't")
 	check(Game.owned("coins") == 0 and Game.bank_index("coins") < 0, "and it all went")
 	check(Exchange.place(1, false, "shark", 10, 900) and Game.count("shark") == 0 and Game.owned("shark") == 13, "ten grinners go, from the bag first")
-	check(not Exchange.place(2, false, "shark", 14, 900) and Game.owned("shark") == 13, "more than there are cannot")
+	check(not Exchange.place(2, false, "shark", 14, 900) and Game.owned("shark") == 13, "more than there are can't")
 	check(not Exchange.place(-1, false, "shark", 1, 900), "nor with no offer free")
 	Exchange.cancel(0)
 	check(Game.owned("coins") == 5100, "cancelling gives it all back")
@@ -2287,7 +2287,7 @@ func test_beat() -> void:
 	check(n.tell.answer == "", "nobody steps aside without any breath")
 	Beat.answer("brace")
 	Beat.answer("strike")
-	check(n.tell.answer == "brace", "there is one answer to each blow")
+	check(n.tell.answer == "brace", "there's one answer to each blow")
 	n.tell = {}
 	# The swing of it, and an opening.
 	Beat.reset()
@@ -2296,14 +2296,14 @@ func test_beat() -> void:
 		Beat.lands(n, p)
 	check(Beat.swing == Beat.FULL and n.open > Game.ticks, "three good answers put you in the swing of it: %d" % Beat.swing)
 	var r := Beat.reward(n)
-	check(r[1] and r[0] > 2.0 and Beat.swing == 2 and Beat.reward(n)[0] < 1.2, "and that is worth one very good blow: %.2f" % r[0])
+	check(r[1] and r[0] > 2.0 and Beat.swing == 2 and Beat.reward(n)[0] < 1.2, "and that's worth one very good blow: %.2f" % r[0])
 	for i in 60: Beat.tick(); Game.ticks += 1
 	check(Beat.swing == 0, "it fades")
 	n.tell = {"kind": "melee", "lands": Game.ticks, "of": 2, "answer": "", "good": 0.0}
 	p.teleport(Vector2i(63, 80))
 	Game.hp = 50
 	Beat.lands(n, p)
-	check(Game.hp == 50, "whoever has walked off is not hit")
+	check(Game.hp == 50, "whoever has walked off isn't hit")
 	# In a real fight, by the clock.
 	p.teleport(Vector2i(63, 73))
 	n.target = p
@@ -2314,7 +2314,7 @@ func test_beat() -> void:
 		w.tick()
 		if not n.tell.is_empty() and n.tell.answer == "": seen += 1; Beat.answer("brace")
 	check(seen >= 2 and seen <= 5, "it draws back %d times in 60 ticks" % seen)
-	check(not Beat.fights(npc("chicken")), "chickens do not go in for that")
+	check(not Beat.fights(npc("chicken")), "chickens don't go in for that")
 	w.remove_npc(n)
 	fresh()
 
@@ -2334,7 +2334,7 @@ func test_weather() -> void:
 	var bare: Array = out.filter(func(n: Npc) -> bool: return not n.model.outfit.has("scarf")); var size_: int = bare[0].model.outfit.size(); Weather.held = "snow"; for n: Npc in out: n._mind_the_weather()
 	check(out.any(func(n: Npc) -> bool: return n.model.lent) and bare.all(func(n: Npc) -> bool: return n.model.wrapped), "and in the snow, scarves"); Weather.held = "fair"; for n: Npc in out: n._mind_the_weather()
 	check(bare[0].model.outfit.size() == size_ and not bare[0].model.lent, "which they give back"); Hours.held = -1.0
-	for k: String in Life.OVER + ["life_lantern"]: check(k == "" or Models.prop(k) != null, "there is a %s" % k); check(Life.says(k) != "", "and something to say about it")
+	for k: String in Life.OVER + ["life_lantern"]: check(k == "" or Models.prop(k) != null, "there's a %s" % k); check(Life.says(k) != "", "and something to say about it")
 	Weather.held = ""
 	Game.clock = 100.0
 	check(Weather.now() == "fair", "a new game begins fair")
@@ -2411,7 +2411,7 @@ func test_stroke() -> void:
 	p.start("chop", 4, func() -> bool: return false)
 	Stroke.left = 0.2
 	Stroke.strike()
-	check(not p.activity.is_valid(), "work that is finished stays finished")
+	check(not p.activity.is_valid(), "work that's finished stays finished")
 	Settings.write("strokes", false)
 	p.start("chop", 4, func() -> bool: return true)
 	check(not Stroke.working(), "it can be turned off")

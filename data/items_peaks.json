@@ -17,7 +17,7 @@
  },
  "hoarstone": {
   "name": "Hoarstone",
-  "examine": "It is cold in the hand, and gets colder.",
+  "examine": "It's cold in the hand, and gets colder.",
   "value": 320,
   "model": "ore",
   "col": "#cfe6f2",
@@ -25,7 +25,7 @@
  },
  "hoarsteel_bar": {
   "name": "Hoarsteel bar",
-  "examine": "Do not lick it. Somebody always does.",
+  "examine": "Don't lick it. Somebody always does.",
   "value": 620,
   "model": "bar",
   "col": "#bcd6e4",
@@ -210,7 +210,7 @@
  },
  "ibex_coat": {
   "name": "Ibex coat",
-  "examine": "You will be taken for a goat in poor light.",
+  "examine": "You'll be taken for a goat in poor light.",
   "value": 9600,
   "model": "leatherbody",
   "col": "#b3a487",
@@ -252,7 +252,7 @@
  },
  "ibex_mitts": {
   "name": "Ibex mitts",
-  "examine": "The fingers are free. The rest of you is not.",
+  "examine": "The fingers are free. The rest of you isn't.",
   "value": 3200,
   "model": "gloves",
   "col": "#b3a487",
@@ -316,7 +316,7 @@
  },
  "snowbear_pelt": {
   "name": "Snow bear pelt",
-  "examine": "There is a lot of it.",
+  "examine": "There's a lot of it.",
   "value": 420,
   "model": "hide",
   "col": "#eef2f2",
@@ -343,7 +343,7 @@
  },
  "woolly_hat": {
   "name": "Woolly hat",
-  "examine": "The bobble is not negotiable.",
+  "examine": "The bobble isn't negotiable.",
   "value": 60,
   "model": "woolly_hat",
   "col": "#b8423a",
@@ -359,7 +359,7 @@
  },
  "woolly_mitts": {
   "name": "Woolly mittens",
-  "examine": "On a string, so that you cannot lose them or play the lute.",
+  "examine": "On a string, so that you can't lose them or play the lute.",
   "value": 50,
   "model": "mitts",
   "col": "#3a6a9a",
@@ -391,7 +391,7 @@
  },
  "sliders_hat": {
   "name": "Slider's hat",
-  "examine": "Two bobbles. It means that you know what you are doing.",
+  "examine": "Two bobbles. It means you know what you are doing.",
   "value": 4000,
   "model": "woolly_hat",
   "col": "#2f8a8a",
@@ -409,7 +409,7 @@
  },
  "raw_snowfin": {
   "name": "Raw snowfin",
-  "examine": "It has never been warm, and has no idea what is coming.",
+  "examine": "It's never been warm, and has no idea what is coming.",
   "value": 240,
   "model": "snowfin",
   "col": "#a9cbdc",
@@ -434,7 +434,7 @@
  },
  "mountain_stew": {
   "name": "Mountain stew",
-  "examine": "Barnaby says that everything is soup. This nearly is.",
+  "examine": "Barnaby says everything is soup. This nearly is.",
   "value": 180,
   "model": "bowl",
   "col": "#8a6a4a",
@@ -479,7 +479,7 @@
  },
  "blessed_ash": {
   "name": "Blessed ash",
-  "examine": "It used to be a log and somebody's leg. It is at peace with that.",
+  "examine": "It used to be a log and somebody's leg. It's at peace with that.",
   "value": 140,
   "model": "ash_heap",
   "col": "#b8b4ac",
@@ -505,7 +505,7 @@
  },
  "summer_lantern": {
   "name": "Summer lantern",
-  "examine": "Hoarsteel, so that it does not melt. It is empty.",
+  "examine": "Hoarsteel, so that it doesn't melt. It's empty.",
   "value": 0,
   "model": "warm_lantern",
   "col": "#bcd6e4",
@@ -533,7 +533,7 @@
  },
  "tea_tray": {
   "name": "Tea tray",
-  "examine": "It has been down more mountains than you have.",
+  "examine": "It's been down more mountains than you have.",
   "value": 30,
   "model": "tray",
   "col": "#8a8f98",
@@ -577,7 +577,7 @@
  },
  "lodger_slippers": {
   "name": "The Lodger's slippers",
-  "examine": "A size that does not have a number.",
+  "examine": "A size that doesn't have a number.",
   "value": 60000,
   "model": "slippers",
   "col": "#6a3348",
@@ -598,7 +598,7 @@
  },
  "lodger_nightcap": {
   "name": "The Lodger's nightcap",
-  "examine": "It still thinks that it is bedtime.",
+  "examine": "It still thinks it's bedtime.",
   "value": 40000,
   "model": "nightcap",
   "col": "#6a3348",

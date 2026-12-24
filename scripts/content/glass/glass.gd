@@ -58,18 +58,18 @@ func act(o: WorldObject, opt: String) -> bool:
 		"glass_museum": Digs.table(o, opt)
 		"glass_kiln":
 			var list: Array[Dictionary] = DB.recipes_for_station("glass_kiln")
-			if not Game.has("sand"): Game.say("The kiln wants sand. Scoop some up in a bucket, or buy it from Nettie at a price she is ashamed of."); return true
+			if not Game.has("sand"): Game.say("The kiln wants sand. Scoop some up in a bucket, or buy it from Nettie at a price she's ashamed of."); return true
 			Game.hud.open_make(list, o)
 		"fish_mirror": Actions.fish(o, opt)
 		"rune_altar":
 			if o.data.get("rune", "") != "star": return false
 			_star(o)
 		"glass_statue_man": Game.say(["\"Is this the way to\", he was saying.", "His hat is still at the angle of a man about to be polite.", "Somebody has hung a scarf on him. It gets cold."][o.tile.x % 3])
-		"glass_statue_sheep": Game.say("You can see right through it. There is a glass turnip half way down.")
+		"glass_statue_sheep": Game.say("You can see right through it. There's a glass turnip half way down.")
 		"glass_statue_goat": Game.say("It looks as if it was winning an argument.")
 		"glass_door": Game.say("You knock. On the other side, in plain sight, nobody at all says \"Occupied\".")
 		"glass_altar_gate": Game.say("Splinters as tall as you are, leaning together. They ring if you breathe on them. Somebody would have to ask them nicely.")
-		"glass_skin": Game.say("It is as thin as a window. You decide not to be here when the owner comes back for it.")
+		"glass_skin": Game.say("It's as thin as a window. You decide not to be here when the owner comes back for it.")
 		"glass_loot": _loot(o)
 		_: return false
 	return true
@@ -100,7 +100,7 @@ func _star(o: WorldObject) -> void:
 	Game.give("star_rune", made)
 	Game.add_xp("runecraft", n * 14.0)
 	Game.player.model.play("pray", 1.0)
-	Game.say("%d star motes settle in your hands. They all point the same way, and it is not down." % made)
+	Game.say("%d star motes settle in your hands. They all point the same way, and it isn't down." % made)
 	Game.event("essence")
 	Game.note("rune", "star_rune", made)
 	Sfx.play("magic")
@@ -108,13 +108,13 @@ func _star(o: WorldObject) -> void:
 
 func _loot(o: WorldObject) -> void:
 	if not Actions.need("thieving", 78, "force this lock"): return
-	if Game.free_slots() < 2: Game.say("You will want both hands free, and some pockets."); return
+	if Game.free_slots() < 2: Game.say("You'll want both hands free, and some pockets."); return
 	Game.player.model.play("bend", 0.7)
 	Game.add_xp("thieving", 300.0)
 	Game.give("coins", randi_range(400, 1200))
 	var l: Array = [["star_dust", 12], ["death_rune", 12], ["uncut_ruby", 1], ["uncut_diamond", 1], ["frostbloom_seed", 1], ["moon_melon_seed", 6], ["lens", 2]].pick_random()
 	Game.give(l[0], l[1])
-	Game.say("The lock gives up. It is mostly other people's coins, and one spoon with a crest on it.")
+	Game.say("The lock gives up. It's mostly other people's coins, and one spoon with a crest on it.")
 	Game.note("open", "glass_loot")
 	Sfx.play("coins")
 	o.depleted = true
@@ -130,7 +130,7 @@ func item_options(item: String) -> Array:
 
 func item_act(item: String, slot: int, opt: String) -> bool:
 	match item + ":" + opt:
-		"water_flask:Check": Game.say("%s A second flask does not help. You only have one mouth." % ("Empty. Any well will fill it." if Water.sips() == 0 else "%d of %d sips left. Each lasts %d seconds in the glare." % [Water.sips(), Water.full(), int(Water.lasts() * DB.TICK)]))
+		"water_flask:Check": Game.say("%s A second flask doesn't help. You only have one mouth." % ("Empty. Any well will fill it." if Water.sips() == 0 else "%d of %d sips left. Each lasts %d seconds in the glare." % [Water.sips(), Water.full(), int(Water.lasts() * DB.TICK)]))
 		"glare_drops:Blink-in":
 			Game.inv[slot] = {"id": "vial", "qty": 1}
 			Game.inv_changed.emit()
@@ -162,7 +162,7 @@ func killed(n: Npc) -> void:
 	if n == Boss.npc: Boss.beaten()
 	if n.id == "glass_beetle" and Quest.at("water", 3) and Game.world.map.zone_at(n.spawn).get("name", "") == "The Dry Wells" and flag("glass_nest") < 4:
 		Game.flags["glass_nest"] = flag("glass_nest") + 1
-		Game.say("That is %d. The nest is quieter." % flag("glass_nest"))
+		Game.say("That's %d. The nest is quieter." % flag("glass_nest"))
 	if n.id == "glass_mirrorling" and Game.equip.get("weapon", {}).get("id", "") == "sunsteel_sword" and Game.autocast == "":
 		Game.note("kill", "glass_mirrorling_same")
 
@@ -180,7 +180,7 @@ func _oriel(t: Talk) -> void:
 	match Quest.stage("oriel"):
 		1:
 			await t.npc("Your tea's gone cold. I was early.")
-			await t.me("You knew that I was coming?")
+			await t.me("You knew I was coming?")
 			await t.npc("I asked to see everything. A Mr. Quill arranged it. He had such clean hands. I saw you when I was nine.")
 			if Game.has("glass_tea_leaves"): Game.remove_item("glass_tea_leaves"); Game.flags["glass_tea_given"] = true; await t.npc("Oh, the blue tin. Thank you. Put it there. No, there. I can hear the table.")
 			await t.npc("Then the sheep turned to glass. Then the moor. Whatever I look at, sets. So I tied this on, and moved to where there was least to see.")
@@ -202,7 +202,7 @@ func _oriel(t: Talk) -> void:
 		4:
 			if not Game.has("glass_last_page"): await t.npc("You've left it upstairs. Downstairs. It'll be in the book again, if you look."); return
 			await t.me("I've got it. The last page.")
-			await t.npc("The lens won't like it. It was promised that I'd never stop looking. You'll want your shield up.")
+			await t.npc("The lens won't like it. It was promised I'd never stop looking. You'll want your shield up.")
 			await t.npc("You'll say \"I'm sorry\", and I'll say \"Don't be\".")
 			await t.me("I'm sorry.")
 			await t.npc("Don't be. I've been looking forward to it. In a manner of speaking.")
@@ -215,7 +215,7 @@ func _oriel(t: Talk) -> void:
 			await t.npc("It was dreadful. I loved it.")
 			await t.npc("It's gone, you know. The looking. I looked at the teapot, and it was a teapot. I've been looking at it for an hour.")
 			await t.npc("Take this. Half a stick, with a debt cut in it. And the star altar's yours to use. I'll ask the splinters to stand aside.")
-			await t.npc("There are four spells I never finished, too. I've finished them. It turns out that I can.")
+			await t.npc("There are four spells I never finished, too. I've finished them. It turns out I can.")
 			Game.remove_item("glass_last_page", Game.count("glass_last_page"))
 			Quest.finish("oriel")
 			Game.world.refresh_conditions()
@@ -226,7 +226,7 @@ func _oriel(t: Talk) -> void:
 				0: await t.npc("Cross. Look into it, if you like, and it'll look back. It still does it through me, but I don't mind. I read.%s" % (" You did it in %d:%02d, once." % [best / 60, best % 60] if best > 0 else ""))
 				1: await t.npc("One star mote each, and a handful of the plain sort. Gale at 62, Torrent at 68, Landslip at 74 and Wildfire at 80. Mind your eyebrows.")
 
-func gaffer() -> Array: return [["water", "I hear that you got the wells going, out on the Glassmoor. Went there once. Had to be turned round and led home."], ["oriel", "A woman at the bottom of a tower, reading the last page. I always read it first. Saves time."], ["other", "There were two of you, last week. I liked the other one. No offence. It said good morning."]]
+func gaffer() -> Array: return [["water", "I hear you got the wells going, out on the Glassmoor. Went there once. Had to be turned round and led home."], ["oriel", "A woman at the bottom of a tower, reading the last page. I always read it first. Saves time."], ["other", "There were two of you, last week. I liked the other one. No offence. It said good morning."]]
 
 func shots(t: Node) -> void: await load("res://scripts/content/glass/checks.gd").shots(self, t)
 func test(t: Node) -> void: await load("res://scripts/content/glass/checks.gd").run(self, t)

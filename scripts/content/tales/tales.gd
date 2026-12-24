@@ -3,8 +3,8 @@ extends Pack
 ## stairs that move, and what to do with the first fire once somebody has put it out.
 const D := preload("res://scripts/content/delves/rows.gd")
 ## The fires in the five towns: which one it is to the Hearth and the Embers, and what happens when it is lit again.
-const HEARTHS := [["home", "The baker's boy cheers. The kettle was on."], ["tallow", "Four hundred candles in the street lean towards it."], ["kettle", "Something in the Great Kettle turns over, and purrs."], ["sands", "It is forty degrees in the shade. They are glad of it all the same."], ["roof", "The snow on the roof sits up and listens."]]
-const NOTES := {15: "\"DAY 1. Tied string to rope. The candle says that I am going the wrong way. I am not taking directions from a candle. P.T.\"", 20: "\"DAY 6. Followed string. String had been moved. Snibs say they did not move it. Snibs say that the FLOOR moved. P.T.\"", 25: "\"DAY 11. Bees very kind. Heard shouting through the wall, east. It is three people having one argument. Going to sort it out. I am good with people. P.T.\""}
+const HEARTHS := [["home", "The baker's boy cheers. The kettle was on."], ["tallow", "Four hundred candles in the street lean towards it."], ["kettle", "Something in the Great Kettle turns over, and purrs."], ["sands", "It's forty degrees in the shade. They're glad of it all the same."], ["roof", "The snow on the roof sits up and listens."]]
+const NOTES := {15: "\"DAY 1. Tied string to rope. The candle says I'm going the wrong way. I'm not taking directions from a candle. P.T.\"", 20: "\"DAY 6. Followed string. String had been moved. Snibs say they didn't move it. Snibs say the FLOOR moved. P.T.\"", 25: "\"DAY 11. Bees very kind. Heard shouting through the wall, east. It's three people having one argument. Going to sort it out. I'm good with people. P.T.\""}
 const CRACKS := {35: 9, 45: 12, 55: 15}
 
 func _init() -> void: id = "tales"
@@ -13,23 +13,23 @@ static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 func tables() -> Dictionary: return {
 	"NPCS": {
 		"tl_perkin": {"name": "Perkin Tench", "examine": "He has string in his hair, and a map of somewhere that has moved.", "model": "human", "look": "tl_perkin", "options": ["Talk-to"], "if": func() -> bool: return Quest.done("tench")},
-		"tl_perkin_down": {"name": "Perkin Tench", "examine": "He is sitting very still, in the hope that they will forget about him.", "model": "human", "look": "tl_perkin", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("tench") in [2, 3]}},
+		"tl_perkin_down": {"name": "Perkin Tench", "examine": "He's sitting very still, in the hope they'll forget about him.", "model": "human", "look": "tl_perkin", "options": ["Talk-to"], "if": func() -> bool: return Quest.stage("tench") in [2, 3]}},
 	"LOOKS": {"tl_perkin": {"skin": "#b87a50", "hair": "#8a2f1a", "shirt": "#4a6a7a", "legs": "#5a5040", "feet": "#2a231c", "trim": "#e8dcc0", "show": [], "parts": ["hair_curly", "goatee", "shirt", "vest", "sleeves", "trousers", "boots"]}},
 	"OBJECTS": {
-		"tl_note": {"name": "Note on a nail", "model": "sign_broom", "opt": ["Read"], "ex": "It is held up with a nail, and tied on with string, to be sure.", "h": 1.6, "if": func() -> bool: return Quest.started("tench")},
-		"tl_crack": {"name": "Crack in the floor", "model": "glass_pit", "opt": ["Measure"], "ex": "It was not there last year. Perkin has written NOT HERE LAST YEAR next to it.", "h": 0.4, "scale": 0.5, "if": func() -> bool: return Quest.started("stairs")}},
+		"tl_note": {"name": "Note on a nail", "model": "sign_broom", "opt": ["Read"], "ex": "It's held up with a nail, and tied on with string, to be sure.", "h": 1.6, "if": func() -> bool: return Quest.started("tench")},
+		"tl_crack": {"name": "Crack in the floor", "model": "glass_pit", "opt": ["Measure"], "ex": "It wasn't there last year. Perkin has written NOT HERE LAST YEAR next to it.", "h": 0.4, "scale": 0.5, "if": func() -> bool: return Quest.started("stairs")}},
 	"QUESTS": {
 		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Bettany Tull in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
 			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Bettany.", 2: "My form has five signatures on it. There were only four to get. Bettany wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
 			"rewards": {"xp": {"construction": 400, "agility": 400, "crafting": 400}, "items": [["tr_guild_hat", 1], ["tr_acorn", 2]], "text": ["Membership of the guild, and 20 chits"]}},
 		"tench": {"giver": "dl_orla", "name": "Down and Out", "points": 2, "region": "The Unders", "level": "Medium", "length": "Medium", "start": "Talk to Orla Tench, by Patch and Thread in Hearthmoor.", "needs": {"combat": 15}, "bring": ["trout"], "icon": "dl_lamp",
-			"stages": {1: "Orla's brother Perkin went into the Unders three weeks ago with a sandwich and a ball of string. He always leaves notes. I should look near the ropes in the Wax Cellar, the Snib Drains and the Honey Vaults.", 2: "Perkin has gone to settle an argument between three people, east of the bees. That will be the Brothers' Barrow, in the ogre hills. I should find him there.", 3: "He is stuck behind the brothers, and they will not stop until somebody makes them. I should beat all three, and then tell Perkin that it is over.", 4: "Perkin is on his way home. I should go and tell Orla."},
+			"stages": {1: "Orla's brother Perkin went into the Unders three weeks ago with a sandwich and a ball of string. He always leaves notes. I should look near the ropes in the Wax Cellar, the Snib Drains and the Honey Vaults.", 2: "Perkin has gone to settle an argument between three people, east of the bees. That'll be the Brothers' Barrow, in the ogre hills. I should find him there.", 3: "He's stuck behind the brothers, and they won't stop until somebody makes them. I should beat all three, and then tell Perkin it's over.", 4: "Perkin is on his way home. I should go and tell Orla."},
 			"rewards": {"xp": {"hitpoints": 2500, "slayer": 1500}, "items": [["dl_lamp", 1]], "text": ["Perkin Tench, back in Hearthmoor, with ideas"]}},
-		"stairs": {"giver": "tl_perkin", "name": "Somebody Is Moving the Stairs", "points": 2, "region": "The Unders", "level": "Hard", "length": "Medium", "start": "Talk to Perkin Tench in Hearthmoor, once he is back.", "needs": {"quests": ["tench"], "combat": 45}, "bring": ["rope", "yew_plank"], "icon": "rope",
-			"stages": {1: "Perkin says that every dungeon is a little further along than it was last year. He has given me a plumb line. I should measure the cracks near the ropes in the Counterfeit Mint, the Runaway and the Lens House.", 2: "I have three measurements: 9, 12 and 15. Perkin will know what they mean.", 3: "They all lean towards the same place, and it is the middle of Hearthmoor. I should hang the plumb line in the fountain, and listen.", 4: "Something under the town is pulling everything towards it, because it is cold and wants company. Perkin says that nobody can stop it, but that somebody could at least join up the ropes. He needs 6 ropes and 4 yew planks."},
-			"rewards": {"xp": {"construction": 6000, "agility": 6000, "sailing": 2000}, "text": ["Orla's ropes: right-click her to be lowered straight into any dungeon that you have beaten"]}},
+		"stairs": {"giver": "tl_perkin", "name": "Somebody Is Moving the Stairs", "points": 2, "region": "The Unders", "level": "Hard", "length": "Medium", "start": "Talk to Perkin Tench in Hearthmoor, once he's back.", "needs": {"quests": ["tench"], "combat": 45}, "bring": ["rope", "yew_plank"], "icon": "rope",
+			"stages": {1: "Perkin says that every dungeon is a little further along than it was last year. He's given me a plumb line. I should measure the cracks near the ropes in the Counterfeit Mint, the Runaway and the Lens House.", 2: "I have three measurements: 9, 12 and 15. Perkin will know what they mean.", 3: "They all lean towards the same place, and it's the middle of Hearthmoor. I should hang the plumb line in the fountain, and listen.", 4: "Something under the town is pulling everything towards it, because it's cold and wants company. Perkin says nobody can stop it, but that somebody could at least join up the ropes. He needs 6 ropes and 4 yew planks."},
+			"rewards": {"xp": {"construction": 6000, "agility": 6000, "sailing": 2000}, "text": ["Orla's ropes: right-click her to be lowered straight into any dungeon you've beaten"]}},
 		"embers": {"giver": "tl_perkin", "name": "Home Fires", "points": 4, "region": "Everywhere", "level": "Expert", "length": "Medium", "start": "Beat the First Fire in the Under-Hearth, and then talk to Perkin Tench.", "needs": {"quests": ["stairs"], "skills": {"firemaking": 75}, "combat": 90}, "icon": "tl_ember",
-			"stages": {1: "Every fire in the world was lit from the one that I put out, and they are all going cold. There is one ember left. I should take it to the hearths in Hearthmoor, Tallowgate, Kettlebeck, Tamarisk and Eaveswick, and light them from it.", 2: "All five are burning, and the ember is nearly gone. It belongs at the bottom of the Under-Hearth, where it came from. What happens to it there is up to me."},
+			"stages": {1: "Every fire in the world was lit from the one I put out, and they're all going cold. There's one ember left. I should take it to the hearths in Hearthmoor, Tallowgate, Kettlebeck, Tamarisk and Eaveswick, and light them from it.", 2: "All five are burning, and the ember is nearly gone. It belongs at the bottom of the Under-Hearth, where it came from. What happens to it there's up to me."},
 			"rewards": {"xp": {"firemaking": 30000, "hitpoints": 20000, "prayer": 15000}, "items": [["tl_lantern", 1]]}}},
 	"COLLECTION": {"Tales": ["tl_lantern"]}}
 
@@ -89,7 +89,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 		if e.id == "tl_crack": _measure(int((e as WorldObject).data.lv)); return true
 		if e.id == "fountain":
 			if Quest.at("stairs", 3): _listen()
-			else: Game.say("It hangs straight down, and then, very slightly, it does not.")
+			else: Game.say("It hangs straight down, and then, very slightly, it doesn't.")
 			return true
 	if item == "tl_ember":
 		if e.id == "ha_hearth": kindle("home"); return true
@@ -97,7 +97,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	return false
 
 func _measure(lv: int) -> void:
-	if not Quest.at("stairs", 1): Game.say("It is %d fingers wide, and it is not going to get any narrower." % CRACKS[lv]); return
+	if not Quest.at("stairs", 1): Game.say("It's %d fingers wide, and it isn't going to get any narrower." % CRACKS[lv]); return
 	if not Game.has("tl_plumb"): Game.say("You need Perkin's plumb line."); return
 	Game.player.play("bend", 0.8)
 	Game.say("The line leans, all by itself. %d fingers, towards the town." % CRACKS[lv], Color("#000080"))
@@ -138,7 +138,7 @@ func noted(kind: String, _what: String, n: int) -> void:
 
 func killed(n: Npc) -> void:
 	if n.id == "dl_b30" or n.id == "dl_b30b" or n.id == "dl_b30c":
-		if Quest.at("tench", 3) and not Game.world.npcs.any(func(o: Npc) -> bool: return o.id.begins_with("dl_b30") and o != n and not o.dead): Game.flags["tl_peace"] = 1; Game.say("It is suddenly very quiet. From the next room somebody says: \"...Is it over?\"")
+		if Quest.at("tench", 3) and not Game.world.npcs.any(func(o: Npc) -> bool: return o.id.begins_with("dl_b30") and o != n and not o.dead): Game.flags["tl_peace"] = 1; Game.say("It's suddenly very quiet. From the next room somebody says: \"...Is it over?\"")
 
 func _signed() -> bool: return flag("tl_sign_order") >= 1 and flag("tl_sign_mend") >= 1 and flag("tl_sign_post") >= 10 and flag("tl_sign_drill") >= 10
 
@@ -185,7 +185,7 @@ func _bettany(t: Talk) -> bool:
 			if not Game.flags.has("tr_met"): return false
 			if await t.ask(["Can I join the guild?", "I had a different question."]) != 0: return false
 			await t.npc("You can fill in the form. Four signatures. One from me, for finishing an order.")
-			await t.npc("One from the Rungs, for ten posts. One from the Serjeant, for hitting ten things that she tells you to. And one from Hob, for mending something.")
+			await t.npc("One from the Rungs, for ten posts. One from the Serjeant, for hitting ten things she tells you to. And one from Hob, for mending something.")
 			await Quest.offer(t, "ropes", "I'll get them signed.", "I don't like forms.")
 			return true
 		1:
@@ -259,8 +259,8 @@ func _perkin(t: Talk) -> void:
 			await t.npc("Well, I can't stop that. But if they're all coming here anyway, I can join up the ROPES. Six ropes and four yew planks, for the winch.")
 			if await t.take([["rope", 6], ["yew_plank", 4]]):
 				Game.remove_item("tl_plumb")
-				await t.note("There is a good deal of hammering. Orla comes to look, and stays to do it properly.")
-				await t.npc("There! Ask Orla for the ropes. Anywhere that you've come out of, she can drop you back into.")
+				await t.note("There's a good deal of hammering. Orla comes to look, and stays to do it properly.")
+				await t.npc("There! Ask Orla for the ropes. Anywhere you've come out of, she can drop you back into.")
 				Quest.finish("stairs")
 		_: await _embers(t)
 
@@ -268,16 +268,16 @@ func _embers(t: Talk) -> void:
 	match Quest.stage("embers"):
 		0:
 			if flag("dl_100") == 0: await t.npc("It's still pulling. A finger a month. There's a door behind the houses with eighteen lamps on it, and I think that's where it all goes. I'd want to be about level 100."); return
-			await t.npc("You put it OUT? The thing under the town? ...That was the First Fire. Every hearth there is was lit from it. My gran used to tell us that.")
+			await t.npc("You put it OUT? The thing under the town? ...That was the First Fire. Every hearth there's was lit from it. My gran used to tell us that.")
 			await t.npc("Only, have you noticed? The bread's not rising. The forge won't draw. It's going cold up here, too.")
 			await Quest.offer(t, "embers", "There must be something left of it.", "I'll put on a jumper.")
 			if Quest.at("embers", 1): _give_ember(); await t.npc("This was in your boot. One ember. Take it round the big hearths, and light them again. Here, Tallowgate, Kettlebeck, Tamarisk, and the one up on the Roof."); started()
 		1:
-			if not Game.has("tl_ember"): _give_ember(); await t.npc("You left it on the step. It's a good job that it's stubborn.")
+			if not Game.has("tl_ember"): _give_ember(); await t.npc("You left it on the step. It's a good job it's stubborn.")
 			await t.npc("%d of the five are lit. It goes a bit dimmer each time, but it seems pleased about it." % range(5).filter(func(i: int) -> bool: return flag("tl_hearths") & (1 << i) != 0).size())
 		2: 
 			if not Game.has("tl_ember"): _give_ember()
-			await t.npc("There's hardly any of it left. I think that it wants to go home. You know the way.")
+			await t.npc("There's hardly any of it left. I think it wants to go home. You know the way.")
 			match await t.ask(["I'll take it down and light the First Fire again.", "I'll take it down and let it sleep.", "Not yet."]):
 				0: await _home(t, true)
 				1: await _home(t, false)
@@ -292,14 +292,14 @@ func _home(t: Talk, lit: bool) -> void:
 		await t.note("You climb down past seventeen lamps, and put the ember on the cold stone. For a long time nothing happens.")
 		await t.note("\"OH,\" it says. \"IT'S YOU.\" And then, after a while: \"THEY ARE ALL LIT. I CAN FEEL THEM. IS THAT WHAT IT IS LIKE, NOT BEING COLD?\"")
 	else:
-		await t.note("You climb down past seventeen lamps, and hold the ember in your hands until it is only warm, and then only grey.")
+		await t.note("You climb down past seventeen lamps, and hold the ember in your hands until it's only warm, and then only grey.")
 		await t.note("Nobody says anything. But all the way up again, the stone under your hand is as warm as a loaf.")
 	await t.npc("The bread's risen. All of it. At once. Marla's had to open the windows.")
 	await t.npc("She made you this. Orla did. There's a bit of every hearth in it.")
 	Quest.finish("embers")
 	started()
 
-func gaffer() -> Array: return [["embers", "My fire went out, and then it came back on and said good morning. I said good morning. You have to."], ["stairs", "I've been saying for years that the stairs move. Nobody listened. They said that it was me."], ["tench", "Perkin Tench? He measured me once. I'd shrunk."], ["ropes", "You're in the guild twice, I hear. So you can vote against yourself."]]
+func gaffer() -> Array: return [["embers", "My fire went out, and then it came back on and said good morning. I said good morning. You have to."], ["stairs", "I've been saying for years that the stairs move. Nobody listened. They said it was me."], ["tench", "Perkin Tench? He measured me once. I'd shrunk."], ["ropes", "You're in the guild twice, I hear. So you can vote against yourself."]]
 
 func test(t: Node) -> void: await load("res://scripts/content/tales/checks.gd").run(t, self)
 

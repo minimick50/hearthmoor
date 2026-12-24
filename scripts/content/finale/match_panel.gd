@@ -46,7 +46,7 @@ func choose(i: int) -> bool:
 	if mine[i] in gone: return false
 	if mine[i] != now:
 		Sfx.play("block", 0.6)
-		_head.text = "The break fits. The grain does not run on." if BREAK[mine[i]] == BREAK[now] else "No. It does not even break in the same way."
+		_head.text = "The break fits. The grain doesn't run on." if BREAK[mine[i]] == BREAK[now] else "No. It doesn't even break in the same way."
 		return false
 	gone.append(now)
 	Sfx.play("fire", 0.7)

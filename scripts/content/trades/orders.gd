@@ -65,14 +65,14 @@ static func open() -> void:
 		return
 	Game.hud.choose("%s: %d to go." % [words(o), o.left], ["I'm getting on with it.", "Tear it up. (1 chit)"], func(i: int) -> void:
 		if i != 1: return
-		if chits() < 1: Game.say("You need a chit for that. Paper is not free."); return
+		if chits() < 1: Game.say("You need a chit for that. Paper isn't free."); return
 		pay(-1)
 		Game.flags.erase("tr_order")
 		Game.say("You tear it up. It was in triplicate, so that takes a moment."))
 
 static func offer(skill: String) -> void:
 	var o := fresh(skill)
-	if o.is_empty(): Game.say("There is nothing on the board for that today."); return
+	if o.is_empty(): Game.say("There's nothing on the board for that today."); return
 	Game.hud.choose("%s." % words(o), ["I'll do it. (%s %s XP, %d chits)" % [Ui.commas(o.xp), DB.skill_name(o.skill), reward(o)], "Another one.", "Not now."], func(i: int) -> void:
 		if i == 0: take(o)
 		elif i == 1: Game.flags["tr_last"] = o.what; offer(skill))
@@ -80,7 +80,7 @@ static func offer(skill: String) -> void:
 static func take(o: Dictionary) -> void:
 	Game.flags["tr_order"] = o
 	Game.flags["tr_last"] = o.what
-	Game.say("Order: %s. You are paid when the last one is done, wherever you are." % words(o), Color("#7f0000"))
+	Game.say("Order: %s. You're paid when the last one is done, wherever you are." % words(o), Color("#7f0000"))
 
 static func noted(kind: String, what: String, n: int) -> void:
 	var o := now()
@@ -106,7 +106,7 @@ static func shop() -> void:
 
 static func buy(i: int) -> bool:
 	var q: Array = R.SHOP[i]
-	if chits() < int(q[1]): Game.say("That is %d chits. Finish an order or two." % q[1]); return false
+	if chits() < int(q[1]): Game.say("That's %d chits. Finish an order or two." % q[1]); return false
 	pay(-int(q[1]))
 	if DB.items.has(q[0]): Game.give(q[0])
 	else:

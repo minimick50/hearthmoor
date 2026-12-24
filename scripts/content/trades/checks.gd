@@ -28,7 +28,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.fresh(30)
 	Orders.take({"skill": "woodcutting", "kind": "chop", "what": "oak_logs", "n": 2, "left": 2, "xp": 500, "any": false, "name": "Oak logs"})
 	Game.note("chop", "normal_logs")
-	t.check(int(Orders.now().left) == 2, "the wrong logs do not count")
+	t.check(int(Orders.now().left) == 2, "the wrong logs don't count")
 	Game.note("chop", "oak_logs"); Game.note("chop", "oak_logs")
 	t.check(Orders.now().is_empty() and Orders.chits() == 4 and Orders.done() == 1 and Game.has("coins"), "an order pays: %d chits" % Orders.chits())
 	Game.flags["tr_orders"] = 4
@@ -61,7 +61,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.equip["ring"] = {"id": "tr_ring_forge", "qty": 1}
 	Game.flags["charm_tr_ring_forge"] = 2
 	t.check(Charms.use("tr_ring_forge") and Charms.use("tr_ring_forge") and not Game.equip.has("ring"), "a charm wears out")
-	t.check(not Charms.use("tr_ring_forge"), "and then it is gone")
+	t.check(not Charms.use("tr_ring_forge"), "and then it's gone")
 	for i: String in Charms.OUTFIT: Game.equip[DB.items[i].equip.slot] = {"id": i, "qty": 1}
 	t.check(is_equal_approx(Charms.lesson("fishing"), 1.025) and Charms.lesson("attack") == 1.0, "the guild's clothes teach a little")
 	Game.equip.clear()
@@ -170,10 +170,10 @@ static func run(t: Node, k: Pack) -> void:
 	for o: WorldObject in objs("tr_mend"):
 		if int(o.data.town) != int(j.town): t.check(o.options() == ["Look-at"], "only the right town is broken"); continue
 		t.near(o)
-		t.check(o.options()[0] == "Mend", "it is broken")
+		t.check(o.options()[0] == "Mend", "it's broken")
 		k.act(o, "Mend")
 		t.ticks(8)
-		t.check(o.options() == ["Look-at"], "and then it is not")
+		t.check(o.options() == ["Look-at"], "and then it isn't")
 	t.check(Yard.job().is_empty() and Orders.chits() == 3 and not Game.has("maple_plank"), "three repairs pay")
 	print("    a repair job at level 50: %s XP for 9 planks" % Ui.commas(int(float(Game.xp.construction) - had)))
 

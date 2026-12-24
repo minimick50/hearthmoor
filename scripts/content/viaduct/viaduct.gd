@@ -18,15 +18,15 @@ func tables() -> Dictionary:
 	var things := {
 		"vd_face": {"name": "Quarry face", "model": "limestone_block", "opt": ["Cut", "Look-at"], "ex": "Good stone. It comes out square, if you ask it properly.", "h": 1.8},
 		"vd_kiln": {"name": "Lime kiln", "model": "kiln_lit", "opt": ["Burn", "Look-at"], "ex": "Stone goes in the top, mortar comes out of the bottom, and nobody asks what happens in the middle.", "h": 2.4},
-		"vd_trestle": {"name": "Carpenter's trestle", "model": "workbench", "opt": ["Shape", "Look-at"], "ex": "It has been sawn nearly through in four places.", "h": 1.2},
+		"vd_trestle": {"name": "Carpenter's trestle", "model": "workbench", "opt": ["Shape", "Look-at"], "ex": "It's been sawn nearly through in four places.", "h": 1.2},
 		"vd_mark": {"name": "Mason's bench", "model": "tr_bench", "opt": ["Carve", "Look-at"], "ex": "For keystones. The mote goes underneath, where only the bridge can read it.", "h": 1.4},
 		"vd_sign": {"name": "Works notice", "model": "notice_board", "opt": ["Read"], "ex": "OPENING IN THE SPRING, it says. The year has been changed thirty-one times.", "h": 1.8},
-		"vd_arch": {"name": "Unbuilt arch", "model": "vd_stub", "opt": ["Build", "Look-at"], "ex": "There is a good deal of sea in it.", "size": [3, 2], "h": 1.0}}
+		"vd_arch": {"name": "Unbuilt arch", "model": "vd_stub", "opt": ["Build", "Look-at"], "ex": "There's a good deal of sea in it.", "size": [3, 2], "h": 1.0}}
 	return {
 		"NPCS": {
-			"vd_isolde": {"name": "Isolde Marl", "examine": "She has a pencil behind each ear, and a third one that she cannot find.", "model": "human", "look": "vd_isolde", "options": ["Talk-to"]},
-			"vd_edmund": {"name": "Edmund Marl", "examine": "He has been looking at the other side for a very long time.", "model": "human", "look": "vd_edmund", "options": ["Talk-to"]},
-			"vd_hand": {"name": "Bridge hand", "examine": "Paid by the arch. Has not been paid.", "model": "human", "look": "vd_hand", "options": ["Talk-to"]}},
+			"vd_isolde": {"name": "Isolde Marl", "examine": "She has a pencil behind each ear, and a third one she can't find.", "model": "human", "look": "vd_isolde", "options": ["Talk-to"]},
+			"vd_edmund": {"name": "Edmund Marl", "examine": "He's been looking at the other side for a very long time.", "model": "human", "look": "vd_edmund", "options": ["Talk-to"]},
+			"vd_hand": {"name": "Bridge hand", "examine": "Paid by the arch. Hasn't been paid.", "model": "human", "look": "vd_hand", "options": ["Talk-to"]}},
 		"LOOKS": {
 			"vd_isolde": {"skin": "#b07850", "hair": "#b8b4ac", "shirt": "#5a6a7a", "legs": "#4a4038", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_bun", "jerkin", "sleeves", "trousers", "boots"]},
 			"vd_edmund": {"skin": "#e0b898", "hair": "#d8d4cc", "shirt": "#7a5a6a", "legs": "#4a4038", "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": ["hair_side", "beard_long", "jerkin", "sleeves", "trousers", "boots"]},
@@ -34,7 +34,7 @@ func tables() -> Dictionary:
 		"OBJECTS": things,
 		"QUESTS": {"arches": {"giver": "vd_isolde", "name": "Half a Bridge", "points": 3, "region": "The Kettle Hills", "level": "Hard", "length": "Long", "start": "Talk to Isolde Marl, on the east coast of the Kettle Hills.", "icon": "vd_key",
 			"needs": {"skills": {"construction": 60, "mining": 60, "firemaking": 60, "agility": 50, "runecraft": 50, "prayer": 50}},
-			"stages": {1: "Isolde Marl needs eight arches built across the sea. Each one takes 20 cut blocks, 8 bags of mortar, 6 beams and a keystone, and then somebody has to say a few words over it. The quarry face, the kiln, the trestle and the mason's bench are all on the shore. Her people will do some of it.", 2: "The bridge is finished. Somebody is standing at the other end of it. I should walk across, and find out who.", 3: "It is Isolde's husband, Edmund. They started from both ends, thirty-one years ago, and fell out over where the middle was. I should tell Isolde that he says that it is where she said."},
+			"stages": {1: "Isolde Marl needs eight arches built across the sea. Each one takes 20 cut blocks, 8 bags of mortar, 6 beams and a keystone, and then somebody has to say a few words over it. The quarry face, the kiln, the trestle and the mason's bench are all on the shore. Her people will do some of it.", 2: "The bridge is finished. Somebody is standing at the other end of it. I should walk across, and find out who.", 3: "It is Isolde's husband, Edmund. They started from both ends, thirty-one years ago, and fell out over where the middle was. I should tell Isolde he says it's where she said."},
 			"rewards": {"xp": {"construction": 18000, "mining": 8000, "firemaking": 8000, "prayer": 6000}, "items": [["vd_level", 1]], "text": ["A bridge from the Kettle Hills to the Laurels, which you built"]}}},
 		"COLLECTION": {"The Viaduct": ["vd_level"]},
 		"DIARIES": {"viaduct": {"name": "The Viaduct", "giver": "vd_isolde", "tiers": {
@@ -94,7 +94,7 @@ func _look(o: WorldObject) -> void:
 	for j in 2: for i in 3: Game.world.set_open(o.tile + Vector2i(i, j), up)
 	o.set_model(("vd_crack" if bad else "vd_done") if up else ("vd_frame" if k == built() and not all().n.is_empty() else "vd_stub"))
 	o.def.name = ("Cracked arch" if bad else "Arch") if up else "Unbuilt arch"
-	o.def.examine = ("Something large sat on it, or the sea did." if bad else "You built that. It is holding up a good deal of nothing.") if up else "There is a good deal of sea in it."
+	o.def.examine = ("Something large sat on it, or the sea did." if bad else "You built that. It's holding up a good deal of nothing.") if up else "There's a good deal of sea in it."
 	o.def.options = (["Mend", "Look-at"] if bad else []) if up else ["Build", "Look-at"]
 	if not up and ready_for_key(k): o.def.options = ["Say-a-few-words" if int(all().n.get("vd_key", 0)) > 0 else "Set-keystone", "Look-at"]
 func _arch(k: int) -> WorldObject:
@@ -116,7 +116,7 @@ func tick() -> void:
 			var k: int = l.pick_random()
 			a.crack[str(k)] = {}
 			_look(_arch(k))
-			if _near(): Game.say("There is a noise like a very large plate. One of the arches has cracked.", Color("#7f0000"))
+			if _near(): Game.say("There's a noise like a very large plate. One of the arches has cracked.", Color("#7f0000"))
 	# The others do a bit, while there is somebody to see them do it.
 	if not Quest.at("arches", 1) or not _near() or built() >= ARCHES: return
 	var l := WORDS.keys().filter(func(i: String) -> bool: return short(built(), i) > 0)
@@ -156,10 +156,10 @@ func _cut() -> void:
 	var pick := Game.best_tool("pickaxe", "mining")
 	if pick < 0: Game.say("You need a pickaxe."); return
 	if not Actions.need("mining", 60, "cut stone for a bridge"): return
-	if Game.free_slots() == 0: Game.say("You cannot carry any more."); return
+	if Game.free_slots() == 0: Game.say("You can't carry any more."); return
 	Game.player.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
 	Game.player.start("mine", 3, func() -> bool:
-		if Game.free_slots() == 0: Game.say("You cannot carry any more."); return Actions._end_gather()
+		if Game.free_slots() == 0: Game.say("You can't carry any more."); return Actions._end_gather()
 		Sfx.play("mine", 0.6)
 		if randf() < clampf((Game.cur("mining") + pick * 8 + 25) / 250.0, 0.1, 0.9):
 			Game.add_item("vd_block")
@@ -172,7 +172,7 @@ func _burn() -> void:
 	Game.player.start("bend", 4, func() -> bool:
 		var log := ""
 		for l: String in DB.LOGS: if Game.has(l) and Game.lvl("firemaking") >= int(DB.LOGS[l][0]) and (log == "" or float(DB.LOGS[l][1]) > float(DB.LOGS[log][1])): log = l
-		if log == "": Game.say("You need logs for it. Any logs. It is not proud."); return false
+		if log == "": Game.say("You need logs for it. Any logs. It isn't proud."); return false
 		Game.remove_item(log)
 		Game.add_item("vd_lime")
 		Game.add_xp("firemaking", 20.0 + float(DB.LOGS[log][1]) * 1.1)
@@ -186,7 +186,7 @@ func _shape() -> void:
 	Game.player.start("saw", 4, func() -> bool:
 		var plank := ""
 		for w: String in ["normal", "oak", "willow", "maple", "yew", "elder", "larch"]: if Game.has(w + "_plank") and plank == "": plank = w + "_plank"
-		if plank == "": Game.say("You need planks. Any planks. It is all going to be under a road."); return false
+		if plank == "": Game.say("You need planks. Any planks. It's all going to be under a road."); return false
 		Game.remove_item(plank)
 		Game.add_item("vd_beam")
 		Game.add_xp("construction", 20.0 + Game.lvl("construction") * 0.4)
@@ -195,7 +195,7 @@ func _shape() -> void:
 
 func _carve() -> void:
 	if not Actions.need("runecraft", 50, "carve a keystone"): return
-	if Game.has("vd_key"): Game.say("One is enough. There is only ever one middle."); return
+	if Game.has("vd_key"): Game.say("One is enough. There's only ever one middle."); return
 	if not Game.has("vd_block") or Game.count("earth_rune") < 20: Game.say("A keystone takes one cut block and 20 loam motes."); return
 	Game.player.start("craft", 5, func() -> bool:
 		if not Game.has("vd_block") or not Game.remove_item("earth_rune", 20): return false
@@ -209,7 +209,7 @@ func _carve() -> void:
 func _build(o: WorldObject, opt: String) -> void:
 	var k := int(o.data.k)
 	if opt == "Look-at":
-		Game.say(o.def.examine + ("" if wants(k).is_empty() else (" It still needs %s." % _tell(k) if _tell(k) != "" else (" It is waiting for its keystone." if int(have(k).get("vd_key", 0)) == 0 else " It is waiting for somebody to say something."))))
+		Game.say(o.def.examine + ("" if wants(k).is_empty() else (" It still needs %s." % _tell(k) if _tell(k) != "" else (" It's waiting for its keystone." if int(have(k).get("vd_key", 0)) == 0 else " It's waiting for somebody to say something."))))
 		return
 	if not Quest.started("arches"): Game.say("You had better ask Isolde Marl first."); return
 	if k > built(): Game.say("One at a time. The arch before it has nothing to lean on yet."); return
@@ -228,7 +228,7 @@ func _build(o: WorldObject, opt: String) -> void:
 			Game.player.start("pray", 5, func() -> bool:
 				if k != built(): return false
 				Game.add_xp("prayer", 900.0 + Game.lvl("prayer") * 22.0)
-				Game.player.say(["Stay up.", "You are a bridge now.", "Mind how you go.", "Hold on to the one behind."][k % 4], 4.0)
+				Game.player.say(["Stay up.", "You're a bridge now.", "Mind how you go.", "Hold on to the one behind."][k % 4], 4.0)
 				_finish(k)
 				return false)
 		_: _place(k)
@@ -241,7 +241,7 @@ func _place(k: int) -> void:
 			if short(k, i) <= 0 or not Game.has(i): continue
 			var steady := Game.has("vd_level")
 			if not steady and randf() > clampf(0.72 + Game.lvl("agility") * 0.0035, 0.0, 0.99):
-				Game.say("The scaffolding moves. You do not, quite.")
+				Game.say("The scaffolding moves. You don't, quite.")
 				Game.player.hurt(randi_range(1, 4))
 				return true
 			if steady and randf() < 0.15: Game.say("Dead level, first time. There was enough left over for another.")
@@ -252,7 +252,7 @@ func _place(k: int) -> void:
 			Sfx.play("smith", 0.5)
 			if cracked(k) and _tell(k) == "": _mended(k); return false
 			return true
-		if _tell(k) == "": Game.say("That is all the stone. It is ready for its keystone.")
+		if _tell(k) == "": Game.say("That's all the stone. It's ready for its keystone.")
 		return false)
 
 func _finish(k: int) -> void:
@@ -299,7 +299,7 @@ func _isolde(t: Talk) -> void:
 		1: await t.npc("%d of eight. This one wants %s. My lot will do some of it, if you stand where they can see you." % [built(), _tell(built()) if _tell(built()) != "" else "its keystone, or a kind word"])
 		2: await t.npc("It's up. It's... there's somebody at the other end. I can't see who from here. I don't want to know who. Go and see who.")
 		3:
-			await t.me("It's Edmund. He says that the middle was where you said it was.")
+			await t.me("It's Edmund. He says the middle was where you said it was.")
 			await t.npc("...He said that? In those words?")
 			await t.me("He said \"tell her it's where she said\". And then he asked if you still had the blue teapot.")
 			await t.npc("I've got the LID.")
@@ -313,7 +313,7 @@ func _edmund(t: Talk) -> void:
 		2:
 			await t.npc("You're late. The spring, it said on the notice.")
 			await t.me("Who are you?")
-			await t.npc("Edmund Marl. I had the other crew. We were to meet in the middle, and she said that the middle was THERE, and I said that it was THERE.")
+			await t.npc("Edmund Marl. I had the other crew. We were to meet in the middle, and she said the middle was THERE, and I said it was THERE.")
 			await t.npc("There were eleven feet in it. And we'd been married for nine years.")
 			await t.npc("I came back every spring to see if she'd got to it. I measured it, from here. I've had time. ...Tell her it's where she said. It was always where she said.")
 			Quest.to("arches", 3)
@@ -321,6 +321,6 @@ func _edmund(t: Talk) -> void:
 		100: await t.npc("She's kept the lid. All this time. I've got the pot, you see.")
 		_: await t.npc("There's a very good bridge going to be here. In the spring.")
 
-func gaffer() -> Array: return [["arches", "I walked across that bridge of yours. I was going to go to the Laurels, but when I got to the middle it was so nice that I had my sandwich and came home."]]
+func gaffer() -> Array: return [["arches", "I walked across that bridge of yours. I was going to go to the Laurels, but when I got to the middle it was so nice I had my sandwich and came home."]]
 func shots(t: Node) -> void: await load("res://scripts/content/viaduct/checks.gd").shots(t, self)
 func test(t: Node) -> void: await load("res://scripts/content/viaduct/checks.gd").run(t, self)

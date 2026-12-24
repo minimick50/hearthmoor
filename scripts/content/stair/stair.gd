@@ -18,7 +18,7 @@ const MOST_KNACKS := 12
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 
 func tables() -> Dictionary: return {
-	"NPCS": {"low": {"name": "Low the Stairkeeper", "examine": "He has been counting the steps. He has not finished.", "model": "human", "look": "stairkeeper", "options": ["Talk-to", "Trade"]}},
+	"NPCS": {"low": {"name": "Low the Stairkeeper", "examine": "He's been counting the steps. He hasn't finished.", "model": "human", "look": "stairkeeper", "options": ["Talk-to", "Trade"]}},
 	"LOOKS": {"stairkeeper": {"skin": "#c8a890", "hair": "#8a8a90", "shirt": "#4a4a5a", "legs": "#3a3a44", "trim": "#c8a040", "feet": "#1f1b18", "show": [], "parts": ["hair_bald", "beard_long", "robe", "sleeves_wide", "skirt", "shoes"], "build": {"lean": 12}}},
 	"OBJECTS": {
 		"long_stair": {"name": "The Long Stair", "model": "way_long", "opt": ["Climb-down", "Look-at"], "ex": "It goes down. Then it goes on going down.", "h": 1.2},
@@ -73,7 +73,7 @@ static func _at(i: int) -> Vector2i:
 func act(o: WorldObject, opt: String) -> bool:
 	match o.id:
 		"long_stair":
-			if opt == "Look-at": Game.say("The deepest that you have been is floor %d. You have %s treads." % [flag("stair_best"), Ui.commas(flag("treads"))]); return true
+			if opt == "Look-at": Game.say("The deepest you've been is floor %d. You have %s treads." % [flag("stair_best"), Ui.commas(flag("treads"))]); return true
 			_start()
 		"stair_out": _leave("You take hold of the rope, and it takes hold of you.")
 		"stair_door": _door()
@@ -163,7 +163,7 @@ func _cleared() -> void:
 	Game.note("stair", str(_floor))
 	if _floor > flag("stair_best"):
 		Game.flags["stair_best"] = _floor
-		if _floor % 10 == 0: Sfx.jingle("treasure"); Game.say("Floor %d is the deepest that you have ever been." % _floor, Color("#7f0000"))
+		if _floor % 10 == 0: Sfx.jingle("treasure"); Game.say("Floor %d is the deepest you have ever been." % _floor, Color("#7f0000"))
 	Game.say("The floor is quiet. %d treads, and the door has noticed you." % pay)
 	if randf() < 0.4:
 		for q: Array in FOOD: if _floor < int(q[0]): Game.give(q[1], 1 + (1 if _floor % 5 == 0 else 0)); Game.say("Somebody has left %s on a step." % Count.thing(q[1])); break
@@ -173,7 +173,7 @@ static func asks(f: int) -> int: return mini(99, 5 + f * 2)
 static func chance(s: String, f: int) -> float: return clampf(0.6 + (Game.lvl(s) - asks(f)) * 0.02, 0.05, 0.98)
 
 func _door() -> void:
-	if not _open: Game.say("It does not open while there is somebody behind you."); return
+	if not _open: Game.say("It doesn't open while there's somebody behind you."); return
 	if _ways.is_empty(): _ways = DB.SKILLS.duplicate(); _ways.shuffle(); _ways = _ways.slice(0, 3); Game.say("You look at the door again. It looks at you again.")
 	Game.hud.pick("The door is shut. It could be persuaded.", _ways.map(func(s: String) -> String: return "%s (%s, %d%%)" % [WAYS[s], DB.skill_name(s), roundi(chance(s, _floor) * 100)]), func(i: int) -> void: attempt(_ways[i]))
 
@@ -188,7 +188,7 @@ func attempt(s: String) -> void:
 		return
 	_ways.erase(s)
 	p.hurt(mini(Game.hp - 1, 2 + _floor / 3))
-	Game.say("%s. It does not work, and something falls on you." % WAYS[s])
+	Game.say("%s. It doesn't work, and something falls on you." % WAYS[s])
 
 # ---------------------------------------------------------------- the end of a visit
 func _clear() -> void:
@@ -224,7 +224,7 @@ func rescued() -> bool:
 	Game.hp = Game.max_hp()
 	p.dying = false
 	p.model.shot = ""
-	_leave("You wake up at the top. Low carried you. He would like you to know how many steps that was.")
+	_leave("You wake up at the top. Low carried you. He'd like you to know how many steps that was.")
 	Game.stats_changed.emit()
 	return true
 
@@ -240,11 +240,11 @@ func talk(t: Talk, who_: String, _opt: String) -> bool:
 		await t.npc("Mind the step. There's only the one that matters, but there are a great many others.")
 		await t.me("How deep does it go?")
 		await t.npc("I've counted to eleven thousand. Then I sneezed. Rooms on the way. People in them. A door on the far side of each, and every door's different.")
-		await t.npc("You can't die down there. I come and get you. I'd rather that you didn't make me.")
+		await t.npc("You can't die down there. I come and get you. I'd rather you didn't make me.")
 	else: await t.npc("Floor %d. I heard. You get an echo, that far down." % flag("stair_best"))
 	match await t.ask(["What are treads?", "What have you got for me?", "Goodbye."]):
 		0:
-			await t.npc("One for each step that you've earned. I'll swap them for things that people have left behind. Every fifth floor has a landlord. They pay better, and they stamp.")
+			await t.npc("One for each step you've earned. I'll swap them for things that people have left behind. Every fifth floor has a landlord. They pay better, and they stamp.")
 			await t.npc("Once you've beaten a landlord you can start from the floor after. I'll hold the rope.")
 		1: t.leave(); _sell()
 	return true
@@ -256,7 +256,7 @@ func _sell() -> void:
 
 func buy(i: int) -> bool:
 	var what: String = SHOP[i][0]
-	if what == "knack" and flag("spare_knacks") >= MOST_KNACKS: Game.say("He has none left. You have had them all."); return false
+	if what == "knack" and flag("spare_knacks") >= MOST_KNACKS: Game.say("He has none left. You've had them all."); return false
 	if flag("treads") < cost(i): Game.say("You need %s treads for that." % Ui.commas(cost(i))); return false
 	Game.flags["treads"] = flag("treads") - cost(i)
 	if what == "knack": Game.flags["spare_knacks"] = flag("spare_knacks") + 1; Game.say("Low tells you something about stairs. It turns out to be about everything. You have another knack point.", Color("#7f0000"))

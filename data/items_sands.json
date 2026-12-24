@@ -9,7 +9,7 @@
  },
  "desert_salt": {
   "name": "Block of salt",
-  "examine": "All that is left of a lake that changed its mind.",
+  "examine": "All that's left of a lake that changed its mind.",
   "value": 70,
   "model": "cube",
   "col": "#f0f2f0",
@@ -33,7 +33,7 @@
  },
  "fine_clay": {
   "name": "Lump of fine clay",
-  "examine": "It is happy to become something.",
+  "examine": "It's happy to become something.",
   "value": 45,
   "model": "essence",
   "col": "#c98a5e",
@@ -41,7 +41,7 @@
  },
  "raw_sand_carp": {
   "name": "Raw sand carp",
-  "examine": "It has never seen water, and does not believe you.",
+  "examine": "It's never seen water, and doesn't believe you.",
   "value": 130,
   "model": "carp",
   "col": "#d8b070",
@@ -110,7 +110,7 @@
  },
  "jerboa_tuft": {
   "name": "Jerboa tuft",
-  "examine": "From the end of a very long tail. It will grow back.",
+  "examine": "From the end of a very long tail. It'll grow back.",
   "value": 90,
   "model": "feather",
   "col": "#e8d2a8",
@@ -127,7 +127,7 @@
  },
  "waterskin": {
   "name": "Empty waterskin",
-  "examine": "It is a bag with one job.",
+  "examine": "It's a bag with one job.",
   "value": 40,
   "model": "waterskin",
   "col": "#a8703f",
@@ -143,7 +143,7 @@
  },
  "unfired_jar": {
   "name": "Unfired jar",
-  "examine": "Soft. Do not lean on it.",
+  "examine": "Soft. Don't lean on it.",
   "value": 50,
   "model": "urn_jar",
   "col": "#b8a08a",
@@ -151,7 +151,7 @@
  },
  "clay_jar": {
   "name": "Clay jar",
-  "examine": "It will outlive everybody who ever fills it.",
+  "examine": "It'll outlive everybody who ever fills it.",
   "value": 120,
   "model": "urn_jar",
   "col": "#c0703c",
@@ -159,7 +159,7 @@
  },
  "unfired_tagine": {
   "name": "Unfired tagine",
-  "examine": "A hat for a dinner that is not ready yet.",
+  "examine": "A hat for a dinner that isn't ready yet.",
   "value": 70,
   "model": "tagine",
   "col": "#b8a08a",
@@ -225,7 +225,7 @@
  },
  "gilded_bones": {
   "name": "Gilded bones",
-  "examine": "Somebody could not take it with them, so they wore it.",
+  "examine": "Somebody couldn't take it with them, so they wore it.",
   "value": 300,
   "model": "bigbone",
   "col": "#d9b45a",
@@ -272,7 +272,7 @@
  },
  "long_hand": {
   "name": "The long hand",
-  "examine": "It has pointed at a quarter to six for four hundred years.",
+  "examine": "It's pointed at a quarter to six for four hundred years.",
   "value": 78000,
   "model": "longhand",
   "col": "#e0b040",
@@ -293,7 +293,7 @@
  },
  "tamarisk_shortbow_u": {
   "name": "Unstrung tamarisk hunting bow",
-  "examine": "An unstrung bow. I need a bowstring for this.",
+  "examine": "It's a bow with nothing to say yet. It wants a string.",
   "value": 440,
   "model": "shortbow_u",
   "col": "#b98a72",
@@ -321,7 +321,7 @@
  },
  "noon_staff": {
   "name": "Noon staff",
-  "examine": "It casts no shadow. It is quite proud of that.",
+  "examine": "It casts no shadow. It's quite proud of that.",
   "value": 34000,
   "model": "staff",
   "col": "#b98a72",
@@ -343,7 +343,7 @@
  },
  "sunbaked_helm": {
   "name": "Sunbaked kettle hat",
-  "examine": "Fired twice, so that it cannot be surprised.",
+  "examine": "Fired twice, so that it can't be surprised.",
   "value": 14000,
   "model": "helm",
   "col": "#c8703a",
@@ -364,7 +364,7 @@
  },
  "sunbaked_platebody": {
   "name": "Sunbaked hearthplate",
-  "examine": "Fired twice, so that it cannot be surprised.",
+  "examine": "Fired twice, so that it can't be surprised.",
   "value": 46000,
   "model": "platebody",
   "col": "#c8703a",
@@ -386,7 +386,7 @@
  },
  "sunbaked_platelegs": {
   "name": "Sunbaked greaves",
-  "examine": "Fired twice, so that it cannot be surprised.",
+  "examine": "Fired twice, so that it can't be surprised.",
   "value": 25000,
   "model": "platelegs",
   "col": "#c8703a",
@@ -408,7 +408,7 @@
  },
  "sunbaked_shield": {
   "name": "Sunbaked round shield",
-  "examine": "Fired twice, so that it cannot be surprised.",
+  "examine": "Fired twice, so that it can't be surprised.",
   "value": 22000,
   "model": "shield",
   "col": "#c8703a",
@@ -596,7 +596,7 @@
  },
  "turquoise_ring": {
   "name": "Turquoise ring",
-  "examine": "It turns your finger green. That is the gold.",
+  "examine": "It turns your finger green. That's the gold.",
   "value": 3600,
   "model": "ring",
   "col": "#3fc4ba",
@@ -614,7 +614,7 @@
  },
  "scarab_ring": {
   "name": "Scarab ring",
-  "examine": "It walks round your finger when you are not looking.",
+  "examine": "It walks round your finger when you're not looking.",
   "value": 26000,
   "model": "ring",
   "col": "#2f7a9a",
@@ -632,7 +632,7 @@
  },
  "headwrap": {
   "name": "Desert headwrap",
-  "examine": "Animals think that you are a small tent.",
+  "examine": "Animals think you're a small tent.",
   "value": 260,
   "model": "headwrap",
   "col": "#f0e4c8",
@@ -675,7 +675,7 @@
  },
  "kept_temper": {
   "name": "Kept temper",
-  "examine": "A small jar. It is warm, and it is muttering.",
+  "examine": "A small jar. It's warm, and it's muttering.",
   "value": 40000,
   "model": "jar",
   "col": "#d08a4a",
@@ -737,7 +737,7 @@
  },
  "camel_treat": {
   "name": "Camel treat",
-  "examine": "Dates and salt. She will do anything for one, once.",
+  "examine": "Dates and salt. She'll do anything for one, once.",
   "value": 60,
   "model": "dates",
   "col": "#c8a05a",
@@ -810,7 +810,7 @@
  },
  "stamped_ticket": {
   "name": "Stamped ticket",
-  "examine": "Three stamps and a thumbprint. It is very nearly your turn.",
+  "examine": "Three stamps and a thumbprint. It's very nearly your turn.",
   "value": 1,
   "model": "ticket",
   "col": "#e0b080",

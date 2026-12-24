@@ -8,8 +8,8 @@ const FAMILIES := {
 	"drain": {"names": ["Dodder", "Mistletoe", "Old Ivy"], "max": [11, 17, 23], "col": "#5aa86a", "runes": {"earth_rune": 3}, "text": "A quarter of the damage comes back to you as Health."}}
 ## What grows where, what it takes to gather, and what is said about it: item, place on the map, what is needed, and the words.
 const PLANTS := {
-	"hd_nettle_bed": {"item": "hd_nettle", "place": "Millbrook Farm", "name": "Nettle bed", "model": "patch_weeds", "opt": "Pick", "ex": "They have been here longer than the farm has."},
-	"hd_frost_gate": {"item": "hd_frost", "place": "", "name": "Frost that has not melted", "model": "frost_patch", "opt": "Scrape", "ex": "It is the middle of the day, and it has not noticed."},
+	"hd_nettle_bed": {"item": "hd_nettle", "place": "Millbrook Farm", "name": "Nettle bed", "model": "patch_weeds", "opt": "Pick", "ex": "They've been here longer than the farm has."},
+	"hd_frost_gate": {"item": "hd_frost", "place": "", "name": "Frost that hasn't melted", "model": "frost_patch", "opt": "Scrape", "ex": "It's the middle of the day, and it hasn't noticed."},
 	"hd_thistles": {"item": "hd_down", "place": "The Ogre Hills", "name": "Seeding thistles", "model": "j_flower_tall", "opt": "Catch", "ex": "The down goes up when you come near, and watches you from above."},
 	"hd_ivy_stump": {"item": "hd_ivy", "place": "Greyoak Forest", "name": "Stump, mostly ivy", "model": "stump_big", "opt": "Cut", "ex": "The tree died two hundred years ago. The ivy has been holding it up, out of politeness."}}
 const ORDER := ["hd_nettle", "hd_frost", "hd_down", "hd_ivy"]
@@ -27,11 +27,11 @@ func tables() -> Dictionary:
 	var things := {}
 	for o: String in PLANTS: things[o] = {"name": PLANTS[o].name, "model": PLANTS[o].model, "opt": [PLANTS[o].opt, "Look-at"], "ex": PLANTS[o].ex, "h": 1.4}
 	return {
-		"NPCS": {"hd_quickset": {"name": "Mother Quickset", "examine": "There is a woman in the hedge. She seems to be the hedge's idea.", "model": "human", "look": "hd_quickset", "options": ["Talk-to"]}},
+		"NPCS": {"hd_quickset": {"name": "Mother Quickset", "examine": "There's a woman in the hedge. She seems to be the hedge's idea.", "model": "human", "look": "hd_quickset", "options": ["Talk-to"]}},
 		"LOOKS": {"hd_quickset": {"skin": "#a87a54", "hair": "#c8ccc0", "shirt": "#4a5a34", "legs": "#3a3226", "feet": "#2a2018", "trim": "#c8a868", "show": [], "parts": ["hair_long", "tunic", "sleeves", "skirt", "boots"]}},
 		"OBJECTS": things, "SPELLS": spells,
 		"QUESTS": {"hedge": {"giver": "hd_quickset", "name": "The Other Book", "points": 2, "region": "The Vale", "level": "Medium", "length": "Medium", "start": "Talk to Mother Quickset, in the hedge by Millbrook Farm.", "needs": {"skills": {"magic": 45}}, "icon": "hd_book",
-			"stages": {1: "Mother Quickset will teach me hedge magic if I bring her four things. Nettles, from the bed at Millbrook Farm: I should wear gloves. Frost that has not melted, from beside the frozen gate in Hearthmoor: I need a knife. Thistledown, from the Ogre Hills: I need something to catch it in. Ivy, from an old stump in Greyoak Forest: I need an axe.", 2: "I have all four. They have to go between the pages in the right order. \"The one that stings was first awake. The cold came next, for the first one's sake. What flies was sown when both were done, and what holds on outlived each one.\""},
+			"stages": {1: "Mother Quickset will teach me hedge magic if I bring her four things. Nettles, from the bed at Millbrook Farm: I should wear gloves. Frost that hasn't melted, from beside the frozen gate in Hearthmoor: I need a knife. Thistledown, from the Ogre Hills: I need something to catch it in. Ivy, from an old stump in Greyoak Forest: I need an axe.", 2: "I have all four. They have to go between the pages in the right order. \"The one that stings was first awake. The cold came next, for the first one's sake. What flies was sown when both were done, and what holds on outlived each one.\""},
 			"rewards": {"xp": {"magic": 9000, "farming": 2500}, "items": [["hd_book", 1], ["nature_rune", 60], ["chaos_rune", 60]], "text": ["Hedge magic: twelve spells, on a page of their own among your spells"]}}},
 		"COLLECTION": {"The hedge": ["hd_book"]}}
 
@@ -56,18 +56,18 @@ func act(o: WorldObject, opt: String) -> bool:
 	if not PLANTS.has(o.id): return false
 	var item: String = PLANTS[o.id].item
 	if opt == "Look-at": Game.say(o.def.examine); return true
-	if not Quest.at("hedge", 1): Game.say("You would not know what to do with it."); return true
+	if not Quest.at("hedge", 1): Game.say("You wouldn't know what to do with it."); return true
 	if Game.has(item): Game.say("You have enough of that."); return true
 	match o.id:
 		"hd_nettle_bed":
 			if not Game.equip.has("hands"): Game.player.hurt(3); Game.say("OW. You could do with some gloves."); return true
-		"hd_frost_gate": if not Game.has_tool("knife"): Game.say("Your nails are not up to it. A knife would do."); return true
+		"hd_frost_gate": if not Game.has_tool("knife"): Game.say("Your nails aren't up to it. A knife would do."); return true
 		"hd_thistles": if not ["butterfly_net", "butterfly_jar", "bucket", "vial"].any(func(i: String) -> bool: return Game.has(i)): Game.say("It goes straight through your fingers. You want a net, a jar, a bucket or a vial."); return true
-		"hd_ivy_stump": if Game.best_tool("axe", "woodcutting") < 0: Game.say("It does not want to let go. An axe would help it decide."); return true
+		"hd_ivy_stump": if Game.best_tool("axe", "woodcutting") < 0: Game.say("It doesn't want to let go. An axe would help it decide."); return true
 	Game.player.start("bend", 3, func() -> bool:
 		Game.give(item)
 		Sfx.play("pickup")
-		Game.say({"hd_nettle": "They sting the gloves. They mean it.", "hd_frost": "It does not melt in your hand. It looks at your hand.", "hd_down": "One tuft comes down to see what you are doing. Got it.", "hd_ivy": "The stump leans over with a sigh. It had been waiting for somebody to ask."}[item])
+		Game.say({"hd_nettle": "They sting the gloves. They mean it.", "hd_frost": "It doesn't melt in your hand. It looks at your hand.", "hd_down": "One tuft comes down to see what you are doing. Got it.", "hd_ivy": "The stump leans over with a sigh. It had been waiting for somebody to ask."}[item])
 		if ORDER.all(func(i: String) -> bool: return Game.has(i)): Quest.to("hedge", 2)
 		return false)
 	return true
@@ -87,7 +87,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 			if left.is_empty(): Quest.to("hedge", 2); return await talk(t, who, _opt)
 			await t.npc("Still to come: %s. Take your time. I've been here since the wall." % ", ".join(left))
 		2:
-			await t.npc("Now. Between the pages, one at a time, and in the order that they came into the world. The book will know.")
+			await t.npc("Now. Between the pages, one at a time, and in the order they came into the world. The book will know.")
 			await t.note("\"The one that stings was first awake. The cold came next, for the first one's sake. What flies was sown when both were done, and what holds on outlived each one.\"")
 			for k in 4:
 				var pick := await t.ask(["Nettles.", "Frost.", "Thistledown.", "Ivy."])
@@ -134,13 +134,13 @@ func test(t: Node) -> void:
 		t.near(o)
 		act(o, PLANTS[id_].opt)
 		t.ticks(6)
-		t.check(not Game.has(PLANTS[id_].item), "%s is not to be had with bare hands" % PLANTS[id_].name)
+		t.check(not Game.has(PLANTS[id_].item), "%s isn't to be had with bare hands" % PLANTS[id_].name)
 		Game.hp = Game.max_hp()
 		Game.equip["hands"] = {"id": "leather_vambraces", "qty": 1}
 		for i: String in ["knife", "bucket", "bronze_axe"]: Game.give(i)
 		act(o, PLANTS[id_].opt)
 		t.ticks(6)
-		t.check(Game.has(PLANTS[id_].item), "but it is with the right thing: %s" % PLANTS[id_].item)
+		t.check(Game.has(PLANTS[id_].item), "but it's with the right thing: %s" % PLANTS[id_].item)
 		if id_ != "hd_ivy_stump": Game.equip.clear(); for i: String in ["knife", "bucket", "bronze_axe"]: Game.remove_item(i)
 	t.check(Quest.at("hedge", 2), "all four")
 	await t.talk("hd_quickset", {"Frost": 1})

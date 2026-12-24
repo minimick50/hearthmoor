@@ -41,7 +41,7 @@ static func act(o: WorldObject, opt: String) -> void:
 	match opt:
 		"Look-at":
 			match state(o):
-				"empty": Game.say("It is empty. It wants %s." % ("a timber seed" if o.id == "tr_plot_timber" else "a pip or a stone"))
+				"empty": Game.say("It's empty. It wants %s." % ("a timber seed" if o.id == "tr_plot_timber" else "a pip or a stone"))
 				"growing": Game.say("The %s will be grown in about %d minutes." % [row(o)[0], ceili((need(o) - Game.clock + float(p.at)) / 60.0)])
 				_: Game.say("A fine %s.%s" % [row(o)[0], "" if o.id == "tr_plot_timber" else " %d ripe." % fruit(o)])
 		"Plant":
@@ -54,14 +54,14 @@ static func act(o: WorldObject, opt: String) -> void:
 			p["from"] = Game.clock
 			p["left"] = randi_range(12, 18)
 			Game.add_xp("farming", float(row(o)[3]))
-			Game.say("You look the %s up and down. It is in very good health." % row(o)[0], Color("#7f0000"))
+			Game.say("You look the %s up and down. It's in very good health." % row(o)[0], Color("#7f0000"))
 			Sfx.jingle("task_done")
 			Game.note("grow", row(o)[0])
 			refresh(o)
 		"Pick-fruit":
 			Game.player.face_target = o
 			Game.player.start("bend", 2, func() -> bool:
-				if fruit(o) <= 0: Game.say("That is all of them. More will come."); refresh(o); return false
+				if fruit(o) <= 0: Game.say("That's all of them. More will come."); refresh(o); return false
 				if not Game.can_hold(row(o)[5]): Game.no_room(); return false
 				p["n"] = fruit(o) - 1
 				p["from"] = Game.clock
@@ -90,7 +90,7 @@ static func plant(o: WorldObject, s: String) -> bool:
 	Game.player.play("bend", 0.7)
 	Sfx.play("rake", 0.5)
 	Game.note("plant", s)
-	Game.say("You plant it%s. It will be grown in about %d minutes." % [" in compost" if fast else ". Compost would have hurried it", ceili(need(o) / 60.0)])
+	Game.say("You plant it%s. It'll be grown in about %d minutes." % [" in compost" if fast else ". Compost would have hurried it", ceili(need(o) / 60.0)])
 	refresh(o)
 	return true
 
@@ -117,7 +117,7 @@ static func _fell(o: WorldObject) -> void:
 		if pl.left > 0: return true
 		all("tr_plots").erase(str(int(o.data.k)))
 		refresh(o)
-		Game.say("The %s comes down, exactly where you did not expect. The plot is ready for another." % q[0])
+		Game.say("The %s comes down, exactly where you didn't expect. The plot is ready for another." % q[0])
 		return Actions._end_gather())
 
 # ---------------------------------------------------------------- birdhouses
@@ -132,7 +132,7 @@ static func act_perch(o: WorldObject, opt: String) -> void:
 	var key := str(int(o.data.k))
 	var b := perch(o)
 	match opt:
-		"Look-at": Game.say("There is a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
+		"Look-at": Game.say("There's a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
 		"Hang-birdhouse":
 			var l: Array = R.HOUSES.keys().filter(func(h: String) -> bool: return Game.has(h) and Game.lvl("hunter") >= int(R.HOUSES[h][0]))
 			if l.is_empty(): Game.say("You need a birdhouse that your Trapping level is good enough for. Logs, nails, a hammer and a knife."); return
@@ -144,7 +144,7 @@ static func act_perch(o: WorldObject, opt: String) -> void:
 			Game.add_xp("hunter", float(h[1]))
 			Game.give("feather", randi_range(15, 30) + int(h[0]) / 2)
 			if randf() < 0.5: Game.give("raw_bird", randi_range(1, 2))
-			if randf() < 0.45: Game.give((h[2] as Array).pick_random()); Game.say("There is a seed in the bottom of the nest.", Color("#7f0000"))
+			if randf() < 0.45: Game.give((h[2] as Array).pick_random()); Game.say("There's a seed in the bottom of the nest.", Color("#7f0000"))
 			Game.say("The birds have moved on, and left the place in a state. The birdhouse falls to bits.")
 			Sfx.play("pickup")
 			Game.note("birdhouse", b[0])
@@ -167,7 +167,7 @@ static func refresh_shrine(o: WorldObject) -> void: o.set_model("tr_shrine_lit" 
 
 static func tend(o: WorldObject) -> bool:
 	var k := int(o.data.k)
-	if tended(k): Game.say("It has been looked after. Come back in %d minutes." % ceili((R.TENDED - Game.clock + float(all("tr_shrines")[str(k)])) / 60.0)); return false
+	if tended(k): Game.say("It's been looked after. Come back in %d minutes." % ceili((R.TENDED - Game.clock + float(all("tr_shrines")[str(k)])) / 60.0)); return false
 	var with := ""
 	for i: String in R.OFFERINGS: if with == "" and Game.has(i): with = i
 	if with == "": Game.say("You need something to leave: a candle, honey, incense or fruit."); return false

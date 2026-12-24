@@ -63,7 +63,7 @@
  },
  "fox_scarf": {
   "name": "Fox scarf",
-  "examine": "The head is not real. You check now and then.",
+  "examine": "The head isn't real. You check now and then.",
   "value": 420,
   "model": "scarf",
   "col": "#c8682a",
@@ -99,7 +99,7 @@
  },
  "silkweave_hood": {
   "name": "Silkweave hood",
-  "examine": "It is so light that you keep checking.",
+  "examine": "It's so light you keep checking.",
   "value": 700,
   "model": "coif",
   "col": "#dcdcee",
@@ -142,7 +142,7 @@
  },
  "silkweave_skirt": {
   "name": "Silkweave skirts",
-  "examine": "It never creases. It does not know how.",
+  "examine": "It never creases. It doesn't know how.",
   "value": 1800,
   "model": "robeskirt",
   "col": "#dcdcee",
@@ -163,7 +163,7 @@
  },
  "brood_fang": {
   "name": "Broodmother's fang",
-  "examine": "It is as long as your arm, and better at this.",
+  "examine": "It's as long as your arm, and better at this.",
   "value": 9000,
   "model": "dagger",
   "col": "#e8e0c8",
@@ -198,7 +198,7 @@
  },
  "syrup": {
   "name": "Jar of maple syrup",
-  "examine": "So that is what the sign meant.",
+  "examine": "So that's what the sign meant.",
   "value": 95,
   "model": "honeyjar",
   "col": "#b8641e",
@@ -332,7 +332,7 @@
  },
  "reply_rhea": {
   "name": "A threat, for snibs",
-  "examine": "It is four words long. One of them is \"or\".",
+  "examine": "It's four words long. One of them is \"or\".",
   "value": 0,
   "model": "letter",
   "col": "#e8e4dc",
@@ -383,7 +383,7 @@
  },
  "pims_boot": {
   "name": "Pim's boot",
-  "examine": "Left foot. It has been polished recently.",
+  "examine": "Left foot. It's been polished recently.",
   "value": 0,
   "model": "boots",
   "col": "#5a3a22",
@@ -401,7 +401,7 @@
  },
  "fine_essence": {
   "name": "Fine raw motestone",
-  "examine": "It is quietly pleased with itself.",
+  "examine": "It's quietly pleased with itself.",
   "value": 22,
   "model": "essence",
   "col": "#dfe8ff",
@@ -409,7 +409,7 @@
  },
  "amber": {
   "name": "Amber",
-  "examine": "There is a very surprised fly in it.",
+  "examine": "There's a very surprised fly in it.",
   "value": 180,
   "model": "gem",
   "col": "#e09a2a",
@@ -445,7 +445,7 @@
  },
  "mining_potion_3": {
   "name": "Delver's draught",
-  "examine": "3 doses of mining draught. It smells of underground.",
+  "examine": "3 sips of mining draught. It smells of underground.",
   "value": 90,
   "model": "potion3",
   "col": "#8a7a9a",
@@ -455,7 +455,7 @@
  },
  "mining_potion_2": {
   "name": "Delver's draught, 2 sips",
-  "examine": "2 doses of mining draught. It smells of underground.",
+  "examine": "2 sips of mining draught. It smells of underground.",
   "value": 60,
   "model": "potion2",
   "col": "#8a7a9a",
@@ -465,7 +465,7 @@
  },
  "mining_potion_1": {
   "name": "Delver's draught, 1 sip",
-  "examine": "1 dose of mining draught. It smells of underground.",
+  "examine": "1 sip of mining draught. It smells of underground.",
   "value": 30,
   "model": "potion1",
   "col": "#8a7a9a",
@@ -493,7 +493,7 @@
  },
  "pickett_pie": {
   "name": "Ma Pickett's pie",
-  "examine": "It is a pie. That is as far as anybody has got.",
+  "examine": "It's a pie. That's as far as anybody has got.",
   "value": 45,
   "model": "pie",
   "col": "#d8a050",
@@ -502,7 +502,7 @@
  },
  "tea_tin": {
   "name": "Tin of real tea",
-  "examine": "Leaves, dried, in a tin. It is not complicated, Tilda.",
+  "examine": "Leaves, dried, in a tin. It isn't complicated, Tilda.",
   "value": 0,
   "model": "tin",
   "col": "#2f5a3a",
@@ -511,7 +511,7 @@
  },
  "canary_cage": {
   "name": "Canary in a cage",
-  "examine": "She has seen things. She will not be drawn on them.",
+  "examine": "She's seen things. She won't be drawn on them.",
   "value": 0,
   "model": "cage",
   "col": "#d8b84a",
@@ -556,7 +556,7 @@
  },
  "nans_cutlass": {
   "name": "Nan's cutlass",
-  "examine": "It has seen a lot of purses.",
+  "examine": "It's seen a lot of purses.",
   "value": 18000,
   "model": "sword",
   "col": "#b8bec6",
@@ -575,7 +575,7 @@
  },
  "burglar_gloves": {
   "name": "Burglar's gloves",
-  "examine": "They have never been introduced to a doorbell.",
+  "examine": "They've never been introduced to a doorbell.",
   "value": 6000,
   "model": "gloves",
   "col": "#2a2a33",
@@ -635,7 +635,7 @@
  },
  "fenn_vest": {
   "name": "Runner's vest",
-  "examine": "There is a number on it. The number is 1.",
+  "examine": "There's a number on it. The number is 1.",
   "value": 0,
   "model": "leatherbody",
   "col": "#d0803a",
@@ -695,7 +695,7 @@
  },
  "fenn_shoes": {
   "name": "Runner's shoes",
-  "examine": "They squeak when you stop. So do not stop.",
+  "examine": "They squeak when you stop. So don't stop.",
   "value": 0,
   "model": "boots",
   "col": "#d0803a",
@@ -715,7 +715,7 @@
  },
  "fenn_cape": {
   "name": "Runner's cape",
-  "examine": "It is mostly there for the people behind you.",
+  "examine": "It's mostly there for the people behind you.",
   "value": 0,
   "model": "cape",
   "col": "#d0803a",
@@ -735,7 +735,7 @@
  },
  "tasting_spoon": {
   "name": "Tasting spoon",
-  "examine": "It holds a pint. It is an ogre's teaspoon.",
+  "examine": "It holds a pint. It's an ogre's teaspoon.",
   "value": 4200,
   "model": "spoon",
   "col": "#b8bcc4",
@@ -754,7 +754,7 @@
  },
  "star_hat": {
   "name": "Five-star hat",
-  "examine": "It is taller than some of the people who wear one.",
+  "examine": "It's taller than some of the people who wear one.",
   "value": 0,
   "model": "tallhat",
   "col": "#fbf6e4",

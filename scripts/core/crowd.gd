@@ -836,7 +836,7 @@ static func deal(a: Adventurer, o: Dictionary, n: int) -> bool:
 		Game.give("coins", n * int(o.price))
 		m.coins = maxi(0, int(m.coins) - n * int(o.price))
 	else:
-		if not Game.can_hold(o.id, n if not DB.stackable(o.id) else 1): Game.no_room("There is not enough room in your satchel."); return false
+		if not Game.can_hold(o.id, n if not DB.stackable(o.id) else 1): Game.no_room("There isn't enough room in your satchel."); return false
 		if not Game.remove_item("coins", n * int(o.price)): Game.say("You don't have enough coins."); return false
 		Game.give(o.id, n)
 		m.coins = int(m.coins) + n * int(o.price)
@@ -902,7 +902,7 @@ static func _race() -> void:
 				a.me.coins = maxi(0, int(a.me.coins) - STAKE)
 				a.me.kin = int(a.me.kin) + 1
 				speak(a, "race_lost")
-				end_race("You win the race! You are paid %d coins." % STAKE)
+				end_race("You win the race! You're paid %d coins." % STAKE)
 			elif a.stage >= 6:
 				Game.remove_item("coins", mini(STAKE, Game.count("coins")))
 				a.me.coins = int(a.me.coins) + STAKE

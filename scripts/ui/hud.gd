@@ -374,7 +374,7 @@ func show_room(free: int) -> void:
 	side_count.add_theme_color_override("font_color", warn)
 	_room.text = "" if free > 5 else ("Full" if free == 0 else "%d left" % free)
 	_room.add_theme_color_override("font_color", warn)
-	tab_buttons["inv"].tooltip_text = "The Satchel (F1): %d of %d, %s" % [most - free, most, "and it is full" if free == 0 else "room for %d more" % free]
+	tab_buttons["inv"].tooltip_text = "The Satchel (F1): %d of %d, %s" % [most - free, most, "and it's full" if free == 0 else "room for %d more" % free]
 
 ## A ribbon: opens its page, or shuts it if it is the one that is open.
 func turn_to(id: String) -> void:
@@ -479,9 +479,9 @@ func _title_home(at: Rect2) -> void:
 		for l: String in ["Renown %d" % Game.combat_level(), "All levels: %s" % Ui.commas(Game.total_level()), "%d of %d quests done" % [done, DB.QUESTS.size()], "The Hearth is %s" % ("lit" if Hearth.lit() else "cold")]:
 			Ui.label(box, l, Vector2(220, y), Ui.CREAM, 18, 216)
 			y += 26.0
-	else: Ui.label(box, "This save file could not be read.", Vector2(20, 120), Color("#ff8a60"), 20, 412, HORIZONTAL_ALIGNMENT_CENTER)
+	else: Ui.label(box, "This save file couldn't be read.", Vector2(20, 120), Color("#ff8a60"), 20, 412, HORIZONTAL_ALIGNMENT_CENTER)
 	var room := Together.invited() if Together.offered() else ""
-	if room != "": Ui.label(box, "Somebody has asked you to room %s %s. You can go there once you are in." % [room.left(3), room.right(3)], Vector2(220, 226), Color("#a8f0d8"), 16, 212)
+	if room != "": Ui.label(box, "Somebody has asked you to room %s %s. You can go there once you're in." % [room.left(3), room.right(3)], Vector2(220, 226), Color("#a8f0d8"), 16, 212)
 	Ui.patch(box, "Continue", Rect2(24, 300, 404, 60), func() -> void:
 		if not Game.load_game(): _title_home(at); return
 		_enter(true), "ember", 30)

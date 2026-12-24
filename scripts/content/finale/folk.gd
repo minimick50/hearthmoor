@@ -23,7 +23,7 @@ const TICKETS := {
 	"guide": "LOT 1: WARDEN, HELPFUL. I've been helpful all morning, and it won't come off.",
 	"trader": "LOT 7: SHOP, WITH OPINIONS. I've got an opinion about whoever wrote that.",
 	"smith": "LOT 12: SMITH AND ANVIL. The anvil's down for more than I am.",
-	"priest": "LOT 3: PRIEST, SECOND-HAND. I have been trying to forgive it since breakfast.",
+	"priest": "LOT 3: PRIEST, SECOND-HAND. I've been trying to forgive it since breakfast.",
 	"wizard": "LOT 15: WIZARD. \"Do not open.\" That's from my own cupboard. He's copied my cupboard.",
 	"slayer_master": "LOT 20: CAPTAIN. KNEE NOT INCLUDED. Find me whoever did this.",
 	"gardener": "LOT 22: GARDENER, HARDY. Well, that's true, dear. But it's rude to say so.",
@@ -32,18 +32,18 @@ const TICKETS := {
 ## What people say, once, about what you have done: person -> [[quest, words], ...], newest last.
 const AFTER := {
 	"baker": [["demand", "He came in for bread. In the daylight. He said \"Good morning\", and then he had to go and stand outside for a bit."], ["settle", "There's a gentleman on the bench round the back, by the river. I took him a roll, and he asked for a receipt."], ["letter", "There's always a slice of cake on that bench now, and I'm not the one who puts it there. I'd thought it was you."]],
-	"guide": [["demand", "I held the square, you know. Nobody came to the square. But I held it."], ["settle", "I've had a letter from the Counting House. It says that I owe nothing. I didn't know I owed anything! I've framed it."]],
+	"guide": [["demand", "I held the square, you know. Nobody came to the square. But I held it."], ["settle", "I've had a letter from the Counting House. It says I owe nothing. I didn't know I owed anything! I've framed it."]],
 	"trader": [["demand", "I read a bailiff his whole account, out loud, in the road. He paid me. He didn't owe me anything. He just wanted it to stop."], ["settle", "My ledger balances. It's never balanced. I've checked it nine times, and I don't care for it."]],
 	"smith": [["demand", "One of them asked if I'd come quietly. I was holding the big tongs at the time."]],
-	"priest": [["demand", "I prayed for the bailiffs, too. It seemed only fair. They were having a dreadful night."], ["settle", "The King's grave has flowers on it. I did not put them there. I believe that they simply came up."]],
+	"priest": [["demand", "I prayed for the bailiffs, too. It seemed only fair. They were having a dreadful night."], ["settle", "The King's grave has flowers on it. I didn't put them there. I believe they simply came up."]],
 	"slayer_master": [["demand", "Good line. Good footwork. You drop your left. ...It was a good night. I'd forgotten those."], ["settle", "I hear he fights sitting down. I like him for that."]],
 	"wizard": [["settle", "Something enormous stopped, somewhere, on the day you came back. I'd thought it was my ears. It was a clock."]],
-	"glass_oriel": [["settle", "I did not see that coming. You cannot imagine how pleasant it was."]],
+	"glass_oriel": [["settle", "I didn't see that coming. You can't imagine how pleasant it was."]],
 	"gerda": [["settle", "The big furnace went quiet, the day you came back. Then it lit again. Smaller. It sounded like somebody humming."]],
 	"sedge": [["settle", "I felt it go, dear. Like a hand off your shoulder. I stayed anyway. I've got things on."]],
 	"hale": [["demand", "I ran! Did you see me? I ran the whole length of the dock! I'm going to sit down now. For pleasure, this time."]],
-	"crisp": [["settle", "The Counting House has \"looked again\" at everything we owe. I have nine minutes, and I am going to spend one of them smiling."]],
-	"thackle": [["settle", "All the drawers opened, on the same night, by themselves. There's nothing in them. I've put up a sign: \"Empty. Authentic.\""], ["letter", "If you ever have a very old letter that you don't know what to do with, I have a case for it. No? No. I'd keep it, too."]]}
+	"crisp": [["settle", "The Counting House has \"looked again\" at everything we owe. I have nine minutes, and I'm going to spend one of them smiling."]],
+	"thackle": [["settle", "All the drawers opened, on the same night, by themselves. There's nothing in them. I've put up a sign: \"Empty. Authentic.\""], ["letter", "If you ever have a very old letter you don't know what to do with, I have a case for it. No? No. I'd keep it, too."]]}
 
 ## True while Mr. Quill is finishing his letter, so that he is still there to do it.
 static var leaving := false
@@ -89,14 +89,14 @@ static func sit(o: WorldObject) -> void:
 	p.loop("sit")
 	_sat = p.tile
 	match o.id:
-		"quill_seat": Game.say("You sit down and look at the river for a while. It goes past. It does not seem to owe anybody anything." if Quest.done("letter") else "You sit down and look at the river for a while. It is a good bench.")
+		"quill_seat": Game.say("You sit down and look at the river for a while. It goes past. It doesn't seem to owe anybody anything." if Quest.done("letter") else "You sit down and look at the river for a while. It's a good bench.")
 		"garden_bench": Game.say("You sit in the garden. Over the line, a bailiff is pretending not to look at the flowers.")
 		"your_chair": Game.say("You sit in your own chair. Seven people nod at you, one after the other.")
 
 static func plaque() -> void:
 	var who: String = Game.flags.get("statue", "")
-	if who == "cake": Game.say("\"TO THE CAKE. Twenty-one of them. He says that they helped.\""); return
-	Game.say("\"TO %s, WHO HELD %s.\" It is a very good likeness. They walk past it with their eyes shut." % [String(DB.NPCS[who].name).to_upper(), String(Game.flags.get("statue_for", "the town")).to_upper()])
+	if who == "cake": Game.say("\"TO THE CAKE. Twenty-one of them. He says they helped.\""); return
+	Game.say("\"TO %s, WHO HELD %s.\" It's a very good likeness. They walk past it with their eyes shut." % [String(DB.NPCS[who].name).to_upper(), String(Game.flags.get("statue_for", "the town")).to_upper()])
 
 ## Puts whoever the town chose on the plinth, all in stone.
 static func _statue() -> void:
@@ -148,9 +148,9 @@ static func stone(i: int, opt: String) -> void:
 		Game.player.model.play("bend", 0.6)
 		Game.say("The %s stone from the north. You walk to the front door of the inn and back, counting: %d paces." % [NTH[i], n])
 		return
-	if Quest.done("straw"): Game.say("It is where it should be, and it is in the deed. You leave it alone."); return
+	if Quest.done("straw"): Game.say("It's where it should be, and it's in the deed. You leave it alone."); return
 	if Quest.stage("straw") < 3: Game.say("You could probably move it. So could somebody else, by the look of it."); return
-	if not i in Map.MOVED: Game.say("This one has not moved. The moss goes all the way round."); return
+	if not i in Map.MOVED: Game.say("This one hasn't moved. The moss goes all the way round."); return
 	if not Actions.need("strength", 60, "push this"): return
 	Game.hud.choose("The %s stone. The deed says %d paces." % [NTH[i], DEED[i]], ["Push it back to %d paces." % DEED[i], "Push it back, and then a little further.", "Leave it."], func(k: int) -> void:
 		if k == 2: return
@@ -160,7 +160,7 @@ static func stone(i: int, opt: String) -> void:
 		Game.player.busy = 3
 		Sfx.play("mine")
 		Game.world.refresh_conditions()
-		Game.say("You put your shoulder to it. It goes back exactly where it was, and sits down with a sigh." if k == 0 else "You put your shoulder to it, and it goes, and you do not stop. It would be a pity to waste the run-up.")
+		Game.say("You put your shoulder to it. It goes back exactly where it was, and sits down with a sigh." if k == 0 else "You put your shoulder to it, and it goes, and you don't stop. It would be a pity to waste the run-up.")
 		if Map.MOVED.all(func(j: int) -> bool: return Rent.stone(j) > 0): Quest.to("straw", 4))
 
 ## Three large men, one stone, no shoes.
@@ -187,7 +187,7 @@ static func _watch() -> void:
 	await Scene.say(crew[0], "Shh.")
 	await Scene.say(crew[2], "I didn't say anything.")
 	await Scene.say(crew[0], "Your slippers did.")
-	await Scene.say(crew[1], "This is heavy. Can I say that it's heavy?")
+	await Scene.say(crew[1], "This is heavy. Can I say it's heavy?")
 	await Scene.say(crew[0], "Another foot. Then the soup's his.")
 	Scene.face(p, crew[0])
 	await Scene.say(p, "Evening.")
@@ -212,7 +212,7 @@ static func talk(t: Talk, who: String, opt: String) -> bool:
 		"straw_guest": await t.npc(["I came for one night. I'm waiting for the bill to stop moving.", "The soup's good. It's got a view of the end of the world.", "I had a room facing east. I asked for another.", "He took my brother's hat. My brother was very attached to it. He took my brother."][randi() % 4])
 		"norris":
 			if not Quest.done("bell"): await t.npc("Crispin Dole's coach. It goes to the edge of everything, and stops one foot short. You're not ready. I couldn't say how I know."); return true
-			await t.npc("The Last Straw. Four hundred coins, and mind the step." if not Quest.done("straw") else "It was a stone. It was heavy. I've said that I'm sorry. Mr. Dole gave me a job, and I've kept the slippers.")
+			await t.npc("The Last Straw. Four hundred coins, and mind the step." if not Quest.done("straw") else "It was a stone. It was heavy. I've said I'm sorry. Mr. Dole gave me a job, and I've kept the slippers.")
 			if not Quest.started("straw"): await t.npc("It's the last inn there is. The landlady's got a problem with her garden. The problem's that it's gone.")
 		"dot": await _dot(t)
 		"gideon": await _gideon(t)
@@ -221,7 +221,7 @@ static func talk(t: Talk, who: String, opt: String) -> bool:
 		"tally_paper": await Settle.copy_talk(t)
 		"quill_bench": await _quill(t)
 		"reeve_out": await _reeve(t)
-		"reeve_shop": await t.npc(["Twenty-two candles, this year. I shared it. Do you know how much cake that is, when you share it?", "I'm on Tuesdays and Thursdays. I do the buns. I count them, out of habit, and then I give one away, and I count them again.", "Marla says that I knead like somebody saying sorry. She says it makes good bread."][randi() % 3])
+		"reeve_shop": await t.npc(["Twenty-two candles, this year. I shared it. Do you know how much cake that is, when you share it?", "I'm on Tuesdays and Thursdays. I do the buns. I count them, out of habit, and then I give one away, and I count them again.", "Marla says I knead like somebody saying sorry. She says it makes good bread."][randi() % 3])
 		"tally_stall":
 			await t.npc(["Good morning. That is a remark, not an offer.", "Somebody haggled with me today. I lost. It was marvellous.", "I gave a child the wrong change, on purpose. Too much. I have been thinking about it ever since."][randi() % 3])
 			if await t.ask(["What do you sell?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("tally_stall")
@@ -273,7 +273,7 @@ static func _reeve(t: Talk) -> void:
 		await t.npc("I walked to the square and back. Twice. Nobody shouted. One lady gave me a turnip.")
 		await t.npc("He'll send somebody else, won't he? The gentleman. Unless somebody goes and asks him not to. The Counting House is past the Last Straw.")
 		return
-	await t.npc("A letter came. It says \"Settled in full\". I've read it so many times that it's going soft, like that recipe card.")
+	await t.npc("A letter came. It says \"Settled in full\". I've read it so many times it's going soft, like that recipe card.")
 	await t.npc("I've asked Marla if she needs anybody. I can't bake. But I know a great deal about cake.")
 
 # ---------------------------------------------------------------- the inn
@@ -364,7 +364,7 @@ static func _dot(t: Talk) -> void:
 	if not Quest.done("settle"):
 		await t.npc("They came for the street. I said, \"I'm sitting down.\" They said, \"The chair's ours.\" I said, \"Then you'll have to wait for it.\"")
 		await t.npc("That was eleven years ago. They send me a card at midwinter now. It says FINAL, but it's got a robin on it.")
-	else: await t.npc("They came and took the ticket off my door. I said, \"Does this mean that I can go?\" They said yes. So I've decided to stay.")
+	else: await t.npc("They came and took the ticket off my door. I said, \"Does this mean I can go?\" They said yes. So I've decided to stay.")
 	if await t.ask(["What did they miss?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("dot")
 
 static func _gideon(t: Talk) -> void:

@@ -129,7 +129,7 @@ static func run(k: Pack, t: Node) -> void:
 	Game.give("coins", 60000)
 	for c: String in R.CREW: await t.talk("crew_" + c, {"hired": 1})
 	t.check(Game.flags.crew.size() == 3, "three bunks on a brig: %s" % [Game.flags.crew])
-	t.check(not t.npc("crew_posy").present() and t.npc("crew_dunmore").present(), "crew who are aboard are not ashore")
+	t.check(not t.npc("crew_posy").present() and t.npc("crew_dunmore").present(), "crew who are aboard aren't ashore")
 	# Flotsam
 	aboard(t)
 	k._drift_in = 0

@@ -372,8 +372,8 @@ func save() -> void:
 	await frames(12)
 	main = get_tree().current_scene
 	check(main.hud.title != null and not main.playing, "quit to the title screen")
-	check(main.hud.title.find_children("*", "LineEdit", true, false).is_empty() and button(">") == null, "somebody who has a character is not asked to make one")
-	check(main.hud.title.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Wanda"), "they are shown the one that they have")
+	check(main.hud.title.find_children("*", "LineEdit", true, false).is_empty() and button(">") == null, "somebody who has a character isn't asked to make one")
+	check(main.hud.title.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Wanda"), "they're shown the one they have")
 	await press_button("Continue")
 	check(main.playing and Game.player_name == "Wanda" and Game.xp.woodcutting == xp and Game.count("bread") == bread, "Continue brings everything back")
 	check(Game.message.get_connections().size() == 2 and Game.xp_gained.get_connections().size() == 1, "no left-over listeners from the last session")
@@ -395,7 +395,7 @@ func save() -> void:
 	await frames(12)
 	main = get_tree().current_scene
 	await press_button("New game")
-	check(not main.playing and button("Back to Wanda") != null, "New game makes somebody new, and there is a way back")
+	check(not main.playing and button("Back to Wanda") != null, "New game makes somebody new, and there's a way back")
 	await press_button("Back to Wanda")
 	check(button("Continue") != null, "the way back works")
 	await press_button("New game")
@@ -455,7 +455,7 @@ func build() -> void:
 func talk() -> void:
 	var p: Player = Game.player
 	var l: ChatLine = main.hud.line
-	check(l.is_visible_in_tree() and not l.busy() and l.box.placeholder_text == "Press Enter to talk", "there is somewhere to talk")
+	check(l.is_visible_in_tree() and not l.busy() and l.box.placeholder_text == "Press Enter to talk", "there's somewhere to talk")
 	await key(KEY_ENTER); check(l.busy() and main.hud.typing() and l.box.text == "", "Enter begins")
 	var yaw: float = main.yaw; await write("wad g 12")
 	check(l.box.text == "wad g 12" and main.yaw == yaw and not main.hud.windows.any_open(), "letters are only letters: '%s'" % l.box.text)
@@ -472,7 +472,7 @@ func talk() -> void:
 	t.state = "in"; t.code = "MVR234"
 	t.hear({"t": "you", "id": 1, "who": [{"id": 2, "name": "Tamsin", "at": [p.tile.x + 1, p.tile.y], "look": {}, "gear": {}}]})
 	await frames(4); check(main.hud.strip.visible and not main.hud.strip.get_global_rect().intersects(l.get_global_rect()), "the friends' buttons and the talking line are beside each other")
-	FriendsView.open(); await frames(3); await press_button("Say something"); check(l.busy() and not main.hud.windows.any_open(), "the talking line does not lie on top of a page"); await key(KEY_ESCAPE)
+	FriendsView.open(); await frames(3); await press_button("Say something"); check(l.busy() and not main.hud.windows.any_open(), "the talking line doesn't lie on top of a page"); await key(KEY_ESCAPE)
 	await press_button("Say"); check(l.busy(), "the Say button begins"); await write("hi tamsin"); await key(KEY_ENTER)
 	check(p.overhead == "hi tamsin" and not main.hud.chat.lines.any(func(x: Array) -> bool: return "Nobody" in x[0] and x[2] < 1.0), "and is heard")
 	var n: int = main.hud.chat.lines.size(); t.hear({"t": "say", "id": 2, "s": "Hello"}); check(main.hud.chat.lines[-1][0] == "Tamsin: Hello" and main.hud.chat.lines.size() == n + 1, "what a friend says is in the notes")
@@ -483,10 +483,10 @@ func talk() -> void:
 	p.stop(); await frames(3); from = p.tile
 	var twice := func(at: Vector2) -> void:
 		var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; e.position = at; main._unhandled_input(e)
-	await tap(mid(l)); twice.call(mid(l)); await frames(20); check(l.busy() and p.path.is_empty() and p.tile == from, "a tap on the talking line does not walk"); l.leave(); await frames(3)
+	await tap(mid(l)); twice.call(mid(l)); await frames(20); check(l.busy() and p.path.is_empty() and p.tile == from, "a tap on the talking line doesn't walk"); l.leave(); await frames(3)
 	FriendsView.open(); await frames(3)
 	var code: LineEdit = main.hud.windows.find_children("*", "LineEdit", true, false)[0]
-	await tap(mid(code)); twice.call(mid(code)); await frames(3); check(main.hud.windows.any_open() and code.has_focus(), "a tap on the box for the code does not shut the page")
+	await tap(mid(code)); twice.call(mid(code)); await frames(3); check(main.hud.windows.any_open() and code.has_focus(), "a tap on the box for the code doesn't shut the page")
 	main.hud.close_windows(); Fingers.used = false
 
 ## Everything that stands still is drawn as one, and whatever changes comes out of it again.
@@ -504,11 +504,11 @@ func still() -> void:
 	var box := AABB(corners.call(was[0])[0], Vector3.ZERO); for v: Vector3 in corners.call(was[0]): box = box.expand(v)
 	check(box.size.y > 0.5 and box.grow(1.2).has_point(tree.position - Vector3(tree.tile.x / 16 * 16, 0, tree.tile.y / 16 * 16) + Vector3.UP * 0.5), "a tree is where it should be: %s, %s" % [box, tree.position])
 	tree.deplete(5); await frames(3)
-	check(tree.mi.visible and tree._joined.is_empty() and was.all(func(q: Array) -> bool: return Array(corners.call(q)).all(func(v: Vector3) -> bool: return v == Vector3.ZERO)), "a tree that is cut down is gone, and its stump is there")
+	check(tree.mi.visible and tree._joined.is_empty() and was.all(func(q: Array) -> bool: return Array(corners.call(q)).all(func(v: Vector3) -> bool: return v == Vector3.ZERO)), "a tree that's cut down is gone, and its stump is there")
 	check(corners.call(other._joined[0]) == beside, "and nothing else has moved")
 	var bench: WorldObject = joined.filter(func(o: WorldObject) -> bool: return o != tree and o != other)[0]
 	was = bench._joined.duplicate(); bench.visible = false; await frames(2)
-	check(bench._joined.is_empty() and corners.call(was[0])[0] == Vector3.ZERO, "something that is hidden is hidden"); bench.visible = true
+	check(bench._joined.is_empty() and corners.call(was[0])[0] == Vector3.ZERO, "something that's hidden is hidden"); bench.visible = true
 
 func hunt() -> void:
 	Game.inv.fill(null)
@@ -788,7 +788,7 @@ func market() -> void:
 	var yaw: float = main.yaw
 	await write("logs yew")
 	check(m._box.text == "logs yew" and m.found.size() > 0 and m.found[0] == "yew_logs", "typing finds it: \"%s\" %s" % [m._box.text, m.found.slice(0, 3)])
-	check(absf(main.yaw - yaw) < 0.01, "and does not turn the camera")
+	check(absf(main.yaw - yaw) < 0.01, "and doesn't turn the camera")
 	await click(cell.call(0))
 	check(m.offer.get("id", "") == "yew_logs", "a click picks it")
 	await write("250")

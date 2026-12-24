@@ -22,14 +22,14 @@ func tables() -> Dictionary:
 	var about := func() -> bool: return moths_about()
 	var market := func() -> bool: return open_now()
 	var npcs := {
-		"mo_jory": {"name": "Jory Sconce", "examine": "He lights the lamps at dusk. By morning they are all out, and he takes it personally.", "model": "human", "look": "mo_jory", "options": ["Talk-to"]},
+		"mo_jory": {"name": "Jory Sconce", "examine": "He lights the lamps at dusk. By morning they're all out, and he takes it personally.", "model": "human", "look": "mo_jory", "options": ["Talk-to"]},
 		"mo_dimity": {"name": "Mother Dimity", "examine": "She may be wearing a fur collar. It may be looking at you.", "model": "human", "look": "mo_dimity", "options": ["Talk-to", "Trade"], "if": market},
 		"mo_sibbe": {"name": "Sibbe", "examine": "She can see into the future, but only about twenty minutes of it, and mostly the weather.", "model": "human", "look": "mo_sibbe", "options": ["Talk-to"], "if": market},
-		"mo_cuthbert": {"name": "Cuthbert Maybe", "examine": "He is sitting on a barrel, and he knows something that you do not.", "model": "human", "look": "mo_cuthbert", "options": ["Talk-to"], "if": market},
-		"mo_baker": {"name": "Night baker", "examine": "He bakes for whoever is still up. He has not seen a breakfast in years.", "model": "human", "look": "mo_baker", "options": ["Talk-to"], "if": market},
-		"mo_buyer": {"name": "Somebody in a hood", "examine": "They would rather you did not.", "model": "human", "look": "mo_buyer", "options": ["Talk-to"], "if": market},
+		"mo_cuthbert": {"name": "Cuthbert Maybe", "examine": "He's sitting on a barrel, and he knows something you don't.", "model": "human", "look": "mo_cuthbert", "options": ["Talk-to"], "if": market},
+		"mo_baker": {"name": "Night baker", "examine": "He bakes for whoever is still up. He hasn't seen a breakfast in years.", "model": "human", "look": "mo_baker", "options": ["Talk-to"], "if": market},
+		"mo_buyer": {"name": "Somebody in a hood", "examine": "They'd rather you didn't.", "model": "human", "look": "mo_buyer", "options": ["Talk-to"], "if": market},
 		"mo_guide": {"name": "A very bright moth", "examine": "It has Jory's lamplight in it. It would like to be somewhere else.", "model": "butterfly", "tint": {"body": "#ffcf5a", "wing": "#ffe9a0"}, "scale": 1.5, "float": true, "options": []}}
-	for m: Array in [["moth_pale", "Pale moth", "It is the exact colour of not being noticed.", "#d8d0e8", "#f4efff", 1.0], ["moth_lamp", "Lantern moth", "It has been in somebody's window, and has brought some of it away.", "#c98a3a", "#ffd27a", 1.15], ["moth_moon", "Moon moth", "As big as a dinner plate, and nearly as shiny.", "#6a8ac8", "#c8e4ff", 1.35], ["moth_velvet", "Old velvet", "Nobody knows how old it is. It has moths.", "#5a2f6a", "#b48ae0", 1.6]]:
+	for m: Array in [["moth_pale", "Pale moth", "It's the exact colour of not being noticed.", "#d8d0e8", "#f4efff", 1.0], ["moth_lamp", "Lantern moth", "It's been in somebody's window, and has brought some of it away.", "#c98a3a", "#ffd27a", 1.15], ["moth_moon", "Moon moth", "As big as a dinner plate, and nearly as shiny.", "#6a8ac8", "#c8e4ff", 1.35], ["moth_velvet", "Old velvet", "Nobody knows how old it is. It has moths.", "#5a2f6a", "#b48ae0", 1.6]]:
 		npcs[m[0]] = {"name": m[1], "examine": m[2], "model": "butterfly", "tint": {"body": m[3], "wing": m[4]}, "scale": m[5], "respawn": 25, "float": true, "options": ["Catch"], "if": about}
 	return {
 		"NPCS": npcs,
@@ -46,15 +46,15 @@ func tables() -> Dictionary:
 			"mo_sign": {"name": "Sign", "model": "mo_sign", "opt": ["Read"], "ex": "Somebody has gone to some trouble over it.", "h": 1.6},
 			"mo_stall_silk": {"name": "Moonsilk stall", "model": "mo_stall_silk", "opt": ["Look-at"], "ex": "Everything on it is the colour of ten past two in the morning.", "size": [2, 1], "h": 2.3, "gate": true, "if": market},
 			"mo_stall_light": {"name": "Stall of lights", "model": "mo_stall_light", "opt": ["Look-at"], "ex": "Forty jars of other people's evenings.", "size": [2, 1], "h": 2.3, "gate": true, "if": market},
-			"mo_stall_bun": {"name": "Bun stall", "model": "mo_stall_bun", "opt": ["Look-at"], "ex": "They are always hot. Do not ask what time he started.", "size": [2, 1], "h": 2.3, "gate": true, "if": market},
-			"mo_tent": {"name": "Fortune tent", "model": "mo_tent", "opt": ["Look-at"], "ex": "It is bigger on the outside.", "size": [2, 2], "h": 2.6, "gate": true, "if": market},
+			"mo_stall_bun": {"name": "Bun stall", "model": "mo_stall_bun", "opt": ["Look-at"], "ex": "They're always hot. Don't ask what time he started.", "size": [2, 1], "h": 2.3, "gate": true, "if": market},
+			"mo_tent": {"name": "Fortune tent", "model": "mo_tent", "opt": ["Look-at"], "ex": "It's bigger on the outside.", "size": [2, 2], "h": 2.6, "gate": true, "if": market},
 			"mo_barrel": {"name": "Barrel", "model": "mo_barrel", "opt": ["Look-at"], "ex": "It is Cuthbert's. He has a card that says so.", "h": 1.1, "gate": true, "if": market},
 			"mo_strings": {"name": "Lights", "model": "mo_strings", "opt": [], "ex": "", "h": 0.1, "free": true, "if": market},
-			"mo_dew": {"name": "Dewy grass", "model": "mo_dew", "opt": ["Gather"], "ex": "It will be gone by breakfast.", "h": 0.5, "free": true, "if": func() -> bool: return Hours.dawn()}},
+			"mo_dew": {"name": "Dewy grass", "model": "mo_dew", "opt": ["Gather"], "ex": "It'll be gone by breakfast.", "h": 0.5, "free": true, "if": func() -> bool: return Hours.dawn()}},
 		"QUESTS": {"moths": {"giver": "mo_jory", "name": "Where the Moths Go", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Jory Sconce, at the south-east corner of the square in Hearthmoor.",
 			"needs": {"skills": {"hunter": 5}},
-			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It is dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Jory is going to let the brightest moth go, and I am going to follow it and see where it takes the light. It has to be night, and I must not lose sight of it.",
-				3: "There is a market on the moor, north of the forest road, that is only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Jory can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Jory's lamplight in a jar. I should take it back to him."},
+			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It's dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Jory is going to let the brightest moth go, and I'm going to follow it and see where it takes the light. It has to be night, and I mustn't lose sight of it.",
+				3: "There's a market on the moor, north of the forest road, that's only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Jory can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Jory's lamplight in a jar. I should take it back to him."},
 			"rewards": {"xp": {"hunter": 900, "firemaking": 400}, "items": [["moth_dust", 40]], "text": ["The Moth Market, every night, on the moor north of the forest road"]}}},
 		"TRACKS": {"moths": ["Ten Past Two in the Morning", "The Moth Market."]},
 		"COLLECTION": {"After Dark": ["moon_hood", "moon_shirt", "moon_skirt", "moon_slippers", "moth_cloak", "hand_lantern", "morning_dew"]}}
@@ -112,8 +112,8 @@ func tick() -> void:
 		Game.world.refresh_conditions()
 		_light(open_now())
 		if not first and Game.hud.main.playing and not Game.world.in_depths:
-			if k == 12: Game.say("It is dark enough for the Moth Market. It will be there until just before dawn.", Color("#2050a0"))
-			elif k % 10 == 1: Game.say("The grass is wet. There is dew to be had, for an hour or so.", Color("#2050a0"))
+			if k == 12: Game.say("It's dark enough for the Moth Market. It'll be there until just before dawn.", Color("#2050a0"))
+			elif k % 10 == 1: Game.say("The grass is wet. There's dew to be had, for an hour or so.", Color("#2050a0"))
 	if Game.ticks % 3 == 0:
 		for n in Game.world.npcs: if n.awake and n.model != null and (n.id.begins_with("moth_") or n.id == "mo_guide") and not _bright.has(n.model.get_instance_id()): _glow(n)
 	Game.world.strike_up("moths", open_now() and not Game.world.in_depths and Game.player.dist(Vector2i(X0 + 6, Z0 + 5)) < 13)
@@ -165,7 +165,7 @@ func _chase() -> void:
 	if not is_instance_valid(_moth): _moth = null; return
 	var d: int = _moth.dist(Game.player.tile)
 	if d > 26 or Game.world.in_depths or not Hours.night():
-		Game.say("You have lost it. Jory will have another one by now.", Color("#7f0000"))
+		Game.say("You've lost it. Jory will have another one by now.", Color("#7f0000"))
 		_end_chase(); return
 	if d > 7: return
 	if _way.is_empty():
@@ -174,7 +174,7 @@ func _chase() -> void:
 		_was = -1
 		tick()
 		Game.world.burst(Game.world.map.world_pos(X0 + 6.5, Z0 + 5.5) + Vector3(0, 2.5, 0), Color("#ffe39a"), 40)
-		Game.say("The moth goes between two trees. Then there are lights, and there is a market.", Color("#7f0000"))
+		Game.say("The moth goes between two trees. Then there are lights, and there's a market.", Color("#7f0000"))
 		return
 	_moth.travel([_way.pop_front()] as Array[Vector2i])
 
@@ -222,7 +222,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	if item != "morning_dew" or not e is WorldObject or e.id != "patch": return false
 	var p: Dictionary = Game.patches.get(e.data.pid, {})
 	if Farming.state(p) != "growing": Game.say("It would be wasted on that."); return true
-	if p.get("dewed", false): Game.say("It has had some already. It is glowing slightly."); return true
+	if p.get("dewed", false): Game.say("It's had some already. It's glowing slightly."); return true
 	Game.remove_item("morning_dew")
 	Game.give("vial")
 	p.at = float(p.at) - float(DB.CROPS[p.seed].stage)
@@ -230,14 +230,14 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	Game.player.model.play("plant", 1.0)
 	Sfx.play("drink", 0.5)
 	(e as WorldObject).refresh_patch()
-	Game.say("It looks up. Then it is taller.")
+	Game.say("It looks up. Then it's taller.")
 	return true
 
 func _shop() -> void:
 	Game.hud.pick("You have %d pinches of moth dust." % Game.count("moth_dust"), WARES.map(func(q: Array) -> String: return "%s: %d" % [DB.item_name(q[0]), q[1]]), func(i: int) -> void: buy(i))
 static func buy(i: int) -> bool:
 	var q: Array = WARES[i]
-	if Game.count("moth_dust") < int(q[1]): Game.say("That is %d. You have %d. Dust is dust." % [q[1], Game.count("moth_dust")]); return false
+	if Game.count("moth_dust") < int(q[1]): Game.say("That's %d. You have %d. Dust is dust." % [q[1], Game.count("moth_dust")]); return false
 	if not Game.can_hold(q[0]) : Game.no_room(); return false
 	Game.remove_item("moth_dust", int(q[1]))
 	Game.give(q[0])
@@ -280,7 +280,7 @@ func _jory(t: Talk) -> void:
 		4: await t.npc("Riddles, is it? I don't like riddles. I like things that say what they are. LAMP. POST.")
 		5:
 			if not Game.has("moth_jar"): Game.give("moth_jar")
-			await t.me("Here's your lamplight. She says that she never stole it. She bought it off the moths.")
+			await t.me("Here's your lamplight. She says she never stole it. She bought it off the moths.")
 			await t.npc("She... from the... Well, who's going to arrest a moth? That's the trouble with this town. No proper procedure.")
 			await t.npc("Look at it, though. Forty nights in a jar, and still warm. I'll put it in the one outside the chapel. That one's never been right.")
 			Game.remove_item("moth_jar")
@@ -289,7 +289,7 @@ func _jory(t: Talk) -> void:
 		_: await t.npc(["They still take some. I leave the end one on for them now. It's only manners.", "Forty lamps. Thirty-nine and a tip.", "You look tired. You've been to that market again."].pick_random())
 
 func _start_chase(t: Talk) -> void:
-	if not Hours.night(): await t.npc("It won't go anywhere in daylight. It thinks that it's asleep. Come back when it's dark."); return
+	if not Hours.night(): await t.npc("It won't go anywhere in daylight. It thinks it's asleep. Come back when it's dark."); return
 	await t.npc("Ready? It'll wait for you, a bit. Off you go, you big fluffy thief.")
 	_let_go()
 
@@ -298,12 +298,12 @@ func _dimity(t: Talk) -> void:
 		3:
 			await t.npc("Well now. You're not a moth.")
 			await t.me("You're stealing the lamplight from Hearthmoor!")
-			await t.npc("I have never stolen anything in my life. I BUY it. From the moths. A fair price, too: I let them sit near it. Where they get it is between you and them.")
+			await t.npc("I've never stolen anything in my life. I BUY it. From the moths. A fair price, too: I let them sit near it. Where they get it is between you and them.")
 			await t.me("It's Jory's. He lights forty lamps a night.")
 			await t.npc("Forty! I'd wondered why it all had the same flicker. ...He does them all himself, does he? With a ladder?" if not Quest.done("keeping") else "Forty! I'd wondered. You know, we once had a whole town's fire in here, in one jar. Kept it for eighty years. It went home by itself, a little while ago, and I can't think why.")
 			await t.npc("I'll tell you what. He can have a jar of it back, on the house. But this is a market, and there's a way of doing things. Go and answer one of Cuthbert's riddles. Nobody leaves here without being made to feel a bit foolish.")
 			Quest.to("moths", 4)
-		4: await t.npc("Cuthbert's on the barrel. He's harmless. It's the riddles that you want to watch.")
+		4: await t.npc("Cuthbert's on the barrel. He's harmless. It's the riddles you want to watch.")
 		5: await t.npc("Go on, take it to him. Don't shake it.")
 		_:
 			if await t.ask(["What have you got?", "Just looking."]) == 0: _shop()
@@ -347,7 +347,7 @@ func _sibbe(t: Talk) -> void:
 	var l: Array = Weather.ahead(4)
 	if l.is_empty(): await t.npc("I see... nothing. There's no sky where you're thinking of."); return
 	await t.npc("I see the next twenty minutes. First it's going to be %s. Then %s. After that, %s, and then %s." % l.map(func(k: String) -> String: return Weather.KINDS[k][0].to_lower() if k != "fair" else "perfectly nice"))
-	await t.npc(["And you'll meet somebody tall, or you'll stand near somebody short.", "You're going to put your hand in your satchel and find something that you'd forgotten.", "Something large is going to fall over, and it'll be your fault.", "You'll have a decision to make, about a door.", "Beware of the goose. That's not the future, that's just good advice."].pick_random())
+	await t.npc(["And you'll meet somebody tall, or you'll stand near somebody short.", "You're going to put your hand in your satchel and find something you'd forgotten.", "Something large is going to fall over, and it'll be your fault.", "You'll have a decision to make, about a door.", "Beware of the goose. That's not the future, that's just good advice."].pick_random())
 
 func gaffer() -> Array: return [["moths", "I went out for a walk last night, and there was a market. I bought a bun. This morning there was no market, but I've still got half the bun."]]
 func shots(t: Node) -> void: await load("res://scripts/content/moths/checks.gd").shots(t, self)

@@ -4,7 +4,7 @@ extends Pack
 const SAYS := {
 	"tallow": ["We've candles all the way up that thing, and not one of them ever warmed anybody. This does.", "I sold my cart and I came and sat down. Best thing I ever did.", "It smells of somewhere else. I like it."],
 	"kettle": ["Steam's all very well. You can't LOOK at steam.", "I came out to complain about it, and that was a week ago.", "My knees have never been so happy."],
-	"sands": ["People say, why would you want a fire in a desert? They've never been here at night.", "In the day I'd have you arrested. Now, budge up.", "My grandmother says that this is how it used to be. She says that about everything."],
+	"sands": ["People say, why would you want a fire in a desert? They've never been here at night.", "In the day I'd have you arrested. Now, budge up.", "My grandmother says this is how it used to be. She says that about everything."],
 	"roof": ["I can feel my ears! Both of them!", "The snowman doesn't come this side any more. We wave.", "It's a proper fire, this. The other one's a monk's."],
 	"verge": ["The damp's gone out of my left sock. The left one!", "Something out there is watching us. I think it's cold.", "This is it. This is where the camp should have been all along."]}
 const Tales := preload("res://scripts/content/tales/tales.gd")
@@ -24,15 +24,15 @@ func tables() -> Dictionary:
 		things["em_stone_" + t] = {"name": "Cold hearthstone", "model": "em_cold", "opt": ["Look-at"], "ex": "Every town had one, once.", "size": [2, 2], "h": 1.0}
 		things["em_lights_" + t] = {"name": "Lanterns", "model": q.strings, "opt": [], "ex": "", "size": [2, 2], "h": 0.1, "free": true, "if": func() -> bool: return Embers.step(t) >= 2}
 		things["em_soup_" + t] = {"name": "Pot of soup", "model": "em_soup", "opt": ["Eat", "Look-at"], "ex": "Everybody puts something in, and nobody asks what.", "size": [2, 1], "h": 1.2, "station": "", "free": true, "if": func() -> bool: return Embers.step(t) >= 2}
-		things[q.thing[0]] = {"name": q.thing[2], "model": q.thing[0], "opt": [q.thing[3], "Look-at"], "ex": "They built it themselves. They would like you to notice.", "size": [2, 2], "h": 2.4, "free": true, "if": func() -> bool: return Embers.proud(t)}
+		things[q.thing[0]] = {"name": q.thing[2], "model": q.thing[0], "opt": [q.thing[3], "Look-at"], "ex": "They built it themselves. They'd like you to notice.", "size": [2, 2], "h": 2.4, "free": true, "if": func() -> bool: return Embers.proud(t)}
 		for i in 3:
 			var k := "em_folk_%s_%d" % [t, i]
 			npcs[k] = {"name": "Somebody from %s" % q.name, "examine": "They only came out to see what the light was.", "model": "human", "look": k, "options": ["Talk-to"], "if": func() -> bool: return Embers.step(t) >= 2 and Hours.real() >= 0.52 and Hours.real() < 0.96}
 			looks[k] = {"skin": SKINS[(i + t.length()) % 3], "hair": HAIR[i], "shirt": CLOTHES[t][i], "legs": Color(CLOTHES[t][(i + 1) % 3]).darkened(0.35).to_html(false).insert(0, "#"), "feet": "#2a2018", "trim": "#e0c070", "show": [], "parts": FOLK[i]}
 	return {"NPCS": npcs, "LOOKS": looks, "OBJECTS": things,
-		"QUESTS": {"coals": {"giver": "ha_wilf", "name": "Carrying Coals", "points": 2, "region": "Hearthmoor", "level": "Medium", "length": "Medium", "start": "Talk to Wilf Tallow, by the Hearth, once it has grown to a good fire.",
+		"QUESTS": {"coals": {"giver": "ha_wilf", "name": "Carrying Coals", "points": 2, "region": "Hearthmoor", "level": "Medium", "length": "Medium", "start": "Talk to Wilf Tallow, by the Hearth, once it's grown to a good fire.",
 			"needs": {"quests": ["keeping"]},
-			"stages": {1: "Wilf wants the other towns to have fires too. I can take a pot of embers from the Hearth and carry it to the cold hearthstone in Tallowgate, Kettlebeck, Tamarisk, Eaveswick or Camp Nearly. It lasts a quarter of an hour, less in the rain, and it will not survive a teleport."},
+			"stages": {1: "Wilf wants the other towns to have fires too. I can take a pot of embers from the Hearth and carry it to the cold hearthstone in Tallowgate, Kettlebeck, Tamarisk, Eaveswick or Camp Nearly. It lasts a quarter of an hour, less in the rain, and it won't survive a teleport."},
 			"rewards": {"xp": {"firemaking": 2500, "agility": 1500}, "items": [["coins", 2500]], "text": ["Fires in other towns, which grow on what you do in their lands"]}}},
 		"COLLECTION": {}}
 
@@ -71,7 +71,7 @@ func dress() -> void:
 		o.set_model("em_cold" if s == 0 else "em_%d" % s)
 		o.pick_height = 0.9 if s == 0 else 1.6
 		o.def.name = "Cold hearthstone" if s == 0 else "%s's fire" % Embers.TOWNS[t].name
-		o.def.examine = "Every town had one, once." if s == 0 else "It came from Hearthmoor in a pot. It has settled in."
+		o.def.examine = "Every town had one, once." if s == 0 else "It came from Hearthmoor in a pot. It's settled in."
 		o.def.options = (["Light", "Look-at"] if Game.has("ember_pot") or gone else ["Look-at"]) if s == 0 else ["Sit-by", "Look-at"] + (["Follow-the-smoke"] if s == 3 else [])
 		w.set_fire("em_" + t, o.position + Vector3(0, 1.2, 0), [0, 5.0 + s * 1.8, 1.3 + s * 0.35, "#ff9a4a"] if s > 0 else [])
 		w.set_fire("em_l_" + t, o.position + Vector3(0, 2.9, 0), [0, 8.0, 0.9, "#ffc878"] if s >= 2 else [])
@@ -95,9 +95,9 @@ func tick() -> void:
 	var was := Embers.left()
 	Game.flags["ember"] = was - DB.TICK * (2.5 if wet else 1.0)
 	var now := Embers.left()
-	if wet and Game.ticks % 60 == 0: Game.say("The rain hisses in the pot. It will not last long at this.", Color("#2050a0"))
+	if wet and Game.ticks % 60 == 0: Game.say("The rain hisses in the pot. It won't last long at this.", Color("#2050a0"))
 	for m: int in [600, 300, 120, 60]: if was > m and now <= m: Game.say("The ember has about %s left in it." % ("a minute" if m == 60 else "%d minutes" % (m / 60)), Color("#2050a0"))
-	if now <= 0.0: Embers.out("There is a small sigh from the pot."); dress()
+	if now <= 0.0: Embers.out("There's a small sigh from the pot."); dress()
 
 func noted(kind: String, _what: String, _n: int) -> void:
 	if kind == "teleport" and Game.has("ember_pot"): Embers.out("Everything goes sideways, and a cold wind blows through the pot."); dress()
@@ -118,12 +118,12 @@ func act(o: WorldObject, opt: String) -> bool:
 			HearthView.open_far()
 		"Follow-the-smoke": smoke(t)
 		"Eat":
-			if Hearth.used("soup"): Game.say("You have had some today. There are other people, you know."); return true
+			if Hearth.used("soup"): Game.say("You've had some today. There are other people, you know."); return true
 			Hearth.use("soup")
 			p.model.play("eat", 1.4); Sfx.play("eat")
 			Game.heal(maxi(20, Game.max_hp() / 2))
 			Game.energy = 100.0
-			Game.say("It is mostly turnip, and it is wonderful.")
+			Game.say("It's mostly turnip, and it's wonderful.")
 			Game.stats_changed.emit()
 		"Look-at":
 			Game.say(o.def.examine)
@@ -146,7 +146,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 
 func _light(t: String) -> void:
 	if Tales.cold(t): Packs.named("tales").call("kindle", t); return
-	if Embers.lit(t): Game.say("It is lit. It is doing very well."); return
+	if Embers.lit(t): Game.say("It's lit. It's doing very well."); return
 	if not Game.has("ember_pot"): Game.say("You need embers from the Hearth in Hearthmoor. Ask Wilf Tallow."); return
 	Game.player.start("light", 3, func() -> bool:
 		if not Game.remove_item("ember_pot"): return false
@@ -157,18 +157,18 @@ func _light(t: String) -> void:
 		Sfx.jingle("task_done")
 		Game.note("ember", t)
 		Hearth.told("They've got a fire in %s now, I hear. OUR fire. You carried it all that way in a POT?" % Embers.TOWNS[t].name, 20.0)
-		Game.say("It catches. %s has a fire again. It will grow on whatever you do in this land." % Embers.TOWNS[t].name, Color("#7f0000"))
+		Game.say("It catches. %s has a fire again. It'll grow on whatever you do in this land." % Embers.TOWNS[t].name, Color("#7f0000"))
 		if Quest.at("coals", 1): Quest.finish("coals")
 		else:
 			Game.add_xp("firemaking", 800.0 + Game.lvl("firemaking") * 40.0)
 			Game.give("coins", 2500)
-		if Embers.count() == Embers.TOWNS.size(): Game.say("That is all of them. From high enough up, you could see one from the next.", Color("#7f0000"))
+		if Embers.count() == Embers.TOWNS.size(): Game.say("That's all of them. From high enough up, you could see one from the next.", Color("#7f0000"))
 		dress()
 		return false)
 
 ## From one proud fire to another, or home.
 func smoke(from: String) -> void:
-	if Game.player.under_attack_by != null: Game.say("You cannot settle to it, with that going on."); return
+	if Game.player.under_attack_by != null: Game.say("You can't settle to it, with that going on."); return
 	var l: Array = Embers.TOWNS.keys().filter(func(t: String) -> bool: return t != from and Embers.proud(t))
 	if from != "": l.push_front("")
 	if l.is_empty(): return

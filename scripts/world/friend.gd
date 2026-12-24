@@ -45,7 +45,7 @@ func options() -> Array:
 		if Company.far(self): o.append("Catch-up")
 		elif dist(Game.player.tile) <= 8: o.append("Spar")
 	return o + ["Follow", "Wave at", "Listen to" if Together.one.hushed.has(called) else "Hush"]
-func examine() -> String: return "%s, renown %d. That is a real person." % [called, rank]
+func examine() -> String: return "%s, renown %d. That's a real person." % [called, rank]
 func aboard() -> bool: return not boat.is_empty()
 
 func _put(t: Vector2i) -> void:

@@ -7,27 +7,27 @@ static var lv := 0
 
 const OBJECTS := {
 	"dl_candle": {"name": "Candle", "model": "dl_candle_off", "opt": ["Touch"], "ex": "It leans towards the ones next to it.", "h": 1.2},
-	"dl_barrel": {"name": "Barrel", "model": "barrel", "opt": ["Push"], "ex": "It is full of something heavy. Best not to know.", "h": 1.1},
+	"dl_barrel": {"name": "Barrel", "model": "barrel", "opt": ["Push"], "ex": "It's full of something heavy. Best not to know.", "h": 1.1},
 	"dl_chain": {"name": "Chain", "model": "valve_brass", "opt": ["Pull"], "ex": "PUT IT BAK, says the sign.", "h": 1.4},
 	"dl_dance": {"name": "Dancing bee", "model": "plate_flower", "opt": ["Watch"], "ex": "Left a bit. Left a bit. Waggle.", "h": 1.2},
-	"dl_grave": {"name": "Open coffin", "model": "coffin", "opt": ["Read", "Leave-something"], "ex": "There is a space in it, about the size of something.", "h": 0.9},
-	"dl_scales": {"name": "Coin scales", "model": "big_scales", "opt": ["Weigh", "Pay-the-door"], "ex": "Two goes, says the sign. It has been underlined.", "h": 1.6},
-	"dl_bell": {"name": "Chapel bell", "model": "handbells", "opt": ["Ring"], "ex": "It is very slightly flat.", "h": 1.2},
+	"dl_grave": {"name": "Open coffin", "model": "coffin", "opt": ["Read", "Leave-something"], "ex": "There's a space in it, about the size of something.", "h": 0.9},
+	"dl_scales": {"name": "Coin scales", "model": "big_scales", "opt": ["Weigh", "Pay-the-door"], "ex": "Two goes, says the sign. It's been underlined.", "h": 1.6},
+	"dl_bell": {"name": "Chapel bell", "model": "handbells", "opt": ["Ring"], "ex": "It's very slightly flat.", "h": 1.2},
 	"dl_hymn": {"name": "Hymn board", "model": "notice_board", "opt": ["Listen"], "ex": "Today's hymn: number 0.", "size": [2, 1], "h": 2.0},
 	"dl_points": {"name": "Points lever", "model": "dl_lever", "opt": ["Throw"], "ex": "It changes the points for a moment, and then thinks better of it.", "h": 1.4},
 	"dl_jug5": {"name": "Five-pint jug", "model": "big_pot", "opt": ["Pour-into-three", "Fill", "Empty"], "ex": "It holds five pints.", "h": 1.0},
 	"dl_jug3": {"name": "Three-pint jug", "model": "sands_jar", "opt": ["Pour-into-five", "Fill", "Empty"], "ex": "It holds three pints.", "h": 1.0},
 	"dl_boiler": {"name": "Fussy boiler", "model": "boiler", "opt": ["Pour-in-the-five"], "ex": "FOUR PINTS. NOT THREE. NOT FIVE. I WILL KNOW.", "h": 2.0},
 	"dl_mirror": {"name": "Turning mirror", "model": "glass_mirror", "opt": ["Turn"], "ex": "You look tired.", "h": 1.8},
-	"dl_lens": {"name": "Dark lens", "model": "lens_lamp_dark", "opt": ["Look-at"], "ex": "It is waiting for the light.", "h": 1.8},
+	"dl_lens": {"name": "Dark lens", "model": "lens_lamp_dark", "opt": ["Look-at"], "ex": "It's waiting for the light.", "h": 1.8},
 	"dl_source": {"name": "Bright lens", "model": "lens_lamp", "opt": ["Look-at"], "ex": "The light has to come from somewhere.", "h": 1.8},
-	"dl_heart": {"name": "Heart scales", "model": "big_scales", "opt": ["Look-at"], "ex": "One heart, dried, in a jar. It is heavier than it looks.", "h": 1.6},
+	"dl_heart": {"name": "Heart scales", "model": "big_scales", "opt": ["Look-at"], "ex": "One heart, dried, in a jar. It's heavier than it looks.", "h": 1.6},
 	"dl_stone": {"name": "Weighing stone", "model": "dl_stone_0", "opt": ["Move"], "ex": "It has a number cut in it.", "h": 0.9},
-	"dl_flower": {"name": "Sleeping flower", "model": "j_lily", "opt": ["Look-at"], "ex": "It is snoring, a little.", "h": 1.0},
+	"dl_flower": {"name": "Sleeping flower", "model": "j_lily", "opt": ["Look-at"], "ex": "It's snoring, a little.", "h": 1.0},
 	"dl_clock": {"name": "Clock face", "model": "steam_clock", "opt": ["Look-at", "Short-hand", "Long-hand", "Start"], "ex": "It stopped. Somebody wrote down when.", "h": 2.6},
-	"dl_air": {"name": "Diving bell", "model": "tide_bell", "opt": ["Look-at"], "ex": "There is a bubble of air under it, and it smells of rope.", "h": 1.8, "free": true},
+	"dl_air": {"name": "Diving bell", "model": "tide_bell", "opt": ["Look-at"], "ex": "There's a bubble of air under it, and it smells of rope.", "h": 1.8, "free": true},
 	"dl_dock": {"name": "Witness", "model": "podium", "opt": ["Question", "Accuse"], "ex": "Somebody is standing in it. You can nearly see them.", "h": 1.6},
-	"dl_light": {"name": "Lamp", "model": "lamp_unlit", "opt": ["Look-at"], "ex": "It is one of seventeen.", "h": 2.4}}
+	"dl_light": {"name": "Lamp", "model": "lamp_unlit", "opt": ["Look-at"], "ex": "It's one of seventeen.", "h": 2.4}}
 
 const NOTES := ["Do", "Re", "Mi", "Fa", "So"]
 const GRAVES := [["Aldous", "HE NEVER ONCE LET GO OF THE ARGUMENT, OR THE HANDLE.", "a rusty sword"], ["Berrin", "HE COULD HIT ANYTHING, AS LONG AS IT WAS A LONG WAY OFF.", "a bundle of arrows"], ["Cuthwin", "HE READ TO US. WE WISH THAT WE HAD LISTENED.", "a damp book"]]
@@ -217,7 +217,7 @@ static func act(o: WorldObject, opt: String) -> bool:
 	if lv == 0: return true
 	var k := int(o.data.get("k", 0))
 	if opt == "Look-at": _look(o, k); return true
-	if done() and o.id != "dl_bell": Game.say("You have already done this one."); return true
+	if done() and o.id != "dl_bell": Game.say("You've already done this one."); return true
 	match o.id:
 		"dl_candle":
 			_touch(k)
@@ -225,7 +225,7 @@ static func act(o: WorldObject, opt: String) -> bool:
 			Sfx.play("fire")
 			if s.lit.count(true) == 5: solve("All five candles are alight, and none of them is happy about it.")
 		"dl_barrel": _push(o)
-		"dl_chain": _barrels(); Game.say("There is a gurgle, and everything goes back to where it was.")
+		"dl_chain": _barrels(); Game.say("There's a gurgle, and everything goes back to where it was.")
 		"dl_dance":
 			for i: int in s.way.size(): Game.world.later(i / 2, func() -> void: if s.has("way"): R.mark(R.at(lv, s.way[i].x, s.way[i].y), "#ffd040", 5))
 			Game.say("The bee dances: %s." % _steps())
@@ -240,15 +240,15 @@ static func act(o: WorldObject, opt: String) -> bool:
 			if done(): return true
 			s.rung.append(k)
 			if s.rung != s.tune.slice(0, s.rung.size()): s.rung = []; sting(0.6, "Something under the floor boos.")
-			elif s.rung.size() == s.tune.size(): solve("You ring the last note, and a congregation that is not there sits down.")
+			elif s.rung.size() == s.tune.size(): solve("You ring the last note, and a congregation that isn't there sits down.")
 		"dl_points":
 			s.open = Game.ticks + 3
 			Sfx.play("click")
 			Game.say("Clunk.")
 		"dl_jug5", "dl_jug3": _jug(o.id, opt)
 		"dl_boiler":
-			if s.five == 4: solve("Four pints. The boiler rumbles, and says that it is about time.")
-			else: sting(0.8, "%s. The boiler spits it back at you." % ["That is empty", "One pint", "Two pints", "Three pints", "", "Five pints"][s.five]); s.five = 0
+			if s.five == 4: solve("Four pints. The boiler rumbles, and says it's about time.")
+			else: sting(0.8, "%s. The boiler spits it back at you." % ["That's empty", "One pint", "Two pints", "Three pints", "", "Five pints"][s.five]); s.five = 0
 		"dl_mirror": s.face[k] = 1 - int(s.face[k]); Sfx.play("click"); _beam()
 		"dl_stone":
 			s.side[k] = {0: 1, 1: -1, -1: 0}[int(s.side[k])]
@@ -264,7 +264,7 @@ static func _look(o: WorldObject, _k: int) -> void:
 		"dl_clock": Game.say("On the back of the door: THE HANDS ADD UP TO %d. ONE IS %d MORE THAN THE OTHER. THE SHORT ONE IS THE %s. It shows %d and %d." % [s.want[0] + s.want[1], absi(s.want[0] - s.want[1]), "BIGGER" if s.want[0] > s.want[1] else "SMALLER", s.set[0], s.set[1]])
 		"dl_light":
 			var d: Dictionary = R.ALL[int(o.data.k)]
-			Game.say("%s: %s. %d of 17 are lit, and the door wants 12." % [d.name, "lit" if cleared(d.lv) > 0 else "dark. It is at: %s" % d.where, lamps()])
+			Game.say("%s: %s. %d of 17 are lit, and the door wants 12." % [d.name, "lit" if cleared(d.lv) > 0 else "dark. It's at: %s" % d.where, lamps()])
 		_: Game.say(o.def.examine)
 
 static func tick() -> void:
@@ -279,20 +279,20 @@ static func tick() -> void:
 		"dance":
 			if moved:
 				for t in _between(s.prev, p.tile): if crossing(t) and not t in s.way: sting(0.7, "Wrong tile. The bees come up through the floor."); back(); return
-				if q.x >= 9: solve("You have danced across. The bees are polite about it.")
+				if q.x >= 9: solve("You've danced across. The bees are polite about it.")
 		"sleepers":
 			var beat: int = s.t % 13
 			if beat == 7: _flowers("#e8d040"); Game.say("The flowers stir.")
 			if beat == 9: _flowers("#e04030"); Game.say("The flowers open their eyes.", Color("#7f0000"))
 			if beat == 0: R.wipe("eyes"); Game.say("The flowers go back to sleep.")
 			if beat > 9 and moved and crossing(q): sting(1.0, "They saw that."); back(); return
-			if q.x >= 9: solve("You are across. Behind you, somebody snores.")
+			if q.x >= 9: solve("You're across. Behind you, somebody snores.")
 		"ice": if moved: _slide(q)
 		"gauntlet":
 			if R.room(lv).has_point(p.tile) and s.t % 2 == 0:
 				var b := R.bite(lv, 0.7)
 				for c in range(3, 9): if posmod(c - s.t / 2, 3) == 0: Hazard.strike(range(10).map(func(r: int) -> Vector2i: return R.at(lv, c, r)), 2, b.x, b.y, "#ff5a18")
-			if q.x >= 9: solve("You are through, and only a little toasted.")
+			if q.x >= 9: solve("You're through, and only a little toasted.")
 		"breath": _breathe(q)
 		"stars": if moved: _tread(q)
 		"points": _roll()
@@ -325,7 +325,7 @@ static func _push(o: WorldObject) -> void:
 	var d := o.tile - Game.player.tile
 	if absi(d.x) + absi(d.y) != 1: Game.say("Stand straight behind it to push it."); return
 	var to := o.tile + d
-	if not R.room(lv).has_point(to) or Game.world.is_blocked(to) or Game.world.object_at(to) != null: Game.say("It will not go any further that way."); return
+	if not R.room(lv).has_point(to) or Game.world.is_blocked(to) or Game.world.object_at(to) != null: Game.say("It won't go any further that way."); return
 	var was := o.tile
 	s.barrels.erase(o)
 	_lift(o)
@@ -359,17 +359,17 @@ static func bury(k: int, i: int) -> void:
 	Game.say("You leave %s with %s." % [GRAVES[i][2], GRAVES[k][0]])
 	if s.given.has(-1): return
 	if s.given == [0, 1, 2]: solve("Three lids slide shut. For the first time in six hundred years, nobody is arguing.")
-	else: s.given = [-1, -1, -1]; sting(1.0, "There is a dreadful row. Everything comes flying back out.")
+	else: s.given = [-1, -1, -1]; sting(1.0, "There's a dreadful row. Everything comes flying back out.")
 
 static func _batch() -> void: s.light = randi_range(1, 8); s.goes = 2
 static func _coins(opt: String) -> void:
 	if opt == "Pay-the-door": Game.hud.pick("Which coin is light?", range(1, 9).map(func(i: int) -> String: return "Coin %d" % i), func(i: int) -> void: pay(i + 1)); return
-	if s.goes <= 0: Game.say("You have had your two goes. Pay the door with the light one."); return
+	if s.goes <= 0: Game.say("You've had your two goes. Pay the door with the light one."); return
 	Game.hud.pick("Weigh what against what? (%d left)" % s.goes, PANS.map(func(q: Array) -> String: return "%s against %s" % [", ".join(q[0].map(str)), ", ".join(q[1].map(str))]), func(i: int) -> void: weigh(i))
 static func weigh(i: int) -> int:
 	s.goes -= 1
 	var out: int = -1 if s.light in PANS[i][0] else (1 if s.light in PANS[i][1] else 0)
-	Game.say({-1: "The left side is lighter.", 1: "The right side is lighter.", 0: "They are the same."}[out])
+	Game.say({-1: "The left side is lighter.", 1: "The right side is lighter.", 0: "They're the same."}[out])
 	return out
 static func pay(i: int) -> void:
 	if i == s.light: solve("The slot takes the light coin without looking at it.")
@@ -407,11 +407,11 @@ static func _roll() -> void:
 		s.node.rotation.y = 0.0 if absf(to.x - s.node.position.x) > absf(to.z - s.node.position.z) else PI / 2
 		s.node.create_tween().tween_property(s.node, "position", to, DB.TICK)
 	if s.t % 26 == 1: R.wipe("points"); var c: Array = l[corner()]; R.mark(R.at(lv, c[0], c[1]), "#ff5030", 0, "points")
-	if Game.player.tile == t: sting(1.2, "You have been hit by a cart. It does not stop.")
+	if Game.player.tile == t: sting(1.2, "You've been hit by a cart. It doesn't stop.")
 	if s.i == corner() and Game.ticks <= int(s.open):
 		if s.has("node") and is_instance_valid(s.node): s.node.queue_free()
 		Sfx.play("smith")
-		solve("The cart takes the points, leaves the rails and goes through the door. There is a pause, and then a very long crash.")
+		solve("The cart takes the points, leaves the rails and goes through the door. There's a pause, and then a very long crash.")
 
 static func _jug(id: String, opt: String) -> void:
 	var me := "five" if id == "dl_jug5" else "three"
@@ -458,7 +458,7 @@ static func _slide(q: Vector2i) -> void:
 	var p: Player = Game.player
 	var from := cell(s.prev)
 	if not crossing(q) and not crossing(from):
-		if q.x >= 9 and from.x >= 0: solve("You have stopped. It is a wonderful feeling.")
+		if q.x >= 9 and from.x >= 0: solve("You've stopped. It's a wonderful feeling.")
 		return
 	if from.x < 0: from = Vector2i(2, q.y)
 	# They go the way that they were trying to go, and they keep going.
@@ -473,7 +473,7 @@ static func _slide(q: Vector2i) -> void:
 	var n := maxi(1, (absi(to.x - from.x) + absi(to.y - from.y)) / 3)
 	Game.world.glide(p, R.at(lv, to.x, to.y), n, "slide")
 	p.busy = n
-	if to.x >= 9: solve("You shoot out of the far side and stop. It is a wonderful feeling.")
+	if to.x >= 9: solve("You shoot out of the far side and stop. It's a wonderful feeling.")
 
 const LUNGS := 9
 static func _breathe(q: Vector2i) -> void:
@@ -486,7 +486,7 @@ static func _breathe(q: Vector2i) -> void:
 			if s.air < LUNGS - 2: Sfx.play("splash", 0.4); Game.say("You take a breath under the bell.")
 			s.air = LUNGS
 		if s.air in [5, 3, 1]: Game.player.say("%d" % s.air, 1.0)
-		if s.air < 0: sting(0.5, "You are out of air.")
+		if s.air < 0: sting(0.5, "You're out of air.")
 
 static func _stars() -> void:
 	var l: Array = []
@@ -506,7 +506,7 @@ static func _sky() -> void:
 static func _tread(q: Vector2i) -> void:
 	for t in _between(s.prev, R.at(lv, q.x, q.y) if q.x >= 0 else Game.player.tile):
 		if t in s.stars and not t in s.lit: s.lit.append(t); Sfx.play("bell", 0.3)
-		elif not s.lit.is_empty(): s.lit = []; Game.say("The stars go out. Once you start, you must not step off, or tread on one twice.")
+		elif not s.lit.is_empty(): s.lit = []; Game.say("The stars go out. Once you start, you mustn't step off, or tread on one twice.")
 	_sky()
 	if s.lit.size() == s.stars.size(): solve("Every star is lit. Something far below you looks up.")
 
@@ -537,7 +537,7 @@ static func _court(k: int, opt: String) -> void:
 	if opt == "Question":
 		var c: Array = s.says[k]
 		var whom: String = "me" if c[1] == k and c[0] < 2 else WITNESSES[c[1]]
-		Game.say("%s says: \"%s\"" % [WITNESSES[k].capitalize(), ["It was %s." % whom, "It was not %s." % whom, "%s is lying." % whom.capitalize()][c[0]]], Color("#000080"))
+		Game.say("%s says: \"%s\"" % [WITNESSES[k].capitalize(), ["It was %s." % whom, "It wasn't %s." % whom, "%s is lying." % whom.capitalize()][c[0]]], Color("#000080"))
 		return
 	if k == s.guilty: solve("%s goes very quiet, and then goes out like a candle. The door is opened for you." % WITNESSES[k].capitalize())
 	else: _case(); sting(1.1, "CONTEMPT, says the room. They all change their stories.")
