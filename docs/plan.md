@@ -139,4 +139,10 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Birdhouses** are let to five families each (`Grow.LETS`), who pay and leave a review.
 - **Duchess** (`scripts/content/vale/hunts.gd`): a scrap calls her, and she leads the way. `DIG` is where she sits now. Hunts from older saves turn into following her.
 
-Still close to the example, for another time: area tasks in four steps, mantles for the top level, and trees and rocks that come in a row of levels.
+## 6.6: the last three of the big ones
+
+- **Quilts** (`scripts/core/goals.gd`, `scripts/ui/quilt.gd`), instead of area tasks from easy to elite. The rows in `DB.DIARIES` are written as they were. The heaps in them only say how many more patches the next reward wants, and any patches will do. A quilt pays by itself. `Goals.claimed(place, heap)` still says whether somebody has a reward.
+- **The Long Cape** (`scripts/core/cape.gd`), instead of a cape for each skill. `Game.flags.cape` is the skills in it, from the top down, and `Game.look.bands` is the same as letters, for friends. Each band is a part of its own in `char_person.glb`. Old capes turn into bands when a save is opened.
+- **Felling and splitting** (`scripts/core/toil.gd`). `level` in `DB.TREES` and `DB.ROCKS` is where it stops being hard work, not a lock: every eight levels short of it halves what a blow does, and past twelve minutes there is no starting. `logs` and `lumps` are what is in one. Experience comes with every blow, and what was done stays done (`WorldObject.work`). If a friend finishes it first, you still get your share.
+
+Still close to the example, for another time: fishing spots with a level each, burying bones, and staves that save you motes.

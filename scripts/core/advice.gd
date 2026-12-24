@@ -9,8 +9,6 @@ static func list() -> Array:
 	var win: Windows = Game.hud.windows
 	var cb := Game.combat_level()
 	# ---------------- waiting for you
-	for d: String in DB.DIARIES: for tier: String in DB.DIARIES[d].tiers:
-		if Goals.tier_done(d, tier) and not Goals.claimed(d, tier): out.append(["coins", "Claim a reward: %s, %s" % [DB.DIARIES[d].name, tier], "You've finished all of its tasks.", func() -> void: win.open_tasks(d)])
 	var pts := Knacks.points()
 	if pts > 0 and DB.SKILLS.any(func(s: String) -> bool: return Knacks.why_not(s) == ""): out.append(["advice_1", "Spend %d knack point%s" % [pts, "" if pts == 1 else "s"], "Every skill has something it can get better at.", func() -> void: win.open_knacks()])
 	if Hearth.lit():
@@ -26,6 +24,10 @@ static func list() -> Array:
 		if ready: var r := _place(o.tile); ripe[r] = int(ripe.get(r, 0)) + 1
 	if not ripe.is_empty(): out.append(["potato", "Something is ready to pick", ", ".join(ripe.keys().slice(0, 4)) + ("" if ripe.size() <= 4 else ", and %d more places" % (ripe.size() - 4)), Callable()])
 	# ---------------- already begun
+	# The quilts that are nearest to paying for something.
+	var near: Array = DB.DIARIES.keys().filter(func(d: String) -> bool: return Goals.sewn(d) > 0 and Goals.short(d) in [1, 2])
+	near.sort_custom(func(x: String, y: String) -> bool: return Goals.short(x) < Goals.short(y))
+	for d: String in near.slice(0, 2): out.append(["needle", "%s more for %s" % ["One patch" if Goals.short(d) == 1 else "Two patches", Goals.quilt(d)], "Then it pays for something.", func() -> void: win.open_tasks(d)])
 	if Field.on(): out.append(["rhea_helm", "%s: %s" % [DB.NPCS[Field.npc()].name, "take the page to Captain Rhea" if Field.full() else "find out more"], "%d of %d things found out. Try %s." % [Field.answered(), Field.ASK.size(), Field.where(Field.npc())], Field.open])
 	elif cb >= 8: out.append(["steel_sword", "Ask Captain Rhea what she wants to know", "Hearthmoor. Lore experience, and points to spend.", Callable()])
 	var order: Dictionary = Orders.now()
@@ -48,7 +50,7 @@ static func list() -> Array:
 		var t := 0 if cb < 64 else (1 if cb < 94 else 2)
 		out.append(["n13_keys", "Knock at Number Thirteen", "%s, for you and three others. Chandlers' Row, Tallowgate." % Packs.named("night").R.TIERS[t][0], Callable()])
 	var left: Array = DB.TASKS.filter(func(x: Array) -> bool: return not Game.tasks.has(x[0]))
-	if not left.is_empty() and Game.tasks.size() < 24: out.append(["bread", "A starter task: %s" % left[0][1], "%d of %d done. 100 coins each, and 5,000 for all of them." % [Game.tasks.size(), DB.TASKS.size()], Callable()])
+	if not left.is_empty() and Game.tasks.size() < 24: out.append(["bread", "One of the first things: %s" % left[0][1], "%d of %d done. 100 coins each, and 5,000 for all of them." % [Game.tasks.size(), DB.TASKS.size()], Callable()])
 	# ---------------- what is lagging behind
 	var low: Array = DB.SKILLS.duplicate()
 	low.erase("hitpoints")

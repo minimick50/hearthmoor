@@ -93,7 +93,7 @@ Four quests go with them. Orla has lost her brother down there, and when he is b
 
 Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack is February, and a giant, and he sits down in the snow because he is cold. You and five others knit him a cardigan. Shear the four coloured sheep, and knit on the four frames: the ball on top of a frame is the colour that it wants next. He sneezes, so pick up the stitches when they run, carve another needle when one snaps, and wrap up anybody who freezes. When the last row is done, find the buttons in the snow and sew them on. It pays in Handcraft, Growing and Whittling, and Bridie swaps snowflakes for things to wear.
 
-The journal lists 30 starter tasks that lead you through most of the skills.
+The journal lists 30 first things to do, which lead you through most of the skills. Next to them are the quilts: one for every place, with a patch for each thing worth doing there. Sew them on in any order. A quilt pays by how many it has.
 
 ### Number Thirteen
 
@@ -140,6 +140,8 @@ People do something about it. When it rains, umbrellas go up, or whatever was ne
 Day, night, weather and lightning can each be turned off in the settings. Whatever only happens after dark still happens, even if you never see the dark.
 
 ## Working
+
+No tree and no rock is locked. The level beside its name is where it stops being hard work, and below that it goes slower and slower. Each blow takes a bit off, the cut is still there if you go away, and when enough has gone the tree comes down (or the rock falls open) and everything in it is yours at once. Catch the ring just before a tree goes and you get a clean fall, with an extra log. Half way through a rock there is a crack to hit.
 
 While you chop, dig, fish, forge, cook and so on, a ring closes round what you are doing every ten or fifteen seconds. Press **Space** (or tap the patch) just as it shuts, and you get an extra go straight away. Five in a row is three extra goes. If you miss one, or never look, nothing is lost. It can be turned off in the settings.
 
@@ -191,7 +193,7 @@ A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as yo
 - **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate ember spells, drakes and golems hate rill, skeletons hate loam, and crabs hate breeze. The right spell hits more often, and harder.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 100 in each skill. The button is at the bottom of the *What You Know* page.
 - **Mastery.** Past 100, a skill goes on for another twenty steps, with more points on the way.
-- **Mantles.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 100. It makes that skill's knack better while you wear it.
+- **The Long Cape.** Madame Selvedge, by the market in Hearthmoor, makes one cape and never stops. Every skill that you bring to 100 is another band on it, in its own colour, until it touches the floor. While you wear it, the knack of every skill in it is two ranks better.
 - **The Pegboard.** In Hearthmoor's square, and in Tallowgate and Tamarisk. Write on a note what you want or what you have, and hang it on one of four pegs. Somebody comes along, sooner if the price is kind. There is only so much of anything about each day, and more when the sun comes up.
 - **If you fall over** you wake up by the Hearth in everything you had on. Your satchel stays where you dropped it, with a mark on the map and the compass. If you have not fetched it in 15 minutes, somebody kind hands it in at Left Luggage. Nothing is ever lost.
 - **Odd corners.** Twenty-seven small scenes out where there used to be nothing but grass, each with something to look at. The Log counts the ones you have found.

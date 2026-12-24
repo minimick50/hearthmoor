@@ -183,7 +183,7 @@ static func _eamon(t: Talk) -> void:
 		if i == 0: t.leave(); Travel.open("glass_walk", ""); return
 		i -= 1
 	match i:
-		0: await t.npc("I keep a list. It's in your journal, under area tasks. It pays. I don't know who pays it. I've never turned round to look.")
+		0: await t.npc("I keep a list. It's in your journal, on a quilt. It pays. I don't know who pays it. I've never turned round to look.")
 		1: await t.npc("Nine floors. The top one's at the bottom. I asked the lady why, and she said she'd wanted a view.")
 
 static func _idris(t: Talk) -> void:

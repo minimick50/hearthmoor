@@ -616,33 +616,40 @@ func open_quest(q: String) -> void:
 ## The four stages of area tasks for one part of the world.
 func open_tasks(id: String) -> void:
 	var d: Dictionary = DB.DIARIES[id]
-	open("tasks", "Tasks: " + d.name, Vector2(480, 500), "parchment")
-	var v := Ui.scroll(win, Rect2(22, 46, 442, 438))
-	v.add_theme_constant_override("separation", 3)
-	var line := func(t: String, col: Color, sz := 18) -> void:
+	var all := Goals.patches(id)
+	open("tasks", d.name, Vector2(660, 480), "parchment")
+	Ui.label(win, "%d of %d patches. Sew them on in any order." % [Goals.sewn(id), all.size()], Vector2(24, 46), Ui.ink(Color("#5a3a7a")), 18, 612)
+	var q := Quilt.new()
+	q.show_quilt(id, Rect2(24, 78, 290, 226))
+	win.add_child(q)
+	# What it pays, and when.
+	var pay := Ui.scroll(win, Rect2(24, 314, 296, 150))
+	pay.add_theme_constant_override("separation", 5)
+	var line := func(v: Control, t: String, col: Color, sz: int, w: float) -> Label:
 		var l := Label.new()
 		l.text = t
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = 420
+		l.custom_minimum_size.x = w
 		l.add_theme_color_override("font_color", Ui.ink(col))
 		l.add_theme_font_size_override("font_size", sz)
 		v.add_child(l)
+		return l
 	for tier: String in Goals.TIERS:
 		if not d.tiers.has(tier): continue
-		var row: Dictionary = d.tiers[tier]
-		line.call(Goals.TIER_NAMES[tier], Color("#7f0000"), 22)
-		for t: Array in row.tasks: line.call("%s %s%s" % ["+" if Goals.is_done(t[0]) else "-", t[1], Goals.progress(t)], Color("#005f00") if Goals.is_done(t[0]) else Color.BLACK)
-		var pay: Array = []
-		for i: Array in row.rewards.get("items", []): pay.append(Count.items(i[0], int(i[1])) if int(i[1]) > 1 else DB.item_name(i[0]))
-		line.call("Reward: " + ", ".join(pay + row.rewards.get("text", [])), Color("#000080"), 17)
-		if Goals.claimed(id, tier): line.call("Claimed.", Color("#8a7a5c"), 17)
-		elif Goals.tier_done(id, tier):
-			var b := Button.new()
-			b.text = "Claim the %s reward" % tier
-			b.custom_minimum_size.y = 32
-			b.focus_mode = Control.FOCUS_NONE
-			b.pressed.connect(func() -> void: Goals.claim(id, tier); open_tasks(id))
-			v.add_child(b)
+		var n := Goals.wants(id, tier)
+		var got := Goals.claimed(id, tier)
+		line.call(pay, "%s: %s" % ["The whole quilt" if n == all.size() else "%d patches" % n, Goals.pay(id, tier)], Color("#8a7a5c") if got else Color("#000080"), 16, 276.0)
+	# Every patch in words. The ones still to do come first.
+	var v := Ui.scroll(win, Rect2(330, 78, 312, 386))
+	v.add_theme_constant_override("separation", 4)
+	for done: bool in [false, true]:
+		for i in all.size():
+			var t: Array = all[i]
+			if Goals.is_done(t[0]) != done: continue
+			var l: Label = line.call(v, t[1] + Goals.progress(t), Color("#8a7a5c") if done else Color.BLACK, 17, 292.0)
+			l.mouse_filter = Control.MOUSE_FILTER_PASS
+			l.mouse_entered.connect(func() -> void: q.point(i))
+			q.words[i] = l
 
 ## Everything worth finding, dark until it has been found once.
 func open_log(section: String) -> void:

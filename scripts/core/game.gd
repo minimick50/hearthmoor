@@ -425,11 +425,11 @@ func event(id: String) -> void:
 		if t[0] == id:
 			tasks[id] = true
 			give("coins", 100)
-			say("Starter task complete: %s. Reward: 100 coins. (%d/%d)" % [t[1], tasks.size(), DB.TASKS.size()], Color("#7f0000"))
+			say("One of the first things: %s. That's 100 coins, and %d of %d." % [t[1], tasks.size(), DB.TASKS.size()], Color("#7f0000"))
 			Sfx.play("coins")
 			if tasks.size() == DB.TASKS.size():
 				give("coins", 5000)
-				say("You've finished every starter task! Bonus reward: 5,000 coins.", Color("#7f0000"))
+				say("That's every one of the first things done. Here's 5,000 coins. The rest is up to you.", Color("#7f0000"))
 			quests_changed.emit()
 
 ## Tells the rest of the game that the player did something. kind and what:

@@ -1579,17 +1579,33 @@ func test_ui() -> void:
 	for k: String in MapView.SYMBOLS: check(ResourceLoader.exists("res://assets/icons/%s.png" % MapView.SYMBOLS[k]), "picture for the map symbol " + k)
 	for id: String in DB.items: ItemSlot.details(id)
 	check(ItemSlot.details("steel_sword").size() > 4, "item details for a sword")
-	# Area tasks: each can be ticked off, and each tier pays once.
+	# Quilts: every patch can be sewn on, any of them will do, and each reward comes once.
 	for d: String in DB.DIARIES:
 		for tier: String in DB.DIARIES[d].tiers:
 			var row: Dictionary = DB.DIARIES[d].tiers[tier]
 			for t: Array in row.tasks:
 				var what: Variant = t[2].do[1]
 				for n in int(t[2].get("n", 1)): Goals.note(t[2].do[0], what[0] if what is Array else what, 1)
-				check(Goals.is_done(t[0]), "area task: " + t[1])
+				check(Goals.is_done(t[0]), "patch: " + t[1])
+				check(DB.icon(Goals.picture(t)) != null, "a picture for it")
 			for i: Array in row.rewards.items: check(DB.items.has(i[0]), "area reward exists: " + i[0])
 			hud.windows.open_tasks(d)
-			check(Goals.claim(d, tier) and not Goals.claim(d, tier), "%s %s pays once" % [d, tier])
+			check(Goals.claimed(d, tier) and not Goals.claim(d, tier), "%s %s pays by itself, once" % [d, tier])
+			check(Goals.pay(d, tier).length() > 5, "and says what: " + Goals.pay(d, tier))
+		check(Goals.whole(d) and Goals.short(d) == -1, "a whole quilt: " + d)
+	Game.goals.clear()
+	var hardest: Array = DB.DIARIES.vale.tiers.hard.tasks + DB.DIARIES.vale.tiers.medium.tasks
+	var wants := Goals.wants("vale", "easy")
+	for i in wants - 1: Game.goals[hardest[i][0]] = -1
+	Goals.settle("vale")
+	check(Goals.sewn("vale") == wants - 1 and Goals.short("vale") == 1 and not Goals.claimed("vale", "easy"), "one short of the first reward")
+	Game.goals[hardest[wants - 1][0]] = -1
+	Goals.settle_all()
+	check(Goals.claimed("vale", "easy") and not Goals.claimed("vale", "medium"), "any patches will do, even the hard ones")
+	Game.goals = {"claim_vale_medium": true}
+	Goals.settle_all()
+	check(Goals.claimed("vale", "medium") and not Goals.claimed("vale", "easy"), "nobody loses what they had before")
+	Game.goals.clear()
 	hud.windows.open_settings()
 	hud.close_windows()
 	hud.windows.open_map("land"); hud.windows.open_map("sea")

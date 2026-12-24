@@ -444,7 +444,7 @@ func spell_entries(s: Dictionary) -> Array:
 	return e
 
 # ---------------------------------------------------------------- quests and tasks
-## Which list the journal shows: "quests", "tasks" or "log".
+## Which list the journal shows: "quests", "tasks" (the quilts, and the first things to do) or "log".
 var journal := "quests"
 
 ## What is finished, and what has been begun.
@@ -456,7 +456,7 @@ func refresh_quests() -> void:
 	Ui.clear(c)
 	for i in 3:
 		var id: String = ["quests", "tasks", "log"][i]
-		var b := Ui.button(c, ["Quests", "Tasks", "Log"][i], Rect2(8 + i * 75, 6, 72, 28), func() -> void: journal = id; refresh_quests(), 17)
+		var b := Ui.button(c, ["Quests", "Quilts", "Log"][i], Rect2(8 + i * 75, 6, 72, 28), func() -> void: journal = id; refresh_quests(), 17)
 		if id == journal: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
 	var head := Ui.label(c, "", Vector2(0, 38), Ui.ORANGE, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(c, Rect2(8, 62, 222, 262))
@@ -498,16 +498,16 @@ func refresh_quests() -> void:
 					(last[0] as Button).add_theme_constant_override("icon_max_width", 15)
 					(last[0] as Button).tooltip_text = ", ".join(["level", "length", "region"].filter(func(f: String) -> bool: return DB.QUESTS[q].has(f)).map(func(f: String) -> String: return DB.QUESTS[q][f]))
 		"tasks":
-			head.text = "Starter tasks: %d of %d" % [Game.tasks.size(), DB.TASKS.size()]
-			for d: String in DB.DIARIES:
-				row.call("- %s -" % DB.DIARIES[d].name, Ui.ORANGE, func() -> void: hud.windows.open_tasks(d))
-				for tier: String in Goals.TIERS:
-					if not DB.DIARIES[d].tiers.has(tier): continue
-					var list: Array = DB.DIARIES[d].tiers[tier].tasks
-					var n: int = list.filter(func(t: Array) -> bool: return Goals.is_done(t[0])).size()
-					var waiting: bool = n == list.size() and not Goals.claimed(d, tier)
-					row.call("%s  %d/%d%s" % [Goals.TIER_NAMES[tier], n, list.size(), "  Claim!" if waiting else ""], DONE if n == list.size() else (SOME if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
-			row.call("- Starter tasks -", Ui.ORANGE, Callable())
+			var sewn := 0
+			var of := 0
+			for d: String in Goals.order():
+				var n := Goals.sewn(d)
+				var all := Goals.patches(d).size()
+				sewn += n
+				of += all
+				row.call("%s  %d/%d" % [DB.DIARIES[d].name, n, all], DONE if n == all else (SOME if n > 0 else Color("#e0d4b8")), func() -> void: hud.windows.open_tasks(d))
+			head.text = "%d of %d patches" % [sewn, of]
+			row.call("- First things: %d of %d -" % [Game.tasks.size(), DB.TASKS.size()], Ui.ORANGE, Callable())
 			for t: Array in DB.TASKS:
 				var ok: bool = Game.tasks.has(t[0])
 				row.call("%s" % t[1], DONE if ok else Color("#e0d4b8"), func() -> void: Game.say("%s: %s%s" % [t[2], t[1], " (done)" if ok else ". Reward: 100 coins."]))

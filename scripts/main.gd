@@ -101,6 +101,7 @@ func begin() -> void:
 	Hunter.bring_home()
 	Crowd.start()
 	Packs.started()
+	Goals.settle_all()
 	Settings.apply()
 	Belt.fill()
 	hud.card.dress()

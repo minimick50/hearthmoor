@@ -30,7 +30,7 @@ func tables() -> Dictionary:
 	for d in R.ALL:
 		things["dl_in_%d" % d.lv] = {"name": "%s (level %d)" % [d.mouth[1], d.lv], "model": d.mouth[0], "opt": ["Enter", "Look-at"], "ex": "%s. Orla has chalked %d on it." % [d.name, d.lv], "h": TALL.get(d.mouth[0], 1.6), "size": WIDE.get(d.mouth[0], [3, 2])}
 		things["dl_gate_%d" % d.lv] = {"name": "Heavy door", "model": "shut_door", "opt": ["Look-at"], "ex": "It's waiting for something to happen in this room.", "h": 2.4, "gate": true, "if": shut.bind(d.lv)}
-	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % d.name, {"do": ["delve", str(d.lv)]}])
+	var lvs := func(a: int, b: int) -> Array: return R.ALL.filter(func(d: Dictionary) -> bool: return d.lv >= a and d.lv <= b).map(func(d: Dictionary) -> Array: return ["dl_t%d" % d.lv, "Clear %s" % String(d.name).replace("The ", "the "), {"do": ["delve", str(d.lv)]}])
 	return {"NPCS": R.npcs(Bosses.brain), "LOOKS": R.LOOKS, "OBJECTS": things,
 		"GLOW": {"dl_out": [2.2, 7.0, 1.7, "#ffe9b8"], "lt_honey": [1.4, 6.5, 2.2, "#ffb040"], "lt_drowned": [1.4, 6.5, 2.0, "#8fe8d8"], "lt_star": [0.9, 6.0, 1.9, "#c8b0ff"], "lt_ice": [0.9, 6.0, 1.6, "#a8e0ff"]},
 		"TRACKS": {"under": ["Candle, String, Biscuit", "The Unders, near the top."], "under_deep": ["No Candle", "The Unders, further down."]},

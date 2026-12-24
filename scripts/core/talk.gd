@@ -246,7 +246,7 @@ func guide() -> void:
 					Game.hud.windows.open_next()
 					return
 				if not Quest.started("keeping"): await npc("See the cold hearth in the middle of the square? The town is named after it. Wilf Tallow wants it lit again, and he can't do it on his own. You've an axe and a tinderbox. I'd start there.")
-				await npc("Supper is mudlings, if you net some at the docks and cook them on a fire. After that, follow your nose. The Journal has a page of starter tasks, and each of them pays 100 coins.")
+				await npc("Supper is mudlings, if you net some at the docks and cook them on a fire. After that, follow your nose. The Journal has a page of first things to do, and each of them pays 100 coins.")
 			1:
 				await npc("Left Luggage is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
