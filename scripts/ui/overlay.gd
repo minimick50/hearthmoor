@@ -13,7 +13,7 @@ var action_ui: Array = []
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	Game.xp_gained.connect(func(s: String, a: float) -> void: drops.append([s, a, 0.0 - drops.size() * 0.18]))
+	Game.xp_gained.connect(_learned)
 
 func hitsplat(e: Mover, n: int) -> void: splats.append([e, n, 0.0, randf_range(-8, 8)])
 ## A word that jumps up over somebody's head.
@@ -24,6 +24,17 @@ func ping(who: String, at: Vector3) -> void:
 	pings = pings.filter(func(p: Array) -> bool: return p[0] != who) + [[who, at, 0.0]]
 	Sfx.play("bell", 0.35)
 func click_marker(p: Vector3, col := Color.YELLOW) -> void: marks = [[p, 0.0, col]]
+
+## A line for each skill, for as long as more of it keeps coming.
+func _learned(skill: String, amount: float) -> void:
+	for d: Array in drops:
+		if d[0] != skill: continue
+		d[1] += amount
+		d[2] = minf(d[2], 0.25)
+		return
+	var row := 0
+	while drops.any(func(d: Array) -> bool: return d[3] == row): row += 1
+	drops.append([skill, amount, 0.0, row])
 
 func _process(delta: float) -> void:
 	for s: Array in splats: s[2] += delta
@@ -157,9 +168,8 @@ func _draw() -> void:
 		draw_polyline(pts, Color(Color("#ff8a50") if m[2] == Color.RED else Color("#ffe39a"), 1.0 - t * t), 3.0, true)
 	# What you have just learned, under the name card.
 	for d: Array in drops:
-		if d[2] < 0.0: continue
 		var a := clampf(2.2 - d[2], 0.0, 1.0)
-		var y: float = (Game.hud.party.position.y + Game.hud.party.size.y + 16.0 if Game.hud.party.visible else 124.0) + minf(1.0, d[2] / 0.25) * 6.0 + d[2] * 16.0
+		var y: float = (Game.hud.party.position.y + Game.hud.party.size.y + 16.0 if Game.hud.party.visible else 124.0) + minf(1.0, d[2] / 0.25) * 6.0 + d[3] * 23.0
 		draw_texture_rect(Game.hud.skill_icon(d[0]), Rect2(30, y - 16, 21, 21), false, Color(1, 1, 1, a))
 		say(self, Vector2(56, y), "+" + ("%.1f" % d[1]).trim_suffix(".0"), Color(Color("#ffe39a"), a), 18)
 	var top: Array = action_ui if not action_ui.is_empty() else action

@@ -82,7 +82,7 @@ func run(id: String, opt: String) -> void:
 					2:
 						await npc("Bronze rings, and it puts them off. Iron's cold, and anything that ought to be dead can't stand it. Steel keeps its edge.")
 						await npc("Dusksteel's best at dusk and dawn. Nightsteel, after dark, or down a hole. Sunsteel wants the sun on it. So look at the sky before you go out, and at your feet before you go down.")
-					_: return
+					_: break
 		"gardener":
 			await npc("Hello, dear! Help yourself to the patches. They're anybody's.")
 			await npc("Rake the weeds out, plant a seed with a dibber, and come back when it's grown. Vegetables want digging up with a spade.")

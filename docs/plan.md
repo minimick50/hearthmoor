@@ -121,4 +121,13 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Mote wells** run high in their own weather and at their own hour (`Wells`).
 - Own numbers for the first monsters, gems and logs. Errands and grapnels at sea, a dinghy, a smack and a packet, Who's Who for the rankings, and quests that say how long they take in words.
 
-Still close to the example, for another time: the four ways to fight and which skill each one trains, and weapons and armour that come in six metals.
+## 6.4: how you fight, and with what
+
+- **No more styles** (`scripts/core/moods.gd`). What is learned goes by the model of the weapon (`Moods.BRAWN`: how much of it is Brawn), by a lid on the arm, and by what misses you. `Game.combat_style` is now a mood, 0 to 3, and it stays the same when you change weapon. A new kind of weapon needs a row in `BRAWN` and in `CharModel.CARRY`.
+- **Fitting your hand**: blows landed, by the model of the weapon, in `Game.flags.handy`.
+- **Metals** (`scripts/core/metals.gd`): each has something of its own, and four keep hours. A metal is found by a word in the id, so `tr_cobalt_dart` counts. `UNEASY` is who cold iron works on: add to it when there is a new ghost.
+- **Kitchen things** (`tools/packs/kitchen.py`): ids and recipes are the old ones (`steel_sword` is a carver). `KITCHEN` in `tools/item_texts.py` says what each looks like. Kingsblade and a few others with a name of their own are still swords.
+- Bows are a tick faster than their numbers say (`DB._ready`), which is what the old Quick style did.
+- The hardest blow is no longer rounded down: which way it goes is luck (`Combat.lucky`), so every point counts.
+
+Still close to the example, for another time: skills that go up by the same few actions repeated, and shops that sell a bit of everything.
