@@ -218,9 +218,11 @@ func _halo() -> MeshInstance3D:
 				var c := Color(warm, ring[2]); var d := Color(warm, ring[3])
 				l.append([a * ring[0], a * ring[1], b * ring[1], c, d, d])
 				if ring[0] > 0.0: l.append([a * ring[0], b * ring[1], b * ring[0], c, d, c])
-		_glow = Fx.tris(l).mesh
-		_shine = Fx.paint()
+		var made := Fx.tris(l)
+		_glow = made.mesh
+		_shine = made.material_override
 		_shine.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		made.free()
 	var m := MeshInstance3D.new()
 	m.mesh = _glow
 	m.material_override = _shine
