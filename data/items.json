@@ -3018,7 +3018,7 @@
  },
  "staff_air": {
   "name": "Breeze staff",
-  "examine": "There's always a breeze in it. Spells get their breeze motes for nothing.",
+  "examine": "There's always a breeze in it. It likes to have its breeze motes back.",
   "value": 1350,
   "model": "staff",
   "col": "#7a5230",
@@ -3040,7 +3040,7 @@
  },
  "staff_water": {
   "name": "Rill staff",
-  "examine": "It drips. Spells get their rill motes for nothing.",
+  "examine": "It drips. It likes to have its rill motes back.",
   "value": 1350,
   "model": "staff",
   "col": "#7a5230",
@@ -3062,7 +3062,7 @@
  },
  "staff_earth": {
   "name": "Loam staff",
-  "examine": "There's soil in the grain. Spells get their loam motes for nothing.",
+  "examine": "There's soil in the grain. It likes to have its loam motes back.",
   "value": 1350,
   "model": "staff",
   "col": "#7a5230",
@@ -3084,7 +3084,7 @@
  },
  "staff_fire": {
   "name": "Ember staff",
-  "examine": "The end glows. Spells get their ember motes for nothing.",
+  "examine": "The end glows. It likes to have its ember motes back.",
   "value": 1350,
   "model": "staff",
   "col": "#7a5230",

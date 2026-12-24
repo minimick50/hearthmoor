@@ -108,6 +108,8 @@ var blows := 1
 var open := -1
 ## The tick until which it is too wet to hit properly.
 var soaked := -1
+## The motes that a staff will want back: {mote: how many}.
+var motes: Dictionary = {}
 ## Something with "work" in its row is not fought: people work on it, and its hitpoints are how much is left to do.
 func attackable() -> bool: return max_hp > 0 and not hiding and not def.has("work")
 func examine() -> String: return def.disguise.examine if hiding else def.get("examine", "")

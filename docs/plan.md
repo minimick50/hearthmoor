@@ -145,4 +145,11 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The Long Cape** (`scripts/core/cape.gd`), instead of a cape for each skill. `Game.flags.cape` is the skills in it, from the top down, and `Game.look.bands` is the same as letters, for friends. Each band is a part of its own in `char_person.glb`. Old capes turn into bands when a save is opened.
 - **Felling and splitting** (`scripts/core/toil.gd`). `level` in `DB.TREES` and `DB.ROCKS` is where it stops being hard work, not a lock: every eight levels short of it halves what a blow does, and past twelve minutes there is no starting. `logs` and `lumps` are what is in one. Experience comes with every blow, and what was done stays done (`WorldObject.work`). If a friend finishes it first, you still get your share.
 
-Still close to the example, for another time: fishing spots with a level each, burying bones, and staves that save you motes.
+## 6.7: fishing, graves and staves
+
+- **Fishing** (`scripts/core/reel.gd`). `Reel.fish` is what is on the line and `Reel.line` is how far in it is. The level in `DB.FISHING` is where a fish stops being hard work. `Reel.BIGGER` says who eats whom. A test keeps what each kind of fishing teaches near to what it always did.
+- **Graves** (`scripts/core/graves.gd`). They aren't saved, and they go after five minutes. `Game.flags.names` and `names_xp` are the book, which is read out at an altar at home instead of putting bones on it.
+- **Staves** (`Actions.spend_runes`, `Combat._motes_home`). `infinite` on a staff is the kind of mote that it wants back. `Npc.motes` remembers what has been thrown.
+- **The ring** can be asked for now: `Stroke.ask(word, what to do if it's caught)`.
+
+Nothing big is left that works like the example. What is still near it is ordinary for this kind of game: skills with levels, making things from other things, and a place to keep what you own.

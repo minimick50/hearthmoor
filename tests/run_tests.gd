@@ -279,6 +279,90 @@ func test_reach() -> void:
 	p.walk_to(Vector2i(100, 28))
 	check(until(func() -> bool: return p.path.is_empty(), 400) and p.tile == Vector2i(100, 28), "walk from town to the mine, ended at %s" % p.tile)
 
+## One fish at a time, and it has to be brought in.
+func reel() -> void:
+	fresh(1)
+	Game.add_item("net")
+	var o := obj("fish_net")
+	near(o); p.interact(o, "Net"); ticks(8)
+	check(p.activity.is_valid() and Reel.on(o) and Reel.line > 0.0 and Reel.line < 1.0 and Game.xp.fishing > 0.0, "something's on the line: %s %.2f" % [Reel.fish, Reel.line])
+	p.stop()
+	fresh(1); Game.add_item("harpoon"); o = obj("fish_deep"); near(o); p.interact(o, "Harpoon"); ticks(8)
+	check(not p.activity.is_valid() and "nearer level %d Angling" % DB.FISHING.Harpoon["catch"][-1][1] in log_lines[-1], "a barrelfish only laughs at a beginner: %s" % log_lines[-1])
+	# A stronger fish than you ought to have
+	fresh(22); Game.add_item("harpoon"); near(o); p.interact(o, "Harpoon")
+	check(until(func() -> bool:
+		Game.hp = Game.max_hp()
+		if not p.activity.is_valid() and p.target == null: p.interact(o, "Harpoon")
+		return Game.has("raw_tuna"), 1500), "ten levels short, and it still comes in sooner or later")
+	# Something bigger
+	fresh(40); Game.add_item("net"); o = obj("fish_net"); near(o); Actions.fish(o, "Net"); p.activity.call()
+	var turned := false
+	for i in 400:
+		Reel.fish = Reel.row("raw_anchovies"); Reel.line = 0.5
+		Reel._taken()
+		if Reel.fish[0] == "raw_herring": turned = true; break
+	check(turned and Reel.line == 0.0 and "hold of" in log_lines[-1], "something bigger takes the little one")
+	Reel._hold = true; p.activity.call()
+	check(Game.has("raw_herring") and Reel.fish.is_empty(), "and hanging on brings it straight in")
+	for id: String in Reel.BIGGER: check(not Reel.row(id).is_empty() and not Reel.row(Reel.BIGGER[id]).is_empty() and int(Reel.row(Reel.BIGGER[id])[1]) >= int(Reel.row(id)[1]) - 8, "%s is eaten by something" % id)
+	# It pays about what it always has, at every level.
+	for q: Array in [[1, "Net"], [20, "Lure"], [40, "Lure"], [45, "Harpoon"], [60, "Harpoon"], [85, "Harpoon"], [99, "Cage"]]:
+		var lv: int = q[0]
+		var l: Array = DB.FISHING[q[1]]["catch"]
+		fresh(lv)
+		lv = Game.lvl("fishing")
+		var was := 0.0
+		var left := 1.0
+		for c: Array in l:
+			if lv < int(c[1]): continue
+			var ch := clampf(0.28 + (lv - int(c[1])) * 0.009, 0.0, 0.85)
+			was += left * ch * float(c[2]); left *= 1.0 - ch
+		var now := 0.0
+		var goes := 0.0
+		for i in 4000: var c := Reel.bite(l); now += float(c[2]); goes += 1.0 / Reel.pull(int(c[1]), l)
+		check(now / goes > was * 0.78 and now / goes < was * 1.25, "%s at level %d teaches %.1f a go, and used to teach %.1f" % [q[1], lv, now / goes, was])
+	fresh()
+
+## A grave stays for a while, does better in company, and gives a bit of candle back.
+func graves() -> void:
+	fresh(40)
+	p.teleport(Vector2i(63, 81))
+	Game.add_item("bones", 3); Game.add_item("big_bones", 2)
+	var x: float = Game.xp.prayer
+	Game.prayer_points = 1.0
+	Actions.item_action(slot("bones"), "Bury"); ticks(10)
+	var g := Graves.near(p.tile)
+	check(g != null and int(g.data["in"]) == 3 and Game.count("big_bones") == 2 and not Game.has("bones"), "three bones in one grave, and the big ones still in the satchel")
+	check(is_equal_approx(Game.xp.prayer - x, DB.BONES.bones * (1.0 + 1.03 + 1.06)), "they do better in company: %s" % (Game.xp.prayer - x))
+	Actions.item_action(slot("big_bones"), "Bury"); ticks(8)
+	check(int(g.data["in"]) == 5 and Graves.all.size() == 1, "there's room in it for more")
+	ticks(40)
+	check(Game.prayer_points >= 1.0 + 3 * Graves.light("bones") + 2 * Graves.light("big_bones") - 0.5 and int(g.data["light"]) == 0, "standing by it gives the candle back, and then it's done: %s" % Game.prayer_points)
+	near(g); p.interact(g, "Read-marker"); ticks(3)
+	check("5 of them" in log_lines[-1], "it says how many: %s" % log_lines[-1])
+	p.stop(); ticks(Graves.STAYS + 5)
+	check(Graves.near(p.tile, 50) == null and (not is_instance_valid(g) or g.is_queued_for_deletion()), "and after a while it's grass again")
+	fresh()
+
+## Motes that were thrown come back to a staff of their own kind.
+func staves() -> void:
+	fresh(60)
+	Game.equip = {"weapon": {"id": "staff_air", "qty": 1}}
+	Game.add_item("air_rune", 30); Game.add_item("mind_rune", 30); Game.add_item("water_rune", 30)
+	check(not Charms.pay({"air_rune": 31}, true, true).is_empty() and Charms.pay({"air_rune": 31}, true) == "", "a staff only does without for what isn't thrown")
+	var n := npc("goblin"); near(n); n.max_hp = 500; n.hp = 500
+	for i in 6: Combat.player_attack(p, n, "air_strike")
+	Combat.player_attack(p, n, "water_strike")
+	var spent := 30 - Game.count("air_rune")
+	check(spent >= 4 and int(n.motes.get("air_rune", 0)) == spent and not n.motes.has("water_rune"), "six puffs take breeze motes: %d" % spent)
+	Combat._motes_home(n)
+	check(Game.count("air_rune") == 30 and Game.count("water_rune") < 30 and n.motes.is_empty(), "and they come back when it goes down, and the others don't")
+	Combat.player_attack(p, n, "air_strike"); Game.equip.erase("weapon"); Combat._motes_home(n)
+	check(Game.count("air_rune") < 30, "not without the staff")
+	n.max_hp = int(n.def.hp); n.hp = n.max_hp; p.stop()
+	fresh()
+
 ## Trees come down whole and rocks fall open, and nothing is locked.
 func toil() -> void:
 	fresh(1)
@@ -394,6 +478,9 @@ func test_skills() -> void:
 	near(obj("yew")); p.interact(obj("yew"), "Chop down"); ticks(8)
 	check(not p.activity.is_valid() and ("nearer level %d Woodcraft" % DB.TREES.yew.level) in log_lines[-1], "a yew doesn't notice a beginner")
 	toil()
+	reel()
+	graves()
+	staves()
 	fresh()
 	near(obj("tree")); p.interact(obj("tree"), "Chop down"); ticks(5)
 	check("need an axe" in log_lines[-1], "no axe, no chopping")
@@ -480,7 +567,7 @@ func test_skills() -> void:
 		fresh(); Game.add_item("grimy_" + h[0]); Actions.item_action(0, "Clean")
 		check(Game.has(h[0]), "clean " + h[0])
 	for b: String in DB.BONES:
-		fresh(); var x: float = Game.xp.prayer; Game.add_item(b); Actions.item_action(0, "Bury")
+		fresh(); var x: float = Game.xp.prayer; Game.add_item(b); Actions.item_action(0, "Bury"); ticks(4)
 		check(is_equal_approx(Game.xp.prayer - x, DB.BONES[b]) and not Game.has(b), "bury " + b)
 	for l: String in DB.LOGS:
 		fresh(); p.teleport(Vector2i(63, 81)); Game.add_item("tinderbox"); Game.add_item(l); var x: float = Game.xp.firemaking
@@ -1004,9 +1091,17 @@ func test_house() -> void:
 	# What the furniture does.
 	Game.inv.fill(null)
 	var al := spot("altar")
+	Game.flags.erase("names"); Game.flags.erase("names_xp")
 	Game.add_item("big_bones", 4); near(al); x = Game.xp.prayer
-	p.interact(al, "Use", slot("big_bones")); ticks(30)
-	check(not Game.has("big_bones") and is_equal_approx(Game.xp.prayer - x, DB.BONES.big_bones * 3.5 * 4), "offer bones at the altar, got %s" % (Game.xp.prayer - x))
+	p.interact(al, "Use", slot("big_bones")); ticks(6)
+	check(Game.count("big_bones") == 4 and "names" in log_lines[-1], "the altar at home isn't for bones")
+	Actions.item_action(slot("big_bones"), "Bury"); ticks(14)
+	check(Game.count("big_bones") == 4 and "floorboards" in log_lines[-1], "nor is the floor")
+	p.stop(); p.teleport(Vector2i(63, 81))
+	Actions.item_action(slot("big_bones"), "Bury"); ticks(14)
+	check(not Game.has("big_bones") and Graves.names() == 4, "four long bones are four names")
+	x = Game.xp.prayer; near(al); p.interact(al, "Read-names"); ticks(12)
+	check(Graves.names() == 0 and is_equal_approx(Game.xp.prayer - x, DB.BONES.big_bones * 2.5 * 4), "reading them out at the best altar gives two and a half times as much again, got %s" % (Game.xp.prayer - x))
 	Game.clock += 1000.0
 	near(spot("larder")); p.interact(spot("larder"), "Take-food"); ticks(3)
 	check(Game.count("flour") == 2 and Game.count("egg") == 2, "the oak larder gives two of each")

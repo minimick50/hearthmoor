@@ -112,6 +112,9 @@ static func details(id: String) -> Array:
 	if whole != "":
 		out.append(["Set of 3: %s" % Sets.ALL[whole][0], Color("#5a3a7a")])
 		out.append(["You have %d of 3 on" % Sets.count(whole), Color("#005f00") if Sets.on() == whole else Color("#6a5a40")])
+	if it.has("infinite"):
+		var motes := Count.items(it.infinite, 2).substr(2)
+		out.append(["%s come back when what you threw them at goes down. Other spells take none" % (motes.left(1).to_upper() + motes.substr(1)), Color("#7a4a00")])
 	if id == LongCape.ID:
 		out.append(["%d of %d bands" % [LongCape.sewn().size(), DB.SKILLS.size()], Color("#5a3a7a")])
 		out.append(["While worn: the knack of every skill in it is two ranks better", Color("#7a4a00")])

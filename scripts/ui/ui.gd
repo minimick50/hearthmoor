@@ -219,7 +219,7 @@ static func clear(n: Node) -> void:
 ## The scripts know each deed by one name. This is what it says on the card.
 const DEEDS := {"Salvage": "Haul up", "Talk-to": "Talk", "Walk here": "Walk", "Sail here": "Sail", "Examine": "Look closely", "Attack": "Fight", "Chop down": "Fell", "Chop": "Fell", "Mine": "Dig", "Prospect": "Look over", "Pickpocket": "Pick a pocket",
 	"Wield": "Take in hand", "Wear": "Put on", "Take": "Pick up", "Look-up": "In the monster book", "Look-at": "Look at", "Exchange": "Look at the pegs", "Autocast": "Always cast", "Assignment": "Ask for a job", "Trade": "See what's for sale", "Bank": "Open Left Luggage", "Offer": "Sell", "Value": "Ask the price",
-	"Bury": "Lay to rest", "Pray-at": "Rest at", "Climb-up": "Climb up", "Climb-down": "Climb down", "Pick-lock": "Pick the lock", "Drink": "Have a sip", "Empty": "Empty out", "Net": "Fish with a net", "Bait": "Fish with bait", "Lure": "Fish with a fly", "Cage": "Fish with a pot", "Harpoon": "Fish with a fish spear"}
+	"Bury": "Lay to rest", "Read-marker": "Read the marker", "Read-names": "Read the names out", "Pray-at": "Rest at", "Climb-up": "Climb up", "Climb-down": "Climb down", "Pick-lock": "Pick the lock", "Drink": "Have a sip", "Empty": "Empty out", "Net": "Fish with a net", "Bait": "Fish with bait", "Lure": "Fish with a fly", "Cage": "Fish with a pot", "Harpoon": "Fish with a fish spear"}
 static func deed(v: String) -> String:
 	if DEEDS.has(v): return DEEDS[v]
 	if v.begins_with("Withdraw-"): return "Take " + v.substr(9).to_lower()

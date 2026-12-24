@@ -96,7 +96,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	var speed: int = cast_speed(spell) if kind == "magic" else Game.weapon().get("speed", 4)
 	if kind == "magic":
 		if not Actions.can_cast(spell): return false
-		Actions.spend_runes(spell)
+		Actions.spend_runes(spell, n)
 	elif kind == "ranged":
 		var thrown: bool = Game.weapon().get("thrown", false)
 		if not thrown and not Game.equip.has("ammo"):
@@ -265,6 +265,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			Game.note("rare", d[0])
 			Sfx.jingle("rare_drop")
 	Field.beaten(n)
+	_motes_home(n)
 	if n.id == "goblin" and Game.quests.ledger == 1 and not Game.has("stolen_ledger"):
 		if int(Game.kills.goblin) % 3 == 0 or randf() < 0.3:
 			Game.world.drop_item("stolen_ledger", 1, n.center_tile())
@@ -275,6 +276,35 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 			Game.set_quest("king", 4)
 			Game.say("The Hollow King falls. You take his crown.", Color("#7f0000"))
 		Game.big_news = Game.ticks
+
+## The motes that were thrown at it go back to a staff of their own kind.
+static func _motes_home(n: Npc) -> void:
+	var kind: String = Game.weapon().get("infinite", "")
+	var back := int(n.motes.get(kind, 0))
+	n.motes.clear()
+	if back <= 0: return
+	Game.give(kind, back)
+	if int(Game.flags.get("motes_told", 0)) < 3:
+		Game.flags["motes_told"] = int(Game.flags.get("motes_told", 0)) + 1
+		Game.say("%s come back to your staff." % Count.items(kind, back))
+	if DisplayServer.get_name() == "headless" or not n.awake: return
+	var col: Color = {"air_rune": Color("#e8eef5"), "water_rune": Color("#6fa0ff"), "earth_rune": Color("#c09a58"), "fire_rune": Color("#ff9a4a")}.get(kind, Color("#e8d8ff"))
+	for i in mini(9, 3 + back / 3):
+		var m := MeshInstance3D.new()
+		var b := SphereMesh.new()
+		b.radius = 0.055; b.height = 0.11; b.radial_segments = 6; b.rings = 3
+		m.mesh = b
+		m.material_override = Models.tinted(col, true)
+		Game.world.effects.add_child(m)
+		var from := n.position + Vector3(randf_range(-0.4, 0.4), randf_range(0.2, 1.0), randf_range(-0.4, 0.4))
+		var up := from + Vector3(randf_range(-0.5, 0.5), 1.2, randf_range(-0.5, 0.5))
+		m.position = from
+		var t := m.create_tween()
+		t.tween_interval(i * 0.05)
+		t.tween_method(func(f: float) -> void:
+			var to := Game.player.position + Vector3(0, 1.3, 0)
+			m.position = from.lerp(up, f).lerp(up.lerp(to, f), f), 0.0, 1.0, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_callback(m.queue_free)
 
 static func roll_drops(def: Dictionary) -> Array:
 	var out: Array = []

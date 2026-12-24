@@ -29,6 +29,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Chop down": chop(o)
 		"Mine": mine(o)
 		"Prospect": Toil.look(o)
+		"Read-marker": Graves.read(o)
 		"Net", "Bait", "Lure", "Cage", "Harpoon": fish(o, opt)
 		"Bank":
 			Game.hud.open_bank()
@@ -92,33 +93,7 @@ static func _end_gather() -> bool:
 	Game.player.refresh_gear()
 	return false
 
-static func fish(o: WorldObject, opt: String) -> void:
-	var f: Dictionary = DB.FISHING[opt]
-	var low: Array = f["catch"][-1]
-	if not need("fishing", low[1], "fish here like that"): return
-	if not Game.has(f.tool): Game.say("You need a %s to fish here." % Count.thing(f.tool)); return
-	if f.bait != "" and not Game.has(f.bait): Game.say("You don't have any %s left." % Count.thing(f.bait)); return
-	if not Game.room_for(low[0]): Game.no_room("There's no room left for fish."); return
-	Game.say("You settle down to wait for a bite.")
-	var p: Player = Game.player
-	p.model.hold({"net": "", "lobster_pot": ""}.get(f.tool, f.tool), "")
-	p.face_target = o
-	Sfx.play("splash", 0.6)
-	p.start("fish", 5, func() -> bool:
-		if f.bait != "" and not Game.has(f.bait): Game.say("You've run out of %s." % Count.thing(f.bait)); return _end_gather()
-		for c: Array in f["catch"]:
-			if Game.lvl("fishing") < int(c[1]): continue
-			if randf() < clampf(0.28 + (Game.cur("fishing") + Crowd.company("fish") - int(c[1])) * 0.009, 0.0, 0.85) * Weather.help("fish"):
-				if f.bait != "": Game.remove_item(f.bait)
-				Game.gather(c[0])
-				Game.say("Into the bag: %s." % Count.thing(c[0]).replace("raw ", ""))
-				Game.add_xp("fishing", c[2])
-				Game.event("fish")
-				Game.note("fish", c[0])
-				Sfx.play("splash", 0.5)
-				break
-		if not Game.room_for(low[0]): Game.no_room("There's no room left for fish."); return _end_gather()
-		return true)
+static func fish(o: WorldObject, opt: String) -> void: Reel.begin(o, opt)
 
 static func pick(o: WorldObject) -> void:
 	var id := "coconut" if o.id == "palm" else o.id
@@ -504,17 +479,7 @@ static func item_action(slot: int, opt: String) -> void:
 			p.eat_cd = 3
 			drink(slot, it)
 		"Wield", "Wear": Game.equip_slot(slot)
-		"Bury":
-			if p.busy > 0: return
-			p.stop()
-			p.busy = 2
-			Game.remove_at(slot)
-			p.model.play("bend", 0.9)
-			Sfx.play("bury")
-			Game.add_xp("prayer", DB.BONES[id])
-			Game.event("bury")
-			Game.note("bury", id)
-			Game.say("You lay the bones in the ground.")
+		"Bury": Graves.dig(id)
 		"Clean":
 			clean_herb(slot)
 		"Light": light(slot)
@@ -594,7 +559,7 @@ static func use_on(e: Entity, slot: int) -> void:
 		var o := e as WorldObject
 		var st: String = o.def.station
 		if o.id == "house_spot" and House.tier(o.data.pid) > 0:
-			if o.data.kind == "altar" and DB.BONES.has(id): House.offer(id); return
+			if o.data.kind == "altar" and DB.BONES.has(id): Game.say("Not on the furniture. Lay them to rest somewhere nice, and then come and read their names out."); return
 			if o.data.kind == "sink" or (o.data.kind == "garden" and House.tier(o.data.pid) > 1): fill_all(); return
 			if o.data.kind == "strongbox": Game.hud.open_bank(); return
 		if o.id == "house_spot" and House.tier(o.data.pid) == 0: House.use(o, "Build"); return
@@ -678,6 +643,7 @@ static func _npc(n: Npc, opt: String) -> void:
 			Talk.start(n, opt)
 
 # ---------------------------------------------------------------- magic
+## A staff looks after one kind of mote. A spell that isn't thrown at anybody takes none of them. What is thrown at somebody comes back when they go down.
 static func rune_free(r: String) -> bool: return Game.weapon().get("infinite", "") == r
 
 static func can_cast(id: String, quiet := false) -> bool:
@@ -688,14 +654,16 @@ static func can_cast(id: String, quiet := false) -> bool:
 	if s.has("quest") and not Quest.done(s.quest):
 		if not quiet: Game.say("You need to finish %s before you can use this spell." % DB.QUESTS[s.quest].name)
 		return false
-	var short := Charms.pay(s.runes, true)
+	var short := Charms.pay(s.runes, true, s.type == "combat")
 	if short != "" and not quiet: Game.say("You're short of %ss for that." % Count.thing(short))
 	return short == ""
 
-static func spend_runes(id: String) -> void:
+static func spend_runes(id: String, n: Npc = null) -> void:
 	var s := DB.spell(id)
 	if Knacks.lucky("magic") or Sets.spares("motes"): return
-	Charms.pay(s.runes)
+	Charms.pay(s.runes, false, s.type == "combat")
+	var kind: String = Game.weapon().get("infinite", "")
+	if n != null and s.type == "combat" and s.runes.has(kind): n.motes[kind] = int(n.motes.get(kind, 0)) + int(s.runes[kind])
 
 static func cast_self(id: String) -> void:
 	var s := DB.spell(id)

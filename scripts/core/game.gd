@@ -129,6 +129,8 @@ func new_game() -> void:
 	Beat.reset()
 	Stroke.reset()
 	LongCape.fit()
+	Graves.clear()
+	Reel.fish = []
 	belt = []
 	lap_step = 0
 	laps = 0

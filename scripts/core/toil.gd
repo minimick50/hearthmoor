@@ -9,8 +9,6 @@ const SOFT := 8.0        # every so many levels short halves what a blow does
 const CLEAN := 1         # logs more for a clean fall
 const CRACK := 0.5       # of a lump, for hitting the crack
 
-## What the ring that is open now is for: nothing much, or the one that counts.
-static var big := false
 static var _said := 0
 
 ## Everything there is to know about a job: what comes out, how many, how hard it is.
@@ -57,7 +55,6 @@ static func begin(o: WorldObject, s: Dictionary) -> void:
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[tool] + "_" + s.tool, "")
 	p.face_target = o
-	big = false
 	p.start(s.act, every(s, tool), func() -> bool: return _blow(o, s, tool))
 
 static func _blow(o: WorldObject, s: Dictionary, tool: int) -> bool:
@@ -87,15 +84,11 @@ static var _hit := false
 static func _ring(o: WorldObject, s: Dictionary, was: float, p: float) -> void:
 	var at := float(s.n) - 1.6 * p if s.act == "chop" else float(s.n) * 0.5
 	if p * 3.0 > float(s.n) or was >= at or o.work < at or not Stroke.working(): return
-	big = true
-	Stroke.left = Stroke.OPEN
+	Stroke.ask("Timber!" if s.act == "chop" else "The crack!", func() -> void: _hit = true)
 	Sfx.play("door" if s.act == "chop" else "mine", 0.6)
 	if _said < 2:
 		_said += 1
 		Game.say("It's going! Catch this one for a clean fall." if s.act == "chop" else "There's a crack in it. Catch this one, and hit it there.", Color("#7f0000"))
-
-## Told by Stroke that the ring was caught.
-static func struck() -> void: _hit = big; big = false
 
 ## Everything that was in it, all at once.
 static func _down(o: WorldObject, s: Dictionary, clean: bool) -> bool:

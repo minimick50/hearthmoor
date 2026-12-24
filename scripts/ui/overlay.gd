@@ -59,6 +59,8 @@ func _bar(p: Vector2, w: float, f: float) -> void:
 	draw_style_box(_trough, Rect2(p.x - w / 2.0 - 2.0, p.y - 8.0, w + 4.0, 9.0))
 	if f > 0.0: _wool.bg_color = Color("#d4563a").lerp(Color("#8fbf6a"), clampf(f * 1.4 - 0.2, 0.0, 1.0)); draw_style_box(_wool, Rect2(p.x - w / 2.0, p.y - 6.0, maxf(4.0, w * f), 5.0))
 
+static var _pulled := 0.0
+static var _what := ""
 func _rounds(p: Vector2, n: int, done: float, col: Color) -> void:
 	for i in n:
 		var c := p + Vector2((i - (n - 1) / 2.0) * 17.0, 0)
@@ -126,6 +128,29 @@ func _draw() -> void:
 		var of := int(DB.TREES[o.def["as"]].logs) if o.def["as"] in DB.TREES else int((DB.ROCKS.get(o.id.trim_prefix("rock_"), {}) as Dictionary).get("lumps", 0))
 		var at := o.position + Vector3(0, 2.3 if wood else 1.35, 0)
 		if of > 0 and not cam.is_position_behind(at): _rounds(cam.unproject_position(at), of, o.work, Color("#e0b06a") if wood else Color("#b9c4d6"))
+	# The line, and whatever is on the end of it.
+	if job is WorldObject and Reel.on(job) and Game.player.activity.is_valid():
+		var from: Vector3 = job.position
+		var way := (from - Game.player.position) * Vector3(1, 0, 1)
+		var rod: bool = "rod" in Game.player.model.held[0]
+		var hand := Game.player.position + way.normalized() * (0.42 if rod else 0.35) + way.normalized().cross(Vector3.UP) * (0.22 if rod else 0.0) + Vector3(0, 2.28 if rod else 1.0, 0)
+		from.y = maxf(from.y, Game.player.position.y - 0.35)
+		var near := Game.player.position + (from - Game.player.position).normalized() * 0.75
+		near.y = from.y
+		_pulled = lerpf(_pulled if Reel.fish[0] == _what else 0.0, Reel.line, 0.12)
+		_what = Reel.fish[0]
+		var at := from.lerp(near, _pulled * 0.9) + Vector3(sin(Time.get_ticks_msec() / 210.0) * 0.16, 0, cos(Time.get_ticks_msec() / 260.0) * 0.12)
+		if not cam.is_position_behind(at) and not cam.is_position_behind(hand):
+			var a := cam.unproject_position(hand)
+			var b := cam.unproject_position(at)
+			var pts := PackedVector2Array()
+			for i in 13: var f := i / 12.0; pts.append(a.lerp(b, f) + Vector2(0, sin(f * PI) * 16.0))
+			draw_polyline(pts, Color("#1c1328"), 4.0, true)
+			draw_polyline(pts, Color("#f4ecd8"), 1.8, true)
+			_hoop(cam, at, 0.30 + 0.05 * sin(Time.get_ticks_msec() / 160.0), Color(1, 1, 1, 0.65), 2.0)
+			var r := 21.0 + 9.0 * _pulled
+			draw_texture_rect(DB.icon(Reel.fish[0]), Rect2(b - Vector2(r, r + 6.0), Vector2(r, r) * 2.0), false, Color.WHITE.lerp(Color("#33506a"), 0.65 * (1.0 - _pulled)))
+	else: _pulled = 0.0
 	# A good moment to swing.
 	if Stroke.left > 0.0 and Stroke.working():
 		var e: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else Game.player

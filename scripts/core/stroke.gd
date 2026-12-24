@@ -18,14 +18,23 @@ static var left := 0.0
 static var row := 0
 static var _next := 6.0
 static var _taught := 0
+static var _word := ""
+static var _then := Callable()
 
-static func reset() -> void: left = 0.0; row = 0; _next = 6.0
+static func reset() -> void: left = 0.0; row = 0; _next = 6.0; _forget()
 
 static func working() -> bool:
 	var p: Player = Game.player
 	return p != null and p.activity.is_valid() and p.model != null and WORK.has(p.model.loop_anim) and not p.dying and not Game.aboard and Settings.read("strokes")
 
-static func cue() -> String: return "" if left <= 0.0 or not working() else (WORK[Game.player.model.loop_anim][0] if not Toil.big else ("Timber!" if Game.player.model.loop_anim == "chop" else "The crack!"))
+static func cue() -> String: return "" if left <= 0.0 or not working() else (_word if _word != "" else String(WORK[Game.player.model.loop_anim][0]))
+
+## The one that counts: opens the ring now, with a word of its own, and does something if it's caught.
+static func ask(word: String, fn: Callable) -> void:
+	left = OPEN
+	_word = word
+	_then = fn
+static func _forget() -> void: _word = ""; _then = Callable()
 
 ## Every frame.
 static func frame(delta: float) -> void:
@@ -35,13 +44,13 @@ static func frame(delta: float) -> void:
 		return
 	if left > 0.0:
 		left -= delta
-		if left <= 0.0: left = 0.0; Toil.big = false; row = maxi(0, row - 1)
+		if left <= 0.0: left = 0.0; _forget(); row = maxi(0, row - 1)
 		return
 	_next -= delta
 	if _next > 0.0: return
 	_next = randf_range(APART[0], APART[1])
 	left = OPEN
-	Toil.big = false
+	_forget()
 	Sfx.play("click", 0.5)
 	if int(Game.flags.get("strokes", 0)) < 2:
 		Game.flags["strokes"] = int(Game.flags.get("strokes", 0)) + 1
@@ -53,10 +62,11 @@ static func strike() -> bool:
 	left = 0.0
 	if not good:
 		row = 0
-		Toil.big = false
+		_forget()
 		Game.hud.overlay.shout(Game.player, "Too soon", Color("#c9b6e0"))
 		return false
-	Toil.struck()
+	if _then.is_valid(): _then.call()
+	_forget()
 	row += 1
 	var full := row >= ROW
 	Game.hud.overlay.shout(Game.player, (WORK[Game.player.model.loop_anim][1] as Array).pick_random() if not full else "Five in a row!", Color("#c8f0a0") if not full else Color("#ffe39a"))

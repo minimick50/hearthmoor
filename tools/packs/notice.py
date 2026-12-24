@@ -11,7 +11,19 @@ def props(P, g):
         for r, l in ((0, .30), (90, .30), (45, .15), (-45, .15)):
             for s in (-1, 1): m.cyl((0, 0, .34), .026, .001, l, "#fff4c0", 4, (0, r if s > 0 else r+180, 0), base=True, mat="glow")
         m.ball((0, 0, .34), .050, "#ffffff", (1, 1, 1), 2, mat="glow"); m.ball((.10, -.06, .02), .045, "#d8b060", (1.2, 1, .5), 2); m.ball((-.08, .05, .015), .030, "#c8a0d8", (1, 1, .5), 2)
-    P["no_glint"] = glint
+    def little_grave(m):
+        """A heap of turned earth, a board with writing on it that wasn't put in quite straight, and flowers."""
+        import random; r = random.Random(4)
+        n = 14; R = [(.02, .44, .27), (.10, .40, .235), (.17, .28, .16), (.205, .10, .06)]
+        m.loft([[(math.cos(math.tau*i/n)*a*(1+.05*math.sin(i*2.3)), math.sin(math.tau*i/n)*b*(1+.06*math.sin(i*1.7))-.10, z) for i in range(n)] for z, a, b in R], lambda k, i: ("#6a4a30", "#7a5636", "#80603e")[(i+k) % 3], caps=(False, True))
+        for i in range(11):
+            a = r.uniform(0, math.tau); m.ball((math.cos(a)*r.uniform(.40, .50), math.sin(a)*r.uniform(.25, .32)-.10, .02), r.uniform(.025, .045), ("#8a8478", "#9c9488", "#6e6a62")[i % 3], (1.2, 1, .7), 1)
+        m.box((0, .23, .20), (.06, .05, .44), "#7a5a38", (0, 5, 0), tex="grain"); m.box((.022, .20, .40), (.40, .045, .20), "#9a7448", (0, 5, 0), tex="grain")
+        for k, w in ((0, .26), (1, .20), (2, .23)): m.box((.026, .176, .455-.05*k), (w, .006, .014), "#3a2818", (0, 5, 0))
+        for x, y, c in ((-.24, -.20, "#f0e6d0"), (-.17, -.26, "#e8a0b0"), (-.27, -.10, "#d8b84a"), (.25, -.18, "#a8b8f0"), (.19, -.27, "#f0e6d0")):
+            z = .13; m.cyl((x, y, z), .010, .008, .13, "#4a7a3a", 5, base=True); [m.ball((x+math.cos(q*1.257)*.030, y+math.sin(q*1.257)*.030, z+.14), .021, c, (1, 1, .5), 1) for q in range(5)]; m.ball((x, y, z+.147), .015, "#d8a030", sub=1)
+        m.cyl((.10, -.24, .15), .030, .028, .08, "#efe6cf", 8, base=True); m.cyl((.10, -.24, .235), .012, .001, .05, "#ffd890", 6, base=True, mat="glow")
+    P["no_glint"] = glint; P["little_grave"] = little_grave
 _items = items
 def items(F, G):
     _items(F, G)

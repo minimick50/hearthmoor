@@ -109,9 +109,9 @@ static func empty(c: String) -> void:
 
 # ---------------------------------------------------------------- runes
 ## Pays for a spell, using runes made of two where they help. dry: only look whether it can be paid. Returns the first rune that is short, or "".
-static func pay(cost: Dictionary, dry := false) -> String:
+static func pay(cost: Dictionary, dry := false, thrown := false) -> String:
 	var need := {}
-	for r: String in cost: if not Actions.rune_free(r): need[r] = int(cost[r])
+	for r: String in cost: if thrown or not Actions.rune_free(r): need[r] = int(cost[r])
 	var take := {}
 	# First where one rune does the work of two, then the plain ones, then whatever is left over.
 	for twice: bool in [true, false]:

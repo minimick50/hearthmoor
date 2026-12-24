@@ -196,7 +196,7 @@ func sawyer() -> void:
 					var next := ""
 					for r: String in House.ROOMS: if next == "" and not House.owned(r): next = r
 					if next != "": await npc("The %s is next. You'll need Building level %d and %s coins." % [next, House.ROOMS[next][0], Ui.commas(House.ROOMS[next][1])])
-					else: await npc("Every room is open! Work on that altar. Bones offered at home are worth far more than bones in the ground.")
+					else: await npc("Every room is open! Work on that altar. Everybody you lay to rest goes in a book, and it does you good to read it out at home.")
 			2: talk_done = true; Game.hud.open_shop("timber"); return
 			_: return
 
