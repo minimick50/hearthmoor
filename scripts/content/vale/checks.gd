@@ -50,31 +50,53 @@ static func run(k: Pack, t: Node) -> void:
 			for z in range(-1, 2): for x in range(-1, 2):
 				var at := Vector2i(r[0] + x, r[1] + z)
 				if not w.is_blocked(at) and w.paths.same_area(t.start_for(at), at): ok = true
-			t.check(ok, "you can dig at %d,%d for \"%s\"" % [r[0], r[1], r[2]])
+			t.check(ok, "she can sit at %d,%d for \"%s\"" % [r[0], r[1], r[2]])
 		for r: Array in Hunts.SHOW[tier]: t.check(_obj(r[0]) != null or t.npc(r[0]) != null, "%s is in the world for the scraps" % r[0])
 	t.check(lands.size() > 0, "lands are known")
 	Game.quests = kept
 	w.refresh_conditions()
+	seed(11)
 	for tier: String in Hunts.DIG:
+		p.teleport(Vector2i(63, 76)); t.ticks(2)
 		Game.inv.fill(null)
 		Game.give("scrap_" + tier)
 		k.item_act("scrap_" + tier, 0, "Read")
+		t.check(Hunts.following() and Hunts.bird.dist(p.tile) <= 8, "Duchess comes to see who's got her scrap")
 		var steps := 0
+		var hops := 0
 		while Game.has("scrap_" + tier) and steps < 24:
 			steps += 1
 			var h: Dictionary = Hunts.now(tier)
-			if h.kind == "fight":
-				t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "rival_" + tier), "somebody was waiting")
-				for n: Npc in w.npcs.duplicate(): if n.id == "rival_" + tier: n.die(); k.killed(n); w.remove_npc(n)
-				continue
-			if h.kind == "show":
-				var id: String = Hunts.SHOW[tier][h.n][0]
-				k.use_on(_obj(id) if _obj(id) != null else t.npc(id), "scrap_" + tier, 0)
-			else: dig.call(Hunts._spot(tier).x, Hunts._spot(tier).y)
-		t.check(Game.has("casket_" + tier) and steps >= 2 and steps <= 15, "a %s hunt ends with a casket after %d steps" % [tier, steps])
-		k.item_act("casket_" + tier, 0, "Open")
-		t.check(not Game.has("casket_" + tier) and Game.free_slots() < Game.INV_SIZE, "the casket has something in it")
-		for f: Array in Hunts.PLAIN[tier]: t.check(DB.items.has(f[0]), "casket item exists: " + f[0])
+			match h.kind:
+				"fight":
+					t.check(w.npcs.any(func(n: Npc) -> bool: return n.id == "rival_" + tier), "somebody was waiting")
+					for n: Npc in w.npcs.duplicate(): if n.id == "rival_" + tier: n.die(); k.killed(n); w.remove_npc(n)
+				"show":
+					var id: String = Hunts.SHOW[tier][h.n][0]
+					k.use_on(_obj(id) if _obj(id) != null else t.npc(id), "scrap_" + tier, 0)
+				"perch":
+					var r: Array = Hunts.DIG[tier][int(h.n)]
+					p.teleport(Vector2i(r[0], r[1])); t.ticks(6)
+					t.check(Hunts.following(), "she's sitting where the scrap said: %s" % r[2])
+					if not Hunts.following(): break
+				"follow":
+					if not Hunts.following(): p.teleport(Vector2i(63, 76)); t.ticks(2); k.item_act("scrap_" + tier, 0, "Read")
+					for go in 16:
+						if not Hunts.following(): break
+						var from: Vector2i = Hunts.bird.tile
+						p.teleport(from); t.ticks(1)
+						if Hunts.following(): hops += 1; t.check(Hunts.bird.tile != from and w.paths.same_area(from, Hunts.bird.tile) and not w.is_blocked(Hunts.bird.tile), "she lands where you can walk to")
+		t.check(Game.has("casket_" + tier) and steps >= 2 and steps <= 16 and hops >= 5, "a %s hunt ends with a stash, after %d steps and %d hops" % [tier, steps, hops])
+		k.item_act("casket_" + tier, t.slot("casket_" + tier), "Open")
+		t.check(not Game.has("casket_" + tier) and Game.free_slots() < Game.INV_SIZE, "the stash has something in it")
+		for f: Array in Hunts.PLAIN[tier]: t.check(DB.items.has(f[0]), "stash item exists: " + f[0])
+	# She gets bored, and she comes back, and she remembers how far you had got.
+	p.teleport(Vector2i(63, 76)); Game.inv.fill(null); Game.give("scrap_easy"); Game.flags["hunt_easy"] = {"left": 2, "kind": "follow", "n": 0, "hops": 3}
+	k.item_act("scrap_easy", 0, "Read"); p.teleport(Hunts.bird.tile); t.ticks(1); t.check(int(Hunts.now("easy").hops) == 2, "two more hops")
+	p.teleport(Vector2i(125, 60)); t.ticks(2); t.check(not Hunts.following(), "she doesn't wait for ever")
+	k.item_act("scrap_easy", 0, "Read"); t.check(Hunts.following() and Hunts._hops == 2, "but she'll come back"); Hunts.send_away()
+	Game.flags["hunt_easy"] = {"left": 2, "kind": "dig", "n": 0}; k.item_act("scrap_easy", 0, "Read"); t.check(Hunts.following(), "a hunt from before 6.5 goes on with Duchess")
+	Hunts.send_away(); Game.flags.erase("hunt_easy"); Game.inv.fill(null)
 	# The Goose Problem. Whoever was guarding the last casket stays behind.
 	for n in Game.world.npcs: n.target = null
 	Game.world.timers.clear()

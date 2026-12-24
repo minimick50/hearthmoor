@@ -1,10 +1,12 @@
 extends RefCounted
-## Treasure hunts. A scrap of paper leads to a place or a person, and the next scrap is there. The last one is a casket.
-## Game.flags.hunt_easy and hunt_medium: {left: steps to go, kind: "dig", "show" or "feel", n: which one}.
+## Treasure hunts. The scraps are Duchess's, and she is a magpie. Read one, and she comes to see who has got it, and then she shows you where she got it from:
+## a hop at a time, and she waits for you, and she never explains. Now and then she loses interest, and the scrap itself says who to ask or where she has gone.
+## At the end of it is one of her stashes.
+## Game.flags.hunt_easy, hunt_medium and so on: {left: steps to go, kind: "follow", "show" or "perch", n: which one}.
 
-## Where to dig, and how the scrap puts it.
+## Where she likes to sit, and how the scrap puts it.
 const DIG := {
-	"easy": [[71, 68, "Stand at the well in Hearthmoor. Walk five paces south. Look innocent. Dig."], [54, 34, "Behind the timber yard, where nobody sweeps."], [27, 25, "In the snibs' own camp, beside their own fire. Be quick."], [36, 108, "In front of a door that has no house."], [82, 91, "The Reeve has visitors once a year. Dig where they stand. Dig quietly."], [47, 109, "South of the stones that hum with the wind."], [71, 107, "Where the road ends and the planks begin, at Saltwhistle."], [63, 82, "Half way between the bread and the hens, on the road south of town."]],
+	"easy": [[71, 68, "Stand at the well in Hearthmoor. Walk five paces south. Look innocent."], [54, 34, "Behind the timber yard, where nobody sweeps."], [27, 25, "In the snibs' own camp, beside their own fire. Be quick."], [36, 108, "In front of a door that has no house."], [82, 91, "The Reeve has visitors once a year. She sits where they stand."], [47, 109, "South of the stones that hum with the wind."], [71, 107, "Where the road ends and the planks begin, at Saltwhistle."], [63, 82, "Half way between the bread and the hens, on the road south of town."]],
 	"medium": [[84, 193, "South of the biggest candle in the world, among people who no longer look up."], [35, 138, "Beside a chair that's only sometimes an island."], [100, 248, "In an orchard, by a lid with small bolts."], [63, 11, "By the stairs that go down among the graves."], [112, 222, "Where the Sergeant can see you, but the sand can't."], [104, 95, "By the fire of people who take things. Take this from them."], [29, 116, "The first bell on the Low Road. Don't ring it."]],
 	"hard": [[244, 173, "On the giants' hill, where the view is best and the company is worst.", "The Tor"], [233, 232, "Where the ground clears its throat.", "The Geyser Field"], [167, 231, "In a hole that was dug on purpose.", "Hollin's Quarry"], [322, 61, "In the shadow of the largest clock in the world. Mind the hour.", "The Gnomon"], [426, 62, "Among hills that won't be here tomorrow.", "The Walking Dunes"], [458, 122, "Where it's snowed, and it isn't cold, and you could put it on your supper.", "The White Acre"], [344, 128, "Where camels are told to hurry.", "The Dust Ring"], [402, 228, "At the edge of a camp that has almost found what it is looking for.", "Camp Nearly"], [397, 277, "Where the mud has eyes.", "The Wallow"], [461, 195, "Where a river gives up.", "The Long Drop"], [29, 344, "By a church with fish in it.", "The Drowned Abbey"], [413, 101, "Where everybody stops, and nobody stays.", "The Long Halt"], [40, 8, "Where a skeleton would go to feel at home.", "The Bone Yard"], [27, 44, "Beside a tree with a way in.", "The Elder Hollow"]],
 	"elite": [[216, 274, "Where something came down, a long time ago, and was never asked to move.", "Starfall"], [127, 318, "In a village with a perfect record. Nobody has ever complained.", "Nobody's Village"], [121, 345, "Under a tree that will never need pruning.", "The Stone Orchard"], [212, 319, "Where people who steal from the dead go to lie down.", "The Raiders' Rest"], [314, 272, "On his lawn. He'll add it to the bill.", "The Counting House Yard"], [243, 300, "Inside a line that somebody keeps moving.", "The Last Straw"], [468, 363, "On the roof of the world, among the tiles.", "The Slates"], [407, 338, "Where smoke is a kind of prayer.", "The Chimney"], [440, 410, "Where the trees turn gold, under a town that's mostly stairs.", "The Underfelt"], [472, 262, "In front of the biggest flowerpot in the world.", "The Great Temple"], [472, 277, "Where they talk about you after you've gone. And before.", "The Whispering Glade"], [465, 35, "Where the sand has teeth.", "The Sinks"], [223, 41, "Among people who are still thawing at the elbows.", "Frostholm"]]}
@@ -25,8 +27,15 @@ const PLAIN := {"easy": [["coins", 200, 900], ["law_rune", 3, 9], ["chaos_rune",
 static func tier_of(item: String) -> String: return item.get_slice("_", 1)
 static func now(tier: String) -> Dictionary: return Game.flags.get("hunt_" + tier, {})
 
+## How many hops she takes you for, and how many when you have had to find her first.
+const HOPS := {"easy": 5, "medium": 7, "hard": 9, "elite": 11}
+const FROM_PERCH := 3
+
 static func _next(tier: String, left: int) -> Dictionary:
-	var kind: String = ["dig", "show", "feel"].pick_random()
+	var was: String = now(tier).get("kind", "")
+	var kind: String = ["follow", "follow", "show", "perch"].filter(func(k: String) -> bool: return k != was or k == "follow").pick_random()
+	# It begins and ends with Duchess herself.
+	if left <= 1 or was == "": kind = "follow"
 	var h := {"left": left, "kind": kind, "n": _pick(SHOW[tier] if kind == "show" else DIG[tier], int(now(tier).get("n", -1)))}
 	Game.flags["hunt_" + tier] = h
 	return h
@@ -43,34 +52,149 @@ static func read(item: String) -> void:
 	var tier := tier_of(item)
 	var h := now(tier)
 	if h.is_empty(): h = _next(tier, randi_range(STEPS[tier][0], STEPS[tier][1]))
+	# Hunts from before 6.5 said where to dig.
+	if h.kind in ["dig", "feel"]: h["kind"] = "follow"
 	match h.kind:
-		"dig": Game.say(DIG[tier][int(h.n)][2], Color("#5a3a1a"))
+		"perch": Game.say(DIG[tier][int(h.n)][2], Color("#5a3a1a"))
 		"show": Game.say(SHOW[tier][int(h.n)][1], Color("#5a3a1a"))
-		"feel": feel(tier)
 		"fight": Game.say("The scrap says: THEY ARE BEHIND YOU.", Color("#5a3a1a"))
+		"follow": call_her(tier, int(h.get("hops", HOPS[tier])))
 
-## The warm kind: the scrap gets hotter as you get closer.
-static func feel(tier: String) -> void:
-	var t := _spot(tier)
-	var p := Game.player.tile
-	var d := maxi(absi(t.x - p.x), absi(t.y - p.y))
-	Game.say("There's no writing on this one. It's %s." % ("burning hot. Dig here" if d <= 1 else ("hot" if d <= 6 else ("warm" if d <= 16 else ("cool" if d <= 36 else ("cold" if d <= 70 else "like ice"))))), Color("#5a3a1a"))
+# ---------------------------------------------------------------- following her
+const QUIPS := ["Chak!", "Chak-chak.", "Chak?", "*looks at your buttons*", "*hops on the spot*", "*pretends she's a very large blackbird*", "*picks up a twig, and gives it to you with her eyes*", "Chak chak chak chak."]
+const NOT_HER := ["That's Kevin. He's got nothing.", "That isn't her. He looks embarrassed for both of you.", "It's a crow in a waistcoat. You apologise.", "Not her. This one's looking at your boots."]
+static var bird: Npc
+static var _tier := ""
+static var _hops := 0
+static var _since := 0
+static var _others: Array = []
 
-static func _spot(tier: String) -> Vector2i:
-	var r: Array = DIG[tier][int(now(tier).n)]
-	return Vector2i(r[0], r[1])
+static func following() -> bool: return is_instance_valid(bird)
 
-## Called when the player digs. True if something was found.
-static func dug() -> bool:
+static func call_her(tier: String, hops: int) -> void:
+	var p: Player = Game.player
+	if following() and _tier == tier: Game.say("She's %s. She's waiting. She isn't good at it." % where()); return
+	if Game.aboard: Game.say("She won't fly out over the water after you. Read it on dry land."); return
+	send_away()
+	var at := _landing(p.tile, 4, 7)
+	if at == Vector2i(-1, -1): Game.say("There's nowhere here for her to land. Try somewhere with a bit more room."); return
+	_tier = tier
+	_hops = hops
+	bird = _bird(at, "Duchess", "A magpie. She's looking at your buttons.")
+	bird.say("Chak!", 2.5)
+	_since = Game.ticks
+	Sfx.play("squeak", 0.6)
+	Game.say("There's a rattle overhead, and Duchess comes down to see who's got her scrap. Follow her.", Color("#7f0000"))
+
+static func _bird(at: Vector2i, called: String, looks: String) -> Npc:
+	var n := Game.world._add_npc("duchess", at, 0)
+	n.temp = true
+	n.scripted = true
+	n.def = n.def.duplicate()
+	n.def.name = called
+	n.def.examine = looks
+	n.def.options = ["Follow"]
+	Game.world._wake()
+	return n
+
+static func send_away() -> void:
+	for n: Variant in [bird] + _others: if is_instance_valid(n): Game.world.remove_npc(n)
+	bird = null
+	_others.clear()
+
+## Somewhere in the open that can be walked to, not too near and not too far.
+static func _landing(from: Vector2i, near: int, far: int, way := Vector2.ZERO) -> Vector2i:
+	var w: World = Game.world
+	for go in 60:
+		var a := randf() * TAU if way == Vector2.ZERO or go > 30 else way.angle() + randf_range(-0.8, 0.8)
+		var t := from + Vector2i(Vector2.from_angle(a) * randf_range(near, far))
+		if not w.map.inside(t.x, t.y) or w.is_blocked(t) or w.object_at(t) != null or not w.same_floor(t, Game.player.tile) or not w.paths.same_area(Game.player.tile, t): continue
+		# She has been shut in a pantry before.
+		if t.y < MapData.SURFACE_H and w.map.g(t.x, t.y) in MapData.FLOORS and go < 45: continue
+		var path := w.find_path(Game.player.tile, t)
+		if path.is_empty() or path.size() > 32: continue
+		return t
+	return Vector2i(-1, -1)
+
+static func where() -> String:
+	var d := Vector2(bird.tile - Game.player.tile)
+	return "%d paces to the %s" % [maxi(1, roundi(d.length())), ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][wrapi(roundi(d.angle() / (TAU / 8.0)), 0, 8)]]
+
+static func tick() -> void:
+	if not following():
+		_perched()
+		return
+	var p: Player = Game.player
+	if not Game.has("scrap_" + _tier) or now(_tier).get("kind", "") != "follow" or p.dying: send_away(); return
+	if Game.ticks - _since > 160 or bird.dist(p.tile) > 45 or not Game.world.same_floor(bird.tile, p.tile):
+		Game.flags["hunt_" + _tier]["hops"] = _hops
+		send_away()
+		Game.say("Duchess gets bored, and goes. Read the scrap, and she'll come back.")
+		return
+	for o: Npc in _others.duplicate():
+		if is_instance_valid(o) and o.dist(p.tile) <= 2: Game.say(NOT_HER.pick_random()); _others.erase(o); _fly(o, _landing(o.tile, 6, 9)); Game.world.later(4, func() -> void: if is_instance_valid(o): Game.world.remove_npc(o))
+	if Game.ticks % 12 == 0: bird.say(QUIPS.pick_random(), 2.0)
+	if bird.dist(p.tile) <= 2: _hop()
+
+static func _fly(n: Npc, to: Vector2i) -> void:
+	if to == Vector2i(-1, -1): return
+	n.travel([to] as Array[Vector2i])
+	if n.model != null and DisplayServer.get_name() != "headless":
+		var tw := n.model.create_tween()
+		tw.tween_property(n.model, "position:y", 2.6, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(n.model, "position:y", 0.0, 0.30).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	Sfx.play("squeak", 0.4)
+
+static func _hop() -> void:
+	_since = Game.ticks
+	for o: Variant in _others: if is_instance_valid(o): Game.world.remove_npc(o)
+	_others.clear()
+	if _hops <= 0:
+		_there()
+		return
+	_hops -= 1
+	Game.flags["hunt_" + _tier]["hops"] = _hops
+	var from := bird.tile
+	var to := _landing(from, 8, 13, Vector2(from - Game.player.tile))
+	if to == Vector2i(-1, -1): _there(); return
+	# On a harder hunt she has friends round, half way.
+	if _tier in ["hard", "elite"] and _hops == int(HOPS[_tier]) / 2:
+		for k in 2:
+			var at := _landing(from, 7, 12)
+			if at == Vector2i(-1, -1): continue
+			var o := _bird(from, "Magpie", ["A magpie. He's looking at a cloud.", "A magpie. She's looking at your boots."][k])
+			_others.append(o)
+			_fly(o, at)
+		bird.def.name = "Magpie"
+		Game.say("Three magpies go up at once, and come down in three different places. Only one of them was ever looking at your buttons.", Color("#7f0000"))
+	else: bird.def.name = "Duchess"
+	_fly(bird, to)
+
+## She has stopped, and she is standing on it.
+static func _there() -> void:
+	var tier := _tier
+	Game.flags["hunt_" + tier].erase("hops")
+	bird.say("Chak.", 2.0)
+	var b := bird
+	bird = null
+	Game.world.later(6, func() -> void: if is_instance_valid(b): Game.world.remove_npc(b))
+	Game.player.model.play("bend", 0.8)
+	if tier in ["hard", "elite"] and randf() < 0.35: _ambush(tier)
+	else: _found(tier)
+
+## The scrap said where she would be, and there she is.
+static func _perched() -> void:
+	if Game.ticks % 4 != 0: return
 	for tier: String in DIG:
 		var h := now(tier)
-		if h.is_empty() or h.kind in ["show", "fight"] or not Game.has("scrap_" + tier): continue
-		var t := _spot(tier)
-		if maxi(absi(t.x - Game.player.tile.x), absi(t.y - Game.player.tile.y)) <= 1:
-			if tier in ["hard", "elite"] and randf() < 0.35: _ambush(tier)
-			else: _found(tier)
-			return true
-	return false
+		if h.is_empty() or h.kind != "perch" or not Game.has("scrap_" + tier): continue
+		var r: Array = DIG[tier][int(h.n)]
+		var t := Vector2i(r[0], r[1])
+		if maxi(absi(t.x - Game.player.tile.x), absi(t.y - Game.player.tile.y)) > 5: continue
+		h["kind"] = "follow"
+		h["hops"] = FROM_PERCH
+		call_her(tier, FROM_PERCH)
+		return
 
 ## Called when a scrap is used on something or somebody.
 static func shown(e: Entity, item: String) -> void:
@@ -81,7 +205,7 @@ static func shown(e: Entity, item: String) -> void:
 	elif e is Npc: Game.say("%s looks at the scrap, and then at you, and shrugs." % (e as Npc).def.name)
 	else: Game.say("Nothing happens.")
 
-## Somebody else has the other half of the map.
+## Somebody else has been following her as well.
 static func _ambush(tier: String) -> void:
 	var p := Game.player.tile
 	var at := p
@@ -90,9 +214,9 @@ static func _ambush(tier: String) -> void:
 	n.temp = true
 	Game.world._wake()
 	n.target = Game.player
-	n.say(["That's my hole.", "I've been following you for days. You're very slow.", "Half each? No. All each."].pick_random())
+	n.say(["That's my magpie.", "I've been following you for days. You're very slow.", "Half each? No. All each."].pick_random())
 	Game.flags["hunt_" + tier]["kind"] = "fight"
-	Game.say("Somebody has been waiting for you to do the digging.", Color("#7f0000"))
+	Game.say("Somebody has been letting you do the walking.", Color("#7f0000"))
 
 static func killed(id: String) -> void:
 	if not id.begins_with("rival_"): return
@@ -110,12 +234,12 @@ static func _found(tier: String) -> void:
 	Sfx.jingle("task_done")
 	if left > 0:
 		_next(tier, left)
-		Game.say("You find another scrap. %s" % ("This is nearly the end of it." if left == 1 else "The hunt goes on."), Color("#7f0000"))
+		Game.say("There's another scrap. %s" % ("She's nearly told you all of it." if left == 1 else "There's more to it, then. Read it."), Color("#7f0000"))
 		return
 	Game.flags.erase("hunt_" + tier)
 	Game.remove_item("scrap_" + tier)
 	Game.give("casket_" + tier)
-	Game.say("You find a casket!", Color("#7f0000"))
+	Game.say("She stands on one foot, and there it is: one of her stashes. She lets you have it. She's got others.", Color("#7f0000"))
 
 static func open(item: String) -> void:
 	var tier := tier_of(item)
@@ -136,4 +260,7 @@ static func open(item: String) -> void:
 	Game.flags["caskets"] = int(Game.flags.get("caskets", 0)) + 1
 	Game.note("open", "casket_" + tier)
 	Sfx.jingle("treasure")
-	Game.say("Inside: %s. Caskets opened: %d." % [", ".join(got), int(Game.flags.caskets)], Color("#7f0000"))
+	Game.say("Inside: %s. Stashes opened: %d." % [", ".join(got), int(Game.flags.caskets)], Color("#7f0000"))
+
+## A new game, or an old one: nobody is following anybody.
+static func forget() -> void: bird = null; _others.clear(); _tier = ""

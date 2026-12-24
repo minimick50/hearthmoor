@@ -48,6 +48,8 @@ func _look() -> void:
 		kinds[k].sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 		_marks.append_array(kinds[k].slice(0, 4 if k == "quest" else 1))
 	if Game.lvl("noticing") >= 25: for o: WorldObject in Game.world.objects: if o.id == "glint": var at := Vector2(o.tile) + Vector2(0.5, 0.5); _marks.append([at.distance_to(Game.player.flat), "glint", at, null])
+	var her: Npc = preload("res://scripts/content/vale/hunts.gd").bird
+	if is_instance_valid(her) and her.def.name == "Duchess": _marks.append([her.flat.distance_to(Game.player.flat), "duchess", her.flat, null])
 	for f in Game.world.friends: if f.tile.y < MapData.SURFACE_H and Game.player.tile.y < MapData.SURFACE_H: _marks.append([f.flat.distance_to(Game.player.flat), "friend", f.flat, f])
 
 func _pointed() -> Array: return hud.overlay.pings.map(func(m: Array) -> Array: return [Vector2(m[1].x, m[1].z).distance_to(Vector2(Game.player.position.x, Game.player.position.z)), "ping", Vector2(m[1].x, m[1].z), m[0]])
@@ -70,6 +72,7 @@ func _title(m: Array) -> String:
 		"kettle": return "Dolly, %s" % paces
 		"boat": return "A mooring, %s" % paces
 		"glint": return "Something small, %s" % paces
+		"duchess": return "Duchess, %s" % paces
 		"ping": return "%s is pointing here, %s" % [m[3], paces]
 		"friend": return "%s, %s" % [m[3].called if is_instance_valid(m[3]) else "A friend", paces]
 		_: return "%s, %s" % [MapView.NAMES.get(m[1], ""), paces]
@@ -96,10 +99,10 @@ func _draw() -> void:
 		var rel := _bearing(m[2])
 		var x := _x(clampf(rel, -SIGHT, SIGHT))
 		var gone := absf(rel) > SIGHT
-		if gone and not m[1] in ["satchel", "giant", "kettle", "friend", "ping"]: continue
+		if gone and not m[1] in ["satchel", "giant", "kettle", "friend", "ping", "duchess"]: continue
 		var r := lerpf(6.5, 4.0, clampf(m[0] / 70.0, 0.0, 1.0))
-		if m[1] in ["satchel", "quest", "giant", "kettle", "friend", "ping", "glint"]:
-			var c: Color = {"satchel": Color("#f0c890"), "giant": Color("#ff7a50"), "kettle": Color("#5fd0d8"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff"), "glint": Color("#ffe680")}.get(m[1], Ui.ORANGE)
+		if m[1] in ["satchel", "quest", "giant", "kettle", "friend", "ping", "glint", "duchess"]:
+			var c: Color = {"satchel": Color("#f0c890"), "giant": Color("#ff7a50"), "kettle": Color("#5fd0d8"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff"), "glint": Color("#ffe680"), "duchess": Color("#f4f4ff")}.get(m[1], Ui.ORANGE)
 			var p := Vector2(x, 32)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r - 1.5), p + Vector2(r + 1.5, 0), p + Vector2(0, r + 1.5), p + Vector2(-r - 1.5, 0)]), Color("#1a1024"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]), c)

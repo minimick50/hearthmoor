@@ -12,3 +12,17 @@ def props(P, g):
             for s in (-1, 1): m.cyl((0, 0, .34), .026, .001, l, "#fff4c0", 4, (0, r if s > 0 else r+180, 0), base=True, mat="glow")
         m.ball((0, 0, .34), .050, "#ffffff", (1, 1, 1), 2, mat="glow"); m.ball((.10, -.06, .02), .045, "#d8b060", (1.2, 1, .5), 2); m.ball((-.08, .05, .015), .030, "#c8a0d8", (1, 1, .5), 2)
     P["no_glint"] = glint
+_items = items
+def items(F, G):
+    _items(F, G)
+    from blender_lib import shade
+    def stash(m, c, d):
+        """A spotted hanky, tied by the corners, by somebody without hands. It is full."""
+        m.lathe([(.02, 0), (.20, .02), (.27, .12), (.25, .24), (.14, .33), (.05, .37)], [shade(c, .8), shade(c, .9), c, c, shade(c, 1.1), shade(c, 1.1)], 14)
+        for k in range(16):
+            a = k*2.4; z = .06+.016*k; r = .262 if .08 < z < .22 else .225; m.ball((math.cos(a)*r, math.sin(a)*r, z), .024, "#f4ecd8", (.6, .6, 1), 1)
+        for s in (-1, 1): m.poly([(0, .36), (s*.10, .46), (s*.20, .44), (s*.09, .37)][::s], .030, shade(c, 1.15)); m.poly([(0, .36), (s*.05, .50), (s*.02, .56), (s*-.02, .42)][::s], .030, c)
+        m.ball((0, 0, .37), .050, shade(c, 1.1), (1, 1, .8), 1)
+        m.cyl((.20, -.17, .27), .060, .060, .014, d, 12, (60, 0, 30)); m.cyl((-.10, -.235, .30), .050, .050, .012, "#f0d060", 12, (70, 0, -20)); m.ring((.05, -.26, .28), .045, .012, d, 12, 4, (80, 10, 0)); m.ball((.05, -.27, .33), .020, "#c84a5a", sub=1)
+        m.cyl((-.24, -.08, .22), .010, .014, .22, "#dfe4e8", 6, (0, -38, 0), base=True); m.ball((-.385, -.08, .405), .036, "#dfe4e8", (1, .5, 1.3), 1)
+    F["stash"] = (stash, (74, 0, 20))

@@ -100,6 +100,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	return false
 
 func npc_act(n: Npc, opt: String) -> bool:
+	if n.id == "duchess" and opt == "Follow": return true
 	if n.id != "the_goose": return false
 	match opt:
 		"Shoo": _shoo(n)
@@ -110,10 +111,12 @@ func started() -> void:
 	_leading = false
 	Fishing.stop()
 	Doors.reset()
+	Hunts.forget()
 
 func tick() -> void:
 	_lead()
 	Fishing.tick()
+	Hunts.tick()
 
 func noted(kind: String, what: String, _n: int) -> void:
 	if kind == "fish": Fishing.weigh(what)
@@ -139,7 +142,7 @@ func _dig() -> void:
 		Game.give("bravery_medal")
 		Quest.to("magpie", 6)
 		Game.say("A hand bell, and a medal: \"Sergeant Peck, for valour.\" There's a picture of a chicken on it.", Color("#7f0000"))
-	elif not Hunts.dug(): Game.say("You dig a small hole, find nothing in it, and fill it in again.")
+	else: Game.say("You dig a small hole, find nothing in it, and fill it in again.")
 
 # ---------------------------------------------------------------- the goose
 static var _leading := false

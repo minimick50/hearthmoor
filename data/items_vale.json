@@ -96,7 +96,7 @@
  },
  "scrap_easy": {
   "name": "Shiny scrap",
-  "examine": "A torn bit of paper that wants you to go somewhere.",
+  "examine": "Duchess dropped it. She'll want to know who's got it.",
   "value": 0,
   "model": "letter",
   "col": "#f4e8b0",
@@ -105,7 +105,7 @@
  },
  "scrap_medium": {
   "name": "Shinier scrap",
-  "examine": "It's torn more neatly, by somebody cleverer.",
+  "examine": "It's torn more neatly. She was sitting still at the time.",
   "value": 0,
   "model": "letter",
   "col": "#d8f0e8",
@@ -113,20 +113,20 @@
   "untradeable": true
  },
  "casket_easy": {
-  "name": "Small casket",
-  "examine": "It rattles in a promising way.",
+  "name": "Duchess's small stash",
+  "examine": "It rattles in a promising way. She tied it herself.",
   "value": 0,
-  "model": "tinderbox",
-  "col": "#a87a3a",
+  "model": "stash",
+  "col": "#c8443a",
   "col2": "#e8c040",
   "untradeable": true
  },
  "casket_medium": {
-  "name": "Heavy casket",
+  "name": "Duchess's heavy stash",
   "examine": "It doesn't rattle. It's too full.",
   "value": 0,
-  "model": "tinderbox",
-  "col": "#3a6a6a",
+  "model": "stash",
+  "col": "#3a7a8a",
   "col2": "#e8c040",
   "untradeable": true
  },
@@ -406,7 +406,7 @@
  },
  "scrap_hard": {
   "name": "Shiniest scrap",
-  "examine": "It's been folded into a small, smug square.",
+  "examine": "It's been folded into a small, smug square, with a beak.",
   "value": 0,
   "model": "letter",
   "col": "#e8d0e8",
@@ -423,20 +423,20 @@
   "untradeable": true
  },
  "casket_hard": {
-  "name": "Iron-bound casket",
-  "examine": "It hums when you're not looking.",
+  "name": "Duchess's secret stash",
+  "examine": "She had to think about this one.",
   "value": 0,
-  "model": "tinderbox",
-  "col": "#5a3a6a",
+  "model": "stash",
+  "col": "#7c5cb4",
   "col2": "#e8c040",
   "untradeable": true
  },
  "casket_elite": {
-  "name": "Old kingdom casket",
-  "examine": "It's warm, and it has your initials on. Nobody knows how.",
+  "name": "Duchess's best stash",
+  "examine": "It took her years. Some of it was yours.",
   "value": 0,
-  "model": "tinderbox",
-  "col": "#1f1f2a",
+  "model": "stash",
+  "col": "#34344e",
   "col2": "#f0d060",
   "untradeable": true
  },

@@ -60,7 +60,7 @@ The game saves every 30 seconds, when you quit, and when the window loses focus.
 3. Net some mudlings at Saltwhistle Docks, south of town, and cook them on the fire.
 4. Mine copper and tin at Ironback Mine in the north-east. Smelt them in the forge in town, then hammer the bars at the anvil.
 5. Ask Baker Marla about her cake. That is the first quest.
-6. Find Pip in the square, ask Tansy about the goose, and buy or find a spade: shiny scraps start treasure hunts.
+6. Find Pip in the square, ask Tansy about the goose, and buy or find a spade. If something drops a shiny scrap, read it.
 7. With 2 favours, ask Warden Tobin what is past the beach. A road floods and dries with the tide, and at the other end is Tallowgate, the candle city.
 8. South of Tallowgate is the Sallowfen. It wants level 20 Building and Woodcraft to get in, and there is something under the water.
 
@@ -180,10 +180,14 @@ A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as yo
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Martha Rule has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Building). The charm bench turns jewellery into charms (Motecraft).
-- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses, tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
+- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses (birds rent them, and leave a review), tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The Spells page has a part for them, and one each for fighting, travelling and everything else.
+- **Four kinds of weather.** Breeze spells are quick. Rill soaks whatever it hits, and it hits you softer for a while. Loam is slow and heavy. Ember goes on burning for a moment. Muddle turns a thing into some other thing, worth about as much, and Kettle Breath does what a fire does, wherever you are.
+- **Captain Rhea's pages.** She doesn't want creatures counted, she wants to know about them. Pick one of three, and find out what it's like close to, how many there are, what it does when it means it, and what it has on it. Two things are enough to hand in, and four are better.
+- **Flourishes.** Some weapons can do something special. Landing blows winds it up, and the *How You Fight* page says how many more it wants.
+- **Pockets.** A hand goes deeper into a pocket for as long as you leave it there. The deeper it is, the better the things it finds, and the likelier somebody is to notice. Take it out in time, and it's all yours.
 - **Weaknesses.** Most creatures dislike one kind of spell. Wolves and spiders hate ember spells, drakes and golems hate rill, skeletons hate loam, and crabs hate breeze. The right spell hits more often, and harder.
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 100 in each skill. The button is at the bottom of the *What You Know* page.
 - **Mastery.** Past 100, a skill goes on for another twenty steps, with more points on the way.
@@ -193,7 +197,7 @@ A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as yo
 - **Odd corners.** Twenty-seven small scenes out where there used to be nothing but grass, each with something to look at. The Log counts the ones you have found.
 - **Three metals after steel.** Dusksteel, nightsteel and sunsteel: steel that was left out for the evening, all night, or until the sun came up.
 - **Contracts.** The board by Left Luggage asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
-- **Treasure hunts.** Scraps of paper lead from one end of the world to the other. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been.
+- **Duchess's scraps.** She's a magpie, and she drops things. Read a scrap, and she comes down to see who has it, and then shows you where she got it from, a hop at a time. Now and then the scrap says who to show it to, or where she's gone. At the end is one of her stashes. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been to. Somebody else may be following her as well.
 - **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
 
 ## Other adventurers

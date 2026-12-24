@@ -19,7 +19,7 @@ const ROWS := {
 	"ranged": ["Frugal Quiver", "%s%% chance that a shot doesn't use anything up.", 7], "thieving": ["Light Fingers", "Pockets are %s%% easier to pick.", 2], "cooking": ["Steady Flame", "You burn food %s%% less often.", 12],
 	"prayer": ["Quiet Mind", "Vows burn your candle %s%% slower.", 6], "crafting": ["Good Eye", "Shops pay you %s%% more.", 5], "firemaking": ["Warm Boots", "You get your breath back %s%% faster.", 9],
 	"magic": ["Loose Change", "%s%% chance that a spell costs no motes.", 5], "fletching": ["Straight Grain", "%s%% chance to keep the materials when you fletch.", 4], "woodcutting": ["Clean Cut", "%s%% chance of a second log.", 4],
-	"runecraft": ["Full Measure", "%s%% more motes from every well.", 5], "slayer": ["Paperwork", "%s extra Lore points for every job.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
+	"runecraft": ["Full Measure", "%s%% more motes from every well.", 5], "slayer": ["Paperwork", "%s extra Lore points for every page.", 1], "farming": ["Green Thumb", "%s%% chance of a second crop each time you pick.", 6],
 	"construction": ["Measure Twice", "%s%% chance to keep the materials when you build.", 5], "hunter": ["Soft Tread", "Animals are %s%% more likely to stay.", 2], "sailing": ["Sea Legs", "Your boat is %s%% faster.", 3], "noticing": ["Sharp Eye", "Small things turn up %s%% more often.", 8]}
 
 static func mastery(skill: String) -> int:
