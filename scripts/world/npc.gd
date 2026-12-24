@@ -184,7 +184,7 @@ func tick() -> void:
 		if d != Vector2i.ZERO and absi(n.x - spawn.x) <= wander and absi(n.y - spawn.y) <= wander and Game.world.npc_can_step(self, d): travel([n])
 
 ## The rock turns out to be a crab, and attacks.
-func reveal(who: Mover) -> void:
+func reveal(who: Mover = Game.player) -> void:
 	hiding = false
 	_idle = 0
 	refresh()
