@@ -194,7 +194,7 @@ func tick() -> void:
 			target = p
 			return
 	if def.has("aggro") and Company.wants(self): return
-	if wander > 0 and randf() < 0.14:
+	if wander > 0 and not Pockets.busy_with(self) and randf() < 0.14:
 		var d := Vector2i(randi_range(-1, 1), randi_range(-1, 1))
 		var n := tile + d
 		if d != Vector2i.ZERO and absi(n.x - spawn.x) <= wander and absi(n.y - spawn.y) <= wander and Game.world.npc_can_step(self, d): travel([n])

@@ -145,10 +145,15 @@ static func run(t: Node, k: Pack) -> void:
 	k.act(perch, "Hang-birdhouse")
 	Game.clock += 601.0
 	k._look(perch)
-	t.check(perch.options()[0] == "Empty", "somebody moves in")
+	t.check(perch.options()[0] == "Collect-the-rent", "somebody moves in")
 	had = float(Game.xp.hunter)
-	k.act(perch, "Empty")
-	t.check(float(Game.xp.hunter) - had == 470.0 and Game.count("feather") > 20 and not Grow.perch(perch).is_empty() and not Game.has("tr_house_maple"), "feathers, and the next one goes up")
+	k.act(perch, "Collect-the-rent")
+	t.check(float(Game.xp.hunter) - had > 370.0 and float(Game.xp.hunter) - had <= 565.0 and Game.count("feather") > 20 and Game.count("coins") > 40 and Grow.lets(perch) == 1 and Game.count("tr_house_maple") == 1, "rent, a review, and the next family's in already")
+	for i in Grow.LETS - 1: Game.clock += 601.0; k._look(perch); k.act(perch, "Collect-the-rent")
+	t.check(Grow.lets(perch) == 0 and not Game.has("tr_house_maple") and not Grow.perch(perch).is_empty(), "after five families it comes down, and the next one goes up")
+	var seen_ := {}
+	for i in 300: seen_[Grow.stars("tr_house_maple")] = true
+	t.check(seen_.size() >= 3 and seen_.keys().min() >= 1 and seen_.keys().max() <= 5, "stars go from 1 to 5: %s" % [seen_.keys()])
 
 	# ------------------------------------------------ shrines
 	t.fresh(50)

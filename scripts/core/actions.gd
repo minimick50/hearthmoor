@@ -405,35 +405,6 @@ static func compost() -> void:
 	Game.say("You turn the weeds into a bucket of compost.")
 
 # ---------------------------------------------------------------- thieving
-static func pickpocket(n: Npc) -> void:
-	var d: Dictionary = DB.PICKPOCKET[n.id]
-	if not need("thieving", d.level, "pick this pocket"): return
-	var p: Player = Game.player
-	p.face_target = n
-	p.model.play("use", 0.5)
-	Game.say("You drift a little too close to the %s." % n.def.name.to_lower())
-	p.busy = 2
-	if randf() > (1.0 - clampf(0.6 + (Game.cur("thieving") - int(d.level)) * 0.008 + Knacks.percent("thieving") / 100.0, 0.0, 0.97)) / Combat.prayer_mult("steady") / Weather.help("steal"):
-		var l: Array = d.loot.pick_random()
-		Game.give(l[0], randi_range(l[1], l[2]))
-		Game.add_xp("thieving", d.xp)
-		Game.say("Your fingers come away with something.")
-		Game.event("steal")
-		Game.note("steal", n.id)
-		Sfx.play("steal")
-	elif Charms.worn("tr_amulet_hush") and randf() < 0.6 and Charms.use("tr_amulet_hush"): Game.say("They look straight at you, and see somebody else.")
-	else:
-		n.say(["Hands off!", "Thief! Over here!", "I felt that."].pick_random())
-		n.face_target = p
-		n.play("slash", 0.5)
-		p.hurt(d.dmg)
-		if p.dying: return
-		p.stop()
-		p.stunned = 7
-		p.model.loop_anim = "stun"
-		Game.say("Your head rings.")
-		Sfx.play("stun")
-
 static func stall(o: WorldObject) -> void:
 	var d: Dictionary = DB.STALLS[o.id]
 	if not need("thieving", d.level, "steal from this stall"): return
@@ -742,7 +713,7 @@ static func _npc(n: Npc, opt: String) -> void:
 	if Packs.npc_act(n, opt): return
 	if n.def.has("travel") and opt == n.def.get("travel_option", "Travel"): Travel.open(n.def.travel[0], n.def.travel[1]); return
 	match opt:
-		"Pickpocket": pickpocket(n)
+		"Pickpocket": Pockets.pick(n)
 		"Bank": Game.hud.open_bank()
 		"Exchange": Game.hud.open_exchange()
 		"Trade": Game.hud.open_shop(n.def.shop)

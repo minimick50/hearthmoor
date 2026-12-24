@@ -14,7 +14,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 	"ROCKS": {"limestone": {"level": 12, "xp": 26.0, "ore": "limestone", "hard": 1.4, "respawn": 8}},
 	"FISHING": {"Dip-net": {"tool": "net", "bait": "", "catch": [["poached_perch", 48, 74.0]]}},
 	"CROPS": {"hops_seed": {"level": 28, "plant": 23.0, "harvest": 26.0, "type": "allotment", "gives": "hops", "stage": 55, "n": 3}},
-	"PICKPOCKET": {"inspector": {"level": 70, "xp": 112.0, "loot": [["coins", 90, 160], ["coins", 90, 160], ["sprocket", 1, 1], ["coal", 2, 5], ["law_rune", 1, 2]], "dmg": 4}},
+	"PICKPOCKET": {"inspector": {"level": 70, "xp": 112.0, "loot": [["coins", 90, 160], ["coins", 90, 160], ["sprocket", 1, 1], ["coal", 2, 5], ["law_rune", 1, 2]]}},
 	"SHOPS": {
 		"foundry": {"name": "The Foundry Hatch", "stock": [["coal", 200], ["hammer", 5], ["bucket", 20], ["steel_bar", 30], ["cobalt_bar", 10], ["steel_boots", 3], ["cobalt_boots", 2]]},
 		"baths": {"name": "The Bath-house Counter", "stock": [["bath_salts", 10], ["cloth", 30], ["bucket_water", 20], ["honey_cake", 5]]},

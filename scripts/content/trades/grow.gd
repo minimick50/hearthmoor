@@ -121,43 +121,69 @@ static func _fell(o: WorldObject) -> void:
 		return Actions._end_gather())
 
 # ---------------------------------------------------------------- birdhouses
+## Birds rent them. They stay for a while, pay with whatever they have found, and leave a review. A house does for a good few families.
+## What is kept about each perch: [the house, when somebody moved in, how many families it has had].
+const LETS := 5
+const GUESTS := ["A family of wrens, all nine of them", "Two sparrows who aren't speaking", "A robin, travelling alone", "A blackbird with a great deal of luggage", "Mr. and Mrs. Finch, and Mrs. Finch's mother", "A starling who says he's an actor", "A dunnock, on business", "Some long-tailed tits, who wouldn't say how many", "A nuthatch, for the quiet", "A very small owl, who'd got lost"]
+const REVIEWS := [["Damp. A cat looked at us.", "We've had better nights in a gutter.", "There's a nail sticking up. We counted it. Every night."],
+	["The hole was in the front. We'd have liked it at the side.", "It rained. We were told it would be drier.", "It smells of somebody else's children."],
+	["It's a box with a hole in it. It was what it said.", "Clean enough. The view's mostly hedge.", "The worms are a long way down."],
+	["Very snug. We'd have stayed, but there was the winter.", "A good firm floor, and nobody asked us to sing.", "The children cried when we left. They cried when we came."],
+	["We've told everybody. We're sorry.", "The finest box I've ever stood in.", "There was a DRAUGHT EXCLUDER. In a birdhouse!"]]
+
 static func perch(o: WorldObject) -> Array: return all("tr_perches").get(str(int(o.data.k)), [])
 static func nested(o: WorldObject) -> bool: return not perch(o).is_empty() and Game.clock - float(perch(o)[1]) >= R.NESTING
+static func lets(o: WorldObject) -> int: return int(perch(o)[2]) if perch(o).size() > 2 else 0
 static func refresh_perch(o: WorldObject) -> void:
-	var opts: Array = ["Hang-birdhouse", "Look-at"] if perch(o).is_empty() else (["Empty", "Look-at"] if nested(o) else ["Look-at", "Take-down"])
+	var opts: Array = ["Hang-birdhouse", "Look-at"] if perch(o).is_empty() else (["Collect-the-rent", "Look-at"] if nested(o) else ["Look-at", "Take-down"])
 	if o.def.options != opts: o.def.options = opts
 	o.set_model("tr_perch" if perch(o).is_empty() else ("tr_perch_full" if nested(o) else "tr_perch_house"))
+
+## From 1 to 5. Somebody who knows what birds like does better at it, and so does somebody who has hung it with room to spare.
+static func stars(house: String) -> int: return clampi(roundi(2.6 + (Game.lvl("hunter") - int(R.HOUSES[house][0])) * 0.03 + Knacks.percent("hunter") * 0.05 + randf_range(-1.4, 1.4)), 1, 5)
 
 static func act_perch(o: WorldObject, opt: String) -> void:
 	var key := str(int(o.data.k))
 	var b := perch(o)
 	match opt:
-		"Look-at": Game.say("There's a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
+		"Look-at": Game.say("There's a hook with nothing on it." if b.is_empty() else ("There's a note on the door." if nested(o) else "A %s, with somebody in it. They'll be here for about %d more minutes. It has room for %s after them." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0), Count.many(maxi(0, LETS - 1 - lets(o)), "more family")]))
 		"Hang-birdhouse":
 			var l: Array = R.HOUSES.keys().filter(func(h: String) -> bool: return Game.has(h) and Game.lvl("hunter") >= int(R.HOUSES[h][0]))
 			if l.is_empty(): Game.say("You need a birdhouse that your Coaxing level is good enough for. Logs, nails, a hammer and a knife."); return
 			hang(o, l[-1])
-		"Take-down": all("tr_perches").erase(key); Game.give(b[0]); refresh_perch(o)
-		"Empty":
-			var h: Array = R.HOUSES[b[0]]
+		"Take-down":
 			all("tr_perches").erase(key)
-			Game.add_xp("hunter", float(h[1]))
-			Game.give("feather", randi_range(15, 30) + int(h[0]) / 2)
-			if randf() < 0.5: Game.give("raw_bird", randi_range(1, 2))
-			if randf() < 0.45: Game.give((h[2] as Array).pick_random()); Game.say("There's a seed in the bottom of the nest.", Color("#7f0000"))
-			Game.say("The birds have moved on, and left the place in a state. The birdhouse falls to bits.")
+			if b.size() < 3 or int(b[2]) == 0: Game.give(b[0])
+			else: Game.say("It comes to bits in your hands. It's had a lot of families in it.")
+			refresh_perch(o)
+		"Collect-the-rent":
+			var h: Array = R.HOUSES[b[0]]
+			var n := stars(b[0])
+			Game.add_xp("hunter", float(h[1]) * (0.7 + 0.1 * n))
+			Game.say("%s. %s \"%s\"" % [GUESTS.pick_random(), ["One star.", "Two stars.", "Three stars.", "Four stars.", "Five stars!"][n - 1], REVIEWS[n - 1].pick_random()], Color("#5a3a7a"))
+			Game.give("feather", 8 + 5 * n + int(h[0]) / 2)
+			Game.give("coins", (4 + int(h[0])) * n)
+			if randf() < 0.15 * n: Game.give((h[2] as Array).pick_random()); Game.say("They've left a seed on the mat.", Color("#7f0000"))
+			if n >= 4 and randf() < 0.4: Game.give("raw_bird"); Game.say("And an egg. It's speckled. It isn't one of theirs, they say.")
 			Sfx.play("pickup")
 			Game.note("birdhouse", b[0])
-			refresh_perch(o)
-			# Hang the next one straight away, if there is one.
-			var l: Array = R.HOUSES.keys().filter(func(q: String) -> bool: return Game.has(q) and Game.lvl("hunter") >= int(R.HOUSES[q][0]))
-			if not l.is_empty(): hang(o, l[-1])
+			if n == 5: Game.note("five_stars", b[0])
+			var had := lets(o) + 1
+			if had >= LETS:
+				all("tr_perches").erase(key)
+				refresh_perch(o)
+				Game.say("That was the fifth family. The house has had enough, and comes down.")
+				var l: Array = R.HOUSES.keys().filter(func(q: String) -> bool: return Game.has(q) and Game.lvl("hunter") >= int(R.HOUSES[q][0]))
+				if not l.is_empty(): hang(o, l[-1])
+			else:
+				all("tr_perches")[key] = [b[0], Game.clock, had]
+				refresh_perch(o)
 
 static func hang(o: WorldObject, h: String) -> bool:
 	if not perch(o).is_empty() or not Actions.need("hunter", R.HOUSES[h][0], "hang that where a bird would trust it") or not Game.remove_item(h): return false
-	all("tr_perches")[str(int(o.data.k))] = [h, Game.clock]
+	all("tr_perches")[str(int(o.data.k))] = [h, Game.clock, 0]
 	Game.player.play("use", 0.6)
-	Game.say("You hang up the %s." % Count.thing(h))
+	Game.say("You hang up the %s. Somebody has moved in before you've let go of it." % Count.thing(h))
 	refresh_perch(o)
 	return true
 

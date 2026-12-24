@@ -40,7 +40,7 @@ static func tables() -> Dictionary:
 	"ALTARS": {"dusk": [82, 16.0, 99]},
 	"BONES": {"gloam_bones": 130.0},
 	"PREY": {"la_hare": {"trap": "box", "level": 83, "xp": 380.0, "loot": [["la_velvet", 1, 1], ["raw_hare", 1, 1]]}, "la_badger": {"trap": "log", "level": 92, "xp": 540.0, "loot": [["la_brush", 1, 1]]}},
-	"PICKPOCKET": {"la_knight": {"level": 82, "xp": 205.0, "loot": [["coins", 220, 420], ["coins", 220, 420], ["shark", 1, 1], ["death_rune", 2, 5], ["tr_box_3", 1, 1], ["uncut_ruby", 1, 1]], "dmg": 5}, "la_mabel": {"level": 93, "xp": 320.0, "loot": [["coins", 600, 1100], ["coins", 600, 1100], ["uncut_diamond", 1, 1], ["law_rune", 4, 9], ["tr_lemon_pip", 1, 1]], "dmg": 7}},
+	"PICKPOCKET": {"la_knight": {"level": 82, "xp": 205.0, "loot": [["coins", 220, 420], ["coins", 220, 420], ["shark", 1, 1], ["death_rune", 2, 5], ["tr_box_3", 1, 1], ["uncut_ruby", 1, 1]]}, "la_mabel": {"level": 93, "xp": 320.0, "loot": [["coins", 600, 1100], ["coins", 600, 1100], ["uncut_diamond", 1, 1], ["law_rune", 4, 9], ["tr_lemon_pip", 1, 1]]}},
 	"SPELLS": [{"id": "laurels_tele", "name": "Road to the Laurels", "level": 84, "runes": {"law_rune": 2, "dusk_rune": 1, "air_rune": 5}, "xp": 104.0, "type": "teleport", "to": [at.x + 36, at.y + 41], "col": "#e8a860", "desc": "Takes you to the lawn at the Laurels. Finish Resting on Their Laurels first.", "quest": "laurels"},
 		{"id": "eventide", "name": "Eventide", "level": 86, "runes": {"dusk_rune": 1, "water_rune": 7, "air_rune": 5}, "xp": 51.0, "type": "combat", "max": 30, "col": "#e8a060"},
 		{"id": "nightfall", "name": "Nightfall", "level": 95, "runes": {"dusk_rune": 2, "death_rune": 2, "earth_rune": 8}, "xp": 58.0, "type": "combat", "max": 35, "col": "#6a4a9a"}],

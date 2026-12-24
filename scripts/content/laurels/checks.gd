@@ -32,11 +32,13 @@ static func run(t: Node, k: Pack) -> void:
 		var had: float = Game.xp.thieving
 		Game.xp.thieving = float(DB.xp_for(93))
 		had = Game.xp.thieving
-		for i in 60:
-			Game.hp = 99; p.stunned = 0; p.busy = 0
+		for i in 12:
 			t.near(n)
-			Actions.pickpocket(n)
-			t.ticks(2)
+			Pockets.reset()
+			Pockets.pick(n)
+			t.ticks(5)
+			p.stop()
+			t.ticks(1)
 			if float(Game.xp.thieving) > had: break
 		t.check(float(Game.xp.thieving) > had, "%s has pockets" % who)
 	p.stunned = 0; p.busy = 0

@@ -369,13 +369,25 @@ func test_skills() -> void:
 	for n: String in DB.PICKPOCKET:
 		fresh()
 		var got := false
-		for i in 25:
+		for i in 12:
 			var t := npc(n)
-			near(t); p.interact(t, "Pickpocket"); ticks(4)
+			near(t); Pockets.reset(); p.interact(t, "Pickpocket"); ticks(5); p.stop(); ticks(1)
 			Game.hp = 99
 			if Game.free_slots() < Game.INV_SIZE: got = true; break
 			p.stunned = 0; p.busy = 0
 		check(got, "pickpocket " + n)
+	# Deeper is better, and riskier, and if they notice it all goes back.
+	fresh(40); var mark_ := npc("villager"); var pd: Dictionary = DB.PICKPOCKET.villager; near(mark_); Pockets.reset()
+	check(Pockets.risk(pd, 4) > Pockets.risk(pd, 0) * 3.0 and Pockets.risk(pd, 0) < 0.2, "the first bit's easy: %.2f, and then %.2f" % [Pockets.risk(pd, 0), Pockets.risk(pd, 4)])
+	for i in 40:
+		near(mark_); Pockets.reset(); Pockets.pick(mark_)
+		for k in 20: if Pockets._deep < 3 and Pockets._fn.is_valid(): Pockets._deeper(pd)
+		if Pockets._deep == 3: break
+	check(Pockets._deep == 3 and Game.count("coins") == 0 and Pockets.busy_with(mark_), "three deep, and nothing's yours yet"); Pockets.pick(mark_); check(Game.count("coins") > 0 and not Pockets.busy_with(mark_), "clicking again takes it out: %s" % log_lines[-1])
+	var had_: int = Game.count("coins"); Pockets.pick(mark_); check(not Pockets.busy_with(mark_) and "patting" in log_lines[-1], "they pat their pockets first")
+	Pockets.reset(); Pockets.pick(mark_); Pockets._haul = {"coins": 500}; Pockets.finish(false); check(Game.count("coins") == had_ and p.stunned == 0, "noticed, and it all goes back"); Pockets.pick(mark_); check("watching your hands" in log_lines[-1], "and they're wary"); Pockets.reset()
+	# Whoever was cross about it has forgotten.
+	for n: Npc in w.npcs: n.target = null
 	for st: String in DB.STALLS:
 		fresh()
 		for g in w.npcs: if g.id == "guard": g.place(Vector2i(45, 60))
