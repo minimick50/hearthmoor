@@ -139,7 +139,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Birdhouses** are let to five families each (`Grow.LETS`), who pay and leave a review.
 - **Duchess** (`scripts/content/vale/hunts.gd`): a scrap calls her, and she leads the way. `DIG` is where she sits now. Hunts from older saves turn into following her.
 
-## 6.6: the last three of the big ones
+## 6.6: quilts, the Long Cape, and trees that come down
 
 - **Quilts** (`scripts/core/goals.gd`, `scripts/ui/quilt.gd`), instead of area tasks from easy to elite. The rows in `DB.DIARIES` are written as they were. The heaps in them only say how many more patches the next reward wants, and any patches will do. A quilt pays by itself. `Goals.claimed(place, heap)` still says whether somebody has a reward.
 - **The Long Cape** (`scripts/core/cape.gd`), instead of a cape for each skill. `Game.flags.cape` is the skills in it, from the top down, and `Game.look.bands` is the same as letters, for friends. Each band is a part of its own in `char_person.glb`. Old capes turn into bands when a save is opened.
