@@ -2125,20 +2125,20 @@
   "heal": 5
  },
  "raw_bird": {
-  "name": "Raw bird",
-  "examine": "There isn't much of it, and it knows.",
+  "name": "Speckled egg",
+  "examine": "Left for you, on the tray. It's only polite to boil it.",
   "value": 14,
-  "model": "drumstick",
-  "col": "#d9a58a",
-  "col2": "#6b4a2b"
+  "model": "speckled",
+  "col": "#cfe0d4",
+  "col2": "#7a6a5a"
  },
  "bird": {
-  "name": "Cooked bird",
-  "examine": "Worth all the little bones.",
+  "name": "Boiled egg",
+  "examine": "Four minutes, and not a second more.",
   "value": 17,
-  "model": "drumstick",
-  "col": "#94562a",
-  "col2": "#6b4a2b",
+  "model": "eggcup",
+  "col": "#f2e2cc",
+  "col2": "#7c5cb4",
   "heal": 6
  },
  "burnt_food": {
@@ -3664,7 +3664,7 @@
   "dose": 1
  },
  "hunting_unf": {
-  "name": "Half-made trapper's draught",
+  "name": "Half-made quiet draught",
   "examine": "Half a draught. It still wants something odd in it.",
   "value": 36,
   "model": "potion3",
@@ -3672,7 +3672,7 @@
   "col2": "#6b4a2b"
  },
  "hunting_potion_3": {
-  "name": "Trapper's draught",
+  "name": "Quiet draught",
   "examine": "Animals stop noticing you for a while. 3 sips.",
   "value": 110,
   "model": "potion3",
@@ -3682,7 +3682,7 @@
   "dose": 3
  },
  "hunting_potion_2": {
-  "name": "Trapper's draught, 2 sips",
+  "name": "Quiet draught, 2 sips",
   "examine": "Animals stop noticing you for a while. 2 sips.",
   "value": 73,
   "model": "potion2",
@@ -3692,7 +3692,7 @@
   "dose": 2
  },
  "hunting_potion_1": {
-  "name": "Trapper's draught, 1 sip",
+  "name": "Quiet draught, 1 sip",
   "examine": "Animals stop noticing you for a while. 1 sip.",
   "value": 36,
   "model": "potion1",
@@ -4006,32 +4006,32 @@
   "col2": "#6b4a2b"
  },
  "bird_snare": {
-  "name": "Twig snare",
-  "examine": "Twigs, string and a lot of hoping. Put it down where there are birds.",
+  "name": "Bird table",
+  "examine": "A roof, a tray and a bit of seed. Put it down where there are birds, and then go and sit somewhere else.",
   "value": 8,
-  "model": "snare",
-  "col": "#cbbf98",
-  "col2": "#6b4a2b"
+  "model": "birdtable",
+  "col": "#b98a54",
+  "col2": "#7a5232"
  },
  "box_trap": {
-  "name": "Crate trap",
-  "examine": "A crate on a stick. It works on anything small and curious.",
+  "name": "Hat box",
+  "examine": "Nothing small has ever walked past one of these. Leave the lid a bit open.",
   "value": 40,
-  "model": "boxtrap",
-  "col": "#8a6038",
-  "col2": "#6b4a2b"
+  "model": "hatbox",
+  "col": "#efe2cc",
+  "col2": "#7c5cb4"
  },
  "butterfly_net": {
-  "name": "Butterfly net",
-  "examine": "It catches butterflies, and it makes you look like a professor.",
+  "name": "Flower on a stick",
+  "examine": "You hold it out, and you think about being a flower.",
   "value": 24,
-  "model": "bfnet",
-  "col": "#efe8d0",
-  "col2": "#6b4a2b"
+  "model": "flowerstick",
+  "col": "#f0c0d8",
+  "col2": "#e88ab0"
  },
  "butterfly_jar": {
-  "name": "Butterfly jar",
-  "examine": "It has little holes in the lid.",
+  "name": "Jam jar",
+  "examine": "There are little holes in the lid, and half a leaf.",
   "value": 2,
   "model": "jar",
   "col": "#cfe3ea",
@@ -4079,32 +4079,32 @@
   "col2": "#5a3a7a"
  },
  "stoat_fur": {
-  "name": "Stoat fur",
-  "examine": "Small, soft and once very fast.",
+  "name": "Stoat fluff",
+  "examine": "It came off on the brush. The stoat feels much better.",
   "value": 25,
   "model": "hide",
   "col": "#a8703f",
   "col2": "#6b4a2b"
  },
  "badger_fur": {
-  "name": "Badger fur",
-  "examine": "Black, white and grumpy all over.",
+  "name": "Badger fluff",
+  "examine": "It came off on the brush. So did a twig, a button and most of a sandwich.",
   "value": 70,
   "model": "hide",
   "col": "#6f6f74",
   "col2": "#6b4a2b"
  },
  "lynx_fur": {
-  "name": "Lynx fur",
-  "examine": "Spots, like snow seen through a window.",
+  "name": "Lynx fluff",
+  "examine": "It came off on the brush, in its own time.",
   "value": 160,
   "model": "hide",
   "col": "#d8d2c4",
   "col2": "#6b4a2b"
  },
  "trapper_cap": {
-  "name": "Trapper's cap",
-  "examine": "It smells of nothing at all. Animals look straight past you.",
+  "name": "Quiet cap",
+  "examine": "It smells of nothing, and it doesn't rustle. Animals look straight past you.",
   "value": 80,
   "model": "coif",
   "col": "#a8703f",
@@ -4123,8 +4123,8 @@
   }
  },
  "trapper_coat": {
-  "name": "Trapper's coat",
-  "examine": "It smells of nothing at all. Animals look straight past you.",
+  "name": "Quiet coat",
+  "examine": "It smells of nothing, and it doesn't rustle. Animals look straight past you.",
   "value": 260,
   "model": "leatherbody",
   "col": "#6f6f74",
@@ -4143,8 +4143,8 @@
   }
  },
  "trapper_trousers": {
-  "name": "Trapper's trousers",
-  "examine": "They smell of nothing at all. Animals look straight past you.",
+  "name": "Quiet trousers",
+  "examine": "They smell of nothing, and they don't rustle. Animals look straight past you.",
   "value": 190,
   "model": "chaps",
   "col": "#6f6f74",
@@ -4207,8 +4207,8 @@
   "col2": "#6b4a2b"
  },
  "grey_hopper": {
-  "name": "Grey hopper",
-  "examine": "It goes off with a bang if you throw it.",
+  "name": "Grey sneezer",
+  "examine": "It's about to sneeze. Point it at somebody, and it'll walk home afterwards.",
   "value": 130,
   "model": "hopper",
   "col": "#9a9a9c",
@@ -4229,8 +4229,8 @@
   "thrown": true
  },
  "red_hopper": {
-  "name": "Red hopper",
-  "examine": "It goes off with a very big bang if you throw it.",
+  "name": "Red sneezer",
+  "examine": "It's about to sneeze, and it's been saving it up. It'll walk home afterwards.",
   "value": 280,
   "model": "hopper",
   "col": "#c8402a",

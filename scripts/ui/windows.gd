@@ -396,8 +396,8 @@ static func unlocks(skill: String) -> Array:
 			for k: String in House.BUILDS: for i in House.BUILDS[k].size(): l.append([House.BUILDS[k][i][1], "Build: " + String(House.BUILDS[k][i][0]).to_lower(), House.model(k, i + 1)])
 			for i in range(2, Sea.HULLS.size()): l.append([Sea.HULLS[i].build, "Boat: " + String(Sea.HULLS[i].name).to_lower(), Sea.HULLS[i].model])
 		"hunter":
-			for n: String in Hunter.PREY: l.append([Hunter.PREY[n].level, "%s: %s" % [{"snare": "Twig snare", "box": "Crate trap", "log": "Deadfall", "net": "Net trap", "": "Butterfly net"}[Hunter.PREY[n].trap], DB.NPCS[n].name], {"finch": "feather", "heron": "feather", "wagtail": "raw_bird", "lynx": "lynx_fur"}.get(n, Hunter.PREY[n].loot[0][0])])
-			for i in 4: l.append([[20, 40, 60, 80][i], "Set %d traps at once" % (i + 2), "box_trap"])
+			for n: String in Hunter.PREY: l.append([Hunter.PREY[n].level, "%s: %s" % [{"snare": "Bird table", "box": "Hat box", "log": "Warm stove", "net": "Warm bath", "": "Flower on a stick"}[Hunter.PREY[n].trap], DB.NPCS[n].name], {"finch": "feather", "heron": "feather", "wagtail": "raw_bird", "lynx": "lynx_fur"}.get(n, Hunter.PREY[n].loot[0][0])])
+			for i in 3: l.append([[25, 50, 75][i], "Keep an eye on %d things at once" % (i + 3), "box_trap"])
 		"sailing":
 			for q: Array in Sea.ZONES: l.append([q[1], "Sail the " + q[0], "boat_raft"])
 			for i in range(2, Sea.HULLS.size()): l.append([Sea.HULLS[i].level, "Boat: " + String(Sea.HULLS[i].name).to_lower(), Sea.HULLS[i].model])
@@ -422,7 +422,7 @@ static func unlocks_at(skill: String, level: int) -> Array:
 const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Rest by the candles in a chapel, and yours will burn again.",
 	"mining": "Dig in the rocks at the Ironback Mine.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Fish at the docks, in the river and in Willow Pond.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Fell trees with an axe.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
 	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
-	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Set traps near animals and check them, or net butterflies. Start at the Trapper's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
+	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
 
 func open_guide(skill: String, ways := false) -> void:
 	open("guide", DB.skill_name(skill), Vector2(440, 470), "parchment")

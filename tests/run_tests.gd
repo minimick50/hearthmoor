@@ -886,29 +886,39 @@ func test_hunter() -> void:
 	check(Game.has("bird_snare"), "Sable gives you a snare")
 	Game.add_item("bird_snare")
 	p.teleport(Vector2i(39, 77))
-	Actions.item_action(slot("bird_snare"), "Lay"); ticks(6)
+	Actions.item_action(slot("bird_snare"), "Set-out"); ticks(6)
 	var tr := Hunter.active_traps()
-	check(tr.size() == 1 and Game.count("bird_snare") == 1 and Game.tasks.has("trap"), "lay a twig snare")
+	check(tr.size() == 1 and Game.count("bird_snare") == 1 and Game.tasks.has("trap"), "lay a bird table")
 	p.teleport(Vector2i(42, 74))
-	Actions.item_action(slot("bird_snare"), "Lay"); ticks(6)
-	check(Hunter.active_traps().size() == 1 and Game.count("bird_snare") == 1, "only one trap at level 1")
+	Actions.item_action(slot("bird_snare"), "Set-out"); ticks(6)
+	check(Hunter.active_traps().size() == 2 and not Game.has("bird_snare"), "two at once to begin with")
+	Game.add_item("bird_snare"); p.teleport(Vector2i(41, 77)); Actions.item_action(slot("bird_snare"), "Set-out"); ticks(6)
+	check(Hunter.active_traps().size() == 2 and Game.count("bird_snare") == 1 and log_lines.slice(-6).any(func(l: String) -> bool: return "(2 of 2)" in l), "and not three")
+	Hunter.clear(Hunter.active_traps()[1], true)
+	# Sitting still, close by, is most of it.
+	Hunter.arm(tr[0]); p.teleport(Vector2i(41, 78)); seed(3)
+	for i in 8: ticks(1); if tr[0].trap != "set": Hunter.arm(tr[0])
+	check(Hunter.settled(tr[0]) and p.model.loop_anim == "sit", "you sit down to wait")
+	p.walk_to(Vector2i(43, 79)); ticks(1); check(not Hunter.settled(tr[0]), "and nobody comes near somebody who is walking about"); ticks(6)
+	Hunter.arm(tr[0]); Game.add_item("wheat"); check("Put-out-a-treat" in Hunter.options(tr[0]), "finches like wheat")
+	p.interact(tr[0], "Put-out-a-treat"); ticks(6); check(not Game.has("wheat") and tr[0].data.treat == "wheat" and not "Put-out-a-treat" in Hunter.options(tr[0]), "a treat goes on the tray")
 	var caught := false
 	for i in 12:
 		if tr.is_empty() or not is_instance_valid(tr[0]) or tr[0].trap == "": break
 		until(func() -> bool: return not is_instance_valid(tr[0]) or tr[0].trap != "set", 250)
 		if not is_instance_valid(tr[0]): break
 		if tr[0].trap == "full": caught = true; break
-		p.interact(tr[0], "Reset"); ticks(12)
-	check(caught, "a red finch walks into the snare")
+		p.interact(tr[0], "Set-out-again"); ticks(12)
+	check(caught, "a red finch comes to the table")
 	if caught:
-		p.interact(tr[0], "Check"); check(until(func() -> bool: return Game.has("raw_bird"), 25), "check the snare")
-		check(Game.xp.hunter >= 34.0 and Game.has("feather") and Game.count("bird_snare") == 2 and Hunter.active_traps().is_empty() and Game.tasks.has("hunt"), "a bird gives xp, feathers and the snare back")
+		p.interact(tr[0], "Greet"); check(until(func() -> bool: return Game.has("raw_bird"), 25), "say hello to it")
+		check(Game.xp.hunter >= 34.0 and Game.has("feather") and Game.count("bird_snare") == 3 and Hunter.active_traps().is_empty() and Game.tasks.has("hunt"), "it leaves an egg and some feathers, and you have your table back")
 	# Every animal.
 	for id: String in Hunter.PREY:
 		fresh()
 		var q: Dictionary = Hunter.PREY[id]
 		var n := npc(id)
-		for i in ["rope", "net", "knife", "normal_logs", "bird_snare", "box_trap", "butterfly_net"]: Game.add_item(i)
+		for i in ["bucket_water", "tinderbox", "normal_logs", "bird_snare", "box_trap", "butterfly_net"]: Game.add_item(i)
 		Game.add_item("butterfly_jar", 20)
 		if q.trap == "":
 			check(n.options() == ["Catch"], id + " can be caught by hand")
@@ -928,12 +938,12 @@ func test_hunter() -> void:
 			near(n)
 			for r in 5:
 				var ids: String = Hunter.TRAPS[q.trap].lay
-				Actions.item_action(slot(ids), "Lay"); ticks(6)
+				Actions.item_action(slot(ids), "Set-out"); ticks(6)
 				if not Hunter.active_traps().is_empty(): break
 				p.teleport(w.find_path(p.tile, n.spawn + Vector2i(r - 2, 1))[-1] if not w.find_path(p.tile, n.spawn + Vector2i(r - 2, 1)).is_empty() else p.tile)
 		else:
 			for s in w.objects: if s.id == "trap_" + q.trap and (o == null or s.dist(n.spawn) < o.dist(n.spawn)): o = s
-			near(o); p.interact(o, "Set-trap"); ticks(6)
+			near(o); p.interact(o, "Make-ready"); ticks(6)
 		var l := Hunter.active_traps()
 		check(l.size() == 1, "set a %s for %s" % [q.trap, id])
 		if l.is_empty(): continue
@@ -944,56 +954,62 @@ func test_hunter() -> void:
 			return o.trap == "full", 1500)
 		check(got and o.prey == id, "catch a %s, got '%s'" % [id, o.prey])
 		if not got: Hunter.clear(o, true); continue
-		near(o); p.interact(o, "Check"); ticks(3)
+		near(o); p.interact(o, "Greet"); ticks(3)
 		check(Game.has(q.loot[0][0]), "%s gives %s" % [id, q.loot[0][0]])
 		check(Hunter.active_traps().is_empty(), "the trap is packed up after " + id)
 	# Limits, dismantling, expiry and saves.
-	for l: Array in [[1, 1], [19, 1], [20, 2], [40, 3], [60, 4], [80, 5]]:
-		fresh(l[0]); check(Hunter.limit() == l[1], "%d traps at level %d" % [l[1], l[0]])
+	for l: Array in [[1, 2], [24, 2], [25, 3], [50, 4], [75, 5]]:
+		fresh(l[0]); check(Hunter.limit() == l[1], "an eye on %d things at level %d" % [l[1], l[0]])
 	fresh()
 	for n in w.npcs: if Hunter.PREY.has(n.id): n.lure = null
 	Game.add_item("box_trap", 5)
-	for i in 5: p.teleport(Vector2i(50 + i * 2, 30)); Actions.item_action(slot("box_trap"), "Lay"); ticks(5)
-	check(Hunter.active_traps().size() == 5 and not Game.has("box_trap"), "five traps at level 100")
+	for i in 5: p.teleport(Vector2i(50 + i * 2, 30)); Actions.item_action(slot("box_trap"), "Set-out"); ticks(5)
+	check(Hunter.active_traps().size() == 5 and not Game.has("box_trap"), "five at level 100")
 	var one := Hunter.active_traps()[0]
-	near(one); p.interact(one, "Dismantle"); ticks(4)
-	check(Game.has("box_trap"), "take a trap back")
+	near(one); p.interact(one, "Pack-up"); ticks(4)
+	check(Game.has("box_trap"), "pack one up")
 	Game.save_game(); Game.load_game()
-	check(Game.traps.size() == 4, "traps are remembered in the save")
+	check(Game.traps.size() == 4, "they are remembered in the save")
 	for o in Hunter.active_traps(): o.trap = ""; w.remove_object(o)
 	Hunter.bring_home()
-	check(int(Game.bank[Game.bank_index("box_trap")].qty) == 4 and Game.traps.is_empty(), "traps left out go to the bank")
-	Game.inv.fill(null); Game.add_item("bird_snare"); p.teleport(Vector2i(41, 77)); Actions.item_action(0, "Lay"); ticks(5)
+	check(int(Game.bank[Game.bank_index("box_trap")].qty) == 4 and Game.traps.is_empty(), "what is left out goes to the bank")
+	Game.inv.fill(null); Game.add_item("bird_snare"); p.teleport(Vector2i(41, 77)); Actions.item_action(0, "Set-out"); ticks(5)
 	var s1 := Hunter.active_traps()
-	check(s1.size() == 1, "a snare can be laid in the open")
+	check(s1.size() == 1, "a bird table can stand in the open")
 	# A bird that walks in restarts the clock, so wait for the trap to end and look straight away.
 	until(func() -> bool: return Hunter.active_traps().is_empty(), 700)
-	check(Hunter.active_traps().is_empty() and w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "bird_snare"), "an old trap falls over and stays on the ground")
-	fresh(); Game.add_item("bird_snare"); p.teleport(Vector2i(63, 65)); Actions.item_action(0, "Lay"); ticks(5)
-	check(Game.has("bird_snare"), "no traps in the town square")
+	check(Hunter.active_traps().is_empty() and w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "bird_snare"), "an old one tips over and stays on the ground")
+	fresh(); Game.add_item("bird_snare"); p.teleport(Vector2i(63, 65)); Actions.item_action(0, "Set-out"); ticks(5)
+	check(Game.has("bird_snare"), "not in the town square")
 	# Clicks that arrive too late do nothing.
 	fresh()
 	for k in ["trap_net", "trap_log"]:
 		var site := obj(k)
-		var empty := func() -> bool: return not (Game.has("rope") or Game.has("net") or Game.has("normal_logs"))
+		var empty := func() -> bool: return not (Game.has("bucket_water") or Game.has("bucket") or Game.has("normal_logs"))
 		near(site)
-		for opt in ["Check", "Dismantle", "Reset"]: p.interact(site, opt); ticks(5)
+		for opt in ["Greet", "Pack-up", "Set-out-again"]: p.interact(site, opt); ticks(5)
 		check(empty.call() and site.trap == "", "an empty %s gives nothing" % k)
-		Hunter.arm(site); p.interact(site, "Check"); ticks(3)
-		check(empty.call() and site.trap != "", "a %s with no catch gives nothing" % k)
-	# Hoppers are thrown, and trophies and clothes help.
+		Hunter.arm(site); p.interact(site, "Greet"); ticks(3)
+		check(empty.call() and site.trap != "", "a %s with nobody in it gives nothing" % k)
+	# Sneezers are pointed at people, and portraits and clothes help.
 	fresh(70); Game.add_item("red_hopper", 40); Actions.item_action(0, "Wield")
-	check(Game.equip.weapon.id == "red_hopper" and Game.equip.weapon.qty == 40, "wield a stack of hoppers")
+	check(Game.equip.weapon.id == "red_hopper" and Game.equip.weapon.qty == 40, "wield a stack of sneezers")
 	Game.add_item("red_hopper", 5); Actions.item_action(0, "Wield")
-	check(Game.equip.weapon.qty == 45, "more hoppers join the stack")
+	check(Game.equip.weapon.qty == 45, "more sneezers join the stack")
 	var rx: float = Game.xp.ranged
-	check(fight("cow") and Game.xp.ranged > rx and int(Game.equip.weapon.qty) < 45, "hoppers are thrown and used up")
+	check(fight("cow") and Game.xp.ranged > rx and int(Game.equip.weapon.qty) < 45, "sneezers are thrown and used up")
 	fresh(70); Game.equip = {"weapon": {"id": "grey_hopper", "qty": 1}}
 	var g := npc("golem"); near(g); p.interact(g, "Attack"); ticks(8)
-	check(not Game.equip.has("weapon"), "the last hopper leaves an empty hand")
+	check(not Game.equip.has("weapon"), "the last sneezer leaves an empty hand")
 	fresh(); var c0 := Hunter.chance("red_hopper")
 	for i in ["trapper_cap", "trapper_coat", "trapper_trousers", "lynx_cloak"]: Game.add_item(i); Game.equip_slot(slot(i))
-	check(Hunter.chance("red_hopper") > c0, "trapper clothes improve your chances")
+	check(Hunter.chance("red_hopper") > c0, "quiet clothes improve your chances")
+
+	# The more often they come, the better they know you.
+	fresh(60); Game.record.erase("hunt"); var before := Hunter.chance("badger"); check(Hunter.knows("badger") == 0, "nobody knows you at first")
+	for i in 25: Game.note("hunt", "badger")
+	check(Hunter.knows("badger") == 2 and Hunter.chance("badger") > before, "after 25 visits the badgers are %s" % Hunter.KNOWS[Hunter.knows("badger")][1])
+	for id: String in Hunter.PREY: if Hunter.PREY[id].trap != "": check(Hunter.LIKES.has(id) and DB.items.has(Hunter.LIKES[id]), "%s likes something" % id)
 
 func sail(to: Vector2i, most := 400) -> bool:
 	p.walk_to(to)
@@ -1978,7 +1994,7 @@ func test_text() -> void:
 	var shared := whose.keys().filter(func(k: String) -> bool: return whose[k].size() > 1).map(func(k: String) -> String: return ", ".join(whose[k].keys()))
 	check(shared.is_empty(), "nobody shares a first name: %s" % [shared.slice(0, 8)])
 	# Amounts are said the way that people say them.
-	for a: Array in [[Count.beasts("wolf", 3), "3 wolves"], [Count.beasts("wolf", 1), "a wolf"], [Count.many(2, "potato"), "2 potatoes"], [Count.many(12, "oak logs"), "12 oak logs"], [Count.many(1, "elder log"), "an elder log"], [Count.many(5, "coal"), "5 coal"], [Count.many(3, "watchman"), "3 watchmen"], [Count.many(2, "loaf of bread"), "2 loaves of bread"], [Count.many(4, "\"Knots and Snares\""), "4 copies of \"Knots and Snares\""]]: check(a[0] == a[1], "%s, said properly: %s" % [a[1], a[0]])
+	for a: Array in [[Count.beasts("wolf", 3), "3 wolves"], [Count.beasts("wolf", 1), "a wolf"], [Count.many(2, "potato"), "2 potatoes"], [Count.many(12, "oak logs"), "12 oak logs"], [Count.many(1, "elder log"), "an elder log"], [Count.many(5, "coal"), "5 coal"], [Count.many(3, "watchman"), "3 watchmen"], [Count.many(2, "loaf of bread"), "2 loaves of bread"], [Count.many(4, "\"Boxes and Their Lids\""), "4 copies of \"Boxes and Their Lids\""]]: check(a[0] == a[1], "%s, said properly: %s" % [a[1], a[0]])
 	var stiff := RegEx.create_from_string("(?i)\\b(doses?|I need another ingredient|cut from a tree|useful herb|useful for|looks valuable|take this to the tannery|a bar of)\\b")
 	back = DB.items.values().filter(func(d: Dictionary) -> bool: return stiff.search(d.examine) != null or d.examine == "").map(func(d: Dictionary) -> String: return "%s: %s" % [d.name, d.examine])
 	check(back.is_empty(), "everything has something of its own to say: %s" % [back.slice(0, 8)])

@@ -98,7 +98,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"ice_hole": {"name": "Ice hole", "model": "ice_hole", "opt": ["Dangle-line"], "ex": "Something is looking up through it.", "h": 0.4, "icon": "fishing"},
 		"slide_start": {"name": "The Long Slide", "model": "sledge", "opt": ["Slide", "Best-times"], "ex": "A sledge, a slope, and nobody sensible within half a mile.", "h": 0.8},
 		"stall_cheese": {"name": "Cheese stall", "model": "stall_market", "opt": ["Steal-from"], "ex": "You can find it with your eyes shut.", "size": [2, 1], "h": 2.2}},
-	"PREY": {"snow_hare": {"trap": "box", "level": 47, "xp": 182.0, "loot": [["raw_hare", 1, 1], ["bones", 1, 1]]}},
+	"PREY": {"snow_hare": {"trap": "box", "level": 47, "xp": 182.0, "loot": [["raw_hare", 1, 1]]}},
 	"TREES": {"larch": {"level": 50, "xp": 138.0, "log": "larch_logs", "hard": 4.4, "deplete": 0.125, "respawn": 70}},
 	"ROCKS": {"hoarstone": {"level": 62, "xp": 88.0, "ore": "hoarstone", "hard": 5.4, "respawn": 160}},
 	"LOGS": {"larch_logs": [50, 160.0]},

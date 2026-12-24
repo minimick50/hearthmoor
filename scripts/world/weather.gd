@@ -14,7 +14,7 @@ const KINDS := {
 	"fair": ["Fair", "It clears up.", "Nothing in particular, and everything a bit."],
 	"haze": ["Golden haze", "The air goes thick and gold.", "Your breath comes back faster."],
 	"rain": ["Rain", "It starts to rain.", "Fish bite better, and crops grow faster."],
-	"mist": ["Mist", "Mist comes up off the ground.", "Animals walk into traps, and nobody sees your hands."],
+	"mist": ["Mist", "Mist comes up off the ground.", "Animals don't mind you, and nobody sees your hands."],
 	"storm": ["Storm", "The sky goes a bad colour, and there's a rumble.", "Spells hit harder. So does the sky."],
 	"snow": ["Snow", "It begins to snow.", "Lighting fires teaches you more. You mean it."],
 	"dust": ["Blown sand", "The wind picks up, and the desert comes with it.", "It scours the rocks clean. They're easier to dig."]}

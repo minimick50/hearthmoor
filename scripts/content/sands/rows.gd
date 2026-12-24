@@ -18,7 +18,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"ROCKS": {"fine_clay": {"level": 35, "xp": 44.0, "ore": "fine_clay", "hard": 2.9, "respawn": 9}, "desert_salt": {"level": 42, "xp": 62.0, "ore": "desert_salt", "hard": 3.9, "respawn": 25}, "turquoise": {"level": 62, "xp": 92.0, "ore": "turquoise", "hard": 5.5, "respawn": 130}},
 	"FISHING": {"Spear": {"tool": "harpoon", "bait": "", "catch": [["raw_sand_carp", 48, 102.0]]}, "Noon-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_noonfish", 64, 134.0]]}},
 	"CROPS": {"melon_seed": {"level": 47, "plant": 48.0, "harvest": 54.0, "type": "allotment", "gives": "melon", "stage": 60, "n": 3}},
-	"PREY": {"jerboa": {"trap": "log", "level": 43, "xp": 206.0, "loot": [["jerboa_tuft", 1, 2], ["bones", 1, 1]]}, "basking_skink": {"trap": "net", "level": 47, "xp": 226.0, "loot": [["skink_skin", 1, 1]]}},
+	"PREY": {"jerboa": {"trap": "log", "level": 43, "xp": 206.0, "loot": [["jerboa_tuft", 1, 2]]}, "basking_skink": {"trap": "net", "level": 47, "xp": 226.0, "loot": [["skink_skin", 1, 1]]}},
 	"PICKPOCKET": {"sands_merchant": {"level": 45, "xp": 58.0, "loot": [["coins", 35, 60], ["coins", 35, 60], ["cardamom", 1, 3], ["melon_seed", 1, 1]], "dmg": 3}, "sands_noble": {"level": 68, "xp": 118.0, "loot": [["coins", 90, 160], ["coins", 90, 160], ["turquoise", 1, 1], ["silk", 1, 1]], "dmg": 4}},
 	"STALLS": {"stall_dates": {"level": 18, "xp": 22.0, "loot": [["dates", 1, 2], ["melon", 1, 1], ["melon_seed", 1, 1]], "respawn": 6}, "stall_spice": {"level": 38, "xp": 37.0, "loot": [["cardamom", 1, 2], ["desert_salt", 1, 1]], "respawn": 11}, "stall_lamps": {"level": 52, "xp": 45.0, "loot": [["candle", 2, 6], ["gold_bar", 1, 1], ["clay_jar", 1, 1]], "respawn": 26}},
 	"POTIONS": {"greater_ranging": ["ranged"]},

@@ -14,9 +14,9 @@ BY_ID = {
  "raw_trout": "It fell for a feather. It would rather that didn't get about.", "trout": "It deserves a better plate than yours.", "raw_salmon": "It shines like a new pan.", "salmon": "Done just right, for once.",
  "raw_tuna": "It's the shape of a barrel, and it fills one.", "tuna": "Two days of dinners, or one lunch.", "raw_lobster": "Its claws ring when it snaps them. Keep your fingers in.", "lobster": "It rang the whole time it was cooking.",
  "raw_swordfish": "It has sewn itself to the net.", "swordfish": "It comes with its own toothpick.", "raw_shark": "It's been smiling since you caught it. That's the worrying part.", "shark": "It's still smiling. So are you.",
- "raw_beef": "It wants a fire, and you want it to have one.", "beef": "Brown on the outside, and a bit surprised in the middle.", "raw_bird": "There isn't much of it, and it knows.", "bird": "Worth all the little bones.",
+ "raw_beef": "It wants a fire, and you want it to have one.", "beef": "Brown on the outside, and a bit surprised in the middle.", "raw_bird": "Left for you, on the tray. It's only polite to boil it.", "bird": "Four minutes, and not a second more.",
  "bread_dough": "It wants an oven, and ten minutes without being poked.", "cake": "Somebody's gone to some trouble over this.", "cake_mix": "You could just eat it like this. You shouldn't.", "wheat": "Bread, eventually. It needs grinding first.",
- "flour": "Most of it is down your front.", "pot": "There's room in it for flour, or for honey.", "egg": "It's still warm, and somebody's going to miss it.", "bucket": "It holds exactly one bucketful.", "bucket_water": "It's heavier on the way back.",
+ "flour": "Most of it is down your front.", "pot": "There's room in it for flour, or for honey.", "egg": "It's still warm, and somebody's going to miss it.", "bucket": "It holds exactly one bucketful.", "butterfly_jar": "There are little holes in the lid, and half a leaf.", "raw_hare": "The hare left it. It's got one bite out of it, for manners.", "hare": "Sweet all the way down, and only a bit burnt.", "grey_hopper": "It's about to sneeze. Point it at somebody, and it'll walk home afterwards.", "red_hopper": "It's about to sneeze, and it's been saving it up. It'll walk home afterwards.", "bucket_water": "It's heavier on the way back.",
  "bucket_milk": "Still warm from the cow.", "potato": "You could eat it raw. People have. They don't talk about it.", "baked_potato": "Hot, fluffy and wearing its own coat.", "onion": "It hasn't done anything yet, and your eyes are already watering.",
  "strawberry": "It's never going to make it home.",
  "leather": "Soft enough to sew. You'll want a needle and thread.", "wolfhide": "It still knows where the moon is. You'll want a needle and thread.", "drakehide": "Fire runs straight off it. You'll want a needle and thread.",
@@ -44,11 +44,11 @@ BY_ID = {
  "kingsblade": "It was his for three hundred and forty-nine years. It's glad of the change.",
  "normal_plank": "Straight, flat and smelling of Bram.", "oak_plank": "It'll still be here when the house isn't.", "willow_plank": "Light, pale and easily talked round.", "maple_plank": "Red, and it takes a polish.", "yew_plank": "Too good for a shelf. People use it for shelves.",
  "elder_plank": "It shines a little in the dark. Don't put it opposite the bed.", "nails": "Never throw away a bent one, says Bram. He throws them away.", "saw": "Forwards and backwards. It does the rest.", "stone_brick": "Square, grey and dependable.",
- "bird_snare": "Twigs, string and a lot of hoping. Put it down where there are birds.", "box_trap": "A crate on a stick. It works on anything small and curious.", "butterfly_net": "It catches butterflies, and it makes you look like a professor.",
+ "bird_snare": "A roof, a tray and a bit of seed. Put it down where there are birds, and then go and sit somewhere else.", "box_trap": "Nothing small has ever walked past one of these. Leave the lid a bit open.", "butterfly_net": "You hold it out, and you think about being a flower.",
  "rope": "It's always a yard too short.",
  "ember_wing": "Open the jar, and your Swordplay and Brawn go up for a while.", "azure_wing": "Open the jar, and your Guard goes up for a while.", "frost_wing": "Open the jar, and your Spellwork goes up for a while.", "dusk_wing": "Open the jar, and it mends some of what hurts.",
- "stoat_fur": "Small, soft and once very fast.", "badger_fur": "Black, white and grumpy all over.", "lynx_fur": "Spots, like snow seen through a window.",
- "trapper_cap": "It smells of nothing at all. Animals look straight past you.", "trapper_coat": "It smells of nothing at all. Animals look straight past you.", "trapper_trousers": "They smell of nothing at all. Animals look straight past you.",
+ "stoat_fur": "It came off on the brush. The stoat feels much better.", "badger_fur": "It came off on the brush. So did a twig, a button and most of a sandwich.", "lynx_fur": "It came off on the brush, in its own time.",
+ "trapper_cap": "It smells of nothing, and it doesn't rustle. Animals look straight past you.", "trapper_coat": "It smells of nothing, and it doesn't rustle. Animals look straight past you.", "trapper_trousers": "They smell of nothing, and they don't rustle. Animals look straight past you.",
  "lynx_cloak": "In the snow, there's nobody there.", "marsh_newt": "Slippery, and good in a draught.", "ember_newt": "It's asleep. It's also very hot.", "ferret": "It's up your sleeve already. Somebody might buy it.",
  "small_salvage": "Somebody lost this. Sort through it, and see what it was.", "merchant_salvage": "Somebody was going to sell this. Sort through it, and see what it was.", "frozen_salvage": "It's been in the ice for years. Sort through it, and see what it was.",
  "royal_salvage": "It's got a crest on it. Sort through it, and see what it was.", "coconut": "It wants knocking on a rock.", "navigator_cape": "There's a map of the whole sea on the inside. You drew it.",
@@ -86,12 +86,20 @@ PLATE = {"helm": (-5, 0), "platebody": (-26, -12), "platelegs": (-18, -8), "shie
 # The last three metals are evening, night and morning.
 METAL_COLOURS = {"cobalt": "#7c5cb4", "verdite": "#34344e"}
 ORE_COLOURS = {"cobalt": "#8a6cc4", "verdite": "#3d3d60"}
+# What things are called and look like, where that is not what the lists say. (name, model, colour, second colour)
+LOOKS = {"bird_snare": ("Bird table", "birdtable", "#b98a54", "#7a5232"), "box_trap": ("Hat box", "hatbox", "#efe2cc", "#7c5cb4"), "butterfly_net": ("Flower on a stick", "flowerstick", "#f0c0d8", "#e88ab0"), "butterfly_jar": ("Jam jar", "jar", "#cfe3ea", "#cfe3ea"),
+    "raw_bird": ("Speckled egg", "speckled", "#cfe0d4", "#7a6a5a"), "bird": ("Boiled egg", "eggcup", "#f2e2cc", "#7c5cb4"), "raw_hare": ("Frosty carrot", "carrot", "#e88a4a", "#7ab07a"), "hare": ("Roast carrot", "carrot", "#b8642a", "#6a7a3a"),
+    "grey_hopper": ("Grey sneezer", "hopper", "#9a9a9c", "#6b4a2b"), "red_hopper": ("Red sneezer", "hopper", "#c8402a", "#6b4a2b"), "stoat_fur": ("Stoat fluff", "hide", "#a8703f", "#6b4a2b"), "badger_fur": ("Badger fluff", "hide", "#6f6f74", "#6b4a2b"), "lynx_fur": ("Lynx fluff", "hide", "#d8d2c4", "#6b4a2b"),
+    "trapper_cap": ("Quiet cap", "coif", "#a8703f", "#6b4a2b"), "trapper_coat": ("Quiet coat", "leatherbody", "#6f6f74", "#6b4a2b"), "trapper_trousers": ("Quiet trousers", "chaps", "#6f6f74", "#6b4a2b")}
+for d in (1, 2, 3): LOOKS[f"hunting_potion_{d}"] = ("Quiet draught" + (f", {d} sip{'s' if d > 1 else ''}" if d < 3 else ""), f"potion{d}", "#b8783a", "#6b4a2b"); LOOKS[f"greater_hunting_potion_{d}"] = ("Strong quiet draught" + (f", {d} sip{'s' if d > 1 else ''}" if d < 3 else ""), f"potion{d}", "#c8a83a", "#6b4a2b")
+LOOKS["hunting_unf"] = ("Half-made quiet draught", "potion3", "#b8783a", "#6b4a2b"); LOOKS["cape_hunter"] = ("Coaxing mantle", "cape", "#7a6a3a", "#e8c860")
 BASE = ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "normal", "oak", "willow", "maple", "yew", "elder", "leather", "wolfhide", "drakehide", "staff")
 def own(id, v):
     """Changes one item in place. Doing it again changes nothing."""
     first, _, kind = id.partition("_")
     metal = next((m for m in METAL_COLOURS if m in id.split("_")), "")
     if metal and "col" in v: v["col"] = (ORE_COLOURS if kind == "ore" else METAL_COLOURS)[metal]
+    if id in LOOKS: v["name"], v["model"], v["col"], v["col2"] = LOOKS[id]
     if id in HEALS and "heal" in v: v["heal"] = HEALS[id]
     if id in WORTH: v["value"] = WORTH[id]
     if "equip" not in v: return

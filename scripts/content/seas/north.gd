@@ -52,9 +52,9 @@ static func hall_tick() -> void:
 	_last = p.tile
 	Game.say("The whole hall sighs. A wind that wasn't there before picks you up, turns you round, and puts you back by the door.")
 
-## Three bits of "Knots and Snares". The dullest one does it.
+## Three bits of "Boxes and Their Lids". The dullest one does it.
 const BOOK := [["You open it at random.", ["\"Chapter four. A short history of string.\"", "\"Chapter nine. The night of the wolves.\"", "\"Chapter two. How I lost the thumb.\""], 0],
-	["He's listening. That won't do.", ["\"And then it looked straight at me.\"", "\"There was blood on the butter.\"", "\"A snare has five parts. I shall describe each part.\""], 2],
+	["He's listening. That won't do.", ["\"And then it looked straight at me.\"", "\"There was blood on the butter.\"", "\"A lid has five parts. I shall describe each part.\""], 2],
 	["His beard is going up and down.", ["\"I never told anybody this, but...\"", "\"For other widths of twig, see table eleven.\"", "\"RUN, said the note.\""], 1]]
 
 static func _jarl(t: Talk) -> void:
@@ -65,9 +65,9 @@ static func _jarl(t: Talk) -> void:
 			await t.me("How is it?")
 			await t.npc("Loud. You can hear everything.")
 			while true:
-				match await t.ask(["Read to him. (\"Knots and Snares\", and a warm milk)", "Make him be quiet. (Fight)", "Tiptoe away."]):
+				match await t.ask(["Read to him. (\"Boxes and Their Lids\", and a warm milk)", "Make him be quiet. (Fight)", "Tiptoe away."]):
 					0:
-						if not Game.has("knots_book") or not Game.has("warm_milk"): await t.note("You need the book and a warm milk. Sable at the Trapper's Camp wrote the book. A bucket of milk warms up on any fire."); return
+						if not Game.has("knots_book") or not Game.has("warm_milk"): await t.note("You need the book and a warm milk. Sable at Sable's Camp wrote the book. A bucket of milk warms up on any fire."); return
 						await t.note("You give him the milk. He looks at it as if it were a letter from home.")
 						for b: Array in BOOK:
 							await t.note(b[0])
@@ -155,7 +155,7 @@ static func _sigrun(t: Talk) -> bool:
 static func _sable(t: Talk) -> bool:
 	if not Quest.active("jarl") or Quest.stage("jarl") > 3 or Game.owns("knots_book"): return false
 	await t.me("Could I borrow your book?")
-	await t.npc("\"Knots and Snares\"? You've heard of it?")
+	await t.npc("\"Boxes and Their Lids\"? You've heard of it?")
 	await t.me("I've got somebody who needs to get to sleep.")
 	await t.npc("That's what they all say. Four hundred pages. There's a table for every width of twig.")
 	Game.give("knots_book")

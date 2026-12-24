@@ -42,7 +42,11 @@ static func many(n: int, name: String) -> String:
 
 ## A name as it stands in the middle of a sentence: "oak logs", but "Rhea's kettle hat".
 static func low(name: String) -> String:
-	if name.get_slice(" ", 0).trim_suffix("'s").trim_suffix("'") in PEOPLE: return name
+	var first := name.get_slice(" ", 0)
+	var next := name.get_slice(" ", 1) if " " in name else ""
+	# "Red Nan" and "Old Jack" are people. "Red finch" and "old boot" are not.
+	if first in ["Red", "Big", "Old", "Little"] and next.left(1) == next.left(1).to_lower(): return name.left(1).to_lower() + name.substr(1)
+	if first.trim_suffix("'s").trim_suffix("'") in PEOPLE: return name
 	return name.left(1).to_lower() + name.substr(1)
 static func thing(id: String) -> String: return DB.item_name(id) if id.begins_with("pet_") else low(DB.item_name(id))
 static func beast(id: String) -> String: return low(String(DB.NPCS[id].name))

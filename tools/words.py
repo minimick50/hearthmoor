@@ -7,7 +7,7 @@ import item_texts
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/"
 DRY = "--dry" in sys.argv
 SKILLS = {"Attack": "Swordplay", "Strength": "Brawn", "Defence": "Guard", "Hitpoints": "Heart", "Ranged": "Archery", "Magic": "Spellwork", "Prayer": "Vows", "Slayer": "Lore",
-    "Woodcutting": "Woodcraft", "Mining": "Delving", "Fishing": "Angling", "Hunter": "Trapping", "Farming": "Growing", "Smithing": "Forging", "Crafting": "Handcraft", "Fletching": "Whittling",
+    "Woodcutting": "Woodcraft", "Mining": "Delving", "Fishing": "Angling", "Hunter": "Coaxing", "Farming": "Growing", "Smithing": "Forging", "Crafting": "Handcraft", "Fletching": "Whittling",
     "Cooking": "Cookery", "Herblore": "Brewing", "Firemaking": "Kindling", "Construction": "Building", "Runecraft": "Motecraft", "Agility": "Footwork", "Thieving": "Sleight", "Sailing": "Seafaring"}
 # These are only ever the skill. The others are ordinary words as well, and are only changed where the sentence is about a skill.
 SURE = ["Slayer", "Woodcutting", "Smithing", "Fletching", "Herblore", "Firemaking", "Runecraft", "Thieving", "Agility", "Ranged"]
@@ -35,7 +35,9 @@ PLAIN = [
     *[word(a, b) for a, b in (("basalt golems", "range golems"), ("basalt golem", "range golem"), ("giant rats", "belled rats"), ("giant rat", "belled rat"), ("giant spiders", "pincushion spiders"), ("giant spider", "pincushion spider"), ("cave crawlers", "hobnails"), ("cave crawler", "hobnail"))],
     (re.compile(r"\bGOBLIN\b"), lambda m: "SNIB"), word("goblins", "snibs"), word("goblin", "snib"), word("goblins'", "snibs'"),
     word("inventory", "satchel"), (re.compile(r"\byour bag\b"), lambda m: "your satchel"), (re.compile(r"\bYour bag\b"), lambda m: "Your satchel"),
-    word("special attack", "flourish"), word("special attacks", "flourishes"), word("collection log", "keepsake book"), word("skillcape", "mantle"), word("cape of mastery", "mantle"), word("auto retaliate", "fight back")]
+    word("special attack", "flourish"), word("special attacks", "flourishes"), word("collection log", "keepsake book"), word("trapping mantle", "coaxing mantle"), *[word(a, b) for a, b in (("trapping", "coaxing"), ("twig snares", "bird tables"), ("twig snare", "bird table"), ("crate traps", "hat boxes"), ("crate trap", "hat box"), ("deadfalls", "warm stoves"), ("deadfall", "warm stove"), ("net traps", "warm baths"), ("net trap", "warm bath"),
+        ("trapper's draught", "quiet draught"), ("trapper's draughts", "quiet draughts"), ("trapper's camp", "Sable's Camp"), ("trapper's cap", "quiet cap"), ("trapper's coat", "quiet coat"), ("trapper's trousers", "quiet trousers"), ("trapper clothes", "quiet clothes"), ("butterfly nets", "flowers on sticks"), ("butterfly net", "flower on a stick"), ("butterfly jars", "jam jars"), ("butterfly jar", "jam jar"),
+        ("raw bird", "speckled egg"), ("raw birds", "speckled eggs"), ("cooked bird", "boiled egg"), ("raw hare", "frosty carrot"), ("roast hare", "roast carrot"), ("grey hoppers", "grey sneezers"), ("grey hopper", "grey sneezer"), ("red hoppers", "red sneezers"), ("red hopper", "red sneezer"))], word("skillcape", "mantle"), word("cape of mastery", "mantle"), word("auto retaliate", "fight back")]
 S = "|".join(k for k in SKILLS if k not in ("Hitpoints", "Prayer"))
 # How well somebody is, and how long their vows will burn, are not skills, unless a level is being asked for.
 FEW = [(re.compile(r"(?<=[Ll]evel )(\d+ |%d |of \d+ )?Hitpoints\b"), lambda m: (m.group(1) or "") + "Heart"), (re.compile(r"\bHitpoints(?= (?:level|XP|experience|skill))"), lambda m: "Heart"),

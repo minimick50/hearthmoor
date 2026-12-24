@@ -149,7 +149,7 @@ func item_options(item: String) -> Array:
 func item_act(item: String, slot: int, opt: String) -> bool:
 	match item:
 		"plea_note": if opt == "Read": Ash.note(); return true
-		"knots_book": if opt == "Read": Game.say("\"For a twig of up to one finger, see table one. For a twig of up to two fingers, see...\" You wake up a moment later."); return true
+		"knots_book": if opt == "Read": Game.say("\"For a lid of up to one finger, see table one. For a lid of up to two fingers, see...\" You wake up a moment later."); return true
 		"half_tally": if opt == "Read": Game.say("Twenty-one years ago, at Hearthmoor. One long notch, and a small one that somebody has tried to scratch out."); return true
 		"mug_tea": if opt == "Drink": Ash.drink_tea(slot); return true
 		"signal_lamp": if opt == "Shine": Isles.shine(); return true

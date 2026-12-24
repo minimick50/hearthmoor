@@ -98,20 +98,20 @@ func run(id: String, opt: String) -> void:
 			await shipwright()
 			if talk_done: return
 		"keeper":
-			await npc("Welcome to Gull Rock! It's mostly gulls and rock. The palm wagtails are worth a snare, if you have the patience.")
+			await npc("Welcome to Gull Rock! It's mostly gulls and rock. There's palm wagtails, too, if you've got a bird table and the patience.")
 			await npc("Buoys start just off the harbour mouth. Sail the Gull Rock Run fast enough and there's prize money in it.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("chandlery"); return
 		"islander":
 			await npc("You made it through the Strait! Help yourself to coconuts. Just don't stand under them.")
-			await npc("Grey hoppers live in the long grass. Crate traps work best. The smugglers on the far beach are less friendly.")
+			await npc("Grey sneezers live in the long grass. Hat boxes work best. The smugglers on the far beach are less friendly.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("key"); return
 		"furrier":
 			await npc("Close the door, you're letting the cold in! Oh, there's no door. That explains a lot.")
-			await npc("Snow lynx hunt west of here. Their fur makes the finest cloak there is. Mind the wolves to the east.")
+			await npc("There's snow lynx west of here. Get a stove going, and they'll lie down in front of it like anybody else. What comes off on the brush makes the finest cloak there is. Mind the wolves to the east.")
 			if await ask(["What do you sell?", "Goodbye."]) == 0: Game.hud.open_shop("furs"); return
 		"hermit":
 			await npc("I moved to a volcano to get away from visitors. And yet, here you are.")
-			await npc("Newts to the west, red hoppers to the east, and rocks nobody else is mad enough to mine. Take what you like. Quietly.")
+			await npc("Newts to the west, red sneezers to the east, and rocks nobody else is mad enough to mine. Take what you like. Quietly.")
 		"coach":
 			await npc("Six obstacles, one lap. Start with the long table, then follow the course round. Yes, it's my furniture. Finish a full lap for a big bonus!")
 			await npc("The better your footwork, the sooner you get your breath back. There's a short cut over the river, too, to the south, at level 15.")
@@ -191,19 +191,19 @@ func sawyer() -> void:
 			_: return
 
 func trapper() -> void:
-	await npc("Shh. You walk like a cow in boots. Want to learn to hunt?")
+	await npc("Shh. You walk like a cow in boots. You'll never meet anybody like that. Do you want to know how it's done?")
 	while true:
 		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "Goodbye."]):
 			0:
-				await npc("Start with a twig snare. Lay it on open ground near the red finches, just south of here, then step back and wait.")
-				await npc("If the trap has caught something, check it. If it's fallen, reset it. Leave it too long and it falls apart.")
+				await npc("Start with a bird table. Set it out on open ground near the red finches, just south of here. Then go and sit down, and look at something else. That's the hard part.")
+				await npc("If somebody comes, say hello, and see what they've left you. If they've knocked it over, set it out again. And if you know what they like, put some of it out. Finches like wheat. Badgers would sell you the moor for a strawberry.")
 				if not Game.tasks.has("trap") and not Game.owns("bird_snare") and Hunter.active_traps().is_empty():
 					Game.give("bird_snare")
-					await npc("Here, take one of mine to get started.")
+					await npc("Here, have one of mine. I made it for a wren. She's moved.")
 			1:
-				await npc("Birds: here and round Willow Pond. Stoats: the west of Greyoak Forest. Badgers: south-east, over the river. Ferrets: north of town, by the Timber Yard.")
-				await npc("Marsh newts like the pond's south bank. Use a rope and a small net on a young tree. For stoats and badgers, build a deadfall with a knife and a log.")
-				await npc("The best game is over the sea. Hoppers, snow lynx, ember newts. You'll want a boat.")
+				await npc("Birds are here, and round Willow Pond. Stoats are in the west of Greyoak Forest. Badgers are south-east, over the river. Ferrets are north of town, by the Timber Yard, in anything with a lid.")
+				await npc("Marsh newts like the pond's south bank. There's an old bath there. Fill it from a bucket, and wait. Stoats and badgers come in from the cold: there's a stove at every place worth sitting, and all it wants is a log and a tinderbox.")
+				await npc("The best company's over the sea. Sneezers, snow lynx, ember newts. You'll want a boat.")
 			2: talk_done = true; Game.hud.open_shop("hunting"); return
 			_: return
 
@@ -240,7 +240,7 @@ func guide() -> void:
 			1:
 				await npc("The bank is west of the square, the forge is south-west, and the general store is south-east. The chapel is north.")
 				await npc("Farms are south, and the docks are past them. The forest is west. The mine is over the river to the north-east.")
-				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. The Trapper's Camp is west of the forge. Merrin builds boats at the docks.")
+				await npc("The Timber Yard is just north of the chapel, next to a house you could buy. Sable's Camp is west of the forge. Merrin builds boats at the docks.")
 				await npc("There's a map beside the compass if you get lost.")
 			2:
 				await npc("Click on something to fight it. What you hold, and how you hold it, decides what you get better at. The hens and the rats are a good start. Mind the jumpers.")

@@ -103,8 +103,13 @@ func in_reach() -> bool:
 	return target.beside(tile) and not Game.world.wall_between(tile, target)
 
 # ------------------------------------------------------------ ticking
+## Ticks in a row of doing nothing at all.
+var idle_ticks := 0
 func tick() -> void:
 	_ran = false
+	idle_ticks = idle_ticks + 1 if target == null and path.is_empty() and not activity.is_valid() and busy <= 0 and under_attack_by == null else 0
+	# Waiting for somebody shy is done sitting down.
+	if idle_ticks >= Hunter.STILL and idle_ticks % 3 == 2 and model.loop_anim == "" and Hunter.waiting(tile): model.loop_anim = "sit"
 	if attack_cd > 0: attack_cd -= 1
 	if eat_cd > 0: eat_cd -= 1
 	if busy > 0: busy -= 1; return

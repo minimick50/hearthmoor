@@ -517,16 +517,16 @@ func hunt() -> void:
 	main.hud.show_tab("inv")
 	await jump(Vector2i(39, 78))
 	await click(mid(slot_of("bird_snare")))
-	check(await until(func() -> bool: return Hunter.active_traps().size() == 1, 8.0), "click a snare in the bag to lay it")
+	check(await until(func() -> bool: return Hunter.active_traps().size() == 1, 8.0), "click a bird table in the satchel to set it out")
 	if Hunter.active_traps().is_empty(): return
 	var o := Hunter.active_traps()[0]
 	check(await until(func() -> bool:
 		if o.trap == "down": Hunter.arm(o)
-		return o.trap == "full", 45.0), "something is caught")
+		return o.trap == "full", 45.0), "somebody comes")
 	Game.player.stop()
 	await until(func() -> bool: return main.focus.distance_to(Game.player.position) < 1.3, 3.0)
-	await click_entity(o, "Check")
-	check(await until(func() -> bool: return Game.has("raw_bird"), 8.0), "click the full snare to check it")
+	await click_entity(o, "Greet")
+	check(await until(func() -> bool: return Game.has("raw_bird"), 8.0), "click it to say hello")
 	var b := closest("emberwing")
 	for i in 12:
 		if Game.has("ember_wing"): break

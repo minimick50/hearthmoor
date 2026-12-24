@@ -37,7 +37,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Exchange": Game.hud.open_exchange()
 		"Smelt", "Smith", "Cook", "Spin", "Grind", "Saw", "Weave": station(o)
 		"Open-up": House.buy(o.data.room)
-		"Set-trap", "Check", "Reset", "Dismantle": Hunter.use(o, opt)
+		"Make-ready", "Greet", "Set-out-again", "Pack-up", "Put-out-a-treat": Hunter.use(o, opt)
 		"Pick-up" when o.id == "my_satchel": Fallen.pick_up()
 		"Board": Sailing.board(o.data.port)
 		"Port-tasks": Game.hud.open_port(o.data.port)
@@ -556,7 +556,7 @@ static func item_options(id: String) -> Array:
 	if DB.BONES.has(id): o.append("Bury")
 	if id.begins_with("grimy_"): o.append("Clean")
 	if DB.LOGS.has(id): o.append("Light")
-	if id in ["bird_snare", "box_trap"]: o.append("Lay")
+	if id in ["bird_snare", "box_trap"]: o.append("Set-out")
 	if id.ends_with("_wing"): o.append("Release")
 	if id.ends_with("_salvage"): o.append("Sort")
 	o.append_array(Packs.item_options(id))
@@ -605,7 +605,7 @@ static func item_action(slot: int, opt: String) -> void:
 		"Clean":
 			clean_herb(slot)
 		"Light": light(slot)
-		"Lay": Hunter.lay(slot, "snare" if id == "bird_snare" else "box")
+		"Set-out": Hunter.lay(slot, "snare" if id == "bird_snare" else "box")
 		"Release": Hunter.release(slot, id)
 		"Sort": Sailing.sort(slot, id)
 		"Empty":
@@ -686,6 +686,7 @@ static func use_on(e: Entity, slot: int) -> void:
 			if o.data.kind == "strongbox": Game.hud.open_bank(); return
 		if o.id == "house_spot" and House.tier(o.data.pid) == 0: House.use(o, "Build"); return
 		if o.id in ["trap_log", "trap_net"] and o.trap == "": Hunter.set_site(o); return
+		if o.trap == "set": Hunter.treat(o, id); return
 		if o.id == "palm": Game.say("Shaking it by hand works better."); return
 		if o.id == "patch":
 			if DB.CROPS.has(id): plant(o, id)

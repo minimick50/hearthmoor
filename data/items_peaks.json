@@ -425,12 +425,12 @@
   "heal": 17
  },
  "raw_hare": {
-  "name": "Raw hare",
-  "examine": "It was faster than this yesterday.",
+  "name": "Frosty carrot",
+  "examine": "The hare left it. It's got one bite out of it, for manners.",
   "value": 60,
-  "model": "drumstick",
-  "col": "#b8706a",
-  "col2": "#6b4a2b"
+  "model": "carrot",
+  "col": "#e88a4a",
+  "col2": "#7ab07a"
  },
  "mountain_stew": {
   "name": "Mountain stew",

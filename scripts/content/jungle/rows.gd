@@ -18,9 +18,9 @@ static func tables(pack: Pack) -> Dictionary:
 	"LOOKS": _looks(),
 	"OBJECTS": _objects(),
 	"PREY": {
-		"parrot": {"trap": "snare", "level": 56, "xp": 196.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["bright_plume", 2, 5]]},
+		"parrot": {"trap": "snare", "level": 56, "xp": 196.0, "loot": [["raw_bird", 1, 1], ["bright_plume", 2, 5]]},
 		"lanternwing": {"trap": "", "level": 58, "xp": 68.0, "loot": [["lantern_wing", 1, 1]]},
-		"dapplecat": {"trap": "log", "level": 64, "xp": 292.0, "loot": [["dapple_fur", 1, 1], ["big_bones", 1, 1]]},
+		"dapplecat": {"trap": "log", "level": 64, "xp": 292.0, "loot": [["dapple_fur", 1, 1]]},
 		"paint_newt": {"trap": "net", "level": 67, "xp": 312.0, "loot": [["painted_newt", 1, 1]]},
 		"glider": {"trap": "box", "level": 71, "xp": 318.0, "loot": [["glider_skin", 1, 1]]}},
 	"TREES": {"drumwood": {"level": 54, "xp": 142.0, "log": "drumwood_logs", "hard": 4.6, "deplete": 0.125, "respawn": 90}, "heartvine": {"level": 66, "xp": 192.0, "log": "heartvine", "hard": 6.0, "deplete": 0.2, "respawn": 110}},

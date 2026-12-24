@@ -180,7 +180,7 @@ static func _gather(k: Pack, t: Node, p: Player) -> void:
 	for prey: String in ["parrot", "dapplecat", "paint_newt", "glider"]:
 		var trap: Dictionary = Hunter.PREY[prey]
 		Game.inv.fill(null)
-		Game.give("knife"); Game.give("normal_logs", 2); Game.give("rope"); Game.give("net"); Game.give("bird_snare"); Game.give("box_trap")
+		Game.give("tinderbox"); Game.give("normal_logs", 2); Game.give("bucket_water"); Game.give("bird_snare"); Game.give("box_trap")
 		var n: Npc = t.npc(prey)
 		var o: WorldObject
 		if trap.trap in ["snare", "box"]:
@@ -189,28 +189,28 @@ static func _gather(k: Pack, t: Node, p: Player) -> void:
 				var q := n.spawn + Vector2i(x, z)
 				if not Game.world.is_blocked(q) and Game.world.object_at(q) == null and Game.world.map.flat[Game.world.map.idx(q.x, q.y)] == 0 and not Game.world.find_path(q, n.spawn).is_empty(): spot = q
 			p.teleport(spot)
-			Hunter.lay(0, trap.trap)
+			Hunter.lay(t.slot(Hunter.TRAPS[trap.trap].lay), trap.trap)
 			t.ticks(6)
 			var mine := Hunter.active_traps()
-			t.check(mine.size() == 1, "a trap for the %s can be laid" % prey)
+			t.check(mine.size() == 1, "something for the %s can be set out" % prey)
 			if mine.is_empty(): continue
 			o = mine[0]
 		else:
 			o = Game.world.objects.filter(func(q: WorldObject) -> bool: return q.id == "trap_" + trap.trap and q.tile.distance_to(n.spawn) < 14.0)[0]
 			t.near(o)
-			p.interact(o, "Set-trap")
+			p.interact(o, "Make-ready")
 			t.ticks(8)
-			t.check(o.trap != "", "a trap for the %s can be set" % prey)
+			t.check(o.trap != "", "something for the %s can be made ready" % prey)
 		# Close enough for the animals to be awake.
 		for r in range(12, 20): if not Game.world.is_blocked(o.tile + Vector2i(-r, 0)): p.teleport(o.tile + Vector2i(-r, 0)); break
 		var caught: bool = t.until(func() -> bool:
 			if o.trap == "down": Hunter.arm(o)
 			if o.trap == "set": o.trap_life = 200
 			return o.trap == "full", 1500)
-		t.check(caught and o.prey == prey, "the trap catches the %s" % prey)
+		t.check(caught and o.prey == prey, "the %s comes to see" % prey)
 		if caught:
 			t.near(o)
-			Hunter.use(o, "Check")
+			Hunter.use(o, "Greet")
 			t.check(Game.has(trap.loot[-1][0]), "%s gives %s" % [prey, trap.loot[-1][0]])
 		for q in Hunter.active_traps(): Hunter.clear(q, true)
 	Game.inv.fill(null)

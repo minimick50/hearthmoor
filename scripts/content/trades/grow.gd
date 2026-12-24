@@ -135,7 +135,7 @@ static func act_perch(o: WorldObject, opt: String) -> void:
 		"Look-at": Game.say("There's a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
 		"Hang-birdhouse":
 			var l: Array = R.HOUSES.keys().filter(func(h: String) -> bool: return Game.has(h) and Game.lvl("hunter") >= int(R.HOUSES[h][0]))
-			if l.is_empty(): Game.say("You need a birdhouse that your Trapping level is good enough for. Logs, nails, a hammer and a knife."); return
+			if l.is_empty(): Game.say("You need a birdhouse that your Coaxing level is good enough for. Logs, nails, a hammer and a knife."); return
 			hang(o, l[-1])
 		"Take-down": all("tr_perches").erase(key); Game.give(b[0]); refresh_perch(o)
 		"Empty":

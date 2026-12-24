@@ -53,7 +53,7 @@ func tables() -> Dictionary:
 			"mo_dew": {"name": "Dewy grass", "model": "mo_dew", "opt": ["Gather"], "ex": "It'll be gone by breakfast.", "h": 0.5, "free": true, "if": func() -> bool: return Hours.dawn()}},
 		"QUESTS": {"moths": {"giver": "mo_jory", "name": "Where the Moths Go", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Silas Sconce, at the south-east corner of the square in Hearthmoor.",
 			"needs": {"skills": {"hunter": 5}},
-			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It's dark enough to catch them at it between lamplight and the hour before dawn. I need a butterfly net, and a moth. Any moth.", 2: "Silas is going to let the brightest moth go, and I'm going to follow it and see where it takes the light. It has to be night, and I mustn't lose sight of it.",
+			"stages": {1: "Somebody is stealing the lamplight in Hearthmoor. It's dark enough to catch them at it between lamplight and the hour before dawn. I need a flower on a stick, and a moth. Any moth.", 2: "Silas is going to let the brightest moth go, and I'm going to follow it and see where it takes the light. It has to be night, and I mustn't lose sight of it.",
 				3: "There's a market on the moor, north of the forest road, that's only there at night. I should talk to Mother Dimity, who seems to be in charge.", 4: "Mother Dimity says that Silas can have his lamplight back, if somebody answers one of Cuthbert's riddles.", 5: "I have Silas's lamplight in a jar. I should take it back to him."},
 			"rewards": {"xp": {"hunter": 900, "firemaking": 400}, "items": [["moth_dust", 40]], "text": ["The Moth Market, every night, on the moor north of the forest road"]}}},
 		"TRACKS": {"moths": ["Ten Past Two in the Morning", "The Moth Market."]},
@@ -263,9 +263,9 @@ func _jory(t: Talk) -> void:
 			await t.npc("Forty lamps. I light every one of them, every night. And every morning they're out, and there's still OIL in them.")
 			await t.me("Perhaps it's the wind.")
 			await t.npc("It's not the wind. I've met the wind. Something's taking the light, and leaving the lamp. That's not weather. That's a CRIME.")
-			if Game.lvl("hunter") < 5: await t.npc("I'd want somebody with a bit of Trapping. Level 5, say. Something with a net."); return
+			if Game.lvl("hunter") < 5: await t.npc("I'd want somebody with a bit of Coaxing. Level 5, say. Somebody a moth would sit on."); return
 			if await Quest.offer(t, "moths", "I'll look into it.", "Have you tried bigger lamps?"):
-				await t.npc("Wait until it's properly dark. There's moths all over the moor. Catch one, any one, and let's see what it's got on it. You'll want a butterfly net. Sable sells them, at the Trapper's Camp.")
+				await t.npc("Wait until it's properly dark. There's moths all over the moor. Catch one, any one, and let's see what it's got on it. You'll want a flower on a stick. Sable sells them, at Sable's Camp.")
 				if Hearth.has("clock"): await t.npc("If you can't wait for dark, there's always the clock tower. It makes the time go. I've never understood how.")
 		1:
 			if not Game.has("moth_dust"): await t.npc("Any luck? They come out at lamplight. You catch them, and you have a look at what comes off."); return

@@ -157,7 +157,7 @@ var NPCS := {
 		"level": 15, "hp": 60, "atk": 1, "def": 1, "max": 1, "speed": 6, "respawn": 45, "pack": true, "always": [], "drops": [["nothing", 1, 1, 60], ["coins", 4, 36, 45], ["fishing_bait", 5, 15, 14], ["raw_shrimp", 1, 2, 10], ["raw_sardine", 1, 1, 8], ["rune_essence", 2, 6, 8], ["nails", 4, 12, 7], ["water_rune", 4, 12, 6], ["iron_arrow", 4, 10, 5], ["@gems", 1, 1, 1]]},
 	"rock_crab": {"name": "Rock crab", "examine": "A very cross piece of coastline. Walkers have been putting stones on it.", "model": "crab_cairn", "tint": {"body": "#7f858c"}, "disguise": {"name": "Cairn", "examine": "You put a stone on it as you go by. It's polite.", "model": "cairn", "tint": {"body": "#7a7d80"}},
 		"level": 13, "hp": 50, "atk": 1, "def": 1, "max": 1, "speed": 6, "respawn": 45, "pack": true, "always": [], "drops": [["nothing", 1, 1, 60], ["coins", 4, 30, 45], ["iron_ore", 1, 1, 10], ["coal", 1, 1, 7], ["tin_ore", 1, 2, 7], ["copper_ore", 1, 2, 7], ["fishing_bait", 4, 12, 10], ["bronze_arrow", 5, 15, 8], ["mind_rune", 4, 12, 6], ["@gems", 1, 1, 1]]},
-	"finch": {"name": "Red finch", "examine": "Small, round and suspicious of string.", "model": "bird", "tint": {"body": "#b8432f", "wing": "#7a2f22"}, "respawn": 25},
+	"finch": {"name": "Red finch", "examine": "Small, round and very fond of wheat.", "model": "bird", "tint": {"body": "#b8432f", "wing": "#7a2f22"}, "respawn": 25},
 	"heron": {"name": "Reed heron", "examine": "It stands so still you could miss it.", "model": "heron", "tint": {"body": "#9aa6b0", "wing": "#5a6672"}, "respawn": 25},
 	"wagtail": {"name": "Palm wagtail", "examine": "Bright, noisy and quick.", "model": "bird", "tint": {"body": "#2f9a8a", "wing": "#e0b030"}, "respawn": 25, "scale": 1.1},
 	"emberwing": {"name": "Emberwing", "examine": "A butterfly the colour of hot coals.", "model": "butterfly", "tint": {"body": "#e0602a", "wing": "#ffd070"}, "respawn": 25, "float": true, "options": ["Catch"]},
@@ -168,8 +168,8 @@ var NPCS := {
 	"badger": {"name": "Striped badger", "examine": "It looks like a badger in a hurry.", "model": "critter", "tint": {"body": "#6f6f74", "wing": "#efeadb"}, "respawn": 25, "scale": 1.35},
 	"ferret": {"name": "Ferret", "examine": "It would fit up a trouser leg.", "model": "critter", "tint": {"body": "#c8a878", "wing": "#6a5238"}, "respawn": 25, "scale": 0.85},
 	"lynx": {"name": "Snow lynx", "examine": "It's already seen you.", "model": "lynx", "tint": {"body": "#d8d2c4", "wing": "#6a6458"}, "respawn": 25},
-	"grey_hopper": {"name": "Grey hopper", "examine": "Very fluffy. Slightly explosive.", "model": "hopper", "tint": {"body": "#9a9a9c"}, "respawn": 25},
-	"red_hopper": {"name": "Red hopper", "examine": "Very fluffy. Extremely explosive.", "model": "hopper", "tint": {"body": "#c8402a"}, "respawn": 25},
+	"grey_hopper": {"name": "Grey sneezer", "examine": "Very fluffy. About to sneeze.", "model": "hopper", "tint": {"body": "#9a9a9c"}, "respawn": 25},
+	"red_hopper": {"name": "Red sneezer", "examine": "Very fluffy. It's been holding that in since Tuesday.", "model": "hopper", "tint": {"body": "#c8402a"}, "respawn": 25},
 	"marsh_newt": {"name": "Marsh newt", "examine": "Mostly slime.", "model": "newt", "tint": {"body": "#5f8a4a", "wing": "#c8d070"}, "respawn": 25, "scale": 1.2},
 	"ember_newt": {"name": "Ember newt", "examine": "It sleeps in lava. Somehow.", "model": "newt", "tint": {"body": "#e05a24", "wing": "#ffd04a"}, "respawn": 25, "scale": 1.3},
 	"guide": {"name": "Warden Tobin", "examine": "He helps newcomers find their feet.", "model": "human", "look": "guide", "options": ["Talk-to"]},
@@ -229,7 +229,7 @@ var LOOKS := {
 ## stock: [item, amount]
 var SHOPS := {
 	"timber": {"name": "Bram's Timber Yard", "stock": [["saw", 10], ["hammer", 10], ["nails", 1000], ["normal_plank", 40], ["oak_plank", 20], ["stone_brick", 200], ["cloth", 30], ["iron_bar", 10], ["steel_bar", 10], ["gold_bar", 5]]},
-	"hunting": {"name": "Sable's Snares", "stock": [["bird_snare", 10], ["butterfly_net", 5], ["butterfly_jar", 200], ["box_trap", 10], ["rope", 20], ["net", 10], ["knife", 5]]},
+	"hunting": {"name": "Sable's Table", "stock": [["bird_snare", 10], ["butterfly_net", 5], ["butterfly_jar", 200], ["box_trap", 10], ["rope", 20], ["net", 10], ["knife", 5]]},
 	"chandlery": {"name": "Brannick's Chandlery", "stock": [["rope", 30], ["cloth", 20], ["lobster_pot", 5], ["harpoon", 5], ["lobster", 10], ["bird_snare", 5], ["tinderbox", 5]]},
 	"key": {"name": "Teva's Hut", "stock": [["coconut", 20], ["box_trap", 10], ["rope", 20], ["raw_lobster", 10], ["silk", 10], ["bucket", 10]]},
 	"furs": {"name": "Sigrun's Furs", "stock": [["trapper_cap", 2], ["trapper_trousers", 2], ["trapper_coat", 2], ["stoat_fur", 10], ["badger_fur", 5], ["knife", 5], ["swordfish", 5], ["vial_water", 50]]},
@@ -253,7 +253,7 @@ var TASKS := [
 	["smith", "Smith something at an anvil", "Forging"], ["kill", "Defeat a monster", "Combat"], ["bury", "Bury some bones", "Vows"], ["shoot", "Defeat a monster with a bow", "Archery"], ["cast", "Defeat a monster with magic", "Spellwork"], ["tan", "Get a hide tanned by Hesk", "Handcraft"],
 	["craft", "Craft a piece of leather armour", "Handcraft"], ["fletch", "Fletch some arrow shafts", "Whittling"], ["essence", "Craft some motes at a mote well", "Motecraft"], ["lap", "Finish a lap of Fenn's furniture", "Footwork"], ["steal", "Pickpocket a villager", "Sleight"], ["clean", "Clean a muddy herb", "Brewing"],
 	["brew", "Mix a draught", "Brewing"], ["plant", "Plant a seed", "Growing"], ["harvest", "Harvest a crop", "Growing"], ["slay", "Finish a job for Captain Rhea", "Lore"], ["quest", "Complete a quest", "Quests"], ["trade", "Buy something off the Pegboard", "Trading"],
-	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Set a trap", "Trapping"], ["hunt", "Catch an animal", "Trapping"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
+	["saw", "Saw some planks", "Building"], ["build", "Build furniture in your house", "Building"], ["trap", "Put something out for the animals", "Coaxing"], ["hunt", "Have an animal come to see you", "Coaxing"], ["sail", "Sail out to sea", "Seafaring"], ["port", "Finish a port task", "Seafaring"]]
 
 ## Lists of drops that several monsters share, by name: rows are [item, min, max, weight]. Use ["@name", 1, 1, weight] in a monster's drops.
 var DROP_TABLES := {
@@ -410,7 +410,7 @@ const SKILL_GROUPS := {"Holding your own": ["attack", "strength", "defence", "hi
 ## Things that are carried to be used and not used up. They go in the tool pocket.
 const HAND_TOOLS := ["hammer", "knife", "saw", "chisel", "needle", "tinderbox", "net", "fishing_rod", "fly_rod", "lobster_pot", "harpoon", "rake", "spade", "seed_dibber", "shears", "butterfly_net", "trawl_net", "glass_pipe", "lantern", "bucket", "wcan", "bird_snare", "box_trap", "rope", "vd_level"]
 ## What a skill is called in the game.
-const SKILL_NAMES := {"attack": "Swordplay", "strength": "Brawn", "defence": "Guard", "hitpoints": "Heart", "ranged": "Archery", "magic": "Spellwork", "prayer": "Vows", "slayer": "Lore", "woodcutting": "Woodcraft", "mining": "Delving", "fishing": "Angling", "hunter": "Trapping", "farming": "Growing", "smithing": "Forging", "crafting": "Handcraft", "fletching": "Whittling", "cooking": "Cookery", "herblore": "Brewing", "firemaking": "Kindling", "construction": "Building", "runecraft": "Motecraft", "agility": "Footwork", "thieving": "Sleight", "sailing": "Seafaring"}
+const SKILL_NAMES := {"attack": "Swordplay", "strength": "Brawn", "defence": "Guard", "hitpoints": "Heart", "ranged": "Archery", "magic": "Spellwork", "prayer": "Vows", "slayer": "Lore", "woodcutting": "Woodcraft", "mining": "Delving", "fishing": "Angling", "hunter": "Coaxing", "farming": "Growing", "smithing": "Forging", "crafting": "Handcraft", "fletching": "Whittling", "cooking": "Cookery", "herblore": "Brewing", "firemaking": "Kindling", "construction": "Building", "runecraft": "Motecraft", "agility": "Footwork", "thieving": "Sleight", "sailing": "Seafaring"}
 func skill_name(s: String) -> String: return SKILL_NAMES.get(s, s.capitalize())
 func xp_for(level: int) -> int: return xp_table[level]
 func level_for(xp: float) -> int:

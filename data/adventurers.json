@@ -251,7 +251,7 @@
 		"A sailor told me there's a rock out there that sings.",
 		"The range golems sit on the best ore. Of course they do.",
 		"The drake under the hill never blinks. I didn't stay to check twice.",
-		"If your trap falls over, something clever lives nearby.",
+		"If your bird table falls over, something clever lives nearby.",
 		"Old Cole moved to a volcano for some quiet. Some people.",
 		"Chart the whole sea and they give you a cape. That's a lot of sea.",
 		"The smugglers on Coconut Key swear the crates were open when they got there.",
@@ -718,9 +718,9 @@
 		[1, "Bram's sawmill, north of the chapel. Planks first."]
 	],
 	"hunter": [
-		[1, "Sable will start you on finches, west of the forge."],
-		[23, "Stoats in Greyoak, with a deadfall."],
-		[53, "Hoppers on Coconut Key. Mind your fingers."]
+		[1, "Sable will start you on finches, west of the forge. You need wheat, and nothing to do."],
+		[23, "Stoats in Greyoak, with a warm stove."],
+		[53, "Sneezers on Coconut Key. Leave the onions at home."]
 	],
 	"sailing": [
 		[1, "Merrin at the docks gives you a raft for nothing."],

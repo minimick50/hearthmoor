@@ -462,7 +462,7 @@
   }
  },
  "cape_hunter": {
-  "name": "Trapping mantle",
+  "name": "Coaxing mantle",
   "examine": "It's the colour of whatever is behind you.",
   "value": 99000,
   "model": "cape",

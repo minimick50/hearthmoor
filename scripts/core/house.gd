@@ -22,7 +22,7 @@ const MAT_XP := {"kingswood_plank": 205.0, "laurel_plank": 270.0, "normal_plank"
 const BUILDS := {
 	"chair": [["Crude chair", 1, {"normal_plank": 2, "nails": 2}, "Somewhere to sit. Rests your legs."], ["Cushioned chair", 14, {"oak_plank": 2, "cloth": 1}, "Rests your legs faster."], ["Rocking chair", 38, {"maple_plank": 3, "cloth": 1}, "Rests your legs very fast."], ["Moonwood throne", 78, {"elder_plank": 5, "cloth": 2, "gold_bar": 2}, "Fit for a king. Restores all your energy."]],
 	"bookcase": [["Plain bookcase", 4, {"normal_plank": 4, "nails": 4}, "Holds a few useful books."], ["Willow bookcase", 29, {"willow_plank": 4}, "Holds more useful books."], ["Yew bookcase", 60, {"yew_plank": 5}, "Holds every book worth reading."]],
-	"trophy": [["Stoat trophy", 24, {"oak_plank": 2, "stoat_fur": 2}, "Admire it for +1 Trapping."], ["Badger trophy", 42, {"maple_plank": 2, "badger_fur": 2}, "Admire it for +2 Trapping."], ["Lynx trophy", 64, {"yew_plank": 3, "lynx_fur": 2}, "Admire it for +4 Trapping."]],
+	"trophy": [["Portrait of a stoat", 24, {"oak_plank": 2, "stoat_fur": 2}, "Admire it for +1 Coaxing."], ["Portrait of a badger", 42, {"maple_plank": 2, "badger_fur": 2}, "Admire it for +2 Coaxing."], ["Portrait of a lynx", 64, {"yew_plank": 3, "lynx_fur": 2}, "Admire it for +4 Coaxing."]],
 	"fireplace": [["Stone fireplace", 3, {"stone_brick": 4}, "Cook over it."], ["Brick fireplace", 33, {"stone_brick": 8, "gold_bar": 1}, "Cook over it. Burns less food."]],
 	"stove": [["Firepit", 5, {"stone_brick": 4, "iron_bar": 1}, "A range for cooking and baking."], ["Clay oven", 26, {"stone_brick": 8, "iron_bar": 2}, "Burns less food."], ["Steel range", 46, {"stone_brick": 6, "steel_bar": 4}, "Burns much less food."]],
 	"sink": [["Pump and tub", 7, {"normal_plank": 3, "iron_bar": 1}, "Fills buckets and vials."], ["Stone sink", 32, {"stone_brick": 6, "steel_bar": 1}, "Fills vials and washes muddy herbs."]],
@@ -247,7 +247,7 @@ static func tools(t: int) -> void:
 		Sfx.play("pickup"))
 
 static func portal(t: int) -> void:
-	var list: Array = [["Ironback Mine", Vector2i(100, 28)], ["Trapper's Camp", Vector2i(43, 74)], ["Saltwhistle Docks", Vector2i(70, 107)], ["Hearthmoor", Vector2i(63, 65)]]
+	var list: Array = [["Ironback Mine", Vector2i(100, 28)], ["Sable's Camp", Vector2i(43, 74)], ["Saltwhistle Docks", Vector2i(70, 107)], ["Hearthmoor", Vector2i(63, 65)]]
 	if t == 2:
 		list = list.slice(0, 1) + [list[2]]
 		for q: String in Sea.PORTS: if q != "saltwhistle" and Game.lvl("sailing") >= int(Sea.PORTS[q].level): list.append([Sea.PORTS[q].name, Vector2i(Sea.PORTS[q].land[0], Sea.PORTS[q].land[1])])
@@ -259,8 +259,8 @@ static func portal(t: int) -> void:
 	Game.hud.pick("Where to?", list.map(func(q: Array) -> String: return q[0]), func(i: int) -> void: go.call(list[i]))
 
 static func read(t: int) -> void:
-	var books := [["Bram's Guide to Building", "Saw logs into planks at the Timber Yard. Better wood means far more XP per plank, so build with the best you can afford."], ["Knots and Snares", "Animals only come to a trap if it's close by. Set it, step back and wait. More traps can be set at levels 20, 40, 60 and 80."], ["The Young Mariner", "Trim your sails when a gust blows and you'll fly along. Chart the glowing spots: each one can only be done once."],
-		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody fishes for salvage there without a good hook."], ["Hoppers: a Warning", "Don't shake the hopper. Don't drop the hopper. Throw the hopper, and run."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
+	var books := [["Bram's Guide to Building", "Saw logs into planks at the Timber Yard. Better wood means far more XP per plank, so build with the best you can afford."], ["Boxes and Their Lids", "Put it out close by, sit down, and don't be interesting. You can keep an eye on two things at first, and on more at levels 25, 50 and 75."], ["The Young Mariner", "Trim your sails when a gust blows and you'll fly along. Chart the glowing spots: each one can only be done once."],
+		["On Bones and Altars", "Bones offered at an altar in the home are worth more than bones in the ground. Lamps on either side help."], ["Wrecks of the Four Seas", "The Royal wrecks lie in the Cinder Sea. Nobody fishes for salvage there without a good hook."], ["Sneezers: a Warning", "Don't tickle the sneezer. Don't show the sneezer an onion. Point the sneezer at somebody else."], ["The Hollow King", "He sleeps beneath the graveyard. Some say he only wants his crown to be heavy again."]]
 	var n: int = [3, 5, 7][t - 1]
 	Game.hud.choose("Choose a book", books.slice(0, n).map(func(b: Array) -> String: return b[0]) if n <= 5 else books.slice(2, 7).map(func(b: Array) -> String: return b[0]), func(i: int) -> void:
 		var b: Array = books[i if n <= 5 else i + 2]
