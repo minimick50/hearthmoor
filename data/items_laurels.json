@@ -86,10 +86,10 @@
   }
  },
  "gloam_shield": {
-  "name": "Gloamsteel round shield",
+  "name": "Gloamsteel pot lid",
   "examine": "Blows arrive late, and tired.",
   "value": 140000,
-  "model": "shield",
+  "model": "potlid",
   "col": "#6a5a9a",
   "col2": "#e8a060",
   "equip": {

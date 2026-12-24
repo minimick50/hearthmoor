@@ -84,7 +84,7 @@ static func ready(t: Node, lv: int) -> void:
 	Game.hp = Game.max_hp()
 	var tier := "steel" if n < 20 else ("cobalt" if n < 30 else ("verdite" if n < 40 else "sunsteel"))
 	for sl: Array in [["weapon", "sword"], ["body", "platebody"], ["legs", "platelegs"], ["head", "helm"], ["shield", "shield"], ["feet", "boots"]]: if DB.items.has("%s_%s" % [tier, sl[1]]): Game.equip[sl[0]] = {"id": "%s_%s" % [tier, sl[1]], "qty": 1}
-	Game.combat_style = 3
+	Game.combat_style = 0
 
 static func step(t: Node, to: Vector2i, most := 60) -> void:
 	Game.player.walk_to(to)

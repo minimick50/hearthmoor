@@ -32,10 +32,10 @@
   "col2": "#6b4a2b"
  },
  "hoarsteel_sword": {
-  "name": "Hoarsteel sword",
+  "name": "Hoarsteel carver",
   "examine": "It leaves a small, very neat cold place in things.",
   "value": 26000,
-  "model": "sword",
+  "model": "carver",
   "col": "#bcd6e4",
   "col2": "#6b4a2b",
   "speed": 4,
@@ -51,10 +51,10 @@
   }
  },
  "hoarsteel_battleaxe": {
-  "name": "Hoarsteel war axe",
+  "name": "Hoarsteel cleaver",
   "examine": "For chopping, and for chilling drinks.",
   "value": 34000,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#bcd6e4",
   "col2": "#6b4a2b",
   "speed": 6,
@@ -112,7 +112,7 @@
   }
  },
  "hoarsteel_platelegs": {
-  "name": "Hoarsteel greaves",
+  "name": "Hoarsteel stovepipes",
   "examine": "Put them on quickly.",
   "value": 28000,
   "model": "platelegs",
@@ -133,10 +133,10 @@
   }
  },
  "hoarsteel_shield": {
-  "name": "Hoarsteel round shield",
+  "name": "Hoarsteel pot lid",
   "examine": "It frosts over, and then you can write rude words on it.",
   "value": 24000,
-  "model": "shield",
+  "model": "potlid",
   "col": "#bcd6e4",
   "col2": "#6b4a2b",
   "equip": {

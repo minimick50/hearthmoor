@@ -519,7 +519,7 @@
   }
  },
  "gilded_platelegs": {
-  "name": "Gilded greaves",
+  "name": "Gilded stovepipes",
   "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
   "model": "platelegs",
@@ -538,7 +538,7 @@
   }
  },
  "kingdom_platelegs": {
-  "name": "First Kingdom greaves",
+  "name": "First Kingdom stovepipes",
   "examine": "Somebody wore this before there were kings to wear it for.",
   "value": 240000,
   "model": "platelegs",
@@ -558,10 +558,10 @@
   }
  },
  "gilded_shield": {
-  "name": "Gilded round shield",
+  "name": "Gilded pot lid",
   "examine": "It's gold on the outside. Don't ask about the inside.",
   "value": 42000,
-  "model": "shield",
+  "model": "potlid",
   "col": "#e8c040",
   "col2": "#8a6a20",
   "equip": {
@@ -577,10 +577,10 @@
   }
  },
  "kingdom_shield": {
-  "name": "First Kingdom round shield",
+  "name": "First Kingdom pot lid",
   "examine": "Somebody wore this before there were kings to wear it for.",
   "value": 240000,
-  "model": "shield",
+  "model": "potlid",
   "col": "#7f8fa8",
   "col2": "#e8d8a0",
   "equip": {

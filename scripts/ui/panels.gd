@@ -197,32 +197,63 @@ func refresh_stats() -> void:
 func refresh_combat() -> void:
 	var c: Control = tabs["combat"]
 	Ui.clear(c)
-	Ui.label(c, Game.weapon().get("name", "Unarmed"), Vector2(0, 2), Ui.CREAM, 22, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	Ui.label(c, "Renown %d" % Game.combat_level(), Vector2(0, 30), Ui.YELLOW, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
-	var st := Combat.styles()
-	for i in st.size():
-		var trains: String = "a bit of each" if st[i][1] == "shared" else DB.skill_name(st[i][1])
-		var b := Ui.button(c, "%s\n%s" % [st[i][0], trains], Rect2(12 + (i % 2) * 108, 54 + (i / 2) * 55, 102, 51), func() -> void: Game.combat_style = i; Game.autocast = ""; refresh_combat(), 17)
-		if Game.combat_style == i and Game.autocast == "": b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
-	if Game.weapon().get("magic_staff", false):
-		var ac := Ui.button(c, "Always cast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(12, 164, 212, 30), func() -> void:
-			if Game.autocast != "": Game.autocast = ""; refresh_combat()
-			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % ("Press and hold" if Fingers.used else "Right-click")), 17)
-		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
+	var w := Game.weapon()
 	var kind := Combat.style()
-	Ui.label(c, "Hits up to %d" % Combat.max_hit(kind, Game.autocast), Vector2(0, 196), Color("#e0d4b8"), 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	if Game.equip.has("weapon"): Ui.icon(c, DB.icon(Game.equip.weapon.id), Vector2(8, 0), 46)
+	var x := 60 if Game.equip.has("weapon") else 10
+	Ui.label(c, w.get("name", "Your own two hands"), Vector2(x, -1), Ui.CREAM, 19, 230 - x)
+	var most := ceili(Combat.heft(kind, Game.autocast) * (0.55 if w.get("model", "") == "breadknife" else 1.0) - 0.01)
+	Ui.label(c, "Hits up to %d%s   Renown %d" % [most, " + %d" % most if w.get("model", "") == "breadknife" else "", Game.combat_level()], Vector2(x, 23), Ui.YELLOW, 16, 230 - x)
+	_line(c, Moods.lesson(), 50, Color("#e0d4b8"))
+	# How well it fits, with a thread that gets longer.
+	Ui.label(c, Moods.USED[Moods.rank()][1], Vector2(10, 86), Color("#c9b6e0"), 15, 218)
+	_thread(c, Rect2(10, 106, 216, 5), Moods.along())
+	var m := Metals.striking()
+	var it: String = "" if m == "" else (DB.item_name(Game.equip.weapon.id) if not w.has("range") or w.get("thrown", false) else DB.item_name(Game.equip.ammo.id))
+	if m != "": _line(c, Metals.OF[m][0] + (" It's awake." if Metals.BEST.has(m) and Metals.awake(m) else ""), 114, Color("#ffd98a") if Metals.awake(m) else Color("#a894c4")).tooltip_text = it
+	Ui.label(c, "How are you feeling?", Vector2(0, 152), Ui.CREAM, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
+	for i in Moods.ALL.size():
+		var b := Ui.button(c, Moods.ALL[i][0], Rect2(10 + (i % 2) * 110, 178 + (i / 2) * 34, 106, 31), func() -> void: Game.combat_style = i; refresh_combat(), 16)
+		b.tooltip_text = Moods.ALL[i][1]
+		if Moods.now() == i: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	_line(c, Moods.ALL[Moods.now()][1], 247, Color("#e0d4b8"))
+	var y := 284
+	if w.get("magic_staff", false):
+		var ac := Ui.button(c, "Always cast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(10, y, 216, 30), func() -> void:
+			if Game.autocast != "": Game.autocast = ""; refresh_combat()
+			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % ("Press and hold" if Fingers.used else "Right-click")), 16)
+		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
+		y += 33
 	var sp := Combat.special()
 	if not sp.is_empty():
-		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(12, 290, 212, 32), func() -> void: Combat.arm(); refresh_combat())
+		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(10, y, 216, 30), func() -> void: Combat.arm(); refresh_combat(), 16)
 		b.tooltip_text = "%s\nKey: X" % sp.text
 		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
 	var shrug: bool = Game.flags.get("shrug", false)
-	var h := Ui.button(c, "Heavy blows: %s" % ("shrug them off" if shrug else "I answer them"), Rect2(12, 256, 212, 31), func() -> void:
+	var h := Ui.button(c, "Heavy blows: %s" % ("shrug" if shrug else "answer"), Rect2(92, 352, 134, 30), func() -> void:
 		if shrug: Game.flags.erase("shrug")
 		else: Game.flags["shrug"] = true
-		refresh_combat(), 16)
-	h.tooltip_text = "When a ring closes round something, a heavy blow is coming.\n%s: best against blades. Just in time, it takes nothing.\n%s: best against arrows and spells. It costs breath.\n%s: a gamble that may spoil it.\nGood answers make your own blows heavier." % ([Beat.NAMES.brace, Beat.NAMES.step, Beat.NAMES.strike] if Fingers.used else ["Q, brace", "E, step aside", "F, strike first"])
-	Ui.button(c, "Hit back when hit: %s" % ("yes" if Game.auto_retaliate else "no"), Rect2(12, 222, 212, 31), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat())
+		refresh_combat(), 15)
+	h.tooltip_text = "When a ring closes round something, a heavy blow is coming.\n%s: best against blades. Just in time, it takes nothing.\n%s: best against arrows and spells. It costs breath.\n%s: a gamble that may spoil it.\nGood answers make your own blows heavier. Shrugging them off takes a little out of all of them." % ["Brace (Q)", "Step aside (E)", "Strike first (F)"]
+	var back := Ui.button(c, "Hit back: %s" % ("yes" if Game.auto_retaliate else "no"), Rect2(10, 352, 79, 30), func() -> void: Game.auto_retaliate = not Game.auto_retaliate; refresh_combat(), 14)
+	back.tooltip_text = "Whether you hit back by yourself when something hits you"
+
+## Up to two lines of small writing across the page.
+func _line(c: Control, text: String, y: float, col: Color) -> Label:
+	var l := Ui.label(c, text, Vector2(10, y), col, 15, 218)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_constant_override("line_spacing", -3)
+	return l
+
+## A thread that gets longer.
+func _thread(c: Control, r: Rect2, part: float) -> void:
+	for q: Array in [[r.size.x, "#1c1328"], [maxf(3.0, r.size.x * part), "#e0a040"]]:
+		var b := ColorRect.new()
+		b.color = Color(q[1])
+		b.position = r.position
+		b.size = Vector2(q[0], r.size.y)
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(b)
 
 # ---------------------------------------------------------------- worn things
 ## You, in the middle, with a loop for everything you can put on down both sides.

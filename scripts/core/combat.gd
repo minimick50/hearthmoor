@@ -2,8 +2,6 @@ class_name Combat
 extends RefCounted
 ## How a blow is worked out: how good the attacker is against how good the defender is, and then how hard it lands. The rhythm is in beat.gd.
 
-const MELEE_STYLES := [["Steady", "attack"], ["Heavy", "strength"], ["Guarded", "defence"], ["Even", "shared"]]
-const RANGED_STYLES := [["Steady", "ranged"], ["Quick", "ranged"], ["Long shot", "shared"]]
 
 static func prayer_mult(stat: String) -> float:
 	return Vows.more(stat)
@@ -16,29 +14,30 @@ static func style() -> String:
 	if Game.autocast != "": return "magic"
 	return "ranged" if Game.weapon().has("range") else "melee"
 
-static func styles() -> Array: return RANGED_STYLES if Game.weapon().has("range") else MELEE_STYLES
-
-static func effective(stat: String, stance: int) -> int: return int(floorf(Game.cur(stat) * prayer_mult(stat))) + stance + 8
+## Everybody knows a little more than nothing.
+const START := 9
+static func effective(stat: String) -> int: return int(floorf(Game.cur(stat) * prayer_mult(stat))) + START
 
 static func attack_roll(kind: String) -> int:
-	var st := Game.combat_style
+	var sure := Moods.aim() * Moods.handy()
 	match kind:
-		"ranged": return effective("ranged", 3 if st == 0 else 0) * (Game.bonus("atk_ranged") + 64)
-		"magic": return effective("magic", 0) * (Game.bonus("atk_magic") + 64)
-	return int(effective("attack", 3 if st == 0 else (1 if st == 3 else 0)) * (Game.bonus("atk_melee") + 64) * Knacks.more("attack"))
+		"ranged": return int(effective("ranged") * (Game.bonus("atk_ranged") + 64) * sure)
+		"magic": return int(effective("magic") * (Game.bonus("atk_magic") + 64) * sure)
+	return int(effective("attack") * (Game.bonus("atk_melee") + 64) * Knacks.more("attack") * sure)
 
-static func max_hit(kind: String, spell := "") -> int:
-	var st := Game.combat_style
+static func max_hit(kind: String, spell := "") -> int: return int(heft(kind, spell))
+## The hardest that you can hit, before it is rounded. Which way it is rounded is a matter of luck, so that every little counts.
+static func heft(kind: String, spell := "") -> float:
 	match kind:
-		"ranged": return int((effective("ranged", 3 if st == 0 else 0) * (Game.bonus("rstr") + 64) + 320) / 640.0)
-		"magic": return int(DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell"))
-	return int((effective("strength", 3 if st == 1 else (1 if st == 3 else 0)) * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength"))
+		"ranged": return (effective("ranged") * (Game.bonus("rstr") + 64) + 320) / 640.0 * Moods.weight()
+		"magic": return DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight()
+	return (effective("strength") * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength") * Moods.weight()
+static func lucky(n: float) -> int: return int(n) + (1 if randf() < n - int(n) else 0)
 
 static func defence_roll(kind: String) -> int:
-	var st := Game.combat_style
-	var d := effective("defence", 3 if st == 2 and style() == "melee" else (1 if st == 3 else 0))
-	if kind == "magic": d = int(0.7 * effective("magic", 0) + 0.3 * d)
-	return d * (Game.bonus("def_" + kind) + 64)
+	var d := effective("defence")
+	if kind == "magic": d = int(0.7 * effective("magic") + 0.3 * d)
+	return int(d * (Game.bonus("def_" + kind) + 64) * Moods.guard() * Metals.guard())
 
 ## guard in a monster's row makes it harder or easier to hit with one kind of attack: {"melee": 1.0, "ranged": 1.4, "magic": 0.6}.
 static func npc_def_roll(n: Npc, kind := "melee") -> int: return int((int(n.def.def) + 9) * 64 * float(n.def.get("guard", {}).get(kind, 1.0)))
@@ -84,7 +83,6 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		if not thrown and not Game.equip.has("ammo"):
 			Game.say("You reach for an arrow and find none.")
 			return false
-		if Game.combat_style == 1: speed -= 1
 		var from := "weapon" if thrown else "ammo"
 		var am: Dictionary = Game.equip[from]
 		if not Knacks.lucky("ranged"): am.qty = int(am.qty) - 1
@@ -107,10 +105,12 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	var dmg := 0
 	var weak := weak_to(n, spell)
 	var beat := Beat.reward(n)
-	var after := hunting(n)
+	var after := hunting(n) * (Metals.more(n) if kind != "magic" else 1.0)
+	# A bread knife goes there, and then it comes back.
+	var saws: bool = kind == "melee" and Game.weapon().get("model", "") == "breadknife"
 	var hit: bool = randf() < hit_chance(attack_roll(kind) * after * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false) or beat[1]
-	var top := ceili(max_hit(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)) * float(beat[0]))
-	if hit: dmg = randi_range(1 if top > 0 else 0, top)
+	var top := lucky(heft(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)) * float(beat[0]) * (0.55 if saws else 1.0))
+	if hit: dmg = randi_range(maxi(1 if top > 0 else 0, int(top * Metals.least()) if kind != "magic" else 0), top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0
 	match kind:
@@ -131,11 +131,10 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Game.world.projectile(p, n, thrown_col if is_thrown else Color("#b58a55"), delay, is_thrown)
 		_:
 			var md: String = Game.weapon().get("model", "")
-			p.model.play("stab" if md in ["dagger", "toasting_fork", ""] else "slash", 0.6)
+			p.model.play("stab" if md in ["paring", "dagger", "toasting_fork", ""] else "slash", 0.6)
 	if out_of:
 		Game.equip.erase("weapon" if is_thrown else "ammo")
 		if is_thrown:
-			Game.combat_style = 0
 			Game.say("That was your last one.")
 		Game.equip_changed.emit()
 	if not sp.is_empty():
@@ -148,6 +147,12 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			for o in Game.world.npcs.duplicate():
 				if o == n or o.dead or not o.awake or not o.attackable() or o.max_hp <= 0 or o.dist(p.tile) > int(sp.round) or not Game.world.same_floor(o.tile, p.tile) or o.target != p: continue
 				land(p, o, randi_range(1, top) if randf() < hit_chance(attack_roll(kind), npc_def_roll(o, kind)) else 0, kind, true)
+	if saws:
+		var back := randi_range(1, top) if randf() < hit_chance(attack_roll(kind) * after, npc_def_roll(n, kind)) else 0
+		Game.world.later(1, func() -> void: if is_instance_valid(n): land(p, n, back, kind, back > 0))
+	if hit and dmg > 0:
+		Moods.used()
+		if kind != "magic": Metals.ring(n)
 	if delay == 0: land(p, n, dmg, kind, hit)
 	else: Game.world.later(delay, func() -> void: land(p, n, dmg, kind, hit))
 	return true
@@ -181,22 +186,9 @@ static func land(p: Player, n: Npc, dmg: int, kind: String, hit: bool) -> void:
 	var theirs := Company.hit(n, dmg, kind)
 	if not theirs and n.target == null and not p.dying: n.target = p; n.attack_cd = maxi(n.attack_cd, 1)
 	# Straw teaches less than whatever is trying to kill you.
-	give_xp(dmg if not n.def.get("spar", false) else dmg / 3, kind)
+	Moods.teach(dmg if not n.def.get("spar", false) else dmg / 3, kind)
 	if theirs: n.hp = maxi(1, n.hp)
 	elif n.hp <= 0: kill(p, n, kind)
-
-static func give_xp(dmg: int, kind: String) -> void:
-	if dmg <= 0: return
-	Game.add_xp("hitpoints", dmg * 1.33)
-	var st := Game.combat_style
-	match kind:
-		"magic": Game.add_xp("magic", dmg * 2.0)
-		"ranged":
-			if st == 2: Game.add_xp("ranged", dmg * 2.0); Game.add_xp("defence", dmg * 2.0)
-			else: Game.add_xp("ranged", dmg * 4.0)
-		_:
-			if st == 3: for s: String in ["attack", "strength", "defence"]: Game.add_xp(s, dmg * 1.33)
-			else: Game.add_xp(MELEE_STYLES[st][1], dmg * 4.0)
 
 static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	# acc is the monster's accuracy. Weak ones have a large minus, so they mostly miss.
@@ -206,6 +198,7 @@ static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force
 	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
 	if n.def.get("spar", false): dmg = 0
+	if not hit: Moods.turned(n)
 	dmg = Vows.warded(kind, dmg)
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks

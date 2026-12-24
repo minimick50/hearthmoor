@@ -266,7 +266,7 @@ func trader() -> void:
 			match await ask(["I'll get it back. (Start quest)", "What are you selling?", "Bad luck."]):
 				0:
 					Quest.begin("ledger")
-					await npc("Would you? Their camp is north-west of town. One of them must have it. Bring a sword!")
+					await npc("Would you? Their camp is north-west of town. One of them must have it. Bring something sharp!")
 					await npc("Stick to the small ones by the road, mind. The big brutes at the back have flattened better folk than you.")
 				1: Game.hud.open_shop("general")
 		1, 2:

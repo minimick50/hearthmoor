@@ -86,7 +86,7 @@ func sidestep() -> void:
 func attack_range() -> int:
 	if spell != "" or Game.autocast != "": return 9
 	var w := Game.weapon()
-	if w.has("range"): return int(w.range) + (2 if Game.combat_style == 2 else 0)
+	if w.has("range"): return int(w.range)
 	return 1
 
 func in_reach() -> bool:
@@ -203,6 +203,7 @@ func hurt(n: int, from: Npc = null) -> void:
 	Sfx.play("hurt" if n > 0 else "block", 0.6)
 	if from != null:
 		under_attack_by = from
+		Moods.hurt(n, from)
 		if Game.auto_retaliate and target == null and path.is_empty() and not dying and busy == 0:
 			stop_activity()
 			target = from

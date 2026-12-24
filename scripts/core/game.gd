@@ -319,7 +319,6 @@ func equip_slot(i: int) -> void:
 	if off.size() > free_slots() + 1:
 		no_room("There's no room in your satchel for that.")
 		return
-	var ranged_before: bool = weapon().has("range")
 	inv[i] = null
 	if same:
 		equip[slot].qty = int(equip[slot].qty) + int(s.qty)
@@ -331,8 +330,6 @@ func equip_slot(i: int) -> void:
 			else: add_item(e.id, e.qty)
 		equip[slot] = s
 	if slot == "weapon":
-		# The style is kept if the new weapon has the same ones.
-		if it.has("range") != ranged_before: combat_style = 0
 		if not it.get("magic_staff", false): autocast = ""
 	Sfx.play("click")
 	note("equip", s.id)
@@ -348,7 +345,7 @@ func unequip(slot: String) -> void:
 		return
 	equip.erase(slot)
 	add_item(e.id, e.qty)
-	if slot == "weapon": autocast = ""; combat_style = 0
+	if slot == "weapon": autocast = ""
 	equip_changed.emit()
 	stats_changed.emit()
 

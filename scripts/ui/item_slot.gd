@@ -108,6 +108,7 @@ static func details(id: String) -> Array:
 			var d := n - was
 			out.append(["%s  %+d%s" % [r[1], n, "" if d == 0 or (Game.equip.has(it.equip.slot) and Game.equip[it.equip.slot].id == id) else "  (%+d)" % d], Color.BLACK if d == 0 else (Color("#005f00") if d > 0 else Color("#a00000"))])
 		if it.equip.slot == "weapon": out.append(["Speed  %d%s" % [it.get("speed", 4), ", needs both hands" if it.get("two_handed", false) else ""], Color.BLACK])
+	if Metals.about(id) != "": out.append([Metals.about(id), Color("#5a3a7a")])
 	if id.begins_with("cape_"): out.append(["While worn: %s" % ("every knack is a rank better" if id == "cape_max" else "%s is two ranks better" % Knacks.ROWS[id.substr(5)][0]), Color("#7a4a00")])
 	if it.has("special"): out.append(["%s (%d%%): %s" % [DB.SPECIALS[it.special].name, DB.SPECIALS[it.special].cost, DB.SPECIALS[it.special].text], Color("#7a4a00")])
 	if it.has("heal"): out.append(["Heals %d" % it.heal, Color("#005f00")])

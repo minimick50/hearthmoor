@@ -135,8 +135,8 @@ func test_rules() -> void:
 	fresh(99)
 	check(Game.combat_level() in [118, 119, 120], "the most renown there's is about 120, got %d" % Game.combat_level())
 	check(DB.SKILLS.size() == 25, "25 skills")
-	Game.combat_style = 1
-	check(Combat.max_hit("melee") == int(((99 + 3 + 8) * 64 + 320) / 640.0), "max hit formula")
+	check(Combat.max_hit("melee") == int(((99 + Combat.START) * 64 + 320) / 640.0), "max hit formula")
+	Game.combat_style = Moods.CROSS; check(Combat.max_hit("melee") == int(((99 + Combat.START) * 64 + 320) / 640.0 * 1.1), "somebody cross hits harder"); Game.combat_style = 0
 	check(is_equal_approx(Combat.hit_chance(100, 50), 1.0 - 52.0 / 202.0) and is_equal_approx(Combat.hit_chance(50, 100), 50.0 / 202.0), "hit chance formula")
 	for r in DB.recipes:
 		for id: String in r["in"]: check(DB.items.has(id), "recipe input exists: " + id)
@@ -497,12 +497,40 @@ func test_combat() -> void:
 		check(fight(id), "kill " + id)
 		# Everything put away in a tick is only let go of between frames.
 		await get_tree().process_frame
-	# Styles train the right skill.
-	for st: Array in [[0, "attack"], [1, "strength"], [2, "defence"]]:
-		fresh(60); Game.combat_style = st[0]; Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
-		var before: float = Game.xp[st[1]]
-		fight("cow")
-		check(Game.xp[st[1]] > before, "style %d trains %s" % st)
+	# You get better at what you do: light things, heavy things, and a lid.
+	for q: Array in [["steel_dagger", "", 1.0, 0.0, 0.0], ["steel_battleaxe", "", 0.2, 0.8, 0.0], ["steel_sword", "", 0.6, 0.4, 0.0], ["steel_sword", "steel_shield", 0.4, 0.4 * 2.0 / 3.0, 1.0 / 3.0]]:
+		fresh(60); Game.equip = {"weapon": {"id": q[0], "qty": 1}}
+		if q[1] != "": Game.equip["shield"] = {"id": q[1], "qty": 1}
+		var had := [Game.xp.attack, Game.xp.strength, Game.xp.defence]
+		Moods.teach(30, "melee")
+		var got := [Game.xp.attack - had[0], Game.xp.strength - had[1], Game.xp.defence - had[2]]
+		check(is_equal_approx(got[0], 120.0 * q[2]) and is_equal_approx(got[1], 120.0 * q[3]) and is_equal_approx(got[2], 120.0 * q[4]), "%s %s teaches %s" % [q[0], q[1], got])
+	fresh(60); Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
+	var guard_: float = Game.xp.defence; var heart_: float = Game.xp.hitpoints
+	fight("golem"); check(Game.xp.defence > guard_ and Game.xp.hitpoints > heart_, "what misses you teaches Guard, even without a lid")
+	guard_ = Game.xp.defence; p.stop(); Moods.turned(npc("golem")); check(Game.xp.defence == guard_, "and only while you're fighting")
+	# A thing fits your hand in the end, whatever it's made of.
+	Game.flags.erase("handy"); var plain := Combat.attack_roll("melee"); Game.flags["handy"] = {"carver": 1999}; Moods.used()
+	check(Moods.rank() == 3 and Combat.attack_roll("melee") > plain and "stopped thinking" in log_lines[-1], "two thousand blows with a carver")
+	Game.equip.weapon.id = "iron_sword"; check(Moods.rank() == 3, "and it's any carver"); Game.equip.weapon.id = "iron_dagger"; check(Moods.rank() == 0, "but not a paring knife")
+	# Moods
+	Game.equip.weapon.id = "steel_sword"; Game.combat_style = 0; var calm_ := [Combat.heft("melee"), Combat.defence_roll("melee")]
+	Game.combat_style = Moods.CROSS; check(Combat.heft("melee") > calm_[0] and Combat.defence_roll("melee") < calm_[1], "cross")
+	Game.combat_style = Moods.STUBBORN; check(Combat.heft("melee") < calm_[0] and Combat.defence_roll("melee") > calm_[1], "stubborn")
+	Beat.reset(); Beat._go(1); check(Beat.swing == 1, "a good answer is a bead"); Game.combat_style = Moods.SHOWY; Beat._go(1); check(Beat.swing == 3, "two, for somebody who's showing off"); Beat._go(-2); check(Beat.swing == 0, "and one wrong one is all of them"); Game.combat_style = 0
+	# Metals
+	var was_h := Hours.held
+	for q: Array in [["cobalt", 0.6, 0.4], ["verdite", 0.8, 0.4], ["sunsteel", 0.4, 0.8]]:
+		Game.equip = {"weapon": {"id": q[0] + "_sword", "qty": 1}, "head": {"id": q[0] + "_helm", "qty": 1}}; fresh_place()
+		Hours.held = q[1]; check(Metals.awake(q[0]) and Metals.more(npc("cow")) > 1.0 and Metals.guard() > 1.0, "%s in its hour" % q[0])
+		Hours.held = q[2]; check(not Metals.awake(q[0]) and Metals.more(npc("cow")) == 1.0 and Metals.guard() == 1.0, "%s out of it" % q[0])
+	Hours.held = was_h
+	Game.equip = {"weapon": {"id": "iron_sword", "qty": 1}}; check(Metals.more(npc("golem")) == Metals.COLD and Metals.more(npc("cow")) == 1.0, "cold iron")
+	for i: String in Metals.UNEASY: check(DB.NPCS.has(i), "%s is somebody" % i)
+	Game.equip = {"weapon": {"id": "steel_battleaxe", "qty": 1}}; check(is_equal_approx(Metals.least(), 0.34), "a cleaver's never light")
+	Game.equip = {"weapon": {"id": "steel_greatsword", "qty": 1}}; var cow_ := npc("cow"); near(cow_); cow_.max_hp = 500; cow_.hp = 500; var hits := 0
+	for i in 30: cow_.dead = false; Combat.player_attack(p, cow_); ticks(3)
+	check(Moods.blows() > 5 and cow_.hp < 500, "a bread knife goes there and back"); cow_.hp = 10; cow_.max_hp = 10
 	fresh(60)
 	Game.equip = {"weapon": {"id": "maple_shortbow", "qty": 1}, "ammo": {"id": "steel_arrow", "qty": 200}}
 	var rx: float = Game.xp.ranged
@@ -1261,8 +1289,8 @@ func test_fixes() -> void:
 	fresh(); Game.equip["ammo"] = {"id": "bronze_arrow", "qty": 10}; Game.add_item("bronze_arrow", 5); Game.add_item("iron_arrow", 20); Actions.item_action(slot("iron_arrow"), "Wield")
 	check(Game.inv.filter(func(i: Variant) -> bool: return i != null and i.id == "bronze_arrow").size() == 1 and Game.count("bronze_arrow") == 15, "arrows taken off join the stack in the bag")
 	fresh(); Game.add_item("iron_sword"); Game.equip_slot(0); Game.combat_style = 1; Game.add_item("steel_sword"); Game.equip_slot(slot("steel_sword"))
-	check(Game.combat_style == 1, "changing swords keeps the combat style")
-	Game.add_item("maple_shortbow"); Game.equip_slot(slot("maple_shortbow")); check(Game.combat_style == 0, "a bow starts on its first style")
+	check(Game.combat_style == 1, "a different carver, and still cross")
+	Game.add_item("maple_shortbow"); Game.equip_slot(slot("maple_shortbow")); check(Game.combat_style == 1, "a bow, and still cross")
 	fresh(); Game.equip = {"weapon": {"id": "staff_air", "qty": 1}}; Game.autocast = "air_strike"; p.hurt(999); ticks(8); check(Game.autocast == "", "autocast ends with a death")
 	# Windows close when you leave.
 	fresh(); near(obj("bank_booth")); Game.hud.open_bank(); p.teleport(Vector2i(100, 28)); check(not Game.hud.windows.any_open() and Game.hud.mode == "", "the bank closes when you teleport")
@@ -1347,7 +1375,7 @@ func test_crabs() -> void:
 	p.teleport(c.spawn - Vector2i(1, 0))
 	var x: float = Game.xp.attack
 	for i in 1000: Game.hp = 25; w.tick()
-	print("    sand crabs at level 20 with a steel sword: %d Swordplay XP an hour" % int((Game.xp.attack - x) * 6))
+	print("    sand crabs at level 20 with a steel carver: %d Swordplay XP an hour" % int((Game.xp.attack - x) * 6))
 
 ## Every pack's own checks, or only those of one pack.
 ## Every sound and tune the game asks for has a file, and music follows the place without starting again at every border.
@@ -2181,10 +2209,13 @@ func test_text() -> void:
 	for b: String in bad: check(false, b)
 	check(said > 2000, "%d lines were found" % said)
 
+## Out of doors, near the middle of town.
+func fresh_place() -> void: p.teleport(Vector2i(63, 63))
+
 func _dps(kind: String, spell: String, def_roll: float) -> float:
 	var top := Combat.max_hit(kind, spell)
-	var speed: float = 5.0 if kind == "magic" else float(Game.weapon().get("speed", 4)) - (1.0 if kind == "ranged" else 0.0)
-	Game.combat_style = 1
+	var speed: float = 5.0 if kind == "magic" else float(Game.weapon().get("speed", 4)) 
+	Game.combat_style = 0
 	var more := {"burn": 1.4}.get(DB.spell(spell).get("hedge", ""), 1.0) as float if spell != "" else 1.0
 	return more * Combat.hit_chance(Combat.attack_roll(kind), def_roll) * (1.0 + top) / 2.0 / (speed * 0.6)
 ## A warrior, an archer and a mage of the same level, each in the best that they can wear, against something of their own size.
@@ -2302,7 +2333,7 @@ func test_exchange() -> void:
 		var r: Array = Exchange.search(nm).ids
 		check(not r.is_empty() and DB.item_name(r[0]) == nm, "typing \"%s\" puts it first, not %s" % [nm, "nothing" if r.is_empty() else DB.item_name(r[0])])
 		check(Ui.font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ExchangeView.Cells.size_for(nm)).x <= ExchangeView.CELL.x - 48, "there's room for the name " + nm)
-	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["grinnr", "shark"], ["lobster", "lobster"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel hearthplate", "steel_platebody"], ["steel round shield", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
+	for q: Array in [["logs yew", "yew_logs"], ["YEW LOGS ", "yew_logs"], ["shrak", "shark"], ["grinnr", "shark"], ["lobster", "lobster"], ["sunsteal sword", "sunsteel_sword"], ["laws", "law_rune"], ["pray pot", "prayer_potion_3"], ["cobolt bar", "cobalt_bar"], ["hush mo", "death_rune"], ["hush mote", "death_rune"], ["steel hearthplate", "steel_platebody"], ["steel_platebody", "steel_platebody"], ["steel hearthplate", "steel_platebody"], ["steel pot lid", "steel_shield"], ["death_rune", "death_rune"], ["steel helmet", "steel_helm"], ["mote ess", "rune_essence"], ["abbess beads", "abbess_bead"]]:
 		var r: Array = Exchange.search(q[0]).ids
 		check(q[1] in r.slice(0, 8), "\"%s\" finds %s: %s" % [q[0], q[1], r.slice(0, 5)])
 	check(Exchange.search("armor").ids.size() > 100 and Exchange.search("helmet").ids.size() > 5, "other spellings work")

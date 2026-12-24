@@ -90,11 +90,11 @@ static func strike(p: Player, f: Friend) -> bool:
 	if foe != f.number: return false
 	if p.attack_cd > 0: return true
 	var kind := "magic" if Game.autocast != "" else Combat.style()
-	p.attack_cd = 5 if kind == "magic" else int(Game.weapon().get("speed", 4)) - (1 if kind == "ranged" and Game.combat_style == 1 else 0)
+	p.attack_cd = 5 if kind == "magic" else int(Game.weapon().get("speed", 4))
 	match kind:
 		"magic": p.model.play("cast", 0.8); Sfx.play("magic", 0.7); Game.world.projectile(p, f, Color(DB.spell(Game.autocast).col), 1 + f.dist(p.tile) / 4, true)
 		"ranged": p.model.play("bow" if not Game.weapon().get("thrown", false) else "slash", 0.7); Sfx.play("bow", 0.7); Game.world.projectile(p, f, Color("#b58a55"), 1 + f.dist(p.tile) / 6, false)
-		_: p.model.play("stab" if Game.weapon().get("model", "") in ["dagger", "toasting_fork", ""] else "slash", 0.6); Sfx.play("hit", 0.5)
+		_: p.model.play("stab" if Game.weapon().get("model", "") in ["paring", "dagger", "toasting_fork", ""] else "slash", 0.6); Sfx.play("hit", 0.5)
 	Company.send(["i", f.number, Company.KINDS.find(kind), Combat.attack_roll(kind), maxi(1, Combat.max_hit(kind, Game.autocast))])
 	return true
 

@@ -99,14 +99,14 @@
 	],
 	"smith": [
 		"Garrick says hit it like you mean it. I always mean it.",
-		"That's going to be a sword. Or a very long spoon.",
+		"That's going to be a carver. Or a very long spoon.",
 		"Mind the sparks.",
 		"I've lost all feeling in this hand. Good progress.",
 		"Bars in, nails out. Very glamorous.",
 		"{level} Forging, and no eyebrows.",
 		"Strike while it's hot. It's always hot.",
 		"Coal, coal, always more coal.",
-		"This was meant to be a shield. It's a very good plate.",
+		"This was meant to be a pot lid. It's a very good hat.",
 		"Somebody turn the forge down. I'm melting too."
 	],
 	"burn": [
@@ -143,9 +143,9 @@
 		"{level} {skill} and it still blocked me.",
 		"Bones, bones, bones. Where's the treasure?",
 		"They come back, you know. Every time.",
-		"Boots off, sword out. Wrong way round. Hang on.",
+		"Boots off, bread knife out. Wrong way round. Hang on.",
 		"Is it resting or is it dead?",
-		"My shield has a dent shaped like a snib.",
+		"My pot lid has a dent shaped like a snib.",
 		"I'm only here for the bones.",
 		"Rhea would call that sloppy."
 	],
@@ -191,7 +191,7 @@
 		"I should sell some of this. I won't.",
 		"One day all of this will be sunsteel. Today it's mostly spoons.",
 		"Just counting. Don't mind me.",
-		"Somebody's sword is in my ribs.",
+		"Somebody's bread knife is in my ribs.",
 		"Down to forty coins. Rich in spirit.",
 		"There's a potato in here from last year.",
 		"Left Luggage first, then lunch, then greatness."
@@ -223,7 +223,7 @@
 		"Does anyone want nineteen onions?",
 		"I could eat. I could always eat.",
 		"Every road here goes past a snib eventually.",
-		"My sword's in Left Luggage. My shield's in Left Luggage. I'm in the square.",
+		"My carver's in Left Luggage. My pot lid's in Left Luggage. I'm in the square.",
 		"Tobin gave me a look. I was only leaning.",
 		"If you're new, talk to Tobin. If you're old, also talk to Tobin.",
 		"This is the exact spot where I dropped a pie. Moment of silence."
@@ -604,7 +604,7 @@
 	["I nearly had a sapphire.", "How nearly?", "I saw a picture of one."],
 	["Is that a new cape?", "It's a tablecloth.", "It suits you."],
 	["Fancy a trip to the crypt?", "I fancy living.", "So that's a maybe."],
-	["What are you saving for?", "Dusksteel greaves.", "Cold in winter, those."],
+	["What are you saving for?", "Dusksteel stovepipes.", "Cold in winter, those."],
 	["I dreamed I was a chicken.", "How was it?", "Short."],
 	["Swap you ten logs for a pie.", "What kind of logs?", "What kind of pie?"],
 	["Do you ever read the signposts?", "There are signposts?"],
@@ -629,7 +629,7 @@
 	["Is it always this busy?", "This is quiet. You should see cake day."],
 	["How many onions is too many?", "How many have you got?", "Never mind."],
 	["I'm retiring.", "You said that last week.", "I was practising."],
-	["Which is better, a sword or an axe?", "Depends. Are you a tree?"],
+	["Which is better, a cleaver or a bread knife?", "Depends. Are you a loaf?"],
 	["Captain Rhea smiled at me.", "Are you sure?", "No."],
 	["Can you swim?", "In this armour? Briefly."],
 	["I found a secret passage.", "Where does it go?", "Into a wall."],
@@ -740,7 +740,7 @@
 	"magic": [
 		[1, "The first few spells, on cows. Maelis sells the motes."],
 		[21, "There's one that turns junk into coins. I've turned some good things into junk first."],
-		[55, "A better one. You'll never sell a war axe again."]
+		[55, "A better one. You'll never sell a cleaver again."]
 	]
 }
 }

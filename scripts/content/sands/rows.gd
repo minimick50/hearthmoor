@@ -84,7 +84,7 @@ static func _npcs(pack: Pack) -> Dictionary:
 		"zaffer": shop.call("Zaffer", "He's orange up to the elbows.", "zaffer", "sands_spice"),
 		"fig": shop.call("Fig", "Eleven years old, and already owed money.", "fig", "sands_dates", {"scale": 0.8}),
 		"oum": shop.call("Oum the Weaver", "He can tell where you are from by your socks.", "oum", "sands_silk"),
-		"hamm": shop.call("Hamm", "She sells swords, and is worried about who buys them.", "hamm", "sands_arms"),
+		"hamm": shop.call("Hamm", "She sells very large knives, and she's worried about who buys them.", "hamm", "sands_arms"),
 		"dray": shop.call("Lapis Dray", "There was a partner once. There's no partner now.", "dray", "sands_gems"),
 		"tibb": shop.call("Tibb the Potter", "There's a thumbprint on everything he owns.", "tibb", "sands_pots"),
 		"wadi": shop.call("Wadi", "The shop has everything but water, and a sign that says so.", "wadi", "sands_general"),

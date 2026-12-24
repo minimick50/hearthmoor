@@ -65,7 +65,7 @@
   "col2": "#d8501e"
  },
  "clinker_platelegs": {
-  "name": "Clinker greaves",
+  "name": "Clinker stovepipes",
   "examine": "You'll never have cold knees again.",
   "value": 64800,
   "model": "platelegs",
@@ -87,10 +87,10 @@
   "col2": "#d8501e"
  },
  "clinker_shield": {
-  "name": "Clinker round shield",
+  "name": "Clinker pot lid",
   "examine": "Somebody could toast bread on this.",
   "value": 57600,
-  "model": "shield",
+  "model": "potlid",
   "col": "#5a4a48",
   "equip": {
    "slot": "shield",

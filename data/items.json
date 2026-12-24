@@ -1,9 +1,9 @@
 {
  "bronze_dagger": {
-  "name": "Bronze dagger",
-  "examine": "For arguments at close range.",
+  "name": "Bronze paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 10,
-  "model": "dagger",
+  "model": "paring",
   "col": "#a8703a",
   "col2": "#6b4a2b",
   "equip": {
@@ -13,16 +13,16 @@
    },
    "bonus": {
     "atk_melee": 4,
-    "str": 4
+    "str": 2
    }
   },
-  "speed": 4
+  "speed": 3
  },
  "bronze_sword": {
-  "name": "Bronze sword",
-  "examine": "Pointed end first.",
+  "name": "Bronze carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 26,
-  "model": "sword",
+  "model": "carver",
   "col": "#a8703a",
   "col2": "#6b4a2b",
   "equip": {
@@ -38,10 +38,10 @@
   "speed": 4
  },
  "bronze_battleaxe": {
-  "name": "Bronze war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Bronze cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 52,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#a8703a",
   "col2": "#6b4a2b",
   "equip": {
@@ -57,10 +57,10 @@
   "speed": 6
  },
  "bronze_greatsword": {
-  "name": "Bronze longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Bronze bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 80,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#a8703a",
   "col2": "#6b4a2b",
   "equip": {
@@ -118,8 +118,8 @@
   }
  },
  "bronze_platelegs": {
-  "name": "Bronze greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Bronze stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 80,
   "model": "platelegs",
   "col": "#a8703a",
@@ -139,10 +139,10 @@
   }
  },
  "bronze_shield": {
-  "name": "Bronze round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Bronze pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 68,
-  "model": "shield",
+  "model": "potlid",
   "col": "#a8703a",
   "col2": "#6b4a2b",
   "equip": {
@@ -232,10 +232,10 @@
   "col2": "#6b4a2b"
  },
  "iron_dagger": {
-  "name": "Iron dagger",
-  "examine": "For arguments at close range.",
+  "name": "Iron paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 30,
-  "model": "dagger",
+  "model": "paring",
   "col": "#8d8986",
   "col2": "#6b4a2b",
   "equip": {
@@ -245,16 +245,16 @@
    },
    "bonus": {
     "atk_melee": 7,
-    "str": 6
+    "str": 3
    }
   },
-  "speed": 4
+  "speed": 3
  },
  "iron_sword": {
-  "name": "Iron sword",
-  "examine": "Pointed end first.",
+  "name": "Iron carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 78,
-  "model": "sword",
+  "model": "carver",
   "col": "#8d8986",
   "col2": "#6b4a2b",
   "equip": {
@@ -270,10 +270,10 @@
   "speed": 4
  },
  "iron_battleaxe": {
-  "name": "Iron war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Iron cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 156,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#8d8986",
   "col2": "#6b4a2b",
   "equip": {
@@ -289,10 +289,10 @@
   "speed": 6
  },
  "iron_greatsword": {
-  "name": "Iron longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Iron bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 240,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#8d8986",
   "col2": "#6b4a2b",
   "equip": {
@@ -350,8 +350,8 @@
   }
  },
  "iron_platelegs": {
-  "name": "Iron greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Iron stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 240,
   "model": "platelegs",
   "col": "#8d8986",
@@ -371,10 +371,10 @@
   }
  },
  "iron_shield": {
-  "name": "Iron round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Iron pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 204,
-  "model": "shield",
+  "model": "potlid",
   "col": "#8d8986",
   "col2": "#6b4a2b",
   "equip": {
@@ -464,10 +464,10 @@
   "col2": "#6b4a2b"
  },
  "steel_dagger": {
-  "name": "Steel dagger",
-  "examine": "For arguments at close range.",
+  "name": "Steel paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 80,
-  "model": "dagger",
+  "model": "paring",
   "col": "#c3c8cc",
   "col2": "#6b4a2b",
   "equip": {
@@ -477,16 +477,16 @@
    },
    "bonus": {
     "atk_melee": 10,
-    "str": 9
+    "str": 4
    }
   },
-  "speed": 4
+  "speed": 3
  },
  "steel_sword": {
-  "name": "Steel sword",
-  "examine": "Pointed end first.",
+  "name": "Steel carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 208,
-  "model": "sword",
+  "model": "carver",
   "col": "#c3c8cc",
   "col2": "#6b4a2b",
   "equip": {
@@ -502,10 +502,10 @@
   "speed": 4
  },
  "steel_battleaxe": {
-  "name": "Steel war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Steel cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 416,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#c3c8cc",
   "col2": "#6b4a2b",
   "equip": {
@@ -521,10 +521,10 @@
   "speed": 6
  },
  "steel_greatsword": {
-  "name": "Steel longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Steel bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 640,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#c3c8cc",
   "col2": "#6b4a2b",
   "equip": {
@@ -582,8 +582,8 @@
   }
  },
  "steel_platelegs": {
-  "name": "Steel greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Steel stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 640,
   "model": "platelegs",
   "col": "#c3c8cc",
@@ -603,10 +603,10 @@
   }
  },
  "steel_shield": {
-  "name": "Steel round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Steel pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 544,
-  "model": "shield",
+  "model": "potlid",
   "col": "#c3c8cc",
   "col2": "#6b4a2b",
   "equip": {
@@ -696,10 +696,10 @@
   "col2": "#6b4a2b"
  },
  "cobalt_dagger": {
-  "name": "Dusksteel dagger",
-  "examine": "For arguments at close range.",
+  "name": "Dusksteel paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 220,
-  "model": "dagger",
+  "model": "paring",
   "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
@@ -709,17 +709,17 @@
    },
    "bonus": {
     "atk_melee": 14,
-    "str": 13
+    "str": 5
    }
   },
-  "speed": 4,
+  "speed": 3,
   "special": "flurry"
  },
  "cobalt_sword": {
-  "name": "Dusksteel sword",
-  "examine": "Pointed end first.",
+  "name": "Dusksteel carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 572,
-  "model": "sword",
+  "model": "carver",
   "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
@@ -735,10 +735,10 @@
   "speed": 4
  },
  "cobalt_battleaxe": {
-  "name": "Dusksteel war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Dusksteel cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 1144,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
@@ -754,10 +754,10 @@
   "speed": 6
  },
  "cobalt_greatsword": {
-  "name": "Dusksteel longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Dusksteel bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 1760,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
@@ -815,8 +815,8 @@
   }
  },
  "cobalt_platelegs": {
-  "name": "Dusksteel greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Dusksteel stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 1760,
   "model": "platelegs",
   "col": "#7c5cb4",
@@ -836,10 +836,10 @@
   }
  },
  "cobalt_shield": {
-  "name": "Dusksteel round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Dusksteel pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 1496,
-  "model": "shield",
+  "model": "potlid",
   "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
@@ -929,10 +929,10 @@
   "col2": "#6b4a2b"
  },
  "verdite_dagger": {
-  "name": "Nightsteel dagger",
-  "examine": "For arguments at close range.",
+  "name": "Nightsteel paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 600,
-  "model": "dagger",
+  "model": "paring",
   "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
@@ -942,17 +942,17 @@
    },
    "bonus": {
     "atk_melee": 20,
-    "str": 18
+    "str": 7
    }
   },
-  "speed": 4,
+  "speed": 3,
   "special": "flurry"
  },
  "verdite_sword": {
-  "name": "Nightsteel sword",
-  "examine": "Pointed end first.",
+  "name": "Nightsteel carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 1560,
-  "model": "sword",
+  "model": "carver",
   "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
@@ -968,10 +968,10 @@
   "speed": 4
  },
  "verdite_battleaxe": {
-  "name": "Nightsteel war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Nightsteel cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 3120,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
@@ -987,10 +987,10 @@
   "speed": 6
  },
  "verdite_greatsword": {
-  "name": "Nightsteel longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Nightsteel bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 4800,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
@@ -1049,8 +1049,8 @@
   }
  },
  "verdite_platelegs": {
-  "name": "Nightsteel greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Nightsteel stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 4800,
   "model": "platelegs",
   "col": "#34344e",
@@ -1070,10 +1070,10 @@
   }
  },
  "verdite_shield": {
-  "name": "Nightsteel round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Nightsteel pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 4080,
-  "model": "shield",
+  "model": "potlid",
   "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
@@ -1163,10 +1163,10 @@
   "col2": "#6b4a2b"
  },
  "sunsteel_dagger": {
-  "name": "Sunsteel dagger",
-  "examine": "For arguments at close range.",
+  "name": "Sunsteel paring knife",
+  "examine": "It's for peeling. It doesn't say what.",
   "value": 2000,
-  "model": "dagger",
+  "model": "paring",
   "col": "#e8a33a",
   "col2": "#6b4a2b",
   "equip": {
@@ -1176,17 +1176,17 @@
    },
    "bonus": {
     "atk_melee": 31,
-    "str": 29
+    "str": 11
    }
   },
-  "speed": 4,
+  "speed": 3,
   "special": "flurry"
  },
  "sunsteel_sword": {
-  "name": "Sunsteel sword",
-  "examine": "Pointed end first.",
+  "name": "Sunsteel carver",
+  "examine": "It was made for the Sunday roast, and it got ideas.",
   "value": 5200,
-  "model": "sword",
+  "model": "carver",
   "col": "#e8a33a",
   "col2": "#6b4a2b",
   "equip": {
@@ -1202,10 +1202,10 @@
   "speed": 4
  },
  "sunsteel_battleaxe": {
-  "name": "Sunsteel war axe",
-  "examine": "It was never meant for trees.",
+  "name": "Sunsteel cleaver",
+  "examine": "It goes through a joint of beef, a door or an argument.",
   "value": 10400,
-  "model": "battleaxe",
+  "model": "cleaver",
   "col": "#e8a33a",
   "col2": "#6b4a2b",
   "equip": {
@@ -1222,10 +1222,10 @@
   "special": "sunburst"
  },
  "sunsteel_greatsword": {
-  "name": "Sunsteel longblade",
-  "examine": "It needs both hands and some room.",
+  "name": "Sunsteel bread knife",
+  "examine": "It wants both hands. It must have been a very big loaf.",
   "value": 16000,
-  "model": "greatsword",
+  "model": "breadknife",
   "col": "#e8a33a",
   "col2": "#6b4a2b",
   "equip": {
@@ -1284,8 +1284,8 @@
   }
  },
  "sunsteel_platelegs": {
-  "name": "Sunsteel greaves",
-  "examine": "You'll hear yourself coming.",
+  "name": "Sunsteel stovepipes",
+  "examine": "They're warm and they're stiff, and they whistle when you run.",
   "value": 16000,
   "model": "platelegs",
   "col": "#e8a33a",
@@ -1305,10 +1305,10 @@
   }
  },
  "sunsteel_shield": {
-  "name": "Sunsteel round shield",
-  "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
+  "name": "Sunsteel pot lid",
+  "examine": "There's a pot somewhere that's boiling over.",
   "value": 13600,
-  "model": "shield",
+  "model": "potlid",
   "col": "#e8a33a",
   "col2": "#6b4a2b",
   "equip": {

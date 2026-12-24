@@ -59,6 +59,17 @@ for m in ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"):
     BY_ID[m+"_pickaxe"] = "Point it at a rock, and keep your other hand out of the way."
     BY_ID[m+"_arrowtips"] = "Small, sharp and no use by themselves. Put them on something with feathers."
     BY_ID[m+"_arrow"] = "It wants a bow behind it, and something in front of it."
+# What smiths make, by what comes after the metal: [what it looks like, what is said about it].
+KITCHEN = {"dagger": ("paring", "It's for peeling. It doesn't say what."), "sword": ("carver", "It was made for the Sunday roast, and it got ideas."), "battleaxe": ("cleaver", "It goes through a joint of beef, a door or an argument."),
+    "greatsword": ("breadknife", "It wants both hands. It must have been a very big loaf."), "shield": ("potlid", "There's a pot somewhere that's boiling over."), "platelegs": ("platelegs", "They're warm and they're stiff, and they whistle when you run."), "dart": ("skewer", "Three to a set. Hold on to the end with the ring on it.")}
+# A paring knife is quick, so it does not need to be heavy.
+PARING = {"bronze": 2, "iron": 3, "steel": 4, "cobalt": 5, "verdite": 7, "sunsteel": 11}
+SMITHED = ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "bellmetal", "hoarsteel", "clinker", "gilded", "kingdom", "sunbaked", "gloam")
+def kitchen(id):
+    """Which of them this is, or None."""
+    a = id.split("_"); return KITCHEN.get(a[-1]) if len(a) > 1 and a[-2] in SMITHED and (len(a) == 2 or a[0] == "tr") else None
+for m in ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"):
+    for k, (_, t) in KITCHEN.items(): BY_ID[("tr_" if k == "dart" else "") + m + "_" + k] = t
 for w in ("normal", "oak", "willow", "maple", "yew", "elder"):
     BY_ID[w+"_shortbow"] = "Quick, light and made for things that run away."
     BY_ID[w+"_longbow"] = "Slower, and from much further off. That's the idea."
@@ -100,6 +111,10 @@ def own(id, v):
     metal = next((m for m in METAL_COLOURS if m in id.split("_")), "")
     if metal and "col" in v: v["col"] = (ORE_COLOURS if kind == "ore" else METAL_COLOURS)[metal]
     if id in LOOKS: v["name"], v["model"], v["col"], v["col2"] = LOOKS[id]
+    k = kitchen(id)
+    if k: v["model"] = k[0]
+    # A paring knife is quick, and that is what is good about it.
+    if k and k[0] == "paring": v["speed"] = 3; v["equip"]["bonus"]["str"] = PARING[first]
     if id in HEALS and "heal" in v: v["heal"] = HEALS[id]
     if id in WORTH: v["value"] = WORTH[id]
     if "equip" not in v: return

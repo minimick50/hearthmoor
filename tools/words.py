@@ -14,12 +14,16 @@ SURE = ["Slayer", "Woodcutting", "Smithing", "Fletching", "Herblore", "Firemakin
 MOTES = {"air": "breeze", "mind": "thought", "water": "rill", "earth": "loam", "fire": "ember", "chaos": "tangle", "nature": "moss", "law": "oath", "death": "hush"}
 def like(new, old): return new[0].upper() + new[1:] if old[:1].isupper() else new
 def word(old, new): return (re.compile(r"(?<![\w-])%s(?![\w])" % old, re.I), lambda m, n=new: like(n, m.group(0)))
+FORGED = "bronze|iron|steel|dusksteel|nightsteel|sunsteel|bellmetal|hoarsteel|gloamsteel|clinker"
 PLAIN = [
     (re.compile(r"\b(%s) (rune)(s?)\b" % "|".join(MOTES), re.I), lambda m: like(MOTES[m.group(1).lower()], m.group(1)) + " mote" + m.group(3)),
     word("cobalt", "dusksteel"), word("verdite", "nightsteel"), word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), 
     word("rune bench", "charm bench"), word("runes", "motes"), word("rune", "mote"), word("runecrafting", "motecraft"),
-    word("platebody", "hearthplate"), word("platebodies", "hearthplates"), word("breastplate", "hearthplate"), word("breastplates", "hearthplates"), word("platelegs", "greaves"), word("full helm", "kettle hat"), word("full helms", "kettle hats"),
-    word("kiteshield", "round shield"), word("kiteshields", "round shields"), word("tall shield", "round shield"), word("tall shields", "round shields"), word("battleaxe", "war axe"), word("battleaxes", "war axes"), word("greatsword", "longblade"), word("greatswords", "longblades"),
+    word("platebody", "hearthplate"), word("platebodies", "hearthplates"), word("breastplate", "hearthplate"), word("breastplates", "hearthplates"), word("platelegs", "stovepipes"), word("greaves", "stovepipes"), word("full helm", "kettle hat"), word("full helms", "kettle hats"),
+    *[word(a, b) for a, b in (("kiteshield", "pot lid"), ("kiteshields", "pot lids"), ("tall shield", "pot lid"), ("tall shields", "pot lids"), ("round shield", "pot lid"), ("round shields", "pot lids"), ("battleaxe", "cleaver"), ("battleaxes", "cleavers"), ("war axe", "cleaver"), ("war axes", "cleavers"),
+        ("greatsword", "bread knife"), ("greatswords", "bread knives"), ("longblade", "bread knife"), ("longblades", "bread knives"))],
+    # Nobody here ever made a sword, but plenty of people have heard of one. It's only the ones made of something that are really a carver.
+    *[(re.compile(r"\b(%s) %s\b" % (FORGED, a), re.I), lambda m, b=b: m.group(1) + " " + b) for a, b in (("daggers", "paring knives"), ("dagger", "paring knife"), ("swords", "carvers"), ("sword", "carver"), ("darts", "skewers"), ("dart", "skewer"))],
     word("shortbow", "hunting bow"), word("shortbows", "hunting bows"), word("longbow", "war bow"), word("longbows", "war bows"), word("vambraces", "bracers"), word("chaps", "leggings"), word("coif", "hood"),
     *[word(a + " potion", b + " potion") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"), ("hunting", "trapper's"), ("climbing", "climber's"), ("seafaring", "sailor's"), ("felling", "feller's"))],
     *[word(a + " potions", b + " potions") for a, b in (("attack", "swordplay"), ("strength", "brawn"), ("defence", "guard"), ("magic", "spellwork"), ("prayer", "candle"), ("ranging", "archer's"))],

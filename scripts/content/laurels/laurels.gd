@@ -230,7 +230,7 @@ func _matron(t: Talk) -> void:
 			await t.other("la_grizelda", "Good evening. I believe you have all been telling people I'm dead.")
 			await t.note("Nobody has ever heard anything as quiet as that room.")
 			await t.other("la_barnaby", "...Madam. You look very well.")
-			await t.other("la_grizelda", "The sword tickled. The word was kind. The arrow itched for a month. I went to sleep, because it was a Tuesday and I was tired, and when I woke up there was a SONG.")
+			await t.other("la_grizelda", "The bread knife tickled. The word was kind. The arrow itched for a month. I went to sleep, because it was a Tuesday and I was tired, and when I woke up there was a SONG.")
 			await t.other("la_hesper", "Two songs.")
 			await t.other("la_nock", "...I've still got my bow. If you ever wanted. For old times.")
 			await t.other("la_grizelda", "Pass the grinner, dear.")

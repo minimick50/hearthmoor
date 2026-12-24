@@ -21,7 +21,7 @@ static var swing := 0
 static var _since := 0
 static var _taught := 0
 
-static func late() -> float: return LATE + (0.09 if Hearth.has("ring") else 0.0) + coat()
+static func late() -> float: return LATE + Moods.calm() + (0.09 if Hearth.has("ring") else 0.0) + coat()
 ## The Keeper's coat: a little longer to get it right.
 static func coat() -> float: return 0.07 if Game.equip.has("body") and Game.equip.body.id == "keeper_coat" else 0.0
 
@@ -111,6 +111,8 @@ static func lands(n: Npc, p: Player) -> void:
 		"strike": takes = 0.0 if t.get("spoiled", false) else 1.0
 		"shrug": takes = 0.8
 	var well: bool = t.answer in ["brace", "step"] and takes <= 0.3 or t.answer == "strike" and takes == 0.0
+	takes *= Moods.dent()
+	if well: Moods.turned(n, 1.6)
 	if takes > 0.0:
 		Combat.npc_attack(n, p, kind, HEAVY * takes)
 		if t.answer in ["", "strike"]: Game.hud.main.jolt(0.8 if n.def.get("boss", false) else 0.55)
@@ -129,7 +131,7 @@ static func lands(n: Npc, p: Player) -> void:
 
 static func _go(by: int) -> void:
 	var was := swing
-	swing = clampi(swing + by, 0, FULL)
+	swing = clampi(swing + Moods.beads(by), 0, FULL)
 	_since = Game.ticks
 	if swing == FULL and was < FULL: Sfx.play("prayer", 0.4); Game.note("swing")
 

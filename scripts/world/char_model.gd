@@ -8,6 +8,7 @@ const OPTIONAL := ["hair", "hair_long", "beard", "ears", "helm", "coif", "wizhat
 ## How each kind of weapon is carried: stance, attacks in turn, turn of the weapon in the hand.
 const CARRY := {
 	"": ["none", ["punch", "punch", "kick"], 0.0], "sword": ["one", ["slash", "slash_back"], 78.0], "dagger": ["one", ["stab", "slash"], 78.0], "toasting_fork": ["one", ["stab", "stab", "slash"], 78.0], "bedpost": ["one", ["smash", "slash"], 80.0], "greatsword": ["two", ["two_slash", "two_smash"], 70.0], "battleaxe": ["two", ["two_smash", "two_slash"], 70.0],
+	"carver": ["one", ["slash", "slash_back"], 78.0], "paring": ["one", ["stab", "slash"], 78.0], "cleaver": ["one", ["smash", "slash"], 80.0], "breadknife": ["two", ["two_slash", "two_slash"], 70.0], "skewer": ["one", ["throw"], 78.0],
 	"axe": ["one", ["smash", "slash"], 80.0], "pickaxe": ["one", ["smash", "smash"], 80.0], "hammer": ["one", ["smash", "slash"], 80.0], "staff": ["staff", ["two_smash", "jab"], 90.0], "shortbow": ["bow", ["bow"], 0.0], "longbow": ["bow", ["bow"], 0.0],
 	"harpoon": ["staff", ["jab"], 90.0], "rake": ["staff", ["two_smash"], 90.0], "spade": ["one", ["smash"], 20.0], "fishing_rod": ["one", ["smash"], 62.0], "bfnet": ["staff", ["smash"], 90.0], "hopper": ["one", ["throw"], 60.0], "saw": ["one", ["slash"], 60.0]}
 ## Work loops that look different with another tool in the hand.

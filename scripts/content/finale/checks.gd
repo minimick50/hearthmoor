@@ -47,7 +47,7 @@ static func _bout(t: Node, dodge: bool, food: int, wards: bool) -> Array:
 	for i in 3: Game.give("prayer_potion_3")
 	Game.give("greater_strength_potion_3"); Game.give("greater_attack_potion_3")
 	Game.hp = Game.max_hp(); Game.prayer_points = Game.lvl("prayer"); Game.energy = 100.0; Game.running = true
-	Game.combat_style = 1
+	Game.combat_style = 0
 	Game.active_prayers.clear()
 	p.dying = false
 	p.teleport(Settle.office(11, 12))
@@ -505,7 +505,7 @@ static func _dinner(k: Pack, t: Node) -> void:
 	Table.door(_obj("table_door"))
 	t.check(Settle.zone("The Long Table").has_point(p.tile), "the dining room is open")
 	_wear(PLATE.merged({"weapon": "final_notice", "ring": "ring_slag", "neck": "starstone_amulet"}, true))
-	Game.combat_style = 1
+	Game.combat_style = 0
 	for go in 3:
 		if int(Game.flags.get("table_wins", 0)) > 0: break
 		p.dying = false

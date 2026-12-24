@@ -344,8 +344,8 @@ func fight() -> void:
 	await key(KEY_F5)
 	var style := Game.combat_style
 	for b: Button in main.hud.panels.tabs["combat"].find_children("*", "Button", true, false):
-		if b.text.begins_with("Heavy"): await click(mid(b)); break
-	check(Game.combat_style == 1 and style == 0, "click a combat style")
+		if b.text == "Cross": await click(mid(b)); break
+	check(Game.combat_style == 1 and style == 0, "click a mood")
 	await key(KEY_F7)
 	Game.add_item("air_rune", 20); Game.add_item("mind_rune", 20)
 	c = closest("cow")

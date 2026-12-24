@@ -2,7 +2,7 @@ extends RefCounted
 ## What people say round the fire in the evening. It is always about something the player has really done today.
 
 const SAYS := {
-	"attack": ["I heard you've been hitting things with a sword again. The pointed end, I hope.", "They say your sword arm's coming on. The rest of you just follows it about."],
+	"attack": ["I heard you've been hitting things with a carving knife again. The pointed end, I hope.", "They say your sword arm's coming on. The rest of you just follows it about."],
 	"strength": ["You broke something today. I heard it from here.", "My cousin saw you hit something so hard he said sorry to it."],
 	"defence": ["Something hit you all day, and you just stood there. I do admire that. I've got a sister like it.", "You're getting hard to knock over."],
 	"ranged": ["Arrows, was it, today? One of them's in my roof. Keep it.", "That's a good eye you've got. What's the other one like?"],

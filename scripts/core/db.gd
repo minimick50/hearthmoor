@@ -319,6 +319,8 @@ func _ready() -> void:
 		it["id"] = id
 		for k in ["value", "speed", "range", "heal", "dose"]:
 			if it.has(k): it[k] = int(it[k])
+		# Whoever has a bow in hand is in a hurry.
+		if it.has("range"): it.speed -= 1
 		if it.has("equip"):
 			for b: String in it.equip.bonus: it.equip.bonus[b] = int(it.equip.bonus[b])
 			for r: String in it.equip.req: it.equip.req[r] = int(it.equip.req[r])

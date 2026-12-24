@@ -144,10 +144,10 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_sword": {
-  "name": "Bellmetal sword",
+  "name": "Bellmetal carver",
   "examine": "It hums when you swing it.",
   "value": 42000,
-  "model": "sword",
+  "model": "carver",
   "col": "#c9a86a",
   "speed": 4,
   "equip": {
@@ -207,7 +207,7 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_platelegs": {
-  "name": "Bellmetal greaves",
+  "name": "Bellmetal stovepipes",
   "examine": "It rings if you fall over.",
   "value": 46800,
   "model": "platelegs",
@@ -229,10 +229,10 @@
   "col2": "#6b4a2b"
  },
  "bellmetal_shield": {
-  "name": "Bellmetal round shield",
+  "name": "Bellmetal pot lid",
   "examine": "It rings if you fall over.",
   "value": 41600,
-  "model": "shield",
+  "model": "potlid",
   "col": "#c9a86a",
   "equip": {
    "slot": "shield",

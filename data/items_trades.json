@@ -249,7 +249,7 @@
   "col2": "#ffd040"
  },
  "tr_bronze_tips": {
-  "name": "Bronze dart points",
+  "name": "Bronze skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 2,
   "model": "arrowtips",
@@ -258,10 +258,10 @@
   "stack": true
  },
  "tr_bronze_dart": {
-  "name": "Bronze dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Bronze skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 5,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#c08a4a",
   "col2": "#e8e4d8",
   "stack": true,
@@ -280,7 +280,7 @@
   }
  },
  "tr_iron_tips": {
-  "name": "Iron dart points",
+  "name": "Iron skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 5,
   "model": "arrowtips",
@@ -289,10 +289,10 @@
   "stack": true
  },
  "tr_iron_dart": {
-  "name": "Iron dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Iron skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 8,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#8f8a86",
   "col2": "#e8e4d8",
   "stack": true,
@@ -311,7 +311,7 @@
   }
  },
  "tr_steel_tips": {
-  "name": "Steel dart points",
+  "name": "Steel skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 14,
   "model": "arrowtips",
@@ -320,10 +320,10 @@
   "stack": true
  },
  "tr_steel_dart": {
-  "name": "Steel dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Steel skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 17,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#c0c4c8",
   "col2": "#e8e4d8",
   "stack": true,
@@ -342,7 +342,7 @@
   }
  },
  "tr_cobalt_tips": {
-  "name": "Dusksteel dart points",
+  "name": "Dusksteel skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 40,
   "model": "arrowtips",
@@ -351,10 +351,10 @@
   "stack": true
  },
  "tr_cobalt_dart": {
-  "name": "Dusksteel dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Dusksteel skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 43,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#7c5cb4",
   "col2": "#e8e4d8",
   "stack": true,
@@ -373,7 +373,7 @@
   }
  },
  "tr_verdite_tips": {
-  "name": "Nightsteel dart points",
+  "name": "Nightsteel skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 90,
   "model": "arrowtips",
@@ -382,10 +382,10 @@
   "stack": true
  },
  "tr_verdite_dart": {
-  "name": "Nightsteel dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Nightsteel skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 93,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#34344e",
   "col2": "#e8e4d8",
   "stack": true,
@@ -404,7 +404,7 @@
   }
  },
  "tr_sunsteel_tips": {
-  "name": "Sunsteel dart points",
+  "name": "Sunsteel skewer points",
   "examine": "Sharp at one end, which is the point.",
   "value": 220,
   "model": "arrowtips",
@@ -413,10 +413,10 @@
   "stack": true
  },
  "tr_sunsteel_dart": {
-  "name": "Sunsteel dart",
-  "examine": "Throw it. Don't run after it.",
+  "name": "Sunsteel skewer",
+  "examine": "Three to a set. Hold on to the end with the ring on it.",
   "value": 223,
-  "model": "thorn_dart",
+  "model": "skewer",
   "col": "#e8b04a",
   "col2": "#e8e4d8",
   "stack": true,

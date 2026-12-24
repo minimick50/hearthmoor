@@ -385,7 +385,7 @@
   }
  },
  "sunbaked_platelegs": {
-  "name": "Sunbaked greaves",
+  "name": "Sunbaked stovepipes",
   "examine": "Fired twice, so that it can't be surprised.",
   "value": 25000,
   "model": "platelegs",
@@ -407,10 +407,10 @@
   }
  },
  "sunbaked_shield": {
-  "name": "Sunbaked round shield",
+  "name": "Sunbaked pot lid",
   "examine": "Fired twice, so that it can't be surprised.",
   "value": 22000,
-  "model": "shield",
+  "model": "potlid",
   "col": "#c8703a",
   "col2": "#6b4a2b",
   "equip": {
