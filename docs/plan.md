@@ -152,4 +152,4 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Staves** (`Actions.spend_runes`, `Combat._motes_home`). `infinite` on a staff is the kind of mote that it wants back. `Npc.motes` remembers what has been thrown.
 - **The ring** can be asked for now: `Stroke.ask(word, what to do if it's caught)`.
 
-Nothing big is left that works like the example. What is still near it is ordinary for this kind of game: skills with levels, making things from other things, and a place to keep what you own.
+Still nearest to the example, for another time: laps of a course for Footwork, metals that come in a row of levels, and stalls that empty and fill again.
