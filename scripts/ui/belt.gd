@@ -36,7 +36,7 @@ class Loop extends Control:
 		var shade := Color("#c98f2c") if on else (Color("#6b5488") if over else Color("#4b3963"))
 		if shade != fill: fill = shade; belt.queue_redraw()
 		if tex: draw_texture_rect(tex, Rect2(c - Vector2(15, 15), Vector2(30, 30)), false, Color(1, 1, 1, 0.35 if dim else 1.0))
-		if w.size() == 2 and w[0] == "move": draw_arc(c, 20.5, -PI / 2.0, -PI / 2.0 + TAU * Game.special_energy / 100.0, 32, Ui.ORANGE, 2.5, true)
+		if w.size() == 2 and w[0] == "move": draw_arc(c, 20.5, -PI / 2.0, -PI / 2.0 + TAU * clampf(1.0 - float(Combat.windup()) / maxi(1, Combat.whole_wind(Game.weapon().special)) if Game.weapon().has("special") else 0.0, 0.0, 1.0), 32, Ui.ORANGE, 2.5, true)
 		if n > 1: Overlay.say(self, Vector2(26, 42), Ui.qty_text(n), Ui.CREAM, 15)
 	func _entries() -> Array:
 		var w := what()

@@ -112,7 +112,9 @@ static func lands(n: Npc, p: Player) -> void:
 		"shrug": takes = 0.8
 	var well: bool = t.answer in ["brace", "step"] and takes <= 0.3 or t.answer == "strike" and takes == 0.0
 	takes *= Moods.dent()
-	if well: Moods.turned(n, 1.6)
+	if well:
+		Moods.turned(n, 1.6)
+		Field.blow(n)
 	if takes > 0.0:
 		Combat.npc_attack(n, p, kind, HEAVY * takes)
 		if t.answer in ["", "strike"]: Game.hud.main.jolt(0.8 if n.def.get("boss", false) else 0.55)

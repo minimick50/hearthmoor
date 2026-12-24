@@ -589,10 +589,23 @@ func test_combat() -> void:
 	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "need level 10 Lore" in l), 8)
 	check(log_lines.any(func(l: String) -> bool: return "need level 10 Lore" in l), "slayer monsters need the level")
 	fresh()
-	Game.slayer = {"npc": "cow", "left": 1, "points": 0, "streak": 0}
-	var sx: float = Game.xp.slayer
-	fight("cow")
-	check(Game.slayer.left == 0 and Game.slayer.points > 0 and Game.xp.slayer > sx, "slayer task finishes and pays points")
+	# A page for Captain Rhea: four things to find out, and any two of them will do.
+	Game.slayer = {"npc": "", "left": 0, "points": 0, "streak": 0}; Game.flags.erase("studied"); Game.flags.erase("shrug")
+	var three := Field.offer(); check(three.size() == 3 and Field.offer() == three, "she wonders about three of them, and goes on wondering: %s" % [three])
+	Field.take("goblin"); check(Field.lines().size() == 4 and Field.answered() == 0 and Field.hand_in() == 0, "a new page is empty")
+	Game.slayer.of = 2; Game.slayer.left = 2; var sx: float = Game.xp.slayer
+	fight("goblin"); check(Game.xp.slayer > sx and Game.slayer.left == 1 and Field._page().found.size() > 0, "beating one tells you two things")
+	fight("goblin"); check(Game.slayer.left == 0 and Field.answered() >= 1, "that's how many there are"); sx = Game.xp.slayer
+	fight("goblin"); check(Field.answered() >= 2 or is_equal_approx(Game.xp.slayer, sx), "any more are only for the exercise")
+	Packs.looked("npc", "cow"); check(int(Field._page().look) == 0, "a cow's not a snib"); Packs.looked("npc", "goblin"); check(int(Field._page().look) == 1, "looking closely answers one")
+	check(Field.fights() == false and Field.lines()[2][3] == Field.MISSES, "a snib hasn't got a heavy blow, so she asks how often it misses")
+	for k in Field.MISSES: Field.missed(npc("goblin"))
+	for d: String in ["coins", "goblin_tooth", "bones"]: Field.found(npc("goblin"), d)
+	check(Field.full() and Field.verdict().size() == 4, "a full page: %s" % [Field.verdict()])
+	var pts := Field.hand_in(); check(pts >= 16 and Game.slayer.points == pts and Field.known("goblin") == 4 and not Field.on() and Field.hat("goblin"), "and it goes in the book: %d points" % pts)
+	Field.take("goblin_brute"); check(Field.fights() and Field.lines()[2][3] == Field.BLOWS, "a brute has"); Game.flags["shrug"] = true; check(not Field.fights(), "but nobody has to answer them"); Game.flags.erase("shrug")
+	for t: Array in DB.SLAYER_TASKS: Field.take(t[0]); check(Field.lines().size() == 4 and Field.where(t[0]) != "", "there's a page for %s" % t[0])
+	Game.slayer = {"npc": "cow", "left": 5, "points": 3, "streak": 1}; check(Field.answered() == 0 and int(Game.slayer.of) == 5, "a job from before 6.5 becomes a page"); Field.put_back()
 	# Auto retaliate and being chased
 	fresh(1)
 	Game.new_game()
@@ -700,8 +713,10 @@ func test_quests() -> void:
 	check(p.tile.y < MapData.SURFACE_H, "climb back up")
 	await talk("priest", {})
 	check(Game.quests.king == 100 and Game.has("champion_cape") and Game.quest_points() == 5, "king quest finishes, %d points" % Game.quest_points())
-	await talk("slayer_master", {"Give me a job": 1})
-	check(Game.slayer.left > 0 and Game.slayer.npc != "", "slayer master gives a task")
+	await talk("slayer_master", {"What do you want to know": 1, "level": 1})
+	check(Field.on(), "Captain Rhea asks about something")
+	Field.looked("npc", Field.npc()); Game.slayer.left = 1; Field.beaten(npc(Field.npc())); check(Field.answered() >= 2, "two things are enough")
+	await talk("slayer_master", {"Here's your page": 1}); check(not Field.on() and Game.slayer.points > 0, "and she takes the page")
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
 func test_systems() -> void:
@@ -777,11 +792,20 @@ func test_systems() -> void:
 	Game.prayer_points = 20.0; Actions.toggle_prayer("ward_melee"); ticks(40); check(Game.prayer_points == 20.0, "a ward costs nothing by itself")
 	check(Vows.warded("melee", 20) == 0 and Game.prayer_points < 18.0 and Vows.warded("magic", 20) == 20, "it stops a blow, and that burns some candle"); Game.active_prayers.clear()
 	# Magic
-	fresh(); Game.add_item("nature_rune", 10); Game.add_item("fire_rune", 50); Game.add_item("sunsteel_sword")
-	Actions.cast_item("high_alch", slot("sunsteel_sword"))
-	check(absi(Game.count("coins") - int(DB.worth("sunsteel_sword") * 0.6)) <= 1 and not Game.has("sunsteel_sword"), "high alchemy, got %d" % Game.count("coins"))
-	p.busy = 0; Game.add_item("iron_ore"); Game.add_item("coal", 2); Actions.cast_item("superheat", slot("iron_ore"))
-	check(Game.has("steel_bar"), "superheat makes steel when there is coal")
+	fresh(); Game.add_item("nature_rune", 90); Game.add_item("mind_rune", 400); Game.add_item("fire_rune", 90); Game.add_item("sunsteel_sword")
+	Actions.cast_item("high_alch", slot("sunsteel_sword")); check(not Game.has("sunsteel_sword") and Game.count("nature_rune") == 89, "a carver becomes something else: %s" % log_lines[-1])
+	var worth_ := 0.0; var was_ := DB.worth("sunsteel_sword")
+	for k in 200:
+		var got: Array = Actions.muddled("sunsteel_sword", 0.75, 1.2); worth_ += DB.worth(got[0]) * int(got[1]) / float(was_)
+		if k < 40: var small: Array = Actions.muddled("bronze_dagger", 0.5, 0.9); check(DB.items.has(small[0]) and not DB.items[small[0]].get("untradeable", false), "something real: %s" % small[0])
+	check(worth_ / 200.0 > 0.8 and worth_ / 200.0 < 1.1, "worth about as much: %.2f" % (worth_ / 200.0))
+	for q: Array in [["iron_ore", {"coal": 2}, "steel_bar"], ["raw_trout", {}, "trout"], ["mossleaf", {"vial_water": 1, "spider_fang": 1}, "attack_potion_3"]]:
+		p.busy = 0; Game.add_item(q[0]); for e: String in q[1]: Game.add_item(e, q[1][e])
+		Actions.cast_item("superheat", slot(q[0])); check(Game.has(q[2]) and not Game.has(q[0]), "Kettle Breath makes %s" % q[2])
+	# Each kind of weather has its own way of hitting somebody.
+	check(Combat.cast_speed("air_bolt") == 4 and Combat.cast_speed("earth_bolt") == 6 and Combat.heft("magic", "earth_blast") > Combat.heft("magic", "fire_blast"), "breeze is quick and loam is heavy")
+	var wet := npc("golem"); near(wet); wet.dead = false; wet.hp = wet.max_hp; Combat._after(p, wet, "water_bolt", 10, 0); Combat._after(p, wet, "fire_bolt", 100, 0); ticks(6)
+	check(wet.soaked > Game.ticks and wet.hp < wet.max_hp, "rill soaks and ember burns"); wet.hp = wet.max_hp; wet.soaked = -1; p.stop()
 	for s: Dictionary in DB.SPELLS:
 		if s.type != "teleport": continue
 		fresh(); p.teleport(Vector2i(50, 90)); Game.house.rooms = ["parlour"]; House.refresh()
@@ -2127,7 +2151,7 @@ func test_text() -> void:
 	for lv: int in [1, 12, 30, 50, 75, 99]:
 		fresh(lv)
 		Packs.named("giants").call_out("gi_goose")
-		Game.slayer = {"npc": "wolf", "left": 12, "points": 0, "streak": 0}
+		Field.take("wolf"); Field.open(); await look.call("a page for Rhea"); hud.close_windows()
 		win.open_next(); await look.call("what next, level %d" % lv)
 		check(Advice.list().size() >= 5 and Advice.list().all(func(q: Array) -> bool: return q[1] != "" and q[2] != "" and DB.icon(q[0]) != null), "there's always something to do at level %d: %d things" % [lv, Advice.list().size()])
 		Packs.named("giants")._end()
@@ -2238,9 +2262,9 @@ func test_text() -> void:
 
 func _dps(kind: String, spell: String, def_roll: float) -> float:
 	var top := Combat.max_hit(kind, spell)
-	var speed: float = 5.0 if kind == "magic" else float(Game.weapon().get("speed", 4)) 
+	var speed: float = float(Combat.cast_speed(spell)) if kind == "magic" else float(Game.weapon().get("speed", 4)) 
 	Game.combat_style = 0
-	var more := {"burn": 1.4}.get(DB.spell(spell).get("hedge", ""), 1.0) as float if spell != "" else 1.0
+	var more := {"burn": 1.4}.get(DB.spell(spell).get("hedge", ""), 1.16 if Combat.element(spell) == "fire" else 1.0) as float if spell != "" else 1.0
 	return more * Combat.hit_chance(Combat.attack_roll(kind), def_roll) * (1.0 + top) / 2.0 / (speed * 0.6)
 ## A warrior, an archer and a mage of the same level, each in the best that they can wear, against something of their own size.
 func test_styles() -> void:

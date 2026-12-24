@@ -347,41 +347,42 @@ func tanner() -> void:
 		0: Actions.tan_hides()
 		1: Game.hud.open_shop("crafts")
 
-func assign() -> void:
-	var ok: Array = []
-	for t: Array in DB.SLAYER_TASKS:
-		# The fourth part of a row is a quest that opens the place where the monster lives.
-		if t.size() > 3 and not Quest.done(t[3]): continue
-		if t[0] in Game.flags.get("slayer_blocks", []): continue
-		if Game.lvl("slayer") >= t[1] and Game.combat_level() >= t[2] and (t[2] >= Game.combat_level() / 4 or Game.combat_level() < 20): ok.append(t[0])
-	if ok.is_empty(): ok = ["goblin"]
-	Game.slayer.npc = ok.pick_random()
-	Game.slayer.left = randi_range(8, 16) if DB.NPCS[Game.slayer.npc].level < 60 else randi_range(4, 8)
-
 func slayer(quick: bool) -> void:
-	if not quick: await npc("Captain Rhea. I send people after things, and I write down what happens. Most people learn something. Mostly it's when to duck.")
-	if Game.slayer.left > 0:
-		await npc("Still %s to go. I can wait. They can't." % Count.beasts(Game.slayer.npc, Game.slayer.left))
-		match await ask(["On it.", "Give me something else. (10 points)", "What can I have for my points?"]):
+	if not quick: await npc("Captain Rhea. I send people to find things out, and I write it down. Most people learn something. Mostly it's when to duck.")
+	if Field.on():
+		var n := Field.answered()
+		var who := Count.plural(Count.beast(Field.npc()))
+		var ready := n >= Field.ENOUGH
+		if not ready: await npc("%s. You've found out %s so far. It isn't enough to write down." % [who.left(1).to_upper() + who.substr(1), "nothing" if n == 0 else "one thing"])
+		match await ask([("Here's your page about %s." if ready else "What did you want to know about %s?") % who, "I'd rather do a different one.", "What can I have for my points?", "I'm on my way."]):
+			0:
+				if not ready: leave(); Field.open(); return
+				for l: String in Field.verdict(): await npc(l)
+				Field.hand_in()
+				await npc("That goes in the book. With your name on, small.")
 			1:
-				if Game.slayer.points < 10: await npc("That's 10 points, and you haven't got 10 points.")
-				else:
-					Game.slayer.points -= 10
-					assign()
-					await npc("Fine. %s, then. I'm not changing it twice." % Count.beasts(Game.slayer.npc, Game.slayer.left))
+				Field.put_back()
+				await npc("Then it goes back on the pile. The pile's the same as it was.")
+				await _choose()
 			2: await rewards()
 	else:
-		match await ask(["Give me a job.", "What can I have for my points?", "Goodbye."]):
-			0:
-				assign()
-				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the snib camp", "goblin_brute": "the snib camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
-				await npc("I want %s seen to. Try %s. Count them. I will." % [Count.beasts(Game.slayer.npc, Game.slayer.left), where])
-				Game.quests_changed.emit()
+		match await ask(["What do you want to know?", "What can I have for my points?", "Goodbye."]):
+			0: await _choose()
 			1: await rewards()
+
+func _choose() -> void:
+	var l := Field.offer()
+	await npc("There's %s I don't know enough about. Pick one. Anybody can hit a thing. I want it looked at." % ("three" if l.size() == 3 else ("two" if l.size() == 2 else "one")))
+	var i := await ask(l.map(func(id: String) -> String:
+		var t := Count.plural(Count.beast(id))
+		return "%s (level %d)" % [t.left(1).to_upper() + t.substr(1), DB.NPCS[id].level]) + ["None of them, today."])
+	if i >= l.size(): return
+	Field.take(l[i])
+	await npc("Good. Try %s. Look at it properly, see what it does when it means it, and turn its pockets out. Two things will do. Four's better." % Field.where(l[i]))
 
 func rewards() -> void:
 	await npc("You've got %d points. Spend them or don't. I'm not your mother." % Game.slayer.points)
-	var list := [["1,000 Lore XP (25 points)", 25], ["Five drake scales (40 points)", 40], ["An owlfeather hat (60 points)", 60]]
+	var list := [["Three pages of advice (25 points)", 25], ["Five drake scales (40 points)", 40], ["An owlfeather hat (60 points)", 60]]
 	var names: Array = []
 	for l in list: names.append(l[0])
 	names.append("Nothing.")
@@ -390,7 +391,7 @@ func rewards() -> void:
 	if Game.slayer.points < list[i][1]: await npc("Come back when you've earned it."); return
 	Game.slayer.points -= list[i][1]
 	match i:
-		0: Game.add_xp("slayer", 1000.0)
+		0: Game.give("advice_1", 3)
 		1: Game.give("drake_scale", 5)
 		2: Game.give("mystic_hat")
 	await npc("Well earned.")

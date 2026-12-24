@@ -26,8 +26,8 @@ static func list() -> Array:
 		if ready: var r := _place(o.tile); ripe[r] = int(ripe.get(r, 0)) + 1
 	if not ripe.is_empty(): out.append(["potato", "Something is ready to pick", ", ".join(ripe.keys().slice(0, 4)) + ("" if ripe.size() <= 4 else ", and %d more places" % (ripe.size() - 4)), Callable()])
 	# ---------------- already begun
-	if int(Game.slayer.left) > 0: out.append(["rhea_helm", "Lore: %s" % Count.beasts(Game.slayer.npc, Game.slayer.left), _up(DB.NPCS[Game.slayer.npc].get("where", "Captain Rhea is waiting to hear how it went")) + ".", func() -> void: win.open_beasts(Game.slayer.npc)])
-	elif cb >= 8: out.append(["steel_sword", "Ask Captain Rhea for a job", "Hearthmoor. Lore experience, and points to spend.", Callable()])
+	if Field.on(): out.append(["rhea_helm", "%s: %s" % [DB.NPCS[Field.npc()].name, "take the page to Captain Rhea" if Field.full() else "find out more"], "%d of %d things found out. Try %s." % [Field.answered(), Field.ASK.size(), Field.where(Field.npc())], Field.open])
+	elif cb >= 8: out.append(["steel_sword", "Ask Captain Rhea what she wants to know", "Hearthmoor. Lore experience, and points to spend.", Callable()])
 	var order: Dictionary = Orders.now()
 	if not order.is_empty(): out.append(["tr_guild_hat", "Finish your order", "%s: %d to go. Any orders board." % [Orders.words(order), order.left], Callable()])
 	var going: Array = DB.QUESTS.keys().filter(func(q: String) -> bool: return Quest.active(q))

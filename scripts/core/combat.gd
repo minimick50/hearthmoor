@@ -30,7 +30,7 @@ static func max_hit(kind: String, spell := "") -> int: return int(heft(kind, spe
 static func heft(kind: String, spell := "") -> float:
 	match kind:
 		"ranged": return (effective("ranged") * (Game.bonus("rstr") + 64) + 320) / 640.0 * Moods.weight() * Sets.hard()
-		"magic": return DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight() * Sets.hard()
+		"magic": return DB.spell(spell).max * cast_weight(spell) * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight() * Sets.hard()
 	return (effective("strength") * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength") * Moods.weight() * Sets.hard()
 static func lucky(n: float) -> int: return int(n) + (1 if randf() < n - int(n) else 0)
 
@@ -43,23 +43,42 @@ static func defence_roll(kind: String) -> int:
 static func npc_def_roll(n: Npc, kind := "melee") -> int: return int((int(n.def.def) + 9) * 64 * float(n.def.get("guard", {}).get(kind, 1.0)))
 
 const ELEMENTS := {"air": "#e8eef5", "water": "#3f78e8", "earth": "#8f6a32", "fire": "#f0501e"}
+## What each kind of weather is like when it's thrown at somebody: ticks between one and the next, how heavy it is, and what is said about it.
+const CASTS := {"air": [4, 0.84, "Quick."], "water": [5, 1.0, "Whatever's soaked hits you 20% softer for a while."], "earth": [6, 1.26, "Slow and heavy."], "fire": [5, 0.92, "It goes on burning for a moment."]}
+static func element(spell: String) -> String:
+	if spell == "" or DB.spell(spell).has("hedge"): return ""
+	for e: String in ELEMENTS: if DB.spell(spell).get("col", "") == ELEMENTS[e]: return e
+	return ""
+static func cast_speed(spell: String) -> int: return CASTS[element(spell)][0] if element(spell) != "" else 5
+static func cast_weight(spell: String) -> float: return CASTS[element(spell)][1] if element(spell) != "" else 1.0
+## What is left behind when it has landed.
+static func _after(p: Player, n: Npc, spell: String, dmg: int, delay: int) -> void:
+	match element(spell):
+		"water": Game.world.later(delay, func() -> void: if is_instance_valid(n): n.soaked = Game.ticks + 14)
+		"fire": for k in 2: Game.world.later(delay + 2 + k * 2, func() -> void: if is_instance_valid(n) and not n.dead and lucky(dmg * 0.08) > 0: land(p, n, lucky(dmg * 0.08), "magic", true))
+
 ## True if a monster is weak to this spell. element in its row is air, water, earth or fire.
 static func weak_to(n: Npc, spell: String) -> bool: return spell != "" and n.def.has("element") and DB.spell(spell).get("col", "") == ELEMENTS[n.def.element]
 
 ## The special attack of the weapon in hand, or an empty row.
 static func special() -> Dictionary: return DB.SPECIALS.get(Game.weapon().get("special", ""), {})
 
+## A flourish has to be wound up, and what winds it up is hitting things. This is how many more blows have to land.
+const WIND := 3.0
+static func windup() -> int: return 0 if special().is_empty() else maxi(0, ceili((float(special().cost) - Game.special_energy) / WIND))
+static func whole_wind(id: String) -> int: return ceili(float(DB.SPECIALS[id].cost) / WIND)
+
 ## Turns the special attack on or off for the next blow.
 static func arm() -> void:
 	var sp := special()
 	if sp.is_empty(): Game.say("There's nothing special about this weapon."); return
-	if not Game.special_on and Game.special_energy < int(sp.cost): Game.say("You need a flourish of %d%% for %s, and you have %d%%." % [sp.cost, sp.name, int(Game.special_energy)]); return
+	if not Game.special_on and windup() > 0: Game.say("Not yet. Land %s first." % Count.many(windup(), "more blow")); return
 	Game.special_on = not Game.special_on
 	Game.stats_changed.emit()
 
-## Captain Rhea's helm: better against whatever she has sent you after.
+## Captain Rhea's helm: better against whatever you know all about.
 ## Somebody who has read up on a creature does a little better as well.
-static func hunting(n: Npc) -> float: return (1.15 if n.id == Game.slayer.npc and int(Game.slayer.left) > 0 and Game.equip.has("head") and Game.equip.head.id == "rhea_helm" else 1.0) * Beasts.edge(n.id)
+static func hunting(n: Npc) -> float: return (1.15 if Game.equip.has("head") and Game.equip.head.id == "rhea_helm" and Field.hat(n.id) else 1.0) * Beasts.edge(n.id)
 
 ## Returns false if the attack could not be made.
 static func player_attack(p: Player, n: Npc, once := "") -> bool:
@@ -74,7 +93,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	var out_of := false
 	var thrown_col := Color(Game.weapon().get("col", "#ffffff"))
 	var is_thrown: bool = kind == "ranged" and Game.weapon().get("thrown", false)
-	var speed: int = 5 if kind == "magic" else Game.weapon().get("speed", 4)
+	var speed: int = cast_speed(spell) if kind == "magic" else Game.weapon().get("speed", 4)
 	if kind == "magic":
 		if not Actions.can_cast(spell): return false
 		Actions.spend_runes(spell)
@@ -124,7 +143,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			Game.world.projectile(p, n, Color(DB.spell(spell).col), delay, true)
 			# Some spells hold on. Bosses shake it off in a moment.
 			if hit and DB.spell(spell).has("hold"): n.stun = maxi(n.stun, 1 if n.def.get("boss", false) else int(DB.spell(spell).hold))
-			if hit: _hedge(p, n, DB.spell(spell), dmg, delay)
+			if hit: _hedge(p, n, DB.spell(spell), dmg, delay); _after(p, n, spell, dmg, delay)
 			Game.add_xp("magic", float(DB.spell(spell).xp))
 			Game.note("cast", spell)
 		"ranged":
@@ -155,6 +174,7 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		Game.world.later(1, func() -> void: if is_instance_valid(n): land(p, n, back, kind, back > 0))
 	if hit and dmg > 0:
 		Moods.used()
+		if sp.is_empty() and Game.special_energy < 60.0: Game.special_energy = minf(60.0, Game.special_energy + WIND); Game.stats_changed.emit()
 		if Sets.twice():
 			var second := randi_range(1, top)
 			Game.world.later(delay + 1, func() -> void: if is_instance_valid(n): land(p, n, second, kind, true))
@@ -200,10 +220,12 @@ static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	var roll := (int(n.def.atk) + 9) * maxi(8, 64 + int(n.def.get("acc", 0)))
 	var hit := randf() < hit_chance(roll, defence_roll(kind))
 	# A light or a heavy blow is rounded by chance, so that it comes out right on the whole.
-	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force
+	var raw := (randi_range(0, int(n.def.max)) if hit else 0) * force * (0.8 if n.soaked > Game.ticks else 1.0)
 	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
 	if n.def.get("spar", false): dmg = 0
-	if not hit: Moods.turned(n)
+	if not hit:
+		Moods.turned(n)
+		Field.missed(n)
 	if kind == "magic": dmg = lucky(dmg * (1.0 - Sets.effect("spells")))
 	dmg = Vows.warded(kind, dmg)
 	p.under_attack_by = n
@@ -237,23 +259,12 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	for d: Array in roll_drops(n.def):
 		if d[0] == "coins": d[1] = ceili(int(d[1]) * (1.0 + Sets.effect("coins")))
 		Game.world.drop_item(d[0], d[1], n.center_tile())
+		Field.found(n, d[0])
 		if d.size() > 2:
 			Game.say("Something rare: %s. Kills so far: %d." % [Count.thing(d[0]), int(Game.kills[n.id])], Color("#7f0000"))
 			Game.note("rare", d[0])
 			Sfx.jingle("rare_drop")
-	if n.id == Game.slayer.npc and Game.slayer.left > 0:
-		Game.add_xp("slayer", Beasts.slayer_xp(int(n.def.hp)))
-		Game.slayer.left -= 1
-		Game.quests_changed.emit()
-		if Game.slayer.left == 0:
-			Game.slayer.streak += 1
-			var pts: int = 10 + mini(10, int(DB.NPCS[n.id].level) / 5) + Knacks.percent("slayer")
-			Game.slayer.points += pts
-			Game.slayer.npc = ""
-			Game.say("That was the last of them. You earn %d Lore points. Captain Rhea will have another job." % pts, Color("#7f0000"))
-			Game.event("slay")
-			Game.note("slay", n.id)
-			Sfx.jingle("slayer_done")
+	Field.beaten(n)
 	if n.id == "goblin" and Game.quests.ledger == 1 and not Game.has("stolen_ledger"):
 		if int(Game.kills.goblin) % 3 == 0 or randf() < 0.3:
 			Game.world.drop_item("stolen_ledger", 1, n.center_tile())

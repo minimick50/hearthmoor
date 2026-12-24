@@ -70,24 +70,24 @@ var STALLS := {"stall_bakery": {"level": 4, "xp": 16.0, "loot": [["bread", 1, 1]
 ## name, level, runes, base xp, max hit or effect
 var SPELLS := [
 	{"id": "home", "name": "Homeward", "level": 1, "runes": {}, "xp": 0.0, "type": "teleport", "to": [63, 65], "icon": "", "col": "#d8c8a0", "desc": "Returns you to Hearthmoor. Free, but takes a while."},
-	{"id": "air_strike", "name": "Puff", "level": 1, "runes": {"mind_rune": 1, "air_rune": 2}, "xp": 6.0, "type": "combat", "max": 3, "col": "#e8eef5"},
-	{"id": "water_strike", "name": "Splash", "level": 3, "runes": {"mind_rune": 1, "water_rune": 2}, "xp": 8.0, "type": "combat", "max": 4, "col": "#3f78e8"},
-	{"id": "earth_strike", "name": "Pebble", "level": 7, "runes": {"mind_rune": 1, "earth_rune": 2}, "xp": 10.0, "type": "combat", "max": 6, "col": "#8f6a32"},
-	{"id": "fire_strike", "name": "Spark", "level": 11, "runes": {"mind_rune": 1, "fire_rune": 3}, "xp": 12.0, "type": "combat", "max": 7, "col": "#f0501e"},
-	{"id": "air_bolt", "name": "Gust", "level": 13, "runes": {"chaos_rune": 1, "air_rune": 3}, "xp": 14.0, "type": "combat", "max": 9, "col": "#e8eef5"},
-	{"id": "low_alch", "name": "Lesser Gilding", "level": 15, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 28.0, "type": "item", "col": "#d0a030", "desc": "Turns an item into coins."},
-	{"id": "water_bolt", "name": "Jet", "level": 19, "runes": {"chaos_rune": 1, "water_rune": 3}, "xp": 18.0, "type": "combat", "max": 10, "col": "#3f78e8"},
+	{"id": "air_strike", "name": "Puff", "level": 1, "runes": {"mind_rune": 1, "air_rune": 1}, "xp": 6.0, "type": "combat", "max": 3, "col": "#e8eef5"},
+	{"id": "water_strike", "name": "Splash", "level": 3, "runes": {"mind_rune": 1, "water_rune": 1}, "xp": 8.0, "type": "combat", "max": 4, "col": "#3f78e8"},
+	{"id": "earth_strike", "name": "Pebble", "level": 7, "runes": {"mind_rune": 1, "earth_rune": 1}, "xp": 10.0, "type": "combat", "max": 6, "col": "#8f6a32"},
+	{"id": "fire_strike", "name": "Spark", "level": 11, "runes": {"mind_rune": 1, "fire_rune": 1}, "xp": 12.0, "type": "combat", "max": 7, "col": "#f0501e"},
+	{"id": "air_bolt", "name": "Gust", "level": 13, "runes": {"chaos_rune": 1, "air_rune": 2}, "xp": 14.0, "type": "combat", "max": 9, "col": "#e8eef5"},
+	{"id": "low_alch", "name": "Muddle", "level": 15, "runes": {"nature_rune": 1, "mind_rune": 2}, "xp": 28.0, "type": "item", "col": "#b07ac8", "desc": "Turns a thing into some other thing, worth a bit less. It doesn't say what."},
+	{"id": "water_bolt", "name": "Jet", "level": 19, "runes": {"chaos_rune": 1, "water_rune": 2}, "xp": 18.0, "type": "combat", "max": 10, "col": "#3f78e8"},
 	{"id": "mine_tele", "name": "Road to the Mine", "level": 22, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 36.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Takes you straight to the Ironback Mine."},
-	{"id": "earth_bolt", "name": "Cobble", "level": 25, "runes": {"chaos_rune": 1, "earth_rune": 3}, "xp": 20.0, "type": "combat", "max": 11, "col": "#8f6a32"},
+	{"id": "earth_bolt", "name": "Cobble", "level": 25, "runes": {"chaos_rune": 1, "earth_rune": 2}, "xp": 20.0, "type": "combat", "max": 11, "col": "#8f6a32"},
 	{"id": "dock_tele", "name": "Road to the Docks", "level": 28, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 42.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Takes you straight to Saltwhistle Docks."},
-	{"id": "fire_bolt", "name": "Flare", "level": 31, "runes": {"chaos_rune": 1, "fire_rune": 4}, "xp": 24.0, "type": "combat", "max": 13, "col": "#f0501e"},
-	{"id": "air_blast", "name": "Squall", "level": 37, "runes": {"death_rune": 1, "air_rune": 4}, "xp": 26.0, "type": "combat", "max": 15, "col": "#e8eef5"},
+	{"id": "fire_bolt", "name": "Flare", "level": 31, "runes": {"chaos_rune": 1, "fire_rune": 2}, "xp": 24.0, "type": "combat", "max": 13, "col": "#f0501e"},
+	{"id": "air_blast", "name": "Squall", "level": 37, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 26.0, "type": "combat", "max": 15, "col": "#e8eef5"},
 	{"id": "house_tele", "name": "Road to My Own Door", "level": 37, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 32.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Takes you straight to your own front garden."},
-	{"id": "superheat", "name": "Forge Breath", "level": 35, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 48.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
-	{"id": "water_blast", "name": "Breaker", "level": 43, "runes": {"death_rune": 1, "water_rune": 4}, "xp": 30.0, "type": "combat", "max": 17, "col": "#3f78e8"},
-	{"id": "earth_blast", "name": "Boulder", "level": 49, "runes": {"death_rune": 1, "earth_rune": 4}, "xp": 32.0, "type": "combat", "max": 18, "col": "#8f6a32"},
-	{"id": "high_alch", "name": "Greater Gilding", "level": 50, "runes": {"nature_rune": 1, "fire_rune": 4}, "xp": 62.0, "type": "item", "col": "#f2cf3d", "desc": "Turns an item into plenty of coins."},
-	{"id": "fire_blast", "name": "Blaze", "level": 55, "runes": {"death_rune": 1, "fire_rune": 5}, "xp": 36.0, "type": "combat", "max": 20, "col": "#f0501e"}]
+	{"id": "superheat", "name": "Kettle Breath", "level": 35, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 48.0, "type": "item", "col": "#f07a1e", "desc": "Does what a fire does, wherever you are: smelts, cooks or brews one lot."},
+	{"id": "water_blast", "name": "Breaker", "level": 43, "runes": {"death_rune": 1, "water_rune": 3}, "xp": 30.0, "type": "combat", "max": 17, "col": "#3f78e8"},
+	{"id": "earth_blast", "name": "Boulder", "level": 49, "runes": {"death_rune": 1, "earth_rune": 3}, "xp": 32.0, "type": "combat", "max": 18, "col": "#8f6a32"},
+	{"id": "high_alch", "name": "Great Muddle", "level": 50, "runes": {"nature_rune": 1, "mind_rune": 5}, "xp": 62.0, "type": "item", "col": "#d86ab0", "desc": "Turns a thing into some other thing, worth about as much. Or a bit more. Or a bit less."},
+	{"id": "fire_blast", "name": "Blaze", "level": 55, "runes": {"death_rune": 1, "fire_rune": 3}, "xp": 36.0, "type": "combat", "max": 20, "col": "#f0501e"}]
 
 ## drain = prayer points lost per minute. group: only one prayer per group can be on.
 ## A vow is a promise, and what it does for you while you keep it. See vows.gd.

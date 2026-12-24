@@ -806,28 +806,39 @@ static func cast_self(id: String) -> void:
 		Game.add_xp("magic", s.xp)
 		Game.note("teleport", id))
 
+## Some other thing, worth between so much and so much of this one: [item, how many].
+static func muddled(item: String, least: float, most: float) -> Array:
+	var v := maxf(1.0, DB.worth(item))
+	var l: Array = DB.items.keys().filter(func(i: String) -> bool: return i != item and i != "coins" and Exchange.tradeable(i) and DB.worth(i) >= v * least and DB.worth(i) <= maxf(1.0, v * most))
+	if l.is_empty(): return ["coins", maxi(1, int(v * least))]
+	return [l.pick_random(), 1]
+
 static func cast_item(id: String, slot: int) -> void:
 	var it = Game.inv[slot]
 	if it == null or Game.player.busy > 0 or not can_cast(id): return
 	var item: String = it.id
 	var p: Player = Game.player
 	if id in ["low_alch", "high_alch"]:
-		if item == "coins" or DB.items[item].get("untradeable", false): Game.say("It won't turn into gold. Some things are happy as they are."); return
+		if item == "coins" or DB.items[item].get("untradeable", false): Game.say("It won't have it. Some things are happy as they are."); return
 		spend_runes(id)
 		if Game.inv[slot] == null or Game.inv[slot].id != item: Game.say("The spell goes out, like a match."); return
 		Game.remove_at(slot)
-		Game.give("coins", maxi(1, int(DB.worth(item) * (0.6 if id == "high_alch" else 0.4))))
+		var got := muddled(item, 0.5 if id == "low_alch" else 0.75, 0.9 if id == "low_alch" else 1.2)
+		Game.give(got[0], got[1])
+		Game.say("It thinks about it, and then it's %s." % (Count.many(1, Count.thing(got[0])) if got[1] == 1 else Count.items(got[0], got[1])))
 		Game.note("alch", item)
-		Sfx.play("coins")
+		Sfx.play("teleport", 0.5)
 	elif id == "superheat":
 		var best: Dictionary = {}
-		for r in DB.recipes_for_station("furnace"):
-			if r.skill == "smithing" and r["in"].has(item) and can_make(r) and Game.lvl("smithing") >= int(r.level): best = r
-		if best.is_empty(): Game.say("This one wants ore you know how to smelt."); return
+		for st: String in ["furnace", "range"]:
+			for r in DB.recipes_for_station(st):
+				if r["in"].has(item) and can_make(r) and Game.lvl(r.skill) >= int(r.level) and not (r.has("quest") and not Quest.done(r.quest)) and (best.is_empty() or int(r.level) >= int(best.level)): best = r
+		if best.is_empty(): Game.say("There's nothing that a fire would do for that, or not without something else, or not by you."); return
 		spend_runes(id)
 		for i: String in best["in"]: Game.remove_item(i, best["in"][i])
-		Game.give(best.out)
-		Game.add_xp("smithing", best.xp)
+		Game.give(best.out, int(best.qty))
+		for i: String in best.get("returns", []): Game.give(i)
+		Game.add_xp(best.skill, best.xp)
 		Sfx.play("fire")
 	elif id == "loafcraft":
 		if not DB.BONES.has(item): Game.say("This one wants bones."); return

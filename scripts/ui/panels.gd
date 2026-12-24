@@ -226,7 +226,7 @@ func refresh_combat() -> void:
 		y += 33
 	var sp := Combat.special()
 	if not sp.is_empty():
-		var b := Ui.button(c, "%s   %d%% / %d%%" % [sp.name, sp.cost, int(Game.special_energy)], Rect2(10, y, 216, 30), func() -> void: Combat.arm(); refresh_combat(), 16)
+		var b := Ui.button(c, "%s: %s" % [sp.name, "now!" if Game.special_on else ("ready" if Combat.windup() == 0 else Count.many(Combat.windup(), "more blow"))], Rect2(10, y, 216, 30), func() -> void: Combat.arm(); refresh_combat(), 16)
 		b.tooltip_text = "%s\nKey: X" % sp.text
 		if Game.special_on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#a87a1f")))
 	var shrug: bool = Game.flags.get("shrug", false)
@@ -488,7 +488,7 @@ func refresh_quests() -> void:
 			head.text = "%d of %d done, %d favours" % [done, DB.QUESTS.size(), Game.quest_points()]
 			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
 			row.call("The Hearth: %s" % (Hearth.title().to_lower() if Hearth.lit() else "out"), Color("#ffb050"), HearthView.open)
-			if Game.slayer.left > 0: row.call("Lore: %s" % Count.beasts(Game.slayer.npc, Game.slayer.left), Color("#ffb0a0"), Callable())
+			if Field.on(): row.call("%s: %d of %d" % [DB.NPCS[Field.npc()].name, Field.answered(), Field.ASK.size()], Color("#ffb0a0"), Field.open)
 			for k in 4:
 				if groups[k].is_empty(): continue
 				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())

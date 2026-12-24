@@ -58,7 +58,7 @@ var combat_style := 0
 var autocast := ""
 var auto_retaliate := true
 ## 0 to 100. A special attack spends some, and it comes back by itself.
-var special_energy := 100.0
+var special_energy := 60.0
 ## What hangs on the belt: "item:shark", "spell:air_strike", "vow:...", "move:special", or nothing.
 var belt: Array = []
 var special_on := false
@@ -124,7 +124,7 @@ func new_game() -> void:
 	combat_style = 0
 	autocast = ""
 	auto_retaliate = true
-	special_energy = 100.0
+	special_energy = 60.0
 	special_on = false
 	Beat.reset()
 	Stroke.reset()

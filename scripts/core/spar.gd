@@ -90,7 +90,7 @@ static func strike(p: Player, f: Friend) -> bool:
 	if foe != f.number: return false
 	if p.attack_cd > 0: return true
 	var kind := "magic" if Game.autocast != "" else Combat.style()
-	p.attack_cd = 5 if kind == "magic" else int(Game.weapon().get("speed", 4))
+	p.attack_cd = Combat.cast_speed(Game.autocast) if kind == "magic" else int(Game.weapon().get("speed", 4))
 	match kind:
 		"magic": p.model.play("cast", 0.8); Sfx.play("magic", 0.7); Game.world.projectile(p, f, Color(DB.spell(Game.autocast).col), 1 + f.dist(p.tile) / 4, true)
 		"ranged": p.model.play("bow" if not Game.weapon().get("thrown", false) else "slash", 0.7); Sfx.play("bow", 0.7); Game.world.projectile(p, f, Color("#b58a55"), 1 + f.dist(p.tile) / 6, false)

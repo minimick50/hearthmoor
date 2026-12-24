@@ -13,7 +13,7 @@ func refresh() -> void:
 	ok = Actions.can_cast(spell.id, true)
 	var need := ""
 	for r: String in spell.runes: need += "\n%s: %d / %d" % [DB.item_name(r), Game.count(r), spell.runes[r]]
-	tooltip_text = "%s (level %d)\n%s%s" % [spell.name, spell.level, ("Hits up to %d. %s" % [spell.max, spell.get("text", "")]).strip_edges() if spell.type == "combat" else spell.get("desc", ""), need]
+	tooltip_text = "%s (level %d)\n%s%s" % [spell.name, spell.level, ("Hits up to %d. %s" % [roundi(spell.max * Combat.cast_weight(spell.id)), spell.get("text", Combat.CASTS[Combat.element(spell.id)][2] if Combat.element(spell.id) != "" else "")]).strip_edges() if spell.type == "combat" else spell.get("desc", ""), need]
 	queue_redraw()
 
 func _draw() -> void:

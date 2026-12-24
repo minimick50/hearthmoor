@@ -49,7 +49,9 @@ static func talk(t: Talk, who: String, opt: String) -> bool:
 
 static func killed(n: Npc) -> void: for p in all: p.killed(n)
 static func noted(kind: String, what: String, n: int) -> void: for p in all: p.noted(kind, what, n)
-static func looked(kind: String, what: String) -> void: for p in all: p.looked(kind, what)
+static func looked(kind: String, what: String) -> void:
+	Field.looked(kind, what)
+	for p in all: p.looked(kind, what)
 static func rescued() -> bool:
 	for p in all: if p.rescued(): return true
 	return false

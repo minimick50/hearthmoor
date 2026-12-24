@@ -40,7 +40,7 @@ func tables() -> Dictionary: return {
 			"rewards": {"xp": {"construction": 3500}, "text": ["The upstairs of your house: a trophy wall, a greenhouse with two herb patches, and somewhere for your pets to walk about"]}},
 		"rhea": {"giver": "slayer_master", "name": "Rhea's Last Contract", "points": 3, "region": "Hearthmoor", "level": "Hard", "length": "Medium", "start": "Talk to Captain Rhea.", "needs": {"quests": ["magpie"], "skills": {"slayer": 35}, "combat": 55}, "bring": ["wheat"], "icon": "bronze_sword",
 			"stages": {1: "Captain Rhea has hunted the Beast of Greyoak for twenty years. Now her knee has gone, and it's my job. The trail goes from the middle of Greyoak to the ogre hills, then the Ashfields, then back to the north of Greyoak. I should look at the scratched ground in each place, in that order.", 2: "It scratches backwards. It's up before the sun. It leaves the bread and eats the seeds. There's a tall oak by the last tracks. I should lay the right bait, at the right time, and wait in it. Wheat grows at Millbrook.", 3: "The Beast of Greyoak is three metres tall. It's a chicken. It saluted. I should tell Captain Rhea."},
-			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against whatever Captain Rhea sent you after", "Up to two creatures she'll never send you after again"]}},
+			"rewards": {"xp": {"slayer": 7000, "hunter": 3000}, "items": [["rhea_helm", 1]], "text": ["Rhea's helm: 15% more accurate and harder hits against anything you've filled a page about, or are filling one about now", "Up to two creatures she'll never send you after again"]}},
 		"wisp": {"giver": "tam", "name": "Will and the Wisp", "points": 2, "region": "The Sallowfen", "level": "Medium", "length": "Medium", "start": "Talk to Tam Founder in Stiltwick. Bring the lantern with the light in it.", "needs": {"quests": ["gap", "charcoal"], "skills": {"magic": 42}}, "icon": "wisp_lantern",
 			"stages": {1: "A boy called Will has been in the fog for four days. The light in my lantern gets excited when I say his name. I should take it to the edge of the fog, east of Stiltwick, and let it out.", 2: "Two more lights have joined it, and at every fork the three of them disagree. A light that's always wrong is as good as a map.", 3: "I've found Will. He has a tent, a week of biscuits and no intention of being found. I should talk to him.", 4: "It's the light that's lost, not Will. Home is the lamp by the drowned abbey, which has been out for three hundred years. I should light it.", 5: "The lamp is lit, and there's somebody in it. I should tell Will."},
 			"rewards": {"xp": {"magic": 7000, "agility": 3000}, "text": ["Rootsnare, a spell that holds a monster still", "Wisps to catch in jars, from level 52 Coaxing", "The lantern staff, from level 60 Handcraft"]}}},
@@ -346,19 +346,9 @@ func _rhea(t: Talk) -> bool:
 			await t.npc("She'd like that. Tell her... no. I'll tell her. I'll walk. It's only a knee.")
 			Quest.finish("rhea")
 			Game.world.refresh_conditions()
-			await t.npc("Here. It's my helm. It works better on the thing you're actually looking for. I should know. And if there's anything you never want to be sent after again, say so. I'll understand.")
+			await t.npc("Here. It's my helm. It works better on a thing when you know all about it. I should know. I only ever knew half.")
 			return true
-	# Afterwards: she will leave two kinds of creature off the list for good.
-	var off: Array = Game.flags.get("slayer_blocks", [])
-	if Game.slayer.left <= 0 or off.size() >= 2: return false
-	if await t.ask(["I'm here about the usual.", "Never send me after %s again. (30 points)" % Count.beast(Game.slayer.npc)]) == 0: return false
-	if Game.slayer.points < 30: await t.npc("That's thirty points. I'm sentimental. I'm not a charity."); return true
-	Game.slayer.points -= 30
-	Game.flags["slayer_blocks"] = off + [Game.slayer.npc]
-	Game.slayer.left = 0
-	await t.npc("Done. It's off the list. I won't ask.")
-	Game.quests_changed.emit()
-	return true
+	return false
 
 func _tam(t: Talk) -> bool:
 	match Quest.stage("wisp"):
@@ -493,10 +483,9 @@ func test(t: Node) -> void:
 	await t.talk("slayer_master", {"Millbrook": 1})
 	t.check(Quest.done("rhea") and Game.has("rhea_helm") and t.npc("peck_farm").present() and not t.npc("peck").present(), "Peck has a home, and Rhea's helm is mine")
 	Game.equip["head"] = {"id": "rhea_helm", "qty": 1}
-	Game.slayer.npc = "cow"; Game.slayer.left = 5; Game.slayer.points = 40
-	t.check(Combat.hunting(t.npc("cow")) > 1.1 and Combat.hunting(t.npc("goblin")) == 1.0, "the helm knows what it is looking for")
-	await t.talk("slayer_master", {"Never send me": 1})
-	t.check(Game.flags.get("slayer_blocks", []) == ["cow"] and Game.slayer.left == 0, "no more cows")
+	Field.take("cow"); Game.flags["studied"] = {"wolf": 4, "rat": 3}
+	t.check(Combat.hunting(t.npc("cow")) > 1.1 and Combat.hunting(t.npc("goblin")) == 1.0 and Combat.hunting(t.npc("wolf")) > 1.1 and Combat.hunting(t.npc("rat")) == 1.0, "the helm knows what you know")
+	Field.put_back(); Game.flags.erase("studied")
 	Game.equip.clear()
 	# Will and the Wisp
 	t.fresh(60)
