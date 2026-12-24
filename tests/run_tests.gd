@@ -1856,9 +1856,46 @@ func test_company() -> void:
 	for r: Array in [["n"], ["n", "x"], ["n", cow.mark, 1e30, -5, {}, []], ["zz", 1], [], ["h", cow.mark], ["k", cow.mark, 77], ["s", cow.mark, 9e9], ["c"], ["f", -1, -1, -1], ["g"], ["e"], ["v"], ["y", 2, 55], ["+", 1, 2, 3]]: says.call([r], 1)
 	ticks(3); check(Game.world.map.inside(cow.tile.x, cow.tile.y), "nonsense does no harm")
 	says.call([["c", 5000, 25000]], 1); check(absf(Hours.real() - 0.25) < 0.02 or Hours.held >= 0.0, "it is the same time of day: %.2f" % Hours.real())
+	_company_more(f, says, sent, tell)
 	# When they go, everything is yours again.
 	cow.target = f; tell.call({"t": "out", "id": 1}); check(cow.target == null and Company.ours(cow) and not Company.together() and Crowd.out.size() > 5, "on your own again")
 	t.state = "off"; t._drop(); Game.crowd_size = "Off"; Crowd.start(); main.playing = playing; check(not Company.on and Company.hour_off == 0.0, "and out")
+
+## Sparring, pointing, catching up, bad ground, and what the packs tell each other. f is number 1, and you are number 2.
+func _company_more(f: Friend, says: Callable, sent: Callable, _tell: Callable) -> void:
+	fresh(50); Hazard.clear(); w.boat.visible = false; p.teleport(Vector2i(50, 97)); f.place(Vector2i(51, 97)); Company._out.clear()
+	Game.hp = 20; Spar.ask(f); check(sent.call("d") == [["d", 1, 1]] and not Spar.busy(), "asking for a duel"); says.call([["d", 2, 3]], 1); check(Spar.asked == 0, "no is no")
+	says.call([["i", 2, 0, 99999, 50]], 1); check(Game.hp == 20, "nobody can hit somebody who has not said yes")
+	Spar.ask(f); says.call([["d", 2, 2]], 1); check(Spar.busy() and Game.hp == Game.max_hp() and "Attack" in f.options(), "and yes is yes, with full health")
+	Company._out.clear(); p.interact(f, "Attack"); for i in 8: Game.ticks += 1; p.tick()
+	check(not sent.call("i").is_empty() and sent.call("i")[0][1] == 1, "a blow goes to them")
+	for i in 200:
+		if not Spar.busy(): break
+		Game.ticks += 3; says.call([["i", 2, 0, 150000, 60]], 1)
+	check(not Spar.busy() and not p.dying and Game.hp == 20 and Game.flags.spars == [0, 1], "losing costs nothing"); check(sent.call("d").any(func(r: Array) -> bool: return r[2] == 4), "and they are told")
+	says.call([["d", 2, 1]], 1); check(Spar.asked == 1 and not Spar.busy(), "being asked"); Spar.asked = 1; Spar._when = Game.ticks; says.call([["d", 2, 2]], 1); says.call([["d", 2, 4]], 1); check(Game.flags.spars == [1, 1], "and winning")
+	Game.hud.close() if Game.hud.has_method("close") else null; p.stop(); Game.hp = Game.max_hp()
+	# Pointing.
+	Company._out.clear(); Company.point(w.map.world_pos(50.0, 90.0)); check(sent.call("p") == [["p", 500, 900]] and Game.hud.overlay.pings.size() == 1, "you point"); says.call([["p", 520, 950]], 1)
+	check(Game.hud.overlay.pings.size() == 2 and Game.hud.overlay.pings[1][0] == f.called and absf(Game.hud.overlay.pings[1][1].x - 52.0) < 0.1, "and they do"); Game.hud.overlay.pings = []
+	# A cart, to somewhere you have been.
+	f.place(Vector2i(24, 115)); check(Company.far(f) and "Catch-up" in f.options(), "a friend a long way off"); Game.record["visit"] = {}; Company._carted = -999; Company.join(f); check(p.tile == Vector2i(50, 97), "not to a place you have never found")
+	Game.record["visit"] = {"Pincer Beach": 1}; Company.join(f); for i in 6: w.tick()
+	check(p.tile.distance_to(f.tile) < 9.0, "a cart to them, at %s" % p.tile)
+	# Bad ground.
+	Company._out.clear(); Hazard.clear(); f.place(p.tile + Vector2i(2, 0)); Hazard.strike(Hazard.around(p.tile, 1), 4, 3, 3); check(sent.call("m").size() == 1 and not sent.call("t").is_empty(), "what is coming at you is coming at them")
+	var rows: Array = sent.call("m") + sent.call("t"); Hazard.clear(); check(sent.call("u").size() == 1, "and when it is called off"); Company._out.clear(); says.call(rows, 1)
+	check(Hazard.live.size() == 1 and sent.call("m").is_empty(), "theirs is here too, and is not sent back"); says.call([["u"]], 1); check(Hazard.live.is_empty(), "until they say so")
+	# Dungeon doors, giants, and Dolly.
+	var D: Pack = Packs.named("delves"); var G: Pack = Packs.named("giants"); var K: Pack = Packs.named("runaway")
+	D.enter(15); ticks(3); f.place(p.tile + Vector2i(1, 0)); check(D._here == 15 and not D.Tricks.done(), "a door that is shut"); says.call([["x", "delves", "solved", 20, 0, 0, 0]], 1); check(not D.Tricks.done(), "somebody else's door is not yours")
+	Company._out.clear(); says.call([["x", "delves", "solved", 15, 0, 0, 0]], 1); check(D.Tricks.done(), "one opens it for everybody"); Company._out.clear(); says.call([["x", "delves", "in", 15, 0, 0, 0]], 1); check(sent.call("x").size() == 1, "and it is open for whoever comes later"); D.leave()
+	G._end(); says.call([["x", "giants", "call", 1, 0, 0, 0]], 1); check(G._now == G.BIG.keys()[1] and G._host == 0, "one Big One for everybody"); says.call([["x", "giants", "here", 1, 0, 0, 0]], 1); check(G._host == 1, "in their game")
+	G._hurt = 60.0; var sacks := Game.count("gi_sack"); says.call([["x", "giants", "down", 1, 300, 0, 0]], 1); sacks = Game.count("gi_sack") - sacks; says.call([["x", "giants", "down", 1, 300, 0, 0]], 1); check(sacks > 0 and Game.count("gi_sack") == sacks, "and a share of it, once"); G._end()
+	says.call([["x", "runaway", "go", 2, 90, 0, 0]], 1); check(K.on() and int(K.r.host) == 1 and not K.ours(), "Dolly is in their game"); says.call([["x", "runaway", "at", 7, 555, 0, 100]], 1); check(K.r.i == 7 and absf(K.r.steam - 55.5) < 0.1, "and she is where they say")
+	K.r.points = 30.0; var chests := Game.count("ra_chest"); says.call([["x", "runaway", "over", 1, 90, 0, 0]], 1); check(Game.count("ra_chest") == chests + 2, "chests for what you did"); K._clear()
+	for r: Array in [["x"], ["x", "no_such", "go", 1], ["x", "giants", "here", 99], ["x", "giants", "down", -4, 1], ["x", "delves", "solved"], ["m", 1], ["t", 5, 1, 2], ["p"], ["d", 2, 77], ["d"], ["i"], ["i", 2, 9, -5, -5], ["u"]]: says.call([r], 1)
+	ticks(2); check(not Spar.busy() and G._now == "" and not K.on(), "nonsense changes nothing here either"); fresh(40)
 
 ## What keeps the game quick, in ways that nobody would see go wrong.
 func test_quick() -> void:

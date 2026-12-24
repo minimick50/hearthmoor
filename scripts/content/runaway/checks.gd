@@ -99,7 +99,26 @@ static func _chests(t: Node, k: Pack) -> void:
 	print("  DOLLY everything out of the chests in %d" % tries)
 
 static func shots(t: Node, k: Pack) -> void:
-	k.go(1, 0, 40)
-	t.go(63, 76, 0, 34, 12)
-	await t.snap("dolly", 11.0)
-	k._end()
+	var w: World = Game.world
+	var p: Player = Game.player
+	Game.auto_retaliate = false
+	for g: String in ["ra_cap", "ra_apron", "ra_mitts", "ra_clogs", "ra_cosy"]: Game.add_item(g)
+	for g: String in ["ra_cap", "ra_apron", "ra_mitts", "ra_clogs", "ra_cosy"]: Game.equip[DB.items[g].equip.slot] = {"id": g, "n": 1}
+	Game.inv_changed.emit(); p.refresh_look() if p.has_method("refresh_look") else null
+	for j in 4:
+		k.go([1, 0, 2, 4][j], 0, 2)
+		var far: int = [1, 14, 20, 30][j]
+		p.teleport(k.R.FROM + Vector2i(2, 1))
+		var d: Npc = k.dolly()
+		for i in 600:
+			k.r.steam = 80.0; d.hp = 90
+			for b: Dictionary in k.r.blocks: if is_instance_valid(b.n) and not b.n.dead and b.i < far: Game.world.remove_npc(b.n)
+			if k.r.i >= far: break
+			if i % 6 == 0:
+				var q: Array = Hazard.around(d.center_tile(), 3).filter(func(u: Vector2i) -> bool: return d.dist(u) == 1)
+				if not q.is_empty(): p.teleport(q[-1])
+			w.tick()
+		t.go(p.tile.x, p.tile.y, [20.0, 200.0, 60.0, 300.0][j], 30, 13)
+		p.interact(d, "Stoke")
+		await t.snap("dolly%d" % j, 4.0)
+		k._end()

@@ -37,6 +37,8 @@ static func list() -> Array:
 	# ---------------- something to do
 	var big := Packs.named("giants")
 	if big != null and big._now != "": out.append(["gi_sack", "%s is about" % DB.NPCS[big._now].name, "%s. There is a crowd, and anybody can join in." % big.BIG[big._now].place, Callable()])
+	var run := Packs.named("runaway")
+	if run != null and run.on(): out.append(["ra_cup_daisy", "Dolly has got away again", "She is on the road to %s, and she could do with a hand. Bring logs." % run.R.WAYS[run.r.k].to, Callable()])
 	var q := Quest.suggested()
 	if q != "": out.append(["old_letter", "Start \"%s\"" % DB.QUESTS[q].name, DB.QUESTS[q].get("start", ""), func() -> void: win.open_quest(q)])
 	if cb >= 12:

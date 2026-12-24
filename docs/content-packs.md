@@ -82,6 +82,12 @@ A quest is a row in `QUESTS` plus the places that move it on. See the top of `sc
 
 Use `Scene` for short scenes and `Hazard` for boss attacks that mark the ground first. `Game.flags` is a dictionary a pack may use to remember anything. It is saved with the game.
 
+## With friends
+
+A pack that does something only one game should decide, such as an event, keeps it in one player's game. `Company.tell("millford", "bell", 3)` says something to the same pack in everybody else's game, with up to four whole numbers, and `heard(f, what, v)` hears it. `Company.lead()` is true for one of the players in a room, and for anybody who is alone. Monsters that the pack makes are shared without doing anything. Check what you hear: it may come from an older game, or twice. `scripts/content/runaway/runaway.gd` shows the whole of it.
+
+A row in `NPCS` with `"work": true` is not fought. People work on it with `Company.work(n, amount)`, and its hitpoints are how much is left to do.
+
 ## Area tasks
 
 A row in `DIARIES` holds tasks in four tiers. Each task waits for something in the list above `Game.note`, for example `{"do": ["kill", "millford_rat"], "n": 10, "in": "Millford"}`.

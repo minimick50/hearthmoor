@@ -89,3 +89,11 @@ Measuring: compare two versions while both are running, because the speed of the
 Friends used to see each other and nothing else. Now everybody in a room shares its creatures, trees, fires, weather and time of day (`scripts/core/company.gd`). Each creature is looked after by one person's game, the lowest number of those close by, and the others send in their blows. Damage to a person is worked out by their own game, with their own armour and vows. Everybody who had a hand in a kill runs it as their own. Creatures that a script makes, such as a boss's helpers, are lent to the others for as long as they last. Not shared yet: puzzles, doors and levers, races, and the rooms of the raid.
 
 The room service has to be the version of 6.0 for this (`service/`): it passes rows of numbers and names along without knowing what they mean, so it should not need to change again. A game that finds the old service falls back to seeing and talking.
+
+## 6.1: things to do together
+
+- The Runaway Kettle (`scripts/content/runaway/`), an event for one to eight people, on five roads out of Hearthmoor.
+- Packs can talk to the same pack in a friend's game: `Company.tell` and `Pack.heard`. The Unders share their doors with it, and there is one Big One for a whole room.
+- Ground that is about to be hit is marked for everybody close by.
+- Sparring, pointing, a cart to a friend, and friends on the map.
+- Something big can be reached from any side of it, even next to a fence.

@@ -12,7 +12,7 @@ func _process(_d: float) -> void:
 	var d: Npc = pack.dolly() if pack.on() else null
 	visible = d != null and d.dist(Game.player.tile) < 40 and d.awake and Game.hud.talk_state == ""
 	if not visible: return
-	position = Vector2((get_viewport_rect().size.x - W) / 2.0, 72).floor()
+	position = Vector2((get_viewport_rect().size.x - W) / 2.0, 82).floor()
 	queue_redraw()
 
 func _bar(at: Vector2, w: float, k: float, col: Color, name: String) -> void:

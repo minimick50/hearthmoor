@@ -104,6 +104,7 @@ func _end() -> void:
 	_now = ""
 	_boss = null
 	_host = 0
+	_of = 0
 	_team.clear()
 	_begun = 0
 	if Game.world == null: return
@@ -306,7 +307,7 @@ func heard(f: Friend, what: String, v: Array) -> void:
 				_boss = null; _team.clear()
 			_host = f.number; _hurt = 0.0; _seen = 0; _fed = 0; _of = 0
 		"down":
-			if _host != f.number or _now != k: return
+			if _host != f.number or _now != k or _of > 0: return
 			_guest()
 			_of = maxi(1, int(v[1]))
 			_pay(DB.NPCS[k].name)

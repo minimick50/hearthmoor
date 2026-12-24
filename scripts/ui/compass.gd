@@ -3,7 +3,7 @@ extends Control
 ## The strip along the top. It shows which way you are facing and what lies that way, and names whatever is straight ahead.
 
 const SIGHT := 75.0     # degrees to each side
-const NEAR := {"quest": 90.0, "giant": 500.0, "bank": 60.0, "boat": 80.0, "dungeon": 45.0}
+const NEAR := {"quest": 90.0, "giant": 500.0, "kettle": 400.0, "bank": 60.0, "boat": 80.0, "dungeon": 45.0}
 var hud: Hud
 var _box: StyleBoxTexture
 var _marks: Array = []
@@ -61,6 +61,7 @@ func _title(m: Array) -> String:
 			var who: String = DB.NPCS[q.giver].name if DB.NPCS.has(q.get("giver", "")) else q.name
 			return "%s, %s" % [who, paces]
 		"giant": return "Something enormous, %s" % paces
+		"kettle": return "Dolly, %s" % paces
 		"boat": return "A mooring, %s" % paces
 		"ping": return "%s is pointing here, %s" % [m[3], paces]
 		"friend": return "%s, %s" % [m[3].called if is_instance_valid(m[3]) else "A friend", paces]
@@ -88,10 +89,10 @@ func _draw() -> void:
 		var rel := _bearing(m[2])
 		var x := _x(clampf(rel, -SIGHT, SIGHT))
 		var gone := absf(rel) > SIGHT
-		if gone and not m[1] in ["giant", "friend", "ping"]: continue
+		if gone and not m[1] in ["giant", "kettle", "friend", "ping"]: continue
 		var r := lerpf(6.5, 4.0, clampf(m[0] / 70.0, 0.0, 1.0))
-		if m[1] in ["quest", "giant", "friend", "ping"]:
-			var c: Color = {"giant": Color("#ff7a50"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff")}.get(m[1], Ui.ORANGE)
+		if m[1] in ["quest", "giant", "kettle", "friend", "ping"]:
+			var c: Color = {"giant": Color("#ff7a50"), "kettle": Color("#5fd0d8"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff")}.get(m[1], Ui.ORANGE)
 			var p := Vector2(x, 32)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r - 1.5), p + Vector2(r + 1.5, 0), p + Vector2(0, r + 1.5), p + Vector2(-r - 1.5, 0)]), Color("#1a1024"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]), c)

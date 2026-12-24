@@ -99,6 +99,12 @@ The journal lists 30 starter tasks that lead you through most of the skills.
 
 In Chandlers' Row, in Tallowgate, there is a house that is only there some of the time. Mr. Pym, the lodger, stands outside it. You go in with three adventurers, for renown of about 40, 70 or 100. There are five rooms, picked from eight and never in the same order: some want a fight, and some want you to cook, stoke, garden, burgle or read. Then there is the Landlady. When she says LISTEN, stop fighting. Falling over costs points and nothing else. At the end you can open the lost property, which holds some of the best things in the game.
 
+### The Runaway Kettle
+
+Dolly is a kettle the size of a shed, and somebody has put her on wheels. Every half an hour or so she gets away and goes down one of the five roads out of Hearthmoor, because she has never been anywhere. Bartleby Spout, south of the square, shouts about it, and he will let her go if you ask him. Keep her hot with logs, knock her dents out, clear whatever is lying in the road ahead, and keep off the snibs, who have only got the one pot and want a bigger one. If she goes cold, you can push.
+
+It takes about six minutes alone at any level, and less with friends, who all have the same Dolly. It trains Kindling, Smithing, Mining, Woodcraft, Building and Strength. At the end of the road there are tea chests, with teacups in them, and the clothes of a stoker, and sometimes something that goes toot.
+
 ### The Big Ones
 
 Every half an hour or so something enormous turns up somewhere: a goose, a crab, a hog, a boiler with legs, and two more far from home. Nettie Bellows, in Hearthmoor's square, shouts about it, a red mark shows it on the map, and other adventurers come running. Anybody can join in. It goes easy on low levels, and if you cannot hit it you can feed the people who can. Everybody who helps gets a sack. If you would rather not wait, ask Nettie to wake one up.
@@ -175,9 +181,13 @@ Press **G**, or the button in the settings, and make a room. It has a code of si
 
 **You share a world.** The monsters are the same ones for all of you, with one row of hitpoints, and they can turn on anybody. Everybody who has had a hand in a kill gets the kill, the experience for their own blows, and things of their own from it, so nobody has to race for them. With a boss it is enough to be there. A tree that somebody cuts down is down for everybody, a fire that somebody lights is there to cook on, and it is the same time of day and the same weather. The made-up adventurers stay at home while you have company.
 
-**You can help each other.** Your friends' health is under your own name. Click somebody there, or right-click them, to feed them, give them something from your satchel, or follow them. With a friend beside you, you learn a tenth more from everything.
+**You can help each other.** Your friends' health is under your own name. Click somebody there, or right-click them, to feed them, give them something from your satchel, or follow them. With a friend beside you, you learn a tenth more from everything. If a friend is a long way off, **Catch-up** gets you a cart to them, as long as you have been there before.
 
-**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Puzzles, races and the raid's rooms are still played by each of you alone.
+**Some things are made for company.** There is one Big One and one Dolly for everybody in the room, and whoever comes late can still join in. In the Unders, a door that one of you opens is open for all of you, the boss is the same boss, and where it marks the ground it is hot for everybody. Right-click the ground and choose **Point here** to show the others something: an arrow with your name on it stands there for ten seconds.
+
+**Spar** is a friendly fight. Both have to say yes, nobody loses anything, and afterwards you are both as healthy as you were before.
+
+**What is yours stays yours.** Quests, levels, bank, house and shops are each player's own. Nobody can take anything from you: things can only be given, and something that does not arrive comes back. Races and the raid's rooms are still played by each of you alone.
 
 The others see the name you typed in, what your character wears, where it is, how healthy it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
 

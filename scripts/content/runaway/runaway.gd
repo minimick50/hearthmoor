@@ -53,7 +53,7 @@ func go(k: int, host := 0, wait := WAIT) -> void:
 	r = {"k": k, "tiles": R.tiles(k), "i": 0, "steam": 40.0, "wait": wait, "host": host, "dolly": null, "t": 0, "next": 0, "push": 0.0, "lone": 0, "blocks": [], "raids": [], "snibs": [], "said": -99, "points": 0.0, "over": "", "warned": -1, "halted": false, "lowest": 100}
 	Game.say("Bartleby Spout, out of breath: \"DOLLY'S LOOSE! She's off to %s! %s\"" % [w.to, w.why], Color("#a02010"))
 	Sfx.play("bell", 0.5)
-	r["icon"] = ["giant", R.FROM.x, R.FROM.y]
+	r["icon"] = ["kettle", R.FROM.x, R.FROM.y]
 	Game.world.map.icons.append(r.icon)
 	if host > 0: return
 	Company.tell("runaway", "go", k, wait)
