@@ -43,6 +43,8 @@ func use_items(_a: String, _b: String, _slot_a: int, _slot_b: int) -> bool: retu
 func killed(_n: Npc) -> void: pass
 ## Anything the player does. See Game.note for the kinds.
 func noted(_kind: String, _what: String, _n: int) -> void: pass
+## Something was looked at closely: npc, object or item, and which one.
+func looked(_kind: String, _what: String) -> void: pass
 func entered(_area: String) -> void: pass
 ## The player has run out of Hitpoints. Return true if this pack picks them up again, so that nothing is lost.
 func rescued() -> bool: return false

@@ -503,6 +503,27 @@
    }
   }
  },
+ "cape_noticing": {
+  "name": "Noticing mantle",
+  "examine": "There's a loose thread, on the left, near the bottom. Of course you'd seen it.",
+  "value": 99000,
+  "model": "cape",
+  "col": "#c65a86",
+  "col2": "#e8c860",
+  "untradeable": true,
+  "equip": {
+   "slot": "cape",
+   "req": {
+    "noticing": 99
+   },
+   "bonus": {
+    "def_melee": 9,
+    "def_ranged": 9,
+    "def_magic": 9,
+    "prayer": 4
+   }
+  }
+ },
  "cape_max": {
   "name": "The Long Cape",
   "examine": "Everything, all the way down to the floor.",

@@ -19,6 +19,7 @@ static func perform(e: Entity, opt: String) -> void:
 		Sailing.board()
 		return
 	var o := e as WorldObject
+	if opt == "Look-at": Packs.looked("object", o.id)
 	if Packs.act(o, opt): return
 	if o.data.has("travel"): Travel.open(o.data.travel[0], o.data.travel[1]); return
 	if o.id == "house_spot" and not opt in ["Cook", "Smith", "Spin", "Bank", "Pray-at", "Fill"]:
@@ -617,7 +618,7 @@ static func item_action(slot: int, opt: String) -> void:
 			Game.inv_changed.emit()
 			Game.world.drop_item(id, int(s.qty), p.tile, 300)
 			Sfx.play("pickup", 0.5)
-		"Examine": Game.say(it.examine)
+		"Examine": Game.say(it.examine); Packs.looked("item", id)
 
 static func clean_herb(slot: int, quiet := false) -> bool:
 	var h: String = String(Game.inv[slot].id).substr(6)
@@ -737,6 +738,7 @@ static func shear(n: Npc) -> void:
 	Game.say("One warm armful of wool.")
 
 static func _npc(n: Npc, opt: String) -> void:
+	if opt == "Look-at": Packs.looked("npc", n.id)
 	if Packs.npc_act(n, opt): return
 	if n.def.has("travel") and opt == n.def.get("travel_option", "Travel"): Travel.open(n.def.travel[0], n.def.travel[1]); return
 	match opt:

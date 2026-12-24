@@ -130,7 +130,7 @@ func inv_entries(i: int) -> Array:
 					refresh_inv())
 				else: add.call(o, func() -> void: hud.sel_item = -1; refresh_inv(); Actions.item_action(i, o))
 			if not on_belt: add.call("Hang on belt", func() -> void: hud.belt.add("item:" + id))
-	if hud.mode != "": add.call("Examine", func() -> void: Game.say(DB.items[id].examine))
+	if hud.mode != "": add.call("Examine", func() -> void: Game.say(DB.items[id].examine); Packs.looked("item", id))
 	return e
 
 # ---------------------------------------------------------------- skills
@@ -241,7 +241,7 @@ func _worn() -> void:
 		sl.entries = func() -> Array:
 			if not Game.equip.has(s): return []
 			var id: String = Game.equip[s].id
-			var e: Array = [hud.windows.entry("Take off", DB.item_name(id), func() -> void: Game.unequip(s)), hud.windows.entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine))]
+			var e: Array = [hud.windows.entry("Take off", DB.item_name(id), func() -> void: Game.unequip(s)), hud.windows.entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine); Packs.looked("item", id))]
 			return e
 		c.add_child(sl)
 		worn_slots[s] = sl

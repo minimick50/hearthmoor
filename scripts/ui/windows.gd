@@ -153,7 +153,7 @@ func _fill_bank() -> void:
 			order.erase(hud.panels.bank_mode)
 			order.push_front(hud.panels.bank_mode)
 			for n: int in order: l.append(entry("Withdraw-%s" % ("All" if n >= 1 << 30 else str(n)), DB.item_name(id), func() -> void: Game.withdraw(id, n)))
-			l.append(entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine)))
+			l.append(entry("Examine", DB.item_name(id), func() -> void: Game.say(DB.items[id].examine); Packs.looked("item", id)))
 			var at := int(b.get("tab", 0))
 			for t in mini(last + 2, 10): if t != at: l.append(entry("Move to %s" % ("no tab" if t == 0 else ("a new tab" if t > last else "tab %d" % t)), DB.item_name(id), func() -> void: bank_move(id, t)))
 			return l
@@ -405,6 +405,10 @@ static func unlocks(skill: String) -> Array:
 			for i in range(1, Sea.HOOKS.size()): l.append([Sea.HOOKS[i].level, "Fit: " + String(Sea.HOOKS[i].name).to_lower(), "boat_hook"])
 			for w: String in Sea.WRECKS: l.append([Sea.WRECKS[w].level, "Salvage: %s wrecks" % w, w + "_salvage"])
 			for q: String in Sea.RACES: l.append([Sea.RACES[q].level, "Race: " + Sea.RACES[q].name, "navigator_cape"])
+		"noticing":
+			var n := preload("res://scripts/content/notice/notice.gd")
+			for q: Array in n.LEARN: l.append([q[0], q[1], "quiz_glass"])
+			for q: Array in n.CURIOS: if int(q[0]) > 1: l.append([q[0], "Something lost: " + String(q[1]).to_lower(), "advice_1"])
 		"agility": l.append([1, "Fenn's furniture", "leather_boots"]); l.append([15, "Stepping stones over the river", "leather_boots"])
 		"slayer": for n: String in DB.NPCS: if DB.NPCS[n].has("slayer"): l.append([DB.NPCS[n].slayer, "Fight: " + DB.NPCS[n].name, "steel_sword"])
 		"magic": for s: Dictionary in DB.SPELLS: l.append([s.level, "Cast " + s.name, "staff_fire"])
@@ -422,7 +426,7 @@ static func unlocks_at(skill: String, level: int) -> Array:
 const HOW := {"attack": "Fight up close, Steady.", "strength": "Fight up close, Heavy.", "defence": "Fight up close, Guarded.", "hitpoints": "Grows by itself whenever you land a blow. Each level lets you take one more.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Rest by the candles in a chapel, and yours will burn again.",
 	"mining": "Dig in the rocks at the Ironback Mine.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Fish at the docks, in the river and in Willow Pond.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Fell trees with an axe.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
 	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Pick pockets, and help yourself from the stalls.", "herblore": "Clean herbs and mix draughts.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, says who. You see to it, and write it up.",
-	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys."}
+	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Carry cargo, chart the sea, salvage wrecks and race the buoys.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
 
 func open_guide(skill: String, ways := false) -> void:
 	open("guide", DB.skill_name(skill), Vector2(440, 470), "parchment")
@@ -449,7 +453,9 @@ func open_guide(skill: String, ways := false) -> void:
 		var ok := Game.lvl(skill) >= int(u[0])
 		Ui.label(row, str(u[0]), Vector2(8, 7), Color("#005f00") if ok else Color("#7f0000"), 19)
 		Ui.icon(row, DB.icon(u[2]), Vector2(42, 0), 34)
-		Ui.label(row, u[1], Vector2(86, 7), Color.BLACK if ok else Color("#6a5a40"), 18)
+		var long := Ui.font.get_string_size(u[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x > 296.0
+		var said := Ui.label(row, u[1], Vector2(86, 0 if long else 7), Color.BLACK if ok else Color("#6a5a40"), 15 if long else 18, 296 if long else 0)
+		if long: said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; said.add_theme_constant_override("line_spacing", -3); said.size.y = 34; said.custom_minimum_size.y = 34; said.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 # ---------------------------------------------------------------- what next
 func open_next() -> void:

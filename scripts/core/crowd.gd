@@ -234,7 +234,7 @@ static func unpack(l: Array) -> Array:
 	for q: Array in l:
 		var m := {"name": NOW_CALLED.get(q[0], q[0]), "kind": q[1], "look": {"skin": q[2][0], "hair": q[2][1], "shirt": q[2][2], "legs": q[2][3], "feet": q[2][4], "style": q[2][5], "beard": int(q[2][6]) == 1, "cape": q[2][7]}, "xp": {}, "coins": int(q[4]), "gear": q[5], "goods": {"id": q[6][0], "n": int(q[6][1])}, "friend": int(q[7]) == 1, "kin": int(q[8]), "voice": int(q[9]), "pace": float(q[10]), "traded": float(q[11])}
 		m.look.merge(kit(m.name))
-		for i in DB.SKILLS.size(): m.xp[DB.SKILLS[i]] = float(q[3][i]) if i < q[3].size() else 0.0
+		for i in DB.SKILLS.size(): m.xp[DB.SKILLS[i]] = float(q[3][i]) if i < q[3].size() else m.xp["thieving"] * 0.6
 		o.append(m)
 	return o
 

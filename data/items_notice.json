@@ -1,0 +1,10 @@
+{
+ "quiz_glass": {
+  "name": "Quizzing glass",
+  "examine": "Everything looks bigger through it, and slightly surprised.",
+  "value": 600,
+  "model": "quizglass",
+  "col": "#d8a848",
+  "col2": "#bfe4f0"
+ }
+}

@@ -24,7 +24,8 @@ const SAYS := {
 	"runecraft": ["Motes all down your front. You look like a night sky that's had its dinner.", "Do they hum, the motes? The whole street hums when you walk down it."],
 	"construction": ["I hear you've been building. Is it meant to lean?", "Bram says you've bought every nail in town. He's gone to lie down."],
 	"hunter": ["Did it come? What was it? Did it stay for its tea?", "You sat on the grass all day, I'm told, looking at nothing. I'd call that a holiday."],
-	"sailing": ["You've got your sea legs on. Mind the bench.", "Out in the boat, were you? I don't hold with the sea. There's nothing under it but more."]}
+	"sailing": ["You've got your sea legs on. Mind the bench.", "Out in the boat, were you? I don't hold with the sea. There's nothing under it but more."],
+	"noticing": ["You've been looking at things again. I can tell, because now I've been tidying.", "You noticed the new curtain! Nobody noticed the new curtain. It's been up since March."]}
 const QUIET := ["Not much doing today, was there? No, nor me. It was grand.", "Sit down, then. It's warmer if you've done something first, but sit down anyway.", "I like the fire best when nobody's saying anything. Well, that's that gone.", "It's been out since before my mother was born, this. She'd have said it was a waste of wood."]
 const DAYTIME := ["It'll be better tonight. Everybody comes at dusk.", "I'm only keeping my place.", "Warm, isn't it? I keep forgetting it's there and then remembering. It's lovely every time."]
 const FOLK := ["ha_folk_1", "ha_folk_2", "ha_folk_3", "ha_folk_4", "ha_folk_5"]

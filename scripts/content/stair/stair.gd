@@ -10,7 +10,7 @@ func _init() -> void: id = "stair"
 ## How each skill deals with a door.
 const WAYS := {"attack": "Cut the hinges", "hitpoints": "Lean on it until it gives up", "mining": "Dig round it", "strength": "Put a shoulder to it", "agility": "Climb over it", "smithing": "Beat the lock flat", "defence": "Wait for the trap, then walk through", "herblore": "Dissolve the bolt",
 	"fishing": "Hook the key through the gap", "ranged": "Shoot the latch", "thieving": "Pick the lock", "cooking": "Offer the doorman lunch", "prayer": "Ask it nicely", "crafting": "Make a key", "firemaking": "Burn it", "magic": "Talk it open", "fletching": "Whittle a wedge",
-	"woodcutting": "Chop it down", "runecraft": "Read the carvings", "slayer": "Threaten it", "farming": "Grow something under it", "construction": "Rebuild it as an arch", "hunter": "Follow the mice", "sailing": "Rig a rope to it"}
+	"woodcutting": "Chop it down", "runecraft": "Read the carvings", "slayer": "Threaten it", "farming": "Grow something under it", "construction": "Rebuild it as an arch", "hunter": "Follow the mice", "sailing": "Rig a rope to it", "noticing": "Notice it opens outwards"}
 const FOOD := [[8, "bread"], [16, "trout"], [28, "tuna"], [40, "swordfish"], [999, "shark"]]
 const SHOP := [["advice_1", 20], ["advice_2", 70], ["knack", 120], ["stair_boots", 500], ["stair_gloves", 500], ["stair_ring", 900], ["stair_newel", 1600]]
 const MOST_KNACKS := 12

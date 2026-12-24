@@ -19,7 +19,8 @@ SKILLS = {
     "fletching": (132, 0, dulcimer, "fiddle", "G5:.25 E5:.25 C5:.25 E5:.25 D5:.5 G4:.5 A4:.5 B4:.5 C5:2", "C:1 G:1 F:.5 G:.5 C:2"), "firemaking": (116, -3, reed, "lute", "E5:.25 G5:.25 A5:.25 G5:.25 C6:.5 A5:.5 G5:.5 B5:.5 C6:2", "C:1 F:1 G:1 C:2"),
     "herblore": (100, 0, dulcimer, "choir", "D5:.5 F5:.25 D5:.25 E5:.25 D5:.25 C5:.5 E5:.5 C5:.5 D5:2", "Dm:1 C:1 Am:1 D:2"), "runecraft": (104, 0, glock, "organ", "C5:.25 G5:.25 F5:.25 C6:.25 Bb5:.5 F5:.5 G5:.5 D5:.5 C5:2.5", "C:1 Bb:1 G:1 C:2.5"),
     "construction": (120, 0, lute, "hammer", "C4:.25 E4:.25 G4:.5 F4:.25 A4:.25 C5:.5 B4:.5 G4:.5 C5:2", "C:1 F:1 G:1 C:2"), "agility": (150, 0, fiddle, "tabor", "G4:.25 A4:.25 B4:.25 C5:.25 D5:.25 E5:.25 F5:.25 G5:.25 A5:.5 B5:.5 C6:2.5", "G:1 C:1 F:.5 G:.5 C:2.5"),
-    "thieving": (120, 0, reed, "bass", "C5:.25 R:.25 Eb5:.25 D5:.25 C5:.25 R:.25 G4:.25 Ab4:.25 G4:.5 B4:.5 C5:2", "Cm:1 Ab:1 G:1 C:2"), "sailing": (116, 2, fiddle, "bell", "G4:.5 E5:.5 D5:.25 E5:.25 C5:.5 A4:.5 F5:.5 D5:.25 B4:.25 C5:2.25", "C:1 G:.5 Am:.5 F:1 G:.5 C:2.25")}
+    "thieving": (120, 0, reed, "bass", "C5:.25 R:.25 Eb5:.25 D5:.25 C5:.25 R:.25 G4:.25 Ab4:.25 G4:.5 B4:.5 C5:2", "Cm:1 Ab:1 G:1 C:2"), "sailing": (116, 2, fiddle, "bell", "G4:.5 E5:.5 D5:.25 E5:.25 C5:.5 A4:.5 F5:.5 D5:.25 B4:.25 C5:2.25", "C:1 G:.5 Am:.5 F:1 G:.5 C:2.25"),
+    "noticing": (108, 2, glock, "flute", "E5:.25 G5:.25 R:.5 E5:.25 A5:.25 R:.5 F5:.25 D5:.25 G5:.25 B5:.25 C6:2", "C:1 F:1 G:1 C:2")}
 ANSWER = ("F5:.5 A5:.25 G5:.25 F5:.5 G5:.5 A5:.5 B5:.5 C6:3", "F:1 G:1 F:.5 G:.5 C:3")
 # Everything else worth a tune. The last number is how grand it is: 1 a nod, 2 a jingle, 3 a fanfare.
 OTHER = {

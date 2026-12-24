@@ -253,7 +253,7 @@ func menu_for(mouse: Vector2) -> Array:
 	out.append_array(risky)
 	for e: Entity in r.ents:
 		var ex := e.examine()
-		if ex != "": out.append({"verb": "Examine", "target": e.display_name(), "col": "#8fe0c8" if e is Friend else ("#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")), "fn": func() -> void: Game.say(ex)})
+		if ex != "": out.append({"verb": "Examine", "target": e.display_name(), "col": "#8fe0c8" if e is Friend else ("#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")), "fn": func() -> void: Game.say(ex); Packs.looked(e.kind, e.id) if not e is Friend else null})
 	return out
 
 ## Turns the camera north the short way round.

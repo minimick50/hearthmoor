@@ -197,7 +197,7 @@ Press **G**, or the button in the settings, and make a room. It has a code of si
 
 The others see the name you typed in, what your character wears, where it is, how healthy it is, and what you say. None of it is kept, and nobody is shown anybody's address. A room is only as private as its code, so give it to people you know. How the rooms work is in [service/README.md](service/README.md).
 
-## Building, Trapping and Seafaring
+## Building, Coaxing, Noticing and Seafaring
 
 **Building**
 1. Take logs and some coins to the Timber Yard, north of the chapel. Click the sawmill to make planks.
@@ -205,10 +205,15 @@ The others see the name you typed in, what your character wears, where it is, ho
 3. Click the boarded front door of the big house next to the yard. It costs 1,000 coins.
 4. Click a blue building space inside and choose what to build. More rooms open as you level up.
 
-**Trapping**
-1. Talk to Sable at the Trapper's Camp, west of the forge. Ask to be taught and you get a free twig snare.
-2. Lay the snare near the red finches just south of the camp, step back and wait.
-3. Click it to check it when something is caught, or to reset it if it has fallen over.
+**Coaxing**
+1. Talk to Sable at the camp west of the forge. Ask to be taught and you get a free bird table.
+2. Set the bird table out near the red finches just south of the camp, and sit down close by.
+3. Wait. When a finch comes to it, greet it. Animals come because they want to, and they leave a feather, a bit of fluff or something shiny behind.
+
+**Noticing**
+1. Look closely at anything that you have never looked at before. The first time always teaches you something.
+2. Watch the ground when you walk. Small things glint in the grass, and there are 36 that somebody lost.
+3. Play I spy with Iris Peep, on the south road out of Hearthmoor. She says what a thing is like and where it is, and you go and look at it.
 
 **Seafaring**
 1. Talk to Merrin at Saltwhistle Docks and take the free raft.
@@ -228,7 +233,8 @@ The others see the name you typed in, what your character wears, where it is, ho
 |---|---|
 | `scripts/core/db.gd` | Almost all the numbers: trees, rocks, fish, crops, spells, prayers, monsters, drops, shops, recipes, quests |
 | `scripts/core/house.gd` | Rooms, furniture and what each piece does |
-| `scripts/core/hunter.gd` | Traps, animals and catch chances |
+| `scripts/core/hunter.gd` | Coaxing: what each animal likes, and how it comes |
+| `scripts/content/notice/` | Noticing: first looks, small lost things, and I spy |
 | `scripts/core/sea.gd` | Ports, sea areas, charting spots, wrecks, races and boat parts |
 | `scripts/core/sailing.gd`, `scripts/world/boat.gd` | Port tasks, salvage, the shipyard, and how the boat moves |
 | `scripts/core/` | Skills, combat, farming, conversations, the exchange, saving |

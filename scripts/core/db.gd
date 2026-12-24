@@ -5,13 +5,13 @@ extends Node
 const TICK := 0.6
 const SKILLS := ["attack", "hitpoints", "mining", "strength", "agility", "smithing", "defence", "herblore", "fishing",
 	"ranged", "thieving", "cooking", "prayer", "crafting", "firemaking", "magic", "fletching", "woodcutting", "runecraft", "slayer", "farming",
-	"construction", "hunter", "sailing"]
+	"construction", "hunter", "sailing", "noticing"]
 var SKILL_COL := {"attack": "#9b2d1f", "hitpoints": "#c23b2e", "mining": "#6f8a93", "strength": "#2f8a56", "agility": "#3a47a0", "smithing": "#6d6d5a",
 	"defence": "#6a82c4", "herblore": "#2c7a2c", "fishing": "#5a82a8", "ranged": "#4f7a1e", "thieving": "#7a4a78", "cooking": "#6e2f7a", "prayer": "#c9c4a0",
-	"crafting": "#8a6540", "firemaking": "#d0741e", "magic": "#3f4fb8", "fletching": "#1f6a6a", "woodcutting": "#4a7a3a", "runecraft": "#b8aa5a", "slayer": "#4a4444", "farming": "#5a8a3a", "construction": "#a07a4a", "hunter": "#7a6a3a", "sailing": "#2f7fa8"}
+	"crafting": "#8a6540", "firemaking": "#d0741e", "magic": "#3f4fb8", "fletching": "#1f6a6a", "woodcutting": "#4a7a3a", "runecraft": "#b8aa5a", "slayer": "#4a4444", "farming": "#5a8a3a", "construction": "#a07a4a", "hunter": "#7a6a3a", "sailing": "#2f7fa8", "noticing": "#c65a86"}
 var SKILL_ICON := {"attack": "steel_sword", "hitpoints": "", "mining": "iron_pickaxe", "strength": "steel_battleaxe", "agility": "leather_boots", "smithing": "hammer",
 	"defence": "steel_shield", "herblore": "mossleaf", "fishing": "raw_trout", "ranged": "willow_shortbow", "thieving": "silk", "cooking": "bread", "prayer": "vow_mystic_lore",
-	"crafting": "needle", "firemaking": "tinderbox", "magic": "charm_air_blast", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff"}
+	"crafting": "needle", "firemaking": "tinderbox", "magic": "charm_air_blast", "fletching": "iron_arrow", "woodcutting": "steel_axe", "runecraft": "nature_rune", "slayer": "hollow_crown", "farming": "rake", "construction": "saw", "hunter": "bird_snare", "sailing": "boat_skiff", "noticing": "quiz_glass"}
 const TIERS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel"]
 ## Axes and pickaxes go one better than armour does.
 const TOOLS := ["bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "gloam"]
@@ -408,11 +408,11 @@ func stackable(id: String) -> bool: return items[id].get("stack", false)
 ## The highest level.
 const TOP := 100
 const SKILL_GROUPS := {"Holding your own": ["attack", "strength", "defence", "hitpoints", "ranged", "magic", "prayer", "slayer"], "Out and about": ["woodcutting", "mining", "fishing", "hunter", "farming"],
-	"With your hands": ["smithing", "crafting", "fletching", "cooking", "herblore", "firemaking", "construction", "runecraft"], "On your feet": ["agility", "thieving", "sailing"]}
+	"With your hands": ["smithing", "crafting", "fletching", "cooking", "herblore", "firemaking", "construction", "runecraft"], "On your feet": ["agility", "thieving", "sailing", "noticing"]}
 ## Things that are carried to be used and not used up. They go in the tool pocket.
 const HAND_TOOLS := ["hammer", "knife", "saw", "chisel", "needle", "tinderbox", "net", "fishing_rod", "fly_rod", "lobster_pot", "harpoon", "rake", "spade", "seed_dibber", "shears", "butterfly_net", "trawl_net", "glass_pipe", "lantern", "bucket", "wcan", "bird_snare", "box_trap", "rope", "vd_level"]
 ## What a skill is called in the game.
-const SKILL_NAMES := {"attack": "Swordplay", "strength": "Brawn", "defence": "Guard", "hitpoints": "Heart", "ranged": "Archery", "magic": "Spellwork", "prayer": "Vows", "slayer": "Lore", "woodcutting": "Woodcraft", "mining": "Delving", "fishing": "Angling", "hunter": "Coaxing", "farming": "Growing", "smithing": "Forging", "crafting": "Handcraft", "fletching": "Whittling", "cooking": "Cookery", "herblore": "Brewing", "firemaking": "Kindling", "construction": "Building", "runecraft": "Motecraft", "agility": "Footwork", "thieving": "Sleight", "sailing": "Seafaring"}
+const SKILL_NAMES := {"attack": "Swordplay", "strength": "Brawn", "defence": "Guard", "hitpoints": "Heart", "ranged": "Archery", "magic": "Spellwork", "prayer": "Vows", "slayer": "Lore", "woodcutting": "Woodcraft", "mining": "Delving", "fishing": "Angling", "hunter": "Coaxing", "farming": "Growing", "smithing": "Forging", "crafting": "Handcraft", "fletching": "Whittling", "cooking": "Cookery", "herblore": "Brewing", "firemaking": "Kindling", "construction": "Building", "runecraft": "Motecraft", "agility": "Footwork", "thieving": "Sleight", "sailing": "Seafaring", "noticing": "Noticing"}
 func skill_name(s: String) -> String: return SKILL_NAMES.get(s, s.capitalize())
 func xp_for(level: int) -> int: return xp_table[level]
 func level_for(xp: float) -> int:
