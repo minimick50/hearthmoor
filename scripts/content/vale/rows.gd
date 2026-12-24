@@ -80,8 +80,8 @@ static func clear(m: MapData, x: int, z: int) -> Vector2i:
 	return Vector2i(x, z)
 
 static func build(m: MapData) -> void:
-	m.npc("pip", 67, 62, 2)
-	m.npc("duchess", 68, 61, 2)
+	m.npc("pip", 65, 69, 1)
+	m.npc("duchess", 66, 68, 2)
 	m.npc("gaffer", 60, 68, 1)
 	m.npc("edna", 82, 108, 1)
 	m.npc("the_goose", 46, 89, 1)

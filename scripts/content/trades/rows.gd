@@ -8,7 +8,7 @@ const JOBS := {"woodcutting": ["chop", "Chop %s"], "mining": ["mine", "Mine %s"]
 	"cooking": ["cook", "Cook %s"], "herblore": ["brew", "Mix %s"], "farming": ["harvest", "Harvest %s"], "firemaking": ["light", "Burn %s"], "runecraft": ["rune", "Craft %s"], "thieving": ["steal", "Steal %d times from: %s"],
 	"hunter": ["hunt", "Catch %s"], "prayer": ["bury", "Bury %s"], "agility": ["lap", "Finish %d laps of any course"], "construction": ["mend", "Mend %d broken things"]}
 const SHOP := [["tr_log_carrier", 25], ["tr_creel", 25], ["tr_satchel", 30], ["tr_barrow", 35], ["Bag of tree seeds", 6], ["tr_box_2", 8], ["advice_1", 14], ["advice_2", 42], ["tr_guild_gloves", 40], ["tr_guild_boots", 40], ["tr_guild_hat", 55], ["tr_guild_apron", 80]]
-const BOARDS := [["Hearthmoor", 58, 56], ["Tallowgate", 88, 197], ["Kettlebeck", 207, 197], ["Tamarisk", 362, 80], ["Eaveswick", 409, 385], ["Stiltwick", 59, 291], ["The Laurels", 325, 214]]
+const BOARDS := [["Hearthmoor", 53, 60], ["Tallowgate", 88, 197], ["Kettlebeck", 207, 197], ["Tamarisk", 362, 80], ["Eaveswick", 409, 385], ["Stiltwick", 59, 291], ["The Laurels", 325, 214]]
 
 # ---------------------------------------------------------------- trees that you plant
 ## seed: [what it grows into, Farming level, seconds to grow, XP when it is grown, model, what it gives, XP for each]
@@ -38,7 +38,7 @@ const TENDED := 480.0
 # ---------------------------------------------------------------- repairs
 ## Places with three things that break. Each: [model when mended, model when broken, name]
 const BROKEN := [["bench", "tr_bench_broken", "bench"], ["cart", "tr_cart_broken", "cart"], ["signpost", "tr_sign_broken", "signpost"]]
-const TOWNS := [["Hearthmoor", [[53, 58], [73, 63], [64, 76]]], ["Tallowgate", [[80, 196], [94, 188], [76, 206]]], ["Kettlebeck", [[200, 192], [212, 200], [198, 204]]], ["Stiltwick", [[52, 284], [64, 294], [50, 296]]], ["Tamarisk", [[356, 82], [370, 74], [376, 80]]], ["Eaveswick", [[405, 388], [414, 379], [420, 384]]], ["The Laurels", [[312, 212], [334, 216], [318, 228]]]]
+const TOWNS := [["Hearthmoor", [[53, 58], [77, 60], [64, 76]]], ["Tallowgate", [[80, 196], [94, 188], [76, 206]]], ["Kettlebeck", [[200, 192], [212, 200], [198, 204]]], ["Stiltwick", [[52, 284], [64, 294], [50, 296]]], ["Tamarisk", [[356, 82], [370, 74], [376, 80]]], ["Eaveswick", [[405, 388], [414, 379], [420, 384]]], ["The Laurels", [[312, 212], [334, 216], [318, 228]]]]
 ## [Construction level, plank]
 const WOODS := [[1, "normal_plank"], [18, "oak_plank"], [32, "willow_plank"], [47, "maple_plank"], [62, "yew_plank"], [77, "elder_plank"], [90, "kingswood_plank"]]
 

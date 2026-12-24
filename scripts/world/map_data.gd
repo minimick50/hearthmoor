@@ -1076,10 +1076,29 @@ func _finish() -> void:
 	_sconces()
 	_steps()
 	area_ids = Paths.label(W, steps)
+	_step_aside()
 	_sea_steps()
 	sea_areas = Paths.label(W, sea_steps)
 	_sort_decor()
 	_find_icons()
+
+## Nobody starts out inside a tree, a post box or a barrel: whoever would is moved to the nearest free tile. The band is meant to be on its bandstand.
+func _step_aside() -> void:
+	var there := {}
+	for n in npcs: there[Vector2i(n.x, n.z)] = true
+	for n in npcs:
+		if not blocked[idx(n.x, n.z)] or String(n.id).begins_with("ha_"): continue
+		var best := Vector2i(-1, -1)
+		var far := 99.0
+		for j in range(-4, 5): for i in range(-4, 5):
+			var t := Vector2i(n.x + i, n.z + j)
+			if not inside(t.x, t.y) or blocked[idx(t.x, t.y)] or area_ids[idx(t.x, t.y)] <= 0 or there.has(t): continue
+			var d := Vector2(i, j - 0.1).length()
+			if d < far: far = d; best = t
+		if best.x < 0: continue
+		n.x = best.x
+		n.z = best.y
+		there[best] = true
 
 ## Candles on the far wall of every house, between the windows, wherever nothing else is hanging.
 const HUNG := ["tapestry", "painting", "wall_shelf", "weapon_rack", "rm_goods", "rm_herbs", "bookshelf", "cupboard", "jar_shelf"]

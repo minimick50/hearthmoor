@@ -18,7 +18,7 @@ static func flag(k: String) -> float: return float(Game.flags.get(k, 0.0))
 func tables() -> Dictionary: return R.tables()
 func gifts() -> Array: return ["ra_chest", "ra_cosy", "pet_dinky"] + R.CUPS + R.SET
 func build_late(m: MapData) -> void:
-	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 59, 74)
+	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 77, 81)
 	m.npc("ra_bart", at.x, at.y, 1)
 
 func on() -> bool: return not r.is_empty()

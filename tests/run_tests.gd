@@ -1927,9 +1927,11 @@ func test_text() -> void:
 	back = DB.SPELLS.map(func(d: Dictionary) -> String: return "charm_" + d.id) + DB.PRAYERS.map(func(d: Dictionary) -> String: return d.icon)
 	back = back.filter(func(n: String) -> bool: return not ResourceLoader.exists("res://assets/icons/%s.png" % n))
 	check(back.is_empty(), "every spell has a charm and every vow a seal: %s" % [back.slice(0, 8)])
+	var stuck := w.map.npcs.filter(func(n: Dictionary) -> bool: return w.map.blocked[w.map.idx(n.x, n.z)] and not String(n.id).begins_with("ha_")).map(func(n: Dictionary) -> String: return n.id)
+	check(stuck.is_empty(), "nobody is standing inside anything: %s" % [stuck.slice(0, 8)])
 	check(DB.clashes.is_empty(), "no two things go by one name inside the game: %s" % [DB.clashes.slice(0, 8)])
 	# Two people can share a surname, but nobody should have to ask which Nettie. (Colm and the King are each one person twice.)
-	var titles := ["Somebody", "Colm", "Belshar", "Mr.", "Mrs.", "Dr.", "Sir", "Dame", "Captain", "Old", "Big", "The", "Mother", "Brother", "Sister", "Auntie", "Granny", "King", "Regent", "Warden", "Father", "Professor", "Sergeant", "Serjeant", "Baker", "Lamplighter", "Ratcatcher", "Bosun", "Skipper", "Sexton", "Steward", "Provost", "Reeve", "Prior", "Quiet", "Red", "Young", "Straw", "Miss", "Little", "Ma", "Madame", "Bathkeeper", "Matron", "Unlucky", "Nervous", "Gaffer", "Jarl", "Bridge", "Foundry", "Hollow", "Snib", "Kettle"]
+	var titles := ["Kettlebeck", "Eaveswick", "Somebody", "Colm", "Belshar", "Mr.", "Mrs.", "Dr.", "Sir", "Dame", "Captain", "Old", "Big", "The", "Mother", "Brother", "Sister", "Auntie", "Granny", "King", "Regent", "Warden", "Father", "Professor", "Sergeant", "Serjeant", "Baker", "Lamplighter", "Ratcatcher", "Bosun", "Skipper", "Sexton", "Steward", "Provost", "Reeve", "Prior", "Quiet", "Red", "Young", "Straw", "Miss", "Little", "Ma", "Madame", "Bathkeeper", "Matron", "Unlucky", "Nervous", "Gaffer", "Jarl", "Bridge", "Foundry", "Hollow", "Snib", "Kettle"]
 	var whose := {}
 	for id: String in DB.NPCS:
 		var d: Dictionary = DB.NPCS[id]

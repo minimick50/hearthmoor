@@ -16,7 +16,7 @@ func tables() -> Dictionary:
 func gifts() -> Array: return DB.SKILLS.map(func(s: String) -> String: return "cape_" + s) + ["cape_max"]
 
 func build_late(m: MapData) -> void:
-	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 69, 67)
+	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 73, 67)
 	m.npc("selvedge", at.x, at.y, 0)
 
 func npc_act(n: Npc, opt: String) -> bool:

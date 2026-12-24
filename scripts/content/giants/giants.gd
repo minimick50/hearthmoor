@@ -44,7 +44,7 @@ func tables() -> Dictionary:
 func gifts() -> Array: return ["gi_sack", "pet_barnacle"] + BIG.values().map(func(b: Dictionary) -> String: return b.keep)
 
 func build_late(m: MapData) -> void:
-	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 66, 71)
+	var at: Vector2i = preload("res://scripts/content/vale/rows.gd").clear(m, 71, 81)
 	m.npc("gi_nettie", at.x, at.y, 1)
 
 # ---------------------------------------------------------------- where it is, and for how long

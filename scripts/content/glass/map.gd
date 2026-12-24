@@ -367,7 +367,7 @@ static func build_late(m: MapData) -> void:
 	m.npc("glass_double", 60, 66, 2)
 	m.npc("glass_double_2", 67, 63, 2)
 	m.npc("glass_double_3", 58, 58, 2)
-	m.npc("glass_helper", 67, 66, 1)
+	m.npc("glass_helper", 47, 62, 1)
 
 ## A fishing spot on the nearest water that somebody can reach from the bank.
 static func _water(p: Plot, id: String, x: int, z: int) -> void:
