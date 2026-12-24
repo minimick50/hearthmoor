@@ -25,69 +25,69 @@ var _old_table: Array[int] = [0, 0]
 var recipes: Array[Dictionary] = []
 
 var TREES := {
-	"tree": {"level": 1, "xp": 25.0, "log": "normal_logs", "hard": 1.0, "deplete": 1.0, "respawn": 40},
-	"oak": {"level": 15, "xp": 37.5, "log": "oak_logs", "hard": 1.5, "deplete": 0.125, "respawn": 25},
-	"willow": {"level": 30, "xp": 67.5, "log": "willow_logs", "hard": 2.2, "deplete": 0.125, "respawn": 25},
-	"maple": {"level": 45, "xp": 100.0, "log": "maple_logs", "hard": 3.4, "deplete": 0.125, "respawn": 60},
-	"yew": {"level": 60, "xp": 175.0, "log": "yew_logs", "hard": 5.5, "deplete": 0.125, "respawn": 100},
-	"elder": {"level": 75, "xp": 250.0, "log": "elder_logs", "hard": 9.0, "deplete": 0.125, "respawn": 200}}
+	"tree": {"level": 1, "xp": 26.0, "log": "normal_logs", "hard": 1.0, "deplete": 1.0, "respawn": 40},
+	"oak": {"level": 12, "xp": 40.0, "log": "oak_logs", "hard": 1.5, "deplete": 0.125, "respawn": 25},
+	"willow": {"level": 27, "xp": 70.0, "log": "willow_logs", "hard": 2.2, "deplete": 0.125, "respawn": 25},
+	"maple": {"level": 42, "xp": 104.0, "log": "maple_logs", "hard": 3.4, "deplete": 0.125, "respawn": 60},
+	"yew": {"level": 57, "xp": 182.0, "log": "yew_logs", "hard": 5.5, "deplete": 0.125, "respawn": 100},
+	"elder": {"level": 72, "xp": 260.0, "log": "elder_logs", "hard": 9.0, "deplete": 0.125, "respawn": 200}}
 var ROCKS := {
-	"copper": {"level": 1, "xp": 17.5, "ore": "copper_ore", "hard": 1.0, "respawn": 4}, "tin": {"level": 1, "xp": 17.5, "ore": "tin_ore", "hard": 1.0, "respawn": 4},
-	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 15, "xp": 35.0, "ore": "iron_ore", "hard": 1.6, "respawn": 9},
-	"silver": {"level": 20, "xp": 40.0, "ore": "silver_ore", "hard": 2.2, "respawn": 100}, "coal": {"level": 30, "xp": 50.0, "ore": "coal", "hard": 2.6, "respawn": 50},
-	"gold": {"level": 40, "xp": 65.0, "ore": "gold_ore", "hard": 3.0, "respawn": 100}, "gem": {"level": 40, "xp": 65.0, "ore": "", "hard": 3.0, "respawn": 99},
-	"cobalt": {"level": 55, "xp": 80.0, "ore": "cobalt_ore", "hard": 4.5, "respawn": 200}, "verdite": {"level": 70, "xp": 95.0, "ore": "verdite_ore", "hard": 7.0, "respawn": 400},
-	"sunsteel": {"level": 85, "xp": 125.0, "ore": "sunsteel_ore", "hard": 11.0, "respawn": 800}}
+	"copper": {"level": 1, "xp": 18.0, "ore": "copper_ore", "hard": 1.0, "respawn": 4}, "tin": {"level": 1, "xp": 18.0, "ore": "tin_ore", "hard": 1.0, "respawn": 4},
+	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 12, "xp": 36.0, "ore": "iron_ore", "hard": 1.6, "respawn": 9},
+	"silver": {"level": 17, "xp": 42.0, "ore": "silver_ore", "hard": 2.2, "respawn": 100}, "coal": {"level": 27, "xp": 52.0, "ore": "coal", "hard": 2.6, "respawn": 50},
+	"gold": {"level": 37, "xp": 68.0, "ore": "gold_ore", "hard": 3.0, "respawn": 100}, "gem": {"level": 37, "xp": 68.0, "ore": "", "hard": 3.0, "respawn": 99},
+	"cobalt": {"level": 52, "xp": 84.0, "ore": "cobalt_ore", "hard": 4.5, "respawn": 200}, "verdite": {"level": 67, "xp": 98.0, "ore": "verdite_ore", "hard": 7.0, "respawn": 400},
+	"sunsteel": {"level": 82, "xp": 130.0, "ore": "sunsteel_ore", "hard": 11.0, "respawn": 800}}
 ## Fishing options: each catch is [item, level, xp]. The best catch you have the level for is rolled first.
 var FISHING := {
-	"Net": {"tool": "net", "bait": "", "catch": [["raw_anchovies", 15, 40.0], ["raw_shrimp", 1, 10.0]]},
-	"Bait": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_herring", 10, 30.0], ["raw_sardine", 5, 20.0]]},
-	"Lure": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_salmon", 30, 70.0], ["raw_trout", 20, 50.0]]},
-	"Cage": {"tool": "lobster_pot", "bait": "", "catch": [["raw_lobster", 40, 90.0]]},
-	"Harpoon": {"tool": "harpoon", "bait": "", "catch": [["raw_shark", 76, 110.0], ["raw_swordfish", 50, 100.0], ["raw_tuna", 35, 80.0]]}}
-var LOGS := {"normal_logs": [1, 40.0], "oak_logs": [15, 60.0], "willow_logs": [30, 90.0], "maple_logs": [45, 135.0], "yew_logs": [60, 202.5], "elder_logs": [75, 303.8]}
-var BONES := {"bones": 4.5, "big_bones": 15.0, "drake_bones": 72.0}
-var ALTARS := {"air": [1, 5.0, 11], "mind": [2, 5.5, 14], "water": [5, 6.0, 19], "earth": [9, 6.5, 26], "fire": [14, 7.0, 35], "chaos": [35, 8.5, 74], "nature": [44, 9.0, 91], "law": [54, 9.5, 95], "death": [65, 10.0, 99]}
+	"Net": {"tool": "net", "bait": "", "catch": [["raw_anchovies", 12, 42.0], ["raw_shrimp", 1, 10.0]]},
+	"Bait": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_herring", 9, 32.0], ["raw_sardine", 4, 20.0]]},
+	"Lure": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_salmon", 27, 72.0], ["raw_trout", 17, 52.0]]},
+	"Cage": {"tool": "lobster_pot", "bait": "", "catch": [["raw_lobster", 37, 94.0]]},
+	"Harpoon": {"tool": "harpoon", "bait": "", "catch": [["raw_shark", 73, 114.0], ["raw_swordfish", 47, 104.0], ["raw_tuna", 32, 84.0]]}}
+var LOGS := {"normal_logs": [1, 42.0], "oak_logs": [12, 62.0], "willow_logs": [27, 94.0], "maple_logs": [42, 140.0], "yew_logs": [57, 210.0], "elder_logs": [72, 316.0]}
+var BONES := {"bones": 5.0, "big_bones": 16.0, "drake_bones": 74.0}
+var ALTARS := {"air": [1, 5.0, 10], "mind": [2, 6.0, 15], "water": [4, 6.0, 21], "earth": [8, 7.0, 28], "fire": [13, 7.0, 36], "chaos": [32, 9.0, 70], "nature": [41, 9.0, 86], "law": [51, 10.0, 92], "death": [62, 10.0, 97]}
 ## Farming: level, plant xp, harvest xp, patch type, seconds per growth stage (3 stages)
 var CROPS := {
 	"potato_seed": {"level": 1, "plant": 8.0, "harvest": 9.0, "type": "allotment", "gives": "potato", "stage": 30, "n": 3},
-	"onion_seed": {"level": 5, "plant": 9.5, "harvest": 10.5, "type": "allotment", "gives": "onion", "stage": 35, "n": 3},
-	"cabbage_seed": {"level": 7, "plant": 10.0, "harvest": 11.5, "type": "allotment", "gives": "cabbage", "stage": 40, "n": 3},
-	"strawberry_seed": {"level": 31, "plant": 26.0, "harvest": 29.0, "type": "allotment", "gives": "strawberry", "stage": 60, "n": 3},
-	"mossleaf_seed": {"level": 9, "plant": 11.0, "harvest": 12.5, "type": "herb", "gives": "grimy_mossleaf", "stage": 45, "n": 1},
-	"bitterwort_seed": {"level": 14, "plant": 13.5, "harvest": 15.0, "type": "herb", "gives": "grimy_bitterwort", "stage": 50, "n": 1},
-	"silverthyme_seed": {"level": 26, "plant": 21.5, "harvest": 24.0, "type": "herb", "gives": "grimy_silverthyme", "stage": 55, "n": 1},
-	"emberroot_seed": {"level": 38, "plant": 34.0, "harvest": 38.5, "type": "herb", "gives": "grimy_emberroot", "stage": 60, "n": 1},
-	"dreamcap_seed": {"level": 50, "plant": 54.5, "harvest": 61.5, "type": "herb", "gives": "grimy_dreamcap", "stage": 70, "n": 1},
-	"frostbloom_seed": {"level": 62, "plant": 87.5, "harvest": 98.5, "type": "herb", "gives": "grimy_frostbloom", "stage": 80, "n": 1}}
+	"onion_seed": {"level": 4, "plant": 10.0, "harvest": 11.0, "type": "allotment", "gives": "onion", "stage": 35, "n": 3},
+	"cabbage_seed": {"level": 6, "plant": 10.0, "harvest": 12.0, "type": "allotment", "gives": "cabbage", "stage": 40, "n": 3},
+	"strawberry_seed": {"level": 28, "plant": 28.0, "harvest": 30.0, "type": "allotment", "gives": "strawberry", "stage": 60, "n": 3},
+	"mossleaf_seed": {"level": 8, "plant": 11.0, "harvest": 13.0, "type": "herb", "gives": "grimy_mossleaf", "stage": 45, "n": 1},
+	"bitterwort_seed": {"level": 13, "plant": 14.0, "harvest": 16.0, "type": "herb", "gives": "grimy_bitterwort", "stage": 50, "n": 1},
+	"silverthyme_seed": {"level": 23, "plant": 22.0, "harvest": 24.0, "type": "herb", "gives": "grimy_silverthyme", "stage": 55, "n": 1},
+	"emberroot_seed": {"level": 35, "plant": 36.0, "harvest": 40.0, "type": "herb", "gives": "grimy_emberroot", "stage": 60, "n": 1},
+	"dreamcap_seed": {"level": 47, "plant": 56.0, "harvest": 64.0, "type": "herb", "gives": "grimy_dreamcap", "stage": 70, "n": 1},
+	"frostbloom_seed": {"level": 59, "plant": 92.0, "harvest": 102.0, "type": "herb", "gives": "grimy_frostbloom", "stage": 80, "n": 1}}
 ## Herbs from packs that can be cleaned, on top of the six that Actions knows: {herb: [level, xp]}.
 var HERBS := {}
-var PICKPOCKET := {"villager": {"level": 1, "xp": 8.0, "loot": [["coins", 3, 3]], "dmg": 1}, "farmer": {"level": 10, "xp": 14.5, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]], "dmg": 1},
-	"guard": {"level": 40, "xp": 46.8, "loot": [["coins", 30, 30]], "dmg": 2}, "bandit": {"level": 55, "xp": 84.3, "loot": [["coins", 50, 70], ["chaos_rune", 2, 2], ["emberroot_seed", 1, 1]], "dmg": 3}}
-var STALLS := {"stall_bakery": {"level": 5, "xp": 16.0, "loot": [["bread", 1, 1], ["bread", 1, 1], ["cake", 1, 1]], "respawn": 5}, "stall_silk": {"level": 20, "xp": 24.0, "loot": [["silk", 1, 1]], "respawn": 9},
-	"stall_gem": {"level": 65, "xp": 54.0, "loot": [["uncut_sapphire", 1, 1], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["uncut_ruby", 1, 1]], "respawn": 60}}
+var PICKPOCKET := {"villager": {"level": 1, "xp": 8.0, "loot": [["coins", 3, 3]], "dmg": 1}, "farmer": {"level": 9, "xp": 15.0, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]], "dmg": 1},
+	"guard": {"level": 37, "xp": 48.0, "loot": [["coins", 30, 30]], "dmg": 2}, "bandit": {"level": 52, "xp": 88.0, "loot": [["coins", 50, 70], ["chaos_rune", 2, 2], ["emberroot_seed", 1, 1]], "dmg": 3}}
+var STALLS := {"stall_bakery": {"level": 4, "xp": 16.0, "loot": [["bread", 1, 1], ["bread", 1, 1], ["cake", 1, 1]], "respawn": 5}, "stall_silk": {"level": 17, "xp": 24.0, "loot": [["silk", 1, 1]], "respawn": 9},
+	"stall_gem": {"level": 62, "xp": 56.0, "loot": [["uncut_sapphire", 1, 1], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["uncut_ruby", 1, 1]], "respawn": 60}}
 
 ## name, level, runes, base xp, max hit or effect
 var SPELLS := [
 	{"id": "home", "name": "Homeward", "level": 1, "runes": {}, "xp": 0.0, "type": "teleport", "to": [63, 65], "icon": "", "col": "#d8c8a0", "desc": "Returns you to Hearthmoor. Free, but takes a while."},
-	{"id": "air_strike", "name": "Puff", "level": 1, "runes": {"mind_rune": 1, "air_rune": 1}, "xp": 5.5, "type": "combat", "max": 2, "col": "#e8eef5"},
-	{"id": "water_strike", "name": "Splash", "level": 4, "runes": {"mind_rune": 1, "water_rune": 1, "air_rune": 1}, "xp": 7.5, "type": "combat", "max": 4, "col": "#3f78e8"},
-	{"id": "earth_strike", "name": "Pebble", "level": 8, "runes": {"mind_rune": 1, "earth_rune": 2, "air_rune": 1}, "xp": 9.5, "type": "combat", "max": 6, "col": "#8f6a32"},
-	{"id": "fire_strike", "name": "Spark", "level": 12, "runes": {"mind_rune": 1, "fire_rune": 3, "air_rune": 2}, "xp": 11.5, "type": "combat", "max": 8, "col": "#f0501e"},
-	{"id": "air_bolt", "name": "Gust", "level": 16, "runes": {"chaos_rune": 1, "air_rune": 2}, "xp": 13.5, "type": "combat", "max": 9, "col": "#e8eef5"},
-	{"id": "low_alch", "name": "Lesser Gilding", "level": 18, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 26.0, "type": "item", "col": "#d0a030", "desc": "Turns an item into coins."},
-	{"id": "water_bolt", "name": "Jet", "level": 22, "runes": {"chaos_rune": 1, "water_rune": 2, "air_rune": 2}, "xp": 16.5, "type": "combat", "max": 10, "col": "#3f78e8"},
-	{"id": "mine_tele", "name": "Road to the Mine", "level": 25, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 35.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Takes you straight to the Ironback Mine."},
-	{"id": "earth_bolt", "name": "Cobble", "level": 28, "runes": {"chaos_rune": 1, "earth_rune": 3, "air_rune": 2}, "xp": 19.5, "type": "combat", "max": 11, "col": "#8f6a32"},
-	{"id": "dock_tele", "name": "Road to the Docks", "level": 31, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 41.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Takes you straight to Saltwhistle Docks."},
-	{"id": "fire_bolt", "name": "Flare", "level": 34, "runes": {"chaos_rune": 1, "fire_rune": 4, "air_rune": 3}, "xp": 22.5, "type": "combat", "max": 13, "col": "#f0501e"},
-	{"id": "air_blast", "name": "Squall", "level": 40, "runes": {"death_rune": 1, "air_rune": 3}, "xp": 25.5, "type": "combat", "max": 15, "col": "#e8eef5"},
-	{"id": "house_tele", "name": "Road to My Own Door", "level": 40, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 30.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Takes you straight to your own front garden."},
-	{"id": "superheat", "name": "Forge Breath", "level": 38, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 46.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
-	{"id": "water_blast", "name": "Breaker", "level": 46, "runes": {"death_rune": 1, "water_rune": 3, "air_rune": 3}, "xp": 28.5, "type": "combat", "max": 17, "col": "#3f78e8"},
-	{"id": "earth_blast", "name": "Boulder", "level": 52, "runes": {"death_rune": 1, "earth_rune": 4, "air_rune": 3}, "xp": 31.5, "type": "combat", "max": 18, "col": "#8f6a32"},
-	{"id": "high_alch", "name": "Greater Gilding", "level": 53, "runes": {"nature_rune": 1, "fire_rune": 4}, "xp": 60.0, "type": "item", "col": "#f2cf3d", "desc": "Turns an item into plenty of coins."},
-	{"id": "fire_blast", "name": "Blaze", "level": 58, "runes": {"death_rune": 1, "fire_rune": 5, "air_rune": 4}, "xp": 34.5, "type": "combat", "max": 20, "col": "#f0501e"}]
+	{"id": "air_strike", "name": "Puff", "level": 1, "runes": {"mind_rune": 1, "air_rune": 2}, "xp": 6.0, "type": "combat", "max": 3, "col": "#e8eef5"},
+	{"id": "water_strike", "name": "Splash", "level": 3, "runes": {"mind_rune": 1, "water_rune": 2}, "xp": 8.0, "type": "combat", "max": 4, "col": "#3f78e8"},
+	{"id": "earth_strike", "name": "Pebble", "level": 7, "runes": {"mind_rune": 1, "earth_rune": 2}, "xp": 10.0, "type": "combat", "max": 6, "col": "#8f6a32"},
+	{"id": "fire_strike", "name": "Spark", "level": 11, "runes": {"mind_rune": 1, "fire_rune": 3}, "xp": 12.0, "type": "combat", "max": 7, "col": "#f0501e"},
+	{"id": "air_bolt", "name": "Gust", "level": 13, "runes": {"chaos_rune": 1, "air_rune": 3}, "xp": 14.0, "type": "combat", "max": 9, "col": "#e8eef5"},
+	{"id": "low_alch", "name": "Lesser Gilding", "level": 15, "runes": {"nature_rune": 1, "fire_rune": 2}, "xp": 28.0, "type": "item", "col": "#d0a030", "desc": "Turns an item into coins."},
+	{"id": "water_bolt", "name": "Jet", "level": 19, "runes": {"chaos_rune": 1, "water_rune": 3}, "xp": 18.0, "type": "combat", "max": 10, "col": "#3f78e8"},
+	{"id": "mine_tele", "name": "Road to the Mine", "level": 22, "runes": {"law_rune": 1, "air_rune": 3, "earth_rune": 1}, "xp": 36.0, "type": "teleport", "to": [100, 28], "col": "#9a8a6a", "desc": "Takes you straight to the Ironback Mine."},
+	{"id": "earth_bolt", "name": "Cobble", "level": 25, "runes": {"chaos_rune": 1, "earth_rune": 3}, "xp": 20.0, "type": "combat", "max": 11, "col": "#8f6a32"},
+	{"id": "dock_tele", "name": "Road to the Docks", "level": 28, "runes": {"law_rune": 1, "air_rune": 3, "water_rune": 1}, "xp": 42.0, "type": "teleport", "to": [70, 107], "col": "#4f9ac8", "desc": "Takes you straight to Saltwhistle Docks."},
+	{"id": "fire_bolt", "name": "Flare", "level": 31, "runes": {"chaos_rune": 1, "fire_rune": 4}, "xp": 24.0, "type": "combat", "max": 13, "col": "#f0501e"},
+	{"id": "air_blast", "name": "Squall", "level": 37, "runes": {"death_rune": 1, "air_rune": 4}, "xp": 26.0, "type": "combat", "max": 15, "col": "#e8eef5"},
+	{"id": "house_tele", "name": "Road to My Own Door", "level": 37, "runes": {"law_rune": 1, "air_rune": 1, "earth_rune": 1}, "xp": 32.0, "type": "teleport", "to": [70, 41], "house": true, "col": "#c99a5a", "desc": "Takes you straight to your own front garden."},
+	{"id": "superheat", "name": "Forge Breath", "level": 35, "runes": {"nature_rune": 1, "fire_rune": 3}, "xp": 48.0, "type": "item", "col": "#f07a1e", "desc": "Smelts ore without a furnace."},
+	{"id": "water_blast", "name": "Breaker", "level": 43, "runes": {"death_rune": 1, "water_rune": 4}, "xp": 30.0, "type": "combat", "max": 17, "col": "#3f78e8"},
+	{"id": "earth_blast", "name": "Boulder", "level": 49, "runes": {"death_rune": 1, "earth_rune": 4}, "xp": 32.0, "type": "combat", "max": 18, "col": "#8f6a32"},
+	{"id": "high_alch", "name": "Greater Gilding", "level": 50, "runes": {"nature_rune": 1, "fire_rune": 4}, "xp": 62.0, "type": "item", "col": "#f2cf3d", "desc": "Turns an item into plenty of coins."},
+	{"id": "fire_blast", "name": "Blaze", "level": 55, "runes": {"death_rune": 1, "fire_rune": 5}, "xp": 36.0, "type": "combat", "max": 20, "col": "#f0501e"}]
 
 ## drain = prayer points lost per minute. group: only one prayer per group can be on.
 var PRAYERS := [
@@ -397,6 +397,10 @@ func icon(id: String) -> Texture2D:
 	return icons[id]
 
 func item_name(id: String) -> String: return items[id].name
+## What a metal or a rock is called, by the name it has inside the game: "cobalt" is Dusksteel.
+func metal(id: String) -> String:
+	var ore := id + "_ore"
+	return String(items[ore].name).trim_suffix(" ore") if items.has(ore) else (String(items[id + "_bar"].name).trim_suffix(" bar") if items.has(id + "_bar") else id.capitalize())
 func stackable(id: String) -> bool: return items[id].get("stack", false)
 ## The highest level.
 const TOP := 100
@@ -442,69 +446,69 @@ func _r(skill: String, level: int, xp: float, ins: Dictionary, out: String, qty 
 func _build_recipes() -> void:
 	# Smelting
 	var smx := {"ticks": 5, "event": "smelt", "verb": "smelt", "anim": "use", "sfx": "fire"}
-	_r("smithing", 1, 6.2, {"copper_ore": 1, "tin_ore": 1}, "bronze_bar", 1, "furnace", [], smx)
-	_r("smithing", 15, 12.5, {"iron_ore": 1}, "iron_bar", 1, "furnace", [], smx.merged({"fail": 0.5}))
-	_r("smithing", 20, 13.7, {"silver_ore": 1}, "silver_bar", 1, "furnace", [], smx)
-	_r("smithing", 30, 17.5, {"iron_ore": 1, "coal": 2}, "steel_bar", 1, "furnace", [], smx)
-	_r("smithing", 40, 22.5, {"gold_ore": 1}, "gold_bar", 1, "furnace", [], smx)
-	_r("smithing", 50, 30.0, {"cobalt_ore": 1, "coal": 4}, "cobalt_bar", 1, "furnace", [], smx)
-	_r("smithing", 70, 37.5, {"verdite_ore": 1, "coal": 6}, "verdite_bar", 1, "furnace", [], smx)
-	_r("smithing", 85, 50.0, {"sunsteel_ore": 1, "coal": 8}, "sunsteel_bar", 1, "furnace", [], smx)
+	_r("smithing", 1, 6.0, {"copper_ore": 1, "tin_ore": 1}, "bronze_bar", 1, "furnace", [], smx)
+	_r("smithing", 12, 13.0, {"iron_ore": 1}, "iron_bar", 1, "furnace", [], smx.merged({"fail": 0.5}))
+	_r("smithing", 17, 14.0, {"silver_ore": 1}, "silver_bar", 1, "furnace", [], smx)
+	_r("smithing", 27, 18.0, {"iron_ore": 1, "coal": 2}, "steel_bar", 1, "furnace", [], smx)
+	_r("smithing", 37, 24.0, {"gold_ore": 1}, "gold_bar", 1, "furnace", [], smx)
+	_r("smithing", 47, 32.0, {"cobalt_ore": 1, "coal": 4}, "cobalt_bar", 1, "furnace", [], smx)
+	_r("smithing", 67, 40.0, {"verdite_ore": 1, "coal": 6}, "verdite_bar", 1, "furnace", [], smx)
+	_r("smithing", 82, 52.0, {"sunsteel_ore": 1, "coal": 8}, "sunsteel_bar", 1, "furnace", [], smx)
 	# Smithing: item, level offset, bars
 	var forge := [["dagger", 0, 1, 1], ["axe", 1, 1, 1], ["sword", 4, 1, 1], ["pickaxe", 5, 2, 1], ["arrowtips", 5, 1, 15], ["helm", 7, 2, 1], ["battleaxe", 10, 3, 1], ["shield", 12, 3, 1], ["greatsword", 14, 3, 1], ["platelegs", 16, 3, 1], ["platebody", 18, 5, 1]]
 	for i in 6:
-		var base: int = [1, 15, 30, 50, 70, 85][i]
+		var base: int = [1, 12, 27, 47, 67, 82][i]
 		for f: Array in forge:
-			_r("smithing", mini(99, base + f[1]), 12.5 * (i + 1) * f[2], {TIERS[i] + "_bar": f[2]}, TIERS[i] + "_" + f[0], f[3], "anvil", ["hammer"], {"ticks": 5, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
-		_r("smithing", mini(99, base + 3), 12.5 * (i + 1), {TIERS[i] + "_bar": 1}, "nails", [5, 10, 15, 25, 35, 50][i], "anvil", ["hammer"], {"ticks": 4, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
+			_r("smithing", mini(99, base + f[1]), 13.0 * (i + 1) * f[2], {TIERS[i] + "_bar": f[2]}, TIERS[i] + "_" + f[0], f[3], "anvil", ["hammer"], {"ticks": 5, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
+		_r("smithing", mini(99, base + 3), 13.0 * (i + 1), {TIERS[i] + "_bar": 1}, "nails", [5, 10, 15, 25, 35, 50][i], "anvil", ["hammer"], {"ticks": 4, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
 	# Planks: the fee is paid in coins
 	for i in 6:
 		_r("construction", 1, 0.0, {WOODS[i] + "_logs": 1, "coins": [6, 15, 30, 60, 140, 300][i]}, WOODS[i] + "_plank", 1, "sawmill", [], {"ticks": 2, "event": "saw", "verb": "saw", "anim": "use", "sfx": "saw"})
-	_r("crafting", 10, 12.0, {"ball_of_wool": 4}, "cloth", 1, "loom", [], {"verb": "weave", "anim": "use"})
+	_r("crafting", 9, 12.0, {"ball_of_wool": 4}, "cloth", 1, "loom", [], {"verb": "weave", "anim": "use"})
 	# Hunter clothes
-	for f: Array in [["trapper_cap", 22, 30.0, {"stoat_fur": 2}], ["trapper_trousers", 33, 62.0, {"badger_fur": 2}], ["trapper_coat", 36, 90.0, {"badger_fur": 3}], ["lynx_cloak", 51, 130.0, {"lynx_fur": 3}]]:
+	for f: Array in [["trapper_cap", 19, 32.0, {"stoat_fur": 2}], ["trapper_trousers", 30, 64.0, {"badger_fur": 2}], ["trapper_coat", 33, 94.0, {"badger_fur": 3}], ["lynx_cloak", 48, 136.0, {"lynx_fur": 3}]]:
 		_r("crafting", f[1], f[2], f[3].merged({"thread": 1}), f[0], 1, "", ["needle"], {"verb": "sew", "event": "craft", "ticks": 3})
 	# Jewellery at a furnace
-	_r("crafting", 5, 15.0, {"gold_bar": 1}, "gold_ring", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
-	_r("crafting", 8, 30.0, {"gold_bar": 1}, "gold_amulet", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
-	_r("crafting", 16, 50.0, {"silver_bar": 1, "ball_of_wool": 1}, "holy_symbol", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
-	var gems := [["sapphire", 20, 50.0, 24, 65.0], ["emerald", 27, 67.5, 31, 70.0], ["ruby", 34, 85.0, 50, 85.0], ["diamond", 43, 107.5, 70, 100.0]]
+	_r("crafting", 4, 16.0, {"gold_bar": 1}, "gold_ring", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	_r("crafting", 7, 32.0, {"gold_bar": 1}, "gold_amulet", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	_r("crafting", 13, 52.0, {"silver_bar": 1, "ball_of_wool": 1}, "holy_symbol", 1, "furnace", [], {"verb": "craft", "anim": "use", "ticks": 3})
+	var gems := [["sapphire", 17, 52.0, 21, 68.0], ["emerald", 24, 70.0, 28, 72.0], ["ruby", 31, 88.0, 47, 88.0], ["diamond", 40, 112.0, 67, 104.0]]
 	for g: Array in gems:
 		_r("crafting", g[1], g[2], {"uncut_" + g[0]: 1}, g[0], 1, "", ["chisel"], {"verb": "cut", "ticks": 2})
 		_r("crafting", g[3], g[4], {"gold_bar": 1, g[0]: 1}, g[0] + "_amulet", 1, "furnace", [], {"verb": "craft", "anim": "use"})
 	# Leather
-	var lt := [["leather", 1, 13.8, "vambraces", 1], ["leather", 7, 16.25, "chaps", 1], ["leather", 9, 18.5, "coif", 1], ["leather", 14, 25.0, "body", 1],
-		["wolfhide", 28, 35.0, "vambraces", 1], ["wolfhide", 33, 35.0, "coif", 1], ["wolfhide", 38, 70.0, "chaps", 2], ["wolfhide", 42, 105.0, "body", 3],
-		["drakehide", 57, 62.0, "vambraces", 1], ["drakehide", 58, 62.0, "coif", 1], ["drakehide", 60, 124.0, "chaps", 2], ["drakehide", 63, 186.0, "body", 3]]
+	var lt := [["leather", 1, 14.0, "vambraces", 1], ["leather", 6, 16.0, "chaps", 1], ["leather", 8, 20.0, "coif", 1], ["leather", 13, 26.0, "body", 1],
+		["wolfhide", 25, 36.0, "vambraces", 1], ["wolfhide", 30, 36.0, "coif", 1], ["wolfhide", 35, 72.0, "chaps", 2], ["wolfhide", 39, 110.0, "body", 3],
+		["drakehide", 54, 64.0, "vambraces", 1], ["drakehide", 55, 64.0, "coif", 1], ["drakehide", 57, 128.0, "chaps", 2], ["drakehide", 60, 194.0, "body", 3]]
 	for l: Array in lt: _r("crafting", l[1], l[2], {l[0]: l[4], "thread": 1}, l[0] + "_" + l[3], 1, "", ["needle"], {"verb": "sew", "event": "craft", "ticks": 3})
-	_r("crafting", 1, 2.5, {"wool": 1}, "ball_of_wool", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
-	_r("crafting", 10, 15.0, {"flax": 1}, "bowstring", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
+	_r("crafting", 1, 3.0, {"wool": 1}, "ball_of_wool", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
+	_r("crafting", 9, 16.0, {"flax": 1}, "bowstring", 1, "spinning_wheel", [], {"verb": "spin", "anim": "use"})
 	# Fletching
 	_r("fletching", 1, 5.0, {"normal_logs": 1}, "arrow_shaft", 15, "", ["knife"], {"event": "fletch", "verb": "carve"})
-	_r("fletching", 1, 15.0, {"arrow_shaft": 15, "feather": 15}, "headless_arrow", 15, "", [], {"ticks": 2, "verb": "attach feathers to"})
+	_r("fletching", 1, 16.0, {"arrow_shaft": 15, "feather": 15}, "headless_arrow", 15, "", [], {"ticks": 2, "verb": "attach feathers to"})
 	for i in 6:
-		var w: String = WOODS[i]; var sl: int = [5, 20, 35, 50, 65, 80][i]; var xs: float = [5.0, 16.5, 33.3, 50.0, 67.5, 83.3][i]; var xl: float = [10.0, 25.0, 41.5, 58.3, 75.0, 91.5][i]
+		var w: String = WOODS[i]; var sl: int = [4, 17, 32, 47, 62, 77][i]; var xs: float = [5.0, 17.0, 35.0, 52.0, 70.0, 87.0][i]; var xl: float = [10.0, 26.0, 43.0, 61.0, 78.0, 95.0][i]
 		_r("fletching", sl, xs, {w + "_logs": 1}, w + "_shortbow_u", 1, "", ["knife"], {"verb": "carve"})
 		_r("fletching", sl + 5, xl, {w + "_logs": 1}, w + "_longbow_u", 1, "", ["knife"], {"verb": "carve"})
 		_r("fletching", sl, xs, {w + "_shortbow_u": 1, "bowstring": 1}, w + "_shortbow", 1, "", [], {"ticks": 2, "verb": "string"})
 		_r("fletching", sl + 5, xl, {w + "_longbow_u": 1, "bowstring": 1}, w + "_longbow", 1, "", [], {"ticks": 2, "verb": "string"})
-		_r("fletching", [1, 15, 30, 45, 60, 75][i], [19.5, 37.5, 75.0, 112.5, 150.0, 187.5][i], {"headless_arrow": 15, TIERS[i] + "_arrowtips": 15}, TIERS[i] + "_arrow", 15, "", [], {"ticks": 2, "verb": "attach tips to"})
+		_r("fletching", [1, 12, 27, 42, 57, 72][i], [20.0, 39.0, 78.0, 117.0, 156.0, 195.0][i], {"headless_arrow": 15, TIERS[i] + "_arrowtips": 15}, TIERS[i] + "_arrow", 15, "", [], {"ticks": 2, "verb": "attach tips to"})
 	# Cooking: raw, level, xp, stop-burn level
-	for c: Array in [["shrimp", 1, 30.0, 34], ["anchovies", 1, 30.0, 34], ["chicken", 1, 30.0, 34], ["beef", 1, 30.0, 34], ["bird", 11, 62.0, 44], ["sardine", 1, 40.0, 38], ["herring", 5, 50.0, 41], ["trout", 15, 70.0, 49], ["salmon", 25, 90.0, 58], ["tuna", 30, 100.0, 63], ["lobster", 40, 120.0, 74], ["swordfish", 45, 140.0, 86], ["shark", 80, 210.0, 99]]:
+	for c: Array in [["shrimp", 1, 32.0, 31], ["anchovies", 1, 32.0, 31], ["chicken", 1, 32.0, 31], ["beef", 1, 32.0, 31], ["bird", 10, 64.0, 41], ["sardine", 1, 42.0, 35], ["herring", 4, 52.0, 38], ["trout", 12, 72.0, 46], ["salmon", 22, 94.0, 55], ["tuna", 27, 104.0, 60], ["lobster", 37, 124.0, 71], ["swordfish", 42, 146.0, 83], ["shark", 77, 218.0, 96]]:
 		_r("cooking", c[1], c[2], {"raw_" + c[0]: 1}, c[0], 1, "cook", [], {"ticks": 4, "event": "cook", "verb": "cook", "anim": "use", "sfx": "cook", "burn": c[3]})
-	_r("cooking", 7, 15.0, {"potato": 1}, "baked_potato", 1, "cook", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 40})
-	_r("cooking", 1, 40.0, {"bread_dough": 1}, "bread", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 38})
-	_r("cooking", 40, 180.0, {"cake_mix": 1}, "cake", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 74})
+	_r("cooking", 6, 16.0, {"potato": 1}, "baked_potato", 1, "cook", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 40})
+	_r("cooking", 1, 42.0, {"bread_dough": 1}, "bread", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 38})
+	_r("cooking", 37, 188.0, {"cake_mix": 1}, "cake", 1, "range", [], {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook", "burn": 74})
 	_r("cooking", 1, 1.0, {"flour": 1, "bucket_water": 1}, "bread_dough", 1, "", [], {"ticks": 1, "returns": ["pot", "bucket"]})
-	_r("cooking", 40, 1.0, {"flour": 1, "egg": 1, "bucket_milk": 1}, "cake_mix", 1, "", [], {"ticks": 1, "returns": ["pot", "bucket"]})
+	_r("cooking", 37, 1.0, {"flour": 1, "egg": 1, "bucket_milk": 1}, "cake_mix", 1, "", [], {"ticks": 1, "returns": ["pot", "bucket"]})
 	_r("cooking", 1, 0.0, {"wheat": 1, "pot": 1}, "flour", 1, "millstone", [], {"ticks": 2, "verb": "grind", "anim": "use"})
 	# Herblore: name, level, xp, herb, secondary
-	for p: Array in [["attack", 3, 25.0, "mossleaf", "spider_fang"], ["strength", 12, 50.0, "bitterwort", "goblin_tooth"], ["energy", 26, 67.5, "silverthyme", "cave_mushroom"], ["defence", 30, 75.0, "bitterwort", "wolf_claw"], ["prayer", 38, 87.5, "silverthyme", "grave_dust"], ["hunting", 42, 95.0, "emberroot", "marsh_newt"], ["ranging", 50, 110.0, "dreamcap", "wolf_claw"], ["seafaring", 54, 118.0, "dreamcap", "coconut"], ["magic", 62, 130.0, "frostbloom", "drake_scale"]]:
+	for p: Array in [["attack", 2, 26.0, "mossleaf", "spider_fang"], ["strength", 11, 52.0, "bitterwort", "goblin_tooth"], ["energy", 23, 70.0, "silverthyme", "cave_mushroom"], ["defence", 27, 78.0, "bitterwort", "wolf_claw"], ["prayer", 35, 92.0, "silverthyme", "grave_dust"], ["hunting", 39, 98.0, "emberroot", "marsh_newt"], ["ranging", 47, 114.0, "dreamcap", "wolf_claw"], ["seafaring", 51, 122.0, "dreamcap", "coconut"], ["magic", 59, 136.0, "frostbloom", "drake_scale"]]:
 		if p[0] in ["attack", "strength", "energy", "hunting", "ranging", "magic"]:
 			_r("herblore", p[1], 1.0, {p[3]: 1, "vial_water": 1}, p[0] + "_unf", 1, "", [], {"ticks": 1, "verb": "mix", "sfx": "drink"})
 		_r("herblore", p[1], p[2], {{"prayer": "energy", "defence": "strength", "seafaring": "ranging"}.get(p[0], p[0]) + "_unf": 1, p[4]: 1}, p[0] + "_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
 
-	_r("herblore", 62, 130.0, {"magic_unf": 1, "ember_newt": 1}, "magic_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
+	_r("herblore", 59, 136.0, {"magic_unf": 1, "ember_newt": 1}, "magic_potion_3", 1, "", [], {"ticks": 2, "event": "brew", "verb": "mix", "sfx": "drink"})
 
 func recipes_for_items(a: String, b: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []

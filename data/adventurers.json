@@ -604,7 +604,7 @@
 	["I nearly had a sapphire.", "How nearly?", "I saw a picture of one."],
 	["Is that a new cape?", "It's a tablecloth.", "It suits you."],
 	["Fancy a trip to the crypt?", "I fancy living.", "So that's a maybe."],
-	["What are you saving for?", "Cobalt greaves.", "Cold in winter, those."],
+	["What are you saving for?", "Dusksteel greaves.", "Cold in winter, those."],
 	["I dreamed I was a chicken.", "How was it?", "Short."],
 	["Swap you ten logs for a pie.", "What kind of logs?", "What kind of pie?"],
 	["Do you ever read the signposts?", "There are signposts?"],
@@ -653,8 +653,8 @@
 		[15, "Iron, in the middle of the mine. Bring a better pick."],
 		[30, "Coal, on the east side of the mine. You'll want lots for steel."],
 		[40, "Gold's on the far east edge of the mine."],
-		[55, "Cobalt, at the north end of the mine."],
-		[70, "Verdite. Under the graveyard with the golems, or on Cinder Isle."],
+		[55, "Dusksteel, at the north end of the mine."],
+		[70, "Nightsteel. Under the graveyard with the golems, or on Cinder Isle."],
 		[85, "Sunsteel. One rock in the deep, one on Cinder Isle."]
 	],
 	"fishing": [
@@ -674,7 +674,7 @@
 		[1, "Smelt copper and tin in Garrick's forge, then use the anvil. South-west of the square."],
 		[15, "Iron, though half of it crumbles."],
 		[30, "Steel. One iron, two coal."],
-		[50, "Cobalt bars take four coal each. Start digging."]
+		[50, "Dusksteel bars take four coal each. Start digging."]
 	],
 	"firemaking": [
 		[1, "Light logs anywhere flat. Burn the best your level allows."]

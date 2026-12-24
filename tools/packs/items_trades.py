@@ -19,7 +19,7 @@ it("lemon_posset", "Lemon posset", "It clears the head, and then the nose.", 900
 it("tr_charcoal", "Charcoal", "It was a tree. It has thought about things.", 45, "ore", "#1c1b1f", "#34323a")
 for i, n, ex, v, c, c2 in (("tr_popper", "Popper", "It pops.", 90, "#c8a030", "#a83a2a"), ("tr_fizzer", "Fizzer", "It fizzes, and then it pops.", 260, "#80b8e0", "#e8ecf0"), ("tr_comet", "Comet", "Stand back. No, further.", 700, "#4a60d8", "#ff60c0"), ("tr_cathedral", "Cathedral", "It takes up most of the sky, and all of the conversation.", 1500, "#a83a2a", "#ffd040")): it(i, n, ex, v, "tr_firework", c, c2)
 # ---- darts
-for t, n, c, v, rq, a, r in (("bronze", "Bronze", "#c08a4a", 2, 1, 6, 5), ("iron", "Iron", "#8f8a86", 5, 1, 9, 8), ("steel", "Steel", "#c0c4c8", 14, 5, 13, 13), ("cobalt", "Cobalt", "#4a6fc8", 40, 20, 19, 19), ("verdite", "Verdite", "#4f9a5a", 90, 30, 27, 26), ("sunsteel", "Sunsteel", "#e8b04a", 220, 40, 37, 33)):
+for t, n, c, v, rq, a, r in (("bronze", "Bronze", "#c08a4a", 2, 1, 6, 5), ("iron", "Iron", "#8f8a86", 5, 1, 9, 8), ("steel", "Steel", "#c0c4c8", 14, 5, 13, 13), ("cobalt", "Cobalt", "#7c5cb4", 40, 20, 19, 19), ("verdite", "Verdite", "#34344e", 90, 30, 27, 26), ("sunsteel", "Sunsteel", "#e8b04a", 220, 40, 37, 33)):
     it("tr_%s_tips" % t, n + " dart tips", "Sharp at one end, which is the point.", v, "arrowtips", c, stack=True)
     it("tr_%s_dart" % t, n + " dart", "Throw it. Do not run after it.", v + 3, "thorn_dart", c, "#e8e4d8", stack=True, thrown=True, speed=4, range=6, equip=eq("weapon", {"ranged": rq}, atk_ranged=a, rstr=r))
 # ---- birdhouses

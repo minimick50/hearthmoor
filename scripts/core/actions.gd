@@ -635,12 +635,12 @@ static func item_action(slot: int, opt: String) -> void:
 
 static func clean_herb(slot: int, quiet := false) -> bool:
 	var h: String = String(Game.inv[slot].id).substr(6)
-	var lv: int = {"mossleaf": 1, "bitterwort": 5, "silverthyme": 20, "emberroot": 25, "dreamcap": 40, "frostbloom": 54}.get(h, DB.HERBS.get(h, [99, 0.0])[0])
+	var lv: int = {"mossleaf": 1, "bitterwort": 4, "silverthyme": 17, "emberroot": 22, "dreamcap": 37, "frostbloom": 51}.get(h, DB.HERBS.get(h, [99, 0.0])[0])
 	if quiet and Game.lvl("herblore") < lv: return false
 	if not need("herblore", lv, "clean this herb"): return false
 	Game.inv[slot] = {"id": h, "qty": 1}
 	Game.inv_changed.emit()
-	Game.add_xp("herblore", {"mossleaf": 2.5, "bitterwort": 3.8, "silverthyme": 5.0, "emberroot": 6.3, "dreamcap": 8.8, "frostbloom": 11.3}.get(h, DB.HERBS.get(h, [99, 0.0])[1]))
+	Game.add_xp("herblore", {"mossleaf": 3.0, "bitterwort": 4.0, "silverthyme": 5.0, "emberroot": 7.0, "dreamcap": 9.0, "frostbloom": 12.0}.get(h, DB.HERBS.get(h, [99, 0.0])[1]))
 	Game.event("clean")
 	Game.note("clean", h)
 	if not quiet:

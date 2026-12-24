@@ -10,14 +10,14 @@ const TRAPS := {
 	"net": {"name": "Net trap", "needs": {"rope": 1, "net": 1}, "models": ["trap_net_set", "trap_net_full", "trap_net"]}}
 ## Animals: trap kind, level, XP and what you get. Butterflies are caught by hand.
 static var PREY := {
-	"finch": {"trap": "snare", "level": 1, "xp": 34.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 5, 10]]},
-	"heron": {"trap": "snare", "level": 9, "xp": 61.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 10, 18]]},
-	"wagtail": {"trap": "snare", "level": 19, "xp": 95.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 15, 30]]},
-	"emberwing": {"trap": "", "level": 15, "xp": 24.0, "loot": [["ember_wing", 1, 1]]}, "azurewing": {"trap": "", "level": 25, "xp": 34.0, "loot": [["azure_wing", 1, 1]]},
-	"frostwing": {"trap": "", "level": 35, "xp": 44.0, "loot": [["frost_wing", 1, 1]]}, "duskwing": {"trap": "", "level": 45, "xp": 54.0, "loot": [["dusk_wing", 1, 1]]},
-	"stoat": {"trap": "log", "level": 23, "xp": 128.0, "loot": [["stoat_fur", 1, 1], ["bones", 1, 1]]}, "badger": {"trap": "log", "level": 33, "xp": 168.0, "loot": [["badger_fur", 1, 1], ["bones", 1, 1]]}, "lynx": {"trap": "log", "level": 51, "xp": 240.0, "loot": [["lynx_fur", 1, 1], ["big_bones", 1, 1]]},
-	"ferret": {"trap": "box", "level": 27, "xp": 115.0, "loot": [["ferret", 1, 1]]}, "grey_hopper": {"trap": "box", "level": 53, "xp": 198.0, "loot": [["grey_hopper", 1, 1]]}, "red_hopper": {"trap": "box", "level": 63, "xp": 265.0, "loot": [["red_hopper", 1, 1]]},
-	"marsh_newt": {"trap": "net", "level": 29, "xp": 152.0, "loot": [["marsh_newt", 1, 1]]}, "ember_newt": {"trap": "net", "level": 59, "xp": 272.0, "loot": [["ember_newt", 1, 1]]}}
+	"finch": {"trap": "snare", "level": 1, "xp": 36.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 5, 10]]},
+	"heron": {"trap": "snare", "level": 8, "xp": 64.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 10, 18]]},
+	"wagtail": {"trap": "snare", "level": 16, "xp": 98.0, "loot": [["raw_bird", 1, 1], ["bones", 1, 1], ["feather", 15, 30]]},
+	"emberwing": {"trap": "", "level": 12, "xp": 24.0, "loot": [["ember_wing", 1, 1]]}, "azurewing": {"trap": "", "level": 22, "xp": 36.0, "loot": [["azure_wing", 1, 1]]},
+	"frostwing": {"trap": "", "level": 32, "xp": 46.0, "loot": [["frost_wing", 1, 1]]}, "duskwing": {"trap": "", "level": 42, "xp": 56.0, "loot": [["dusk_wing", 1, 1]]},
+	"stoat": {"trap": "log", "level": 20, "xp": 134.0, "loot": [["stoat_fur", 1, 1], ["bones", 1, 1]]}, "badger": {"trap": "log", "level": 30, "xp": 174.0, "loot": [["badger_fur", 1, 1], ["bones", 1, 1]]}, "lynx": {"trap": "log", "level": 48, "xp": 250.0, "loot": [["lynx_fur", 1, 1], ["big_bones", 1, 1]]},
+	"ferret": {"trap": "box", "level": 24, "xp": 120.0, "loot": [["ferret", 1, 1]]}, "grey_hopper": {"trap": "box", "level": 50, "xp": 206.0, "loot": [["grey_hopper", 1, 1]]}, "red_hopper": {"trap": "box", "level": 60, "xp": 276.0, "loot": [["red_hopper", 1, 1]]},
+	"marsh_newt": {"trap": "net", "level": 26, "xp": 158.0, "loot": [["marsh_newt", 1, 1]]}, "ember_newt": {"trap": "net", "level": 56, "xp": 282.0, "loot": [["ember_newt", 1, 1]]}}
 const RANGE := 7
 const LIFE := 200
 

@@ -177,7 +177,7 @@ static func _gerda(t: Talk) -> void:
 		4: await t.npc("It's gone quiet. You remember what I said about quiet. Take food. Take buckets. There's a cold tap by the firebox, and I'd stand near it.")
 		5: await t.npc("It's stopped. I can hear myself. I don't care for it. Is there anything left down there? Go and see. Be polite.")
 		_:
-			await t.npc("Stig feeds it coal, now. It goes out on Sundays. Everybody comes to watch. I do verdite now, and sunsteel if you've the wrists.")
+			await t.npc("Stig feeds it coal, now. It goes out on Sundays. Everybody comes to watch. I do nightsteel now, and sunsteel if you've the wrists.")
 			match await t.ask(["How do I use the pouring floor?", "What do you sell?", "Tell me about clinker armour.", "Goodbye."]):
 				0: await _pouring(t)
 				1: t.leave(); Game.hud.open_shop("foundry")
@@ -221,7 +221,7 @@ static func _stig(t: Talk) -> void:
 	match await t.ask(["What are these rocks good for?", "What do you sell?", "Goodbye."]):
 		0:
 			await t.npc("Limestone. Put a chisel to it and it's a brick. Leave it alone for long enough and it's a hill. I prefer the hill, but nobody pays for that.")
-			await t.npc("There's better on the Tor. Coal, cobalt, verdite. There's giants, too. They were here first. They're very like rocks. I get on with them.")
+			await t.npc("There's better on the Tor. Coal, dusksteel, nightsteel. There's giants, too. They were here first. They're very like rocks. I get on with them.")
 		1: t.leave(); Game.hud.open_shop("quarry")
 
 static func _edda(t: Talk) -> void:

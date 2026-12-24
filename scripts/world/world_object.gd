@@ -66,7 +66,7 @@ func needs_tick() -> bool: return depleted or life > 0 or id == "patch" or trap 
 static func row(oid: String) -> Dictionary:
 	if oid.begins_with("rock_"):
 		var r := oid.substr(5)
-		return {"name": {"essence": "Raw motestone"}.get(r, r.capitalize() + " seam"), "model": oid, "opt": ["Mine", "Prospect"], "ex": "Somebody's been at it with a pick already.", "h": 0.9}
+		return {"name": {"essence": "Raw motestone"}.get(r, DB.metal(r) + " seam"), "model": oid, "opt": ["Mine", "Prospect"], "ex": "Somebody's been at it with a pick already.", "h": 0.9}
 	return DEFS[oid]
 
 ## The tiles an object covers, and whether people can walk over it: [size, free].

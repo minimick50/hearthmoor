@@ -92,7 +92,7 @@
     "def_melee": 4,
     "def_ranged": 4,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
@@ -112,8 +112,8 @@
     "def_melee": 15,
     "def_ranged": 15,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
@@ -133,8 +133,8 @@
     "def_melee": 8,
     "def_ranged": 8,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
@@ -154,7 +154,7 @@
     "def_melee": 7,
     "def_ranged": 7,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
@@ -324,7 +324,7 @@
     "def_melee": 6,
     "def_ranged": 6,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
@@ -344,8 +344,8 @@
     "def_melee": 21,
     "def_ranged": 21,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
@@ -365,8 +365,8 @@
     "def_melee": 11,
     "def_ranged": 11,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
@@ -386,7 +386,7 @@
     "def_melee": 10,
     "def_ranged": 10,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
@@ -473,7 +473,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 10,
@@ -492,7 +492,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 15,
@@ -511,7 +511,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 17,
@@ -530,7 +530,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 21,
@@ -550,13 +550,13 @@
   "equip": {
    "slot": "head",
    "req": {
-    "defence": 5
+    "defence": 4
    },
    "bonus": {
     "def_melee": 9,
     "def_ranged": 9,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
@@ -570,14 +570,14 @@
   "equip": {
    "slot": "body",
    "req": {
-    "defence": 5
+    "defence": 4
    },
    "bonus": {
     "def_melee": 32,
     "def_ranged": 32,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
@@ -591,14 +591,14 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "defence": 5
+    "defence": 4
    },
    "bonus": {
     "def_melee": 17,
     "def_ranged": 17,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
@@ -612,13 +612,13 @@
   "equip": {
    "slot": "shield",
    "req": {
-    "defence": 5
+    "defence": 4
    },
    "bonus": {
     "def_melee": 15,
     "def_ranged": 15,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
@@ -632,7 +632,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 9,
@@ -651,7 +651,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 5
+    "attack": 4
    },
    "bonus": {
     "atk_melee": 8,
@@ -680,7 +680,7 @@
   "equip": {
    "slot": "ammo",
    "req": {
-    "ranged": 5
+    "ranged": 4
    },
    "bonus": {
     "rstr": 16
@@ -696,16 +696,16 @@
   "col2": "#6b4a2b"
  },
  "cobalt_dagger": {
-  "name": "Cobalt dagger",
+  "name": "Dusksteel dagger",
   "examine": "For arguments at close range.",
   "value": 220,
   "model": "dagger",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 14,
@@ -716,16 +716,16 @@
   "special": "flurry"
  },
  "cobalt_sword": {
-  "name": "Cobalt sword",
+  "name": "Dusksteel sword",
   "examine": "Pointed end first.",
   "value": 572,
   "model": "sword",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 21,
@@ -735,16 +735,16 @@
   "speed": 4
  },
  "cobalt_battleaxe": {
-  "name": "Cobalt war axe",
+  "name": "Dusksteel war axe",
   "examine": "It was never meant for trees.",
   "value": 1144,
   "model": "battleaxe",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 24,
@@ -754,16 +754,16 @@
   "speed": 6
  },
  "cobalt_greatsword": {
-  "name": "Cobalt longblade",
+  "name": "Dusksteel longblade",
   "examine": "It needs both hands and some room.",
   "value": 1760,
   "model": "greatsword",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 30,
@@ -774,98 +774,98 @@
   "two_handed": true
  },
  "cobalt_helm": {
-  "name": "Cobalt kettle hat",
+  "name": "Dusksteel kettle hat",
   "examine": "It was a pot first, and it can be again.",
   "value": 968,
   "model": "helm",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "head",
    "req": {
-    "defence": 20
+    "defence": 17
    },
    "bonus": {
     "def_melee": 13,
     "def_ranged": 13,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
  "cobalt_platebody": {
-  "name": "Cobalt hearthplate",
+  "name": "Dusksteel hearthplate",
   "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 3520,
   "model": "platebody",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "body",
    "req": {
-    "defence": 20
+    "defence": 17
    },
    "bonus": {
     "def_melee": 46,
     "def_ranged": 46,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
  "cobalt_platelegs": {
-  "name": "Cobalt greaves",
+  "name": "Dusksteel greaves",
   "examine": "You'll hear yourself coming.",
   "value": 1760,
   "model": "platelegs",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "legs",
    "req": {
-    "defence": 20
+    "defence": 17
    },
    "bonus": {
     "def_melee": 24,
     "def_ranged": 24,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
  "cobalt_shield": {
-  "name": "Cobalt round shield",
+  "name": "Dusksteel round shield",
   "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 1496,
   "model": "shield",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "shield",
    "req": {
-    "defence": 20
+    "defence": 17
    },
    "bonus": {
     "def_melee": 22,
     "def_ranged": 22,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
  "cobalt_axe": {
-  "name": "Cobalt axe",
+  "name": "Dusksteel axe",
   "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 352,
   "model": "axe",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 12,
@@ -875,16 +875,16 @@
   "speed": 5
  },
  "cobalt_pickaxe": {
-  "name": "Cobalt pickaxe",
+  "name": "Dusksteel pickaxe",
   "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 440,
   "model": "pickaxe",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 20
+    "attack": 17
    },
    "bonus": {
     "atk_melee": 11,
@@ -894,26 +894,26 @@
   "speed": 5
  },
  "cobalt_arrowtips": {
-  "name": "Cobalt arrowheads",
+  "name": "Dusksteel arrowheads",
   "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 23,
   "model": "arrowtips",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "stack": true
  },
  "cobalt_arrow": {
-  "name": "Cobalt arrow",
+  "name": "Dusksteel arrow",
   "examine": "It wants a bow behind it, and something in front of it.",
   "value": 24,
   "model": "arrow",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "stack": true,
   "equip": {
    "slot": "ammo",
    "req": {
-    "ranged": 20
+    "ranged": 17
    },
    "bonus": {
     "rstr": 22
@@ -921,24 +921,24 @@
   }
  },
  "cobalt_bar": {
-  "name": "Cobalt bar",
-  "examine": "Blue all the way through, and colder than it ought to be.",
+  "name": "Dusksteel bar",
+  "examine": "Steel that was left out until the evening got into it.",
   "value": 264,
   "model": "bar",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b"
  },
  "verdite_dagger": {
-  "name": "Verdite dagger",
+  "name": "Nightsteel dagger",
   "examine": "For arguments at close range.",
   "value": 600,
   "model": "dagger",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 20,
@@ -949,16 +949,16 @@
   "special": "flurry"
  },
  "verdite_sword": {
-  "name": "Verdite sword",
+  "name": "Nightsteel sword",
   "examine": "Pointed end first.",
   "value": 1560,
   "model": "sword",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 29,
@@ -968,16 +968,16 @@
   "speed": 4
  },
  "verdite_battleaxe": {
-  "name": "Verdite war axe",
+  "name": "Nightsteel war axe",
   "examine": "It was never meant for trees.",
   "value": 3120,
   "model": "battleaxe",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 33,
@@ -987,16 +987,16 @@
   "speed": 6
  },
  "verdite_greatsword": {
-  "name": "Verdite longblade",
+  "name": "Nightsteel longblade",
   "examine": "It needs both hands and some room.",
   "value": 4800,
   "model": "greatsword",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 42,
@@ -1008,98 +1008,98 @@
   "special": "reap"
  },
  "verdite_helm": {
-  "name": "Verdite kettle hat",
+  "name": "Nightsteel kettle hat",
   "examine": "It was a pot first, and it can be again.",
   "value": 2640,
   "model": "helm",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "head",
    "req": {
-    "defence": 30
+    "defence": 27
    },
    "bonus": {
     "def_melee": 18,
     "def_ranged": 18,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
  "verdite_platebody": {
-  "name": "Verdite hearthplate",
+  "name": "Nightsteel hearthplate",
   "examine": "There's a little grate over the heart, to put a coal in. It's cold on the moor.",
   "value": 9600,
   "model": "platebody",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "body",
    "req": {
-    "defence": 30
+    "defence": 27
    },
    "bonus": {
     "def_melee": 65,
     "def_ranged": 65,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
  "verdite_platelegs": {
-  "name": "Verdite greaves",
+  "name": "Nightsteel greaves",
   "examine": "You'll hear yourself coming.",
   "value": 4800,
   "model": "platelegs",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "legs",
    "req": {
-    "defence": 30
+    "defence": 27
    },
    "bonus": {
     "def_melee": 33,
     "def_ranged": 33,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
  "verdite_shield": {
-  "name": "Verdite round shield",
+  "name": "Nightsteel round shield",
   "examine": "Painted in quarters, with a flame on the boss. Stand behind it.",
   "value": 4080,
   "model": "shield",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "shield",
    "req": {
-    "defence": 30
+    "defence": 27
    },
    "bonus": {
     "def_melee": 31,
     "def_ranged": 31,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
  "verdite_axe": {
-  "name": "Verdite axe",
+  "name": "Nightsteel axe",
   "examine": "It's for trees. It has views about everything else, but mostly it's for trees.",
   "value": 960,
   "model": "axe",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 17,
@@ -1109,16 +1109,16 @@
   "speed": 5
  },
  "verdite_pickaxe": {
-  "name": "Verdite pickaxe",
+  "name": "Nightsteel pickaxe",
   "examine": "Point it at a rock, and keep your other hand out of the way.",
   "value": 1200,
   "model": "pickaxe",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 30
+    "attack": 27
    },
    "bonus": {
     "atk_melee": 15,
@@ -1128,26 +1128,26 @@
   "speed": 5
  },
  "verdite_arrowtips": {
-  "name": "Verdite arrowheads",
+  "name": "Nightsteel arrowheads",
   "examine": "Small, sharp and no use by themselves. Put them on something with feathers.",
   "value": 61,
   "model": "arrowtips",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "stack": true
  },
  "verdite_arrow": {
-  "name": "Verdite arrow",
+  "name": "Nightsteel arrow",
   "examine": "It wants a bow behind it, and something in front of it.",
   "value": 62,
   "model": "arrow",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "stack": true,
   "equip": {
    "slot": "ammo",
    "req": {
-    "ranged": 30
+    "ranged": 27
    },
    "bonus": {
     "rstr": 31
@@ -1155,11 +1155,11 @@
   }
  },
  "verdite_bar": {
-  "name": "Verdite bar",
-  "examine": "Green, heavy and slightly proud of itself.",
+  "name": "Nightsteel bar",
+  "examine": "Steel that stayed out all night. If you look into it for long enough, there are stars.",
   "value": 720,
   "model": "bar",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "col2": "#6b4a2b"
  },
  "sunsteel_dagger": {
@@ -1172,7 +1172,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 31,
@@ -1192,7 +1192,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 45,
@@ -1211,7 +1211,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 51,
@@ -1231,7 +1231,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 65,
@@ -1252,13 +1252,13 @@
   "equip": {
    "slot": "head",
    "req": {
-    "defence": 40
+    "defence": 37
    },
    "bonus": {
     "def_melee": 30,
     "def_ranged": 30,
     "def_magic": -1,
-    "atk_magic": -6
+    "atk_magic": -5
    }
   }
  },
@@ -1272,14 +1272,14 @@
   "equip": {
    "slot": "body",
    "req": {
-    "defence": 40
+    "defence": 37
    },
    "bonus": {
     "def_melee": 82,
     "def_ranged": 82,
     "def_magic": -6,
-    "atk_magic": -30,
-    "atk_ranged": -10
+    "atk_magic": -26,
+    "atk_ranged": -12
    }
   }
  },
@@ -1293,14 +1293,14 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "defence": 40
+    "defence": 37
    },
    "bonus": {
     "def_melee": 51,
     "def_ranged": 51,
     "def_magic": -4,
-    "atk_magic": -21,
-    "atk_ranged": -7
+    "atk_magic": -18,
+    "atk_ranged": -8
    }
   }
  },
@@ -1314,13 +1314,13 @@
   "equip": {
    "slot": "shield",
    "req": {
-    "defence": 40
+    "defence": 37
    },
    "bonus": {
     "def_melee": 50,
     "def_ranged": 50,
     "def_magic": -1,
-    "atk_magic": -8
+    "atk_magic": -6
    }
   }
  },
@@ -1334,7 +1334,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 27,
@@ -1353,7 +1353,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 40
+    "attack": 37
    },
    "bonus": {
     "atk_melee": 24,
@@ -1382,7 +1382,7 @@
   "equip": {
    "slot": "ammo",
    "req": {
-    "ranged": 40
+    "ranged": 37
    },
    "bonus": {
     "rstr": 49
@@ -1391,7 +1391,7 @@
  },
  "sunsteel_bar": {
   "name": "Sunsteel bar",
-  "examine": "It's warm. It's always warm.",
+  "examine": "Steel that saw the sun come up. It's always warm.",
   "value": 2400,
   "model": "bar",
   "col": "#e8a33a",
@@ -1432,7 +1432,7 @@
  "iron_ore": {
   "name": "Iron ore",
   "examine": "Rust with ambitions. Half of it crumbles in the furnace.",
-  "value": 17,
+  "value": 16,
   "model": "ore",
   "col": "#7a3b2a",
   "col2": "#6d665e"
@@ -1440,7 +1440,7 @@
  "silver_ore": {
   "name": "Silver ore",
   "examine": "It's only dull until somebody rubs it.",
-  "value": 50,
+  "value": 70,
   "model": "ore",
   "col": "#d9dde6",
   "col2": "#6d665e"
@@ -1448,7 +1448,7 @@
  "coal": {
   "name": "Coal",
   "examine": "It was a forest once. Now it turns iron into steel.",
-  "value": 40,
+  "value": 42,
   "model": "ore",
   "col": "#26262b",
   "col2": "#6d665e"
@@ -1456,25 +1456,25 @@
  "gold_ore": {
   "name": "Gold ore",
   "examine": "A little bit of gold, and a great deal of rock.",
-  "value": 110,
+  "value": 140,
   "model": "ore",
   "col": "#e8c22e",
   "col2": "#6d665e"
  },
  "cobalt_ore": {
-  "name": "Cobalt ore",
-  "examine": "The blue bits are the good bits. Bring plenty of coal.",
-  "value": 162,
+  "name": "Dusksteel ore",
+  "examine": "The violet bits are the good bits. Bring plenty of coal.",
+  "value": 150,
   "model": "ore",
-  "col": "#3d56b8",
+  "col": "#8a6cc4",
   "col2": "#6d665e"
  },
  "verdite_ore": {
-  "name": "Verdite ore",
-  "examine": "Green, and hard on the elbows. Bring plenty of coal.",
-  "value": 400,
+  "name": "Nightsteel ore",
+  "examine": "You could lose it in the dark. People do. Bring plenty of coal.",
+  "value": 380,
   "model": "ore",
-  "col": "#458a52",
+  "col": "#3d3d60",
   "col2": "#6d665e"
  },
  "sunsteel_ore": {
@@ -1647,7 +1647,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 5
+    "ranged": 4
    },
    "bonus": {
     "atk_ranged": 20
@@ -1675,7 +1675,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 5
+    "ranged": 4
    },
    "bonus": {
     "atk_ranged": 26
@@ -1711,7 +1711,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 20
+    "ranged": 17
    },
    "bonus": {
     "atk_ranged": 29
@@ -1739,7 +1739,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 20
+    "ranged": 17
    },
    "bonus": {
     "atk_ranged": 37
@@ -1775,7 +1775,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 30
+    "ranged": 27
    },
    "bonus": {
     "atk_ranged": 47
@@ -1803,7 +1803,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 30
+    "ranged": 27
    },
    "bonus": {
     "atk_ranged": 61
@@ -1839,7 +1839,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 40
+    "ranged": 37
    },
    "bonus": {
     "atk_ranged": 69
@@ -1867,7 +1867,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 40
+    "ranged": 37
    },
    "bonus": {
     "atk_ranged": 89
@@ -1935,7 +1935,7 @@
   "model": "mudling",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 3
+  "heal": 4
  },
  "raw_anchovies": {
   "name": "Raw slivers",
@@ -1952,7 +1952,7 @@
   "model": "sliver",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 2
+  "heal": 3
  },
  "raw_sardine": {
   "name": "Raw buttonfish",
@@ -1969,7 +1969,7 @@
   "model": "buttonfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 4
+  "heal": 5
  },
  "raw_herring": {
   "name": "Raw herring",
@@ -1986,7 +1986,7 @@
   "model": "herring",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 5
+  "heal": 6
  },
  "raw_trout": {
   "name": "Raw trout",
@@ -2003,7 +2003,7 @@
   "model": "trout",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 7
+  "heal": 8
  },
  "raw_salmon": {
   "name": "Raw copperside",
@@ -2020,7 +2020,7 @@
   "model": "copperside",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 9
+  "heal": 10
  },
  "raw_tuna": {
   "name": "Raw barrelfish",
@@ -2037,7 +2037,7 @@
   "model": "barrelfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 10
+  "heal": 11
  },
  "raw_lobster": {
   "name": "Raw bellclaw",
@@ -2054,7 +2054,7 @@
   "model": "bellclaw",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 12
+  "heal": 13
  },
  "raw_swordfish": {
   "name": "Raw needlenose",
@@ -2071,7 +2071,7 @@
   "model": "swordfish",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 14
+  "heal": 15
  },
  "raw_shark": {
   "name": "Raw grinner",
@@ -2088,7 +2088,7 @@
   "model": "grinner",
   "col": "#c07a3c",
   "col2": "#6b4a2b",
-  "heal": 20
+  "heal": 21
  },
  "raw_chicken": {
   "name": "Raw chicken",
@@ -2105,7 +2105,7 @@
   "model": "drumstick",
   "col": "#94562a",
   "col2": "#6b4a2b",
-  "heal": 3
+  "heal": 4
  },
  "raw_beef": {
   "name": "Raw beef",
@@ -2122,7 +2122,7 @@
   "model": "steak",
   "col": "#94562a",
   "col2": "#6b4a2b",
-  "heal": 4
+  "heal": 5
  },
  "raw_bird": {
   "name": "Raw bird",
@@ -2156,7 +2156,7 @@
   "model": "bread",
   "col": "#c98d48",
   "col2": "#6b4a2b",
-  "heal": 5
+  "heal": 6
  },
  "bread_dough": {
   "name": "Bread dough",
@@ -2173,7 +2173,7 @@
   "model": "cake",
   "col": "#d9a55c",
   "col2": "#6b4a2b",
-  "heal": 12
+  "heal": 13
  },
  "cake_mix": {
   "name": "Uncooked cake",
@@ -2264,7 +2264,7 @@
   "model": "round",
   "col": "#d7b36a",
   "col2": "#6b4a2b",
-  "heal": 1
+  "heal": 2
  },
  "cabbage": {
   "name": "Cabbage",
@@ -2273,7 +2273,7 @@
   "model": "round",
   "col": "#6fae4b",
   "col2": "#6b4a2b",
-  "heal": 2
+  "heal": 3
  },
  "strawberry": {
   "name": "Strawberry",
@@ -2390,7 +2390,7 @@
   "equip": {
    "slot": "hands",
    "req": {
-    "ranged": 20
+    "ranged": 17
    },
    "bonus": {
     "atk_ranged": 8,
@@ -2410,8 +2410,8 @@
   "equip": {
    "slot": "head",
    "req": {
-    "ranged": 20,
-    "defence": 20
+    "ranged": 17,
+    "defence": 17
    },
    "bonus": {
     "atk_ranged": 8,
@@ -2431,8 +2431,8 @@
   "equip": {
    "slot": "body",
    "req": {
-    "ranged": 20,
-    "defence": 20
+    "ranged": 17,
+    "defence": 17
    },
    "bonus": {
     "atk_ranged": 14,
@@ -2452,8 +2452,8 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "ranged": 20,
-    "defence": 20
+    "ranged": 17,
+    "defence": 17
    },
    "bonus": {
     "atk_ranged": 10,
@@ -2481,7 +2481,7 @@
   "equip": {
    "slot": "hands",
    "req": {
-    "ranged": 40
+    "ranged": 37
    },
    "bonus": {
     "atk_ranged": 11,
@@ -2501,8 +2501,8 @@
   "equip": {
    "slot": "head",
    "req": {
-    "ranged": 40,
-    "defence": 40
+    "ranged": 37,
+    "defence": 37
    },
    "bonus": {
     "atk_ranged": 11,
@@ -2522,8 +2522,8 @@
   "equip": {
    "slot": "body",
    "req": {
-    "ranged": 40,
-    "defence": 40
+    "ranged": 37,
+    "defence": 37
    },
    "bonus": {
     "atk_ranged": 24,
@@ -2543,8 +2543,8 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "ranged": 40,
-    "defence": 40
+    "ranged": 37,
+    "defence": 37
    },
    "bonus": {
     "atk_ranged": 16,
@@ -3026,7 +3026,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "magic": 10
+    "magic": 9
    },
    "bonus": {
     "atk_magic": 10,
@@ -3048,7 +3048,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "magic": 10
+    "magic": 9
    },
    "bonus": {
     "atk_magic": 10,
@@ -3070,7 +3070,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "magic": 10
+    "magic": 9
    },
    "bonus": {
     "atk_magic": 10,
@@ -3092,7 +3092,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "magic": 10
+    "magic": 9
    },
    "bonus": {
     "atk_magic": 10,
@@ -3168,8 +3168,8 @@
   "equip": {
    "slot": "head",
    "req": {
-    "magic": 40,
-    "defence": 20
+    "magic": 37,
+    "defence": 17
    },
    "bonus": {
     "atk_magic": 6,
@@ -3187,8 +3187,8 @@
   "equip": {
    "slot": "body",
    "req": {
-    "magic": 40,
-    "defence": 20
+    "magic": 37,
+    "defence": 17
    },
    "bonus": {
     "atk_magic": 20,
@@ -3206,8 +3206,8 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "magic": 40,
-    "defence": 20
+    "magic": 37,
+    "defence": 17
    },
    "bonus": {
     "atk_magic": 15,
@@ -3913,7 +3913,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "attack": 50
+    "attack": 47
    },
    "bonus": {
     "atk_melee": 60,
@@ -4112,7 +4112,7 @@
   "equip": {
    "slot": "head",
    "req": {
-    "hunter": 22
+    "hunter": 19
    },
    "bonus": {
     "trap": 4,
@@ -4132,7 +4132,7 @@
   "equip": {
    "slot": "body",
    "req": {
-    "hunter": 36
+    "hunter": 33
    },
    "bonus": {
     "trap": 5,
@@ -4152,7 +4152,7 @@
   "equip": {
    "slot": "legs",
    "req": {
-    "hunter": 33
+    "hunter": 30
    },
    "bonus": {
     "trap": 4,
@@ -4172,7 +4172,7 @@
   "equip": {
    "slot": "cape",
    "req": {
-    "hunter": 51
+    "hunter": 48
    },
    "bonus": {
     "trap": 6,
@@ -4217,7 +4217,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 45
+    "ranged": 42
    },
    "bonus": {
     "atk_ranged": 30,
@@ -4239,7 +4239,7 @@
   "equip": {
    "slot": "weapon",
    "req": {
-    "ranged": 55
+    "ranged": 52
    },
    "bonus": {
     "atk_ranged": 48,

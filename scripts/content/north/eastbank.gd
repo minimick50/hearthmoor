@@ -39,7 +39,7 @@ static func _ride(here: int) -> void:
 	var to := range(4).filter(func(l: int) -> bool: return l != here)
 	Game.hud.choose("Which level?", to.map(func(l: int) -> String:
 		var why := _why_not(l)
-		return ["The pithead", "Level 1: the old faces", "Level 2: cobalt, gems and fine motestone", "Level 3: verdite and amber"][l] + (" (%s)" % why if why != "" else "")) + ["Stay here."], func(i: int) -> void: if i < 3: ride(to[i]))
+		return ["The pithead", "Level 1: the old faces", "Level 2: dusksteel, gems and fine motestone", "Level 3: nightsteel and amber"][l] + (" (%s)" % why if why != "" else "")) + ["Stay here."], func(i: int) -> void: if i < 3: ride(to[i]))
 
 static func ride(level: int) -> bool:
 	var why := _why_not(level)
@@ -149,7 +149,7 @@ static func _tilda(t: Talk) -> void:
 		_:
 			await t.npc("They're back at work. They say the tea's lovely. I don't see the difference." if flag("tea") == 1 else "They've opened a tea stall in my own tea hut. It's making more than the mine. I've had a cup. Don't tell them.")
 			match await t.ask(["What's down there?", "What have you got?", "Goodbye."]):
-				0: await t.npc("Level one has the old faces. Two has cobalt, gems and the fine motestone. Three has verdite, but you'd want level 60 Delving, and a hat.")
+				0: await t.npc("Level one has the old faces. Two has dusksteel, gems and the fine motestone. Three has nightsteel, but you'd want level 60 Delving, and a hat.")
 				1: t.leave(); Game.hud.open_shop("pithead")
 
 static func _club(t: Talk, who: String) -> void:

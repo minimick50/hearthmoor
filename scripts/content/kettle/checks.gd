@@ -146,7 +146,7 @@ static func _kettle(k: Pack, t: Node) -> void:
 	t.check(not Quest.started("kettle"), "Old Maud comes first")
 	Game.quests["bell"] = 100
 	k.pour_metal("verdite")
-	t.check(not is_instance_valid(k.panel), "verdite waits for the fire to be dealt with")
+	t.check(not is_instance_valid(k.panel), "nightsteel waits for the fire to be dealt with")
 	await t.talk("gerda", {"something wrong": 1, "find out why": 1})
 	t.check(Quest.at("kettle", 1), "Gerda has done the sums")
 	for b: String in ["births", "complaints", "debts"]: _use(t, _obj("archive_shelf", "book", b), "Search")

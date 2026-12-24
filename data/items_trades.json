@@ -342,20 +342,20 @@
   }
  },
  "tr_cobalt_tips": {
-  "name": "Cobalt dart points",
+  "name": "Dusksteel dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 40,
   "model": "arrowtips",
-  "col": "#4a6fc8",
+  "col": "#7c5cb4",
   "col2": "#6b4a2b",
   "stack": true
  },
  "tr_cobalt_dart": {
-  "name": "Cobalt dart",
+  "name": "Dusksteel dart",
   "examine": "Throw it. Don't run after it.",
   "value": 43,
   "model": "thorn_dart",
-  "col": "#4a6fc8",
+  "col": "#7c5cb4",
   "col2": "#e8e4d8",
   "stack": true,
   "thrown": true,
@@ -373,20 +373,20 @@
   }
  },
  "tr_verdite_tips": {
-  "name": "Verdite dart points",
+  "name": "Nightsteel dart points",
   "examine": "Sharp at one end, which is the point.",
   "value": 90,
   "model": "arrowtips",
-  "col": "#4f9a5a",
+  "col": "#34344e",
   "col2": "#6b4a2b",
   "stack": true
  },
  "tr_verdite_dart": {
-  "name": "Verdite dart",
+  "name": "Nightsteel dart",
   "examine": "Throw it. Don't run after it.",
   "value": 93,
   "model": "thorn_dart",
-  "col": "#4f9a5a",
+  "col": "#34344e",
   "col2": "#e8e4d8",
   "stack": true,
   "thrown": true,

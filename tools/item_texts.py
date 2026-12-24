@@ -1,9 +1,9 @@
 """What the everyday things say when somebody looks at them. tools/words.py puts these in as its last step, so they are never lost when the lists are made again."""
 METALS = {"bronze": "Copper and tin that have made up their minds.", "iron": "Half of it didn't survive the furnace. This half did.", "steel": "Iron, after the coal has had a word with it.",
-    "cobalt": "Blue all the way through, and colder than it ought to be.", "verdite": "Green, heavy and slightly proud of itself.", "sunsteel": "It's warm. It's always warm.", "silver": "Too soft for swords. Just right for spoons.", "gold": "Heavier than it looks, like most good news."}
+    "cobalt": "Steel that was left out until the evening got into it.", "verdite": "Steel that stayed out all night. If you look into it for long enough, there are stars.", "sunsteel": "Steel that saw the sun come up. It's always warm.", "silver": "Too soft for swords. Just right for spoons.", "gold": "Heavier than it looks, like most good news."}
 BY_ID = {
  "copper_ore": "Pink where it's been hit. It goes with tin.", "tin_ore": "Grey and modest. It goes with copper.", "iron_ore": "Rust with ambitions. Half of it crumbles in the furnace.", "silver_ore": "It's only dull until somebody rubs it.",
- "coal": "It was a forest once. Now it turns iron into steel.", "gold_ore": "A little bit of gold, and a great deal of rock.", "cobalt_ore": "The blue bits are the good bits. Bring plenty of coal.", "verdite_ore": "Green, and hard on the elbows. Bring plenty of coal.",
+ "coal": "It was a forest once. Now it turns iron into steel.", "gold_ore": "A little bit of gold, and a great deal of rock.", "cobalt_ore": "The violet bits are the good bits. Bring plenty of coal.", "verdite_ore": "You could lose it in the dark. People do. Bring plenty of coal.",
  "sunsteel_ore": "It was in the dark for a thousand years, and it's still warm.", "rune_essence": "Blank stone. A mote well will wake it up.",
  "normal_logs": "It was a tree until very recently.", "oak_logs": "Heavier than it looks, and it looks heavy.", "willow_logs": "Still a bit bendy about it all.", "maple_logs": "Red on the inside as well.", "yew_logs": "Slow to grow, slow to burn, good at bows.",
  "elder_logs": "It hums if you put your ear to it. Nobody knows the tune.",
@@ -75,3 +75,29 @@ def text(id, t):
     t = BY_ID.get(id, BY_TEXT.get(t, t))
     t = re.sub(r"\b(\d) doses\b", r"\1 sips", t); t = re.sub(r"\b1 dose\b", "1 sip", t)
     return t
+# ---------------------------------------------------------------- numbers and colours of its own
+NEEDS = {"steel": 4, "cobalt": 17, "verdite": 27, "sunsteel": 37, "willow": 4, "maple": 17, "yew": 27, "elder": 37, "wolfhide": 17, "drakehide": 37, "staff": 9}
+ONE_OFF = {"mystic_hat": {"magic": 37, "defence": 17}, "mystic_robe_top": {"magic": 37, "defence": 17}, "mystic_robe_bottom": {"magic": 37, "defence": 17}, "kingsblade": {"attack": 47}, "trapper_cap": {"hunter": 19}, "trapper_coat": {"hunter": 33},
+    "trapper_trousers": {"hunter": 30}, "lynx_cloak": {"hunter": 48}, "grey_hopper": {"ranged": 42}, "red_hopper": {"ranged": 52}}
+HEALS = {"shrimp": 4, "anchovies": 3, "sardine": 5, "herring": 6, "trout": 8, "salmon": 10, "tuna": 11, "lobster": 13, "swordfish": 15, "shark": 21, "chicken": 4, "beef": 5, "bread": 6, "cake": 13, "onion": 2, "cabbage": 3}
+WORTH = {"iron_ore": 16, "coal": 42, "silver_ore": 70, "gold_ore": 140, "cobalt_ore": 150, "verdite_ore": 380}
+# Heavy plate is in the way of a spell more than of a bow. (kind: what it does to spells, what it does to arrows)
+PLATE = {"helm": (-5, 0), "platebody": (-26, -12), "platelegs": (-18, -8), "shield": (-6, 0)}
+# The last three metals are evening, night and morning.
+METAL_COLOURS = {"cobalt": "#7c5cb4", "verdite": "#34344e"}
+ORE_COLOURS = {"cobalt": "#8a6cc4", "verdite": "#3d3d60"}
+BASE = ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "normal", "oak", "willow", "maple", "yew", "elder", "leather", "wolfhide", "drakehide", "staff")
+def own(id, v):
+    """Changes one item in place. Doing it again changes nothing."""
+    first, _, kind = id.partition("_")
+    metal = next((m for m in METAL_COLOURS if m in id.split("_")), "")
+    if metal and "col" in v: v["col"] = (ORE_COLOURS if kind == "ore" else METAL_COLOURS)[metal]
+    if id in HEALS and "heal" in v: v["heal"] = HEALS[id]
+    if id in WORTH: v["value"] = WORTH[id]
+    if "equip" not in v: return
+    if id in ONE_OFF: v["equip"]["req"] = dict(ONE_OFF[id])
+    elif first in NEEDS and kind != "boots": v["equip"]["req"] = {s: NEEDS[first] for s in v["equip"]["req"]}
+    if first in BASE[:6] and kind in PLATE:
+        b = v["equip"]["bonus"]; m, r = PLATE[kind]
+        if "atk_magic" in b: b["atk_magic"] = m
+        if r and "atk_ranged" in b: b["atk_ranged"] = r

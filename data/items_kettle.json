@@ -126,11 +126,11 @@
   "col2": "#6b4a2b"
  },
  "cobalt_boots": {
-  "name": "Cobalt boots",
+  "name": "Dusksteel boots",
   "examine": "Blue, loud and heavy.",
   "value": 660,
   "model": "boots",
-  "col": "#4a62c4",
+  "col": "#7c5cb4",
   "equip": {
    "slot": "feet",
    "req": {
@@ -144,11 +144,11 @@
   "col2": "#6b4a2b"
  },
  "verdite_boots": {
-  "name": "Verdite boots",
+  "name": "Nightsteel boots",
   "examine": "Good for kicking doors. Bad for creeping.",
   "value": 1800,
   "model": "boots",
-  "col": "#4f9a5c",
+  "col": "#34344e",
   "equip": {
    "slot": "feet",
    "req": {

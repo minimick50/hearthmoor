@@ -258,7 +258,7 @@ static func _spiders(k: Pack, t: Node) -> void:
 	p.teleport(cellar + Vector2i(33, 30))
 	k.act(_obj("brood_nest"), "Shake")
 	var low := _duel(t, func() -> Npc: return B._mother, true, false, 1500)
-	print("    The Broodmother, level 32 in cobalt, stepping off the thread: %d damage in %d seconds" % [low[0], low[1]])
+	print("    The Broodmother, level 32 in dusksteel, stepping off the thread: %d damage in %d seconds" % [low[0], low[1]])
 	t.check(low[2] and low[0] < 200, "she's fair at the level the quest asks for")
 	t.ticks(12)
 	k.act(_obj("brood_nest"), "Shake")

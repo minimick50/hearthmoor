@@ -52,7 +52,7 @@ const SAILS := [{}, {"name": "Canvas sail", "level": 1, "col": "#e9dfc4", "speed
 	{"name": "Silk sail", "level": 50, "col": "#b03a3a", "speed": 0.6, "needs": {"cloth": 4, "silk": 8, "rope": 4}, "coins": 6000}]
 const HOOKS := [{}, {"name": "Iron salvage hook", "level": 15, "power": 0, "needs": {"iron_bar": 2, "oak_plank": 1, "rope": 1}, "coins": 100},
 	{"name": "Steel salvage hook", "level": 38, "power": 14, "needs": {"steel_bar": 4, "maple_plank": 1, "rope": 2}, "coins": 1000},
-	{"name": "Cobalt salvage hook", "level": 62, "power": 30, "needs": {"cobalt_bar": 4, "yew_plank": 1, "rope": 3}, "coins": 6000}]
+	{"name": "Dusksteel salvage hook", "level": 62, "power": 30, "needs": {"cobalt_bar": 4, "yew_plank": 1, "rope": 3}, "coins": 6000}]
 
 ## What is inside salvage: item, min, max, weight.
 static var SALVAGE := {

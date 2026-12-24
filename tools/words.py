@@ -16,7 +16,7 @@ def like(new, old): return new[0].upper() + new[1:] if old[:1].isupper() else ne
 def word(old, new): return (re.compile(r"(?<![\w-])%s(?![\w])" % old, re.I), lambda m, n=new: like(n, m.group(0)))
 PLAIN = [
     (re.compile(r"\b(%s) (rune)(s?)\b" % "|".join(MOTES), re.I), lambda m: like(MOTES[m.group(1).lower()], m.group(1)) + " mote" + m.group(3)),
-    word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), 
+    word("cobalt", "dusksteel"), word("verdite", "nightsteel"), word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), 
     word("rune bench", "charm bench"), word("runes", "motes"), word("rune", "mote"), word("runecrafting", "motecraft"),
     word("platebody", "hearthplate"), word("platebodies", "hearthplates"), word("breastplate", "hearthplate"), word("breastplates", "hearthplates"), word("platelegs", "greaves"), word("full helm", "kettle hat"), word("full helms", "kettle hats"),
     word("kiteshield", "round shield"), word("kiteshields", "round shields"), word("tall shield", "round shield"), word("tall shields", "round shields"), word("battleaxe", "war axe"), word("battleaxes", "war axes"), word("greatsword", "longblade"), word("greatswords", "longblades"),
@@ -93,6 +93,7 @@ for f in sorted(glob.glob(R + "data/items*.json")):
     d = json.load(open(f)); was = json.dumps(d)
     for id, v in d.items():
         a = v["name"]; v["name"] = name(a) if v.get("model") != "helm" else re.sub(r"\b(helmet|helm)$", "kettle hat", name(a)); note(a, v["name"]); v["examine"] = item_texts.text(id, spoken(NOW.get(v["examine"], prose(v["examine"]))))
+        item_texts.own(id, v)
     if json.dumps(d) != was:
         n += 1
         if not DRY: json.dump(d, open(f, "w"), indent=1)

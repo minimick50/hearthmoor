@@ -409,7 +409,7 @@ static func unlocks(skill: String) -> Array:
 		"slayer": for n: String in DB.NPCS: if DB.NPCS[n].has("slayer"): l.append([DB.NPCS[n].slayer, "Fight: " + DB.NPCS[n].name, "steel_sword"])
 		"magic": for s: Dictionary in DB.SPELLS: l.append([s.level, "Cast " + s.name, "staff_fire"])
 		"prayer": for p: Dictionary in DB.PRAYERS: l.append([p.level, p.name, p.icon])
-		"herblore": for h: Array in [["mossleaf", 1], ["bitterwort", 5], ["silverthyme", 20], ["emberroot", 25], ["dreamcap", 40], ["frostbloom", 54]]: l.append([h[1], "Clean " + h[0], h[0]])
+		"herblore": for h: Array in [["mossleaf", 1], ["bitterwort", 4], ["silverthyme", 17], ["emberroot", 22], ["dreamcap", 37], ["frostbloom", 51]]: l.append([h[1], "Clean " + h[0], h[0]])
 	l.append_array(PLACES.get(skill, []))
 	l.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	return l

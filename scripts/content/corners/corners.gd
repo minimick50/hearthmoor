@@ -47,7 +47,7 @@ const ALL := {
 		[["ladder", 2.3, 0.4, -20, 1.0], ["bucket_stand", 3.2, 1.6, 0, 1.0], ["bench", -2.4, 2.4, 160, 1.0], ["planter", -0.6, 2.6, 0, 1.0], ["planter", 1.8, 2.6, 0, 1.0]]],
 	"medal": ["Decorated dummy", 317, 184, "dummy", [1, 1], "A training dummy, retired, with a medal.", ["The medal says: IT NEVER ONCE FELL OVER.", "It's got the better deckchair, too."], "defence",
 		[["la_deckchair", 1.8, 0.4, -10, 1.0], ["la_deckchair", -1.8, 0.4, 15, 0.9], ["la_teatable", 0.4, 1.9, 0, 0.8], ["la_parasol", 3.2, -0.8, 0, 1.0], ["la_roses", -3.0, -0.8, 0, 1.0]]],
-	"park": ["Tree", 141, 231, "tr_sapling", [1, 1], "It's got a fence of its own.", ["The sign says PARK.", "Another sign says NO BALL GAMES. A third says that the first two are on order from Tallowgate."], "farming",
+	"park": ["Tree", 141, 231, "tr_sapling", [1, 1], "It's got a fence of its own.", ["The sign says PARK.", "Another sign says NO BALL GAMES. A third says the first two are on order from Tallowgate."], "farming",
 		[["bench", -0.3, 2.6, 180, 1.0], ["lot_sign", 1.8, 1.8, -15, 1.0], ["planter", -2.2, 1.6, 0, 1.0], ["hedge", -0.8, -1.4, 0, 1.0], ["hedge", 0.8, -1.4, 0, 1.0], ["hedge", -2.0, -0.4, 90, 1.0], ["hedge", 2.0, -0.4, 90, 1.0]]],
 	"coffee": ["Coffee pot", 208, 231, "coffee_pot", [1, 1], "Somebody has put it down on a very small geyser.", ["It's ready every eleven minutes, whether you like it or not.", "There are nine cups, and rings on everything."], "herblore",
 		[["geyser_pad", 0.0, 0.0, 0, 0.5], ["crate", 1.7, 0.4, 20, 1.0], ["crate", -1.6, 0.7, -10, 1.0], ["table", 0.4, -1.9, 0, 0.9], ["heather_a", 2.8, -1.0, 0, 1.0], ["heather_b", -2.8, -0.8, 0, 1.0]]],
@@ -59,7 +59,7 @@ const ALL := {
 		[["wheelbarrow", 1.6, 0.8, -40, 1.0], ["scarecrow", -1.8, -0.6, 20, 1.0], ["haybale", 2.6, -1.4, 15, 1.0], ["haybale", 1.4, -1.8, -10, 1.0], ["spade_stuck", -1.2, 1.2, 0, 1.0]]],
 	"view": ["Easel", 340, 356, "camp_easel", [1, 1], "It's a painting of the view.", ["It's a good likeness: grey, with grey behind it.", "The card says SOLD. You look up. It's been taken away, and somebody has left another one."], "crafting",
 		[["egg_stool", 0.4, 1.4, 0, 0.6], ["lot_sign", 1.9, 0.4, -10, 1.0], ["crate", -1.6, 0.8, 15, 0.9], ["tree_dead", 2.8, -2.0, 0, 1.0], ["framed_threat", -1.6, 0.8, 0, 1.0, 0.65]]],
-	"stove": ["Stove", 459, 418, "stove_lit", [1, 1], "It's lit, and there's nobody about.", ["In front of it there's a puddle, a scarf, two bits of coal and a hat.", "He did say that he was cold."], "firemaking",
+	"stove": ["Stove", 459, 418, "stove_lit", [1, 1], "It's lit, and there's nobody about.", ["In front of it there's a puddle, a scarf, two bits of coal and a hat.", "He did say he was cold."], "firemaking",
 		[["hat_pile", 0.2, 1.7, 0, 0.7], ["frost_patch", 0.2, 1.8, 0, 0.8], ["chair", 1.6, 1.2, -120, 1.0], ["woodpile", -1.9, 0.0, 90, 1.0], ["snowman", 3.4, 2.4, -140, 1.0], ["snow_pine", -3.2, -1.8, 0, 1.0]]],
 	"armchair": ["Armchair", 493, 319, "la_armchair", [1, 1], "It's facing the wind.", ["It's the last comfortable thing for four miles, and it knows.", "You find eleven coins, a button and somebody's knitting. You put back the knitting."], "hitpoints",
 		[["lamp_unlit", 1.4, -0.4, 0, 0.9], ["ledger_stack", -1.3, 0.3, 10, 0.8], ["snow_drift", -2.4, -1.4, 0, 0.8]]]}

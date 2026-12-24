@@ -98,7 +98,7 @@ def stoneball(m, at, r, col, s=(1, 1, 1), cuts=5, sub=2, ore=None, share=.0, rou
 def orerock(m, base, ore=None):
     m.smooth = 34; stoneball(m, (0, 0, .24), .47, base, (1, .94, .92), 6, 2, ore, .13); stoneball(m, (.33, -.20, .11), .25, shade(base, .90), (1, 1, .85), 4, 1, ore, .12); stoneball(m, (-.34, .18, .10), .22, shade(base, 1.06), (1, 1, .85), 4, 1); stoneball(m, (-.18, -.38, .05), .13, shade(base, .95), (1, 1, .8), 3, 1)
     if ore: [m.ball((x, y, z), .055, shade(ore, k), (1, 1, .8), 1, .22, tex="metal") for x, y, z, k in ((.30, -.38, .05, 1.0), (.10, -.46, .04, .86), (-.42, -.08, .04, 1.1))]
-for k, c in dict(copper="#c4703c", tin="#c9c7c2", iron="#8a3a26", coal="#26262c", silver="#e4e8f0", gold="#f0c02c", cobalt="#3f5fd0", verdite="#3f9a50", sunsteel="#ff9d2a", gem="#c43ad0", essence="#dfe3f0").items(): N["rock_"+k] = (lambda c, k: lambda m: orerock(m, "#d2d4de" if k == "essence" else "#7d7266", c))(c, k)
+for k, c in dict(copper="#c4703c", tin="#c9c7c2", iron="#8a3a26", coal="#26262c", silver="#e4e8f0", gold="#f0c02c", cobalt="#8a6cc4", verdite="#3d3d60", sunsteel="#ff9d2a", gem="#c43ad0", essence="#dfe3f0").items(): N["rock_"+k] = (lambda c, k: lambda m: orerock(m, "#d2d4de" if k == "essence" else "#7d7266", c))(c, k)
 @new
 def rock_empty(m): orerock(m, "#6f665c")
 @new

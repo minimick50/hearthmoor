@@ -495,7 +495,7 @@ static func rate_at(m: Dictionary, id: String) -> Dictionary:
 		"smith", "smelt":
 			var t := 0
 			for i in 6: if lv >= [1, 15, 30, 50, 70, 85][i]: t = i
-			return {"skill": "smithing", "xp": 12.5 * (t + 1) if s.act == "smith" else [6.2, 12.5, 17.5, 30.0, 37.5, 50.0][t], "chance": 1.0, "ticks": 5, "item": DB.TIERS[t] + ("_dagger" if s.act == "smith" else "_bar")}
+			return {"skill": "smithing", "xp": 13.0 * (t + 1) if s.act == "smith" else [6.0, 13.0, 18.0, 32.0, 40.0, 52.0][t], "chance": 1.0, "ticks": 5, "item": DB.TIERS[t] + ("_dagger" if s.act == "smith" else "_bar")}
 		"burn":
 			var x := 40.0
 			for g: String in DB.LOGS: if lv >= int(DB.LOGS[g][0]): x = float(DB.LOGS[g][1])

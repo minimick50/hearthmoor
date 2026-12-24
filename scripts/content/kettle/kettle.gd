@@ -244,14 +244,14 @@ func _open_panel(p: Panel, w: float) -> void:
 func pour() -> void:
 	if not Quest.done("pressure"): Game.say("\"Baths first,\" says somebody. \"Basil's not speaking to any of us.\""); return
 	if is_instance_valid(panel): return
-	var names: Array = METALS.map(func(m: Array) -> String: return "%s: %d bars and %d coal (level %d%s)" % [String(m[0]).capitalize(), BARS, COAL, m[1], ", after A Watched Kettle" if m[2] and not Quest.done("kettle") else ""])
+	var names: Array = METALS.map(func(m: Array) -> String: return "%s: %d bars and %d coal (level %d%s)" % [DB.metal(m[0]), BARS, COAL, m[1], ", after A Watched Kettle" if m[2] and not Quest.done("kettle") else ""])
 	Game.hud.choose("Two hearthplates to a casting. What will you pour?", names + ["Nothing."], func(i: int) -> void:
 		if i >= METALS.size(): return
 		pour_metal(METALS[i][0]))
 
 func pour_metal(metal: String) -> void:
 	var m: Array = METALS.filter(func(q: Array) -> bool: return q[0] == metal)[0]
-	if m[2] and not Quest.done("kettle"): Game.say("Gerda shakes her head. The fire does as it likes with anything hotter than cobalt. Somebody would have to have a word with it."); return
+	if m[2] and not Quest.done("kettle"): Game.say("Gerda shakes her head. The fire does as it likes with anything hotter than dusksteel. Somebody would have to have a word with it."); return
 	if not Actions.need("smithing", m[1], "pour %s" % metal): return
 	if not Game.has(metal + "_bar", BARS) or not Game.has("coal", COAL): Game.say("You need %d %s bars and %d coal." % [BARS, metal, COAL]); return
 	var q := PourPanel.new()

@@ -54,7 +54,7 @@ def rock(m, base, spots=None):
     if spots:
         for a,e,s in ((0,55,.13),(75,35,.12),(150,50,.14),(215,30,.12),(290,45,.13),(330,15,.1),(110,75,.11)):
             a,e = math.radians(a), math.radians(e); m.ball((math.cos(a)*math.cos(e)*.46, math.sin(a)*math.cos(e)*.44, .25+math.sin(e)*.44), s, spots, (1,1,.8), 1, .18)
-for k,c in dict(copper="#c4703c",tin="#c9c7c2",iron="#7d3423",coal="#1f1f24",silver="#e8ebf2",gold="#f0c92c",cobalt="#3f5fd0",verdite="#3f9a50",sunsteel="#ff9d2a",gem="#c43ad0",essence="#dfe3f0").items():
+for k,c in dict(copper="#c4703c",tin="#c9c7c2",iron="#7d3423",coal="#1f1f24",silver="#e8ebf2",gold="#f0c92c",cobalt="#8a6cc4",verdite="#3d3d60",sunsteel="#ff9d2a",gem="#c43ad0",essence="#dfe3f0").items():
     P["rock_"+k] = (lambda c: lambda m: rock(m, "#7b6f62", c))(c)
 @prop
 def rock_empty(m): rock(m, "#7b6f62")
