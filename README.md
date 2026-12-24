@@ -145,6 +145,24 @@ While you chop, dig, fish, forge, cook and so on, a ring closes round what you a
 
 ## Fighting
 
+There are no lessons to pick. **You get better at what you do.** Something light teaches Swordplay, something heavy teaches Brawn, a lid on your arm teaches Guard, and so does everything that misses you while you are in the fight. Being hit teaches Heart.
+
+What you do pick, on the *How You Fight* page, is **how you feel about it**: level-headed (you aim better, and have longer to answer a heavy blow), cross (you hit harder, and forget to look after yourself), stubborn (things bounce off you, and you don't hit as hard) or showing off (good answers count twice, and one wrong one loses the lot).
+
+Whatever you use for long enough begins to **fit your hand**, and then you aim better with it. It goes by the kind of thing, so a new carver in a better metal fits just as well as the old one.
+
+Nobody in Hearthmoor ever made a sword. Smiths make things for kitchens, and make them big: paring knives (quick), carvers, cleavers (never a light blow), bread knives (they go there and back), skewers to throw, and pot lids. Each **metal** has something of its own:
+
+| Metal | What is good about it |
+|---|---|
+| Bronze, bellmetal | It rings, and puts them off their next blow |
+| Iron | Whatever ought to be dead can't stand it |
+| Steel | A blow that lands is never a light one |
+| Dusksteel | Best at dusk and dawn |
+| Nightsteel | Best after dark, and under the ground |
+| Sunsteel | Best out of doors, by day |
+| Hoarsteel | Best in the snow |
+
 You hit back by yourself, and that will do for small things. Anything bigger draws back now and then for a **heavy blow**. A ring closes round it, and you have time for one answer:
 
 | Answer | Key | Good for |

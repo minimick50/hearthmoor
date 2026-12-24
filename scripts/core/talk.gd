@@ -72,7 +72,17 @@ func run(id: String, opt: String) -> void:
 		"smith":
 			await npc("Melt it in the furnace, hit it on the anvil, mind your thumb. That's the trade. That's all of it.")
 			await npc("You'll want copper and tin to start with. They make bronze. They're both at the Ironback Mine, north-east, over the river.")
-			if await ask(["What have you got?", "Thanks."]) == 0: Game.hud.open_shop("smithy"); return
+			while true:
+				match await ask(["What have you got?", "Why is it all so big?", "What's the difference between the metals?", "Thanks."]):
+					0: Game.hud.open_shop("smithy"); return
+					1:
+						await npc("I've never made a sword in my life. Nor did my dad. We make things for kitchens. Paring knives, carvers, cleavers, a lid for the pot.")
+						await npc("Then somebody came in and said, have you got one of those, but for a wolf? So I made it bigger. I've not made a small one since.")
+						await npc("Pick one you like, and stick with it. It'll be awkward for a week. Then it starts to fit your hand, and you'd never swap. It doesn't mind if you change the metal.")
+					2:
+						await npc("Bronze rings, and it puts them off. Iron's cold, and anything that ought to be dead can't stand it. Steel keeps its edge.")
+						await npc("Dusksteel's best at dusk and dawn. Nightsteel, after dark, or down a hole. Sunsteel wants the sun on it. So look at the sky before you go out, and at your feet before you go down.")
+					_: return
 		"gardener":
 			await npc("Hello, dear! Help yourself to the patches. They're anybody's.")
 			await npc("Rake the weeds out, plant a seed with a dibber, and come back when it's grown. Vegetables want digging up with a spade.")

@@ -517,6 +517,7 @@ func open_beasts(id := "") -> void:
 		Ui.label(win, "%s\n\nBeat %s to fill in this page." % [d.get("examine", ""), "it once" if now.boss else "%d of them" % Beasts.needs(now)[0]], Vector2(262, 222), ink, 17, 360)
 		return
 	var text := "Health %d, hits up to %d, attacks with %s%s.\nWeak to %s.%s" % [d.hp, d.get("max", 0), {"melee": "claws and blades", "ranged": "missiles", "magic": "magic"}[d.get("style", "melee")], " and magic" if d.get("alt", "") == "magic" else "", Beasts.weakness(d), " Shrugs off %s." % Beasts.strength(d) if Beasts.strength(d) != "" else ""]
+	if now.main in Metals.UNEASY: text += " It can't stand cold iron."
 	if d.has("where"): text += "\nLives in %s." % d.where
 	if d.has("slayer"): text += " Needs level %d Lore." % d.slayer
 	Ui.label(win, text, Vector2(262, 216), ink, 16, 364)
