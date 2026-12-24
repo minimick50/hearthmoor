@@ -94,6 +94,7 @@ static func _bird(at: Vector2i, called: String, looks: String) -> Npc:
 	n.def.name = called
 	n.def.examine = looks
 	n.def.options = ["Follow"]
+	n.def.scale = 1.5
 	Game.world._wake()
 	return n
 

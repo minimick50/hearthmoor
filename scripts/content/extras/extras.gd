@@ -180,7 +180,7 @@ func test(t: Node) -> void:
 	t.check(Game.special_energy <= 51.0 and (cow.hp < cow.max_hp or cow.dead), "Toll uses up what was wound, and can't miss")
 	p.stop(); Game.special_energy = 41.0; Combat.arm()
 	t.check(not Game.special_on and Combat.windup() == 3, "three more blows before there's another")
-	t.ticks(60); t.check(Combat.windup() == 3, "waiting does nothing")
+	Game.auto_retaliate = false; p.stop(); t.ticks(60); Game.auto_retaliate = true; t.check(Combat.windup() == 3, "waiting does nothing")
 	for i in 60: if Combat.windup() > 0: cow.dead = false; cow.hp = cow.max_hp; Combat.player_attack(p, cow)
 	t.check(Combat.windup() == 0, "landing them does")
 	for i: String in DB.items: if DB.items[i].has("special"): t.check(DB.SPECIALS.has(DB.items[i].special), "%s has a flourish that exists" % i)

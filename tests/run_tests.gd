@@ -413,7 +413,7 @@ func test_skills() -> void:
 		Actions.plant(pa, c)
 		check(Farming.state(Game.patches[pa.data.pid]) == "growing", "plant " + c)
 		Game.patches[pa.data.pid].dies_at = -1
-		check(until(func() -> bool: return Farming.state(Game.patches[pa.data.pid]) == "ready", 800), "grow " + c)
+		check(until(func() -> bool: Game.hp = 99; return Farming.state(Game.patches[pa.data.pid]) == "ready", 800), "grow " + c)
 		p.interact(pa, "Harvest")
 		check(until(func() -> bool: Game.hp = 99; return Farming.state(Game.patches[pa.data.pid]) == "empty", 60) and Game.count(d.gives) >= 5, "harvest " + c)
 	fresh()

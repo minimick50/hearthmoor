@@ -94,6 +94,7 @@ static func run(k: Pack, t: Node) -> void:
 	p.teleport(Vector2i(63, 76)); Game.inv.fill(null); Game.give("scrap_easy"); Game.flags["hunt_easy"] = {"left": 2, "kind": "follow", "n": 0, "hops": 3}
 	k.item_act("scrap_easy", 0, "Read"); p.teleport(Hunts.bird.tile); t.ticks(1); t.check(int(Hunts.now("easy").hops) == 2, "two more hops")
 	p.teleport(Vector2i(125, 60)); t.ticks(2); t.check(not Hunts.following(), "she doesn't wait for ever")
+	p.teleport(Vector2i(63, 76)); t.ticks(1)
 	k.item_act("scrap_easy", 0, "Read"); t.check(Hunts.following() and Hunts._hops == 2, "but she'll come back"); Hunts.send_away()
 	Game.flags["hunt_easy"] = {"left": 2, "kind": "dig", "n": 0}; k.item_act("scrap_easy", 0, "Read"); t.check(Hunts.following(), "a hunt from before 6.5 goes on with Duchess")
 	Hunts.send_away(); Game.flags.erase("hunt_easy"); Game.inv.fill(null)
