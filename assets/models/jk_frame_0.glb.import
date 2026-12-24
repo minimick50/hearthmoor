@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://q6nu7cielpqj"
-path="res://.godot/imported/jk_brazier_broken.glb-1cd93b24ec3d167840ccc92f9ba6e503.scn"
+uid="uid://dvfwtn1w6bo45"
+path="res://.godot/imported/jk_frame_0.glb-9baceb7afda9d220e1711df796239f09.scn"
 
 [deps]
 
-source_file="res://assets/models/jk_brazier_broken.glb"
-dest_files=["res://.godot/imported/jk_brazier_broken.glb-1cd93b24ec3d167840ccc92f9ba6e503.scn"]
+source_file="res://assets/models/jk_frame_0.glb"
+dest_files=["res://.godot/imported/jk_frame_0.glb-9baceb7afda9d220e1711df796239f09.scn"]
 
 [params]
 

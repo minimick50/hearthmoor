@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c7s0pd06c4qfq"
-path="res://.godot/imported/jk_brazier_cold.glb-07b66a12257a3cb90e223261b9d719a3.scn"
+uid="uid://kbdqfconrghv"
+path="res://.godot/imported/jk_moss.glb-9f32cc5ee087c19800e30f09edbd96ce.scn"
 
 [deps]
 
-source_file="res://assets/models/jk_brazier_cold.glb"
-dest_files=["res://.godot/imported/jk_brazier_cold.glb-07b66a12257a3cb90e223261b9d719a3.scn"]
+source_file="res://assets/items/jk_moss.glb"
+dest_files=["res://.godot/imported/jk_moss.glb-9f32cc5ee087c19800e30f09edbd96ce.scn"]
 
 [params]
 

@@ -91,7 +91,7 @@ Four quests go with them. Orla has lost her brother down there, and when he is b
 
 ### Old Jack's Yard
 
-Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack sits down in the snow, and you and five others keep four fires going until he gets up. Chop roots, carve them, feed the fires, mend them when he sneezes, and thaw anybody who freezes. It takes about six minutes and trains Woodcraft, Whittling, Kindling and Building. If you earn 300 points you get a parcel, and snowflakes to swap with Bridie Tinder for her winter things.
+Go through the frozen gate at the north-east corner of Hearthmoor, by the river, at any level. Old Jack is February, and a giant, and he sits down in the snow because he is cold. You and five others knit him a cardigan. Shear the four coloured sheep, and knit on the four frames: the ball on top of a frame is the colour that it wants next. He sneezes, so pick up the stitches when they run, carve another needle when one snaps, and wrap up anybody who freezes. When the last row is done, find the buttons in the snow and sew them on. It pays in Handcraft, Growing and Whittling, and Bridie swaps snowflakes for things to wear.
 
 The journal lists 30 starter tasks that lead you through most of the skills.
 

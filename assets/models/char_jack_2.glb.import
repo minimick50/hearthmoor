@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bwnmy4vdu7s4i"
-path="res://.godot/imported/jk_brazier_lit.glb-e66e841e947633285df8887b9518ccb9.scn"
+uid="uid://c8myplageac24"
+path="res://.godot/imported/char_jack_2.glb-e7b88ba055f062a9c9e2d06edb8e5b13.scn"
 
 [deps]
 
-source_file="res://assets/models/jk_brazier_lit.glb"
-dest_files=["res://.godot/imported/jk_brazier_lit.glb-e66e841e947633285df8887b9518ccb9.scn"]
+source_file="res://assets/models/char_jack_2.glb"
+dest_files=["res://.godot/imported/char_jack_2.glb-e7b88ba055f062a9c9e2d06edb8e5b13.scn"]
 
 [params]
 

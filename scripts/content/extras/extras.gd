@@ -20,7 +20,7 @@ static var PETS := {
 	"pet_cole": {"npc": {"model": "drake", "scale": 0.22}, "says": ["Coal has warmed your boots. From the inside.", "Coal is asleep in the fire, and snoring sparks."], "kill": ["matriarch", 200]},
 	"pet_knit": {"npc": {"model": "drake", "scale": 0.24}, "says": ["Purl has knitted you something. It has five sleeves.", "Purl breathes on your tea. It's warm again."], "kill": ["la_boss", 120]},
 	"pet_moth": {"npc": {"model": "butterfly", "tint": {"body": "#5a2f6a", "wing": "#b48ae0"}, "scale": 1.1, "float": true}, "says": ["Bombazine has a look at your ear.", "Bombazine bumps gently into the nearest light."], "from": "Mother Dimity, in the Moth Market"},
-	"pet_flake": {"npc": {"model": "slump", "scale": 0.34}, "says": ["Flake has sat on your foot. You can't feel your foot.", "Flake waves at a cloud."], "kill": ["jk_jack", 999999]},
+	"pet_flake": {"npc": {"model": "jack_5", "scale": 0.30}, "says": ["Flake has sat on your foot. You can't feel your foot.", "Flake waves at a cloud."], "kill": ["jk_jack", 999999]},
 	"pet_dinky": {"npc": {"model": "ra_dinky", "scale": 1.0}, "says": ["Dinky boils, very quietly, to show she can.", "Dinky has seen a hill. She's thinking about it.", "Toot."]},
 	"pet_barnacle": {"npc": {"model": "crab", "scale": 0.3}, "says": ["Barnacle has your shoelace, and won't be discussing it.", "Barnacle waves the big claw. You wave back. It wasn't waving at you."], "kill": ["gi_crab", 999999]},
 	"pet_smudge": {"npc": {"model": "dust_sheet", "scale": 0.42}, "says": ["Smudge has gone under the table, and thinks you can't see it.", "Smudge says boo. You say boo. Everybody is very happy."], "kill": ["n13_lady", 999999]},

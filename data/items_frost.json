@@ -1,20 +1,38 @@
 {
  "jk_logs": {
-  "name": "Frozen root",
-  "examine": "It'll burn. It'll complain first.",
+  "name": "Ember wool",
+  "examine": "Red all the way through, and still a bit warm from the sheep.",
   "value": 0,
-  "model": "logs",
-  "col": "#a8b8c4",
+  "model": "wool",
+  "col": "#c8443a",
   "col2": "#6b4a2b",
   "untradeable": true
  },
  "jk_kindling": {
-  "name": "Kindling",
-  "examine": "Small, dry and keen.",
+  "name": "Gold wool",
+  "examine": "It isn't gold. Don't tell the sheep.",
   "value": 0,
-  "model": "sticks",
-  "col": "#c8a878",
-  "col2": "#8a6238",
+  "model": "wool",
+  "col": "#e0b04a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "jk_moss": {
+  "name": "Moss wool",
+  "examine": "The green of the north side of everything.",
+  "value": 0,
+  "model": "wool",
+  "col": "#6a9a5a",
+  "col2": "#6b4a2b",
+  "untradeable": true
+ },
+ "jk_heather": {
+  "name": "Heather wool",
+  "examine": "The colour of the moor in August. The sheep has been lying in it.",
+  "value": 0,
+  "model": "wool",
+  "col": "#8a6ac0",
+  "col2": "#6b4a2b",
   "untradeable": true
  },
  "jk_parcel": {

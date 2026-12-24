@@ -11,14 +11,14 @@ static func run(t: Node, k: Pack) -> void:
 		t.near(gate)
 		k.act(gate, "Go-through")
 		t.check(k.here(), "through the gate")
-		for i: String in ["bronze_axe", "knife", "tinderbox", "hammer"]: Game.give(i)
+		for i: String in ["shears", "knife"]: Game.give(i)
 		t.ticks(14)
-		t.check(k._on and k._team.size() == k.HELPERS and k._cold > 900.0, "Jack sits down")
-		var had := float(Game.xp.firemaking)
+		t.check(k._on and k._team.size() == k.HELPERS and k._left > 100 and is_instance_valid(k._jack), "Jack sits down")
+		var had := float(Game.xp.crafting)
 		var began := Game.ticks
-		var r := _play(t, k, 1100)
+		var r := _play(t, k, 1300)
 		var took := Game.ticks - began
-		print("    level %2d: %d s, %d points, %s Kindling XP an hour" % [lv, took * 0.6, r, Ui.commas(int((float(Game.xp.firemaking) - had) / (took * 0.6) * 3600.0))])
+		print("    level %2d: %d s, %d points, %s Handcraft XP an hour" % [lv, took * 0.6, r, Ui.commas(int((float(Game.xp.crafting) - had) / (took * 0.6) * 3600.0))])
 		t.check(k._wait > 0 and took > 200, "he goes in the end, after %d ticks" % took)
 		t.check(r >= k.WANT and Game.owns("jk_parcel") and k.flag("jk_wins") == 1, "and there's a parcel, with %d points" % r)
 		k.item_act("jk_parcel", t.slot("jk_parcel"), "Open")
@@ -28,27 +28,42 @@ static func run(t: Node, k: Pack) -> void:
 	# Everything that can go wrong
 	t.ticks(k.REST + 2)
 	k._gust = Game.ticks + 9999
-	k._fires[0] = {"st": "broken", "fuel": 0}; k._paint(0)
+	k._frames[0].st = "snapped"; k._paint(0)
 	var o: WorldObject = k._objs[0]
 	var mends := int(Game.record.get("jackmend", {}).get("", 0))
-	t.check(o.options() == ["Mend"], "a broken brazier wants mending")
+	t.check(o.options() == ["Carve-a-needle"], "a frame with a snapped needle wants another")
 	for q: Dictionary in k._team: q.frozen = true; q.thaw = Game.ticks + 60
 	t.near(o)
-	k.act(o, "Mend")
-	t.until(func() -> bool: return k._fires[0].st != "broken", 20)
-	t.check(int(Game.record.get("jackmend", {}).get("", 0)) == mends + 1 , "and can be mended")
+	k.act(o, "Carve-a-needle")
+	t.until(func() -> bool: return k._frames[0].st != "snapped", 20)
+	t.check(int(Game.record.get("jackmend", {}).get("", 0)) == mends + 1 , "and gets one")
 	for q: Dictionary in k._team: q.frozen = false
 	var h: Dictionary = k._team[0]
 	h.frozen = true
 	h.thaw = Game.ticks + 500
 	t.near(h.n)
-	k.npc_act(h.n, "Thaw")
-	t.check(not h.frozen and Game.record.has("thaw"), "somebody frozen can be thawed")
+	k.npc_act(h.n, "Wrap-up")
+	t.check(not h.frozen and Game.record.has("thaw"), "somebody frozen can be wrapped up")
 	# The others keep it going by themselves, slowly.
 	k._gust = 0
-	var before: float = k._cold
+	var before: int = k._left
 	t.ticks(150)
-	t.check(k._cold < before, "the others do their share: %d to %d" % [before, k._cold])
+	t.check(k._left < before, "the others do their share: %d stitches left, and then %d" % [before, k._left])
+	# The wrong colour, stitches that run, and the buttons.
+	for q: Dictionary in k._team: q.frozen = true; q.thaw = Game.ticks + 400
+	k._gust = Game.ticks + 9999
+	k._frames[1].st = "knit"; k._frames[1].want = 2; k._paint(1); Game.inv.fill(null); Game.give("shears"); Game.give("knife"); Game.give("jk_logs", 3)
+	t.near(k._objs[1]); var left_: int = k._left; k.act(k._objs[1], "Knit"); t.ticks(6)
+	t.check(k._left == left_ and Game.count("jk_logs") == 3 and "moss" in t.log_lines[-1], "a frame only takes the colour it asks for")
+	k._frames[1].st = "loose"; k._frames[1].t = 0; k._paint(1); p.stop(); t.ticks(11)
+	t.check(k._left == left_ + 2, "dropped stitches run")
+	k.act(k._objs[1], "Pick-up-the-stitches"); t.until(func() -> bool: return k._frames[1].st == "knit", 12); t.check(k._frames[1].st == "knit", "until somebody picks them up")
+	k._left = 1; Game.give("jk_moss"); k.act(k._objs[1], "Knit"); t.until(func() -> bool: return k.sewing(), 12)
+	t.check(k.sewing() and k._found().size() == k.BUTTONS and k._worn == 4, "then Bridie throws the buttons")
+	k.act(k._found()[0], "Pick-up"); t.check(k._holding and k._found().size() == k.BUTTONS - 1, "one at a time")
+	t.near(k._jack); k.npc_act(k._jack, "Sew-on-a-button"); t.until(func() -> bool: return not k._holding, 12); t.check(k._buttons == k.BUTTONS - 1, "and sews one on")
+	k._buttons = 0; t.ticks(2); t.check(k._wait > 0 and not k.running(), "and that's that")
+	t.ticks(k.REST + 2); k._gust = Game.ticks + 9999
 	# Falling over costs nothing.
 	var coins := Game.count("coins")
 	Game.hp = 1
@@ -59,11 +74,12 @@ static func run(t: Node, k: Pack) -> void:
 	t.ticks(16)
 	k.act(t.obj("jk_out"), "Climb-out")
 	t.ticks(2)
-	t.check(not k._on and k._team.is_empty() and Hazard.live.is_empty() and not Game.world.npcs.any(func(n: Npc) -> bool: return n.id in ["jk_helper", "jk_jack"]) and not Game.has("jk_logs"), "leaving clears it all away")
+	t.check(not k._on and k._team.is_empty() and Hazard.live.is_empty() and not Game.world.npcs.any(func(n: Npc) -> bool: return n.id in ["jk_helper", "jk_jack"]) and not Game.has("jk_logs") and k._found().is_empty(), "leaving clears it all away")
 	await t.talk("jk_nan", {"got the tools": 1})
 	p.teleport(Vector2i(63, 65))
 	t.ticks(2)
 
+## Somebody who looks at what the frames want before they go for the wool.
 static func _play(t: Node, k: Pack, most: int) -> int:
 	var p: Player = Game.player
 	for i in most:
@@ -77,20 +93,19 @@ static func _play(t: Node, k: Pack, most: int) -> int:
 				if not bad.has(q): p.walk_to(q); break
 		elif p.activity.is_null() and p.path.is_empty() and p.target == null:
 			var frozen: Array = k._team.filter(func(h: Dictionary) -> bool: return h.frozen)
-			var need: Array = range(4).filter(func(f: int) -> bool: return k._fires[f].st != "lit")
-			if not frozen.is_empty(): p.interact(frozen[0].n, "Thaw")
+			var need: Array = range(4).filter(func(f: int) -> bool: return k._frames[f].st != "knit")
+			var can: Array = range(4).filter(func(f: int) -> bool: return Game.count(k.WOOL[int(k._frames[f].want)]) > 0)
+			if k.sewing():
+				if k._holding: p.interact(k._jack, "Sew-on-a-button")
+				elif not k._found().is_empty(): p.interact(k._found()[0], "Pick-up")
+			elif not frozen.is_empty(): p.interact(frozen[0].n, "Wrap-up")
 			elif not need.is_empty(): p.interact(k._objs[need[0]], k._objs[need[0]].options()[0])
-			elif Game.count("jk_kindling") >= 1 and Game.count("jk_logs") == 0:
-				var l: Array = range(4)
-				l.sort_custom(func(a: int, b: int) -> bool: return k._fires[a].fuel < k._fires[b].fuel)
-				p.interact(k._objs[l[0]], "Feed")
-			elif Game.count("jk_logs") >= 8: k._carve()
-			else: p.interact(k._nearest(p.tile), "Chop")
-		elif not p.activity.is_null() and Game.count("jk_logs") >= 8 and Game.count("jk_kindling") == 0 and p.model.loop_anim == "chop": p.stop()
-		if OS.has_environment("JK") and i % 25 == 0: print(i, " ", p.tile - k.org(), " cold ", int(k._cold), " lit ", k.lit(), " pts ", k._points, " logs ", Game.count("jk_logs"), " kin ", Game.count("jk_kindling"), " tgt ", p.target.id if p.target else "-", " act ", not p.activity.is_null(), " frozen ", k._team.filter(func(h: Dictionary) -> bool: return h.frozen).size())
+			elif not can.is_empty(): p.interact(k._objs[can[0]], "Knit")
+			else: p.interact(k._sheep(int(k._frames[0].want)), "Shear")
+		elif not p.activity.is_null() and p.face_target is WorldObject and p.face_target.id == "jk_roots" and Game.count(k.WOOL[int(p.face_target.data.k)]) >= 10: p.stop()
 		Game.energy = 100.0
 		t.ticks(1)
-		if k._wait > 0: return score
+		if k._wait > 0: return maxi(score, k._points)
 	return k._points
 
 static func shots(t: Node, k: Pack) -> void:
@@ -104,7 +119,10 @@ static func shots(t: Node, k: Pack) -> void:
 	var c: Vector2i = k.org()
 	t.go(c.x + 18, c.y + 21, 0, 50, 19)
 	await t.snap("j_sit", 9.0)
-	k._fires[0] = {"st": "broken", "fuel": 0}; k._paint(0)
+	k._frames[0].st = "loose"; k._paint(0); k._left = 50
 	k._gust = 0
 	t.go(c.x + 12, c.y + 11, 0, 48, 14)
-	await t.snap("j_fire", 6.0)
+	await t.snap("j_frame", 6.0)
+	k._left = 1; k._stitch(1)
+	t.go(c.x + 18, c.y + 20, 0, 40, 13)
+	await t.snap("j_buttons", 5.0)
