@@ -210,7 +210,7 @@ func refresh_combat() -> void:
 	_thread(c, Rect2(10, 106, 216, 5), Moods.along())
 	var m := Sets.on()
 	if m != "": _line(c, "%s set: %s" % [Sets.title(m), Sets.ALL[m][0]], 114, Color("#ffd98a"))
-	else: _line(c, "No set bonus. Match your hat, hearthplate and stovepipes.", 114, Color("#a894c4"))
+	else: _line(c, "No set bonus. Match what's on your head, body and legs.", 114, Color("#a894c4"))
 	Ui.label(c, "How are you feeling?", Vector2(0, 152), Ui.CREAM, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in Moods.ALL.size():
 		var b := Ui.button(c, Moods.ALL[i][0], Rect2(10 + (i % 2) * 110, 178 + (i / 2) * 34, 106, 31), func() -> void: Game.combat_style = i; refresh_combat(), 16)

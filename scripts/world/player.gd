@@ -86,7 +86,7 @@ func sidestep() -> void:
 func attack_range() -> int:
 	if spell != "" or Game.autocast != "": return 9
 	var w := Game.weapon()
-	if w.has("range"): return int(w.range)
+	if w.has("range"): return int(w.range) + int(Sets.effect("far"))
 	return 1
 
 func in_reach() -> bool:

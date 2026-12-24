@@ -782,7 +782,7 @@ static func can_cast(id: String, quiet := false) -> bool:
 
 static func spend_runes(id: String) -> void:
 	var s := DB.spell(id)
-	if Knacks.lucky("magic"): return
+	if Knacks.lucky("magic") or Sets.spares("motes"): return
 	Charms.pay(s.runes)
 
 static func cast_self(id: String) -> void:

@@ -153,18 +153,14 @@ Whatever you use for long enough begins to **fit your hand**, and then you aim b
 
 Nobody in Hearthmoor ever made a sword. Smiths make things for kitchens, and make them big: paring knives (quick), carvers, cleavers (never a light blow), bread knives (they go there and back), skewers to throw, and pot lids.
 
-A kettle hat, a hearthplate and stovepipes in the same metal make a **set**, and a set does something extra, all the time. Any weapon goes with any set.
+Three things that match, on your head, your body and your legs, make a **set**, and a set does something extra, all the time. Any weapon goes with any set. There are 25 of them, and each piece says what its set does. The first few:
 
-| Set | What it does |
-|---|---|
-| Bronze | You mend faster: 1 Heart every 12 seconds |
-| Iron | Everything that hits you hits 5% softer |
-| Steel | You hit 5% harder |
-| Dusksteel | 1 hit in 10 misses you completely |
-| Nightsteel | 1 blow in 10 lands twice |
-| Sunsteel | Beating something gives you back 10% of your Heart |
-
-There are six more, further on. Rest the mouse on a piece to see what its set does.
+| Metal | | Hide | | Robes | |
+|---|---|---|---|---|---|
+| Bronze | You mend faster | Leather | 1 shot in 5 uses nothing up | Apprentice | 1 spell in 5 uses no motes |
+| Iron | Hits on you are 5% softer | Riveted | You aim 5% better | Silkweave | You hit 5% harder |
+| Steel | You hit 5% harder | Wolfhide | You shoot 2 paces further | Owlfeather | 1 blow in 10 lands twice |
+| Dusksteel | 1 hit in 10 misses you | Drakehide | 1 hit in 10 misses you | Duskweave | Hits on you are 15% softer |
 
 You hit back by yourself, and that will do for small things. Anything bigger draws back now and then for a **heavy blow**. A ring closes round it, and you have time for one answer:
 

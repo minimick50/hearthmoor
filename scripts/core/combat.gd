@@ -19,7 +19,7 @@ const START := 9
 static func effective(stat: String) -> int: return int(floorf(Game.cur(stat) * prayer_mult(stat))) + START
 
 static func attack_roll(kind: String) -> int:
-	var sure := Moods.aim() * Moods.handy()
+	var sure := Moods.aim() * Moods.handy() * Sets.aim()
 	match kind:
 		"ranged": return int(effective("ranged") * (Game.bonus("atk_ranged") + 64) * sure)
 		"magic": return int(effective("magic") * (Game.bonus("atk_magic") + 64) * sure)
@@ -85,9 +85,10 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 			return false
 		var from := "weapon" if thrown else "ammo"
 		var am: Dictionary = Game.equip[from]
-		if not Knacks.lucky("ranged"): am.qty = int(am.qty) - 1
+		var spent := not Knacks.lucky("ranged") and not Sets.spares("arrows")
+		if spent: am.qty = int(am.qty) - 1
 		out_of = am.qty <= 0
-		if not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
+		if spent and not thrown and randf() < 0.75: Game.world.later(3, func() -> void: Game.world.drop_item(am.id, 1, n.tile))
 	p.attack_cd = speed
 	Vows.hitting(n)
 	var sp := {}

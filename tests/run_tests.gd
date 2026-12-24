@@ -518,19 +518,19 @@ func test_combat() -> void:
 	Game.combat_style = Moods.CROSS; check(Combat.heft("melee") > calm_[0] and Combat.defence_roll("melee") < calm_[1], "cross")
 	Game.combat_style = Moods.STUBBORN; check(Combat.heft("melee") < calm_[0] and Combat.defence_roll("melee") > calm_[1], "stubborn")
 	Beat.reset(); Beat._go(1); check(Beat.swing == 1, "a good answer is a bead"); Game.combat_style = Moods.SHOWY; Beat._go(1); check(Beat.swing == 3, "two, for somebody who's showing off"); Beat._go(-2); check(Beat.swing == 0, "and one wrong one is all of them"); Game.combat_style = 0
-	# Sets: three pieces of one metal, whatever is in your hands and whatever the time is.
+	# Sets: three pieces that match, whatever is in your hands and whatever the time is.
 	for m: String in Sets.ALL:
 		var kit := {}
-		for sl: String in Sets.PARTS: kit[sl] = {"id": m + "_" + Sets.PARTS[sl], "qty": 1}; check(DB.items.has(kit[sl].id) and Sets.of(kit[sl].id) == m, "%s is a piece of the %s set" % [kit[sl].id, m])
+		for k in 3: var sl: String = Sets.SLOTS[k]; kit[sl] = {"id": Sets.pieces(m)[k], "qty": 1}; check(DB.items[kit[sl].id].equip.slot == sl, "%s goes on the %s" % [kit[sl].id, sl]); check(DB.items.has(kit[sl].id) and Sets.of(kit[sl].id) == m, "%s is a piece of the %s set" % [kit[sl].id, m])
 		Game.equip = kit
-		check(Sets.on() == m and ItemSlot.details(m + "_helm").any(func(l: Array) -> bool: return Sets.ALL[m][0] in l[0]), "the %s set: %s" % [m, Sets.ALL[m][0]])
+		check(Sets.on() == m and ItemSlot.details(kit.head.id).any(func(l: Array) -> bool: return Sets.ALL[m][0] in l[0]), "the %s set: %s" % [m, Sets.ALL[m][0]])
 		Game.hud.panels.refresh_combat()
 		for l: Label in Game.hud.panels.tabs["combat"].find_children("*", "Label", true, false): if Sets.ALL[m][0] in l.text and not l.is_queued_for_deletion(): check(Ui.font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, 214, 15).y <= 2.2 * Ui.font.get_height(15), "%s fits on two lines" % l.text)
 		var was_h := Hours.held; var same_ := []
-		for h in 10: Hours.held = h / 10.0; same_.append([Combat.heft("melee"), Combat.defence_roll("melee"), Sets.on()])
+		for h in 10: Hours.held = h / 10.0; same_.append([Combat.heft("melee"), Combat.attack_roll("ranged"), Combat.defence_roll("melee"), Sets.on()])
 		Hours.held = was_h; check(same_.all(func(q: Array) -> bool: return q == same_[0]), "and it's the same all day and all night")
 		Game.equip.erase("legs"); check(Sets.on() == "" and Sets.count(m) == 2, "two pieces are only two pieces")
-	var wear := func(m: String) -> void: for sl: String in Sets.PARTS: Game.equip[sl] = {"id": m + "_" + Sets.PARTS[sl], "qty": 1}
+	var wear := func(m: String) -> void: for k in 3: Game.equip[Sets.SLOTS[k]] = {"id": Sets.pieces(m)[k], "qty": 1}
 	wear.call("iron"); var soft := 0; seed(3)
 	for i in 4000: soft += Sets.softer(10)
 	check(absf(soft / 40000.0 - 0.95) < 0.02, "iron takes a twentieth off: %.3f" % (soft / 40000.0)); wear.call("cobalt"); var none_ := 0
@@ -541,6 +541,18 @@ func test_combat() -> void:
 	wear.call("steel"); var hard_ := Combat.heft("melee"); Game.equip.erase("legs"); check(hard_ > Combat.heft("melee") * 1.04, "steel hits harder")
 	wear.call("sunsteel"); Game.hp = 20; Sets.beaten(); check(Game.hp == 20 + ceili(Game.max_hp() * 0.1), "sunsteel gives some Heart back")
 	wear.call("bronze"); Game.hp = 20; p.stop(); ticks(45); check(Game.hp >= 22, "bronze mends")
+	wear.call("ibex"); var sure_ := Combat.attack_roll("ranged"); Game.equip.legs.id = "dapplehide_chaps"; check(sure_ > Combat.attack_roll("ranged") * 1.08, "ibex aims better")
+	Game.equip.weapon = {"id": "maple_shortbow", "qty": 1}; var paces := p.attack_range(); wear.call("wolfhide"); check(p.attack_range() == paces + 2, "wolfhide shoots further: %d" % p.attack_range())
+	wear.call("leather"); Game.equip["ammo"] = {"id": "bronze_arrow", "qty": 1000}; for g: GroundItem in w.ground_items.duplicate(): w.remove_ground(g)
+	var mark := npc("golem"); near(mark); for i in 300: mark.dead = false; mark.hp = mark.max_hp; Combat.player_attack(p, mark)
+	check(absi(int(Game.equip.ammo.qty) - 760) < 45, "1 shot in 5 uses nothing up, in leather: %d left of 1000" % Game.equip.ammo.qty); ticks(6)
+	var lying := 0
+	for g: GroundItem in w.ground_items: if g.id == "bronze_arrow": lying += g.qty
+	check(lying > 100 and lying + int(Game.equip.ammo.qty) <= 1000, "and nobody ends up with more arrows than they had: %d" % (lying + int(Game.equip.ammo.qty))); for g: GroundItem in w.ground_items.duplicate(): w.remove_ground(g)
+	mark.dead = false; mark.hp = mark.max_hp; Game.equip.erase("ammo"); Game.equip.erase("weapon"); wear.call("apprentice"); Game.inv.fill(null); Game.add_item("air_rune", 5000); Game.add_item("mind_rune", 1000)
+	for i in 500: Actions.spend_runes("air_strike")
+	check(absi(Game.count("mind_rune") - 600) < 45, "1 spell in 5 uses no motes: %d left of 1000" % Game.count("mind_rune")); Game.inv.fill(null)
+	Game.equip.erase("legs"); var plain_ := Combat.heft("magic", "fire_blast"); wear.call("stargazer"); check(Combat.heft("magic", "fire_blast") > plain_ * 1.09, "a stargazer's spells are heavier")
 	wear.call("clinker"); var g_ := npc("golem"); near(g_); g_.hp = g_.max_hp; Sets.burn(20, g_); check(g_.hp == g_.max_hp - 4, "clinker's hot"); g_.hp = g_.max_hp; p.stop()
 	Game.equip = {"weapon": {"id": "steel_greatsword", "qty": 1}}; var cow_ := npc("cow"); near(cow_); cow_.max_hp = 500; cow_.hp = 500; var hits := 0
 	for i in 30: cow_.dead = false; Combat.player_attack(p, cow_); ticks(3)
