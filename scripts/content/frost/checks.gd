@@ -46,8 +46,9 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(not h.frozen and Game.record.has("thaw"), "somebody frozen can be wrapped up")
 	# The others keep it going by themselves, slowly.
 	k._gust = 0
+	k._left = k.STITCHES
 	var before: int = k._left
-	t.ticks(220)
+	for i in 44: Game.hp = Game.max_hp(); t.ticks(5)
 	t.check(k._left < before, "the others do their share: %d stitches left, and then %d" % [before, k._left])
 	# The wrong colour, stitches that run, and the buttons.
 	for q: Dictionary in k._team: q.frozen = true; q.thaw = Game.ticks + 400

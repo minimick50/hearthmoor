@@ -110,12 +110,15 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - Its own numbers for the first trees, rocks, fish, spells and recipes. Levels only went down, so nobody lost anything. Dusksteel and nightsteel are still "cobalt" and "verdite" inside the game: use `DB.metal(id)` to show them.
 - The Pegboard was the Exchange (`Exchange` in the code). Falling over: `Fallen`.
 
-## 6.3: still to come (on the branch `next`, not released yet)
+## 6.3: things to do that are its own
 
-Done so far: Coaxing instead of trapping (`Hunter` in the code, models in `tools/packs/coax.py`), mote wells that run high in their own weather and at their own hour (`Wells`), and own numbers for the first monsters, gems and logs.
+- **Coaxing** instead of trapping (`Hunter` in the code, models in `tools/packs/coax.py`): put out what an animal likes, sit down close by, and greet it when it comes.
+- **Noticing**, the 25th skill (`scripts/content/notice/`). The first close look at anything teaches something (`Packs.looked`), small things turn up in the grass as you walk, 36 of them are things that somebody lost (a bit each in `Game.flags.curios`, so new ones go at the end), and Iris Peep plays I spy with the lines that things are examined with. A new skill needs a row in `DB.SKILLS`, `SKILL_COL`, `SKILL_ICON`, `SKILL_NAMES`, `SKILL_GROUPS`, `Knacks.ROWS`, `WAYS` in trades and in stair, `SAYS` in hearth, `HOW` and `unlocks` in windows, a mantle in `items_mastery.json` and two jingles.
+- **Old Jack's Yard**: the six of you knit him a cardigan. Ids are the old ones (`jk_fire` is a frame, `jk_roots` a sheep, `jk_logs` and `jk_kindling` two of the wools), so that tasks and saves go on working.
+- **Vows are promises** (`scripts/core/vows.gd`). Four kinds can be broken, which puts the vow out and costs a tenth of the candle. Three only hold while something is so. Wards cost nothing until they stop a blow, and then by how heavy it was: anything that a ward can stop has to go through `Vows.warded`.
+- **The bank is a Left Luggage**, with porters. `bank_booth`, `bank_chest` and `Game.bank` are still called that inside the game. Models in `tools/packs/suitcases.py`.
+- **Draughts are brewed over a fire** in one go. `DB._over_the_fire` makes those recipes from the old ones. The old half-made draughts can still be finished by hand, and nobody can make new ones.
+- **Mote wells** run high in their own weather and at their own hour (`Wells`).
+- Own numbers for the first monsters, gems and logs. Errands and grapnels at sea, a dinghy, a smack and a packet, Who's Who for the rankings, and quests that say how long they take in words.
 
-Still to do:
-- Old Jack's Yard is the example's winter event with other names. Plan: the six of you knit a cold giant a cardigan, and he gets up when it reaches his neck. Keep the ids, the shop, the points and the tasks.
-- Noticing, a 25th skill that the example has nothing like. It is learned by looking at things, and shows you small things that others walk past. Needs an icon, a mantle, a knack, lines in the guide, and room in the skills page. `DB.SKILLS` is used in about forty places, and the tests count 24.
-- A second look at vows and wards, brewing, sailing words and kinds of weapon.
-- Then the full tests, and release 6.3.0.
+Still close to the example, for another time: the four ways to fight and which skill each one trains, and weapons and armour that come in six metals.

@@ -133,7 +133,7 @@ Some things only happen at certain times:
 
 - **At first light** there is dew on the grass. Bring an empty vial. Drink it, or pour it over something that is growing.
 - **At dusk** people come out to sit by the Hearth.
-- **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Silas Sconce, at the corner of the square, would like to know who. (Level 5 Trapping, and a butterfly net.)
+- **After dark** there are moths, all over the moor, and somebody has been stealing the lamplight in Hearthmoor. Silas Sconce, at the corner of the square, would like to know who. (Level 5 Coaxing, and a butterfly net.)
 
 People do something about it. When it rains, umbrellas go up, or whatever was nearest. After dark there are lanterns, and in the snow there are scarves. Rain leaves puddles, snow and sand keep your footprints for a while, there are butterflies by day and fireflies by night, and sparrows get out of your way.
 

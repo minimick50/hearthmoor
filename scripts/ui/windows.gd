@@ -331,7 +331,7 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 	var cols := mini(6, maxi(3, list.size()))
 	var rows := ceili(list.size() / float(cols))
 	var s := Vector2(cols * 84 + 44, minf(130 + rows * 94, 470))
-	open("make", "What would you like to %s?" % ("make" if list.size() > 1 else String(list[0].verb).get_slice(" ", 0)), Vector2(maxf(s.x, 380), s.y))
+	open("make", "What will you %s?" % ("make" if list.size() > 1 else String(list[0].verb).get_slice(" ", 0)), Vector2(maxf(s.x, 380), s.y))
 	var v := Ui.scroll(win, Rect2(20, 46, win.size.x - 34, s.y - 104))
 	var g := GridContainer.new()
 	g.columns = cols

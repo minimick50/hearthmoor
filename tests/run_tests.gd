@@ -574,7 +574,7 @@ func test_bags() -> void:
 	await get_tree().process_frame
 	check(Game.hud.side_count.text == "%d/%d" % [Game.INV_SIZE, Game.INV_SIZE], "the satchel says how full it is: %s" % Game.hud.side_count.text)
 	Game.no_room(); check(("(%d of %d)" % [Game.INV_SIZE, Game.INV_SIZE]) in log_lines[-1], "so does whoever can't give you something: %s" % log_lines[-1])
-	Game.give("trout"); check(Game.owned("trout") == 1 and "went to your bank" in log_lines[-1], "what doesn't fit goes to the bank, and it says so")
+	Game.give("trout"); check(Game.owned("trout") == 1 and "went to Left Luggage" in log_lines[-1], "what doesn't fit goes to Left Luggage, and it says so")
 	Game.inv.fill(null)
 	Game.inv_changed.emit()
 	for id: String in Charms.CARRIERS.keys() + ["coal_sack", "water_flask"]:
@@ -1194,7 +1194,7 @@ func test_fixes() -> void:
 	fresh(50)
 	Game.add_item("bread", Game.INV_SIZE)
 	Game.give("champion_cape"); Game.give("coins", 5000)
-	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to your bank" in log_lines[-1], "what doesn't fit goes to the bank, with a message")
+	check(Game.bank_index("champion_cape") >= 0 and int(Game.bank[Game.bank_index("coins")].qty) == 5000 and "went to Left Luggage" in log_lines[-1], "what doesn't fit goes to the bank, with a message")
 	fresh(70); Game.quests.king = 100
 	await talk("priest", {})
 	check(Game.has("champion_cape"), "Father Aldous replaces a lost cape")

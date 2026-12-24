@@ -821,7 +821,7 @@ func market() -> void:
 	check(Game.offers[2] != null and int(Game.offers[2].qty) == 3 and Game.count("shark") == 1, "three of four grinners")
 	# Collecting, while things are being sold.
 	check(await until(func() -> bool: return not m._all.disabled, 20.0), "something sells")
-	await press_button("Collect all")
+	await press_button("Take all")
 	check(Game.offers.all(func(o: Variant) -> bool: return o == null or (int(o.gold) == 0 and int(o["items"]) == 0) or int(o.done) < int(o.qty)), "and is collected")
 	# By touch.
 	await press_button("Buy")
