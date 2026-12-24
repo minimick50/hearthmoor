@@ -22,6 +22,7 @@ var _birds: Array = []
 var _warm := 4
 
 func _ready() -> void:
+	one = self
 	if DisplayServer.get_name() == "headless": return
 	for q: Array in [["puddle", 0, 34, Vector2(1.0, 1.0), 2], ["print", 1, 44, Vector2(0.17, 0.34), 2], ["butterfly", 2, 11, Vector2(0.25, 0.22), 6], ["firefly", 3, 26, Vector2(0.34, 0.34), 6]]:
 		var m := MultiMesh.new()
@@ -202,10 +203,12 @@ func _close(at: Vector3, r: float) -> bool:
 	return Game.world.friends.any(func(o: Friend) -> bool: return Vector2(o.position.x - at.x, o.position.z - at.z).length() < r)
 
 # ---------------------------------------------------------------- people
-static var _glow: ArrayMesh
-static var _shine: StandardMaterial3D
+static var one: Life
+var _glow: ArrayMesh
+var _shine: StandardMaterial3D
 ## The light round a lantern, which is a picture of light and not a real one: a real one for everybody in the square would be a lot to ask.
-static func halo() -> MeshInstance3D:
+static func halo() -> MeshInstance3D: return one._halo()
+func _halo() -> MeshInstance3D:
 	if _glow == null:
 		var warm := Color("#ffb45a")
 		var l: Array = []
