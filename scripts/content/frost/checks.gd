@@ -47,7 +47,7 @@ static func run(t: Node, k: Pack) -> void:
 	# The others keep it going by themselves, slowly.
 	k._gust = 0
 	var before: int = k._left
-	t.ticks(150)
+	t.ticks(220)
 	t.check(k._left < before, "the others do their share: %d stitches left, and then %d" % [before, k._left])
 	# The wrong colour, stitches that run, and the buttons.
 	for q: Dictionary in k._team: q.frozen = true; q.thaw = Game.ticks + 400
@@ -55,7 +55,7 @@ static func run(t: Node, k: Pack) -> void:
 	k._frames[1].st = "knit"; k._frames[1].want = 2; k._paint(1); Game.inv.fill(null); Game.give("shears"); Game.give("knife"); Game.give("jk_logs", 3)
 	t.near(k._objs[1]); var left_: int = k._left; k.act(k._objs[1], "Knit"); t.ticks(6)
 	t.check(k._left == left_ and Game.count("jk_logs") == 3 and "moss" in t.log_lines[-1], "a frame only takes the colour it asks for")
-	k._frames[1].st = "loose"; k._frames[1].t = 0; k._paint(1); p.stop(); t.ticks(11)
+	k._frames[1].st = "loose"; k._frames[1].t = 0; k._paint(1); p.stop(); t.ticks(17)
 	t.check(k._left == left_ + 2, "dropped stitches run")
 	k.act(k._objs[1], "Pick-up-the-stitches"); t.until(func() -> bool: return k._frames[1].st == "knit", 12); t.check(k._frames[1].st == "knit", "until somebody picks them up")
 	k._left = 1; Game.give("jk_moss"); k.act(k._objs[1], "Knit"); t.until(func() -> bool: return k.sewing(), 12)

@@ -209,7 +209,7 @@ func _run() -> void:
 	for f: Dictionary in _frames:
 		if f.st != "loose": continue
 		f.t = int(f.t) + 1
-		if int(f.t) % 5 == 0: _left = mini(STITCHES, _left + 1)
+		if int(f.t) % 8 == 0: _left = mini(STITCHES, _left + 1)
 
 ## One stitch in the right colour.
 func _stitch(i: int) -> void:
@@ -285,8 +285,10 @@ func _help(h: Dictionary) -> void:
 		"shear":
 			if h.bag >= STRIPE:
 				h.job = "knit"
-				_go(h, _objs[_wants(h.wool, h.frame)])
 				h.frame = _wants(h.wool, h.frame)
+				# Somebody who has seen that a frame is in trouble goes there first, if nobody else is on the way.
+				for i in 4: if _frames[i].st != "knit" and randf() < 0.6 and not _team.any(func(q: Dictionary) -> bool: return q != h and q.job == "knit" and int(q.frame) == i): h.frame = i; break
+				_go(h, _objs[h.frame])
 				return
 			var o: WorldObject = _sheep(h.wool)
 			if n.dist(o.tile) > 1: _go(h, o); return
@@ -549,7 +551,7 @@ func _show() -> void:
 		_panel = Control.new()
 		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		Game.hud.add_child(_panel)
-		_label = Ui.label(_panel, "", Vector2(307, 62), Color("#fff4d8"), 20, 660, HORIZONTAL_ALIGNMENT_CENTER)
+		_label = Ui.label(_panel, "", Vector2(307, 72), Color("#fff4d8"), 20, 660, HORIZONTAL_ALIGNMENT_CENTER)
 		_label.add_theme_color_override("font_outline_color", Color("#2a1c3a")); _label.add_theme_constant_override("outline_size", 6)
 	_label.text = "Old Jack will sit down in %d seconds" % ceili(_wait * DB.TICK) if _wait > 0 else ("The cardigan: %d%%     Points: %d%s" % [roundi(done() * 100.0), _points, ("" if _points >= WANT else " of %d" % WANT) + "\nWanted: " + ", ".join(_frames.map(func(f: Dictionary) -> String: return COLOURS[int(f.want)] if f.st == "knit" else "help!"))] if _left > 0 else "Buttons to go: %d%s     Points: %d" % [_buttons, ". You've got one" if _holding else "", _points])
 
