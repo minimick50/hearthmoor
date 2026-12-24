@@ -333,6 +333,7 @@ func equip_slot(i: int) -> void:
 		if not it.get("magic_staff", false): autocast = ""
 	Sfx.play("click")
 	note("equip", s.id)
+	Sets.dressed(slot)
 	inv_changed.emit()
 	equip_changed.emit()
 	stats_changed.emit()

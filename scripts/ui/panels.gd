@@ -208,9 +208,9 @@ func refresh_combat() -> void:
 	# How well it fits, with a thread that gets longer.
 	Ui.label(c, Moods.USED[Moods.rank()][1], Vector2(10, 86), Color("#c9b6e0"), 15, 218)
 	_thread(c, Rect2(10, 106, 216, 5), Moods.along())
-	var m := Metals.striking()
-	var it: String = "" if m == "" else (DB.item_name(Game.equip.weapon.id) if not w.has("range") or w.get("thrown", false) else DB.item_name(Game.equip.ammo.id))
-	if m != "": _line(c, Metals.OF[m][0] + (" It's awake." if Metals.BEST.has(m) and Metals.awake(m) else ""), 114, Color("#ffd98a") if Metals.awake(m) else Color("#a894c4")).tooltip_text = it
+	var m := Sets.on()
+	if m != "": _line(c, "%s set: %s" % [Sets.title(m), Sets.ALL[m][0]], 114, Color("#ffd98a"))
+	else: _line(c, "No set bonus. Match your hat, hearthplate and stovepipes.", 114, Color("#a894c4"))
 	Ui.label(c, "How are you feeling?", Vector2(0, 152), Ui.CREAM, 18, 236, HORIZONTAL_ALIGNMENT_CENTER)
 	for i in Moods.ALL.size():
 		var b := Ui.button(c, Moods.ALL[i][0], Rect2(10 + (i % 2) * 110, 178 + (i / 2) * 34, 106, 31), func() -> void: Game.combat_style = i; refresh_combat(), 16)

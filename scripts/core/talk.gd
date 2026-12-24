@@ -80,8 +80,8 @@ func run(id: String, opt: String) -> void:
 						await npc("Then somebody came in and said, have you got one of those, but for a wolf? So I made it bigger. I've not made a small one since.")
 						await npc("Pick one you like, and stick with it. It'll be awkward for a week. Then it starts to fit your hand, and you'd never swap. It doesn't mind if you change the metal.")
 					2:
-						await npc("Bronze rings, and it puts them off. Iron's cold, and anything that ought to be dead can't stand it. Steel keeps its edge.")
-						await npc("Dusksteel's best at dusk and dawn. Nightsteel, after dark, or down a hole. Sunsteel wants the sun on it. So look at the sky before you go out, and at your feet before you go down.")
+						await npc("A better metal's better. That's most of it. But wear the hat, the hearthplate and the stovepipes in the same one, and you get something extra. All day, every day.")
+						await npc("It says what on each piece. Nobody knows why it works. I think they like to match.")
 					_: break
 		"gardener":
 			await npc("Hello, dear! Help yourself to the patches. They're anybody's.")

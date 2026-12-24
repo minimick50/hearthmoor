@@ -196,6 +196,7 @@ func _act() -> void:
 func hurt(n: int, from: Npc = null) -> void:
 	if dying: return
 	if from != null and n > 0 and Knacks.lucky("defence"): n = 0
+	if from != null: n = Sets.softer(n)
 	n = mini(n, Game.hp)
 	Game.hp -= n
 	last_hit_tick = Game.ticks
@@ -204,6 +205,7 @@ func hurt(n: int, from: Npc = null) -> void:
 	if from != null:
 		under_attack_by = from
 		Moods.hurt(n, from)
+		Sets.burn(n, from)
 		if Game.auto_retaliate and target == null and path.is_empty() and not dying and busy == 0:
 			stop_activity()
 			target = from

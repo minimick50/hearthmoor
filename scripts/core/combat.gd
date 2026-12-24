@@ -29,15 +29,15 @@ static func max_hit(kind: String, spell := "") -> int: return int(heft(kind, spe
 ## The hardest that you can hit, before it is rounded. Which way it is rounded is a matter of luck, so that every little counts.
 static func heft(kind: String, spell := "") -> float:
 	match kind:
-		"ranged": return (effective("ranged") * (Game.bonus("rstr") + 64) + 320) / 640.0 * Moods.weight()
-		"magic": return DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight()
-	return (effective("strength") * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength") * Moods.weight()
+		"ranged": return (effective("ranged") * (Game.bonus("rstr") + 64) + 320) / 640.0 * Moods.weight() * Sets.hard()
+		"magic": return DB.spell(spell).max * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight() * Sets.hard()
+	return (effective("strength") * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength") * Moods.weight() * Sets.hard()
 static func lucky(n: float) -> int: return int(n) + (1 if randf() < n - int(n) else 0)
 
 static func defence_roll(kind: String) -> int:
 	var d := effective("defence")
 	if kind == "magic": d = int(0.7 * effective("magic") + 0.3 * d)
-	return int(d * (Game.bonus("def_" + kind) + 64) * Moods.guard() * Metals.guard())
+	return int(d * (Game.bonus("def_" + kind) + 64) * Moods.guard())
 
 ## guard in a monster's row makes it harder or easier to hit with one kind of attack: {"melee": 1.0, "ranged": 1.4, "magic": 0.6}.
 static func npc_def_roll(n: Npc, kind := "melee") -> int: return int((int(n.def.def) + 9) * 64 * float(n.def.get("guard", {}).get(kind, 1.0)))
@@ -105,12 +105,14 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 	var dmg := 0
 	var weak := weak_to(n, spell)
 	var beat := Beat.reward(n)
-	var after := hunting(n) * (Metals.more(n) if kind != "magic" else 1.0)
+	var after := hunting(n)
 	# A bread knife goes there, and then it comes back.
 	var saws: bool = kind == "melee" and Game.weapon().get("model", "") == "breadknife"
+	# A cleaver never lands lightly.
+	var cleaves: bool = kind == "melee" and Game.weapon().get("model", "") == "cleaver"
 	var hit: bool = randf() < hit_chance(attack_roll(kind) * after * (1.3 if weak else 1.0) * float(sp.get("acc", 1.0)), npc_def_roll(n, kind)) or sp.get("sure", false) or beat[1]
 	var top := lucky(heft(kind, spell) * after * (1.2 if weak else 1.0) * float(sp.get("dmg", 1.0)) * float(beat[0]) * (0.55 if saws else 1.0))
-	if hit: dmg = randi_range(maxi(1 if top > 0 else 0, int(top * Metals.least()) if kind != "magic" else 0), top)
+	if hit: dmg = randi_range(maxi(1 if top > 0 else 0, int(top * 0.34) if cleaves else 0), top)
 	dmg = mini(dmg, n.hp)
 	var delay := 0
 	match kind:
@@ -152,7 +154,9 @@ static func player_attack(p: Player, n: Npc, once := "") -> bool:
 		Game.world.later(1, func() -> void: if is_instance_valid(n): land(p, n, back, kind, back > 0))
 	if hit and dmg > 0:
 		Moods.used()
-		if kind != "magic": Metals.ring(n)
+		if Sets.twice():
+			var second := randi_range(1, top)
+			Game.world.later(delay + 1, func() -> void: if is_instance_valid(n): land(p, n, second, kind, true))
 	if delay == 0: land(p, n, dmg, kind, hit)
 	else: Game.world.later(delay, func() -> void: land(p, n, dmg, kind, hit))
 	return true
@@ -199,6 +203,7 @@ static func npc_attack(n: Npc, p: Player, kind: String, force := 1.0) -> void:
 	var dmg := int(raw) + (1 if randf() < raw - int(raw) else 0)
 	if n.def.get("spar", false): dmg = 0
 	if not hit: Moods.turned(n)
+	if kind == "magic": dmg = lucky(dmg * (1.0 - Sets.effect("spells")))
 	dmg = Vows.warded(kind, dmg)
 	p.under_attack_by = n
 	n.last_hit_tick = Game.ticks
@@ -223,11 +228,13 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	Game.kills[n.id] = int(Game.kills.get(n.id, 0)) + 1
 	Game.event("kill")
 	Game.note("kill", n.id)
+	Sets.beaten()
 	# What only exists in somebody else's story is not part of yours.
 	if not n.borrowed: Packs.killed(n)
 	if kind == "ranged": Game.event("shoot")
 	if kind == "magic": Game.event("cast")
 	for d: Array in roll_drops(n.def):
+		if d[0] == "coins": d[1] = ceili(int(d[1]) * (1.0 + Sets.effect("coins")))
 		Game.world.drop_item(d[0], d[1], n.center_tile())
 		if d.size() > 2:
 			Game.say("Something rare: %s. Kills so far: %d." % [Count.thing(d[0]), int(Game.kills[n.id])], Color("#7f0000"))

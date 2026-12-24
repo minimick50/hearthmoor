@@ -876,7 +876,7 @@ func later(ticks: int, fn: Callable) -> void: timers.append([Game.ticks + ticks,
 func tick() -> void:
 	Game.ticks += 1
 	Beat.tick()
-	Metals.tick()
+	Sets.tick()
 	Weather.tick()
 	Game.clock += DB.TICK
 	var due: Array = []

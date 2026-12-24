@@ -77,9 +77,9 @@ static func run(t: Node, k: Pack) -> void:
 		t.check(k.buy(i) and Game.has(k.WARES[i][0]) and not Game.has("moth_dust"), "dust buys %s" % k.WARES[i][0])
 	# Moonsilk
 	for i: String in Charms.MOONSILK: Game.equip[DB.items[i].equip.slot] = {"id": i, "qty": 1}
-	t.check(is_equal_approx(Charms.moonlit(), 1.10), "moonsilk is worth a tenth at night")
+	t.check(is_equal_approx(Charms.moonlit(), 1.05), "five pieces of moonsilk are worth a twentieth")
 	Hours.held = 0.3
-	t.check(Charms.moonlit() == 1.0, "and nothing by day")
+	t.check(is_equal_approx(Charms.moonlit(), 1.05), "by day as well")
 	Game.equip.clear()
 	# Dew
 	Hours.held = 0.02

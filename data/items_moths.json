@@ -10,7 +10,7 @@
  },
  "moon_hood": {
   "name": "Moonsilk hood",
-  "examine": "It's easier to see out of than into. Worn at night, it teaches you a little more of everything.",
+  "examine": "It's easier to see out of than into. Wear it, and it teaches you a little more of everything.",
   "value": 700,
   "model": "coif",
   "col": "#3b3568",
@@ -27,7 +27,7 @@
  },
  "moon_shirt": {
   "name": "Moonsilk shirt",
-  "examine": "Woven by something with six legs and strong opinions. Worn at night, it teaches you a little more of everything.",
+  "examine": "Woven by something with six legs and strong opinions. Wear it, and it teaches you a little more of everything.",
   "value": 1300,
   "model": "robetop",
   "col": "#3b3568",
@@ -44,7 +44,7 @@
  },
  "moon_skirt": {
   "name": "Moonsilk skirts",
-  "examine": "They don't rustle. They sigh. Worn at night, they teach you a little more of everything.",
+  "examine": "They don't rustle. They sigh. Wear them, and they teach you a little more of everything.",
   "value": 1100,
   "model": "robeskirt",
   "col": "#3b3568",
@@ -61,7 +61,7 @@
  },
  "moon_slippers": {
   "name": "Moonsilk slippers",
-  "examine": "They've never been indoors. Worn at night, they teach you a little more of everything.",
+  "examine": "They've never been indoors. Wear them, and they teach you a little more of everything.",
   "value": 600,
   "model": "boots",
   "col": "#3b3568",
@@ -78,7 +78,7 @@
  },
  "moth_cloak": {
   "name": "Moth cloak",
-  "examine": "Two very large wings, freely given. Worn at night, it teaches you a little more of everything.",
+  "examine": "Two very large wings, freely given. Wear it, and it teaches you a little more of everything.",
   "value": 1800,
   "model": "cape",
   "col": "#8a7ac0",

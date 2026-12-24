@@ -151,17 +151,20 @@ What you do pick, on the *How You Fight* page, is **how you feel about it**: lev
 
 Whatever you use for long enough begins to **fit your hand**, and then you aim better with it. It goes by the kind of thing, so a new carver in a better metal fits just as well as the old one.
 
-Nobody in Hearthmoor ever made a sword. Smiths make things for kitchens, and make them big: paring knives (quick), carvers, cleavers (never a light blow), bread knives (they go there and back), skewers to throw, and pot lids. Each **metal** has something of its own:
+Nobody in Hearthmoor ever made a sword. Smiths make things for kitchens, and make them big: paring knives (quick), carvers, cleavers (never a light blow), bread knives (they go there and back), skewers to throw, and pot lids.
 
-| Metal | What is good about it |
+A kettle hat, a hearthplate and stovepipes in the same metal make a **set**, and a set does something extra, all the time. Any weapon goes with any set.
+
+| Set | What it does |
 |---|---|
-| Bronze, bellmetal | It rings, and puts them off their next blow |
-| Iron | Whatever ought to be dead can't stand it |
-| Steel | A blow that lands is never a light one |
-| Dusksteel | Best at dusk and dawn |
-| Nightsteel | Best after dark, and under the ground |
-| Sunsteel | Best out of doors, by day |
-| Hoarsteel | Best in the snow |
+| Bronze | You mend faster: 1 Heart every 12 seconds |
+| Iron | Everything that hits you hits 5% softer |
+| Steel | You hit 5% harder |
+| Dusksteel | 1 hit in 10 misses you completely |
+| Nightsteel | 1 blow in 10 lands twice |
+| Sunsteel | Beating something gives you back 10% of your Heart |
+
+There are six more, further on. Rest the mouse on a piece to see what its set does.
 
 You hit back by yourself, and that will do for small things. Anything bigger draws back now and then for a **heavy blow**. A ring closes round it, and you have time for one answer:
 

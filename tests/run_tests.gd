@@ -518,16 +518,30 @@ func test_combat() -> void:
 	Game.combat_style = Moods.CROSS; check(Combat.heft("melee") > calm_[0] and Combat.defence_roll("melee") < calm_[1], "cross")
 	Game.combat_style = Moods.STUBBORN; check(Combat.heft("melee") < calm_[0] and Combat.defence_roll("melee") > calm_[1], "stubborn")
 	Beat.reset(); Beat._go(1); check(Beat.swing == 1, "a good answer is a bead"); Game.combat_style = Moods.SHOWY; Beat._go(1); check(Beat.swing == 3, "two, for somebody who's showing off"); Beat._go(-2); check(Beat.swing == 0, "and one wrong one is all of them"); Game.combat_style = 0
-	# Metals
-	var was_h := Hours.held
-	for q: Array in [["cobalt", 0.6, 0.4], ["verdite", 0.8, 0.4], ["sunsteel", 0.4, 0.8]]:
-		Game.equip = {"weapon": {"id": q[0] + "_sword", "qty": 1}, "head": {"id": q[0] + "_helm", "qty": 1}}; fresh_place()
-		Hours.held = q[1]; check(Metals.awake(q[0]) and Metals.more(npc("cow")) > 1.0 and Metals.guard() > 1.0, "%s in its hour" % q[0])
-		Hours.held = q[2]; check(not Metals.awake(q[0]) and Metals.more(npc("cow")) == 1.0 and Metals.guard() == 1.0, "%s out of it" % q[0])
-	Hours.held = was_h
-	Game.equip = {"weapon": {"id": "iron_sword", "qty": 1}}; check(Metals.more(npc("golem")) == Metals.COLD and Metals.more(npc("cow")) == 1.0, "cold iron")
-	for i: String in Metals.UNEASY: check(DB.NPCS.has(i), "%s is somebody" % i)
-	Game.equip = {"weapon": {"id": "steel_battleaxe", "qty": 1}}; check(is_equal_approx(Metals.least(), 0.34), "a cleaver's never light")
+	# Sets: three pieces of one metal, whatever is in your hands and whatever the time is.
+	for m: String in Sets.ALL:
+		var kit := {}
+		for sl: String in Sets.PARTS: kit[sl] = {"id": m + "_" + Sets.PARTS[sl], "qty": 1}; check(DB.items.has(kit[sl].id) and Sets.of(kit[sl].id) == m, "%s is a piece of the %s set" % [kit[sl].id, m])
+		Game.equip = kit
+		check(Sets.on() == m and ItemSlot.details(m + "_helm").any(func(l: Array) -> bool: return Sets.ALL[m][0] in l[0]), "the %s set: %s" % [m, Sets.ALL[m][0]])
+		Game.hud.panels.refresh_combat()
+		for l: Label in Game.hud.panels.tabs["combat"].find_children("*", "Label", true, false): if Sets.ALL[m][0] in l.text and not l.is_queued_for_deletion(): check(Ui.font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, 214, 15).y <= 2.2 * Ui.font.get_height(15), "%s fits on two lines" % l.text)
+		var was_h := Hours.held; var same_ := []
+		for h in 10: Hours.held = h / 10.0; same_.append([Combat.heft("melee"), Combat.defence_roll("melee"), Sets.on()])
+		Hours.held = was_h; check(same_.all(func(q: Array) -> bool: return q == same_[0]), "and it's the same all day and all night")
+		Game.equip.erase("legs"); check(Sets.on() == "" and Sets.count(m) == 2, "two pieces are only two pieces")
+	var wear := func(m: String) -> void: for sl: String in Sets.PARTS: Game.equip[sl] = {"id": m + "_" + Sets.PARTS[sl], "qty": 1}
+	wear.call("iron"); var soft := 0; seed(3)
+	for i in 4000: soft += Sets.softer(10)
+	check(absf(soft / 40000.0 - 0.95) < 0.02, "iron takes a twentieth off: %.3f" % (soft / 40000.0)); wear.call("cobalt"); var none_ := 0
+	for i in 4000: if Sets.softer(10) == 0: none_ += 1
+	check(absi(none_ - 400) < 90, "1 hit in 10 misses, in dusksteel: %d of 4000" % none_); wear.call("verdite"); var two := 0
+	for i in 4000: if Sets.twice(): two += 1
+	check(absi(two - 400) < 90, "1 blow in 10 lands twice, in nightsteel: %d of 4000" % two)
+	wear.call("steel"); var hard_ := Combat.heft("melee"); Game.equip.erase("legs"); check(hard_ > Combat.heft("melee") * 1.04, "steel hits harder")
+	wear.call("sunsteel"); Game.hp = 20; Sets.beaten(); check(Game.hp == 20 + ceili(Game.max_hp() * 0.1), "sunsteel gives some Heart back")
+	wear.call("bronze"); Game.hp = 20; p.stop(); ticks(45); check(Game.hp >= 22, "bronze mends")
+	wear.call("clinker"); var g_ := npc("golem"); near(g_); g_.hp = g_.max_hp; Sets.burn(20, g_); check(g_.hp == g_.max_hp - 4, "clinker's hot"); g_.hp = g_.max_hp; p.stop()
 	Game.equip = {"weapon": {"id": "steel_greatsword", "qty": 1}}; var cow_ := npc("cow"); near(cow_); cow_.max_hp = 500; cow_.hp = 500; var hits := 0
 	for i in 30: cow_.dead = false; Combat.player_attack(p, cow_); ticks(3)
 	check(Moods.blows() > 5 and cow_.hp < 500, "a bread knife goes there and back"); cow_.hp = 10; cow_.max_hp = 10
@@ -820,7 +834,8 @@ func test_systems() -> void:
 	ticks(20)
 	# Long soak: 3,000 ticks (30 minutes of play) with the world running.
 	fresh(1); Game.new_game(); ticks(3000)
-	check(w.npcs.size() == w.map.npcs.size(), "no monsters lost after 30 minutes")
+	# Something enormous, or a kettle with snibs after it, may be passing through.
+	check(w.npcs.filter(func(n: Npc) -> bool: return not n.temp).size() == w.map.npcs.size(), "no monsters lost after 30 minutes")
 
 func spot(pid: String) -> WorldObject: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_spot" and o.data.pid == pid)[0]
 func door(room: String) -> WorldObject: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_door" and o.data.room == room)[0]
@@ -2208,9 +2223,6 @@ func test_text() -> void:
 	print("    %d spoken lines and answers measured" % said)
 	for b: String in bad: check(false, b)
 	check(said > 2000, "%d lines were found" % said)
-
-## Out of doors, near the middle of town.
-func fresh_place() -> void: p.teleport(Vector2i(63, 63))
 
 func _dps(kind: String, spell: String, def_roll: float) -> float:
 	var top := Combat.max_hit(kind, spell)
