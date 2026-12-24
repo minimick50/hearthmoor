@@ -31,6 +31,10 @@ func _x(rel: float) -> float: return size.x / 2.0 + rel / SIGHT * (size.x / 2.0 
 func _look() -> void:
 	_marks.clear()
 	if Game.player.tile.y >= MapData.SURFACE_H: return
+	var fell := Fallen.row()
+	if not fell.is_empty() and int(fell.z) < MapData.SURFACE_H:
+		var where := Vector2(int(fell.x) + 0.5, int(fell.z) + 0.5)
+		_marks.append([where.distance_to(Game.player.flat), "satchel", where, null])
 	var kinds := {}
 	for i: Array in Game.world.map.icons:
 		if not NEAR.has(i[0]) or not MapView.wanted(i): continue
@@ -60,6 +64,7 @@ func _title(m: Array) -> String:
 			var q: Dictionary = DB.QUESTS[m[3][3]]
 			var who: String = DB.NPCS[q.giver].name if DB.NPCS.has(q.get("giver", "")) else q.name
 			return "%s, %s" % [who, paces]
+		"satchel": return "Your satchel, %s" % paces
 		"giant": return "Something enormous, %s" % paces
 		"kettle": return "Dolly, %s" % paces
 		"boat": return "A mooring, %s" % paces
@@ -89,10 +94,10 @@ func _draw() -> void:
 		var rel := _bearing(m[2])
 		var x := _x(clampf(rel, -SIGHT, SIGHT))
 		var gone := absf(rel) > SIGHT
-		if gone and not m[1] in ["giant", "kettle", "friend", "ping"]: continue
+		if gone and not m[1] in ["satchel", "giant", "kettle", "friend", "ping"]: continue
 		var r := lerpf(6.5, 4.0, clampf(m[0] / 70.0, 0.0, 1.0))
-		if m[1] in ["quest", "giant", "kettle", "friend", "ping"]:
-			var c: Color = {"giant": Color("#ff7a50"), "kettle": Color("#5fd0d8"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff")}.get(m[1], Ui.ORANGE)
+		if m[1] in ["satchel", "quest", "giant", "kettle", "friend", "ping"]:
+			var c: Color = {"satchel": Color("#f0c890"), "giant": Color("#ff7a50"), "kettle": Color("#5fd0d8"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff")}.get(m[1], Ui.ORANGE)
 			var p := Vector2(x, 32)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r - 1.5), p + Vector2(r + 1.5, 0), p + Vector2(0, r + 1.5), p + Vector2(-r - 1.5, 0)]), Color("#1a1024"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]), c)

@@ -310,7 +310,7 @@ var market: ExchangeView
 func open_exchange() -> void:
 	# As tall as there is room for above the chat box.
 	var high := clampf(get_viewport_rect().size.y - 176.0, 500.0, 640.0)
-	open("exchange", "Hearthmoor Exchange", Vector2(ExchangeView.WIDE, high))
+	open("exchange", "The Pegboard", Vector2(ExchangeView.WIDE, high))
 	hud.show_tab("inv")
 	hud.set_mode("exchange")
 	market = ExchangeView.new()

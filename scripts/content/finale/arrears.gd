@@ -284,19 +284,10 @@ static func death() -> void:
 		if n > 0: Game.remove_item(id, n); lost += n * int(DB.items[id].value)
 	var mine: Array = []
 	for i in Game.INV_SIZE: if Game.inv[i] != null: mine.append(Game.inv[i]); Game.inv[i] = null
-	for s: String in Game.equip.keys(): mine.append(Game.equip[s])
-	Game.equip.clear()
-	mine.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(DB.items[a.id].value) > int(DB.items[b.id].value))
-	var most := 4 if p.kept_extra else 3
 	var room: Array = Game.flags.get("pawn", [])
 	for e: Dictionary in mine:
 		# What was safe in the carpet bag, and what cannot be sold, stays with you.
-		if DB.items[e.id].get("untradeable", false) or int(h.get(_key(e.id), 0)) > 0: Game.give(e.id, int(e.qty)); continue
-		if most > 0:
-			most -= 1
-			Game.give(e.id, 1)
-			e.qty = int(e.qty) - 1
-			if e.qty <= 0: continue
+		if DB.items[e.id].get("untradeable", false) or int(h.get(_key(e.id), 0)) > 0 or p.kept_extra: Game.give(e.id, int(e.qty)); continue
 		room.append({"id": e.id, "qty": int(e.qty)})
 	if not room.is_empty(): Game.flags["pawn"] = room
 	_close()

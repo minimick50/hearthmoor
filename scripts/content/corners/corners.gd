@@ -10,7 +10,7 @@ func _init() -> void: id = "corners"
 ## [[what stands around it, x and z from there, turn, how big], ...]]. New ones go at the end, because each has a bit in Game.flags.corners.
 const ALL := {
 	"tea": ["Tea for four", 247, 354, "la_teatable", [1, 1], "A table, four chairs and one guest.", ["Four chairs, four cups and a scarecrow. Three of the cups are clean.", "The scarecrow isn't saying anything."], "cooking",
-		[["chair", -1.3, 0.0, 90, 1.0], ["chair", 1.3, 0.0, -90, 1.0], ["chair", 0.0, 1.3, 180, 1.0], ["scarecrow", 0.0, -1.5, 0, 1.0], ["tea_urn", 2.6, -1.4, -20, 1.0], ["flowers", -2.4, 1.8, 0, 1.0], ["basket", -2.2, -1.2, 30, 1.0]]],
+		[["chair", -1.3, 0.0, 90, 1.0], ["chair", 1.3, 0.0, -90, 1.0], ["chair", -1.1, 1.3, 150, 1.0], ["scarecrow", 0.0, -1.5, 0, 1.0], ["tea_urn", 2.6, -1.4, -20, 1.0], ["flowers", -2.4, 1.8, 0, 1.0], ["basket", -2.2, -1.2, 30, 1.0]]],
 	"bath": ["Private bath", 143, 214, "bathtub", [2, 1], "It's outdoors, behind a wall, and very well hidden from the west.", ["There's a perfectly good bath-house on the other side of that wall.", "A note on the tap says: DO NOT TELL BASIL."], "agility",
 		[["washing_line", 0.5, -2.2, 0, 1.0], ["towels", 2.6, 0.2, 90, 1.0], ["hat_stand", -1.6, 0.4, 0, 1.0], ["stove_cold", 3.4, -1.6, -40, 0.8], ["flowers", -2.2, 2.0, 0, 1.0]]],
 	"point": ["Broken cart", 66, 160, "tr_cart_broken", [2, 1], "One wheel has gone to get help.", ["The sign says TALLOWGATE, and it points out to sea.", "Somebody has written underneath: WELL, IT HAS A POINT."], "construction",

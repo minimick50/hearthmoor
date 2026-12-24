@@ -934,6 +934,7 @@ func _player_upkeep() -> void:
 			Game.prayers_changed.emit()
 		Game.stats_changed.emit()
 	Exchange.tick()
+	Fallen.tick()
 
 ## The named place the player is in. Sets the music, the light and the weather.
 func region_check(at_once := false) -> void:

@@ -112,7 +112,7 @@ static func _pieces(k: Pack, t: Node) -> void:
 	Game.inv.fill(null); Game.give("bones", 3); Game.give("big_bones", 2)
 	var os := _obj("ossuary"); t.near(os); x = Game.xp.prayer; p.interact(os, "Lay-bones")
 	t.until(func() -> bool: return not Game.has("big_bones"), 40)
-	t.check(is_equal_approx(Game.xp.prayer - x, 90.0), "the ossuary pays three times, got %.1f" % (Game.xp.prayer - x))
+	t.check(is_equal_approx(Game.xp.prayer - x, 6.0 * DB.BONES.big_bones), "the ossuary pays three times, got %.1f" % (Game.xp.prayer - x))
 	p.stop()
 	for i in 8: k.Ash.brush(_obj("worn_stone", "stone", i)); t.ticks(8)
 	t.check(k.flag("stones") == 255, "eight names come back")

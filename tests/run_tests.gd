@@ -90,7 +90,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "bags", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -301,7 +301,7 @@ func test_skills() -> void:
 	var fires := w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size()
 	Actions.item_action(slot("normal_logs"), "Light")
 	check(until(func() -> bool: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "fire").size() > fires, 100), "a new player can light a fire")
-	check(Game.xp.firemaking == 40.0, "normal logs give 40 Kindling xp")
+	check(Game.xp.firemaking == DB.LOGS.normal_logs[1], "normal logs give what the table says")
 	var fire := obj("fire")
 	Game.add_item("raw_shrimp", 5)
 	p.interact(fire, "Cook")
@@ -340,7 +340,7 @@ func test_skills() -> void:
 	fresh(1)
 	Game.add_item("bronze_axe")
 	near(obj("yew")); p.interact(obj("yew"), "Chop down"); ticks(8)
-	check(not p.activity.is_valid() and "need a Woodcraft level of 60" in log_lines[-1], "low level can't chop yew")
+	check(not p.activity.is_valid() and ("need level %d Woodcraft" % DB.TREES.yew.level) in log_lines[-1], "low level can't chop yew")
 	fresh()
 	near(obj("tree")); p.interact(obj("tree"), "Chop down"); ticks(5)
 	check("need an axe" in log_lines[-1], "no axe, no chopping")
@@ -494,6 +494,8 @@ func test_combat() -> void:
 		if id == "hollow_king": Game.quests.king = 3
 		Game.equip = {"weapon": {"id": "sunsteel_sword", "qty": 1}, "body": {"id": "sunsteel_platebody", "qty": 1}, "legs": {"id": "sunsteel_platelegs", "qty": 1}, "head": {"id": "sunsteel_helm", "qty": 1}, "shield": {"id": "sunsteel_shield", "qty": 1}}
 		check(fight(id), "kill " + id)
+		# Everything put away in a tick is only let go of between frames.
+		await get_tree().process_frame
 	# Styles train the right skill.
 	for st: Array in [[0, "attack"], [1, "strength"], [2, "defence"]]:
 		fresh(60); Game.combat_style = st[0]; Game.equip = {"weapon": {"id": "steel_sword", "qty": 1}}
@@ -529,8 +531,8 @@ func test_combat() -> void:
 	fresh(1)
 	Game.hp = 10
 	var cr := npc("crawler"); near(cr); p.interact(cr, "Attack")
-	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "Lore level of 10" in l), 8)
-	check(log_lines.any(func(l: String) -> bool: return "Lore level of 10" in l), "slayer monsters need the level")
+	until(func() -> bool: return log_lines.any(func(l: String) -> bool: return "need level 10 Lore" in l), 8)
+	check(log_lines.any(func(l: String) -> bool: return "need level 10 Lore" in l), "slayer monsters need the level")
 	fresh()
 	Game.slayer = {"npc": "cow", "left": 1, "points": 0, "streak": 0}
 	var sx: float = Game.xp.slayer
@@ -547,8 +549,38 @@ func test_combat() -> void:
 	Game.add_item("champion_cape"); Game.add_item("coins", 1000)
 	p.teleport(Vector2i(30, 40)); p.hurt(999); ticks(8)
 	check(not p.dying and p.tile == Vector2i(63, 65) and Game.hp == Game.max_hp(), "respawn in town after death")
-	check(Game.has("sunsteel_sword") and Game.has("cobalt_shield") and Game.has("steel_helm") and Game.has("champion_cape") and not Game.has("bread"), "keeps the 3 most valuable items")
-	check(w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "coins" and g.tile == Vector2i(30, 40) and g.qty == 1000), "the rest is left where you died")
+	check(Game.has("champion_cape") and not Game.has("bread") and not Fallen.row().is_empty(), "the satchel stays where it fell, and what can't be sold comes with you")
+	var bag := Fallen.object()
+	check(bag != null and bag.tile == Vector2i(30, 40), "it's there in the grass")
+	p.teleport(Vector2i(31, 40)); p.interact(bag, "Pick-up"); ticks(4)
+	check(Game.count("coins") == 1000 and Game.has("sunsteel_sword") and Fallen.row().is_empty() and Fallen.object() == null, "and it can be picked up again, with everything in it")
+	# What you had on stays on.
+	Game.equip["weapon"] = {"id": "sunsteel_sword", "qty": 1}
+	p.teleport(Vector2i(30, 40)); p.hurt(999); ticks(8)
+	check(Game.equip.has("weapon") and not Game.has("bread"), "you wake up in what you had on")
+	# Fall over again, and the first one is handed in. So is one that nobody fetches.
+	var had := Game.owned("coins")
+	Game.add_item("trout", 2); p.teleport(Vector2i(32, 40)); p.hurt(999); ticks(8)
+	check(Game.owned("bread") == 1 and Game.owned("coins") < had + 1000 and Game.owned("coins") > 0, "a second fall sends the first satchel to the bank, for the price of some string")
+	Game.clock += Fallen.WAIT + 1.0; ticks(11)
+	check(Fallen.row().is_empty() and Game.owned("trout") == 2 and Fallen.object() == null, "after a quarter of an hour somebody kind hands it in")
+
+## Everything that holds things says how many, and says so again when it is full.
+func test_bags() -> void:
+	fresh(60)
+	for i in Game.INV_SIZE: Game.inv[i] = {"id": "oak_logs", "qty": 1}
+	Game.inv_changed.emit()
+	await get_tree().process_frame
+	check(Game.hud.side_count.text == "%d/%d" % [Game.INV_SIZE, Game.INV_SIZE], "the satchel says how full it is: %s" % Game.hud.side_count.text)
+	Game.no_room(); check(("(%d of %d)" % [Game.INV_SIZE, Game.INV_SIZE]) in log_lines[-1], "so does whoever cannot give you something: %s" % log_lines[-1])
+	Game.give("trout"); check(Game.owned("trout") == 1 and "went to your bank" in log_lines[-1], "what doesn't fit goes to the bank, and it says so")
+	Game.inv.fill(null)
+	Game.inv_changed.emit()
+	for id: String in Charms.CARRIERS.keys() + ["coal_sack", "water_flask"]:
+		if not DB.items.has(id): continue
+		Game.give(id)
+		var h := Charms.holds(id)
+		check(h.size() == 2 and int(h[1]) > 0 and ItemSlot.details(id).any(func(l: Array) -> bool: return ("Holds %d" % h[1]) in l[0]), "%s says what it holds: %s" % [DB.item_name(id), h])
 
 func talk(id: String, picks: Dictionary) -> void:
 	var n := npc(id)
@@ -992,7 +1024,7 @@ func test_sailing() -> void:
 	# Seas above your level are closed.
 	Sailing.board("gull"); w.open_sea()
 	p.walk_to(Vector2i(200, 124)); ticks(120)
-	check(int(Sea.zone(b.tile.x, b.tile.y)[1]) == 1 and log_lines.any(func(l: String) -> bool: return "Seafaring level of 15" in l), "the Palm Strait is closed at level 1, at %s" % b.tile)
+	check(int(Sea.zone(b.tile.x, b.tile.y)[1]) == 1 and log_lines.any(func(l: String) -> bool: return "wants level 15 Seafaring" in l), "the Palm Strait is closed at level 1, at %s" % b.tile)
 	b.halt(); p.interact(npc("wagtail"), "x"); check(p.target == null, "no walking off the boat")
 	# Dropping things, teleporting and saving at sea.
 	Game.add_item("shark"); Actions.item_action(slot("shark"), "Drop"); check(Game.has("shark"), "nothing goes overboard")
@@ -1149,23 +1181,22 @@ func test_fixes() -> void:
 	fresh(50)
 	for i in ["sunsteel_sword", "steel_helm", "bread", "bronze_sword", "cobalt_shield"]: Game.add_item(i)
 	p.teleport(Vector2i(30, 40)); p.hurt(999); ticks(8)
-	var left := w.ground_items.filter(func(g: GroundItem) -> bool: return g.mine).size()
 	Game.save_game()
-	for g in w.ground_items.duplicate(): w.remove_ground(g)
-	Game.load_game()
-	for q: Array in Game.remains: w.drop_item(q[0], int(q[1]), Vector2i(int(q[2]), int(q[3])), int(q[4]), true)
-	check(left >= 2 and w.ground_items.filter(func(g: GroundItem) -> bool: return g.mine).size() == left, "%d items left at death come back after loading" % left)
-	for g in w.ground_items.duplicate(): w.remove_ground(g)
+	w.remove_object(Fallen.object())
+	Game.load_game(); Fallen.show()
+	check(Fallen.object() != null and Fallen.object().tile == Vector2i(30, 40) and Fallen.row().items.size() == 5, "a satchel left behind is still there after loading")
+	Fallen.hand_in()
 	fresh(50); Game.add_item("coins", 1000); Game.add_item("shark", 5); p.teleport(Vector2i(30, 40)); p.hurt(999); Game.save_game()
 	check(not p.dying and p.tile == Vector2i(63, 65) and Game.count("shark") < 5, "closing the game while dying doesn't save you")
 	ticks(8)
-	# Protect Item
+	# The Keeper's Vow
 	for on in [false, true]:
 		fresh(60)
 		for i in ["sunsteel_sword", "cobalt_shield", "steel_helm", "iron_helm", "bread"]: Game.add_item(i)
 		if on: Actions.toggle_prayer("protect_item")
 		p.hurt(999); ticks(8)
-		check(Game.INV_SIZE - Game.free_slots() == (4 if on else 3), "you keep %d items with Protect Item %s" % [Game.INV_SIZE - Game.free_slots(), "on" if on else "off"])
+		check(Game.INV_SIZE - Game.free_slots() == (5 if on else 0), "under a Keeper's Vow the satchel comes home too" if on else "without one it stays behind")
+		Fallen.hand_in()
 	for g in w.ground_items.duplicate(): w.remove_ground(g)
 	# The Exchange: no endless money, offers go on while away.
 	fresh(50); Game.add_item("coins", 100000)

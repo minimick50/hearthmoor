@@ -115,7 +115,7 @@ func run(id: String, opt: String) -> void:
 		"coach":
 			await npc("Six obstacles, one lap. Start with the long table, then follow the course round. Yes, it's my furniture. Finish a full lap for a big bonus!")
 			await npc("The better your footwork, the sooner you get your breath back. There's a short cut over the river, too, to the south, at level 15.")
-		"villager": await npc(["Lovely weather. I don't trust it.", "Have you been to the Exchange? You can get nearly anything. I got a rake. I've already got a rake.", "Something was howling in the Ashfields last night. It's still going, if you listen.", "My cousin went down that crypt. He says it was shut. He says it a lot.", "Mind your purse. Not because of me. Just generally."].pick_random())
+		"villager": await npc(["Lovely weather. I don't trust it.", "Have you seen the Pegboard? You can get nearly anything. I got a rake. I've already got a rake.", "Something was howling in the Ashfields last night. It's still going, if you listen.", "My cousin went down that crypt. He says it was shut. He says it a lot.", "Mind your purse. Not because of me. Just generally."].pick_random())
 		"adventurer": await adventurer(who as Adventurer, opt)
 		"farmer": await npc(["They won't grow by themselves. Well, they do. But I like to stand here.", "The snibs had my good hat. I've seen one of them in it. It suits him.", "You can grind wheat at the mill, just up there. Bring a pot."].pick_random())
 	Game.hud.end_talk(self)
@@ -246,7 +246,7 @@ func guide() -> void:
 				await npc("Click on something to fight it. What you hold, and how you hold it, decides what you get better at. The hens and the rats are a good start. Mind the jumpers.")
 				await npc("Bigger things draw back for a heavy blow, and a ring closes round them. Brace against blades. Step aside from arrows and spells. Or strike first, and hope.")
 				await npc("The later you leave it, the better it works. I left one far too late once. I don't recommend it.")
-				await npc("Eat something when your health runs low. If you die, you keep your three most valuable items and must fetch the rest.")
+				await npc("Eat something when your Health runs low. If you do fall over, you'll wake up here with everything you had on. Your satchel stays where you dropped it, so go and fetch it. If you don't, somebody will hand it in at the bank. People are nice, mostly.")
 			3:
 				var q := Quest.suggested()
 				if not Quest.done("cake") and not Quest.done("ledger"): await npc("Marla the baker needs a hand, and Odile has lost something. After that, speak to Father Aldous. He's been worried lately.")

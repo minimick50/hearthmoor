@@ -38,6 +38,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Smelt", "Smith", "Cook", "Spin", "Grind", "Saw", "Weave": station(o)
 		"Open-up": House.buy(o.data.room)
 		"Set-trap", "Check", "Reset", "Dismantle": Hunter.use(o, opt)
+		"Pick-up" when o.id == "my_satchel": Fallen.pick_up()
 		"Board": Sailing.board(o.data.port)
 		"Port-tasks": Game.hud.open_port(o.data.port)
 		"Tan": tan_hides()
@@ -529,22 +530,7 @@ static func player_death() -> void:
 	var p: Player = Game.player
 	if not p.dying: return
 	if Packs.rescued(): return
-	var all: Array = []
-	for i in Game.INV_SIZE: if Game.inv[i] != null: all.append(Game.inv[i]); Game.inv[i] = null
-	for s: String in Game.equip.keys(): all.append(Game.equip[s])
-	Game.equip.clear()
-	var units: Array = []
-	for a: Dictionary in all: units.append([int(DB.items[a.id].value), a])
-	units.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0])
-	var keep := 4 if p.kept_extra else 3
-	for u: Array in units:
-		var a: Dictionary = u[1]
-		if DB.items[a.id].get("untradeable", false): Game.add_item(a.id, a.qty)
-		elif keep > 0:
-			keep -= 1
-			Game.add_item(a.id, 1)
-			if int(a.qty) > 1: Game.world.drop_item(a.id, int(a.qty) - 1, p.tile, 1000, true)
-		else: Game.world.drop_item(a.id, int(a.qty), p.tile, 1000, true)
+	var fell := p.tile
 	Game.autocast = ""
 	Game.hp = Game.max_hp()
 	Game.prayer_points = Game.lvl("prayer")
@@ -555,7 +541,7 @@ static func player_death() -> void:
 	Crowd.react("you_died", {}, 2)
 	Game.hud.fade()
 	p.teleport(Vector2i(63, 65))
-	Game.say("You wake up in Hearthmoor. Your other items are where you fell, for 10 minutes.")
+	Fallen.drop(fell, p.kept_extra)
 	Game.equip_changed.emit()
 	Game.inv_changed.emit()
 	Game.stats_changed.emit()

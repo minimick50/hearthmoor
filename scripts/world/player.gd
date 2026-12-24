@@ -205,7 +205,7 @@ func hurt(n: int, from: Npc = null) -> void:
 	Game.stats_changed.emit()
 	if Game.hp <= 0: die()
 
-## Whether Protect Item was on at the moment of death.
+## Whether the Keeper's Vow was kept at the moment of falling.
 var kept_extra := false
 
 func die() -> void:

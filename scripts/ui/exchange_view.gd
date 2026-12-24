@@ -98,7 +98,7 @@ func setup(h: Hud, high: float) -> void:
 	hud = h
 	size = Vector2(WIDE, high)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_all = Ui.button(self, "Collect all", Rect2(16, 13, 92, 28), func() -> void: for i in 4: Exchange.collect(i), 17)
+	_all = Ui.button(self, "Take all", Rect2(16, 13, 92, 28), func() -> void: for i in 4: Exchange.collect(i), 17)
 	for i in 4: _cards.append(_card(i))
 	_make_browse(high)
 	_make_write()
@@ -108,7 +108,7 @@ func setup(h: Hud, high: float) -> void:
 # ---------------------------------------------------------------- the four offers
 func _card(i: int) -> Dictionary:
 	var p := Ui.panel(self, Rect2(14 + i * 131, 46, 127, 98), "well")
-	var c := {"empty": Ui.label(p, "Empty", Vector2(0, 36), Color("#a89c80"), 18, 127, HORIZONTAL_ALIGNMENT_CENTER)}
+	var c := {"empty": Ui.label(p, "A free peg", Vector2(0, 36), Color("#a89c80"), 18, 127, HORIZONTAL_ALIGNMENT_CENTER)}
 	var on := Control.new()
 	on.set_anchors_preset(Control.PRESET_FULL_RECT)
 	on.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -127,8 +127,13 @@ func _card(i: int) -> Dictionary:
 	c.bar = ColorRect.new()
 	c.bar.position = back.position
 	on.add_child(c.bar)
-	c.collect = Ui.button(on, "Collect", Rect2(6, 69, 60, 24), func() -> void: Exchange.collect(i), 16)
-	c.cancel = Ui.button(on, "Cancel", Rect2(68, 69, 53, 24), func() -> void: Exchange.cancel(i), 16)
+	# The peg that holds it up.
+	var peg := ColorRect.new()
+	peg.color = Color("#d8a468"); peg.position = Vector2(104, -7); peg.size = Vector2(9, 16)
+	peg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	on.add_child(peg)
+	c.collect = Ui.button(on, "Take it", Rect2(6, 69, 60, 24), func() -> void: Exchange.collect(i), 16)
+	c.cancel = Ui.button(on, "Unpeg", Rect2(68, 69, 53, 24), func() -> void: Exchange.cancel(i), 16)
 	return c
 
 ## Brings the offers up to date. The buttons stay the same ones, so a click is never lost because something sold at that moment.
@@ -265,7 +270,7 @@ func _make_write() -> void:
 	var steps := [["-10", -10], ["-1", -1], ["+1", 1], ["+10", 10], ["+100", 100]]
 	for i in steps.size(): Ui.button(_write, steps[i][0], Rect2(232 + i * 51, 256, 48, 32), func() -> void: _more(steps[i][1]), 17)
 	_parts.most = Ui.button(_write, "", Rect2(487, 256, 47, 32), func() -> void: offer.qty = most(); _say_numbers(); _count(), 17)
-	for i in 3: Ui.button(_write, ["-5%", "Guide price", "+5%"][i], Rect2([232, 300, 438][i], 296, [64, 134, 96][i], 32), func() -> void: _dearer(i - 1), 17)
+	for i in 3: Ui.button(_write, ["Less", "The going rate", "More"][i], Rect2([232, 300, 438][i], 296, [64, 134, 96][i], 32), func() -> void: _dearer(i - 1), 17)
 	_parts.speed = Ui.label(_write, "", Vector2(20, 336), Color("#e0d4b8"), 17)
 	_parts.total = Ui.label(_write, "", Vector2(20, 366), Ui.YELLOW, 22)
 	_parts.note = Ui.label(_write, "", Vector2(20, 394), Color("#e0d4b8"), 17, 510)
@@ -301,18 +306,18 @@ func _count() -> void:
 	var guide := price_of(offer.id)
 	var total := n * each
 	var left := Exchange.limit(offer.id) - Exchange.bought(offer.id)
-	_parts.speed.text = "The guide price is %s. %s" % [Ui.commas(guide), Exchange.speed(offer.id, buying, each)]
+	_parts.speed.text = "The going rate is %s. %s" % [Ui.commas(guide), Exchange.speed(offer.id, buying, each)]
 	_parts.total.text = "Total: %s coins" % Ui.commas(total)
-	if buying: _parts.note.text = "You have %s coins, counting your bank. You can buy %s more of these for now, and the limit starts again every four hours." % [Ui.commas(Game.owned("coins")), Ui.commas(maxi(0, left))]
-	else: _parts.note.text = "You get %s coins after tax. You have %s of these, counting your bank." % [Ui.commas(total - Exchange.tax(total)), Ui.commas(Game.owned(offer.id))]
+	if buying: _parts.note.text = "You have %s coins, counting your bank. There are %s more to be had before sunrise." % [Ui.commas(Game.owned("coins")), Ui.commas(maxi(0, left))]
+	else: _parts.note.text = "You get %s coins. The clerk keeps one in fifty, for pegs. You have %s of these, counting your bank." % [Ui.commas(total - Exchange.pegs(total)), Ui.commas(Game.owned(offer.id))]
 	var stop := ""
-	if Game.offers.find(null) < 0: stop = "All four offers are in use"
+	if Game.offers.find(null) < 0: stop = "All four pegs are in use"
 	elif n < 1: stop = "Type how many"
 	elif each < 1: stop = "Type a price"
 	elif buying and total > Game.owned("coins"): stop = "%s coins short" % Ui.commas(total - Game.owned("coins"))
 	elif not buying and n > Game.owned(offer.id): stop = "You only have %s" % Ui.commas(Game.owned(offer.id))
 	_parts.go.disabled = stop != ""
-	_parts.go.text = stop if stop != "" else ("%s %s for %s coins" % ["Buy" if buying else "Sell", Ui.commas(n), Ui.commas(total)])
+	_parts.go.text = stop if stop != "" else ("Hang it up: %s %s for %s coins" % ["buy" if buying else "sell", Ui.commas(n), Ui.commas(total)])
 
 func _confirm() -> void:
 	if Exchange.place(Game.offers.find(null), buying, offer.id, int(offer.qty), int(offer.price)): show_list()

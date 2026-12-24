@@ -1,12 +1,10 @@
 class_name Exchange
 extends RefCounted
-## A single-player stand-in for a player market. Offers fill over time, faster when the price is generous.
-## Each kind of item can only be bought in limited numbers every four hours, and sellers pay a small tax.
+## The Pegboard. You write on a note what you want or what you have, hang it on one of four pegs, and somebody comes along. Sooner, if the price is kind.
+## There is only so much of anything about between one sunrise and the next, and the clerk keeps one coin in fifty, for pegs.
 ## Offer: {buy, id, qty, price, done, gold, items}
 
-## Hours before a buying limit starts again, and the share of a sale that is kept as tax.
-const LIMIT_HOURS := 4.0
-const TAX := 0.02
+const PEGS := 0.02
 
 static func guide_price(id: String) -> int:
 	return maxi(1, int(round(int(DB.items[id].value) * 1.1 * _drift(id))))
@@ -20,21 +18,23 @@ static func _drift(id: String) -> float: return 1.0 + sin(float(hash(id) % 1000)
 
 static func tradeable(id: String) -> bool: return id != "coins" and not DB.items[id].get("untradeable", false)
 
-## How many of an item can be bought every four hours. Dear things are scarce.
+## How many of a thing there are to be had in a day. Dear things are scarce.
 static func limit(id: String) -> int:
 	var v := int(DB.items[id].value)
-	if v <= 12: return 10000
-	if v <= 60: return 3000
-	if v <= 300: return 800
-	if v <= 1500: return 150
-	if v <= 8000: return 30
-	return 6
+	if v <= 12: return 2000
+	if v <= 60: return 600
+	if v <= 300: return 160
+	if v <= 1500: return 30
+	if v <= 8000: return 6
+	return 2
 
 static func bought(id: String) -> int:
 	var b: Array = Game.bought.get(id, [0, 0.0])
-	return 0 if Game.clock - float(b[1]) > LIMIT_HOURS * 3600.0 else int(b[0])
+	return 0 if _day(float(b[1])) != _day(Game.clock) else int(b[0])
+## Which day it is. A new one starts when the sun comes up.
+static func _day(clock: float) -> int: return int(Hours.BEGIN + clock / Hours.LONG)
 
-static func tax(gold: int) -> int: return int(gold * TAX)
+static func pegs(gold: int) -> int: return int(gold * PEGS)
 
 static func place(slot: int, buy: bool, id: String, qty: int, price: int) -> bool:
 	if slot < 0 or Game.offers[slot] != null or qty <= 0 or price <= 0 or not tradeable(id): return false
@@ -209,11 +209,11 @@ static func _step(o: Dictionary, tell: bool) -> void:
 		o.gold += n * maxi(0, int(o.price) - int(minf(g, o.price)))
 	else:
 		var gold := n * maxi(int(o.price), int(g * 0.98) if o.price < g else int(o.price))
-		o.gold += gold - tax(gold)
+		o.gold += gold - pegs(gold)
 	if tell:
 		Game.offers_changed.emit()
 		if int(o.done) >= int(o.qty):
-			Game.say("Exchange: finished %s %s." % ["buying" if o.buy else "selling", Count.items(o.id, int(o.qty))], Color("#005f00"))
+			Game.say("Somebody took your note down from the Pegboard. You've finished %s %s." % ["buying" if o.buy else "selling", Count.items(o.id, int(o.qty))], Color("#005f00"))
 			Sfx.play("coins", 0.5)
 
 ## Offers keep going while the game is closed.

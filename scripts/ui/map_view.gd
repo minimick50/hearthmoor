@@ -13,7 +13,7 @@ var _moved := 0.0
 ## Which item's picture stands for each kind of place.
 const SYMBOLS := {"bank": "coins", "exchange": "gold_bar", "furnace": "steel_bar", "anvil": "hammer", "range": "bread", "altar": "holy_symbol", "runes": "nature_rune", "wheel": "ball_of_wool", "loom": "cloth", "tanner": "leather", "sawmill": "saw", "mill": "flour",
 	"farming": "potato", "boat": "boat_raft", "agility": "leather_boots", "dungeon": "crypt_key", "house": "normal_plank", "fishing": "raw_trout", "stalls": "silk", "water": "bucket_water", "hunter": "bird_snare", "tasks": "rat_letter", "mining": "bronze_pickaxe", "shop": "bucket", "door": "law_rune", "lamps": "candle", "fight": "steel_sword"}
-const NAMES := {"bank": "Bank", "exchange": "Exchange", "furnace": "Furnace", "anvil": "Anvil", "range": "Range", "altar": "Altar", "runes": "Mote well", "wheel": "Spinning wheel", "loom": "Loom", "tanner": "Tanning", "sawmill": "Sawmill", "mill": "Millstone", "farming": "Farming patches", "boat": "Mooring", "agility": "Footwork course", "dungeon": "Way down", "house": "Your house", "fishing": "Fishing", "stalls": "Market stall", "water": "Water", "hunter": "Hunting", "tasks": "Port tasks", "mining": "Mining", "shop": "Shop", "door": "Old Door", "lamps": "Lamps", "fight": "Arena"}
+const NAMES := {"bank": "Bank", "exchange": "The Pegboard", "furnace": "Furnace", "anvil": "Anvil", "range": "Range", "altar": "Altar", "runes": "Mote well", "wheel": "Spinning wheel", "loom": "Loom", "tanner": "Tanning", "sawmill": "Sawmill", "mill": "Millstone", "farming": "Farming patches", "boat": "Mooring", "agility": "Footwork course", "dungeon": "Way down", "house": "Your house", "fishing": "Fishing", "stalls": "Market stall", "water": "Water", "hunter": "Hunting", "tasks": "Port tasks", "mining": "Mining", "shop": "Shop", "door": "Old Door", "lamps": "Lamps", "fight": "Arena"}
 
 static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 	if kind == "quest":
@@ -26,6 +26,13 @@ static func symbol(on: CanvasItem, kind: String, p: Vector2, r := 8.0) -> void:
 		on.draw_circle(p, r + 3.0, Color("#3a0a06"))
 		on.draw_circle(p, r + 1.5, Color("#e03020"))
 		on.draw_string(Ui.font, p + Vector2(-2.5, 5.5), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#fff0c0"))
+		return
+	# Where the satchel is, if somebody has fallen over.
+	if kind == "satchel":
+		on.draw_circle(p, r + 2.5, Color("#3a2010"), true, -1, true)
+		on.draw_circle(p, r + 1.0, Color("#f0c890"), true, -1, true)
+		on.draw_rect(Rect2(p + Vector2(-r * 0.6, -r * 0.35), Vector2(r * 1.2, r * 0.95)), Color("#8a4a24"))
+		on.draw_rect(Rect2(p + Vector2(-r * 0.6, -r * 0.35), Vector2(r * 1.2, r * 0.4)), Color("#5e2f18"))
 		return
 	# Dolly, from above: a kettle with a spout.
 	if kind == "kettle":
@@ -87,6 +94,8 @@ func _draw() -> void:
 	var part := a.intersection(whole)
 	draw_texture_rect_region(Game.hud.minimap.tex, Rect2(spot(part.position.x, part.position.y), part.size * _k()), Rect2(part.position * 4.0, part.size * 4.0))
 	if not sea and not _depth(): for i: Array in Game.world.map.icons: if i[0] in ["giant", "kettle"] and a.has_point(Vector2(i[1], i[2])): symbol(self, i[0], spot(i[1] + 0.5, i[2] + 0.5), 9.0)
+	var fell := Fallen.row()
+	if not fell.is_empty() and a.has_point(Vector2(int(fell.x), int(fell.z))): symbol(self, "satchel", spot(int(fell.x) + 0.5, int(fell.z) + 0.5), 8.0)
 	if sea: _draw_sea()
 	elif not _depth():
 		if zoom >= 2.2:

@@ -322,7 +322,7 @@ func _prayer() -> void:
 		if not up.is_empty(): what.append("Raises %s." % ", ".join(up))
 		if p.has("ward"): what.append("Blocks %s attacks from monsters." % p.ward)
 		if p.id == "rapid_heal": what.append("Your Health comes back twice as fast.")
-		if p.id == "protect_item": what.append("Keep one extra item if you die.")
+		if p.id == "protect_item": what.append("If you fall, your satchel comes home with you.")
 		if p.has("desc"): what.append(p.desc)
 		b.tooltip_text = "%s (level %d)\n%s" % [p.name, p.level, "\n".join(what)]
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
