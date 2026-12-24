@@ -112,7 +112,9 @@ static func details(id: String) -> Array:
 	if whole != "":
 		out.append(["Set of 3: %s" % Sets.ALL[whole][0], Color("#5a3a7a")])
 		out.append(["You have %d of 3 on" % Sets.count(whole), Color("#005f00") if Sets.on() == whole else Color("#6a5a40")])
-	if id.begins_with("cape_"): out.append(["While worn: %s" % ("every knack is a rank better" if id == "cape_max" else "%s is two ranks better" % Knacks.ROWS[id.substr(5)][0]), Color("#7a4a00")])
+	if id == LongCape.ID:
+		out.append(["%d of %d bands" % [LongCape.sewn().size(), DB.SKILLS.size()], Color("#5a3a7a")])
+		out.append(["While worn: the knack of every skill in it is two ranks better", Color("#7a4a00")])
 	if it.has("special"): out.append(["%s, after %d blows: %s" % [DB.SPECIALS[it.special].name, Combat.whole_wind(it.special), DB.SPECIALS[it.special].text], Color("#7a4a00")])
 	if it.has("heal"): out.append(["Heals %d" % it.heal, Color("#005f00")])
 	var within := Charms.holds(id)

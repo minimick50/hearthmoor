@@ -42,10 +42,8 @@ static func spent() -> int:
 static func points() -> int: return earned() - spent()
 static func bought(skill: String) -> int: return int(Game.knacks.get(skill, 0))
 
-## The rank in use, with the cape that is being worn: a skill's own cape gives two more, and the Long Cape gives one more to all of them.
-static func rank(skill: String) -> int:
-	var c: String = Game.equip.cape.id if Game.equip.has("cape") else ""
-	return bought(skill) + (2 if c == "cape_" + skill else (1 if c == "cape_max" else 0))
+## The rank in use. The Long Cape gives two more to every skill that has been sewn into it.
+static func rank(skill: String) -> int: return bought(skill) + (2 if LongCape.worn() and LongCape.has(skill) else 0)
 
 static func percent(skill: String) -> int: return rank(skill) * int(ROWS[skill][2])
 static func more(skill: String) -> float: return 1.0 + percent(skill) / 100.0

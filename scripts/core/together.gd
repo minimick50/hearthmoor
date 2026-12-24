@@ -262,6 +262,7 @@ static func clean_look(v: Variant) -> Dictionary:
 	if v.get("style") in Hud.LOOK_OPTIONS.style: out["style"] = v.style
 	if v.get("carry") in Hud.LOOK_OPTIONS.carry: out["carry"] = v.carry
 	for k: String in ["beard", "tonsure"]: if v.get(k) is bool: out[k] = v[k]
+	if v.get("bands") is String: out["bands"] = LongCape.read(v.bands)
 	return out
 
 # ---------------------------------------------------------------- what goes out
@@ -279,6 +280,7 @@ func _gear() -> Dictionary:
 func _look() -> Dictionary:
 	var out := {}
 	for k: String in ["skin", "hair", "shirt", "legs", "feet", "trim", "wool", "style", "carry", "beard", "tonsure"]: if Game.look.has(k): out[k] = Game.look[k]
+	if LongCape.worn() and not LongCape.sewn().is_empty(): out["bands"] = LongCape.letters()
 	return out
 
 ## Whoever has just come in, or come back, has to be told everything again.

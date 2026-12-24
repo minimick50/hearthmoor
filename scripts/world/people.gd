@@ -157,13 +157,21 @@ static func dressed(equip: Dictionary, look: Dictionary) -> Array:
 	if equip.has("hands"): out.append("gauntlets"); cols["hands"] = item.call("hands").col
 	out.append("boots"); if equip.has("feet"): cols["feet"] = item.call("feet").col
 	if equip.has("cape"):
-		out.append("cape"); cols["cape"] = item.call("cape").col
+		cols["cape"] = item.call("cape").col
+		var bands: String = LongCape.read(look.get("bands", "")) if equip.cape.id == LongCape.ID else ""
+		if equip.cape.id == LongCape.ID:
+			# As long as it has got so far, in the colours of whatever has gone into it.
+			out.append("clasp")
+			for i in maxi(1, bands.length()):
+				out.append("band_%d" % i)
+				cols["band_%d" % i] = DB.SKILL_COL[DB.SKILLS[bands.unicode_at(i) - 97]] if i < bands.length() else cols["cape"]
+		else: out.append("cape")
 		if not "plate_arms" in out: out.append("mantle")
 	# What somebody has on to cross a moor, where there is room for it.
 	cols["scarf"] = look.get("scarf", look.get("wool", "#a8482a"))
 	for k: String in look.get("kit", Array(String(look.get("carry", "")).split(" ", false))):
 		if k == "scarf" and (out.has("mantle") or out.has("hood") or out.has("plate")): continue
-		if k == "pack" and out.has("cape"): continue
+		if k == "pack" and equip.has("cape"): continue
 		if k == "widehat":
 			if not hat.is_empty(): continue
 			cols["head"] = look.get("hat", "#6a5238")

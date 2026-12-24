@@ -44,7 +44,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"fish_pike": {"name": "Pike water", "model": "", "opt": ["Cast-line"], "ex": "Everything else in there has gone very quiet.", "far": 3, "h": 0.6, "icon": "fishing"},
 		"handbells": {"name": "Handbells", "model": "handbells", "opt": ["Ring"], "ex": "Four of them: Ann, Tom, Joan and a very large one.", "h": 1.3},
 		"diary_1": {"name": "Damp book", "model": "diary", "opt": ["Read"], "ex": "The first part of a diary.", "h": 0.8}, "diary_2": {"name": "Damp book", "model": "diary", "opt": ["Read"], "ex": "The middle of a diary.", "h": 0.8}, "diary_3": {"name": "Damp book", "model": "diary", "opt": ["Read"], "ex": "The end of a diary.", "h": 0.8}},
-	"TREES": {"bog_oak": {"level": 68, "xp": 205.0, "log": "bog_oak_logs", "hard": 6.2, "deplete": 0.2, "respawn": 120}},
+	"TREES": {"bog_oak": {"level": 68, "xp": 205.0, "log": "bog_oak_logs", "hard": 6.2, "logs": 4, "respawn": 100}},
 	"LOGS": {"bog_oak_logs": [68, 262.0]},
 	"FISHING": {"Trap-eels": {"tool": "lobster_pot", "bait": "", "catch": [["raw_eel", 46, 98.0]]}, "Cast-line": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_pike", 58, 124.0]]}},
 	"POTIONS": {"greater_attack": ["attack"], "greater_strength": ["strength"], "greater_defence": ["defence"]},

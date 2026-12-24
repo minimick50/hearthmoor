@@ -128,6 +128,7 @@ func new_game() -> void:
 	special_on = false
 	Beat.reset()
 	Stroke.reset()
+	LongCape.fit()
 	belt = []
 	lap_step = 0
 	laps = 0
@@ -503,6 +504,7 @@ func from_dict(d: Dictionary) -> void:
 	# Older saves have no log. Everything the player owns counts.
 	for e in inv + bank + equip.values(): if e != null and DB.is_collected(e.id): found[e.id] = true
 	remains = d.get("remains", [])
+	LongCape.convert()
 	Sfx.from_dict(d.get("sound", {}))
 	if d.has("tile"): saved_tile = Vector2i(int(d.tile[0]), int(d.tile[1]))
 	saved_layout = int(d.get("layout", 0))

@@ -12,10 +12,10 @@ static func _on(x: int, z: int) -> Array: return [Map.AT.x + x, Map.AT.y + z]
 
 static func tables(pack: Pack) -> Dictionary:
 	return {"NPCS": _npcs(pack), "LOOKS": _looks(), "OBJECTS": _objects(), "QUESTS": _quests(),
-	"TREES": {"tamarisk": {"level": 52, "xp": 142.0, "log": "tamarisk_logs", "hard": 4.2, "deplete": 0.125, "respawn": 70}},
+	"TREES": {"tamarisk": {"level": 52, "xp": 142.0, "log": "tamarisk_logs", "hard": 4.2, "logs": 5, "respawn": 45}},
 	"LOGS": {"tamarisk_logs": [52, 165.0]},
 	"BONES": {"gilded_bones": 34.0},
-	"ROCKS": {"fine_clay": {"level": 35, "xp": 44.0, "ore": "fine_clay", "hard": 2.9, "respawn": 9}, "desert_salt": {"level": 42, "xp": 62.0, "ore": "desert_salt", "hard": 3.9, "respawn": 25}, "turquoise": {"level": 62, "xp": 92.0, "ore": "turquoise", "hard": 5.5, "respawn": 130}},
+	"ROCKS": {"fine_clay": {"level": 35, "xp": 44.0, "ore": "fine_clay", "hard": 2.9, "lumps": 3, "respawn": 22}, "desert_salt": {"level": 42, "xp": 62.0, "ore": "desert_salt", "hard": 3.9, "lumps": 3, "respawn": 63}, "turquoise": {"level": 62, "xp": 92.0, "ore": "turquoise", "hard": 5.5, "lumps": 2, "respawn": 221}},
 	"FISHING": {"Spear": {"tool": "harpoon", "bait": "", "catch": [["raw_sand_carp", 48, 102.0]]}, "Noon-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_noonfish", 64, 134.0]]}},
 	"CROPS": {"melon_seed": {"level": 47, "plant": 48.0, "harvest": 54.0, "type": "allotment", "gives": "melon", "stage": 60, "n": 3}},
 	"PREY": {"jerboa": {"trap": "log", "level": 43, "xp": 206.0, "loot": [["jerboa_tuft", 1, 2]]}, "basking_skink": {"trap": "net", "level": 47, "xp": 226.0, "loot": [["skink_skin", 1, 1]]}},

@@ -103,7 +103,7 @@ LOOKS = {"bird_snare": ("Bird table", "birdtable", "#b98a54", "#7a5232"), "box_t
     "grey_hopper": ("Grey sneezer", "hopper", "#9a9a9c", "#6b4a2b"), "red_hopper": ("Red sneezer", "hopper", "#c8402a", "#6b4a2b"), "stoat_fur": ("Stoat fluff", "hide", "#a8703f", "#6b4a2b"), "badger_fur": ("Badger fluff", "hide", "#6f6f74", "#6b4a2b"), "lynx_fur": ("Lynx fluff", "hide", "#d8d2c4", "#6b4a2b"),
     "trapper_cap": ("Quiet cap", "coif", "#a8703f", "#6b4a2b"), "trapper_coat": ("Quiet coat", "leatherbody", "#6f6f74", "#6b4a2b"), "trapper_trousers": ("Quiet trousers", "chaps", "#6f6f74", "#6b4a2b")}
 for d in (1, 2, 3): LOOKS[f"hunting_potion_{d}"] = ("Quiet draught" + (f", {d} sip{'s' if d > 1 else ''}" if d < 3 else ""), f"potion{d}", "#b8783a", "#6b4a2b"); LOOKS[f"greater_hunting_potion_{d}"] = ("Strong quiet draught" + (f", {d} sip{'s' if d > 1 else ''}" if d < 3 else ""), f"potion{d}", "#c8a83a", "#6b4a2b")
-LOOKS["hunting_unf"] = ("Half-made quiet draught", "potion3", "#b8783a", "#6b4a2b"); LOOKS["cape_hunter"] = ("Coaxing mantle", "cape", "#7a6a3a", "#e8c860")
+LOOKS["hunting_unf"] = ("Half-made quiet draught", "potion3", "#b8783a", "#6b4a2b");
 BASE = ("bronze", "iron", "steel", "cobalt", "verdite", "sunsteel", "normal", "oak", "willow", "maple", "yew", "elder", "leather", "wolfhide", "drakehide", "staff")
 def own(id, v):
     """Changes one item in place. Doing it again changes nothing."""

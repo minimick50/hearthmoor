@@ -59,6 +59,15 @@ func _bar(p: Vector2, w: float, f: float) -> void:
 	draw_style_box(_trough, Rect2(p.x - w / 2.0 - 2.0, p.y - 8.0, w + 4.0, 9.0))
 	if f > 0.0: _wool.bg_color = Color("#d4563a").lerp(Color("#8fbf6a"), clampf(f * 1.4 - 0.2, 0.0, 1.0)); draw_style_box(_wool, Rect2(p.x - w / 2.0, p.y - 6.0, maxf(4.0, w * f), 5.0))
 
+func _rounds(p: Vector2, n: int, done: float, col: Color) -> void:
+	for i in n:
+		var c := p + Vector2((i - (n - 1) / 2.0) * 17.0, 0)
+		draw_circle(c, 8.0, Color("#1c1328"), true, -1, true)
+		draw_circle(c, 6.0, Color("#4a3c5e"), true, -1, true)
+		var f := clampf(done - i, 0.0, 1.0)
+		if f >= 1.0: draw_circle(c, 6.0, col, true, -1, true); draw_circle(c, 2.4, col.darkened(0.25), true, -1, true)
+		elif f > 0.02: draw_arc(c, 3.2, -PI / 2.0, -PI / 2.0 + TAU * f, 20, col, 5.0, true)
+
 func _hoop(cam: Camera3D, at: Vector3, r: float, col: Color, w: float) -> void:
 	var pts := PackedVector2Array()
 	for i in 33:
@@ -109,6 +118,14 @@ func _draw() -> void:
 		var q := cam.unproject_position(Game.player.position + Vector3(cos(a) * 0.75, 1.15 + sin(a * 1.7) * 0.12, sin(a) * 0.75))
 		var r := 13.0 + 17.0 * Vows.flare
 		draw_texture_rect(DB.icon("vow_flame"), Rect2(q - Vector2(r, r), Vector2(r, r) * 2.0), false, {"magic": Color("#d9a8ff"), "ranged": Color("#b8ffa0"), "melee": Color("#ffc0a0")}[DB.prayer(id).ward])
+	# How much of a tree or a rock has gone: one round for each log or lump in it.
+	var job: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else null
+	if job is WorldObject and (job as WorldObject).work > 0.0 and not (job as WorldObject).depleted and Game.player.activity.is_valid():
+		var o := job as WorldObject
+		var wood: bool = o.def["as"] in DB.TREES or o.id.begins_with("tr_plot")
+		var of := int(DB.TREES[o.def["as"]].logs) if o.def["as"] in DB.TREES else int((DB.ROCKS.get(o.id.trim_prefix("rock_"), {}) as Dictionary).get("lumps", 0))
+		var at := o.position + Vector3(0, 2.3 if wood else 1.35, 0)
+		if of > 0 and not cam.is_position_behind(at): _rounds(cam.unproject_position(at), of, o.work, Color("#e0b06a") if wood else Color("#b9c4d6"))
 	# A good moment to swing.
 	if Stroke.left > 0.0 and Stroke.working():
 		var e: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else Game.player

@@ -111,7 +111,7 @@ static func tables(pack: Pack) -> Dictionary: return {
 		"back_out": {"name": "Way out", "model": "shut_door", "opt": ["Leave"], "ex": "She won't mind if you leave. She'll mention it.", "h": 2.2},
 		"lock_stall": {"name": "Colm's Locks", "model": "stall_market", "opt": ["Browse"], "ex": "The first honest stall he has ever stood behind.", "size": [2, 1], "h": 2.2, "gate": true, "if": func() -> bool: return Quest.done("thieves") and flag("colm_free") == 1},
 		"nan_keg": {"name": "Powder keg", "model": "powder_keg", "opt": ["Kick"], "ex": "The fuse is lit. This isn't the time.", "h": 0.9, "free": true}},
-	"ROCKS": {"limestone": {"level": 12, "xp": 26.0, "ore": "limestone", "hard": 1.4, "respawn": 8}, "fine": {"level": 40, "xp": 8.0, "ore": "fine_essence", "hard": 0.9, "respawn": 0}, "amber": {"level": 70, "xp": 100.0, "ore": "amber", "hard": 7.0, "respawn": 300}},
+	"ROCKS": {"limestone": {"level": 12, "xp": 26.0, "ore": "limestone", "hard": 1.4, "lumps": 3, "respawn": 20}, "fine": {"level": 40, "xp": 8.0, "ore": "fine_essence", "hard": 0.9, "respawn": 0}, "amber": {"level": 70, "xp": 100.0, "ore": "amber", "hard": 7.0, "lumps": 2, "respawn": 510}},
 	"PICKPOCKET": {"cutthroat": {"level": 32, "xp": 36.0, "loot": [["coins", 25, 45], ["coins", 25, 45], ["coins", 30, 60], ["steel_dagger", 1, 1], ["uncut_sapphire", 1, 1], ["vault_token", 1, 1]]}},
 	"POTIONS": {"mining": ["mining"]},
 	"CLIMATES": {"rootdark": ["#04070a", "#060b0c", 9.0, 28.0, "#7fa8a2", 0.52, "#a8d8c8", 0.26], "minedark": ["#070605", "#0a0806", 10.0, 30.0, "#a0907a", 0.50, "#ffd8a0", 0.26], "vaultdark": ["#070508", "#0a070a", 14.0, 36.0, "#8f86a8", 0.62, "#ffd0a0", 0.34]},

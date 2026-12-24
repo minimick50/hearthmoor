@@ -48,6 +48,8 @@ var depleted := false:
 		depleted = v
 		if v: _watch()
 var respawn := 0
+## How much of it has been cut away already, in logs or lumps (see Toil).
+var work := 0.0
 var life := -1
 ## Hunter traps: "" (not set), "set", "full" or "down".
 var trap := "":
@@ -103,6 +105,8 @@ func wake() -> void:
 	mi.scale = Vector3.ONE * float(row(id).get("scale", 1.0))
 	_show()
 	if id.begins_with("fish_"): _ripples()
+
+func is_awake() -> bool: return _awake and mi != null and mi.mesh != null
 
 func sleep() -> void:
 	if not _awake: return
@@ -214,6 +218,7 @@ func tick() -> void:
 		respawn -= 1
 		if respawn <= 0:
 			depleted = false
+			work = 0.0
 			visible = true
 			set_model(row(id).model)
 	if life > 0:

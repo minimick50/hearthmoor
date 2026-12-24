@@ -207,6 +207,26 @@ def cape(m):
     for z, w, y, bow, b in ((1.500, .120, .060, .020, "chest"), (1.455, .195, .125, .030, "chest"), (1.30, .215, .165, .030, ("cloak", "chest", .8)), (1.10, .232, .185, .030, "cloak"), (.90, .250, .205, .034, ("cloak2", "cloak", .5)), (.66, .268, .222, .038, "cloak2"), (.40, .285, .236, .040, "cloak2"), (.205, .292, .244, .040, "cloak2")):
         R.append([(w*t, y-bow*(abs(t)**2)*2.2+(.018 if i % 2 else 0), z) for i, t in enumerate((-1, -.66, -.33, 0, .33, .66, 1))]); B.append(b)
     m.loft([list(reversed(r)) for r in R], lambda k, i: (G, W, D, W, D, W)[i], "cape", tex="cloth", bones=B, closed=False); m.bone = "chest"; [m.ball((x*.135, -.062, 1.480), .022, GOLD) for x in (-1, 1)]; m._add([(-.13, -.074, 1.488), (.13, -.074, 1.488), (.12, -.096, 1.470), (-.12, -.096, 1.470)], [(3, 2, 1, 0)], D, "cape")
+# The Long Cape is sewn a band at a time, so every band is a part of its own, and has a dye of its own.
+CAPE = ((1.500, .120, .060, .020), (1.455, .195, .125, .030), (1.30, .215, .165, .030), (1.10, .232, .185, .030), (.90, .250, .205, .034), (.66, .268, .222, .038), (.40, .285, .236, .040), (.170, .292, .244, .040)); BANDS = 25
+def hem(z):
+    """One row across the cape at a height, and the bones that carry it."""
+    for a, b in zip(CAPE, CAPE[1:]):
+        if z >= b[0]-1e-6: t = (a[0]-z)/(a[0]-b[0]); w, y, bow = [a[k]+(b[k]-a[k])*t for k in (1, 2, 3)]; break
+    row = [(w*t, y-bow*(abs(t)**2)*2.2+(.018 if i % 2 else 0), z) for i, t in enumerate((-1, -.66, -.33, 0, .33, .66, 1))]
+    bone = "chest" if z > 1.455 else (("cloak", "chest", .8*(1.455-z)/.155) if z > 1.30 else (("cloak", "chest", .8+.2*(1.30-z)/.20) if z > 1.10 else (("cloak2", "cloak", (1.10-z)/.44) if z > .66 else "cloak2")))
+    return list(reversed(row)), bone
+def band(k):
+    top, tall = 1.345, (1.345-.170)/BANDS; z = top-k*tall      # below the hood, so that the first one can be seen
+    def f(m):
+        rows = [hem(z), hem(z-tall*.82), hem(z-tall)]
+        m.loft([r[0] for r in rows], lambda j, i: (("#cfcfcf", W, G, W, G, W)[i], D)[j], "band_%d" % k, tex="cloth", bones=[r[1] for r in rows], closed=False)
+    return f
+for k in range(BANDS): PARTS["band_%d" % k] = band(k)
+@part
+def clasp(m):
+    rows = [hem(z) for z in (1.500, 1.455, 1.400, 1.345)]; m.loft([r[0] for r in rows], lambda j, i: (G, W, D, W, D, W)[i], "cape", tex="cloth", bones=[r[1] for r in rows], closed=False)
+    m.bone = "chest"; [m.ball((x*.135, -.062, 1.480), .022, GOLD) for x in (-1, 1)]; m._add([(-.13, -.074, 1.488), (.13, -.074, 1.488), (.12, -.096, 1.470), (-.12, -.096, 1.470)], [(3, 2, 1, 0)], D, "cape")
 @part
 def hood(m):
     m.bone = "head"; n = 14; R = []

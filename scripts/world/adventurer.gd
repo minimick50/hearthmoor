@@ -330,10 +330,11 @@ func _gather(act: String) -> void:
 	Crowd.got(self, 1)
 	if act == "chop":
 		var t: Dictionary = DB.TREES[o.def["as"]]
-		if randf() < float(t.deplete) and _may_empty(o): o.deplete(int(t.respawn))
+		if randf() * float(t.logs) < 1.0 and _may_empty(o): o.deplete(int(t.respawn))
 	elif act == "mine":
-		var respawn := int(DB.ROCKS[Crowd.SITES[site].what].respawn)
-		if respawn > 0:
+		var r2: Dictionary = DB.ROCKS[Crowd.SITES[site].what]
+		var respawn := int(r2.respawn)
+		if respawn > 0 and randf() * float(r2.lumps) < 1.0:
 			if _may_empty(o): o.deplete(respawn)
 			aim = null
 	if bag >= Crowd.FULL: Crowd.leave(self)

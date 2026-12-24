@@ -25,19 +25,19 @@ var _old_table: Array[int] = [0, 0]
 var recipes: Array[Dictionary] = []
 
 var TREES := {
-	"tree": {"level": 1, "xp": 26.0, "log": "normal_logs", "hard": 1.0, "deplete": 1.0, "respawn": 40},
-	"oak": {"level": 12, "xp": 40.0, "log": "oak_logs", "hard": 1.5, "deplete": 0.125, "respawn": 25},
-	"willow": {"level": 27, "xp": 70.0, "log": "willow_logs", "hard": 2.2, "deplete": 0.125, "respawn": 25},
-	"maple": {"level": 42, "xp": 104.0, "log": "maple_logs", "hard": 3.4, "deplete": 0.125, "respawn": 60},
-	"yew": {"level": 57, "xp": 182.0, "log": "yew_logs", "hard": 5.5, "deplete": 0.125, "respawn": 100},
-	"elder": {"level": 72, "xp": 260.0, "log": "elder_logs", "hard": 9.0, "deplete": 0.125, "respawn": 200}}
+	"tree": {"level": 1, "xp": 26.0, "log": "normal_logs", "hard": 1.0, "logs": 2, "respawn": 60},
+	"oak": {"level": 12, "xp": 40.0, "log": "oak_logs", "hard": 1.5, "logs": 5, "respawn": 15},
+	"willow": {"level": 27, "xp": 70.0, "log": "willow_logs", "hard": 2.2, "logs": 5, "respawn": 15},
+	"maple": {"level": 42, "xp": 104.0, "log": "maple_logs", "hard": 3.4, "logs": 5, "respawn": 40},
+	"yew": {"level": 57, "xp": 182.0, "log": "yew_logs", "hard": 5.5, "logs": 5, "respawn": 65},
+	"elder": {"level": 72, "xp": 260.0, "log": "elder_logs", "hard": 9.0, "logs": 5, "respawn": 130}}
 var ROCKS := {
-	"copper": {"level": 1, "xp": 18.0, "ore": "copper_ore", "hard": 1.0, "respawn": 4}, "tin": {"level": 1, "xp": 18.0, "ore": "tin_ore", "hard": 1.0, "respawn": 4},
-	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 12, "xp": 36.0, "ore": "iron_ore", "hard": 1.6, "respawn": 9},
-	"silver": {"level": 17, "xp": 42.0, "ore": "silver_ore", "hard": 2.2, "respawn": 100}, "coal": {"level": 27, "xp": 52.0, "ore": "coal", "hard": 2.6, "respawn": 50},
-	"gold": {"level": 37, "xp": 68.0, "ore": "gold_ore", "hard": 3.0, "respawn": 100}, "gem": {"level": 37, "xp": 68.0, "ore": "", "hard": 3.0, "respawn": 99},
-	"cobalt": {"level": 52, "xp": 84.0, "ore": "cobalt_ore", "hard": 4.5, "respawn": 200}, "verdite": {"level": 67, "xp": 98.0, "ore": "verdite_ore", "hard": 7.0, "respawn": 400},
-	"sunsteel": {"level": 82, "xp": 130.0, "ore": "sunsteel_ore", "hard": 11.0, "respawn": 800}}
+	"copper": {"level": 1, "xp": 18.0, "ore": "copper_ore", "hard": 1.0, "lumps": 3, "respawn": 10, "with": "tin_ore"}, "tin": {"level": 1, "xp": 18.0, "ore": "tin_ore", "hard": 1.0, "lumps": 3, "respawn": 10, "with": "copper_ore"},
+	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 12, "xp": 36.0, "ore": "iron_ore", "hard": 1.6, "lumps": 3, "respawn": 22, "with": "coal"},
+	"silver": {"level": 17, "xp": 42.0, "ore": "silver_ore", "hard": 2.2, "lumps": 2, "respawn": 170, "with": "copper_ore"}, "coal": {"level": 27, "xp": 52.0, "ore": "coal", "hard": 2.6, "lumps": 3, "respawn": 127, "with": "iron_ore"},
+	"gold": {"level": 37, "xp": 68.0, "ore": "gold_ore", "hard": 3.0, "lumps": 2, "respawn": 170, "with": "silver_ore"}, "gem": {"level": 37, "xp": 68.0, "ore": "", "hard": 3.0, "lumps": 2, "respawn": 168},
+	"cobalt": {"level": 52, "xp": 84.0, "ore": "cobalt_ore", "hard": 4.5, "lumps": 2, "respawn": 340, "with": "coal"}, "verdite": {"level": 67, "xp": 98.0, "ore": "verdite_ore", "hard": 7.0, "lumps": 2, "respawn": 680, "with": "cobalt_ore"},
+	"sunsteel": {"level": 82, "xp": 130.0, "ore": "sunsteel_ore", "hard": 11.0, "lumps": 2, "respawn": 1360, "with": "gold_ore"}}
 ## Fishing options: each catch is [item, level, xp]. The best catch you have the level for is rolled first.
 var FISHING := {
 	"Net": {"tool": "net", "bait": "", "catch": [["raw_anchovies", 12, 42.0], ["raw_shrimp", 1, 10.0]]},

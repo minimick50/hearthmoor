@@ -279,6 +279,57 @@ func test_reach() -> void:
 	p.walk_to(Vector2i(100, 28))
 	check(until(func() -> bool: return p.path.is_empty(), 400) and p.tile == Vector2i(100, 28), "walk from town to the mine, ended at %s" % p.tile)
 
+## Trees come down whole and rocks fall open, and nothing is locked.
+func toil() -> void:
+	fresh(1)
+	Game.add_item("bronze_axe")
+	var o := obj("oak")
+	near(o); p.interact(o, "Chop down"); ticks(3)
+	check(p.activity.is_valid() and "a lot of tree" in log_lines[-1], "a beginner can have a go at an oak: %s" % log_lines[-1])
+	check(until(func() -> bool: Game.hp = Game.max_hp(); return o.work > 0.3, 200) and not Game.has("oak_logs"), "nothing comes until it's down")
+	p.stop(); ticks(20)
+	var was := o.work
+	check(was > 0.3, "the cut is still there")
+	near(o); p.interact(o, "Chop down"); ticks(3)
+	check("where you left off" in log_lines[-1], "and can be gone on with")
+	check(until(func() -> bool: Game.hp = Game.max_hp(); return o.depleted, 1500) and Game.count("oak_logs") >= DB.TREES.oak.logs, "down it comes, all at once: %d logs" % Game.count("oak_logs"))
+	check(absf(Game.xp.woodcutting - DB.TREES.oak.xp * DB.TREES.oak.logs) < 1.0, "it teaches as much as its logs are worth: %s" % Game.xp.woodcutting)
+	check(until(func() -> bool: return not o.depleted, 100) and o.work == 0.0, "it grows back whole")
+	# A clean fall
+	fresh(50)
+	Game.add_item("steel_axe")
+	o = obj("willow"); near(o); Actions.chop(o)
+	Toil._hit = true; p.activity.call()
+	check(o.depleted and Game.count("willow_logs") >= int(DB.TREES.willow.logs) + 1 and Game.count("willow_logs") <= int(DB.TREES.willow.logs) + 2, "a clean fall is one log more: %d" % Game.count("willow_logs"))
+	# A full satchel
+	fresh(50)
+	Game.add_item("steel_axe"); Game.add_item("oak_plank", Game.free_slots() - 2)
+	o = obj("willow"); o.depleted = false; o.work = 0.0; near(o); Actions.chop(o)
+	Toil._hit = true; p.activity.call()
+	check(Game.count("willow_logs") >= 1 and Game.free_slots() == 0 and w.ground_items.any(func(g: GroundItem) -> bool: return g.id == "willow_logs"), "what won't fit is on the ground: %s" % log_lines[-1])
+	for g in w.ground_items.duplicate(): if g.id == "willow_logs": g.life = 1
+	# A rock, its crack, and somebody else getting there first
+	fresh(60)
+	Game.add_item("cobalt_pickaxe")
+	o = obj("rock_coal"); near(o); Actions.mine(o)
+	Toil._hit = true; p.activity.call()
+	check(o.work >= Toil.CRACK and "along the crack" in log_lines[-1], "hitting the crack is worth half a lump")
+	o.work = 1.8; o.deplete(20)
+	check(not p.activity.call() and Game.count("coal") >= 2, "if somebody else finishes it, you still get your share: %d" % Game.count("coal"))
+	# Nobody trains faster on what is too hard for them, and nothing is out of reach for ever.
+	for l: int in [1, 10, 20, 30, 40, 50, 60, 70, 80, 90]:
+		fresh(l)
+		var tool := 0
+		for i in DB.TOOLS.size(): if l >= int(DB.items[DB.TOOLS[i] + "_axe"].equip.req.get("woodcutting", 1) if DB.items[DB.TOOLS[i] + "_axe"].has("equip") else 1): tool = i
+		var best := ""
+		var most := 0.0
+		for t: String in DB.TREES:
+			var r: Dictionary = DB.TREES[t]
+			var x := Toil.power({"act": "chop", "skill": "woodcutting", "level": r.level, "hard": r.hard, "easy": 0}, tool) * float(r.xp)
+			if x > most: most = x; best = t
+		check(int(DB.TREES[best].level) <= l + 4, "the best tree at level %d isn't one that's far too hard: %s" % [l, best])
+	fresh()
+
 func gather(o: WorldObject, opt: String, item: String, skill: String, most := 600) -> void:
 	near(o)
 	var x: float = Game.xp[skill]
@@ -341,7 +392,8 @@ func test_skills() -> void:
 	fresh(1)
 	Game.add_item("bronze_axe")
 	near(obj("yew")); p.interact(obj("yew"), "Chop down"); ticks(8)
-	check(not p.activity.is_valid() and ("need level %d Woodcraft" % DB.TREES.yew.level) in log_lines[-1], "low level can't chop yew")
+	check(not p.activity.is_valid() and ("nearer level %d Woodcraft" % DB.TREES.yew.level) in log_lines[-1], "a yew doesn't notice a beginner")
+	toil()
 	fresh()
 	near(obj("tree")); p.interact(obj("tree"), "Chop down"); ticks(5)
 	check("need an axe" in log_lines[-1], "no axe, no chopping")

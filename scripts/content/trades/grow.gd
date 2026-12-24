@@ -97,28 +97,13 @@ static func plant(o: WorldObject, s: String) -> bool:
 static func _fell(o: WorldObject) -> void:
 	var q := row(o)
 	var tr: Dictionary = DB.TREES[q[0]]
-	if not Actions.need("woodcutting", tr.level, "chop this down"): return
-	var axe := Game.best_tool("axe", "woodcutting")
-	if axe < 0: Game.say("You need an axe for that."); return
-	var p: Player = Game.player
-	p.model.hold(DB.TOOLS[axe] + "_axe", "")
-	p.face_target = o
+	var pl := plot(o)
 	# It is your own tree, so it comes down more easily than a wild one.
-	p.start("chop", 4, func() -> bool:
-		if state(o) != "ready": return Actions._end_gather()
-		if not Game.room_for(q[5]): Game.no_room("Your satchel won't take another log."); return Actions._end_gather()
-		Sfx.play("chop", 0.8)
-		if randf() > clampf((Game.cur("woodcutting") + axe * 8 + 45) / (70.0 * float(tr.hard)), 0.05, 0.95): return true
-		Game.gather(q[5])
-		Game.add_xp("woodcutting", float(q[6]))
-		Game.note("chop", q[5])
-		var pl := plot(o)
-		pl["left"] = int(pl.get("left", 1)) - 1
-		if pl.left > 0: return true
+	Toil.begin(o, {"act": "chop", "skill": "woodcutting", "tool": "axe", "level": int(tr.level), "hard": float(tr.hard), "xp": float(q[6]), "item": q[5], "n": maxi(1, int(pl.get("left", 1))), "back": 0, "easy": 20, "name": String(q[0]), "done": func() -> void:
+		Toil.topple(o, "chop")
 		all("tr_plots").erase(str(int(o.data.k)))
 		refresh(o)
-		Game.say("The %s comes down, exactly where you didn't expect. The plot is ready for another." % q[0])
-		return Actions._end_gather())
+		Game.say("It comes down exactly where you didn't expect. The plot is ready for another.")})
 
 # ---------------------------------------------------------------- birdhouses
 ## Birds rent them. They stay for a while, pay with whatever they have found, and leave a review. A house does for a good few families.
