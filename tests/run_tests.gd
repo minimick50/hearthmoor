@@ -572,7 +572,7 @@ func test_bags() -> void:
 	Game.inv_changed.emit()
 	await get_tree().process_frame
 	check(Game.hud.side_count.text == "%d/%d" % [Game.INV_SIZE, Game.INV_SIZE], "the satchel says how full it is: %s" % Game.hud.side_count.text)
-	Game.no_room(); check(("(%d of %d)" % [Game.INV_SIZE, Game.INV_SIZE]) in log_lines[-1], "so does whoever cannot give you something: %s" % log_lines[-1])
+	Game.no_room(); check(("(%d of %d)" % [Game.INV_SIZE, Game.INV_SIZE]) in log_lines[-1], "so does whoever can't give you something: %s" % log_lines[-1])
 	Game.give("trout"); check(Game.owned("trout") == 1 and "went to your bank" in log_lines[-1], "what doesn't fit goes to the bank, and it says so")
 	Game.inv.fill(null)
 	Game.inv_changed.emit()
@@ -692,7 +692,7 @@ func test_systems() -> void:
 			check(Game.equip.has(DB.items[id].equip.slot), "equip " + id)
 	# Food and potions
 	fresh(); Game.hp = 50; Game.add_item("shark"); Actions.item_action(0, "Eat")
-	check(Game.hp == 70 and Game.free_slots() == Game.INV_SIZE, "grinner heals 20")
+	check(Game.hp == 50 + int(DB.items.shark.heal) and Game.free_slots() == Game.INV_SIZE, "a grinner heals %d" % DB.items.shark.heal)
 	fresh(50); Game.add_item("strength_potion_3"); Actions.item_action(0, "Drink")
 	check(Game.cur("strength") == 58 and Game.has("strength_potion_2"), "brawn draught boosts and loses a dose")
 	fresh(50); Game.prayer_points = 1; Game.add_item("prayer_potion_1"); Actions.item_action(0, "Drink")
@@ -707,7 +707,7 @@ func test_systems() -> void:
 	# Magic
 	fresh(); Game.add_item("nature_rune", 10); Game.add_item("fire_rune", 50); Game.add_item("sunsteel_sword")
 	Actions.cast_item("high_alch", slot("sunsteel_sword"))
-	check(Game.count("coins") == int(5200 * 0.6) and not Game.has("sunsteel_sword"), "high alchemy, got %d" % Game.count("coins"))
+	check(absi(Game.count("coins") - int(DB.worth("sunsteel_sword") * 0.6)) <= 1 and not Game.has("sunsteel_sword"), "high alchemy, got %d" % Game.count("coins"))
 	p.busy = 0; Game.add_item("iron_ore"); Game.add_item("coal", 2); Actions.cast_item("superheat", slot("iron_ore"))
 	check(Game.has("steel_bar"), "superheat makes steel when there is coal")
 	for s: Dictionary in DB.SPELLS:
@@ -1844,6 +1844,9 @@ func test_company() -> void:
 	check(Company.keeper(cow) == 1 and Company.ours(cow), "the lowest number looks after it"); cow.hp = cow.max_hp; Company._out.clear(); Company.tick()
 	check(not sent.call("n").is_empty() and sent.call("v").size() == 1, "and says how it is"); Company._out.clear(); Company.tick(); check(sent.call("v").is_empty(), "but only what has changed")
 	f.tick(); check(is_equal_approx(Company.help(), 1.1), "two learn more than one")
+	# Somebody with another version of the game: their list of creatures is not the same as yours.
+	f.told_hp = false; f.version = 0; says.call([["v", 40, 40]]); check("an older version" in log_lines[-1], "somebody with an older game is told of: %s" % log_lines[-1])
+	f.told_hp = false; var before_it := log_lines.size(); says.call([["w", Company.version()], ["v", 40, 40]]); check(log_lines.size() == before_it and Company.version() >= 60200, "and somebody with the same one isn't")
 	says.call([["v", 30, 40]]); check(f.hp == 30 and f.max_hp == 40 and ("Feed" in f.options()) == (Company.food() >= 0), "how a friend is")
 	says.call([["h", cow.mark, 3, 0]]); check(cow.hp == cow.max_hp - 3 and cow.target == f, "their blow lands, and it turns on them")
 	cow.attack_cd = 0; cow.place(f.tile + Vector2i(1, 0)); Company._out.clear(); for i in 6: cow.tick()

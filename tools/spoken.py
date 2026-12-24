@@ -4,7 +4,7 @@ import os, re
 FORMAL = set(l.rstrip("\n") for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "formal.txt")))
 # What has been done, after "have" and "has". Anything else is something that somebody owns.
 DONE = r"(?:been|already|got|found|run|left|lost|made|done|seen|come|gone|put|taken|given|finished|beaten|never|just|read|sent|had|set|kept|told|heard|sat|built|caught|won|grown|bought|thrown|drawn|fallen|forgotten|begun|become|worn|woken|(?!need\b|seed\b|bed\b|red\b|feed\b|speed\b|deed\b|weed\b)[a-z]{2,}ed)\b"
-NEXT = r"(?= (?!not\b)[a-z%\"'])"                # there has to be a word after it, and one that is not being shouted
+NEXT = r"(?= (?!not\b|was\b|were\b|has\b)[a-z%\"'])"                # there has to be a word after it, and one that is not being shouted
 NOTS = [("do", "don't"), ("does", "doesn't"), ("did", "didn't"), ("is", "isn't"), ("are", "aren't"), ("was", "wasn't"), ("were", "weren't"), ("has", "hasn't"), ("have", "haven't"), ("had", "hadn't"), ("will", "won't"), ("would", "wouldn't"),
     ("could", "couldn't"), ("should", "shouldn't"), ("must", "mustn't"), ("need", "needn't")]
 def like(new, old): return new[0].upper() + new[1:] if old[:1].isupper() else new

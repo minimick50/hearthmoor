@@ -320,6 +320,7 @@ static func tick() -> void:
 	for k: int in _giving.keys(): if Game.ticks - int(_giving[k][3]) > 15: _back(k, "It didn't reach %s, so you still have it.")
 	# How you are.
 	var h := [maxi(0, Game.hp), Game.max_hp()]
+	if _health[1] < 0: _out.append(["w", version()])
 	if h != _health: _health = h; _out.append(["v", h[0], h[1]])
 	# Whoever has the lowest number says what time it is.
 	if friends().keys().min() > me:
@@ -355,6 +356,11 @@ static func post() -> Array:
 	var some := _out.slice(0, 80)
 	_out = _out.slice(80)
 	return some
+
+## This version as one number: 6.2.0 is 60200. Creatures are told apart by their place in the list, so everybody in a room needs the same list.
+static func version() -> int:
+	var p := String(ProjectSettings.get_setting("application/config/version")).split(".")
+	return int(p[0]) * 10000 + int(p[1]) * 100 + int(p[2]) if p.size() == 3 else 0
 
 # ---------------------------------------------------------------- what the others say
 static func _i(e: Array, k: int, lo := -2000000000, hi := 2000000000) -> int: return clampi(int(e[k]), lo, hi) if k < e.size() and (e[k] is float or e[k] is int) else 0
@@ -433,8 +439,10 @@ static func _one(f: Friend, e: Array) -> void:
 			made.mark = m; made.borrowed = true; made.temp = true; made.max_hp = _i(e, 5, 0, 100000); made.hp = made.max_hp; made.seen = Game.ticks
 			by_mark[m] = made
 		"-": if n != null and n.borrowed and n.mark / MADE == f.number: by_mark.erase(n.mark); w.remove_npc(n)
+		"w": f.version = _i(e, 1, 0, 100000000)
 		"v":
 			var hp := _i(e, 1, 0, 200)
+			if not f.told_hp and f.version != version(): Game.say("%s has %s version of the game, so your worlds won't quite match. Whoever has the old one should load the page again, or fetch the new download." % [f.called, "an older" if f.version < version() else "a newer"], Color("#a00000"))
 			if f.told_hp and hp < f.hp and f.visible: w.hitsplat(f, f.hp - hp); f.last_hit_tick = Game.ticks
 			elif f.told_hp and hp > f.hp: f.last_hit_tick = Game.ticks
 			f.max_hp = _i(e, 2, 1, 200); f.hp = hp; f.told_hp = true

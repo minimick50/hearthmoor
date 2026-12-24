@@ -317,7 +317,7 @@ func _count() -> void:
 	elif buying and total > Game.owned("coins"): stop = "%s coins short" % Ui.commas(total - Game.owned("coins"))
 	elif not buying and n > Game.owned(offer.id): stop = "You only have %s" % Ui.commas(Game.owned(offer.id))
 	_parts.go.disabled = stop != ""
-	_parts.go.text = stop if stop != "" else ("Hang it up: %s %s for %s coins" % ["buy" if buying else "sell", Ui.commas(n), Ui.commas(total)])
+	_parts.go.text = stop if stop != "" else ("%s %s for %s coins" % ["Buy" if buying else "Sell", Ui.commas(n), Ui.commas(total)])
 
 func _confirm() -> void:
 	if Exchange.place(Game.offers.find(null), buying, offer.id, int(offer.qty), int(offer.price)): show_list()

@@ -268,7 +268,7 @@ func _embers(t: Talk) -> void:
 	match Quest.stage("embers"):
 		0:
 			if flag("dl_100") == 0: await t.npc("It's still pulling. A finger a month. There's a door behind the houses with eighteen lamps on it, and I think that's where it all goes. I'd want to be about level 100."); return
-			await t.npc("You put it OUT? The thing under the town? ...That was the First Fire. Every hearth there's was lit from it. My gran used to tell us that.")
+			await t.npc("You put it OUT? The thing under the town? ...That was the First Fire. Every hearth there is was lit from it. My gran used to tell us that.")
 			await t.npc("Only, have you noticed? The bread's not rising. The forge won't draw. It's going cold up here, too.")
 			await Quest.offer(t, "embers", "There must be something left of it.", "I'll put on a jumper.")
 			if Quest.at("embers", 1): _give_ember(); await t.npc("This was in your boot. One ember. Take it round the big hearths, and light them again. Here, Tallowgate, Kettlebeck, Tamarisk, and the one up on the Roof."); started()

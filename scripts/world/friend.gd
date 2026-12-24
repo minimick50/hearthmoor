@@ -5,6 +5,8 @@ extends Mover
 
 var number := 0
 var called := ""
+## Which version of the game they are playing, as one number. 0 is one from before they said.
+var version := 0
 var rank := 1
 ## True once they have said how healthy they are.
 var told_hp := false

@@ -169,6 +169,10 @@ The later you answer, the better it works, and just in time it takes nothing at 
 - **Knacks.** Every skill has one: more accurate blows, a second log, a faster boat. You get a point to spend at levels 20, 40, 60, 80 and 100 in each skill. The button is at the bottom of the *What You Know* page.
 - **Mastery.** Past 100, a skill goes on for another twenty steps, with more points on the way.
 - **Mantles.** Madame Selvedge, by the market in Hearthmoor, sells one for each skill that you have at 100. It makes that skill's knack better while you wear it.
+- **The Pegboard.** In Hearthmoor's square, and in Tallowgate and Tamarisk. Write on a note what you want or what you have, and hang it on one of four pegs. Somebody comes along, sooner if the price is kind. There is only so much of anything about each day, and more when the sun comes up.
+- **If you fall over** you wake up by the Hearth in everything you had on. Your satchel stays where you dropped it, with a mark on the map and the compass. If you have not fetched it in 15 minutes, somebody kind hands it in at the bank. Nothing is ever lost.
+- **Odd corners.** Twenty-seven small scenes out where there used to be nothing but grass, each with something to look at. The Log counts the ones you have found.
+- **Three metals after steel.** Dusksteel, nightsteel and sunsteel: steel that was left out for the evening, all night, or until the sun came up.
 - **Contracts.** The board by the bank asks you to beat bosses again: twice, against the clock, or without eating. It also keeps your best time against each of them.
 - **Treasure hunts.** Scraps of paper lead from one end of the world to the other. The harder two kinds come from strong monsters and bosses, and only send you to places that you have already been.
 - **The Long Stair.** Next to the empty house in Hearthmoor, a way down with no bottom. Every floor is harder than the last, and every door wants a different skill. You cannot lose anything down there.
