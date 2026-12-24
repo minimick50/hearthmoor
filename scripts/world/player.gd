@@ -93,6 +93,7 @@ func in_reach() -> bool:
 	if target.kind == "item": return tile == target.tile or (target.beside(tile) and Game.world.is_blocked(target.tile))
 	if option in ["Attack", "Cast"]:
 		var r := attack_range()
+		if target is Friend: return target.dist(tile) <= r and (r > 1 or target.dist(tile) == 0 or target.beside(tile)) and Game.world.clear_line(tile, target.tile)
 		if r > 1: return target.dist(tile) <= r and target.dist(tile) > 0 and Game.world.clear_line(tile, (target as Npc).center_tile())
 		return target.beside(tile) and not Game.world.wall_between(tile, target)
 	if target.def.get("free", false) and target.dist(tile) == 0: return true
@@ -121,7 +122,7 @@ func tick() -> void:
 			_act()
 			_regen()
 			return
-		if target is Npc and (path.is_empty() or Game.ticks % 2 == 0): _repath()
+		if (target is Npc or target is Friend) and (path.is_empty() or Game.ticks % 2 == 0): _repath()
 		if path.is_empty():
 			Game.say("There's no way to that from here.")
 			stop()
@@ -163,6 +164,9 @@ func _step() -> void:
 
 func _act() -> void:
 	if option == "Attack" or option == "Cast":
+		if target is Friend:
+			if not Spar.strike(self, target): stop()
+			return
 		if attack_cd > 0: return
 		fighting = true
 		var n := target as Npc

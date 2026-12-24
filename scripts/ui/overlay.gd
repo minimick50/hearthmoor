@@ -18,12 +18,19 @@ func _ready() -> void:
 func hitsplat(e: Mover, n: int) -> void: splats.append([e, n, 0.0, randf_range(-8, 8)])
 ## A word that jumps up over somebody's head.
 func shout(e: Mover, what: String, col: Color) -> void: splats.append([e, 0, 0.0, 0.0, what, col])
+## Somebody has pointed at a place: [who, where, how long ago].
+var pings: Array = []
+func ping(who: String, at: Vector3) -> void:
+	pings = pings.filter(func(p: Array) -> bool: return p[0] != who) + [[who, at, 0.0]]
+	Sfx.play("bell", 0.35)
 func click_marker(p: Vector3, col := Color.YELLOW) -> void: marks = [[p, 0.0, col]]
 
 func _process(delta: float) -> void:
 	for s: Array in splats: s[2] += delta
 	for d: Array in drops: d[2] += delta
 	for m: Array in marks: m[1] += delta
+	for m: Array in pings: m[2] += delta
+	pings = pings.filter(func(m: Array) -> bool: return m[2] < 10.0)
 	splats = splats.filter(func(s: Array) -> bool: return s[2] < 1.1 and is_instance_valid(s[0]))
 	drops = drops.filter(func(d: Array) -> bool: return d[2] < 2.2)
 	marks = marks.filter(func(m: Array) -> bool: return m[1] < 0.45)
@@ -132,6 +139,15 @@ func _draw() -> void:
 			_mid(self, p, str(s[1]), Color(Color("#ffd9a0") if e != Game.player else Color("#ff8a6a"), a), sz, Ui.font_big)
 		else: _mid(self, p, "miss", Color(0.86, 0.80, 0.94, a), 17)
 	# Where you have asked to go: a ring that spreads on the ground, like a drop in a puddle.
+	for m: Array in pings:
+		var head: Vector3 = m[1] + Vector3(0, 2.4 + absf(sin(m[2] * 3.0)) * 0.35, 0)
+		if cam.is_position_behind(m[1]) or cam.is_position_behind(head): continue
+		var a := clampf(10.0 - m[2], 0.0, 1.0)
+		for k in 2: _hoop(cam, m[1], 0.35 + fposmod(m[2] * 0.7 + k * 0.5, 1.0) * 1.1, Color(Color("#6ff0c8"), a * (1.0 - fposmod(m[2] * 0.7 + k * 0.5, 1.0))), 4.0)
+		var q := cam.unproject_position(head)
+		draw_colored_polygon(PackedVector2Array([q + Vector2(-13, -16), q + Vector2(13, -16), q + Vector2(0, 6)]), Color(Color("#1a1024"), a))
+		draw_colored_polygon(PackedVector2Array([q + Vector2(-9, -13), q + Vector2(9, -13), q + Vector2(0, 2)]), Color(Color("#6ff0c8"), a))
+		_mid(self, q - Vector2(0, 22), m[0], Color(Color("#a8f0d8"), a), 17)
 	for m: Array in marks:
 		if cam.is_position_behind(m[0]): continue
 		var t: float = m[1] / 0.45

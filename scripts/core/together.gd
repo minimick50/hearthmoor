@@ -369,6 +369,10 @@ func do(f: Friend, what: String) -> void:
 	match what:
 		"Give": FriendsView.open_give(f)
 		"Feed": Company.feed(f, Company.food())
+		"Spar": Spar.ask(f)
+		"Attack": Game.player.interact(f, "Attack")
+		"Give-in": Spar.stop()
+		"Catch-up": Company.join(f)
 		"Wave at":
 			Game.player.face(f.position)
 			emote("wave")

@@ -99,6 +99,11 @@ func _draw() -> void:
 				_name(l[0], l[1], l[2] + down / zoom, Color("#ffe9a0"), sz)
 				break
 	if Sailing.owned() and not Game.aboard and not _depth(): draw_texture_rect(DB.icon(Sailing.hull().model), Rect2(spot(Game.world.boat.at.x, Game.world.boat.at.y) - Vector2(11, 11), Vector2(22, 22)), false)
+	for f in Game.world.friends:
+		if (f.tile.y >= MapData.SURFACE_H) != _depth(): continue
+		var q := spot(f.flat.x, f.flat.y)
+		draw_circle(q, 6, Color("#1a1024")); draw_circle(q, 4.2, Color("#6ff0c8"))
+		Overlay._mid(self, q - Vector2(0, 9), f.called, Color("#a8f0d8"), 15)
 	var me := spot(Game.player.flat.x, Game.player.flat.y)
 	draw_circle(me, 6, Color.BLACK)
 	draw_circle(me, 4, Color.WHITE if fmod(Time.get_ticks_msec() / 400.0, 2.0) < 1.0 else Color.RED)

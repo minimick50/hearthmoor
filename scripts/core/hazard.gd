@@ -29,6 +29,7 @@ static func _add(h: Dictionary) -> void:
 			if Game.aboard: mi.position.y = -0.26
 			h.nodes.append(mi)
 	live.append(h)
+	Company.marks(h)
 
 static func tick() -> void:
 	for h: Dictionary in live.duplicate():
@@ -44,7 +45,9 @@ static func _end(h: Dictionary) -> void:
 	for n: Node3D in h.nodes: if is_instance_valid(n): n.queue_free()
 	live.erase(h)
 
-static func clear() -> void: for h: Dictionary in live.duplicate(): _end(h)
+static func clear() -> void:
+	Company.unmarked()
+	for h: Dictionary in live.duplicate(): _end(h)
 
 # ---------------------------------------------------------------- shapes
 ## Tiles within `r` of a tile. ring: only the outer edge.

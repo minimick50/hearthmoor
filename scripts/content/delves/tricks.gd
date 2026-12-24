@@ -189,6 +189,7 @@ static func close() -> void:
 static func solve(why: String) -> void:
 	if done(): return
 	s.done = true
+	Company.tell("delves", "solved", lv)
 	Game.say(why, Color("#7f0000"))
 	Game.say("Somewhere ahead of you, a door gives up.")
 	Sfx.play("door")

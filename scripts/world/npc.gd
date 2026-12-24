@@ -35,6 +35,8 @@ var idle_kept := 0
 var seen := -999
 var mine := 0
 var how := "melee"
+## The same, of the last time that it fell.
+var did := 0
 var borrowed := false
 var struck_at := -999
 ## Until when it stands still, drawing back for a heavy blow at a friend.
@@ -322,6 +324,7 @@ func die() -> void:
 	foe = null
 	hidden_ticks = 0
 	target = null
+	did = mine
 	mine = 0
 	play("death", 0.9)
 

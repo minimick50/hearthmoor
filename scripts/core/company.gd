@@ -63,6 +63,7 @@ static func came() -> void:
 	if on and friends().size() == 1: _crowd()
 
 static func went(f: Friend) -> void:
+	Spar.gone(f)
 	for n in Game.world.npcs.duplicate():
 		if n.borrowed and n.mark / MADE == f.number: Game.world.remove_npc(n); continue
 		if n.kept == f.number: n.kept = 0
@@ -170,6 +171,71 @@ static func fallen(n: Npc) -> void:
 		Sfx.shout(n, "death")
 		if Game.player.target == n: Game.player.stop()
 
+# ---------------------------------------------------------------- anything else that a part of the game has to say
+static func send(row: Array) -> void: if together(): _out.append(row)
+## Told to the same pack in everybody else's game: see Pack.heard.
+static func tell(pack: String, what: String, a := 0, b := 0, c := 0, d := 0) -> void: send(["x", pack, what, a, b, c, d])
+## True for one of you: whoever has the lowest number. For things that only one game should begin.
+static func lead() -> bool: return not together() or friends().keys().min() > me
+static func called(id: int) -> String: return Game.player_name if id == me else (friends()[id].called if friends().has(id) else "Somebody")
+
+## The ground is about to be a bad place to stand. It is just as bad for a friend.
+static var _marks := 0
+static var _coming: Dictionary = {}
+static func marks(h: Dictionary) -> void:
+	if _quiet or not together() or h.tiles.is_empty() or h.tiles.size() > 120: return
+	var c: Vector2i = h.tiles[0]
+	if not friends().values().any(func(f: Friend) -> bool: return f.visible and f.dist(c) <= 26 and Game.world.same_floor(f.tile, Game.player.tile)): return
+	_marks = (_marks + 1) % 100000
+	var span: int = int(h.end) - Game.ticks if int(h.every) > 0 else int(h.at) - Game.ticks
+	send(["m", _marks, span, int(h.lo), int(h.hi), Color(h.col).to_rgba32() >> 8, int(h.every), h.tiles.size()])
+	for i in range(0, h.tiles.size(), 6): send(["t", _marks] + h.tiles.slice(i, i + 6).map(func(t: Vector2i) -> int: return t.y * MapData.W + t.x))
+static func unmarked() -> void: if not _quiet and together() and not Hazard.live.is_empty(): send(["u"])
+
+static func _mark(f: Friend, e: Array) -> void:
+	var k := "%d:%d" % [f.number, _i(e, 1)]
+	if e[0] == "m":
+		if _coming.size() > 40: _coming.clear()
+		_coming[k] = {"span": _i(e, 2, 1, 60), "lo": _i(e, 3, 0, 60), "hi": _i(e, 4, 0, 90), "col": "#%06x" % _i(e, 5, 0, 0xffffff), "every": _i(e, 6, 0, 20), "n": _i(e, 7, 1, 120), "tiles": []}
+		return
+	var h: Dictionary = _coming.get(k, {})
+	if h.is_empty(): return
+	for i in range(2, e.size()): var at := _i(e, i, 0, MapData.W * MapData.H - 1); h.tiles.append(Vector2i(at % MapData.W, at / MapData.W))
+	if h.tiles.size() < h.n: return
+	_coming.erase(k)
+	if f.dist(h.tiles[0]) > 40: return
+	_quiet = true
+	if h.every > 0: Hazard.pool(h.tiles, h.span, h.lo, maxi(h.lo, h.hi), h.col, h.every)
+	else: Hazard.strike(h.tiles, h.span, h.lo, maxi(h.lo, h.hi), h.col)
+	Hazard.live[-1]["from"] = f.number
+	_quiet = false
+
+# ---------------------------------------------------------------- finding each other
+static func point(at: Vector3) -> void:
+	send(["p", roundi(at.x * 10.0), roundi(at.z * 10.0)])
+	Game.hud.overlay.ping(Game.player_name, at)
+
+## A cart to wherever a friend is, if you have been there before.
+static var _carted := -999
+static func far(f: Friend) -> bool: return f.dist(Game.player.tile) > 24 or not Game.world.same_floor(f.tile, Game.player.tile)
+static func join(f: Friend) -> void:
+	var p: Player = Game.player
+	if p.dying or p.under_attack_by != null or Game.aboard or Spar.busy() or not Packs.named("night").r.is_empty(): Game.say("Not in the middle of this."); return
+	if f.aboard(): Game.say("%s is at sea." % f.called); return
+	if f.tile.y >= MapData.SURFACE_H: Game.say("%s is under the ground, or upstairs. You will have to find your own way there." % f.called); return
+	var place := FriendsView.place_of(f)
+	if not known(f.tile): Game.say("You have never been to %s. The first time, you have to find it yourself." % place); return
+	if Game.ticks - _carted < 50: Game.say("The cart is still on its way back. Give it half a minute."); return
+	_carted = Game.ticks
+	for r in range(1, 6): for t: Vector2i in Hazard.around(f.tile, r, true):
+		if Game.world.paths.same_area(t, f.tile): Actions.travel_fade(t, "Nettie knows somebody with a cart. It is a very fast cart."); return
+
+## Whether you have been to the place that a tile is in.
+static func known(t: Vector2i) -> bool:
+	var seen: Dictionary = Game.record.get("visit", {})
+	for a: Dictionary in Game.world.map.areas: if a.name != "" and a.rect.has_point(t) and a.rect.get_area() < 6000: return int(seen.get(a.name, 0)) > 0 or a.name == "Hearthmoor"
+	return true
+
 # ---------------------------------------------------------------- things
 static func emptied(o: WorldObject, ticks: int) -> void:
 	if not _quiet and together() and o.mark >= 0 and _common(o): _out.append(["o", o.mark, clampi(ticks, 1, 2000)])
@@ -238,6 +304,7 @@ static func help() -> float:
 # ---------------------------------------------------------------- once for each tick
 static func tick() -> void:
 	if not together(): _out.clear(); return
+	Spar.tick()
 	var w := Game.world
 	for k: int in _giving.keys(): if Game.ticks - int(_giving[k][3]) > 15: _back(k, "It did not reach %s, so you still have it.")
 	# How you are.
@@ -289,6 +356,27 @@ static func hear(f: Friend, rows: Array) -> void:
 
 static func _one(f: Friend, e: Array) -> void:
 	var w := Game.world
+	match e[0]:
+		"x":
+			var pk := Packs.named(e[1]) if e.size() >= 3 and e[1] is String and e[2] is String else null
+			if pk != null: pk.heard(f, e[2], [_i(e, 3), _i(e, 4), _i(e, 5), _i(e, 6)])
+			return
+		"m", "t":
+			_mark(f, e)
+			return
+		"u":
+			for h: Dictionary in Hazard.live.duplicate(): if int(h.get("from", 0)) == f.number: Hazard._end(h)
+			return
+		"p":
+			var at := w.map.world_pos(clampf(_i(e, 1) / 10.0, 0.0, MapData.W - 1.0), clampf(_i(e, 2) / 10.0, 0.0, MapData.H - 1.0))
+			Game.hud.overlay.ping(f.called, at)
+			return
+		"d":
+			if _i(e, 1) == me: Spar.hear(f, _i(e, 2))
+			return
+		"i":
+			if _i(e, 1) == me: Spar.struck(f, KINDS[_i(e, 2, 0, 2)], _i(e, 3, 0, 1000000), _i(e, 4, 1, 100))
+			return
 	var n: Npc = by_mark.get(_i(e, 1)) if e[0] in ["n", "h", "a", "b", "k", "s", "-"] else null
 	if n != null and not is_instance_valid(n): by_mark.erase(_i(e, 1)); n = null
 	match e[0]:

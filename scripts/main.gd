@@ -219,7 +219,7 @@ func menu_for(mouse: Vector2) -> Array:
 				var it: String = Game.inv[sl].id
 				if DB.items[it].has("heal") and e.hp < e.max_hp: out.append({"verb": "Feed %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: Company.feed(e, sl)})
 				if Company.can_give(it): out.append({"verb": "Give %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: FriendsView.how_many(e, sl)})
-			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
+			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): (out if o == "Attack" else others).append({"verb": o, "target": e.display_name(), "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
 			continue
 		if e is Adventurer:
 			var lv := Crowd.combat_level(e.me) - Game.combat_level()
@@ -247,6 +247,7 @@ func menu_for(mouse: Vector2) -> Array:
 		if hud.sel_item < 0 and spell.is_empty(): 
 			var walk := {"verb": "Sail here" if Game.aboard else "Walk here", "target": "", "col": "#ffffff", "fn": func() -> void: p.walk_to(tile_at(g)), "walk": g}
 			out.append(walk)
+			if Company.together(): others.append({"verb": "Point here", "target": "", "col": "#8fe0c8", "fn": func() -> void: Company.point(g)})
 	out.append_array(others)
 	out.append_array(risky)
 	for e: Entity in r.ents:

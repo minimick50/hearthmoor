@@ -246,8 +246,15 @@ func _arrive() -> void:
 	_brothers()
 	Bosses.stop()
 	Tricks.close()
-	if now > 0: Tricks.setup(now, cleared(now) > 0)
+	if now > 0: Tricks.setup(now, cleared(now) > 0); Company.tell("delves", "in", now)
 	Game.world.refresh_conditions()
+
+## A door that one of you has opened is open for everybody who is in there.
+func heard(f: Friend, what: String, v: Array) -> void:
+	if _here == 0 or int(v[0]) != _here or R.which(f.tile) != _here and what != "in": return
+	match what:
+		"solved": if not Tricks.done() and cleared(_here) == 0: Tricks.solve("%s has done it." % f.called)
+		"in": if Tricks.done() and cleared(_here) == 0: Company.tell("delves", "solved", _here)
 
 func tick() -> void:
 	if _here == 0 and Game.player.tile.y < MapData.SURFACE_H: return

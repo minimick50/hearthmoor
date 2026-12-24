@@ -47,6 +47,8 @@ func entered(_area: String) -> void: pass
 ## The player has run out of Hitpoints. Return true if this pack picks them up again, so that nothing is lost.
 func rescued() -> bool: return false
 func started() -> void: pass
+## Something that the same pack in a friend's game has said, with Company.tell. v is four whole numbers.
+func heard(_f: Friend, _what: String, _v: Array) -> void: pass
 func tick() -> void: pass
 
 ## Lines for Gaffer Bly in Hearthmoor, who always talks about the newest thing the player has done: [[quest id, "what he says"], ...].

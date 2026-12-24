@@ -58,6 +58,8 @@ var _begun := 0
 var _seen := 0
 var _icon: Array = []
 var _fed := 0
+## Whose game it is in, if a friend was there first. Then that game does everything, and this one only counts what you did.
+var _host := 0
 
 func at(k: String) -> Vector2i:
 	for l: Array in Game.world.map.labels: if l[0] == BIG[k].place: return Vector2i(int(l[1]), int(l[2]))
@@ -72,8 +74,9 @@ func started() -> void:
 func tick() -> void:
 	if _now == "":
 		if not Game.flags.has("gi_next"): Game.flags["gi_next"] = Game.clock + 600.0
-		if Game.ticks % 10 == 0 and Game.clock >= flag("gi_next") and not Game.aboard and not _busy(): call_out(choices().pick_random())
+		if Game.ticks % 10 == 0 and Game.clock >= flag("gi_next") and not Game.aboard and not _busy() and Company.lead(): call_out(choices().pick_random())
 		return
+	if _host > 0: _guest(); return
 	if is_instance_valid(_boss): _battle(); return
 	_left -= DB.TICK
 	if _left <= 0.0:
@@ -86,8 +89,9 @@ func tick() -> void:
 ## Nobody wants to be shouted at in the middle of Number Thirteen, or while Old Jack is sitting down.
 func _busy() -> bool: return not Packs.named("night").r.is_empty() or Packs.named("frost")._on
 
-func call_out(k: String) -> void:
+func call_out(k: String, theirs := false) -> void:
 	_end()
+	if not theirs: Company.tell("giants", "call", BIG.keys().find(k))
 	_now = k
 	_left = STAYS
 	Game.say("Nettie Bellows, from a very long way away: \"BIG ONE! %s! AT %s!\"" % [DB.NPCS[k].name.to_upper(), BIG[k].place.to_upper()], Color("#a02010"))
@@ -99,12 +103,13 @@ func _end() -> void:
 	if _now != "": Game.flags["gi_next"] = Game.clock + GAP * randf_range(0.8, 1.3)
 	_now = ""
 	_boss = null
+	_host = 0
 	_team.clear()
 	_begun = 0
 	if Game.world == null: return
 	if not _icon.is_empty(): Game.world.map.icons.erase(_icon)
 	_icon = []
-	for n: Npc in Game.world.npcs.duplicate(): if BIG.has(n.id) or n.id == "gi_helper": Game.world.remove_npc(n)
+	for n: Npc in Game.world.npcs.duplicate(): if (BIG.has(n.id) or n.id == "gi_helper") and not n.borrowed: Game.world.remove_npc(n)
 
 ## A clear piece of ground, with room for something very large in the middle of it.
 func _room(c: Vector2i) -> Vector2i:
@@ -126,6 +131,7 @@ func _room(c: Vector2i) -> Vector2i:
 	return best
 
 func _arrive() -> void:
+	Company.tell("giants", "here", BIG.keys().find(_now))
 	var c := _room(at(_now))
 	_boss = Game.world._add_npc(_now, c, 3)
 	_boss.temp = true
@@ -169,7 +175,7 @@ func _battle() -> void:
 		return
 	if _boss.dist(p.tile) <= 10: _seen += 1
 	# Whatever it has lost since the last beat, less what the others did, was the player.
-	_hurt += maxi(0, _last - _boss.hp)
+	_hurt = maxf(_hurt, _boss.mine)
 	var t := Game.ticks - _begun
 	for h: Dictionary in _team:
 		_help(h)
@@ -252,6 +258,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 
 ## Anybody who has run out of puff can be got going again with something to eat.
 func _feed(n: Npc) -> void:
+	if n.borrowed: _feed_theirs(n); return
 	for h: Dictionary in _team:
 		if h.n != n: continue
 		if int(h.tired) <= 0: n.say("I'm all right! Hit IT!", 2.0); return
@@ -269,16 +276,64 @@ func _feed(n: Npc) -> void:
 		Game.say("You have nothing to eat on you.")
 		return
 
+## The same for a helper who is in a friend's game.
+func _feed_theirs(n: Npc) -> void:
+	var i := Company.food()
+	if i < 0: Game.say("You have nothing to eat on you."); return
+	Game.remove_at(i)
+	_fed += 1
+	Game.player.play("use", 0.7)
+	Game.add_xp("hitpoints", 10.0 + Game.lvl("hitpoints") * 1.5)
+	Game.note("feed")
+	Company.tell("giants", "fed", n.mark)
+
 # ---------------------------------------------------------------- sharing out
-func share() -> float: return _hurt / maxf(1.0, float(_boss.max_hp)) if is_instance_valid(_boss) else 0.0
+var _of := 0
+func share() -> float: return _hurt / maxf(1.0, float(_boss.max_hp if is_instance_valid(_boss) else _of)) if is_instance_valid(_boss) or _of > 0 else 0.0
+
+## One Big One for everybody in the room. Whoever is there first has it in their game.
+func heard(f: Friend, what: String, v: Array) -> void:
+	if what != "fed" and (int(v[0]) < 0 or int(v[0]) >= BIG.size()): return
+	var k: String = BIG.keys()[int(v[0])] if what != "fed" else ""
+	match what:
+		"call": if not is_instance_valid(_boss) and _host == 0: call_out(k, true)
+		"here":
+			if _now != k: call_out(k, true)
+			# Both at once: the lower number keeps theirs.
+			if is_instance_valid(_boss):
+				if Company.me < f.number: Company.tell("giants", "here", int(v[0])); return
+				for n: Npc in Game.world.npcs.duplicate(): if (BIG.has(n.id) or n.id == "gi_helper") and not n.borrowed: Game.world.remove_npc(n)
+				_boss = null; _team.clear()
+			_host = f.number; _hurt = 0.0; _seen = 0; _fed = 0; _of = 0
+		"down":
+			if _host != f.number or _now != k: return
+			_guest()
+			_of = maxi(1, int(v[1]))
+			_pay(DB.NPCS[k].name)
+		"fed":
+			for h: Dictionary in _team: if is_instance_valid(h.n) and h.n.mark == int(v[0]) and int(h.tired) > 0: h.tired = 0; h.n.say("Oh, that's BETTER.", 3.0)
+
+## What there is to do when it is in a friend's game: keep count.
+func _guest() -> void:
+	if not Company.friends().has(_host):
+		_host = 0
+		_left = maxf(_left, 120.0)
+		return
+	for n: Npc in Game.world.npcs:
+		if n.id != _now or not n.borrowed: continue
+		_hurt = maxf(_hurt, maxi(n.mine, n.did))
+		if n.dist(Game.player.tile) <= 10: _seen += 1
 
 func killed(n: Npc) -> void:
 	if n != _boss: return
-	_hurt += maxi(0, _last - maxi(0, n.hp)) if n.hp <= 0 and _last > 0 else 0
+	_hurt = maxf(_hurt, maxi(n.mine, n.did))
 	_last = 0
 	Hazard.clear()
+	Company.tell("giants", "down", BIG.keys().find(_now), n.max_hp)
+	_pay(n.def.name)
+
+func _pay(name: String) -> void:
 	var s := share() + _fed * 0.04
-	var name: String = n.def.name
 	for h: Dictionary in _team: if is_instance_valid(h.n): h.n.play("cheer", 1.5)
 	if s < 0.015 and _seen < 60: Game.say("%s is down. You did not have much to do with it." % name, Color("#2050a0"))
 	else:

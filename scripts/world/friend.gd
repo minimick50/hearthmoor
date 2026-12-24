@@ -40,7 +40,10 @@ func options() -> Array:
 	var o: Array = []
 	if Company.together():
 		if hp < max_hp and Company.food() >= 0: o.append("Feed")
+		if Spar.foe == number: return ["Attack", "Give-in"]
 		o.append("Give")
+		if Company.far(self): o.append("Catch-up")
+		elif dist(Game.player.tile) <= 8: o.append("Spar")
 	return o + ["Follow", "Wave at", "Listen to" if Together.one.hushed.has(called) else "Hush"]
 func examine() -> String: return "%s, renown %d. That is a real person." % [called, rank]
 func aboard() -> bool: return not boat.is_empty()

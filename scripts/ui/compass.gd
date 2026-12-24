@@ -45,6 +45,8 @@ func _look() -> void:
 		_marks.append_array(kinds[k].slice(0, 4 if k == "quest" else 1))
 	for f in Game.world.friends: if f.tile.y < MapData.SURFACE_H and Game.player.tile.y < MapData.SURFACE_H: _marks.append([f.flat.distance_to(Game.player.flat), "friend", f.flat, f])
 
+func _pointed() -> Array: return hud.overlay.pings.map(func(m: Array) -> Array: return [Vector2(m[1].x, m[1].z).distance_to(Vector2(Game.player.position.x, Game.player.position.z)), "ping", Vector2(m[1].x, m[1].z), m[0]])
+
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or hud.main == null: return
 	_next -= delta
@@ -60,6 +62,7 @@ func _title(m: Array) -> String:
 			return "%s, %s" % [who, paces]
 		"giant": return "Something enormous, %s" % paces
 		"boat": return "A mooring, %s" % paces
+		"ping": return "%s is pointing here, %s" % [m[3], paces]
 		"friend": return "%s, %s" % [m[3].called if is_instance_valid(m[3]) else "A friend", paces]
 		_: return "%s, %s" % [MapView.NAMES.get(m[1], ""), paces]
 
@@ -81,14 +84,14 @@ func _draw() -> void:
 		draw_string(f, Vector2(x - w / 2.0, 24 if big else 22), t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(Ui.ORANGE if t == "N" else (Ui.CREAM if big else Color("#a894c4")), a))
 	var best := 9.0
 	ahead = ""
-	for m: Array in _marks:
+	for m: Array in _marks + _pointed():
 		var rel := _bearing(m[2])
 		var x := _x(clampf(rel, -SIGHT, SIGHT))
 		var gone := absf(rel) > SIGHT
-		if gone and not m[1] in ["giant", "friend"]: continue
+		if gone and not m[1] in ["giant", "friend", "ping"]: continue
 		var r := lerpf(6.5, 4.0, clampf(m[0] / 70.0, 0.0, 1.0))
-		if m[1] in ["quest", "giant", "friend"]:
-			var c: Color = {"giant": Color("#ff7a50"), "friend": Color("#6ff0c8")}.get(m[1], Ui.ORANGE)
+		if m[1] in ["quest", "giant", "friend", "ping"]:
+			var c: Color = {"giant": Color("#ff7a50"), "friend": Color("#6ff0c8"), "ping": Color("#ffffff")}.get(m[1], Ui.ORANGE)
 			var p := Vector2(x, 32)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r - 1.5), p + Vector2(r + 1.5, 0), p + Vector2(0, r + 1.5), p + Vector2(-r - 1.5, 0)]), Color("#1a1024"))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]), c)
