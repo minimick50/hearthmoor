@@ -125,7 +125,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 
 - **No more styles** (`scripts/core/moods.gd`). What is learned goes by the model of the weapon (`Moods.BRAWN`: how much of it is Brawn), by a lid on the arm, and by what misses you. `Game.combat_style` is now a mood, 0 to 3, and it stays the same when you change weapon. A new kind of weapon needs a row in `BRAWN` and in `CharModel.CARRY`.
 - **Fitting your hand**: blows landed, by the model of the weapon, in `Game.flags.handy`.
-- **Sets** (`scripts/core/sets.gd`, from 6.4.1): hat, hearthplate and stovepipes in one metal. Always on. Nothing that you wear or carry may go by the time of day or the weather: 6.4.0 tried that, and it only meant carrying three sets of everything.
+- **Sets** (`scripts/core/sets.gd`, since 6.4.1): hat, hearthplate and stovepipes in one metal. Always on. Nothing that you wear or carry may go by the time of day or the weather: 6.4.0 tried that, and it only meant carrying three sets of everything.
 - **Kitchen things** (`tools/packs/kitchen.py`): ids and recipes are the old ones (`steel_sword` is a carver). `KITCHEN` in `tools/item_texts.py` says what each looks like. Kingsblade and a few others with a name of their own are still swords.
 - Bows are a tick faster than their numbers say (`DB._ready`), which is what the old Quick style did.
 - The hardest blow is no longer rounded down: which way it goes is luck (`Combat.lucky`), so every point counts.
