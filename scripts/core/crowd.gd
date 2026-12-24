@@ -577,7 +577,7 @@ static func banked(a: Adventurer) -> void:
 	var id := shop(m)
 	if id != "":
 		a.dress()
-		if a.awake and int(DB.items[id].value) >= 200: later(randi_range(2, 5), a, func() -> void: speak(a, "gear", {"item": DB.item_name(id).to_lower()}))
+		if a.awake and int(DB.items[id].value) >= 200: later(randi_range(2, 5), a, func() -> void: speak(a, "gear", {"item": Count.thing(id)}))
 
 # ---------------------------------------------------------------- deciding what to do
 static func begin(a: Adventurer) -> void:
@@ -728,7 +728,7 @@ static func _admire() -> void:
 		var id: String = Game.equip[sl].id
 		if int(DB.items[id].value) >= 1000 and not _admired.has(id):
 			_admired[id] = true
-			react("you_gear", {"item": DB.item_name(id).to_lower()}, 2)
+			react("you_gear", {"item": Count.thing(id)}, 2)
 			return
 
 static func topic_for(a: Adventurer) -> String:
@@ -780,7 +780,7 @@ static func _talk() -> void:
 	var v: Dictionary = {}
 	if t == "market":
 		var g := goods(a)
-		v = {"item": DB.item_name(g.id).to_lower(), "price": Exchange.guide_price(g.id)}
+		v = {"item": Count.thing(g.id), "price": Exchange.guide_price(g.id)}
 	speak(a, t, v)
 
 ## A short conversation between two adventurers.
@@ -836,7 +836,7 @@ static func deal(a: Adventurer, o: Dictionary, n: int) -> bool:
 		Game.give("coins", n * int(o.price))
 		m.coins = maxi(0, int(m.coins) - n * int(o.price))
 	else:
-		if not Game.can_hold(o.id, n if not DB.stackable(o.id) else 1): Game.say("There is not enough room in your satchel."); return false
+		if not Game.can_hold(o.id, n if not DB.stackable(o.id) else 1): Game.no_room("There is not enough room in your satchel."); return false
 		if not Game.remove_item("coins", n * int(o.price)): Game.say("You don't have enough coins."); return false
 		Game.give(o.id, n)
 		m.coins = int(m.coins) + n * int(o.price)

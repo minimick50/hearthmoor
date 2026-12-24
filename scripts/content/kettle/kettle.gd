@@ -76,7 +76,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"cold_tap":
 			if Game.has("bucket") or Game.has("vial"): Actions.fill_all()
 			elif Game.can_hold("bucket_water"): Game.give("bucket_water"); Sfx.play("splash"); Game.say("There is a bucket under the tap. You take it, full.")
-			else: Game.say("Your satchel is full.")
+			else: Game.no_room()
 		"ember_bath", "ember_hearth":
 			if opt == "Cook": _cook(o)
 			else: Folk.brenna(o.id == "ember_bath")
@@ -334,7 +334,7 @@ func _lift(o: WorldObject) -> void:
 func mend_lift() -> void:
 	if not Actions.need("construction", 50, "mend the lift"): return
 	if not Game.has("hammer"): Game.say("You need a hammer."); return
-	for i: Array in LIFT: if not Game.has(i[0], i[1]): Game.say("You still need %d x %s." % [int(i[1]) - Game.count(i[0]), DB.item_name(i[0]).to_lower()]); return
+	for i: Array in LIFT: if not Game.has(i[0], i[1]): Game.say("You still need %s." % Count.items(i[0], int(i[1]) - Game.count(i[0]))); return
 	for i: Array in LIFT: Game.remove_item(i[0], i[1])
 	Game.flags["tor_lift"] = 1
 	_dress()

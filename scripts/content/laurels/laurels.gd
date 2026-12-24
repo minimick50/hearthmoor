@@ -102,7 +102,7 @@ func _carve(o: WorldObject) -> void:
 	if not Actions.need("construction", s[1], "make something worth looking at"): return
 	for t: String in ["hammer", "saw", "chisel"]: if not Game.has_tool(t): Game.say("You need a %s for this." % t); return
 	var miss: Array = []
-	for i: String in s[2]: if not Game.has(i, s[2][i]): miss.append("%d x %s" % [s[2][i], DB.item_name(i).to_lower()])
+	for i: String in s[2]: if not Game.has(i, s[2][i]): miss.append(Count.items(i, int(s[2][i])))
 	if not miss.is_empty(): Game.say("This one is to be %s. It needs %s." % [s[0], ", ".join(miss)]); return
 	Game.player.face_target = o
 	Game.player.start("smith", 8, func() -> bool:

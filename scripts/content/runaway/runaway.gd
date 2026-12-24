@@ -354,10 +354,10 @@ func open_chest() -> void:
 	if not cups.is_empty() and randf() < 0.34:
 		var c: String = cups.pick_random() if cups.size() == 1 else cups.filter(func(q: String) -> bool: return q != "ra_cup_gold").pick_random()
 		Game.give(c)
-		Game.say("Wrapped in newspaper: %s." % DB.item_name(c).to_lower(), Color("#7f0000"))
+		Game.say("Wrapped in newspaper: %s." % Count.thing(c), Color("#7f0000"))
 		Sfx.jingle("rare_drop")
 	var bits := R.SET.filter(func(c: String) -> bool: return not Game.owns(c))
-	if not bits.is_empty() and randi_range(1, 16) == 1: Game.give(bits[0]); Game.say("At the bottom of the chest: %s!" % DB.item_name(bits[0]).to_lower(), Color("#7f0000")); Sfx.jingle("rare_drop")
+	if not bits.is_empty() and randi_range(1, 16) == 1: Game.give(bits[0]); Game.say("At the bottom of the chest: %s!" % Count.thing(bits[0]), Color("#7f0000")); Sfx.jingle("rare_drop")
 	if not Game.owns("pet_dinky") and randi_range(1, 110) == 1: Game.give("pet_dinky"); Game.say("Something in the chest goes toot.", Color("#7f0000")); Sfx.jingle("rare_drop")
 
 # ---------------------------------------------------------------- Bartleby

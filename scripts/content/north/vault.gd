@@ -215,7 +215,7 @@ static func _leave() -> void:
 	Game.event("steal")
 	Game.note("steal", "vault_%d" % n)
 	Sfx.play("coins")
-	Game.say("You are out. %d coins%s." % [coins, "" if also.is_empty() else ", and " + ", ".join(also.map(func(a: Array) -> String: return "%s%s" % ["%d x " % a[1] if a[1] > 1 else "", DB.item_name(a[0]).to_lower()]))], Color("#7f0000"))
+	Game.say("You are out. %d coins%s." % [coins, "" if also.is_empty() else ", and " + ", ".join(also.map(func(a: Array) -> String: return "%s%s" % ["%d x " % a[1] if a[1] > 1 else "", Count.thing(a[0])]))], Color("#7f0000"))
 
 # ---------------------------------------------------------------- Red Nan
 static var _nan: Npc

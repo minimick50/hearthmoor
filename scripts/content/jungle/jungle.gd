@@ -86,7 +86,7 @@ func use_on(e: Entity, _item: String, _slot: int) -> bool:
 	return false
 
 func _pick(o: WorldObject) -> void:
-	if not Game.can_hold("knucklefruit"): Game.say("Your satchel is full."); return
+	if not Game.can_hold("knucklefruit"): Game.no_room(); return
 	var n := 2 if Goals.claimed("verge", "easy") and Game.free_slots() > 1 else 1
 	Game.player.model.play("bend", 0.6)
 	Sfx.play("pickup", 0.6)

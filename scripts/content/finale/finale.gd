@@ -111,7 +111,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			return false
 		"garden_bench", "quill_seat", "your_chair": Folk.sit(o)
 		"bench_slice":
-			if not Game.can_hold("birthday_slice"): Game.say("You have no room for cake. That is a terrible thing to hear yourself think."); return true
+			if not Game.can_hold("birthday_slice"): Game.no_room("You have no room for cake. That is a terrible thing to hear yourself think."); return true
 			Game.give("birthday_slice")
 			Game.flags["slice_at"] = Game.clock + 3600.0
 			Game.world.refresh_conditions()
@@ -172,7 +172,7 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 			Game.flags.rent.n = maxf(0.0, Rent.arrears() - 60.0)
 			Game.say("You sign it \"Mr. A. Nother\". Your arrears go down by 60.")
 			Rent._sharpen()
-		"carpet_bag" when opt == "Look-in": Game.say("Room for %d finds. If you fall in the Forfeit, the best %d things that you have picked up stay in here." % [Rent.slots(), Rent.slots()])
+		"carpet_bag" when opt == "Look-in": Game.say("It keeps %d finds safe. If you fall in the Forfeit, the best %d things that you have picked up stay in here." % [Rent.slots(), Rent.slots()])
 		_: return false
 	return true
 
@@ -185,7 +185,7 @@ func _coach(o: WorldObject) -> void:
 # ---------------------------------------------------------------- gathering
 func _locker(o: WorldObject) -> void:
 	if not Actions.need("thieving", 85, "open one of these"): return
-	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
+	if Game.free_slots() == 0: Game.no_room(); return
 	var p: Player = Game.player
 	p.face_target = o
 	Game.say("You put your ear to the smallest door.")
@@ -197,7 +197,7 @@ func _locker(o: WorldObject) -> void:
 			Game.add_xp("thieving", 210.0)
 			Game.note("steal", "lot_lockers")
 			Sfx.play("steal")
-			Game.say("It opens. Somebody's %s. You decide that it was going to be thrown away." % DB.item_name(l[0]).to_lower())
+			Game.say("It opens. Somebody's %s. You decide that it was going to be thrown away." % Count.thing(l[0]))
 			o.deplete(55)
 			return false
 		if randf() < 0.35:
@@ -217,7 +217,7 @@ func _apple(o: WorldObject, opt: String) -> void:
 	var cut := opt == "Take-cutting"
 	if not Actions.need("farming", 80 if cut else 75, "take a cutting" if cut else "pick these without being looked at"): return
 	var what := "black_cutting" if cut else "black_apple"
-	if not Game.can_hold(what): Game.say("Your satchel is full."); return
+	if not Game.can_hold(what): Game.no_room(); return
 	Game.player.model.play("use", 0.7)
 	Game.player.busy = 2
 	Sfx.play("pickup", 0.6)

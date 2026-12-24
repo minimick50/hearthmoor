@@ -245,7 +245,7 @@ func act(o: WorldObject, opt: String) -> bool:
 			p.model.play("bend", 1.0)
 			var got := _bunch()
 			for i: Array in got: Game.give(i[0], i[1])
-			Game.say("You pick %s." % ", ".join(got.map(func(i: Array) -> String: return "%d %s" % [i[1], DB.item_name(i[0]).to_lower()])))
+			Game.say("You pick %s." % ", ".join(got.map(func(i: Array) -> String: return "%d %s" % [i[1], Count.thing(i[0])])))
 		"tree":
 			Hearth.use(m)
 			p.model.play("use", 1.2)

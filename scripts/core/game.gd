@@ -219,6 +219,9 @@ func free_slots() -> int:
 	for s in inv: if s == null: t += 1
 	return t
 
+## Says that there is no room, and how full the satchel is. why is the first half, if there is something better to say than the usual.
+func no_room(why := "Your satchel is full.") -> void: say("%s (%d of %d)" % [why, INV_SIZE - free_slots(), INV_SIZE])
+
 func can_hold(id: String, n := 1) -> bool:
 	if DB.stackable(id): return count(id) > 0 or free_slots() > 0
 	return free_slots() >= n
@@ -255,14 +258,14 @@ func give(id: String, n := 1) -> void:
 	var left := add_item(id, n)
 	if left <= 0: return
 	bank_add(id, left)
-	say("Your satchel is full, so %s%s went to your bank." % ["%s x " % Ui.commas(left) if left > 1 else "the ", DB.item_name(id).to_lower().trim_prefix("the ")], Color("#7f0000"))
+	say("Your satchel is full (%d of %d), so %s went to your bank." % [INV_SIZE, INV_SIZE, Count.items(id, left) if left > 1 else "the " + Count.thing(id).trim_prefix("the ")], Color("#7f0000"))
 
 ## Writes an item in the collection log the first time the player gets one.
 func find(id: String) -> void:
 	if found.has(id) or not DB.is_collected(id): return
 	found[id] = true
 	if player == null or hud == null or hud.main == null or not hud.main.playing: return
-	say("New in your keepsake book: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
+	say("New in your keepsake book: %s." % Count.thing(id), Color("#7f0000"))
 	note("log", id)
 	hud.toast("Keepsake book", DB.item_name(id))
 	Sfx.jingle("log_entry")
@@ -314,7 +317,7 @@ func equip_slot(i: int) -> void:
 	if it.get("two_handed", false) and equip.has("shield"): off.append("shield")
 	if slot == "shield" and equip.has("weapon") and DB.items[equip.weapon.id].get("two_handed", false): off.append("weapon")
 	if off.size() > free_slots() + 1:
-		say("There's no room in your satchel for that.")
+		no_room("There's no room in your satchel for that.")
 		return
 	var ranged_before: bool = weapon().has("range")
 	inv[i] = null
@@ -341,7 +344,7 @@ func unequip(slot: String) -> void:
 	if not equip.has(slot): return
 	var e: Dictionary = equip[slot]
 	if not can_hold(e.id, 1):
-		say("There's no room in your satchel for that.")
+		no_room("There's no room in your satchel for that.")
 		return
 	equip.erase(slot)
 	add_item(e.id, e.qty)
@@ -388,7 +391,7 @@ func withdraw(id: String, n: int) -> void:
 	if i < 0: return
 	n = mini(n, int(bank[i].qty))
 	var left := add_item(id, n)
-	if left > 0: say("Your satchel is full.")
+	if left > 0: no_room()
 	bank[i].qty = int(bank[i].qty) - (n - left)
 	if bank[i].qty <= 0: bank.remove_at(i)
 	bank_changed.emit()

@@ -75,7 +75,7 @@ static func settle(only := {}) -> int:
 	var had := int(Game.flags.get("beast_gifts", 0))
 	while had < GIFTS.size() and total() >= int(GIFTS[had][0]):
 		Game.give(GIFTS[had][1], GIFTS[had][2])
-		Game.say("%d ranks in the monster book. Captain Rhea sends you a present: %s." % [GIFTS[had][0], DB.item_name(GIFTS[had][1]).to_lower()], Color("#7f0000"))
+		Game.say("%d ranks in the monster book. Captain Rhea sends you a present: %s." % [GIFTS[had][0], Count.thing(GIFTS[had][1])], Color("#7f0000"))
 		had += 1
 	Game.flags["beast_gifts"] = had
 	return int(sum)

@@ -166,7 +166,7 @@ func _cleared() -> void:
 		if _floor % 10 == 0: Sfx.jingle("treasure"); Game.say("Floor %d is the deepest that you have ever been." % _floor, Color("#7f0000"))
 	Game.say("The floor is quiet. %d treads, and the door has noticed you." % pay)
 	if randf() < 0.4:
-		for q: Array in FOOD: if _floor < int(q[0]): Game.give(q[1], 1 + (1 if _floor % 5 == 0 else 0)); Game.say("Somebody has left %s on a step." % DB.item_name(q[1]).to_lower()); break
+		for q: Array in FOOD: if _floor < int(q[0]): Game.give(q[1], 1 + (1 if _floor % 5 == 0 else 0)); Game.say("Somebody has left %s on a step." % Count.thing(q[1])); break
 
 # ---------------------------------------------------------------- doors
 static func asks(f: int) -> int: return mini(99, 5 + f * 2)
@@ -260,7 +260,7 @@ func buy(i: int) -> bool:
 	if flag("treads") < cost(i): Game.say("You need %s treads for that." % Ui.commas(cost(i))); return false
 	Game.flags["treads"] = flag("treads") - cost(i)
 	if what == "knack": Game.flags["spare_knacks"] = flag("spare_knacks") + 1; Game.say("Low tells you something about stairs. It turns out to be about everything. You have another knack point.", Color("#7f0000"))
-	else: Game.give(what); Game.say("You swap your treads for %s." % DB.item_name(what).to_lower())
+	else: Game.give(what); Game.say("You swap your treads for %s." % Count.thing(what))
 	Sfx.jingle("task_done")
 	Game.stats_changed.emit()
 	return true

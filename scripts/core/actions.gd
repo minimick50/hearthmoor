@@ -29,7 +29,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Mine": mine(o)
 		"Prospect":
 			var r: Dictionary = DB.ROCKS[o.id.substr(5)]
-			Game.say("This rock contains %s. You need level %d Delving." % [DB.item_name(r.ore).to_lower() if r.ore != "" else "gems", r.level])
+			Game.say("This rock contains %s. You need level %d Delving." % [Count.thing(r.ore) if r.ore != "" else "gems", r.level])
 		"Net", "Bait", "Lure", "Cage", "Harpoon": fish(o, opt)
 		"Bank":
 			Game.hud.open_bank()
@@ -74,7 +74,7 @@ static func travel_fade(t: Vector2i, msg: String) -> void:
 
 static func take(g: GroundItem) -> void:
 	if not Game.can_hold(g.id, 1):
-		Game.say("Your satchel is full.")
+		Game.no_room()
 		return
 	var left := Game.add_item(g.id, g.qty)
 	Sfx.play("pickup")
@@ -90,7 +90,7 @@ static func chop(o: WorldObject) -> void:
 	if not need("woodcutting", tr.level, "chop down this tree"): return
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe for that."); return
-	if not Game.room_for(tr.log): Game.say("Your satchel won't take another log."); return
+	if not Game.room_for(tr.log): Game.no_room("Your satchel won't take another log."); return
 	Game.say("You set to work on the tree.")
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[axe] + "_axe", "")
@@ -100,7 +100,7 @@ static func chop(o: WorldObject) -> void:
 		Sfx.play("chop", 0.8)
 		if randf() < clampf((Game.cur("woodcutting") + Crowd.company("chop") + axe * 8 + 25) / (70.0 * float(tr.hard)), 0.03, 0.95):
 			Game.gather(tr.log)
-			Game.say("You stack some %s in your satchel." % DB.item_name(tr.log).to_lower())
+			Game.say("You stack some %s in your satchel." % Count.thing(tr.log))
 			Game.add_xp("woodcutting", tr.xp)
 			Game.event("chop")
 			Game.note("chop", tr.log)
@@ -108,7 +108,7 @@ static func chop(o: WorldObject) -> void:
 				o.deplete(int(tr.respawn))
 				return _end_gather()
 			if not Game.room_for(tr.log):
-				Game.say("Your satchel won't take another log.")
+				Game.no_room("Your satchel won't take another log.")
 				return _end_gather()
 		return true)
 
@@ -122,7 +122,7 @@ static func mine(o: WorldObject) -> void:
 	var pick_t := Game.best_tool("pickaxe", "mining")
 	if pick_t < 0: Game.say("You need a pickaxe for that."); return
 	# Gem rocks do not say beforehand what will come out.
-	if not Game.room_for(r.ore if r.ore != "" else "uncut_ruby"): Game.say("Your satchel won't take another lump."); return
+	if not Game.room_for(r.ore if r.ore != "" else "uncut_ruby"): Game.no_room("Your satchel won't take another lump."); return
 	Game.say("You start on the rock.")
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[pick_t] + "_pickaxe", "")
@@ -134,7 +134,7 @@ static func mine(o: WorldObject) -> void:
 			var ore: String = r.ore
 			if ore == "": ore = "uncut_" + String(["sapphire", "sapphire", "sapphire", "emerald", "emerald", "ruby", "diamond"].pick_random())
 			Game.gather(ore)
-			Game.say("Some %s comes loose." % DB.item_name(ore).to_lower())
+			Game.say("Some %s comes loose." % Count.thing(ore))
 			Game.add_xp("mining", float(r.xp) * (1.0 + maxi(0, Game.lvl("mining") - 40) * float(r.get("grows", 0.0))))
 			Game.event("mine")
 			Game.note("mine", ore)
@@ -145,7 +145,7 @@ static func mine(o: WorldObject) -> void:
 				o.deplete(int(r.respawn))
 				return _end_gather()
 			if not Game.room_for(ore):
-				Game.say("Your satchel won't take another lump.")
+				Game.no_room("Your satchel won't take another lump.")
 				return _end_gather()
 		return true)
 
@@ -153,33 +153,33 @@ static func fish(o: WorldObject, opt: String) -> void:
 	var f: Dictionary = DB.FISHING[opt]
 	var low: Array = f["catch"][-1]
 	if not need("fishing", low[1], "fish here like that"): return
-	if not Game.has(f.tool): Game.say("You need a %s to fish here." % DB.item_name(f.tool).to_lower()); return
-	if f.bait != "" and not Game.has(f.bait): Game.say("You don't have any %s left." % DB.item_name(f.bait).to_lower()); return
-	if not Game.room_for(low[0]): Game.say("There is no room left for fish."); return
+	if not Game.has(f.tool): Game.say("You need a %s to fish here." % Count.thing(f.tool)); return
+	if f.bait != "" and not Game.has(f.bait): Game.say("You don't have any %s left." % Count.thing(f.bait)); return
+	if not Game.room_for(low[0]): Game.no_room("There is no room left for fish."); return
 	Game.say("You settle down to wait for a bite.")
 	var p: Player = Game.player
 	p.model.hold({"net": "", "lobster_pot": ""}.get(f.tool, f.tool), "")
 	p.face_target = o
 	Sfx.play("splash", 0.6)
 	p.start("fish", 5, func() -> bool:
-		if f.bait != "" and not Game.has(f.bait): Game.say("You have run out of %s." % DB.item_name(f.bait).to_lower()); return _end_gather()
+		if f.bait != "" and not Game.has(f.bait): Game.say("You have run out of %s." % Count.thing(f.bait)); return _end_gather()
 		for c: Array in f["catch"]:
 			if Game.lvl("fishing") < int(c[1]): continue
 			if randf() < clampf(0.28 + (Game.cur("fishing") + Crowd.company("fish") - int(c[1])) * 0.009, 0.0, 0.85) * Weather.help("fish"):
 				if f.bait != "": Game.remove_item(f.bait)
 				Game.gather(c[0])
-				Game.say("Into the bag: %s." % DB.item_name(c[0]).to_lower().replace("raw ", ""))
+				Game.say("Into the bag: %s." % Count.thing(c[0]).replace("raw ", ""))
 				Game.add_xp("fishing", c[2])
 				Game.event("fish")
 				Game.note("fish", c[0])
 				Sfx.play("splash", 0.5)
 				break
-		if not Game.room_for(low[0]): Game.say("There is no room left for fish."); return _end_gather()
+		if not Game.room_for(low[0]): Game.no_room("There is no room left for fish."); return _end_gather()
 		return true)
 
 static func pick(o: WorldObject) -> void:
 	var id := "coconut" if o.id == "palm" else o.id
-	if not Game.can_hold(id): Game.say("Your satchel is full."); return
+	if not Game.can_hold(id): Game.no_room(); return
 	Game.player.model.play("bend" if id != "coconut" else "climb", 0.6)
 	Sfx.play("pickup", 0.6)
 	Game.add_item(id)
@@ -243,7 +243,7 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 		return true, r.ticks)
 
 static func _article(r: Dictionary) -> String:
-	var n := DB.item_name(r.out).to_lower()
+	var n := Count.thing(r.out)
 	if r.qty > 1: return "%d %ss" % [r.qty, n.trim_suffix("s")]
 	if n.ends_with("s") or n.begins_with("some"): return "the " + n
 	return ("an " if n[0] in ["a", "e", "i", "o", "u"] else "a ") + n
@@ -349,13 +349,13 @@ static func farm(o: WorldObject, opt: String) -> void:
 		"Inspect":
 			var c: Dictionary = DB.CROPS[p.seed]
 			var secs := maxf(0.0, float(c.stage) * 3.0 - (Game.clock - float(p.at)))
-			Game.say("The %s will be ready in about %d seconds." % [DB.item_name(c.gives).to_lower().replace("muddy ", ""), int(secs)])
+			Game.say("The %s will be ready in about %d seconds." % [Count.thing(c.gives).replace("muddy ", ""), int(secs)])
 		"Harvest":
 			if o.data.kind != "herb" and not Game.has_tool("spade"): Game.say("You need a spade to dig up the crop."); return
 			var c: Dictionary = DB.CROPS[p.seed]
 			if not p.has("yield"): p["yield"] = randi_range(5, 8) + (2 if p.get("compost", false) else 0)
 			pl.start("bend", 2, func() -> bool:
-				if not Game.room_for(c.gives): Game.say("Your satchel is full."); return _end_gather()
+				if not Game.room_for(c.gives): Game.no_room(); return _end_gather()
 				Game.gather(c.gives)
 				if Charms.worn("tr_amulet_harvest") and randf() < 0.2 and Charms.use("tr_amulet_harvest"): Game.give(c.gives)
 				Game.add_xp("farming", c.harvest)
@@ -435,7 +435,7 @@ static func pickpocket(n: Npc) -> void:
 static func stall(o: WorldObject) -> void:
 	var d: Dictionary = DB.STALLS[o.id]
 	if not need("thieving", d.level, "steal from this stall"): return
-	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
+	if Game.free_slots() == 0: Game.no_room(); return
 	for n: Npc in Game.world.npcs:
 		if n.id == "guard" and not n.dead and n.target == null and n.dist(Game.player.tile) <= 3:
 			n.say("Oi! I saw that!")
@@ -447,7 +447,7 @@ static func stall(o: WorldObject) -> void:
 	Game.give(l[0], randi_range(l[1], l[2]))
 	Game.add_xp("thieving", d.xp)
 	Game.note("steal", o.id)
-	Game.say("You steal %s." % ("a " + DB.item_name(l[0]).to_lower() if not DB.item_name(l[0]).ends_with("s") else DB.item_name(l[0]).to_lower()))
+	Game.say("You steal %s." % ("a " + Count.thing(l[0]) if not DB.item_name(l[0]).ends_with("s") else Count.thing(l[0])))
 	Sfx.play("steal")
 	o.depleted = true
 	o.respawn = d.respawn
@@ -680,7 +680,7 @@ static func use_items(a: int, b: int) -> void:
 	if ok.is_empty():
 		var r: Dictionary = list[0]
 		var miss: Array = []
-		for i: String in r["in"]: if not Game.has(i, r["in"][i]): miss.append("%d x %s" % [r["in"][i], DB.item_name(i)])
+		for i: String in r["in"]: if not Game.has(i, r["in"][i]): miss.append(Count.items(i, int(r["in"][i])))
 		for t: String in r.tools: if not Game.has_tool(t): miss.append(DB.item_name(t))
 		Game.say("You also need: %s." % ", ".join(miss).to_lower())
 		return
@@ -741,7 +741,7 @@ static func milk() -> void:
 static func shear(n: Npc) -> void:
 	if n.shorn > 0: Game.say("This one has nothing left to give."); return
 	if not Game.has("shears"): Game.say("You need some shears to do that."); return
-	if not Game.can_hold("wool"): Game.say("Your satchel is full."); return
+	if not Game.can_hold("wool"): Game.no_room(); return
 	Game.give("wool")
 	n.shorn = 50
 	n.refresh()
@@ -788,7 +788,7 @@ static func can_cast(id: String, quiet := false) -> bool:
 		if not quiet: Game.say("You need to finish %s before you can use this spell." % DB.QUESTS[s.quest].name)
 		return false
 	var short := Charms.pay(s.runes, true)
-	if short != "" and not quiet: Game.say("You are short of %ss for that." % DB.item_name(short).to_lower())
+	if short != "" and not quiet: Game.say("You are short of %ss for that." % Count.thing(short))
 	return short == ""
 
 static func spend_runes(id: String) -> void:

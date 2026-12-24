@@ -238,7 +238,7 @@ static func kill(p: Player, n: Npc, kind: String) -> void:
 	for d: Array in roll_drops(n.def):
 		Game.world.drop_item(d[0], d[1], n.center_tile())
 		if d.size() > 2:
-			Game.say("Something rare: %s. Kills so far: %d." % [DB.item_name(d[0]).to_lower(), int(Game.kills[n.id])], Color("#7f0000"))
+			Game.say("Something rare: %s. Kills so far: %d." % [Count.thing(d[0]), int(Game.kills[n.id])], Color("#7f0000"))
 			Game.note("rare", d[0])
 			Sfx.jingle("rare_drop")
 	if n.id == Game.slayer.npc and Game.slayer.left > 0:

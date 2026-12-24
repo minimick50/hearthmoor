@@ -162,11 +162,11 @@ static func _crack(o: WorldObject) -> void:
 			return
 		Game.add_xp("thieving", 78.0)
 		var l: Array = [["coins", 60, 240], ["coins", 60, 240], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["silk", 1, 3], ["law_rune", 1, 3], ["gold_bar", 1, 1], ["uncut_ruby", 1, 1]].pick_random()
-		if not Game.can_hold(l[0]): Game.say("It opens, but your satchel is full. You close it again. It feels rude."); return
+		if not Game.can_hold(l[0]): Game.no_room("It opens, but your satchel is full. You close it again. It feels rude."); return
 		Game.give(l[0], randi_range(l[1], l[2]))
 		Game.note("steal", "wall_safe")
 		Sfx.play("coins")
-		Game.say("Left, right, left, click. You take the %s." % DB.item_name(l[0]).to_lower())
+		Game.say("Left, right, left, click. You take the %s." % Count.thing(l[0]))
 		o.depleted = true
 		o.respawn = 45)
 

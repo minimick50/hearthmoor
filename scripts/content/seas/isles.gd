@@ -91,7 +91,7 @@ static func sand() -> void:
 	Game.say("You fill %s with sand. Some of it goes in your boots, for later." % ("a bucket" if n == 1 else "%d buckets" % n))
 
 static func kelp(o: WorldObject) -> void:
-	if not Game.can_hold("kelp"): Game.say("Your satchel is full."); return
+	if not Game.can_hold("kelp"): Game.no_room(); return
 	Game.player.model.play("bend", 0.7)
 	Sfx.play("splash", 0.4)
 	for i in 3: if Game.can_hold("kelp"): Game.add_item("kelp")
@@ -100,7 +100,7 @@ static func kelp(o: WorldObject) -> void:
 	o.deplete(20)
 
 static func hive(o: WorldObject) -> void:
-	if not Game.can_hold("beeswax"): Game.say("Your satchel is full."); return
+	if not Game.can_hold("beeswax"): Game.no_room(); return
 	Game.add_item("beeswax")
 	Game.add_xp("farming", 9.0)
 	Game.note("harvest", "beeswax")
@@ -113,20 +113,20 @@ const LEAVINGS := [["coins", 15, 90, 30], ["nails", 5, 20, 12], ["rope", 1, 1, 8
 const HOARD := [["coins", 150, 700, 30], ["merchant_salvage", 1, 3, 14], ["raw_squid", 1, 3, 14], ["uncut_emerald", 1, 1, 8], ["silk", 2, 5, 10], ["law_rune", 4, 12, 8], ["cobalt_bar", 1, 1, 6], ["scrap_medium", 1, 1, 5], ["small_salvage", 2, 5, 12]]
 
 static func rummage(o: WorldObject, list: Array, note_: String, xp: float, back: int) -> void:
-	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
+	if Game.free_slots() == 0: Game.no_room(); return
 	Game.player.model.play("bend", 0.8)
 	Sfx.play("pickup", 0.6)
 	var l := Ash.roll(list)
 	Game.give(l[0], l[1])
 	Game.add_xp("sailing", xp)
 	Game.note("search", note_)
-	Game.say("Under the seaweed: %s%s." % ["%s x " % Ui.commas(l[1]) if l[1] > 1 else "", DB.item_name(l[0]).to_lower()])
+	Game.say("Under the seaweed: %s." % Count.items(l[0], int(l[1])))
 	o.deplete(back)
 
 static func rake(o: WorldObject) -> void:
 	if not Actions.need("mining", 26, "rake salt without wasting it"): return
 	if not Game.has_tool("rake"): Game.say("You need a rake. Nettie sells them, and so does Tansy."); return
-	if not Game.can_hold("salt"): Game.say("Your satchel is full."); return
+	if not Game.can_hold("salt"): Game.no_room(); return
 	var p: Player = Game.player
 	p.model.hold("rake", "")
 	p.face_target = o

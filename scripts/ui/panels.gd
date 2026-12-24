@@ -93,7 +93,9 @@ func refresh_inv() -> void:
 		for n: int in held[k].size(): slots[held[k][n]].position = Vector2(14 + (n % ACROSS) * 42, y + 23 + (n / ACROSS) * 38)
 		y += high + 5.0
 	var free := Game.free_slots()
-	_pockets["Finds"][1].text = "Finds" if free > 5 else ("Finds, and the satchel is full" if free == 0 else "Finds, and room for %d more" % free)
+	for k: String in held: _pockets[k][1].text = k if held[k].is_empty() else "%s: %d" % [k, held[k].size()]
+	_pockets["Finds"][1].text += "" if free == Game.INV_SIZE else ("   No room for more" if free == 0 else "   Room for %d more" % free)
+	hud.show_room(free)
 
 func inv_entries(i: int) -> Array:
 	var it = Game.inv[i]
@@ -442,7 +444,7 @@ func refresh_quests() -> void:
 			head.text = "%d of %d done, %d favours" % [done, DB.QUESTS.size(), Game.quest_points()]
 			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
 			row.call("The Hearth: %s" % (Hearth.title().to_lower() if Hearth.lit() else "out"), Color("#ffb050"), HearthView.open)
-			if Game.slayer.left > 0: row.call("Lore: %d x %s" % [Game.slayer.left, DB.NPCS[Game.slayer.npc].name], Color("#ffb0a0"), Callable())
+			if Game.slayer.left > 0: row.call("Lore: %s" % Count.beasts(Game.slayer.npc, Game.slayer.left), Color("#ffb0a0"), Callable())
 			for k in 4:
 				if groups[k].is_empty(): continue
 				row.call(["- In progress -", "- Ready to start -", "- Not ready yet -", "- Finished -"][k], Ui.ORANGE, Callable())

@@ -242,7 +242,7 @@ func talk(t: Talk, who: String, opt: String) -> bool:
 		1:
 			if not await t.take([["butter", 1], ["sugar", 1], ["egg", 2]]):
 				var miss: Array = []
-				for i: Array in [["butter", 1], ["sugar", 1], ["egg", 2]]: if not Game.has(i[0], i[1]): miss.append("two eggs" if i[0] == "egg" else DB.item_name(i[0]).to_lower())
+				for i: Array in [["butter", 1], ["sugar", 1], ["egg", 2]]: if not Game.has(i[0], i[1]): miss.append("two eggs" if i[0] == "egg" else Count.thing(i[0]))
 				await t.npc("Not yet. I still want %s. The card says so, and I don't argue with the card." % " and ".join(miss))
 				return true
 			Game.give("reeve_cake")

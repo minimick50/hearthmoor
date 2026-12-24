@@ -202,7 +202,7 @@ static func nest(slot: int) -> void:
 	# Birds are the best gardeners in the forest.
 	if r > 0.45 and randf() < 0.3: got = [["tr_acorn", "tr_acorn", "tr_apple_pip", "tr_willow_seed", "tr_pear_pip"].pick_random(), 1]
 	Game.give(got[0], got[1])
-	Game.say("Under the twigs you find %s." % ("%s coins" % got[1] if got[0] == "coins" else DB.item_name(got[0]).to_lower()))
+	Game.say("Under the twigs you find %s." % ("%s coins" % got[1] if got[0] == "coins" else Count.thing(got[0])))
 
 ## Which trees have been tapped, and when they will be ready again.
 static var _sap: Dictionary = {}

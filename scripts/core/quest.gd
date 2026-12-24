@@ -75,7 +75,7 @@ static func reward_lines(id: String) -> Array:
 	var r: Dictionary = d.get("rewards", {})
 	var out: Array = ["%d favour%s" % [d.points, "" if int(d.points) == 1 else "s"]]
 	for s: String in r.get("xp", {}): out.append("%s %s XP" % [Ui.commas(int(r.xp[s])), DB.skill_name(s)])
-	for i: Array in r.get("items", []): out.append("%s%s" % ["%s x " % Ui.commas(i[1]) if int(i[1]) > 1 else "", DB.item_name(i[0])])
+	for i: Array in r.get("items", []): out.append(Count.items(i[0], int(i[1])) if int(i[1]) > 1 else DB.item_name(i[0]))
 	out.append_array(r.get("text", []))
 	return out
 

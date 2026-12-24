@@ -165,7 +165,7 @@ static func _grubble(t: Talk) -> void:
 		_:
 			await t.npc("Grubble is Postmaster now. There is a cap. Do you like the cap? Do not touch the cap.")
 			match await t.ask(["What's odd today?", "Show me the market.", "Goodbye."]):
-				0: await t.npc("One odd thing a day. Today it is: %s. Grubble does not know where it came from. Grubble does not say \"from\"." % DB.item_name(odd_thing()).to_lower())
+				0: await t.npc("One odd thing a day. Today it is: %s. Grubble does not know where it came from. Grubble does not say \"from\"." % Count.thing(odd_thing()))
 				1: t.leave(); Game.hud.open_shop("goblin_market")
 
 ## Hands over every letter that has not been delivered and that the player does not have. True if there were any.

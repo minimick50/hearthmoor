@@ -157,7 +157,7 @@ func data_skills() -> Array:
 func _swap(a: Adventurer) -> void:
 	var o := Crowd.offer(a)
 	if o.is_empty(): await npc(Crowd.text(a, "no_trade")); return
-	await npc(Crowd.text(a, "buy" if o.buy else "sell", {"item": DB.item_name(o.id).to_lower(), "price": o.price, "n": o.n}))
+	await npc(Crowd.text(a, "buy" if o.buy else "sell", {"item": Count.thing(o.id), "price": o.price, "n": o.n}))
 	var few := maxi(1, int(o.n) / 4)
 	match await ask(["%s %d for %s coins." % ["Sell" if o.buy else "Buy", o.n, Ui.commas(int(o.n) * int(o.price))], "%s %d for %s coins." % ["Sell" if o.buy else "Buy", few, Ui.commas(few * int(o.price))], "No, thanks."]):
 		0: await npc(Crowd.text(a, "deal" if Crowd.deal(a, o, int(o.n)) else "no_deal"))
@@ -351,21 +351,21 @@ func assign() -> void:
 func slayer(quick: bool) -> void:
 	if not quick: await npc("I'm Captain Rhea. I pay in experience. You kill what I tell you to kill.")
 	if Game.slayer.left > 0:
-		await npc("You still have %d x %s to kill." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
+		await npc("You still have %d x %s to kill." % [Game.slayer.left, Count.beast(Game.slayer.npc)])
 		match await ask(["On it.", "Cancel my assignment (10 points)", "Lore rewards"]):
 			1:
 				if Game.slayer.points < 10: await npc("You don't have 10 points.")
 				else:
 					Game.slayer.points -= 10
 					assign()
-					await npc("Fine. Kill %d x %s instead." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower()])
+					await npc("Fine. Kill %d x %s instead." % [Game.slayer.left, Count.beast(Game.slayer.npc)])
 			2: await rewards()
 	else:
 		match await ask(["I need an assignment.", "Lore rewards", "Goodbye."]):
 			0:
 				assign()
 				var where: String = {"rat": "Greyoak Forest", "chicken": "the farm", "cow": "the farm", "goblin": "the snib camp", "goblin_brute": "the snib camp", "spider": "Greyoak Forest or the dungeon", "skeleton": "the graveyard", "wolf": "the Ashfields", "bandit": "Bandit Hollow", "ogre": "the hills below the mine", "sand_crab": "Pincer Beach, south of Willow Pond. They look like rocks until you stand next to them", "rock_crab": "the rocky shore east of the mine, or Gull Rock. They look like rocks until you stand next to them"}.get(Game.slayer.npc, DB.NPCS[Game.slayer.npc].get("where", "the dungeon under the graveyard"))
-				await npc("Your assignment is to kill %d x %s. You'll find them in %s." % [Game.slayer.left, String(DB.NPCS[Game.slayer.npc].name).to_lower(), where])
+				await npc("Your assignment is to kill %d x %s. You'll find them in %s." % [Game.slayer.left, Count.beast(Game.slayer.npc), where])
 				Game.quests_changed.emit()
 			1: await rewards()
 

@@ -378,7 +378,7 @@ func open_sack(k: String) -> void:
 	for i in 3: var q: Array = pool.pick_random(); Game.give(q[0], randi_range(int(q[1]), int(q[2])))
 	Sfx.play("pickup")
 	Game.note("open", "gi_sack")
-	if randi_range(1, 14) == 1 and not Game.owns(BIG[k].keep): Game.give(BIG[k].keep); Game.say("At the bottom of the sack: %s!" % DB.item_name(BIG[k].keep).to_lower(), Color("#7f0000")); Sfx.jingle("rare_drop")
+	if randi_range(1, 14) == 1 and not Game.owns(BIG[k].keep): Game.give(BIG[k].keep); Game.say("At the bottom of the sack: %s!" % Count.thing(BIG[k].keep), Color("#7f0000")); Sfx.jingle("rare_drop")
 	if randi_range(1, 120) == 1 and not Game.owns("pet_barnacle"): Game.give("pet_barnacle"); Game.say("Something in the sack has hold of your finger.", Color("#7f0000"))
 
 # ---------------------------------------------------------------- Nettie

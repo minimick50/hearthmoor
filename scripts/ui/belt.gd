@@ -106,8 +106,9 @@ func put(i: int, what: String) -> void:
 ## The first free loop, or the last one when they are all taken.
 func add(what: String) -> void:
 	var i := Game.belt.find("")
+	var was := title(LOOPS - 1) if i < 0 else ""
 	put(i if i >= 0 else LOOPS - 1, what)
-	Game.say("%s is on your belt, on %d." % [title(Game.belt.find(what)), Game.belt.find(what) + 1])
+	Game.say("%s is on your belt, on %d.%s" % [title(Game.belt.find(what)), Game.belt.find(what) + 1, "" if i >= 0 else " There are only %d loops, so it has taken the place of %s." % [LOOPS, was.to_lower()]])
 
 func use(i: int) -> void:
 	var w := loops[i].what()
@@ -117,7 +118,7 @@ func use(i: int) -> void:
 		"item":
 			var at := -1
 			for k in Game.INV_SIZE: if Game.inv[k] != null and Game.inv[k].id == w[1]: at = k; break
-			if at < 0: Game.say("You have no %s with you." % DB.item_name(w[1]).to_lower()); return
+			if at < 0: Game.say("You have no %s with you." % Count.thing(w[1])); return
 			var e := hud.panels.inv_entries(at)
 			if not e.is_empty(): e[0].fn.call()
 		"spell": hud.panels.spell_entries(DB.spell(w[1]))[0].fn.call()

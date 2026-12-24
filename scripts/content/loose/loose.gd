@@ -312,7 +312,7 @@ static func _advice() -> String:
 		var b: Array = House.BUILDS[k][next]
 		if Game.lvl("construction") >= int(b[1]) and (best.is_empty() or int(b[1]) < int(best[1])): best = b
 	if best.is_empty(): return "There's nothing here that you're good enough to improve. Come back with better hands."
-	return "The %s, next. You need %s. And measure it. I'll be watching." % [String(best[0]).to_lower(), ", ".join(best[2].keys().map(func(i: String) -> String: return "%d %s" % [best[2][i], DB.item_name(i).to_lower()]))]
+	return "The %s, next. You need %s. And measure it. I'll be watching." % [String(best[0]).to_lower(), ", ".join(best[2].keys().map(func(i: String) -> String: return "%d %s" % [best[2][i], Count.thing(i)]))]
 
 func _rhea(t: Talk) -> bool:
 	match Quest.stage("rhea"):
@@ -351,7 +351,7 @@ func _rhea(t: Talk) -> bool:
 	# Afterwards: she will leave two kinds of creature off the list for good.
 	var off: Array = Game.flags.get("slayer_blocks", [])
 	if Game.slayer.left <= 0 or off.size() >= 2: return false
-	if await t.ask(["I'm here about the usual.", "Never send me after %s again. (30 points)" % String(DB.NPCS[Game.slayer.npc].name).to_lower()]) == 0: return false
+	if await t.ask(["I'm here about the usual.", "Never send me after %s again. (30 points)" % Count.beast(Game.slayer.npc)]) == 0: return false
 	if Game.slayer.points < 30: await t.npc("That's thirty points. I'm sentimental. I'm not a charity."); return true
 	Game.slayer.points -= 30
 	Game.flags["slayer_blocks"] = off + [Game.slayer.npc]

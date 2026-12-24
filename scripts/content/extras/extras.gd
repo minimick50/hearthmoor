@@ -61,7 +61,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 		n.play("attack", 0.6)
 		if line.begins_with(n.def.name): Game.say(line)
 		else: n.say(line)
-	elif not Game.can_hold(n.id): Game.say("There is no room in your satchel, and it is not going in on top of the fish.")
+	elif not Game.can_hold(n.id): Game.no_room("There is no room in your satchel, and it is not going in on top of the fish.")
 	else:
 		Game.flags.erase("pet")
 		Game.give(n.id)

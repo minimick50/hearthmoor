@@ -280,7 +280,7 @@ static func feed(f: Friend, slot: int) -> void:
 	Game.inv_changed.emit()
 	_out.append(["e", f.number, clampi(good, 1, 60)])
 	Game.player.face(f.position); Game.player.model.play("use")
-	Game.say("You give %s some %s to eat." % [f.called, DB.item_name(id).to_lower()], GREEN)
+	Game.say("You give %s some %s to eat." % [f.called, Count.thing(id)], GREEN)
 
 ## The food in your satchel that is worth least, or -1. Nobody wants to give away their best pie by accident.
 static func food() -> int:
@@ -469,7 +469,7 @@ static func _one(f: Friend, e: Array) -> void:
 			clock_off = _i(e, 1, 0) - Game.clock
 			hour_off += wrapf(_i(e, 2, 0, 100000) / 100000.0 - Hours.real(), -0.5, 0.5)
 
-static func _some(id: String, n: int) -> String: return ("%d x " % n if n > 1 else "") + DB.item_name(id).to_lower()
+static func _some(id: String, n: int) -> String: return Count.items(id, n)
 
 ## How somebody else's creature is. Only whoever ought to be looking after it is believed.
 static func _told_of(n: Npc, f: Friend, t: Vector2i, hp: int, aim: int) -> void:

@@ -57,7 +57,7 @@ static func _pip(t: Talk) -> void:
 		5: await t.npc("If there's no writing, it's a warm one. She likes behind the timber yard. It's the shavings. North of the saw, right at the back.")
 		6:
 			var left: Array = []
-			for w: String in LOST: if Game.has(LOST[w][1]): left.append(DB.item_name(LOST[w][1]).to_lower())
+			for w: String in LOST: if Game.has(LOST[w][1]): left.append(Count.thing(LOST[w][1]))
 			if not left.is_empty(): await t.npc("You've still got %s! Take it back before somebody says \"magpie\"." % left[0]); return
 			await t.npc("All of them? And nobody guessed? You're brilliant at this. Duchess thinks so too. That's her pleased face.")
 			await t.npc("She does this all over, you know. Not just her, either. If something drops a shiny scrap, read it. There's always something at the end.")

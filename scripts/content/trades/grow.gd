@@ -62,7 +62,7 @@ static func act(o: WorldObject, opt: String) -> void:
 			Game.player.face_target = o
 			Game.player.start("bend", 2, func() -> bool:
 				if fruit(o) <= 0: Game.say("That is all of them. More will come."); refresh(o); return false
-				if not Game.can_hold(row(o)[5]): Game.say("Your satchel is full."); return false
+				if not Game.can_hold(row(o)[5]): Game.no_room(); return false
 				p["n"] = fruit(o) - 1
 				p["from"] = Game.clock
 				Game.add_item(row(o)[5])
@@ -106,7 +106,7 @@ static func _fell(o: WorldObject) -> void:
 	# It is your own tree, so it comes down more easily than a wild one.
 	p.start("chop", 4, func() -> bool:
 		if state(o) != "ready": return Actions._end_gather()
-		if not Game.room_for(q[5]): Game.say("Your satchel won't take another log."); return Actions._end_gather()
+		if not Game.room_for(q[5]): Game.no_room("Your satchel won't take another log."); return Actions._end_gather()
 		Sfx.play("chop", 0.8)
 		if randf() > clampf((Game.cur("woodcutting") + axe * 8 + 45) / (70.0 * float(tr.hard)), 0.05, 0.95): return true
 		Game.gather(q[5])
@@ -132,7 +132,7 @@ static func act_perch(o: WorldObject, opt: String) -> void:
 	var key := str(int(o.data.k))
 	var b := perch(o)
 	match opt:
-		"Look-at": Game.say("There is a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [DB.item_name(b[0]).to_lower(), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
+		"Look-at": Game.say("There is a hook with nothing on it." if b.is_empty() else ("Somebody is at home." if nested(o) else "A %s. Something may move in, in about %d minutes." % [Count.thing(b[0]), ceili((R.NESTING - Game.clock + float(b[1])) / 60.0)]))
 		"Hang-birdhouse":
 			var l: Array = R.HOUSES.keys().filter(func(h: String) -> bool: return Game.has(h) and Game.lvl("hunter") >= int(R.HOUSES[h][0]))
 			if l.is_empty(): Game.say("You need a birdhouse that your Trapping level is good enough for. Logs, nails, a hammer and a knife."); return
@@ -157,7 +157,7 @@ static func hang(o: WorldObject, h: String) -> bool:
 	if not perch(o).is_empty() or not Actions.need("hunter", R.HOUSES[h][0], "hang that where a bird would trust it") or not Game.remove_item(h): return false
 	all("tr_perches")[str(int(o.data.k))] = [h, Game.clock]
 	Game.player.play("use", 0.6)
-	Game.say("You hang up the %s." % DB.item_name(h).to_lower())
+	Game.say("You hang up the %s." % Count.thing(h))
 	refresh_perch(o)
 	return true
 
@@ -180,7 +180,7 @@ static func tend(o: WorldObject) -> bool:
 	Sfx.play("prayer")
 	Game.add_xp("prayer", (35.0 + Game.lvl("prayer") * 5.0) * float(R.OFFERINGS[with]))
 	Game.restore_prayer(5)
-	Game.say("You sweep it, and leave the %s. The road feels shorter." % DB.item_name(with).to_lower())
+	Game.say("You sweep it, and leave the %s. The road feels shorter." % Count.thing(with))
 	Game.note("shrine", str(k))
 	refresh_shrine(o)
 	if range(R.SHRINES.size()).all(tended):

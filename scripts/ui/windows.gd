@@ -72,8 +72,8 @@ func open_bank() -> void:
 	bank_grid.columns = 9
 	v.add_child(bank_grid)
 	_amounts(win, Vector2(14, 480), [1, 5, 10, 1 << 30], hud.panels.bank_mode, func(n: int) -> void: hud.panels.bank_mode = n; hud.panels.refresh_inv())
-	Ui.button(win, "Bank bag", Rect2(310, 476, 84, 30), func() -> void: Game.deposit_all(), 17)
-	Ui.button(win, "Bank worn", Rect2(399, 476, 87, 30), func() -> void: Game.deposit_worn(), 17)
+	Ui.button(win, "Put all in", Rect2(302, 476, 90, 30), func() -> void: Game.deposit_all(), 17)
+	Ui.button(win, "Take off all", Rect2(396, 476, 92, 30), func() -> void: Game.deposit_worn(), 17)
 	Game.bank_tab = bank_tab
 	_fill_bank()
 
@@ -111,7 +111,7 @@ func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable)
 
 func _fill_bank() -> void:
 	Ui.clear(bank_grid)
-	bank_info.text = "%d kinds, worth about %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
+	bank_info.text = "%d kinds of thing (there is no limit), worth %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
 	# The tabs. Drag an item on to one, or right-click it.
 	Ui.clear(_tab_bar)
 	var last := 0
@@ -141,7 +141,7 @@ func _fill_bank() -> void:
 		order.append_array(list.filter(func(b: Dictionary) -> bool: return int(b.get("tab", 0)) == 0))
 		list = order
 	for b: Dictionary in list:
-		if bank_search != "" and not DB.item_name(b.id).to_lower().contains(bank_search): continue
+		if bank_search != "" and not Count.thing(b.id).contains(bank_search): continue
 		var id: String = b.id
 		var s := ItemSlot.new()
 		s.custom_minimum_size = Vector2(48, 44)
@@ -240,7 +240,7 @@ func _fill_shop() -> void:
 	var st := stock(shop_id)
 	_purse.text = Ui.commas(Game.count("coins"))
 	_back.visible = not sold.is_empty()
-	if not sold.is_empty(): _back.tooltip_text = "%d x %s, for %s coins" % [sold[1], DB.item_name(sold[0]), Ui.commas(int(sold[1]) * int(sold[2]))]
+	if not sold.is_empty(): _back.tooltip_text = "%s, for %s coins" % [Count.items(sold[0], int(sold[1])), Ui.commas(int(sold[1]) * int(sold[2]))]
 	for id: String in st:
 		var s := PriceTag.new()
 		s.price = buy_price(id)
@@ -262,7 +262,7 @@ func shop_buy(id: String, n: int) -> void:
 	if DB.stackable(id):
 		got = mini(most, Game.count("coins") / buy_price(id))
 		if got > 0:
-			if not Game.can_hold(id): Game.say("There is not enough room in your satchel."); return
+			if not Game.can_hold(id): Game.no_room("There is not enough room in your satchel."); return
 			Game.remove_item("coins", got * buy_price(id))
 			Game.add_item(id, got)
 	else:
@@ -270,7 +270,7 @@ func shop_buy(id: String, n: int) -> void:
 			Game.remove_item("coins", buy_price(id))
 			if Game.free_slots() == 0:
 				Game.add_item("coins", buy_price(id))
-				Game.say("There is not enough room in your satchel.")
+				Game.no_room("There is not enough room in your satchel.")
 				break
 			Game.add_item(id)
 			got += 1
@@ -342,7 +342,7 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		var ok := Game.lvl(r.skill) >= int(r.level) and Actions.can_make(r)
 		var needs := ""
-		for i: String in r["in"]: needs += "\n%d x %s" % [r["in"][i], DB.item_name(i)]
+		for i: String in r["in"]: needs += "\n" + Count.items(i, int(r["in"][i]))
 		b.tooltip_text = "%s\n%s level %d, %s XP%s" % [DB.item_name(r.out), DB.skill_name(r.skill), r.level, str(r.xp).trim_suffix(".0"), needs]
 		b.pressed.connect(func() -> void: var q := make_qty; hud.close_windows(); Actions.produce(r, q, at))
 		g.add_child(b)
@@ -378,12 +378,12 @@ static func unlocks(skill: String) -> Array:
 		"woodcutting": for t: String in DB.TREES: l.append([DB.TREES[t].level, "Chop %s" % ("trees" if t == "tree" else t.trim_suffix("_tree").replace("_", " ") + " trees"), DB.TREES[t].log])
 		"mining": for r: String in DB.ROCKS: l.append([DB.ROCKS[r].level, "Mine %s" % r, DB.ROCKS[r].ore if DB.ROCKS[r].ore != "" else "uncut_ruby"])
 		"fishing": for f: String in DB.FISHING: for c: Array in DB.FISHING[f]["catch"]: l.append([c[1], "%s: %s" % [f, DB.item_name(c[0]).replace("Raw ", "")], c[0]])
-		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + DB.item_name(g).to_lower(), g])
+		"firemaking": for g: String in DB.LOGS: l.append([DB.LOGS[g][0], "Burn " + Count.thing(g), g])
 		"runecraft":
 			for a: String in DB.ALTARS: l.append([DB.ALTARS[a][0], "Craft %s motes" % a, a + "_rune"])
-			for i in Charms.PAIRS.size(): l.append([6 + i * 4, "Combine: " + DB.item_name(Charms.PAIRS.keys()[i]).to_lower(), Charms.PAIRS.keys()[i]])
+			for i in Charms.PAIRS.size(): l.append([6 + i * 4, "Combine: " + Count.thing(Charms.PAIRS.keys()[i]), Charms.PAIRS.keys()[i]])
 		"farming":
-			for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + DB.item_name(DB.CROPS[c].gives).to_lower().replace("muddy ", ""), c])
+			for c: String in DB.CROPS: l.append([DB.CROPS[c].level, "Grow " + Count.thing(DB.CROPS[c].gives).replace("muddy ", ""), c])
 			var trees := preload("res://scripts/content/trades/rows.gd")
 			for c: String in trees.TIMBER: l.append([trees.TIMBER[c][1], "Grow your own " + trees.TIMBER[c][0], c])
 			for c: String in trees.FRUIT: l.append([trees.FRUIT[c][1], "Grow a " + trees.FRUIT[c][0], c])
@@ -624,7 +624,7 @@ func open_tasks(id: String) -> void:
 		line.call(Goals.TIER_NAMES[tier], Color("#7f0000"), 22)
 		for t: Array in row.tasks: line.call("%s %s%s" % ["+" if Goals.is_done(t[0]) else "-", t[1], Goals.progress(t)], Color("#005f00") if Goals.is_done(t[0]) else Color.BLACK)
 		var pay: Array = []
-		for i: Array in row.rewards.get("items", []): pay.append("%s x %s" % [Ui.commas(i[1]), DB.item_name(i[0]).to_lower()] if int(i[1]) > 1 else DB.item_name(i[0]))
+		for i: Array in row.rewards.get("items", []): pay.append(Count.items(i[0], int(i[1])) if int(i[1]) > 1 else DB.item_name(i[0]))
 		line.call("Reward: " + ", ".join(pay + row.rewards.get("text", [])), Color("#000080"), 17)
 		if Goals.claimed(id, tier): line.call("Claimed.", Color("#8a7a5c"), 17)
 		elif Goals.tier_done(id, tier):
@@ -862,6 +862,6 @@ func open_port(port: String) -> void:
 			Ui.label(p, "Carry %s to %s" % [j.goods, Sea.PORTS[j.to].name], Vector2(64, 8), Ui.ORANGE, 19)
 		else:
 			Ui.icon(p, DB.icon(j.item), Vector2(8, 8), 46)
-			Ui.label(p, "Wanted here: %d x %s" % [j.n, DB.item_name(j.item)], Vector2(64, 8), Ui.ORANGE, 19)
+			Ui.label(p, "Wanted here: %s" % Count.items(j.item, int(j.n)), Vector2(64, 8), Ui.ORANGE, 19)
 		Ui.label(p, "%s Seafaring XP, %s coins" % [Ui.commas(int(j.xp)), Ui.commas(int(j.coins))], Vector2(64, 34), Color("#e0d4b8"), 17)
 		Ui.button(p, "Accept" if j.kind == "courier" else "Hand in", Rect2(396, 15, 84, 34), func() -> void: Sailing.accept(port, i); open_port(port))

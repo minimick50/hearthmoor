@@ -49,8 +49,9 @@ static func fresh(skill := "") -> Dictionary:
 	return {"skill": skill, "kind": q[1], "what": q[2], "n": n, "left": n, "xp": roundi(n * float(q[3]) * 0.3 + lv * 4), "any": any, "name": q[4] if q[4] != "" else (DB.item_name(q[2]) if q[2] != "" else "")}
 
 static func words(o: Dictionary) -> String:
-	var f: String = {"smelt": "Smelt %d x %s", "clean": "Clean %d x %s"}.get(o.kind, R.JOBS[o.skill][1])
-	return f % ([o.n, String(o.name).to_lower()] if f.count("%") > 1 else [o.n])
+	var f: String = {"smelt": "Smelt %s", "clean": "Clean %s"}.get(o.kind, R.JOBS[o.skill][1])
+	if f.count("%") > 1: return f % [o.n, String(o.name).to_lower()]
+	return f % (Count.many(int(o.n), String(o.name).to_lower()) if "%s" in f else o.n)
 
 static func reward(o: Dictionary) -> int:
 	var c := 2 + Game.lvl(o.skill) / 12
@@ -111,6 +112,6 @@ static func buy(i: int) -> bool:
 	else:
 		var l: Array = (R.TIMBER.keys() + R.FRUIT.keys()).filter(func(k: String) -> bool: return int((R.TIMBER.get(k, R.FRUIT.get(k)) as Array)[1]) <= Game.lvl("farming") + 12)
 		for k in 3: Game.give(l.pick_random())
-	Game.say("Bettany stamps your chits and hands it over: %s." % (DB.item_name(q[0]).to_lower() if DB.items.has(q[0]) else "three tree seeds"))
+	Game.say("Bettany stamps your chits and hands it over: %s." % (Count.thing(q[0]) if DB.items.has(q[0]) else "three tree seeds"))
 	Sfx.play("coins")
 	return true

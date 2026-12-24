@@ -148,7 +148,7 @@ static func check(o: WorldObject, keep := false) -> bool:
 	Game.event("hunt")
 	Game.note("hunt", o.prey)
 	Sfx.play("pickup")
-	Game.say("You've caught a %s!" % DB.NPCS[o.prey].name.to_lower())
+	Game.say("You've caught a %s!" % Count.beast(o.prey))
 	if keep: o.trap = "down"; o.prey = ""; o.trap_life = LIFE
 	else: clear(o, true)
 	return true
@@ -176,7 +176,7 @@ static func _by(o: WorldObject) -> Vector2i:
 static func tick(o: WorldObject) -> void:
 	o.trap_life -= 1
 	if o.trap_life <= 0:
-		if o.trap == "full": Game.say("The %s in your trap has got away." % DB.NPCS[o.prey].name.to_lower())
+		if o.trap == "full": Game.say("The %s in your trap has got away." % Count.beast(o.prey))
 		else: Game.say("Your %s has fallen over." % String(TRAPS[kind_of(o)].name).to_lower())
 		clear(o, false)
 		return
@@ -220,7 +220,7 @@ static func net(n: Npc) -> void:
 	if not Actions.need("hunter", q.level, "catch this butterfly"): return
 	if not Game.has_tool("butterfly_net"): Game.say("You need a butterfly net. Sable sells them at the Trapper's Camp."); return
 	if not Game.has("butterfly_jar") and not q.get("shake", false): Game.say("You need an empty butterfly jar."); return
-	if not Game.can_hold(q.loot[0][0]) and Game.count("butterfly_jar") > 1: Game.say("Your satchel is full."); return
+	if not Game.can_hold(q.loot[0][0]) and Game.count("butterfly_jar") > 1: Game.no_room(); return
 	p.face_target = n
 	p.model.hold("butterfly_net", "")
 	p.model.play("slash", 0.6)

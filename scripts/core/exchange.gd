@@ -213,7 +213,7 @@ static func _step(o: Dictionary, tell: bool) -> void:
 	if tell:
 		Game.offers_changed.emit()
 		if int(o.done) >= int(o.qty):
-			Game.say("Exchange: finished %s %d x %s." % ["buying" if o.buy else "selling", o.qty, DB.item_name(o.id)], Color("#005f00"))
+			Game.say("Exchange: finished %s %s." % ["buying" if o.buy else "selling", Count.items(o.id, int(o.qty))], Color("#005f00"))
 			Sfx.play("coins", 0.5)
 
 ## Offers keep going while the game is closed.
@@ -228,7 +228,7 @@ static func collect(slot: int) -> void:
 		if Game.can_hold(o.id, int(o["items"])): Game.give(o.id, int(o["items"]))
 		else:
 			Game.bank_add(o.id, int(o["items"]))
-			Game.say("%s x %s went to your bank." % [Ui.commas(int(o["items"])), DB.item_name(o.id).to_lower()])
+			Game.say("To your bank: %s." % Count.items(o.id, int(o["items"])))
 		o["items"] = 0
 		if o.buy: Game.event("trade"); Game.note("buy", o.id)
 	if int(o.done) >= int(o.qty): Game.offers[slot] = null

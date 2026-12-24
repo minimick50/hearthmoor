@@ -33,7 +33,7 @@ static func dig(o: WorldObject) -> void:
 	if not Actions.need("mining", 60, "dig here without breaking history"): return
 	var pick := Game.best_tool("pickaxe", "mining")
 	if pick < 0: Game.say("You need a pickaxe. The students have the brushes, and they are not sharing."); return
-	if Game.free_slots() == 0: Game.say("There is no room in your satchel for the past."); return
+	if Game.free_slots() == 0: Game.no_room("There is no room in your satchel for the past."); return
 	var p: Player = Game.player
 	Game.say("You start to dig, politely.")
 	p.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
@@ -48,7 +48,7 @@ static func dig(o: WorldObject) -> void:
 				o.deplete(50)
 				Game.say("That square is finished. It was a very good square.")
 				return Actions._end_gather()
-			if Game.free_slots() == 0: Game.say("There is no room in your satchel for the past."); return Actions._end_gather()
+			if Game.free_slots() == 0: Game.no_room("There is no room in your satchel for the past."); return Actions._end_gather()
 		return true)
 
 static func _turn_up() -> void:
@@ -69,7 +69,7 @@ static func table(o: WorldObject, opt: String) -> void:
 	if opt == "Hand-in": hand_in(); return
 	Game.player.face_target = o
 	Game.say("The relic table: %d of %d sets." % [sets_done(), SETS.size()], Color("#7f0000"))
-	for s: Array in SETS: Game.say("%s: %s" % [s[1], ", ".join(s[2].map(func(r: String) -> String: return DB.item_name(r).to_lower() + (" (there)" if r in handed() else " (missing)")))])
+	for s: Array in SETS: Game.say("%s: %s" % [s[1], ", ".join(s[2].map(func(r: String) -> String: return Count.thing(r) + (" (there)" if r in handed() else " (missing)")))])
 
 static func hand_in() -> void:
 	if not Quest.done("water"): Game.say("There is nothing on the table yet but labels."); return
@@ -83,7 +83,7 @@ static func hand_in() -> void:
 				Game.remove_item(r)
 				had = true
 				if r in there: spare += 1
-				else: there = there + [r]; Game.flags["glass_relics"] = there; Game.say("You put the %s in its place." % DB.item_name(r).to_lower())
+				else: there = there + [r]; Game.flags["glass_relics"] = there; Game.say("You put the %s in its place." % Count.thing(r))
 		if not before and set_done(s): _pay(s)
 	if spare > 0: Game.give("coins", spare * 1500); Game.say("The Professor buys %d you already had, for %s coins. Other museums are lonely, too." % [spare, Ui.commas(spare * 1500)])
 	if not had: Game.say("You have no relics on you. They are in the ground, mostly.")

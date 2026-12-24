@@ -110,7 +110,7 @@ static func salvage(o: WorldObject) -> void:
 	var w: Dictionary = Sea.WRECKS[kind]
 	if int(Game.boat.hook) == 0: Game.say("You need a salvage hook on your boat. Merrin can fit one at the shipyard."); return
 	if not Actions.need("sailing", w.level, "salvage this wreck"): return
-	if Game.free_slots() == 0: Game.say("Your satchel is too full to hold any more salvage."); return
+	if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more salvage."); return
 	Game.say("You swing out the hook and start hauling.")
 	var item := kind + "_salvage"
 	var p: Player = Game.player
@@ -121,12 +121,12 @@ static func salvage(o: WorldObject) -> void:
 			Game.add_item(item)
 			Game.note("salvage", kind)
 			Game.add_xp("sailing", w.xp)
-			Game.say("You haul up some %s." % DB.item_name(item).to_lower())
+			Game.say("You haul up some %s." % Count.thing(item))
 			if randf() < 0.1:
 				o.deplete(70)
 				Game.say("The wreck slips under. There is nothing more to pull up here for now.")
 				return false
-			if Game.free_slots() == 0: Game.say("Your satchel is too full to hold any more salvage."); return false
+			if Game.free_slots() == 0: Game.no_room("Your satchel is too full to hold any more salvage."); return false
 		return true)
 
 static func sort(slot: int, id: String) -> void:
@@ -140,7 +140,7 @@ static func sort(slot: int, id: String) -> void:
 		if roll <= 0:
 			var n := randi_range(l[1], l[2])
 			Game.give(l[0], n)
-			Game.say("You sort through the salvage and find %s%s." % ["%s x " % Ui.commas(n) if n > 1 else "", DB.item_name(l[0]).to_lower()])
+			Game.say("You sort through the salvage and find %s." % Count.items(l[0], n))
 			break
 	Game.add_xp("sailing", float(Sea.WRECKS[kind].xp) * 0.2)
 	Sfx.play("pickup")
@@ -171,7 +171,7 @@ static func accept(port: String, i: int) -> void:
 	var j: Dictionary = l[i]
 	if j.is_empty(): return
 	if j.kind == "supply":
-		if not Game.has(j.item, j.n): Game.say("They need %d x %s." % [j.n, DB.item_name(j.item)]); return
+		if not Game.has(j.item, j.n): Game.say("They need %s." % Count.items(j.item, int(j.n))); return
 		Game.remove_item(j.item, j.n)
 		l[i] = {}
 		_reward(j)

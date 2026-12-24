@@ -238,10 +238,10 @@ func _shop() -> void:
 static func buy(i: int) -> bool:
 	var q: Array = WARES[i]
 	if Game.count("moth_dust") < int(q[1]): Game.say("That is %d. You have %d. Dust is dust." % [q[1], Game.count("moth_dust")]); return false
-	if not Game.can_hold(q[0]) : Game.say("Your satchel is full."); return false
+	if not Game.can_hold(q[0]) : Game.no_room(); return false
 	Game.remove_item("moth_dust", int(q[1]))
 	Game.give(q[0])
-	Game.say("Mother Dimity counts the dust twice, breathes in some of it, and hands over %s." % Ui.an(DB.item_name(q[0]).to_lower()))
+	Game.say("Mother Dimity counts the dust twice, breathes in some of it, and hands over %s." % Ui.an(Count.thing(q[0])))
 	Sfx.play("coins", 0.6)
 	return true
 

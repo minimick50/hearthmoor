@@ -127,11 +127,11 @@ static func open(item: String) -> void:
 	for r: Array in list.slice(0, 2):
 		var n := randi_range(r[1], r[2])
 		Game.give(r[0], n)
-		got.append("%d x %s" % [n, DB.item_name(r[0]).to_lower()])
+		got.append(Count.items(r[0], n))
 	if randf() < {"easy": 0.28, "medium": 0.22, "hard": 0.2, "elite": 0.18}[tier]:
 		var fine: String = FINE[tier].pick_random()
 		Game.give(fine)
-		got.append(DB.item_name(fine).to_lower())
+		got.append(Count.thing(fine))
 		Game.say("Something rare is folded up at the bottom.", Color("#7f0000"))
 	Game.flags["caskets"] = int(Game.flags.get("caskets", 0)) + 1
 	Game.note("open", "casket_" + tier)

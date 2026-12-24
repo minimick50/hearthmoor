@@ -97,7 +97,7 @@ static func how_many(f: Friend, slot: int) -> void:
 	var have := Game.count(id)
 	if have == 1: Game.hud.close_windows(); Company.give(f, slot, 1); return
 	var some: Array = ([1, 5, 10] if have <= 100 else [1, 10, 100]).filter(func(n: int) -> bool: return n < have)
-	Game.hud.choose("How many %s for %s?" % [DB.item_name(id).to_lower(), f.called], some.map(func(n: int) -> String: return str(n)) + ["All %d" % have, "None"], func(i: int) -> void:
+	Game.hud.choose("How many %s for %s?" % [Count.thing(id), f.called], some.map(func(n: int) -> String: return str(n)) + ["All %d" % have, "None"], func(i: int) -> void:
 		if i <= some.size() and is_instance_valid(f): Company.give(f, slot, some[i] if i < some.size() else have))
 
 static func place_of(f: Friend) -> String:

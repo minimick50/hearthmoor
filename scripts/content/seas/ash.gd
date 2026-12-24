@@ -66,7 +66,7 @@ static func skeleton_down() -> void:
 	Game.flags["dry"] = 0
 	var id: String = left.pick_random()[0]
 	Game.give(id)
-	Game.say("Among the bones is something that was never this skeleton's: %s." % DB.item_name(id).to_lower(), Color("#7f0000"))
+	Game.say("Among the bones is something that was never this skeleton's: %s." % Count.thing(id), Color("#7f0000"))
 
 # ---------------------------------------------------------------- things to do in the yard
 static func power() -> float: return 3.25 if Goals.claimed("ashfields", "medium") else 3.0
@@ -278,7 +278,7 @@ static func coffer() -> void:
 	for i in 2:
 		var l := roll(COFFER)
 		Game.give(l[0], l[1])
-		Game.say("The coffer gives you %s%s." % ["%s x " % Ui.commas(l[1]) if l[1] > 1 else "", DB.item_name(l[0]).to_lower()])
+		Game.say("The coffer gives you %s." % Count.items(l[0], int(l[1])))
 	if randf() < 1.0 / 40.0:
 		Game.give("procession_cloak")
 		Game.note("rare", "procession_cloak")

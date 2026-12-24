@@ -207,7 +207,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 func _job() -> void:
 	var j := Yard.job()
 	if j.is_empty(): Yard.new_job(); return
-	Game.hud.choose("Three things in %s, %d still to mend. Each wants %d x %s and 4 nails." % [R.TOWNS[int(j.town)][0], j.left.size(), j.n, DB.item_name(j.wood).to_lower()], ["I'm on my way.", "Give me a different one."], func(i: int) -> void: if i == 1: Yard.new_job())
+	Game.hud.choose("Three things in %s, %d still to mend. Each wants %s and 4 nails." % [R.TOWNS[int(j.town)][0], j.left.size(), Count.items(j.wood, int(j.n))], ["I'm on my way.", "Give me a different one."], func(i: int) -> void: if i == 1: Yard.new_job())
 
 func use_on(e: Entity, item: String, _slot: int) -> bool:
 	if not e is WorldObject: return false
@@ -339,7 +339,7 @@ func join(here: String, q: String) -> int:
 	if not Actions.need("runecraft", _pair_level(q), "make those"): return 0
 	var other: String = Charms.PAIRS[q][0] if Charms.PAIRS[q][1] == here else Charms.PAIRS[q][1]
 	var n := mini(Game.count("rune_essence"), Game.count(other))
-	if n == 0: Game.say("You need raw motestone, and as many %ss." % DB.item_name(other).to_lower()); return 0
+	if n == 0: Game.say("You need raw motestone, and as many %ss." % Count.thing(other)); return 0
 	Game.remove_item("rune_essence", n)
 	Game.remove_item(other, n)
 	var made := int(n * (1 + Game.lvl("runecraft") / 45) * Knacks.more("runecraft"))
@@ -348,7 +348,7 @@ func join(here: String, q: String) -> int:
 	Game.note("rune", q, made)
 	Game.player.play("pray", 1.0)
 	Sfx.play("magic")
-	Game.say("%d %ss. Each will do the work of either, or of both at once." % [made, DB.item_name(q).to_lower()])
+	Game.say("%d %ss. Each will do the work of either, or of both at once." % [made, Count.thing(q)])
 	return made
 
 func _bench(o: WorldObject) -> void:
@@ -382,7 +382,7 @@ func wash_one() -> String:
 		if k <= 0.0: ore = q[1]; break
 	Game.give(ore)
 	Game.add_xp("mining", 6.0 + lv * 0.12)
-	Game.say("Out of the mud: %s." % DB.item_name(ore).to_lower())
+	Game.say("Out of the mud: %s." % Count.thing(ore))
 	return ore
 
 func item_options(item: String) -> Array:
@@ -426,7 +426,7 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 		"Rub": _rub()
 		"Look-in":
 			var d := Charms.inside(item)
-			var l: Array = d.keys().map(func(i: String) -> String: return "%d x %s" % [d[i], DB.item_name(i).to_lower()])
+			var l: Array = d.keys().map(func(i: String) -> String: return Count.items(i, int(d[i])))
 			Game.say("It is empty. It takes %s, as you gather them." % Charms.CARRIERS[item] if l.is_empty() else "%d of %d: %s." % [Charms.full(item), Charms.HOLDS, ", ".join(l)])
 		"Empty-into-bag": Charms.empty(item)
 		_: return false
@@ -489,7 +489,7 @@ func noted(kind: String, what: String, n: int) -> void:
 		var lv := Game.lvl(skill)
 		var box := "tr_box_%d" % (0 if lv < 25 else (1 if lv < 50 else (2 if lv < 75 else 3)))
 		Game.give(box)
-		Game.say("You find %s. Somebody hid it well, and then forgot." % DB.item_name(box).to_lower(), Color("#7f0000"))
+		Game.say("You find %s. Somebody hid it well, and then forgot." % Count.thing(box), Color("#7f0000"))
 	if kind != "steal" and Charms.worn("tr_ring_magpie") and randf() < 0.05 and Charms.use("tr_ring_magpie"):
 		Game.give("uncut_" + String(["sapphire", "sapphire", "emerald", "emerald", "ruby", "diamond"].pick_random()))
 		Game.say("Your ring tugs at your finger. Something shiny.")

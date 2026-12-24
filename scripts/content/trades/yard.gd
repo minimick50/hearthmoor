@@ -113,7 +113,7 @@ static func new_job() -> void:
 	var i: int = l.pick_random()
 	Game.flags["tr_job"] = {"town": i, "left": [0, 1, 2], "wood": wood(), "n": planks()}
 	Game.flags["tr_job_last"] = i
-	Game.say("Job: mend three things in %s. Each wants %d x %s and 4 nails. Bring a hammer and a saw." % [R.TOWNS[i][0], planks(), DB.item_name(wood()).to_lower()], Color("#7f0000"))
+	Game.say("Job: mend three things in %s. Each wants %s and 4 nails. Bring a hammer and a saw." % [R.TOWNS[i][0], Count.items(wood(), planks())], Color("#7f0000"))
 	refresh_all()
 
 static func refresh_all() -> void: for o in Game.world.objects: if o.id == "tr_mend": refresh(o)
@@ -122,7 +122,7 @@ static func mend(o: WorldObject) -> void:
 	var j := job()
 	if j.is_empty(): return
 	for q: String in ["hammer", "saw"]: if not Game.has_tool(q): Game.say("You need a %s for this." % q); return
-	if not Game.has(j.wood, int(j.n)) or not Game.has("nails", 4): Game.say("You need %d x %s and 4 nails." % [j.n, DB.item_name(j.wood).to_lower()]); return
+	if not Game.has(j.wood, int(j.n)) or not Game.has("nails", 4): Game.say("You need %s and 4 nails." % Count.items(j.wood, int(j.n))); return
 	var p: Player = Game.player
 	p.face_target = o
 	p.model.hold("hammer", "")

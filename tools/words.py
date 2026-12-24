@@ -1,6 +1,9 @@
 """Hearthmoor's own words. Goes through the items and everything that is said or written in the scripts, and puts the game's own names for things
 in place of the usual ones. Running it again changes nothing. Run it after making items: python3 tools/words.py   (--dry only counts and shows)"""
 import json, glob, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spoken import spoken
+import item_texts
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/"
 DRY = "--dry" in sys.argv
 SKILLS = {"Attack": "Swordplay", "Strength": "Brawn", "Defence": "Guard", "Hitpoints": "Heart", "Ranged": "Archery", "Magic": "Spellwork", "Prayer": "Vows", "Slayer": "Lore",
@@ -13,7 +16,7 @@ def like(new, old): return new[0].upper() + new[1:] if old[:1].isupper() else ne
 def word(old, new): return (re.compile(r"(?<![\w-])%s(?![\w])" % old, re.I), lambda m, n=new: like(n, m.group(0)))
 PLAIN = [
     (re.compile(r"\b(%s) (rune)(s?)\b" % "|".join(MOTES), re.I), lambda m: like(MOTES[m.group(1).lower()], m.group(1)) + " mote" + m.group(3)),
-    word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), (re.compile(r"(?<=[a-z] )essence\b(?! of)"), lambda m: "motestone"),
+    word("rune essence", "raw motestone"), word("fine essence", "fine motestone"), 
     word("rune bench", "charm bench"), word("runes", "motes"), word("rune", "mote"), word("runecrafting", "motecraft"),
     word("platebody", "hearthplate"), word("platebodies", "hearthplates"), word("breastplate", "hearthplate"), word("breastplates", "hearthplates"), word("platelegs", "greaves"), word("full helm", "kettle hat"), word("full helms", "kettle hats"),
     word("kiteshield", "round shield"), word("kiteshields", "round shields"), word("tall shield", "round shield"), word("tall shields", "round shields"), word("battleaxe", "war axe"), word("battleaxes", "war axes"), word("greatsword", "longblade"), word("greatswords", "longblades"),
@@ -80,7 +83,7 @@ def script(line):
     def one(m):
         t = m.group(1)
         if " " not in t or "shader_type" in t or t.startswith("res://"): return m.group(0)
-        return '"' + prose(t) + '"'
+        return '"' + spoken(prose(t)) + '"'
     return STR.sub(one, line)
 shown = {}
 def note(a, b):
@@ -88,8 +91,8 @@ def note(a, b):
 n = 0
 for f in sorted(glob.glob(R + "data/items*.json")):
     d = json.load(open(f)); was = json.dumps(d)
-    for v in d.values():
-        a = v["name"]; v["name"] = name(a) if v.get("model") != "helm" else re.sub(r"\b(helmet|helm)$", "kettle hat", name(a)); note(a, v["name"]); v["examine"] = NOW.get(v["examine"], prose(v["examine"]))
+    for id, v in d.items():
+        a = v["name"]; v["name"] = name(a) if v.get("model") != "helm" else re.sub(r"\b(helmet|helm)$", "kettle hat", name(a)); note(a, v["name"]); v["examine"] = item_texts.text(id, spoken(NOW.get(v["examine"], prose(v["examine"]))))
     if json.dumps(d) != was:
         n += 1
         if not DRY: json.dump(d, open(f, "w"), indent=1)

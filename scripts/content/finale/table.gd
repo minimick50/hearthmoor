@@ -116,7 +116,7 @@ static func _finish() -> void:
 	for r: Array in [["final_notice", 90], ["last_word", 90], ["quill", 90], ["ring_fortune", 40]]:
 		if randf() * float(r[1]) < 0.5 + 0.25 * stars:
 			Game.give(r[0])
-			Game.say("Under your napkin, something rare: %s." % DB.item_name(r[0]).to_lower().trim_prefix("the "), Color("#7f0000"))
+			Game.say("Under your napkin, something rare: %s." % Count.thing(r[0]).trim_prefix("the "), Color("#7f0000"))
 			Game.note("rare", r[0])
 			Sfx.jingle("rare_drop")
 	if wins == 1:
@@ -144,7 +144,7 @@ static func open_crate(slot: int) -> void:
 			if r > 0: continue
 			var n := randi_range(l[1], l[2])
 			Game.give(l[0], n)
-			got.append("%s%s" % ["%s x " % Ui.commas(n) if n > 1 else "", DB.item_name(l[0]).to_lower()])
+			got.append(Count.items(l[0], n))
 			break
 	Game.note("open", "forfeit_crate")
 	Sfx.play("coins")

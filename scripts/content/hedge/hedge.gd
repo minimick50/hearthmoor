@@ -83,7 +83,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 			if await Quest.offer(t, "hedge", "I'd like to read that book.", "I like it when it goes bang."):
 				await t.npc("Then you'll need to put it back together. Four things that nobody planted. Nettles, there, by the farm. Frost, by that cold gate in town. Down, off the Ogre Hills. And ivy, from the oldest stump in Greyoak.")
 		1:
-			var left := ORDER.filter(func(i: String) -> bool: return not Game.has(i)).map(func(i: String) -> String: return DB.item_name(i).to_lower())
+			var left := ORDER.filter(func(i: String) -> bool: return not Game.has(i)).map(func(i: String) -> String: return Count.thing(i))
 			if left.is_empty(): Quest.to("hedge", 2); return await talk(t, who, _opt)
 			await t.npc("Still to come: %s. Take your time. I've been here since the wall." % ", ".join(left))
 		2:

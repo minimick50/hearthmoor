@@ -159,7 +159,7 @@ func use_on(e: Entity, item: String, _slot: int) -> bool:
 	return false
 
 func _dates(o: WorldObject) -> void:
-	if not Game.can_hold("dates", 1): Game.say("Your satchel is full."); return
+	if not Game.can_hold("dates", 1): Game.no_room(); return
 	var n := randi_range(2, 4)
 	Game.player.model.play("climb", 0.8)
 	Game.player.busy = 2
@@ -378,7 +378,7 @@ func _sift(o: WorldObject) -> void:
 	if not Quest.done("camel"): Game.say("Dr. Sprake says that nobody digs until she has read your ticket."); return
 	if not Actions.need("mining", 35, "sift this without breaking it"): return
 	if not Game.has_tool("spade"): Game.say("You need a spade. Wadi sells them in Tamarisk."); return
-	if Game.free_slots() == 0: Game.say("Your satchel is full of the past already."); return
+	if Game.free_slots() == 0: Game.no_room("Your satchel is full of the past already."); return
 	var p: Player = Game.player
 	p.model.hold("spade", "")
 	p.face_target = o
@@ -388,7 +388,7 @@ func _sift(o: WorldObject) -> void:
 		if randf() > 0.40 + Game.lvl("mining") * 0.004: return true
 		Game.add_xp("mining", 40.0)
 		var r := randf()
-		if r < 0.62: var s: String = ["sherd_a", "sherd_b", "sherd_c"].pick_random(); Game.give(s); Game.say("A %s. It fits something." % DB.item_name(s).to_lower())
+		if r < 0.62: var s: String = ["sherd_a", "sherd_b", "sherd_c"].pick_random(); Game.give(s); Game.say("A %s. It fits something." % Count.thing(s))
 		elif r < 0.74: Game.give("teaspoon"); Game.say("Another teaspoon. Somebody will be thrilled.")
 		elif r < 0.90: var n := randi_range(20, 110); Game.give("coins", n); Game.say("%d coins, with a very punctual face on them." % n)
 		elif r < 0.9985: Game.give("fine_clay"); Game.say("A lump of clay that never got to be anything.")

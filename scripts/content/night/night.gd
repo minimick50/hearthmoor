@@ -678,7 +678,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"n13_larder":
 			if r.solved: Game.say("That was the last of it."); return true
 			while Game.free_slots() > 0 and Game.count("n13_tray") < 4: Game.add_item("n13_tray")
-			if Game.free_slots() == 0 and Game.count("n13_tray") == 0: Game.say("You have no room for a tray.")
+			if Game.free_slots() == 0 and Game.count("n13_tray") == 0: Game.no_room("You have no room for a tray.")
 		"n13_stove": _cook()
 		"n13_table":
 			var n := Game.count("n13_dish")
@@ -837,7 +837,7 @@ func loot(t: int, points: int) -> void:
 		Game.give(got)
 		Game.note("rare", got)
 		Sfx.jingle("rare_drop")
-		Game.say("Under everything else, with a label on it that has your name: %s!" % DB.item_name(got).to_lower(), Color("#7f0000"))
+		Game.say("Under everything else, with a label on it that has your name: %s!" % Count.thing(got), Color("#7f0000"))
 	if randf() < 0.008 * (t + 1) and not Game.owns("pet_smudge"): Game.give("pet_smudge"); Game.say("One of the dust sheets has followed you out.", Color("#7f0000"))
 
 func item_options(item: String) -> Array: return ["Jangle"] if item == "n13_keys" else []

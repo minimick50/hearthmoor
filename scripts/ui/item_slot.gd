@@ -38,7 +38,12 @@ func _draw() -> void:
 		var ring := Ui.box(Color(0.96, 0.74, 0.33, 0.25), Ui.ORANGE, 2)
 		draw_style_box(ring, Rect2(Vector2.ONE, size - Vector2(2, 2)))
 	draw_texture_rect(DB.icon(item), Rect2(p, big), false, Color(0, 0, 0, 0.55) if unknown else Color(1, 1, 1, 0.35 if dim else 1.0))
-	if DB.stackable(item) or qty != 1:
+	# Something that holds things says how full it is.
+	var within := Charms.holds(item) if index >= 0 else []
+	if not within.is_empty():
+		var m := "%d/%d" % within
+		Overlay.say(self, Vector2(size.x - Ui.font.get_string_size(m, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x - 1.0, size.y - 2.0), m, Color("#ff9a78") if within[0] >= within[1] and item != "water_flask" else Ui.YELLOW, 14)
+	elif DB.stackable(item) or qty != 1:
 		var t := Ui.qty_text(qty)
 		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		Overlay.say(self, Vector2(size.x - w - 3.0, size.y - 3.0), t, Ui.qty_color(qty), 15)
@@ -106,9 +111,11 @@ static func details(id: String) -> Array:
 	if id.begins_with("cape_"): out.append(["While worn: %s" % ("every knack is a rank better" if id == "cape_max" else "%s is two ranks better" % Knacks.ROWS[id.substr(5)][0]), Color("#7a4a00")])
 	if it.has("special"): out.append(["%s (%d%%): %s" % [DB.SPECIALS[it.special].name, DB.SPECIALS[it.special].cost, DB.SPECIALS[it.special].text], Color("#7a4a00")])
 	if it.has("heal"): out.append(["Heals %d" % it.heal, Color("#005f00")])
+	var within := Charms.holds(id)
+	if not within.is_empty(): out.append(["Holds %d %s. There %s %d in it" % [within[1], Charms.CARRIERS.get(id, Charms.OF.get(id, "")), "is" if within[0] == 1 or id == "coal_sack" else "are", within[0]], Color("#7a4a00")])
 	var makes: Array = []
 	for r in DB.recipes: if r["in"].has(id) and not r.out in makes and makes.size() < 4: makes.append(r.out)
-	if not makes.is_empty(): out.append(["Used for: " + ", ".join(makes.map(func(m: String) -> String: return DB.item_name(m).to_lower())), Color("#4a4030")])
+	if not makes.is_empty(): out.append(["Used for: " + ", ".join(makes.map(func(m: String) -> String: return Count.thing(m))), Color("#4a4030")])
 	var pays := DB.worth(id)
 	out.append(["Cannot be sold" if it.get("untradeable", false) else ("Worth %s coins" % Ui.commas(pays) if pays * 5 >= int(it.value) * 4 else "Sells for about %s coins, costs %s" % [Ui.commas(pays), Ui.commas(int(it.value))]), Color("#4a4030")])
 	return out

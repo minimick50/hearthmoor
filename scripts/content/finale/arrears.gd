@@ -255,7 +255,7 @@ static func rare(n: Npc, k: float) -> void:
 	for d: Array in n.def.get("rare", []):
 		if randf() * float(d[1]) >= k: continue
 		Game.world.drop_item(d[0], 1, n.center_tile())
-		Game.say("Something rare: %s. Kills so far: %d." % [DB.item_name(d[0]).to_lower(), int(Game.kills.get(n.id, 1))], Color("#7f0000"))
+		Game.say("Something rare: %s. Kills so far: %d." % [Count.thing(d[0]), int(Game.kills.get(n.id, 1))], Color("#7f0000"))
 		Game.note("rare", d[0])
 		Sfx.jingle("rare_drop")
 

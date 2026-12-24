@@ -26,7 +26,7 @@ static func use(id: String) -> bool:
 	if n > 0: Game.flags["charm_" + id] = n; return true
 	Game.flags.erase("charm_" + id)
 	for s: String in Game.equip.keys(): if Game.equip[s].id == id: Game.equip.erase(s)
-	Game.say("Your %s has done all that it can, and crumbles." % DB.item_name(id).to_lower(), Color("#7f0000"))
+	Game.say("Your %s has done all that it can, and crumbles." % Count.thing(id), Color("#7f0000"))
 	Game.equip_changed.emit()
 	return true
 
@@ -68,6 +68,15 @@ static func full(carrier: String) -> int:
 	for i: String in inside(carrier): n += int(inside(carrier)[i])
 	return n
 
+## How much there is in something that holds things, and how much it takes: [now, most]. Nothing for everything else.
+static func holds(id: String) -> Array:
+	if CARRIERS.has(id): return [full(id), HOLDS]
+	match id:
+		"coal_sack": return [int(Game.flags.get("coal_sack", 0)), Packs.named("north").sack_size()]
+		"water_flask": return [int(Game.flags.get("glass_sips", 0)), Packs.named("glass").Water.full()]
+	return []
+const OF := {"coal_sack": "coal", "water_flask": "sips"}
+
 static func _for(id: String) -> String:
 	for c: String in CARRIERS: if belongs(id, c) and Game.has(c) and full(c) < HOLDS: return c
 	return ""
@@ -87,7 +96,7 @@ static func stow(id: String) -> bool:
 static func bank_all() -> void:
 	for c: String in CARRIERS:
 		if not Game.has(c) or full(c) == 0: continue
-		Game.say("You tip out your %s: %d %s." % [DB.item_name(c).to_lower(), full(c), CARRIERS[c]])
+		Game.say("You tip out your %s: %d %s." % [Count.thing(c), full(c), CARRIERS[c]])
 		for i: String in inside(c): Game.bank_add(i, int(inside(c)[i]))
 		Game.flags.erase("in_" + c)
 

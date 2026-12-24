@@ -23,6 +23,9 @@ var windows: Windows
 var tab_buttons: Dictionary = {}
 var tab := "inv"
 var side_title: Label
+## How full the satchel is: on its page, and on its ribbon once it is nearly full.
+var side_count: Label
+var _room: Label
 var ribbons: Control
 var chat: Notes
 var chat_over: Speech
@@ -335,6 +338,7 @@ func pick(head: String, options: Array, cb: Callable, from := 0) -> void:
 func _build_side() -> void:
 	side = Ui.panel(root, Rect2(0, 0, SIDE_W + 8, SIDE_H + 44))
 	side_title = Ui.label(side, "", Vector2(0, 12), Ui.ORANGE, 27, SIDE_W + 8, HORIZONTAL_ALIGNMENT_CENTER)
+	side_count = Ui.label(side, "", Vector2(0, 19), Ui.CREAM, 17, SIDE_W - 4, HORIZONTAL_ALIGNMENT_RIGHT)
 	ribbons = Control.new()
 	ribbons.size = Vector2(60, 8 * 46)
 	ribbons.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -345,6 +349,7 @@ func _build_side() -> void:
 		b.tooltip_text = "%s (F%d)" % [TABS[i][1], i + 1]
 		Ui.icon(b, DB.icon(RIBBONS[id][1]) if RIBBONS[id][1] != "" else load("res://assets/ui/gear.png"), Vector2(8, 5), 28)
 		tab_buttons[id] = b
+		if id == "inv": _room = Ui.label(b, "", Vector2(24, 20), Ui.YELLOW, 16, 36, HORIZONTAL_ALIGNMENT_RIGHT)
 	panels = Panels.new()
 	panels.hud = self
 	panels.position = Vector2(4, 42)
@@ -357,8 +362,19 @@ func show_tab(id: String) -> void:
 	tab = id
 	panels.show_tab(id)
 	for t: Array in TABS: if t[0] == id: side_title.text = t[1]
+	side_count.visible = id == "inv"
 	if main != null and main.playing: side.visible = true
 	for t: String in tab_buttons: tab_buttons[t].position.x = -9.0 if t == id else 0.0
+
+func show_room(free: int) -> void:
+	if side_count == null: return
+	var most := Game.INV_SIZE
+	var warn := Ui.CREAM if free > 5 else (Ui.YELLOW if free > 0 else Color("#ff9a78"))
+	side_count.text = "%d/%d" % [most - free, most]
+	side_count.add_theme_color_override("font_color", warn)
+	_room.text = "" if free > 5 else ("Full" if free == 0 else "%d left" % free)
+	_room.add_theme_color_override("font_color", warn)
+	tab_buttons["inv"].tooltip_text = "The Satchel (F1): %d of %d, %s" % [most - free, most, "and it is full" if free == 0 else "room for %d more" % free]
 
 ## A ribbon: opens its page, or shuts it if it is the one that is open.
 func turn_to(id: String) -> void:

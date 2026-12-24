@@ -299,7 +299,7 @@ func _chop(o: WorldObject) -> void:
 	if not running(): Game.say("Wait until he has sat down."); return
 	var axe := Game.best_tool("axe", "woodcutting")
 	if axe < 0: Game.say("You need an axe. Nan has a spare one."); return
-	if Game.free_slots() == 0: Game.say("Your satchel is full."); return
+	if Game.free_slots() == 0: Game.no_room(); return
 	var p: Player = Game.player
 	p.model.hold(DB.TOOLS[axe] + "_axe", "")
 	p.face_target = o
@@ -419,7 +419,7 @@ func _open() -> void:
 	Game.note("open", "jk_parcel")
 	Sfx.play("pickup")
 	for q: Array in [["jk_skates", 60], ["jk_earmuffs", 60], ["jk_scarf", 60], ["jk_mittens", 60], ["pet_flake", 220]]:
-		if randi_range(1, q[1]) == 1 and not Game.owns(q[0]): Game.give(q[0]); Game.say("At the bottom, in tissue paper: %s." % DB.item_name(q[0]).to_lower(), Color("#7f0000"))
+		if randi_range(1, q[1]) == 1 and not Game.owns(q[0]): Game.give(q[0]); Game.say("At the bottom, in tissue paper: %s." % Count.thing(q[0]), Color("#7f0000"))
 
 func _swap() -> void:
 	Game.hud.pick("You have %d snowflakes." % flag("jk_flakes"), SHOP.map(func(q: Array) -> String: return "%s: %d" % [DB.item_name(q[0]), q[1]]), func(i: int) -> void: buy(i))
@@ -427,7 +427,7 @@ func buy(i: int) -> bool:
 	if flag("jk_flakes") < int(SHOP[i][1]): Game.say("That is %d snowflakes. See him off a few more times." % SHOP[i][1]); return false
 	Game.flags["jk_flakes"] = flag("jk_flakes") - int(SHOP[i][1])
 	Game.give(SHOP[i][0])
-	Game.say("Nan wraps it up for you: %s." % DB.item_name(SHOP[i][0]).to_lower())
+	Game.say("Nan wraps it up for you: %s." % Count.thing(SHOP[i][0]))
 	return true
 
 func talk(t: Talk, who: String, _opt: String) -> bool:

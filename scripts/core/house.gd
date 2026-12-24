@@ -101,7 +101,7 @@ static func buy(room: String) -> void:
 
 static func missing(needs: Dictionary) -> Array:
 	var l: Array = []
-	for i: String in needs: if not Game.has(i, needs[i]): l.append("%d x %s" % [needs[i], DB.item_name(i)])
+	for i: String in needs: if not Game.has(i, needs[i]): l.append(Count.items(i, int(needs[i])))
 	return l
 
 static func build(o: WorldObject, t: int) -> void:
@@ -242,7 +242,7 @@ static func tools(t: int) -> void:
 	for i: String in BASIC_TOOLS + (MORE_TOOLS if t == 2 else []): if not Game.has_tool(i): l.append(i)
 	if l.is_empty(): Game.say("You already have everything on the rack."); return
 	Game.hud.pick("Take which tool?", l.map(func(i: String) -> String: return DB.item_name(i)), func(i: int) -> void:
-		if Game.free_slots() == 0: Game.say("Your satchel is full."); return
+		if Game.free_slots() == 0: Game.no_room(); return
 		Game.add_item(l[i])
 		Sfx.play("pickup"))
 

@@ -214,7 +214,7 @@ func _flotsam(o: WorldObject) -> void:
 		var n := randi_range(l[1], l[2])
 		if l[0] == "coins": n = int(n * (1.0 + lv / 25.0))
 		Game.give(l[0], n)
-		Game.say("You haul it aboard and find %s%s." % ["%s x " % Ui.commas(n) if n > 1 else "", DB.item_name(l[0]).to_lower()])
+		Game.say("You haul it aboard and find %s." % Count.items(l[0], n))
 		return
 
 func _drop_drift() -> void:
@@ -286,7 +286,7 @@ func _trawl(o: WorldObject) -> void:
 			for f: Array in s.fish:
 				roll -= float(f[1])
 				if roll > 0.0: continue
-				if not _stow(f[0]): Game.say("There is no room for another fish."); return false
+				if not _stow(f[0]): Game.no_room("There is no room for another fish."); return false
 				Game.note("fish", f[0])
 				break
 		Game.note("trawl", k)
@@ -305,7 +305,7 @@ static func _stow(fish: String) -> bool:
 		var h: Dictionary = Game.flags.get("hold", {})
 		h[fish] = int(h.get(fish, 0)) + 1
 		Game.flags["hold"] = h
-		Game.say("A %s goes into the hold. (%d of %d)" % [DB.item_name(fish).to_lower().trim_prefix("raw "), _hold_size() - _hold_free(), _hold_size()])
+		Game.say("A %s goes into the hold. (%d of %d)" % [Count.thing(fish).trim_prefix("raw "), _hold_size() - _hold_free(), _hold_size()])
 		return true
 	if Game.free_slots() == 0: return false
 	Game.add_item(fish)
@@ -315,7 +315,7 @@ static func _unload() -> void:
 	var h: Dictionary = Game.flags.get("hold", {})
 	if h.is_empty(): return
 	var what: Array = []
-	for f: String in h: Game.bank_add(f, int(h[f])); what.append("%d x %s" % [h[f], DB.item_name(f).to_lower()])
+	for f: String in h: Game.bank_add(f, int(h[f])); what.append(Count.items(f, int(h[f])))
 	Game.flags.erase("hold")
 	Game.say("The catch is carried up to your bank: %s." % ", ".join(what), Color("#000080"))
 
@@ -505,7 +505,7 @@ func _won(n: Npc) -> void:
 	Packs.killed(n)
 	for d: Array in Combat.roll_drops(n.def):
 		Game.give(d[0], d[1])
-		if d.size() > 2: Game.say("Something rare: %s. Fights so far: %d." % [DB.item_name(d[0]).to_lower(), int(Game.kills.ninefingers)], Color("#7f0000")); Game.note("rare", d[0]); Sfx.jingle("rare_drop")
+		if d.size() > 2: Game.say("Something rare: %s. Fights so far: %d." % [Count.thing(d[0]), int(Game.kills.ninefingers)], Color("#7f0000")); Game.note("rare", d[0]); Sfx.jingle("rare_drop")
 	if Quest.at("anchors", 4):
 		Quest.to("anchors", 5)
 		Game.say("She sinks, slowly, looking at you. The water clears. Far down there is a nest as big as a church, with an anchor on every corner. One corner has no anchor. She puts her ninth arm back on it, and holds.", Color("#7f0000"))
