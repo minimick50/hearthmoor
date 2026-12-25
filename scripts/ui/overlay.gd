@@ -84,6 +84,8 @@ func _hoop(cam: Camera3D, at: Vector3, r: float, col: Color, w: float) -> void:
 		pts.append(cam.unproject_position(q))
 	draw_polyline(pts, col, w, true)
 
+func _tall(t: String) -> float: return Ui.font.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, minf(Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 210.0) + 1.0, 16).y
+
 ## What somebody in the world says in passing, in a small bubble of its own.
 func _bubble(p: Vector2, t: String) -> void:
 	var w := minf(Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 210.0)
@@ -115,6 +117,8 @@ func _draw() -> void:
 		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else (2.1 if not e is Friend or not (e as Friend).aboard() else 3.1), 0)
 		if cam.is_position_behind(top) or e.position.distance_to(Game.player.position) > 25: continue
 		var p := cam.unproject_position(top)
+		# Somebody very tall says it under the compass, and not behind it.
+		if p.y < 150.0 and cam.unproject_position(e.position).y > 150.0: p.y = maxf(p.y, 82.0 if e.overhead == "" else 98.0 + _tall(e.overhead))
 		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float(e.hp) / maxi(1, e.max_hp), 0, 1))
 		if e is Friend: _mid(self, p + Vector2(0, 4), (e as Friend).called, Color("#a8f0d8"), 17)
 		if e.overhead != "": _bubble(p - Vector2(0, 8 if recent else (16 if e is Friend else 0)), e.overhead)

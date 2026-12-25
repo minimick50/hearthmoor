@@ -12,15 +12,15 @@ var crew: Button
 
 func setup(h: Hud) -> void:
 	hud = h
-	size = Vector2(396, 104)
+	size = Vector2(404, 116)
 	add_theme_stylebox_override("panel", Ui.stone("dark"))
-	zone = Ui.label(self, "", Vector2(10, 5), Ui.ORANGE, 20)
-	info = Ui.label(self, "", Vector2(10, 30), Color("#e0d4b8"), 17)
-	trim = Ui.button(self, "Trim sails", Rect2(8, 62, 122, 34), func() -> void: Game.world.boat.trim())
-	stop = Ui.button(self, "Stop", Rect2(136, 62, 54, 34), func() -> void: Game.player.stop(); Game.world.boat.halt())
-	Ui.button(self, "Chart", Rect2(196, 62, 58, 34), func() -> void: hud.windows.open_map("sea"))
-	dock = Ui.button(self, "Dock", Rect2(260, 62, 62, 34), func() -> void: _dock())
-	crew = Ui.button(self, "Crew", Rect2(328, 62, 60, 34), func() -> void: Packs.named("ocean").call("send_ashore"))
+	zone = Ui.label(self, "", Vector2(16, 10), Ui.ORANGE, 20)
+	info = Ui.label(self, "", Vector2(16, 36), Color("#e0d4b8"), 17)
+	trim = Ui.button(self, "Trim sails", Rect2(14, 67, 118, 34), func() -> void: Game.world.boat.trim())
+	stop = Ui.button(self, "Stop", Rect2(138, 67, 54, 34), func() -> void: Game.player.stop(); Game.world.boat.halt())
+	Ui.button(self, "Chart", Rect2(198, 67, 58, 34), func() -> void: hud.windows.open_map("sea"))
+	dock = Ui.button(self, "Dock", Rect2(262, 67, 62, 34), func() -> void: _dock())
+	crew = Ui.button(self, "Crew", Rect2(330, 67, 60, 34), func() -> void: Packs.named("ocean").call("send_ashore"))
 	trim.tooltip_text = "Space. Works when a gust is blowing."
 	visible = false
 

@@ -221,7 +221,7 @@ func _oriel(t: Talk) -> void:
 			Game.world.refresh_conditions()
 		_:
 			await t.npc(["Sit down. It's hot, for once. I waited.", "I've no idea what you'll say next. Isn't it awful? Isn't it wonderful?", "I looked at a sunset yesterday. Right to the end. It just... stops. Nobody told me."][randi() % 3])
-			var best := flag("glass_oriel_best")
+			var best := int(Game.flags.get("boss_best", {}).get("glass_oriel_boss", flag("glass_oriel_best")))
 			match await t.ask(["How is the lens?", "What do the great spells need?", "Goodbye."]):
 				0: await t.npc("Cross. Look into it, if you like, and it'll look back. It still does it through me, but I don't mind. I read.%s" % (" You did it in %d:%02d, once." % [best / 60, best % 60] if best > 0 else ""))
 				1: await t.npc("One star mote each, and a handful of the plain sort. Gale at 62, Torrent at 68, Landslip at 74 and Wildfire at 80. Mind your eyebrows.")

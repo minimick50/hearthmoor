@@ -124,9 +124,6 @@ static func beaten() -> void:
 	Hazard.clear()
 	unmark()
 	gaze_at = -1
-	var secs := int((Game.ticks - _began) * DB.TICK)
-	var best := int(Game.flags.get("glass_oriel_best", 0))
-	if best == 0 or secs < best: Game.flags["glass_oriel_best"] = secs
-	Game.say("The lens shuts. That took %d:%02d. Your best is %d:%02d." % [secs / 60, secs % 60, int(Game.flags.glass_oriel_best) / 60, int(Game.flags.glass_oriel_best) % 60])
+	Game.say("The lens shuts.")
 	if not looked: Game.note("kill", "glass_oriel_unseen"); Game.say("She didn't once catch you looking.", Color("#7f0000"))
 	if Quest.at("oriel", 4): Quest.to("oriel", 5)

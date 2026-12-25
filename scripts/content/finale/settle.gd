@@ -142,6 +142,7 @@ static func knock(o: WorldObject) -> void:
 # ---------------------------------------------------------------- him
 ## The fight: n, phase, interest, when each thing comes next, and whether a mark has touched the player.
 static var _b: Dictionary = {}
+static func _quickest() -> int: return int(Game.flags.get("boss_best", {}).get("tallyman", _flag("tally_best")))
 static func fighting() -> bool: return not _b.is_empty() and is_instance_valid(_b.n) and not _b.n.dead
 ## When he last fell over, so that he does not sit down before he has got up.
 static var _fell := -99
@@ -339,15 +340,13 @@ static func burn(o: WorldObject) -> void:
 
 static func killed(n: Npc) -> bool:
 	if _b.is_empty() or n != _b.n: return false
-	var secs := int((Game.ticks - int(_b.since)) * DB.TICK)
 	var clean: bool = not _b.touched
 	_fell = Game.ticks
 	Hazard.clear()
 	_b.clear()
 	_office_music("counting")
-	var best := _flag("tally_best")
-	if best == 0 or secs < best: Game.flags["tally_best"] = secs
-	Game.say("Settled in %d:%02d.%s Times beaten: %d." % [secs / 60, secs % 60, " Your best so far." if best == 0 or secs < best else " Your best is %d:%02d." % [best / 60, best % 60], int(Game.kills.get("tallyman", 1))], Color("#7f0000"))
+	var times := int(Game.kills.get("tallyman", 1))
+	Game.say("Settled. You've beaten him %s." % ("once" if times <= 1 else "%d times" % times), Color("#7f0000"))
 	if clean: Game.note("kill", "tallyman_clean"); Game.say("Not one mark touched you. He would like to know how that was not in the contract.", Color("#7f0000"))
 	if Quest.at("settle", 4):
 		Quest.to("settle", 5)
@@ -398,4 +397,4 @@ static func copy_talk(t: Talk) -> void:
 	await t.npc("I am only a copy. For the file. I am, however, a very good copy.")
 	match await t.ask(["I'd like to dispute something. (Fight)", "How am I doing?", "Goodbye."]):
 		0: t.leave(); fight()
-		1: await t.npc("Disputes won: %d. Best time: %d:%02d. If you lose one, your things will be sent to the inn. There is a charge." % [int(Game.kills.get("tallyman", 0)), _flag("tally_best") / 60, _flag("tally_best") % 60])
+		1: await t.npc("Disputes won: %d.%s If you lose one, your things will be sent to the inn. There is a charge." % [int(Game.kills.get("tallyman", 0)), " Best time: %d:%02d." % [_quickest() / 60, _quickest() % 60] if _quickest() > 0 else ""])

@@ -9,7 +9,6 @@ var skill_cells: Dictionary = {}
 var total_label: Label
 var knack_button: Button
 var worn_slots: Dictionary = {}
-var worn_label: Label
 var prayer_cells: Dictionary = {}
 var spell_cells: Dictionary = {}
 var info: Label
@@ -278,15 +277,14 @@ func _worn() -> void:
 		worn_slots[s] = sl
 	Ui.button(c, "<", Rect2(64, 236, 32, 27), func() -> void: _turn -= 0.8; _dress())
 	Ui.button(c, ">", Rect2(140, 236, 32, 27), func() -> void: _turn += 0.8; _dress())
-	worn_label = Ui.label(c, "", Vector2(10, 274), Ui.CREAM, 16)
 	for k in 3: _sums.append([Ui.label(c, ["Up close", "From afar", "By magic"][k], Vector2(12, 294 + k * 21), Color("#e0d4b8"), 16), Ui.label(c, "", Vector2(100, 294 + k * 21), Ui.CREAM, 16), Ui.label(c, "", Vector2(166, 294 + k * 21), Ui.CREAM, 16)])
 	Ui.label(c, "Hitting", Vector2(94, 274), Color("#e0d4b8"), 15)
 	Ui.label(c, "Guarding", Vector2(156, 274), Color("#e0d4b8"), 15)
-	worn_label.position = Vector2(12, 360)
-	worn_label.size.x = 216
+	for x: int in [12, 104, 164]: _besides.append(Ui.label(c, "", Vector2(x, 360), Ui.CREAM, 15))
 	refresh_worn()
 
 var _sums: Array = []
+var _besides: Array = []
 
 ## A new picture of the player, only when something has changed.
 func _dress() -> void:
@@ -334,7 +332,7 @@ func refresh_worn() -> void:
 	for k in 3:
 		_sums[k][1].text = "%+d" % Game.bonus(["atk_melee", "atk_ranged", "atk_magic"][k])
 		_sums[k][2].text = "%+d" % Game.bonus(["def_melee", "def_ranged", "def_magic"][k])
-	worn_label.text = "Strength %+d   Bow arm %+d   Vows %+d" % [Game.bonus("str"), Game.bonus("rstr"), Game.bonus("prayer")]
+	for k in 3: _besides[k].text = ["Strength %+d", "Bow %+d", "Vows %+d"][k] % Game.bonus(["str", "rstr", "prayer"][k])
 	_dress()
 
 # ---------------------------------------------------------------- prayer

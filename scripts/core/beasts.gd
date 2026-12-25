@@ -67,7 +67,7 @@ static func settle(only := {}) -> int:
 		if r <= was: continue
 		for k in range(was, r): sum += PAY[k] * int(DB.NPCS[g.main].hp)
 		paid[g.name] = r
-		if not only.is_empty(): Game.say("Your monster book: %s, %s. (%s)" % [g.name, RANKS[r].to_lower(), ["", "its page lists what it carries", "you do 2% more damage to it, and know the odds of everything it carries", "you do 5% more damage to it"][r]], Color("#7f0000"))
+		if not only.is_empty(): Game.say(["", "A new page in your monster book: %s. It shows what you can win.", "Your monster book: %s, known. You do 2%% more damage from now on, and the page has the odds of everything.", "Your monster book: %s, understood. You do 5%% more damage from now on."][r] % g.name, Color("#7f0000"))
 	if sum <= 0.0: return 0
 	Game.flags["beasts"] = paid
 	Game.add_xp("slayer", sum)
