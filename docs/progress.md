@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 3: 6.16.0 is out and was checked. Next: levels 85 to 100 over the shoulder, then what's left of *Speed*. Nothing uncommitted.
+**working** · session 3: 6.17.0 is out and was checked. Next: the sheets of props and people, the same way as the places. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -59,6 +59,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 3, 25 December. 6.17.0.** Every named place was looked at, and what was weakest was put right: round rooms are round, pools have kerbs, carpets have borders, paving has smooth edges, and the lighthouse looks out over the sea. Six animals that were older than the rest were made again, and everything on four legs has shoulders. Level 97, the bosses and the boat were gone over: fights are timed once, and tall monsters talk under the compass.
 - **Session 3, 25 December. 6.16.0.** The browser no longer waits for the graphics card at the end of every picture, and people, animals, the interface, the roofs and the mouse take a fraction of what they did: a picture went from about 22 ms of the browser's time to 13. Looked over the shoulder at level 70 and on a small screen: what a click will do is said as a sentence, one place for the lines under the compass (they covered the health bar), a name card that always has a face, blows side by side, and dungeons suggested by level.
 - **Session 2, 25 December. 6.15.2.** Looked over the shoulder of players at levels 15 and 40 (`tour.sh`). Chat can be read over anything, "What next?" finishes its sentences, several announcements of a kind are one, and the bank is tidier and says what it's for when it's empty.
 - **Session 2, 25 December. 6.15.1.** No more lumps while walking: objects are looked up by kind instead of going through all of them for every sound and compass mark, people are dressed one after another, and packs have their turn in a picture of their own. The browser's worst picture in a minute of walking went from up to 900 ms to 45 on the same test.
