@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: publishing 6.10.0. If that isn't the version on the live page, run the *Publish* step again from `release.sh`.
+**working** · session 1: 6.10.0 is out. Now on timber and fruit plots (raising a tree), and after that favours. Nothing of either is committed yet.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
