@@ -50,7 +50,7 @@ Worst first. Tick things off, and add what turns up.
 - [x] **Faults that only show over time.** Session 1: 48 full saves from eight old versions open and play on (`oldsave.sh`, `probe_old.gd`), 37 hours of play in three games with nothing piling up (`probe_soak.gd`), and two games in one room for five minutes, round ten lands, in step throughout (`pairlong.sh`). Do it again after big changes.
 - [x] **Timber and fruit plots.** A tree is raised now. Session 1.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
-- [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (the Moot, the baths, the refuge) are still plain inside.
+- [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
 - [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick (`probe_cost.gd`, `probe_parts.gd`, `probe_spike.gd` and `webbusy.js` in the toolbox measure it). What's left is `char_model.gd`, `Adventurer.wake`, and what the engine does by itself: about 5.5 ms a picture in a browser before anything is drawn.
 - [ ] **Things that nobody would find.** Go through what exists and make sure that somebody or something points to it.
@@ -59,6 +59,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 1, 25 December. 6.14.0.** Hazel, at Woodcraft 18: poles that grow back in seconds, hurdles, and a hazel rod that fishes for two. The big halls are furnished.
 - **Session 1, 25 December. 6.13.0.** Stiltwick stands over the marsh, water has its own colour in every land, the jungle has a real waterfall, lilies and boats float, furniture no longer faces the wall, and every bare house is furnished.
 - **Session 1, 25 December. 6.12.0.** A clock, a gramophone and a telescope to build at levels 82, 88 and 94, and a corner for them. The scripts do less than half of what they did for every picture and tick.
 - **Session 1, 25 December. 6.11.0.** Trees are raised instead of planted and left: they have names and families, and want things. Favours: everybody who has been helped can be asked for something once a day (57 people). Objects stopped running a routine every frame that only fires and ripples need (524 of them down to 13).

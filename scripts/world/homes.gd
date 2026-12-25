@@ -14,11 +14,19 @@ const SETS := {
 	"candles": ["votive_rack", "workbench", "crate", "barrel", "|", "jar_shelf", "sacks", "great_candle", "basket", "candle_stand"],
 	"runes": ["bookshelf", "f_lamp_1", "drawers", "table", "|", "bookshelf", "candle_stand", "f_globe_1", "painting", "crate", "ledger_stack"],
 	"shop": ["drawers", "jar_shelf", "crate", "barrel", "|", "sacks", "basket", "cupboard", "umbrella_stand", "candle_stand", "painting"],
-	"yard": ["weapon_rack", "barrel", "crate", "|", "table", "f_tools_1", "sacks", "basket", "cupboard"]}
+	"yard": ["weapon_rack", "barrel", "crate", "|", "table", "f_tools_1", "sacks", "basket", "cupboard"],
+	# Big rooms, which have something in the middle already.
+	"hall": ["f_fireplace_1", "bench", "file_shelf", "bench", "painting", "f_clock_1", "umbrella_stand", "bench", "hat_stand", "|", "ledger_stack", "painting", "drawers"],
+	"baths": ["bench", "bucket_stand", "cupboard", "planter", "f_sink_1", "bench", "towels", "bucket_stand", "|", "planter", "basket", "hat_stand"],
+	"kitchen": ["f_larder_1", "sacks", "fc_dresser", "barrel", "f_sink_1", "basket", "jar_shelf", "sacks", "|", "churn", "cupboard", "crate"],
+	"club": ["f_fireplace_1", "painting", "piano", "f_clock_1", "hat_stand", "painting", "drawers", "umbrella_stand", "|", "f_globe_1", "bookshelf", "candle_stand"],
+	"chapter": ["bookshelf", "votive_rack", "bookshelf", "candle_stand", "cupboard", "bench", "candle_stand", "|", "barrel", "clerk_desk", "tapestry"],
+	"works": ["f_tools_1", "barrel", "sacks", "crate", "bucket_stand", "workbench", "ledger_stack", "|", "barrel", "crate", "umbrella_stand"]}
+const BIG := {"hall": 9, "baths": 8, "kitchen": 8, "club": 8, "chapter": 7, "works": 7}
 const SIGNS := {"candle": "candles", "staff_fire": "runes", "exchange": "trade"}
 ## What tells you what a room is for, before its sign does.
-const TELLS := {"exchange": "trade", "bank_chest": "bank", "hesper_jars": "witch"}
-const PEOPLE := {"fisher": "fish", "archer": "yard"}
+const TELLS := {"exchange": "trade", "bank_chest": "bank", "hesper_jars": "witch", "bath_pool": "baths", "long_fire": "chapter"}
+const PEOPLE := {"fisher": "fish", "archer": "yard", "crisp": "hall", "crumb": "kitchen", "la_steward": "club", "gerda": "works"}
 const HANGS := ["painting", "tapestry"]
 const FLAT := ["rug", "sands_rug"]
 ## Things to a tile, in a room that looks lived in.
@@ -40,7 +48,7 @@ static func fill(m: MapData) -> void:
 			put_down[t].append(model)
 	for r: Dictionary in m.roofs:
 		var box := Rect2i(int(r.x), int(r.z), int(r.w), int(r.h))
-		if box.position.y >= MapData.SURFACE_H or r.kind == "none" or r.doors.is_empty() or box.get_area() > 80 or box.size.x < 5 or box.size.y < 5 or box.intersects(YOURS): continue
+		if box.position.y >= MapData.SURFACE_H or r.kind == "none" or r.doors.is_empty() or box.get_area() > 200 or box.size.x < 5 or box.size.y < 5 or box.intersects(YOURS): continue
 		var room := {"m": m, "box": box, "doors": r.doors, "has": {}, "things": [], "people": people, "ways": []}
 		var n := 0
 		var kind: String = SIGNS.get(r.get("look", {}).get("sign", ""), "")
@@ -49,11 +57,13 @@ static func fill(m: MapData) -> void:
 			for model: String in put_down.get(t, []): room.has[model] = true; n += 1
 			if by_tile.has(t): room.things.append(t); n += 1; kind = TELLS.get(by_tile[t], kind)
 			if people.has(t): kind = PEOPLE.get(people[t], kind)
+		if (box.get_area() > 80) != BIG.has(kind): continue
 		for d: Array in r.doors: room.ways.append(Vector2i(int(d[0]), int(d[1])))
 		# A corner that somebody has already shut off with a cupboard is no use to anybody.
 		var seen := _seen(room)
 		for z in range(box.position.y, box.end.y): for x in range(box.position.x, box.end.x): if not seen.has(Vector2i(x, z)): m.blocked[m.idx(x, z)] = 1
 		var want := ceili(box.get_area() * FULL)
+		if BIG.has(kind): _furnish(room, kind, BIG[kind]); continue
 		if n >= want - 1: continue
 		if kind == "": kind = _place(m, box, room)
 		_furnish(room, kind, want - n)
@@ -76,7 +86,7 @@ static func _furnish(room: Dictionary, kind: String, n: int) -> void:
 	for i in range(rest.size() - 1, 0, -1): var k := rng.randi_range(0, i); var was: String = rest[i]; rest[i] = rest[k]; rest[k] = was
 	for model: String in list + rest:
 		if n <= 0: return
-		if room.has.has(model) or (model.contains("table") and room.has.keys().any(func(h: String) -> bool: return h.contains("table"))) or (model == "f_fireplace_1" and (room.has.has("stove_lit") or room.has.has("f_stove_1"))) or (model.contains("rug") and room.has.keys().any(func(h: String) -> bool: return h.contains("rug"))): continue
+		if (room.has.has(model) and not BIG.has(kind)) or (model.contains("table") and room.has.keys().any(func(h: String) -> bool: return h.contains("table"))) or (model == "f_fireplace_1" and (room.has.has("stove_lit") or room.has.has("f_stove_1"))) or (model.contains("rug") and room.has.keys().any(func(h: String) -> bool: return h.contains("rug"))): continue
 		if _stand(room, model, rng): n -= 1
 
 static func _free(room: Dictionary, t: Vector2i) -> bool:
