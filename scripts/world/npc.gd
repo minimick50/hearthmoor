@@ -17,7 +17,10 @@ var stun := 0
 var lure: WorldObject
 var lure_left := 0
 ## Only people close to the player are drawn. shift is how far their floor is from its place in the world, realm their cave.
-var awake := false
+var awake := false:
+	set(v):
+		awake = v
+		if Game.world != null: Game.world.stir()
 var shift := Vector2i.ZERO
 var realm := 0
 ## The exact outfit this person has on, when their look has several.

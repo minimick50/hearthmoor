@@ -78,8 +78,10 @@ func build(m: MapData) -> void:
 	m.icons.append(["quest", 65, 62, "keeping"])
 
 # ---------------------------------------------------------------- what stands where
+var _hearth: WorldObject
 func hearth() -> WorldObject:
-	for o in Game.world.objects: if o.id == "ha_hearth": return o
+	if is_instance_valid(_hearth): return _hearth
+	for o in Game.world.objects: if o.id == "ha_hearth": _hearth = o; return o
 	return null
 func _thing(m: String) -> WorldObject:
 	for o in Game.world.objects: if o.id == "ha_" + m: return o
@@ -164,8 +166,8 @@ func tick() -> void:
 		var o := hearth()
 		var show := cam == null or AABB(o.position + Vector3(-2.0, 2.3, -2.0), Vector3(4.0, 5.0, 4.0)).intersects_segment(cam.global_position, p.position + Vector3(0, 1, 0)) == null
 		if show != _hood_shows: _hood_shows = show; _flame()
-	for n in Game.world.npcs:
-		if not n.awake or n.model == null: continue
+	for n in Game.world.about():
+		if n.model == null: continue
 		if PLAYERS.has(n.id):
 			n.model.position.y = 0.4
 			n.face_target = p if p.dist(n.tile) < 8 else null

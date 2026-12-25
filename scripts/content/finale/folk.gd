@@ -67,8 +67,8 @@ static func tick() -> void:
 		_sat = Vector2i.ZERO
 		if p.model and p.model.loop_anim == "sit": p.model.loop_anim = ""
 	if Game.ticks % 3 == 0:
-		for n in Game.world.npcs:
-			if n.awake and n.id in ["waiting_39", "quill_bench", "tallyman_seat", "tally_paper"]:
+		for n in Game.world.about():
+			if n.id in ["waiting_39", "quill_bench", "tallyman_seat", "tally_paper"]:
 				n.loop("sit")
 				if n.id == "quill_bench": n._facing = PI / 2.0
 		_statue()

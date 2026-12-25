@@ -68,8 +68,8 @@ static func left(n: Npc) -> float:
 ## The heavy blow that will land first, or null.
 static func coming() -> Npc:
 	var best: Npc = null
-	for n in Game.world.npcs:
-		if n.tell.is_empty() or n.dead or not n.awake: continue
+	for n in Game.world.about():
+		if n.tell.is_empty() or n.dead: continue
 		if best == null or int(n.tell.lands) < int(best.tell.lands): best = n
 	return best
 

@@ -20,8 +20,8 @@ static func tick() -> void:
 	if Game.ticks % 2 != 0 or Game.ticks - _last < QUIET or p == null or p.dying or Game.aboard: return
 	var cb := Game.combat_level()
 	var worst: Npc = null
-	for n: Npc in Game.world.npcs:
-		if not n.awake or n is Adventurer or _told.has(n.id) or not beyond(n, cb): continue
+	for n: Npc in Game.world.about():
+		if n is Adventurer or _told.has(n.id) or not beyond(n, cb): continue
 		if n.dist(p.tile) > int(n.def.aggro) + SIGHT or (worst != null and int(worst.def.level) >= int(n.def.level)): continue
 		if Game.world.clear_line(n.center_tile(), p.tile): worst = n
 	if worst == null: return

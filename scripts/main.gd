@@ -190,13 +190,17 @@ func pick(mouse: Vector2) -> Dictionary:
 	var limit := from.distance_to(g) + 1.2 if g != Vector3.INF else 90.0
 	var hits: Array = []
 	var test := func(e: Entity) -> void:
+		# Most things are nowhere near the mouse, and that is quick to see.
+		var off := e.position - from
+		var wide := e.size.x + e.size.y + e.pick_height + 1.0
+		if (off - dir * off.dot(dir)).length_squared() > wide * wide: return
 		if not e.active() or e.position.distance_squared_to(world.player.position) > 1100.0: return
 		var h = e.pick_box().intersects_ray(from, dir)
 		if h != null and from.distance_to(h) <= limit:
 			var pr := {"npc": 0.0, "item": 0.3, "object": 0.8, "boat": 1.0}.get(e.kind, 1.0) as float
 			hits.append([from.distance_to(h) + pr, e])
 	var here := world.player.tile
-	for n in world.npcs: if n.awake and not n.dead and world.same_floor(n.tile, here): test.call(n)
+	for n in world.about(): if not n.dead and world.same_floor(n.tile, here): test.call(n)
 	for f in world.friends: test.call(f)
 	for i in world.ground_items: if world.same_floor(i.tile, here): test.call(i)
 	for o in world.near_objects(): test.call(o)

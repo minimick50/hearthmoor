@@ -1110,6 +1110,23 @@ func test_quests() -> void:
 	await talk("slayer_master", {"Here's your page": 1}); check(not Field.on() and Game.slayer.points > 0, "and she takes the page")
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
+## The short list of who is about is always the same as looking through everybody, wherever the player has got to and however they got there.
+func about() -> void:
+	fresh(99)
+	for t: Vector2i in [Vector2i(63, 65), Vector2i(75, 65), Vector2i(210, 195), Vector2i(366, 84), Vector2i(28, 60), MapData.deep(10, 151), Vector2i(63, 65), Vector2i(60, 290)]:
+		Game.hp = 9999; p.teleport(t); ticks(2)
+		var here := w.map.below(p.tile)
+		var missing := w.npcs.filter(func(n: Npc) -> bool:
+			var d := n.tile + n.shift - here
+			return not n is Adventurer and not n.awake and n.realm == w._realm(p.tile) and absi(d.x) < 40 and absi(d.y) < 40 and (n.present() or n.temp))
+		check(missing.is_empty(), "everybody near %s is awake, and not: %s" % [t, missing.map(func(n: Npc) -> String: return n.id).slice(0, 5)])
+		var l := w.about(); var all := w.npcs.filter(func(n: Npc) -> bool: return n.awake)
+		check(l.size() == all.size() and l.all(func(n: Npc) -> bool: return is_instance_valid(n) and n.awake), "%d people are about at %s, and the list says %d" % [all.size(), t, l.size()])
+	var x := w._add_npc("chicken", Vector2i(60, 288), 0); x.temp = true; ticks(1)
+	check(x.awake and x in w.about(), "somebody new is on it")
+	w.remove_npc(x); check(not x in w.about(), "and somebody who has gone isn't")
+	fresh(99)
+
 ## A word of warning before something far too strong, and none about what is no danger.
 func wary() -> void:
 	fresh(1)
@@ -1133,6 +1150,7 @@ func wary() -> void:
 	check(not log_lines.any(func(l: String) -> bool: return "chicken" in l and l.begins_with("Careful")), "nobody is warned about a hen")
 
 func test_systems() -> void:
+	about()
 	wary()
 	# A game saved underground in a version with other caves.
 	fresh()

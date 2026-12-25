@@ -60,9 +60,13 @@ static func looks() -> int: return Game.record.get("look", {}).size()
 # ---------------------------------------------------------------- small things
 var _next := 60
 var _was := Vector2i.ZERO
-func started() -> void: _next = 60
+func started() -> void: _next = 60; _down = Game.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "glint")
 
-func glints() -> Array: return Game.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "glint")
+## The ones that are lying about now.
+var _down: Array = []
+func glints() -> Array:
+	if not _down.is_empty(): _down = _down.filter(func(o: Variant) -> bool: return is_instance_valid(o) and not o.is_queued_for_deletion() and o in Game.world.objects)
+	return _down
 ## Steps between one and the next. It is steps and not time: nobody notices anything new by standing still.
 static func gap() -> int: return int(randf_range(70.0, 120.0) * (1.0 - Game.lvl(S) * 0.003) / Knacks.more(S))
 
@@ -87,7 +91,8 @@ func drop() -> WorldObject:
 		var a := randf() * TAU
 		var t := p.tile + Vector2i(Vector2.from_angle(a) * randf_range(4.0, 10.0))
 		if not w.map.inside(t.x, t.y) or w.is_blocked(t) or w.object_at(t) != null or not w.paths.same_area(p.tile, t) or w.map.g(t.x, t.y) in MapData.NO_WALK: continue
-		return w._add_object({"id": "glint", "x": t.x, "z": t.y, "rot": 0, "left": 130})
+		_down.append(w._add_object({"id": "glint", "x": t.x, "z": t.y, "rot": 0, "left": 130}))
+		return _down[-1]
 	return null
 
 func act(o: WorldObject, opt: String) -> bool:

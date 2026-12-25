@@ -493,7 +493,7 @@ func _shadows() -> void:
 	var mm := blobs.multimesh
 	var list: Array = [player]
 	list.append_array(friends)
-	list.append_array(npcs)
+	list.append_array(about())
 	for m: Mover in list:
 		if n >= mm.instance_count: break
 		if not m.is_inside_tree() or not m.is_visible_in_tree() or m.position.distance_squared_to(player.position) > 1000.0 or (m == player and Game.aboard): continue
@@ -511,6 +511,10 @@ static var GLOW := {"torch": [1.7, 7.5, 2.6, "#ff9c4a"], "campfire": [0.8, 6.5, 
 	"ladder_up": [2.2, 6.5, 1.6, "#ffe9b8"], "hollow_out": [2.2, 6.5, 1.6, "#ffe9b8"], "jk_out": [2.2, 6.5, 1.6, "#ffe9b8"], "ladder_out": [2.2, 6.5, 1.6, "#ffe9b8"], "spring_way": [2.2, 6.0, 1.2, "#ffe0a0"], "vault_out": [2.2, 6.0, 1.2, "#ffe0a0"], "stair_out": [2.2, 6.5, 1.6, "#ffe9b8"]}
 const LAMPS := 6
 var fires: Array = []
+var _near: Array = []
+var _fires_by := Vector3.INF
+var _fires_of := -1
+var _fires_at := -1
 var lamps: Array[OmniLight3D] = []
 
 func _lamps() -> void:
@@ -553,11 +557,15 @@ func _light_room() -> void:
 
 func _firelight() -> void:
 	_light_room()
-	var near: Array = []
-	for f: Array in fires:
-		var d: float = f[0].distance_squared_to(player.position)
-		if d < 520.0 and (f[0].z >= MapData.SURFACE_H) == in_depths: near.append([d, f])
-	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	# Which fires are the nearest only changes when somebody has moved, or lit one.
+	if _fires_by.distance_squared_to(player.position) > 0.04 or _fires_of != fires.size() or _fires_at != Game.ticks:
+		_fires_by = player.position; _fires_of = fires.size(); _fires_at = Game.ticks
+		_near = []
+		for f: Array in fires:
+			var d: float = f[0].distance_squared_to(player.position)
+			if d < 520.0 and (f[0].z >= MapData.SURFACE_H) == in_depths: _near.append([d, f])
+		_near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var near := _near
 	var tm := Time.get_ticks_msec() / 1000.0
 	for i in LAMPS:
 		var l := lamps[i]
@@ -592,8 +600,8 @@ func update_roofs(cam: Vector3) -> void:
 				b.floors[i].visible = i + 1 < show
 				upper.append([map.zones[int(b.ids[i]) - 1].rect, i + 1 < show])
 	# Whoever is up there goes out of sight with the floor that they are standing on.
-	for n in npcs:
-		if not n.awake or n.tile.y < MapData.SURFACE_H: continue
+	for n in about():
+		if n.tile.y < MapData.SURFACE_H: continue
 		for u: Array in upper: if u[0].has_point(n.tile): n.visible = u[1]; break
 
 ## Platforms in the open are hidden only while a piece of them is over the player, or between the player and the camera.
@@ -710,10 +718,12 @@ func _add_npc(id: String, t: Vector2i, wander: int) -> Npc:
 			if not is_blocked(t + d): t += d; break
 	n.setup(id, t, wander)
 	npcs.append(n)
+	_close_of = -1
 	return n
 
 func remove_npc(n: Npc) -> void:
 	npcs.erase(n)
+	_close_of = -1
 	n.sleep()
 	n.queue_free()
 
@@ -739,11 +749,33 @@ func shrug() -> void:
 	Game.say("The crabs have got used to you. Walk well away and come back to stir them up again.")
 
 ## People and monsters far away are not drawn and stand still until the player comes near.
+## Everybody who is near enough to be drawn. The list is only made again when somebody has woken up or gone, so it costs nothing to ask for it in every picture.
+var _about: Array[Npc] = []
+var _stirred := true
+func stir() -> void: _stirred = true
+func about() -> Array[Npc]:
+	if _stirred:
+		_stirred = false
+		var l: Array[Npc] = []
+		for n in npcs: if n.awake: l.append(n)
+		_about = l
+	return _about
+
+## Everybody who could come near enough before long: looked for again now and then, and whenever the player has gone some way.
+var _close: Array[Npc] = []
+var _close_from := Vector2i(-999, -999)
+var _close_realm := -1
+var _close_at := 0
+var _close_of := 0
 func _wake() -> void:
 	var here := map.below(player.tile)
 	var realm := _realm(player.tile)
-	for n in npcs:
-		if n is Adventurer: continue
+	if realm != _close_realm or npcs.size() != _close_of or absi(here.x - _close_from.x) > 12 or absi(here.y - _close_from.y) > 12 or Game.ticks - _close_at >= 20 or Game.ticks < _close_at:
+		_close_from = here; _close_realm = realm; _close_at = Game.ticks; _close_of = npcs.size()
+		var l: Array[Npc] = []
+		for n in npcs: if not n is Adventurer and (n.awake or (n.realm == realm and absi(n.tile.x + n.shift.x - here.x) < 90 and absi(n.tile.y + n.shift.y - here.y) < 90)): l.append(n)
+		_close = l
+	for n in _close:
 		var d := n.tile + n.shift - here
 		var near := absi(d.x) < 44 and absi(d.y) < 44 and n.realm == realm
 		if near and (n.def.has("if") or not n.awake):

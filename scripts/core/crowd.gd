@@ -105,7 +105,7 @@ static var _wired := false
 static func clear() -> void:
 	for a in out:
 		if is_instance_valid(a):
-			if Game.world != null and is_instance_valid(Game.world): Game.world.npcs.erase(a)
+			if Game.world != null and is_instance_valid(Game.world): Game.world.npcs.erase(a); Game.world.stir()
 			a.queue_free()
 	out.clear(); queue.clear(); race = {}
 
@@ -153,6 +153,7 @@ static func join(m: Dictionary, fresh := false) -> Adventurer:
 	a.leaves = Game.ticks + randi_range(1500, 6000)
 	out.append(a)
 	Game.world.npcs.append(a)
+	Game.world.stir()
 	a.job = choose(a)
 	var id := a.job
 	var ph := "work"
@@ -171,6 +172,7 @@ static func join(m: Dictionary, fresh := false) -> Adventurer:
 static func remove(a: Adventurer) -> void:
 	out.erase(a)
 	Game.world.npcs.erase(a)
+	Game.world.stir()
 	if race.get("who") == a: race = {}
 	if Game.player.target == a: Game.player.stop()
 	if Game.player.trail == a: Game.player.trail = null

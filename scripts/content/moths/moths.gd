@@ -115,7 +115,7 @@ func tick() -> void:
 			if k == 12: Game.say("It's dark enough for the Moth Market. It'll be there until just before dawn.", Color("#2050a0"))
 			elif k % 10 == 1: Game.say("The grass is wet. There's dew to be had, for an hour or so.", Color("#2050a0"))
 	if Game.ticks % 3 == 0:
-		for n in Game.world.npcs: if n.awake and n.model != null and (n.id.begins_with("moth_") or n.id == "mo_guide") and not _bright.has(n.model.get_instance_id()): _glow(n)
+		for n in Game.world.about(): if n.model != null and (n.id.begins_with("moth_") or n.id == "mo_guide") and not _bright.has(n.model.get_instance_id()): _glow(n)
 	Game.world.strike_up("moths", open_now() and not Game.world.in_depths and Game.player.dist(Vector2i(X0 + 6, Z0 + 5)) < 13)
 	_hand_light()
 	if _moth != null: _chase()
