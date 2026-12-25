@@ -397,4 +397,4 @@ static func copy_talk(t: Talk) -> void:
 	await t.npc("I am only a copy. For the file. I am, however, a very good copy.")
 	match await t.ask(["I'd like to dispute something. (Fight)", "How am I doing?", "Goodbye."]):
 		0: t.leave(); fight()
-		1: await t.npc("Disputes won: %d.%s If you lose one, your things will be sent to the inn. There is a charge." % [int(Game.kills.get("tallyman", 0)), " Best time: %d:%02d." % [_quickest() / 60, _quickest() % 60] if _quickest() > 0 else ""])
+		1: await t.npc("Disputes won: %d.%s If you lose one, your things will be sent to the inn. There's a charge." % [int(Game.kills.get("tallyman", 0)), " Best time: %d:%02d." % [_quickest() / 60, _quickest() % 60] if _quickest() > 0 else ""])
