@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 2: 6.15.0 is out. Next: more of what makes the browser version heavy (first picture, `char_model.gd`). Nothing uncommitted.
+**finished** · session 2: 6.15.2 is out and was checked. Next: the same look over the shoulder at levels 60 to 100 and on a small screen, then what's left of *Speed* below. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -42,9 +42,9 @@ This is not up for trading against anything: not size, not speed, not time, not 
 
 Worst first. Tick things off, and add what turns up.
 
-- [x] **Play it from the start as somebody new.** Done in session 1 (`probe_new.gd` in the toolbox does it: `new.sh "1 hearth,supper"`). Levels 10 to 20 are still to be walked through the same way.
+- [x] **Play it from the start as somebody new.** Done in session 1 (`probe_new.gd` in the toolbox does it: `new.sh "1 hearth,supper"`). Levels 15 and 40 were looked at in pictures in session 2 (`tour.sh`).
 - [x] **Every line of help and speech** against how things work now. Searched by subject in session 1, and a dozen were put right.
-- [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Laps, pockets, Coaxing, beds and fighting have not been measured again since 6.5: that's still to do.
+- [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Fighting, pockets, laps and Coaxing in session 2 (`probe_weap.gd`, `probe_quick.gd`, `probe_laps.gd`, `probe_coax.gd`). Garden beds were only looked over on paper.
 - [x] **The new windows on a small screen and with fingers.** Session 1.
 - [x] **Sounds for new things.** Session 1. Nobody has listened to them yet, only looked at them.
 - [x] **Faults that only show over time.** Session 1: 48 full saves from eight old versions open and play on (`oldsave.sh`, `probe_old.gd`), 37 hours of play in three games with nothing piling up (`probe_soak.gd`), and two games in one room for five minutes, round ten lands, in step throughout (`pairlong.sh`). Do it again after big changes.
@@ -59,6 +59,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 2, 25 December. 6.15.2.** Looked over the shoulder of players at levels 15 and 40 (`tour.sh`). Chat can be read over anything, "What next?" finishes its sentences, several announcements of a kind are one, and the bank is tidier and says what it's for when it's empty.
 - **Session 2, 25 December. 6.15.1.** No more lumps while walking: objects are looked up by kind instead of going through all of them for every sound and compass mark, people are dressed one after another, and packs have their turn in a picture of their own. The browser's worst picture in a minute of walking went from up to 900 ms to 45 on the same test.
 - **Session 2, 25 December. 6.15.0.** The browser version no longer stops to build drawing programs: 33 instead of 91 before the title, none waited for while playing. Land and houses are laid in small steps. Big weapons are worth carrying from level 10, clerks to pick the pockets of at 20, retired knights no longer carry strongboxes, and the Laurels' badgers have company. Losing to the Tallyman with a found potion no longer goes wrong.
 - **Session 1, 25 December. 6.14.0.** Hazel, at Woodcraft 18: poles that grow back in seconds, hurdles, and a hazel rod that fishes for two. The big halls are furnished.
