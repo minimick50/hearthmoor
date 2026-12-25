@@ -4,7 +4,9 @@ extends RefCounted
 ## Whoever you've helped more, or with something harder, does more: see `worth`.
 
 ## Who else the same person is, before or after their quest.
-const ALSO := {"reeve_shop": "reeve_out", "quill_desk": "quill_bench", "quill": "quill_bench", "hesper": "hesper_frog", "wilf_town": "wilf_road", "glass_eamon": "glass_eamon_gate", "lorn_home": "lorn", "tl_perkin_down": "tl_perkin"}
+const ALSO := {"reeve_shop": "reeve_out", "hesper": "hesper_frog", "wilf_town": "wilf_road", "glass_eamon": "glass_eamon_gate", "lorn_home": "lorn", "tl_perkin_down": "tl_perkin"}
+## Mr. Quill goes away when he's had his letter. The Reeve is the one who's grateful for it.
+const FOR := {"quill_bench": "reeve_out"}
 ## giver: [what you say, what they say, [[what they give, how many], ...], what else it does, the skill that decides which]
 ## With a skill, only the last thing on the list that the player is ready for is given: [level, item, how many].
 ## What else: "mend" fills Health, "candle" lights the Vows candle, "breath" gives you your breath back, and a skill and a number lift it for a while.
@@ -14,7 +16,6 @@ const WHAT := {
 	"priest": ["Would you put in a word for me?", "I've put in several. Sit down a minute. You look as if you've been running.", [], ["mend", "candle"]],
 	"bettany": ["Is there anything on your side of the line?", "These were somebody's. Then they were his. Now they're on my doorstep, so they're yours.", [["bond_rune", 12]], []],
 	"reeve_out": ["Could the town help out?", "I've signed something. I'm not sure what it was. It says to give you this.", [["coins", 1200]], []],
-	"quill_bench": ["Do you still keep papers?", "Old habits. This one has been waiting for somebody since before I was Mr. Quill.", [["advice_1", 1]], []],
 	"ha_wilf": ["Got anything for the fire?", "I'm only supposed to put things IN. But it was you that lit it, so I'll look the other way.", [[1, "oak_logs", 8], [30, "willow_logs", 8], [45, "maple_logs", 8], [60, "yew_logs", 6], [75, "elder_logs", 5]], [], "firemaking"],
 	"adelaide": ["What have you found in the walls?", "One finds all sorts, when one can put one's arm through. This was behind the skirting. I believe it was the skirting.", [[1, "oak_plank", 5], [45, "maple_plank", 4], [60, "yew_plank", 4], [75, "elder_plank", 3]], [], "construction"],
 	"slayer_master": ["Is there anything I'm doing wrong?", "You drop your left. Hold still. ...There. That'll do you for a while, if you don't think about it.", [], ["attack", 5, "strength", 5, "defence", 5]],
@@ -73,10 +74,15 @@ static func key(id: String) -> String:
 	var k: String = ALSO.get(id, id)
 	return k if WHAT.has(k) else ""
 
+## Who owes something for a quest.
+static func from(q: String) -> String:
+	var g: String = DB.QUESTS[q].get("giver", "")
+	return FOR.get(g, g)
+
 ## How many favours somebody owes: what all their finished quests were worth.
 static func owes(k: String) -> int:
 	var n := 0
-	for q: String in DB.QUESTS: if DB.QUESTS[q].get("giver", "") == k and Quest.done(q): n += int(DB.QUESTS[q].points)
+	for q: String in DB.QUESTS: if from(q) == k and Quest.done(q): n += int(DB.QUESTS[q].points)
 	return n
 static func asked(k: String) -> bool: return int(Game.flags.get("favours", {}).get(k, -1)) == Hearth.today()
 static func ready(id: String) -> bool:
@@ -133,6 +139,11 @@ static func ask(t: Talk) -> void:
 
 ## Where to find them, and which of them it is just now.
 static func where(k: String) -> String:
+	if k == "banker": return "Any Left Luggage"
 	var there: Npc = null
 	for n: Npc in Game.world.npcs: if key(n.id) == k and (there == null or n.present()): there = n
-	return "" if there == null else Advice._place(Game.world.map.below(there.tile))
+	if there == null: return ""
+	# Down below, a cave or a cellar has a name of its own.
+	var z := Game.world.map.zone_at(there.tile)
+	if not z.is_empty() and z.kind != "up" and String(z.name) != "": return z.name
+	return Advice._place(Game.world.map.below(there.tile))

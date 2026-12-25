@@ -996,10 +996,10 @@ func talk(id: String, picks: Dictionary) -> void:
 func favours() -> void:
 	fresh(1)
 	check(Favours.everybody().is_empty() and not npc("baker").options().has("Ask-a-favour"), "nobody owes a stranger anything")
-	for q: String in DB.QUESTS: if DB.QUESTS[q].has("giver"): check(Favours.WHAT.has(DB.QUESTS[q].giver), "%s has something to give for %s" % [DB.QUESTS[q].giver, q])
+	for q: String in DB.QUESTS: if DB.QUESTS[q].has("giver"): check(Favours.WHAT.has(Favours.from(q)), "%s has something to give for %s" % [Favours.from(q), q])
 	for k: String in Favours.WHAT:
 		var r: Array = Favours.WHAT[k]
-		check(DB.NPCS.has(k) and DB.QUESTS.values().any(func(q: Dictionary) -> bool: return q.get("giver", "") == k), "%s gives a quest" % k)
+		check(DB.NPCS.has(k) and DB.QUESTS.keys().any(func(q: String) -> bool: return Favours.from(q) == k), "%s gives a quest" % k)
 		for g: Array in r[2]: check(DB.items.has(g[1] if r.size() > 4 else g[0]), "%s gives something real: %s" % [k, g])
 		check(r.size() < 5 or r[4] in DB.SKILLS and int(r[2][0][0]) == 1, "%s has something for everybody" % k)
 	Game.quests["cake"] = 100
@@ -1022,6 +1022,8 @@ func favours() -> void:
 	await ask.call("slayer_master")
 	check(int(Game.boosts.attack) == 8, "three favours from Rhea are worth more than one: %d" % int(Game.boosts.attack))
 	check(Favours.everybody().size() == Favours.WHAT.size() and Favours.everybody().all(func(k: String) -> bool: return Favours.where(k) != ""), "everybody can be found")
+	Game.house.built["bed"] = 1    # Miss Finch only haunts a house with a bed in it.
+	for k: String in Favours.WHAT: check(w.npcs.any(func(n: Npc) -> bool: return Favours.key(n.id) == k and n.present()), "%s is still there to be asked when everything is done" % k)
 	Game.hud.windows.open_favours(); check(Game.hud.windows.win != null, "and there's a list of them"); Game.hud.close_windows()
 
 func test_quests() -> void:

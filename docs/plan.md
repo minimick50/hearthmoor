@@ -164,7 +164,6 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Garden beds** (`scripts/core/farming.gd`, `Windows.open_bed`). `Game.patches[bed]` is {weeds, compost, rows}, and each of the three rows has its own seed and its own time. `FRIENDS` and `QUARRELS` say who gets on. Every crop can be bred from something easier, and a test sees to that. `Farming.bed(id)` turns a bed from an older save into three rows of the same.
 - **The house** (`scripts/core/house.gd`, `scripts/ui/placing.gd`). `House.SPOTS` is only where a thing goes to begin with. `Game.house.at` is where it has been put, `House.fits` says why it can't go somewhere (everything has to stay within reach), and `World.move_object` moves it. `CORNERS` are things that belong together. Rooms are knocked through with planks and bricks, and only the front door costs coins.
 
-Still nearest to the example, for another time: timber and fruit plots, which are planted and left, and the shape of a quest list with points at the end of it.
 
 ## 6.10: going over it as somebody new
 
@@ -173,3 +172,9 @@ Still nearest to the example, for another time: timber and fruit plots, which ar
 - **Fingers** (`Fingers._tell`): press and hold shows the menu and, next to it, whatever a mouse would be told by resting there. It asks `get_tooltip` and `_make_custom_tooltip`, so anything with a tooltip works on a phone without more code.
 - **Sounds** for felling, splitting, the line, a big fish, a spade, furniture and the ghost come from `tools/make_moments.py`, which builds them out of recordings that are already in the game.
 - **Quality** (`tools/quality.py`, `tests/quality.json`): see `docs/progress.md`.
+
+## 6.11: raising a tree, and favours
+
+- **Trees** (`scripts/content/trades/grow.gd`). A plot keeps {s, at, fast, name, met}. While it grows, a tree wants something three times (`AT`, `WANTS`), and `Grow.want` works out what from its name and when it was planted, so nothing has to be saved. Each want that is seen to is written into `met`, takes a bit off the time, and leaves a thing standing round the trunk (`tr_care_*`, placed by `Grow.dress` with `GIRTH`). `tr_lines` keeps the family, so the next one of the same kind in the same plot is "the Second". Grown fruit trees go on wanting things, and that ripens all of it at once.
+- **Favours** (`scripts/core/favours.gd`). Whoever gave a quest that is finished can be asked once in a Hearth day: "Ask a favour" on their menu, `Favours.ask` in the talk, `Windows.open_favours` for the list. `WHAT` has a row for everybody, and the tests want one for every new quest. `Game.flags.favours` is {who: the day they were last asked}. The number of favours is still what `needs: {points}` counts.
+- **Objects** only run a `_process` if they flicker or ripple. Godot turns it on by itself when a node is first ready, so it's turned off in `_ready`.

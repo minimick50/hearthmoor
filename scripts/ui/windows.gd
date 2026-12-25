@@ -596,7 +596,7 @@ func open_favours() -> void:
 	var l := Favours.everybody()
 	open("favours", "Who owes you a favour", Vector2(560, 480), "parchment")
 	var able := l.filter(func(k: String) -> bool: return not Favours.asked(k)).size()
-	Ui.label(win, "Everybody that you've helped. %s to one of them and ask, once a day. %s" % ["Press and hold" if Fingers.used else "Right-click", "%d of %d can be asked today." % [able, l.size()]] if not l.is_empty() else "Nobody, yet. Finish somebody's quest, and they won't forget it.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "%s one of them, and ask. %d of %d can be asked today." % ["Press and hold" if Fingers.used else "Right-click", able, l.size()] if not l.is_empty() else "Nobody, yet. Finish somebody's quest, and they won't forget it.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(14, 66, 532, 400))
 	v.add_theme_constant_override("separation", 0)
 	for k: String in l:
@@ -742,7 +742,7 @@ func open_quest(q: String) -> void:
 	for e: Array in Quest.journal(q): line.call(e[0], Color("#8a7a5c") if e[1] else Color.BLACK)
 	if Quest.done(q):
 		line.call("Finished!", Color("#7f0000"))
-		var owes := Favours.key(d.get("giver", ""))
+		var owes := Favours.key(Favours.from(q))
 		if owes != "": line.call("%s owes you %s. You can ask for one a day." % [DB.NPCS[owes].name, "a favour" if Favours.owes(owes) == 1 else "%d favours" % Favours.owes(owes)], Color("#2f6a2a"))
 	elif not Quest.started(q):
 		var n := Quest.needs(q)

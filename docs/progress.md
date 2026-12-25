@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.10.0 is out. Raising trees is done and committed on `next` (not published). Now on favours (`scripts/core/favours.gd`). After both: `full.sh` and publish as 6.11.0.
+**working** · session 1: 6.10.0 is out. Raising trees and favours are both done and committed on `next`. Next: `full.sh`, the picture check, and publishing as 6.11.0.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -48,8 +48,8 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The new windows on a small screen and with fingers.** Session 1.
 - [x] **Sounds for new things.** Session 1. Nobody has listened to them yet, only looked at them.
 - [ ] **Faults that only show over time:** long random play, old saves from every version kept, two games in one room for a long while.
-- [ ] **Timber and fruit plots** are still planted and left. Idea: a tree is raised. It gets a name, and now and then it wants something (it leans, it's thirsty, it's lonely, it's cold, something's eating it). Nothing bad happens if nobody comes. Whoever does gets a quicker tree with more on it, and a seed for Somebody the Second.
-- [ ] **The quest list** still ends in points. Idea: a favour is something that a person really owes. Once a day, anybody who has been helped can be asked for one, and each does what they'd be good at: Marla bakes, Pike has bait, Aldous has a candle. The journal says who is ready to be asked.
+- [x] **Timber and fruit plots.** A tree is raised now. Session 1.
+- [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [ ] **Look at every town and land again**, by day and by night, and improve whichever looks weakest.
 - [ ] **Middle levels, 40 to 70:** is there always something new to do, or a long stretch of the same?
 - [ ] **Speed:** time a tick and a frame in the busiest places, and mend whatever is slow without changing the picture.

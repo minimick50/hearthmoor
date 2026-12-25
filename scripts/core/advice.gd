@@ -75,9 +75,14 @@ static func best_way(skill: String) -> Array:
 const WAYS := preload("res://scripts/content/trades/rows.gd").WAYS
 const Orders := preload("res://scripts/content/trades/orders.gd")
 const Grow := preload("res://scripts/content/trades/grow.gd")
-## The name on the map that is nearest to a tile.
+## What the place is called: the smallest one with a name that a tile is in, or else the name on the map that is nearest to it.
 static func _place(t: Vector2i) -> String:
-	var best := "Hearthmoor"
+	var best := ""
+	var least := 1 << 30
+	for a: Dictionary in Game.world.map.areas:
+		if String(a.get("name", "")) != "" and a.rect.has_point(t) and a.rect.get_area() < least: best = a.name; least = a.rect.get_area()
+	if best != "": return best
+	best = "Hearthmoor"
 	var gap := 9999
 	for l: Array in Game.world.map.labels:
 		var d := maxi(absi(int(l[1]) - t.x), absi(int(l[2]) - t.y))
