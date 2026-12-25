@@ -237,9 +237,9 @@ static func tick(o: WorldObject) -> void:
 		return
 	if o.trap != "set" or randf() > (0.24 if settled(o) else 0.13): return
 	var k := kind_of(o)
-	for n: Npc in Game.world.npcs:
+	for n: Npc in Game.world.about():
 		if n.lure == o: return
-	for n: Npc in Game.world.npcs:
+	for n: Npc in Game.world.about():
 		if n.dead or n.lure != null or not PREY.has(n.id) or PREY[n.id].trap != k or n.dist(o.tile) > RANGE: continue
 		if Game.lvl("hunter") < int(PREY[n.id].level) or Game.world.find_path(n.tile, _by(o)).size() > RANGE * 2: continue
 		n.lure = o

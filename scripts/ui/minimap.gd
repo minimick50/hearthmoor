@@ -102,7 +102,7 @@ func _draw() -> void:
 			if _in(q, 9.0): MapView.symbol(self, i[0], q, 6.5)
 	for g in Game.world.ground_items: _dot(to_screen(Vector2(g.tile) + Vector2(0.5, 0.5)), Color("#ff2020"))
 	for f in Game.world.friends: if f.visible: _dot(to_screen(f.flat), Color("#6ff0c8"))
-	for n in Game.world.npcs: if n.awake and n.visible: _dot(to_screen(n.flat), Color.YELLOW if not n is Adventurer else (Color("#40ff40") if n.me.friend else Color.WHITE))
+	for n in Game.world.about(): if n.visible: _dot(to_screen(n.flat), Color.YELLOW if not n is Adventurer else (Color("#40ff40") if n.me.friend else Color.WHITE))
 	if Game.aboard and Game.world.boat.race != "":
 		var m := to_screen(Vector2(Game.world.boat.marker.position.x, Game.world.boat.marker.position.z))
 		draw_circle(c + (m - c).limit_length(R - 8), 5, Color("#ffe04a"))

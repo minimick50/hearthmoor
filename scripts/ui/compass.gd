@@ -8,6 +8,8 @@ var hud: Hud
 var _box: StyleBoxTexture
 var _marks: Array = []
 var _next := 0.0
+var _drip := 0.0
+var _drawn := Vector3.INF
 var ahead := ""
 
 func setup(h: Hud) -> void:
@@ -57,7 +59,13 @@ func _pointed() -> Array: return hud.overlay.pings.map(func(m: Array) -> Array: 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or hud.main == null: return
 	_next -= delta
+	_drip -= delta
+	var now := Vector3(hud.main.yaw, Game.player.flat.x, Game.player.flat.y)
+	# It's the same picture until somebody turns or takes a step, apart from the rain on the dial.
 	if _next <= 0.0: _next = 0.5; _look()
+	elif now.distance_squared_to(_drawn) < 0.0004 and not hud.overlay.pings.size() > 0 and (_drip > 0.0 or Weather.shown == "fair"): return
+	_drawn = now
+	_drip = 0.05
 	queue_redraw()
 
 func _title(m: Array) -> String:

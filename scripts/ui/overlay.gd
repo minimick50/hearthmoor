@@ -108,7 +108,7 @@ func _draw() -> void:
 	var cam: Camera3D = main.cam
 	var movers: Array = [Game.player]
 	movers.append_array(Game.world.friends)
-	movers.append_array(Game.world.npcs)
+	movers.append_array(Game.world.about())
 	for e: Mover in movers:
 		var recent: bool = Game.ticks - e.last_hit_tick < 9
 		if (e.overhead == "" and not recent and not e is Friend) or not e.is_visible_in_tree(): continue
@@ -178,9 +178,9 @@ func _draw() -> void:
 		_hoop(cam, at, r, Color("#ffe39a") if ripe else Color("#9ccf6a"), 4.0)
 		_hoop(cam, at, r + 1.6 * f, Color(Color("#c8f0a0"), 0.35 + 0.65 * (1.0 - f)), 3.0)
 	# A heavy blow on its way: a ring on the ground that closes on the one inside it. When they touch, it lands.
-	for n in Game.world.npcs:
-		if n.awake and not n.dead and n.open >= Game.ticks and n.tell.is_empty(): _mid(self, cam.unproject_position(n.position + Vector3(0, n.pick_height + 0.7, 0)), "open", Ui.ORANGE, 19, Ui.font_big)
-		if n.tell.is_empty() or not n.awake or n.dead or cam.is_position_behind(n.position): continue
+	for n in Game.world.about():
+		if not n.dead and n.open >= Game.ticks and n.tell.is_empty(): _mid(self, cam.unproject_position(n.position + Vector3(0, n.pick_height + 0.7, 0)), "open", Ui.ORANGE, 19, Ui.font_big)
+		if n.tell.is_empty() or n.dead or cam.is_position_behind(n.position): continue
 		var secs: float = int(n.tell.of) * DB.TICK
 		var f := clampf(Beat.left(n) / secs, 0.0, 1.0)
 		var base := maxf(0.62, n.size.x * 0.62)

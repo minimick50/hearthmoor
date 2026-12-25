@@ -11,6 +11,7 @@ var lines: Array = []
 var hud: Hud
 ## True while somebody is typing: then the last few lines all come back.
 var open := false
+var _was_open := false
 
 func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -26,10 +27,14 @@ func add(t: String, col: Color) -> void:
 func clear() -> void: lines.clear(); queue_redraw()
 
 func _process(delta: float) -> void:
-	var any := false
+	# Only while a line is sliding in or fading away. The rest of the time it's the same picture.
+	var any := open != _was_open
+	_was_open = open
 	for i in range(lines.size() - 1, maxi(-1, lines.size() - 9), -1):
-		if lines[i][2] < _stay(lines[i]) + 1.5: any = true
-		lines[i][2] += delta
+		var age: float = lines[i][2]
+		var stay := _stay(lines[i])
+		if age < 0.25 or (age > stay - 0.1 and age < stay + 1.5): any = true
+		lines[i][2] = age + delta
 	if any: queue_redraw()
 
 ## A soft shade that runs out to the right, so that the words can be read over snow and cobbles.
