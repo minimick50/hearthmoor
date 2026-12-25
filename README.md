@@ -79,7 +79,7 @@ After that the world opens up in several directions, and you can take them in an
 | The Southern Deep | Your own boat, and a deck gun | Level 55 Seafaring |
 | The Laurels, where heroes retire | Crabtree's mate, on Saltwhistle Docks, your own boat, or the Viaduct once you have built it | Level 75 and up |
 
-The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you.
+The journal puts quests in order of difficulty, and Warden Tobin will suggest one that suits you. Anybody whose quest you finish owes you a favour, and means it: once a day you can ask (right-click them), and they do whatever they would be good at. Marla bakes, Old Pike has a fish, and Captain Rhea has a word about your left. The journal has a list of who can be asked.
 
 ### The Unders
 
@@ -182,7 +182,7 @@ A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as yo
 - **Where to train.** Click any skill on the *What You Know* page, then press *Where to train*. It lists every way to train that skill, the level for it, and where it is.
 - **The Trades Cellar.** Down the steps on the west side of the square. Martha Rule has orders for sixteen skills (chop this, cook that), paid in experience, coins and chits. Chits buy carriers that hold what you gather, working clothes, tree seeds and more. There are orders boards in six towns.
 - **Things to do in the Cellar.** The Rungs train Footwork and the Serjeant's drill floor trains five combat skills. Hob pays for repairs in the towns (Building). The charm bench turns jewellery into charms (Motecraft).
-- **Things to do outside.** Plant timber and fruit trees, hang up birdhouses (birds rent them, and leave a review), tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
+- **Things to do outside.** Raise timber and fruit trees (they have names, and now and then they want something: a prop, a drink, a scarf or some company), hang up birdhouses (birds rent them, and leave a review), tend eight wayside shrines, burn charcoal, make fireworks, wash lucky dirt, pick locked tins, and weigh your biggest fish.
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The Spells page has a part for them, and one each for fighting, travelling and everything else.
