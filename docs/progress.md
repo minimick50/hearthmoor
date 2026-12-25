@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 1: 6.14.0 is out. Next: walk through levels 10 to 20 as a player, measure laps, pockets, Coaxing, beds and fighting again, and look for things that nobody would find.
+**working** · session 2: 6.14.0 is out and was checked. Now walking through levels 10 to 20 as a player. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
