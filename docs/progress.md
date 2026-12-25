@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · 6.9.0 is out, and nothing is half done.
+**working** · session 1 (25 December): playing it from the start as somebody new. Nothing changed yet.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
