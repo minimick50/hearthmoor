@@ -16,7 +16,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 4. **Choose what needs it most.** Take the top of the list below, or something worse that has turned up. One thing at a time, small enough to finish.
 5. **For each thing:** make it, look at it in a picture, write a check for it, run the suites that it touches, commit, push to `next`, tick it off here. Nothing stays uncommitted for long.
 6. **Publish** when there is something worth having: bump the version, `full.sh`, mouse tests, two games in a room, `release.sh`, `verify.sh`, `win/go.sh`, `push.sh`, and compare the live page with the build. Only what has passed goes to `main`. Leave time for it.
-7. **Size.** The Windows zip was 93.9 MB at 6.9.0, and GitHub stops at 100. Keep it under 95. Anything new that is big has to be paid for by something else getting smaller, with nothing looking or sounding worse.
+7. **Space.** There is no limit on how big the game may be, and nothing good gets left out or cut down to save room. Just don't waste any: no dead files, no copies, nothing stored bigger than it needs to be for how it looks and sounds. GitHub refuses any single file over 100 MB, so if a download gets that far, put it up another way.
 8. **Finish:** state back to finished, what is next, push.
 
 ## Rules that have been settled
