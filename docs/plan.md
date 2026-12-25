@@ -152,7 +152,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Staves** (`Actions.spend_runes`, `Combat._motes_home`). `infinite` on a staff is the kind of mote that it wants back. `Npc.motes` remembers what has been thrown.
 - **The ring** can be asked for now: `Stroke.ask(word, what to do if it's caught)`.
 
-## 6.8: courses, metals and stalls
+## 6.8: courses, things to grow into, and stalls
 
 - **Courses** (`scripts/core/rounds.gd`, `scripts/world/ghost.gd`). `Game.flags.rounds` keeps the best time for each course, and where somebody was at every tick of it, in hundredths. The geyser steps and the Constitutional still go in order, because of the ground and because of the manners.
 - **Growing into things** (`scripts/core/fit.gd`). `req` on something for fighting isn't a lock any more. `Fit.part` says how much of it works, and a test makes sure that it's never more than the best thing of somebody's own level. A set does nothing until all of it fits. Clothes that go with a trade are still locked.
