@@ -24,6 +24,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"holt": {"name": "Sergeant Bruna Holt", "examine": "She's counting your weak points.", "model": "human", "look": "holt", "icon": "fight", "options": ["Talk-to", "Fight"]},
 		"wick": {"name": "Tobias Wick", "examine": "He's slightly shiny.", "model": "human", "look": "wick", "options": ["Talk-to", "Trade"], "shop": "wick"},
 		"fruit_seller": {"name": "Greengrocer", "examine": "He has opinions about turnips.", "model": "human", "look": "fruit_seller", "icon": "stalls", "options": ["Trade"], "shop": "fruit"},
+		"tg_clerk": {"name": "Moot clerk", "examine": "Eleven minutes for lunch, and this is minute nine.", "model": "human", "look": "tg_clerk", "options": ["Talk-to", "Pickpocket"]},
 		"evening_staff": {"name": "Somebody in soft shoes", "examine": "You nearly didn't see them. They're upset you did.", "model": "human", "look": "wick_thief", "options": ["Talk-to"], "if": func() -> bool: return Quest.at("night", 3)},
 		"excellency_court": {"name": "His Excellency", "examine": "Address him correctly.", "model": "rat", "scale": 3.0, "size": 2, "options": ["Talk-to", "Duel"], "if": pack.court_open},
 		"excellency": {"name": "His Excellency", "examine": "He's put down his paperwork.", "model": "rat", "scale": 3.4, "size": 2, "level": 40, "hp": 100, "atk": 34, "def": 26, "max": 6, "speed": 4, "boss": true, "called": true, "acc": 6, "respawn": 8, "aggro": 9, "brain": pack.excellency_brain, "always": [["big_bones", 1, 1]], "drops": [["coins", 150, 700, 40], ["candle", 6, 18, 14], ["gold_bar", 1, 3, 14], ["steel_platelegs", 1, 1, 8], ["uncut_sapphire", 1, 3, 14], ["cake", 1, 3, 10]], "rare": [["tiny_crown", 60]]},
@@ -46,6 +47,12 @@ static func tables(pack: Pack) -> Dictionary:
 		"holt": _look("#8a5a3a", "#1a1412", "#5a2a1f", "#3a2a22", "#c9a23a", ["hair_crop", "plate", "sleeves", "gauntlets", "trousers", "boots", "cape"], {"plate": "#7a7a80", "hands": "#5a5a60", "cape": "#7a1f1f", "weapon": "cobalt_battleaxe", "build": WOMAN}),
 		"wick": _look("#f0c8a0", "#d8b070", "#e0c878", "#8a7a48", "#8a5a2a", ["hair_bald", "beard", "shirt", "apron", "sleeves_short", "forearms", "trousers", "shoes"], {"build": {"torso": [1.14, 1, 1.24], "chest": [1.08, 1, 1.14]}}),
 		"fruit_seller": _look("#c8935f", "#2a1f18", "#7a9a4a", "#5a4a36", "#e0d0a8", ["hair_curly", "goatee", "shirt", "apron", "sleeves_short", "forearms", "trousers", "shoes"]),
+		"tg_clerk": _look("#d9a679", "#3a2a1f", "#e8e2d0", "#34343e", "#3f5a4a", ["hair_side", "shirt", "vest", "sleeves", "trousers", "shoes"], {"variants": [
+			{"weapon": "bread"}, {"skin": "#8a5a3a", "hair": "#1a1412", "trim": "#6a2f4a", "legs": "#3a3440", "parts": ["hair_bun", "bodice", "vest", "sleeves", "skirt", "shoes"], "build": WOMAN},
+			{"skin": "#e8bc94", "hair": "#c8c4bc", "trim": "#3a4a6a", "parts": ["hair_bald", "moust", "shirt", "vest", "sleeves", "trousers", "shoes"], "build": {"lean": 7, "torso": [1.12, 1, 1.18]}},
+			{"skin": "#b8805a", "hair": "#a8622a", "trim": "#7a5a2a", "parts": ["hair_curly", "goatee", "shirt", "vest", "sleeves", "trousers", "shoes"]},
+			{"skin": "#e0b088", "hair": "#6a3a1f", "trim": "#4a6a6a", "parts": ["hair_tail", "bodice", "vest", "sleeves", "skirt", "shoes"], "build": WOMAN},
+			{"skin": "#5f3d28", "hair": "#120e0c", "trim": "#8a3a2a", "parts": ["hair_crop", "beard", "shirt", "vest", "sleeves", "trousers", "shoes"]}]}),
 		"wick_thief": _look("#d9a679", "#3a2a1f", "#2a2a33", "#2a2a33", "#4a4a58", ["hood", "jerkin", "sleeves", "trousers", "shoes"], {"head": "#2a2a33", "weapon": "iron_dagger"}),
 		"watchman": _look("#d9a679", "#3a2a1f", "#2f4a7a", "#3a3a42", "#e8d080", ["helm_open", "plate", "sleeves", "gauntlets", "trousers", "boots", "cape"], {"plate": "#8a8f96", "head": "#8a8f96", "hands": "#8a8f96", "cape": "#2f4a7a", "weapon": "steel_sword", "shield": "steel_shield"})}
 	var coats := ["#8a7a4a", "#4a6a8a", "#5a8a8a", "#8a4a6a", "#4a4a52", "#6a8a4a", "#8a5a2a", "#d8d4c8", "#5a5f6a", "#7a1f3a"]
@@ -58,6 +65,7 @@ static func tables(pack: Pack) -> Dictionary:
 		var parts: Array = ["hair_bun" if i == 9 else ("hair_tail" if woman else ["hair", "hair_bald", "hair_side", "hair_crop"][i % 4]), "jerkin" if i < 5 else "plate", "sleeves" if i > 4 else "forearms", "trousers", "boots"]
 		looks[id] = _look(["#e0b088", "#8a5a3a", "#c8935f", "#d9a679"][i % 4], ["#5a3a1f", "#1a1412", "#a8622a"][i % 3] if i != 9 else "#d8d8d8", coats[i], "#3a342c", "#c9a23a", parts, {"weapon": arms[i], "plate": coats[i], "build": WOMAN if woman else ({"torso": [1.2, 1, 1.24], "chest": [1.24, 1, 1.2]} if i == 1 else {})})
 	var all := {"NPCS": npcs, "LOOKS": looks,
+		"PICKPOCKET": {"tg_clerk": {"level": 20, "xp": 28.0, "loot": [["coins", 14, 26], ["coins", 14, 26], ["coins", 14, 26], ["bread", 1, 1], ["mind_rune", 3, 8], ["candle", 1, 2]]}},
 		"OBJECTS": {
 			"tide_bell": {"name": "Tide bell", "model": "tide_bell", "opt": ["Ring"], "ex": "It tells you how long you have.", "h": 2.1},
 			"candle_gate": {"name": "City gate", "model": "gate_bar", "opt": ["Pay-toll"], "ex": "One candle each. It keeps the big one going.", "size": [4, 1], "h": 1.2, "gate": true, "if": func() -> bool: return not Game.flags.get("candle_gate", false)},

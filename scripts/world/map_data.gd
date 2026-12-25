@@ -412,7 +412,7 @@ func _farm() -> void:
 	obj("patch", 68, 86, 0, {"pid": "allotment_1", "kind": "allotment"}); obj("patch", 71, 86, 0, {"pid": "allotment_2", "kind": "allotment"})
 	obj("patch", 68, 90, 0, {"pid": "herb_1", "kind": "herb"}); obj("patch", 71, 90, 0, {"pid": "herb_2", "kind": "herb"})
 	npc("gardener", 70, 88, 2); put("scarecrow", 73.5, 88.5, 0, 1, 0, true); obj("compost_bin", 73, 91, 0)
-	npc("farmer", 51, 90, 4); npc("farmer", 64, 88, 3)
+	npc("farmer", 51, 90, 4); npc("farmer", 64, 88, 3); npc("farmer", 49, 101, 4); npc("farmer", 71, 95, 4)
 	for p: Array in [[50.5, 84.5], [51.6, 84.6], [36.5, 95.5]]: put("haybale", p[0], p[1], 20, 1, 0, true)
 	put("cart", 57.0, 84.5, 10, 1, 0, true); blocked[idx(56, 84)] = 1
 	for i in 7: obj("flax", 76 + i % 4, 88 + (i / 4) * 2, 0)

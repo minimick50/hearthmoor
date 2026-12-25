@@ -186,7 +186,8 @@ static func _city(m: MapData) -> void:
 	p.scatter("maple", 98, 66, 12, 24, 5, 4)
 	p.dress(["grass_tuft", "grass_tuft", "flowers", "bush", "fern"], 2, 4, 108, 90, 420, [T.GRASS])
 	for a: Array in [["watchman", 44, 12, 2], ["watchman", 97, 46, 2], ["watchman", 52, 84, 2], ["watchman", 11, 48, 2], ["watchman", 45, 44, 1], ["wick_thief", 79, 42, 3], ["wick_thief", 85, 42, 3], ["wick_thief", 90, 39, 3], ["wick_thief", 90, 34, 3], ["moll", 57, 46, 1],
-		["villager", 38, 30, 5], ["villager", 52, 30, 5], ["villager", 44, 40, 5], ["villager", 31, 50, 5], ["villager", 60, 47, 5], ["villager", 54, 65, 5], ["villager", 80, 47, 5], ["villager", 25, 48, 5], ["cow", 100, 34, 4], ["cow", 104, 38, 4], ["cow", 98, 30, 4]]: p.npc(a[0], a[1], a[2], a[3])
+		["villager", 38, 30, 5], ["villager", 52, 30, 5], ["villager", 44, 40, 5], ["villager", 31, 50, 5], ["villager", 60, 47, 5], ["villager", 54, 65, 5], ["villager", 80, 47, 5], ["villager", 25, 48, 5],
+		["tg_clerk", 41, 53, 3], ["tg_clerk", 47, 50, 4], ["tg_clerk", 36, 46, 4], ["tg_clerk", 52, 45, 4], ["tg_clerk", 56, 58, 3], ["tg_clerk", 43, 33, 4], ["cow", 100, 34, 4], ["cow", 104, 38, 4], ["cow", 98, 30, 4]]: p.npc(a[0], a[1], a[2], a[3])
 	p.label("Tallowgate", 44, 34)
 	p.label("The Pit", 82, 65)
 	p.label("Chandlers' Row", 40, 74)

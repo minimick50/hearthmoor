@@ -62,7 +62,7 @@ var CROPS := {
 	"frostbloom_seed": {"level": 59, "plant": 92.0, "harvest": 102.0, "type": "herb", "gives": "grimy_frostbloom", "stage": 80, "n": 1}}
 ## Herbs from packs that can be cleaned, on top of the six that Actions knows: {herb: [level, xp]}.
 var HERBS := {}
-var PICKPOCKET := {"villager": {"level": 1, "xp": 8.0, "loot": [["coins", 3, 3]]}, "farmer": {"level": 9, "xp": 15.0, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]]},
+var PICKPOCKET := {"villager": {"level": 1, "xp": 10.0, "loot": [["coins", 3, 3]]}, "farmer": {"level": 9, "xp": 20.0, "loot": [["potato_seed", 1, 4], ["onion_seed", 1, 3], ["cabbage_seed", 1, 2], ["mossleaf_seed", 1, 1], ["bitterwort_seed", 1, 1], ["strawberry_seed", 1, 1], ["silverthyme_seed", 1, 1], ["coins", 9, 9]]},
 	"guard": {"level": 37, "xp": 48.0, "loot": [["coins", 30, 30]]}, "bandit": {"level": 52, "xp": 88.0, "loot": [["coins", 50, 70], ["chaos_rune", 2, 2], ["emberroot_seed", 1, 1]]}}
 var STALLS := {"stall_bakery": {"level": 4, "xp": 16.0, "loot": [["bread", 1, 1], ["bread", 1, 1], ["cake", 1, 1]], "respawn": 5}, "stall_silk": {"level": 17, "xp": 24.0, "loot": [["silk", 1, 1]], "respawn": 9},
 	"stall_gem": {"level": 62, "xp": 56.0, "loot": [["uncut_sapphire", 1, 1], ["uncut_sapphire", 1, 1], ["uncut_emerald", 1, 1], ["uncut_ruby", 1, 1]], "respawn": 60}}

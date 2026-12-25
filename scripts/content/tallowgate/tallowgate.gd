@@ -415,6 +415,7 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 		"fisher": await _pike(t)
 		"hale": await _hale(t)
 		"candle_boy": await _boy(t)
+		"tg_clerk": await t.npc(["Eleven minutes. That's what we get. I've spent four of them finding a bench.", "I file things. Then somebody asks for them, and I file the asking.", "The Provost reads three things at once. We write four.", "There's a form for lunch. I'm filling it in now. It's cheese.", "I came here to see the big candle. That was nineteen years ago. I've got a very nice stapler."][randi() % 5])
 		"watchman": await t.npc(["Mind the wax.", "I saw nothing. Nothing at all. Put that down.", "Nice evening. It's always a nice evening. That's the candle."][randi() % 3])
 		"jory": await _jory(t)
 		"evening_staff": await _staff(t)
