@@ -63,6 +63,7 @@ class Mesh:
         self.smooth = 62         # edges sharper than this many degrees stay sharp
         self.ao = .72; self.aod = .5; self.ground = True      # strength and reach of baked shadows, and whether the model stands on the floor
         self.grad = (.93, 1.05)  # brightness at the bottom and at the top
+        self.share = False       # corners where faces meet smoothly get one shadow between them, which takes much less room
         self.cut = 0             # split faces with longer edges than this, so baked shadows have somewhere to go
         self.tex = None          # texture for everything that has no texture of its own
     def _uv(self, P, t, off=(0, 0)):
@@ -161,7 +162,7 @@ class Mesh:
         for p in me.polygons:
             if skip[p.index]: continue
             for li in p.loop_indices:
-                vi = me.loops[li].vertex_index; n = nm[li].vector.copy(); c = p.center; key = (vi, round(n.x, 2), round(n.y, 2), round(n.z, 2), p.index if len(p.vertices) > 0 and self.ao > 0 and me.polygons[p.index].area > .5 else 0)
+                vi = me.loops[li].vertex_index; n = nm[li].vector.copy(); c = p.center; key = (vi, round(n.x, 2), round(n.y, 2), round(n.z, 2), -1 if self.share else p.index if len(p.vertices) > 0 and self.ao > 0 and me.polygons[p.index].area > .5 else 0)
                 if key not in done:
                     o = vs[vi]+(c-vs[vi])*.06+n*.012; q = n.to_track_quat("Z", "Y"); s = 0.0
                     for r in DOME:
