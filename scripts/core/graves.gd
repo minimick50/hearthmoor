@@ -63,7 +63,7 @@ static func dig(id: String) -> void:
 
 static func _lay(g: WorldObject, id: String) -> void:
 	Game.remove_item(id)
-	Sfx.play("bury")
+	Sfx.play("spade")
 	Game.add_xp("prayer", float(DB.BONES[id]) * company(int(g.data["in"])))
 	g.data["in"] = int(g.data["in"]) + 1
 	g.data["light"] = int(g.data["light"]) + light(id)

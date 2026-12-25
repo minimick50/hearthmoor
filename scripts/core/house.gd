@@ -155,7 +155,7 @@ static func put(pid: String, x: int, z: int, rot: int) -> bool:
 	if no != "": Game.say(no); return false
 	Game.house.at[pid] = [x, z, rot]
 	refresh()
-	Sfx.play("smith", 0.5)
+	Sfx.play("putdown", 0.9)
 	_corners()
 	return true
 

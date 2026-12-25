@@ -146,6 +146,7 @@ static func look(o: WorldObject) -> void:
 ## A tree goes over, away from whoever cut it. Its stump is already there.
 static func topple(o: WorldObject, act: String) -> void:
 	if DisplayServer.get_name() == "headless" or not o.is_awake(): return
+	Sfx.play("timber" if act == "chop" else "split", 0.8)
 	if act == "mine":
 		Fx.impact(Game.world, o.position + Vector3(0, 0.5, 0), o.position, "earth")
 		return
@@ -162,6 +163,6 @@ static func topple(o: WorldObject, act: String) -> void:
 	var axis := Vector3.UP.cross(way).normalized()
 	var t := pivot.create_tween()
 	t.tween_method(func(a: float) -> void: pivot.basis = Basis(axis, a), 0.0, deg_to_rad(84.0), 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.tween_callback(func() -> void: Sfx.play("bury", 0.9); Game.world.burst(o.position + way * 1.6 + Vector3(0, 0.3, 0), Color("#9a7a4a"), 14))
+	t.tween_callback(func() -> void: Game.world.burst(o.position + way * 1.6 + Vector3(0, 0.3, 0), Color("#9a7a4a"), 14))
 	t.tween_property(pivot, "position:y", pivot.position.y - 1.6, 0.7).set_delay(0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_callback(pivot.queue_free)

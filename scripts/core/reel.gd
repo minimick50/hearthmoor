@@ -73,6 +73,7 @@ static func _go(o: WorldObject, f: Dictionary) -> bool:
 		fish = bite(f["catch"])
 		line = 0.0
 		_turned = false
+		Sfx.play("reel", 0.8)
 	var id: String = fish[0]
 	var short := maxi(0, int(fish[1]) - Game.lvl("fishing"))
 	if short > 0 and line > 0.0 and randf() < short * SLIPS:
@@ -105,7 +106,7 @@ static func _taken() -> void:
 	var big := row(BIGGER.get(fish[0], ""))
 	if big.is_empty() or randf() > TAKEN or int(big[1]) - Game.lvl("fishing") > REACH: return
 	Game.say("Something's got hold of your %s! It's a good deal bigger." % Count.thing(fish[0]).replace("raw ", ""), Color("#7f0000"))
-	Sfx.play("splash")
+	Sfx.play("tug")
 	fish = big
 	line = 0.0
 	if Stroke.working():

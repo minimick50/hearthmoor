@@ -43,6 +43,7 @@ static func over(id: String, title: String, i: int, n: int, anim: String) -> boo
 			_ghost = Ghost.new()
 			Game.world.effects.add_child(_ghost)
 			_ghost.begin(best(id))
+			Sfx.play("ghost", 0.8)
 	if _done.has(i): return false
 	_did[str(took())] = anim
 	return true
