@@ -1,6 +1,6 @@
 diff -ru a/drivers/gles3/rasterizer_scene_gles3.cpp b/drivers/gles3/rasterizer_scene_gles3.cpp
 --- a/drivers/gles3/rasterizer_scene_gles3.cpp	2026-12-25 10:17:41.000000000 +0000
-+++ b/drivers/gles3/rasterizer_scene_gles3.cpp	2026-12-25 10:46:05.898957509 +0000
++++ b/drivers/gles3/rasterizer_scene_gles3.cpp	2026-12-25 15:17:00.402606387 +0000
 @@ -32,6 +32,10 @@
  
  #ifdef GLES3_ENABLED
@@ -54,7 +54,7 @@ diff -ru a/drivers/gles3/rasterizer_scene_gles3.cpp b/drivers/gles3/rasterizer_s
  	{
 diff -ru a/drivers/gles3/shader_gles3.cpp b/drivers/gles3/shader_gles3.cpp
 --- a/drivers/gles3/shader_gles3.cpp	2026-12-25 10:17:41.000000000 +0000
-+++ b/drivers/gles3/shader_gles3.cpp	2026-12-25 10:46:05.893775464 +0000
++++ b/drivers/gles3/shader_gles3.cpp	2026-12-25 15:17:00.400819019 +0000
 @@ -263,18 +263,6 @@
  	}
  }
@@ -322,7 +322,7 @@ diff -ru a/drivers/gles3/shader_gles3.cpp b/drivers/gles3/shader_gles3.cpp
  
 diff -ru a/drivers/gles3/shader_gles3.h b/drivers/gles3/shader_gles3.h
 --- a/drivers/gles3/shader_gles3.h	2026-12-25 10:17:41.000000000 +0000
-+++ b/drivers/gles3/shader_gles3.h	2026-12-25 10:46:05.903611200 +0000
++++ b/drivers/gles3/shader_gles3.h	2026-12-25 15:17:00.404486474 +0000
 @@ -95,6 +95,10 @@
  			LocalVector<GLint> texture_uniform_locations;
  			bool build_queued = false;
@@ -421,7 +421,7 @@ diff -ru a/drivers/gles3/shader_gles3.h b/drivers/gles3/shader_gles3.h
  	void version_set_code(RID p_version, const HashMap<String, String> &p_code, const String &p_uniforms, const String &p_vertex_globals, const String &p_fragment_globals, const Vector<String> &p_custom_defines, const LocalVector<ShaderGLES3::TextureUniformData> &p_texture_uniforms, bool p_initialize = false);
 diff -ru a/drivers/gles3/storage/mesh_storage.cpp b/drivers/gles3/storage/mesh_storage.cpp
 --- a/drivers/gles3/storage/mesh_storage.cpp	2026-12-25 10:28:51.000000000 +0000
-+++ b/drivers/gles3/storage/mesh_storage.cpp	2026-12-25 10:46:05.908560489 +0000
++++ b/drivers/gles3/storage/mesh_storage.cpp	2026-12-25 15:17:00.406352134 +0000
 @@ -216,6 +216,11 @@
  	Mesh::Surface *s = memnew(Mesh::Surface);
  
@@ -506,7 +506,7 @@ diff -ru a/drivers/gles3/storage/mesh_storage.cpp b/drivers/gles3/storage/mesh_s
  	if (s.vertex_buffer != 0) {
 diff -ru a/drivers/gles3/storage/mesh_storage.h b/drivers/gles3/storage/mesh_storage.h
 --- a/drivers/gles3/storage/mesh_storage.h	2026-12-25 10:28:51.000000000 +0000
-+++ b/drivers/gles3/storage/mesh_storage.h	2026-12-25 10:46:05.915578166 +0000
++++ b/drivers/gles3/storage/mesh_storage.h	2026-12-25 15:17:00.408258780 +0000
 @@ -70,6 +70,9 @@
  		uint32_t attribute_buffer_size = 0;
  		uint32_t skin_buffer_size = 0;
@@ -519,8 +519,21 @@ diff -ru a/drivers/gles3/storage/mesh_storage.h b/drivers/gles3/storage/mesh_sto
  			uint32_t input_mask = 0;
 diff -ru a/platform/web/display_server_web.cpp b/platform/web/display_server_web.cpp
 --- a/platform/web/display_server_web.cpp	2026-12-25 10:18:41.000000000 +0000
-+++ b/platform/web/display_server_web.cpp	2026-12-25 10:46:05.884230622 +0000
-@@ -1154,6 +1154,7 @@
++++ b/platform/web/display_server_web.cpp	2026-12-25 15:17:00.397122896 +0000
+@@ -1145,7 +1145,11 @@
+ 		attributes.alpha = OS::get_singleton()->is_layered_allowed();
+ 		attributes.antialias = false;
+ 		attributes.majorVersion = 2;
+-		attributes.explicitSwapControl = true;
++		// The whole picture is drawn every time, so the browser can show it by itself. With this on, each picture is copied at the end, and the copying
++		// asks the graphics card how things are, which makes everything stop until the card has finished.
++		attributes.explicitSwapControl = false;
++		// A laptop with two graphics cards gives a page the weaker one, unless it asks.
++		attributes.powerPreference = EM_WEBGL_POWER_PREFERENCE_HIGH_PERFORMANCE;
+ 
+ 		webgl_ctx = emscripten_webgl_create_context(canvas_id, &attributes);
+ 		webgl2_inited = webgl_ctx && emscripten_webgl_make_context_current(webgl_ctx) == EMSCRIPTEN_RESULT_SUCCESS;
+@@ -1154,6 +1158,7 @@
  		if (!emscripten_webgl_enable_extension(webgl_ctx, "OVR_multiview2")) {
  			print_verbose("Failed to enable WebXR extension.");
  		}
@@ -530,7 +543,7 @@ diff -ru a/platform/web/display_server_web.cpp b/platform/web/display_server_web
  	} else {
 diff -ru a/scene/resources/material.cpp b/scene/resources/material.cpp
 --- a/scene/resources/material.cpp	2026-12-25 10:28:51.000000000 +0000
-+++ b/scene/resources/material.cpp	2026-12-25 10:46:05.889223941 +0000
++++ b/scene/resources/material.cpp	2026-12-25 15:17:00.399019614 +0000
 @@ -652,6 +652,11 @@
  
  	dirty_materials.clear();
