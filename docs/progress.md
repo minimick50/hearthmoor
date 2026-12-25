@@ -8,6 +8,16 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
+## Quality comes first
+
+This is not up for trading against anything: not size, not speed, not time, not a usage limit that is about to run out. The game must look, sound and play at least as well after every session as it did at 6.9.0 (commit 68784033). A person stays a person.
+
+- **Nothing loses detail.** `python3 tools/quality.py` has the figures for every model, picture and sound, and for how the game is drawn. `release.sh` and `push.sh` stop if anything has gone down. New things go in with `record`. `redone` is only for something redesigned on purpose, after looking at the old one and the new one side by side, and only if the new one is at least as good.
+- **Everything gets looked at before every release.** `lookbook.sh look_new` takes a picture of every person, creature, thing and place, and `lookdiff.py look690 look_new` puts whatever has changed beside how it was. Open every one of those pictures. (Trees and fires always show up, because they move.) If `look690` has gone, check 68784033 out in another folder and run `PROJ=that/folder lookbook.sh look690`.
+- **Look at the finished builds too**, in the pictures that `verify.sh` and `win/go.sh` take, not only at the game in the editor.
+- **New things match the best of what is there**, not the plainest. Half-finished things stay on `next`.
+- **If in doubt, don't publish.** The version that is up is a good one.
+
 ## Every session
 
 1. **Look at the last one first.** Read the state above. `git status`, `git log origin/next -5`, and whether `main` and the live page are the same version. If the state says *working*, or something is uncommitted, that session was cut off: run `ck.sh` on what it touched, mend what is broken, and finish that before anything new.
@@ -15,7 +25,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 3. **Set the state to working**, commit it and push it to `next`.
 4. **Choose what needs it most.** Take the top of the list below, or something worse that has turned up. One thing at a time, small enough to finish.
 5. **For each thing:** make it, look at it in a picture, write a check for it, run the suites that it touches, commit, push to `next`, tick it off here. Nothing stays uncommitted for long.
-6. **Publish** when there is something worth having: bump the version, `full.sh`, mouse tests, two games in a room, `release.sh`, `verify.sh`, `win/go.sh`, `push.sh`, and compare the live page with the build. Only what has passed goes to `main`. Leave time for it.
+6. **Publish** when there is something worth having: bump the version, `full.sh`, mouse tests, two games in a room, the picture check under *Quality comes first*, `release.sh`, `verify.sh`, `win/go.sh`, `push.sh`, and compare the live page with the build. Only what has passed goes to `main`. Leave time for it.
 7. **Space.** There is no limit on how big the game may be, and nothing good gets left out or cut down to save room. Just don't waste any: no dead files, no copies, nothing stored bigger than it needs to be for how it looks and sounds. GitHub refuses any single file over 100 MB, so if a download gets that far, put it up another way.
 8. **Finish:** state back to finished, what is next, push.
 
