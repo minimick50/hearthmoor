@@ -169,7 +169,9 @@ func _light(delta: float) -> void:
 	sky.set_shader_parameter("low", Vector3(_light_now[1].r, _light_now[1].g, _light_now[1].b))
 	# What does not get its light from the lamps has to be told: the sea, and the windows of the houses.
 	var tone: Color = _light_now[4] * _light_now[5] + _light_now[6] * (_light_now[7] * 0.5)
-	if sea_paint: sea_paint.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
+	if sea_paint:
+		sea_paint.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
+		Models.shaded("falls").set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) / 1.06)
 	Models.windows(dark)
 	env.fog_light_color = _light_now[1]
 	_mist()
@@ -214,6 +216,7 @@ func _water() -> void:
 		var land := ground.shore()
 		sm.set_shader_parameter("shore", land[0])
 		sm.set_shader_parameter("shore_wide", land[1])
+		sm.set_shader_parameter("tint", ground.tints())
 		sm.set_shader_parameter("map_size", Vector2(MapData.W, MapData.SURFACE_H))
 	water.material_override = sm
 	sea_paint = sm
@@ -245,6 +248,7 @@ func _pools() -> void:
 	var land := ground.shore(true)
 	sm.set_shader_parameter("shore", land[0])
 	sm.set_shader_parameter("shore_wide", land[1])
+	sm.set_shader_parameter("tint", ground.tints(true))
 	sm.set_shader_parameter("map_size", Vector2(MapData.W, MapData.H - MapData.SURFACE_H))
 	sm.set_shader_parameter("origin", Vector2(0, MapData.SURFACE_H))
 	sm.set_shader_parameter("deep", Vector3(0.045, 0.155, 0.175))

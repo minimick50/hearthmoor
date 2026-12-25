@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 1: 6.12.0 is out and the live page is it. Next: look at every town and land by day and by night, and improve the weakest.
+**working** · session 1: 6.12.0 is out. On `next` for 6.13.0: Stiltwick stands over the water, water has colours of its own again, lilies and boats float, and the jungle has a real waterfall. Now furnishing the bare rooms upstairs.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 

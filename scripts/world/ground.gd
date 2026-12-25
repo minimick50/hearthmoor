@@ -171,6 +171,22 @@ func piece(box: Rect2i, zone := 0) -> ArrayMesh:
 	m.surface_set_material(0, Models.base_material())
 	return m
 
+## Water that has a colour of its own, as a small picture: a quarter of the size of the map, and see-through wherever the water is only water.
+func tints(caves := false) -> ImageTexture:
+	const K := 4
+	var top := MapData.SURFACE_H if caves else 0
+	var tall := MapData.H - MapData.SURFACE_H if caves else MapData.SURFACE_H
+	var im := Image.create_empty(MapData.W / K, tall / K, false, Image.FORMAT_RGBA8)
+	for t: Array in map.water_tints:
+		var at := Vector2(t[0], t[1] - top) / K
+		var r: float = t[2] / K
+		var col := Color(t[3])
+		for z in range(maxi(0, int(at.y - r)), mini(tall / K, int(at.y + r) + 2)): for x in range(maxi(0, int(at.x - r)), mini(MapData.W / K, int(at.x + r) + 2)):
+			var a := smoothstep(1.0, 0.72, Vector2(x + 0.5, z + 0.5).distance_to(at) / r)
+			var was := im.get_pixel(x, z)
+			if a > was.a: im.set_pixel(x, z, Color(col.r * a, col.g * a, col.b * a, a))
+	return ImageTexture.create_from_image(im)
+
 ## Two small pictures for the water shader: how much land there is close to each point, and further round it.
 ## The same for the caves, which are on the southern half of the map.
 func shore(caves := false) -> Array[ImageTexture]:

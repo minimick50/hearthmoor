@@ -76,7 +76,7 @@ static func _milk() -> void:
 			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:
 				var n := 0
 				for k: Array in [[0, 0], [-1, 0], [0, -1], [-1, -1]]: if wet.call(x + c[0] + k[0], z + c[1] + k[1]): n += 1
-				var ends := clampf(minf(z + c[1] - r[1], r[1] + r[3] - z - c[1]) / 8.0, 0.0, 1.0) if r[0] < 0 else 1.0
+				var ends := clampf(minf(z + c[1] - r[1], r[1] + r[3] - z - c[1]) / 8.0, 0.0, 1.0) * clampf((r[0] + r[2] - x - c[0]) / 6.0, 0.0, 1.0) if r[0] < 0 else 1.0
 				st.set_color(Color(Color("#8fdccb"), float(r[4]) * ends * (0.55 + 0.45 * n / 4.0)))
 				st.add_vertex(Vector3(Map.AT.x + x + c[0], -0.29, Map.AT.y + z + c[1]))
 	var mi := MeshInstance3D.new()

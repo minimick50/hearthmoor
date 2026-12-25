@@ -2,8 +2,8 @@ extends RefCounted
 ## The Sallowfen: a marsh south of Tallowgate, the stilt village of Stiltwick, and a drowned abbey.
 const T := MapData.T
 const AT := Vector2i(8, 252)
-## Where the punts stop: id, name, tile in the fen.
-const LANDINGS := [["village", "Stiltwick", 58, 45], ["boards", "The boards", 81, 16], ["abbey", "The drowned abbey", 21, 74], ["hesper", "Hesper's hut", 74, 60], ["south", "The south pools", 62, 103]]
+## Where the punts stop: id, name, tile in the fen. You get off on the tile south of it.
+const LANDINGS := [["village", "Stiltwick", 51, 48], ["boards", "The boards", 81, 16], ["abbey", "The drowned abbey", 21, 74], ["hesper", "Hesper's hut", 74, 60], ["south", "The south pools", 62, 103]]
 
 static func build(m: MapData) -> void:
 	var p := m.plot("The Sallowfen", AT.x, AT.y, 96, 112)
@@ -24,12 +24,13 @@ static func build(m: MapData) -> void:
 		p.building(h[0], h[1], h[2], h[3], [[h[4], h[5], h[6]]], "wall", T.WOOD, h[7]).roof["look"] = {"tint": h[7], "floors": 1, "roof": "thatch", "trim": "#4a4a34", "plaster": "#b8b49a"}
 		p.put("bed", h[0] + 1.5, h[1] + 2.0, 0, 1, 0, true)
 		p.put("table", h[0] + 4.5, h[1] + 1.5, 0, 1, 0, true)
+	_stilts(m, p)
 	p.obj("bank_chest", 44, 41)
 	p.obj("campfire", 48, 37)
 	for a: Array in [["bench", 46.5, 39.0], ["barrel_group", 52.5, 43.5], ["crate", 42.5, 36.5], ["lamp_post", 43.5, 33.5], ["lamp_post", 52.5, 34.5], ["trough", 50.5, 44.5], ["basket", 53.5, 32.5]]: p.put(a[0], a[1], a[2], 0, 1, 0, true)
 	p.npc("sedge", 46, 36, 2)
 	p.npc("tam", 51, 37, 2)
-	for a: Array in [[40, 35], [49, 42], [57, 34]]: p.npc("fen_folk", a[0], a[1], 4)
+	for a: Array in [[40, 35], [52, 41], [57, 34]]: p.npc("fen_folk", a[0], a[1], 4)
 	# Hesper's hut
 	p.building(80, 53, 7, 6, [[80, 56, MapData.WW]], "wall", T.DARKWOOD, "#3a5a3a").roof["look"] = {"tint": "#3a5a3a", "floors": 1, "roof": "thatch", "trim": "#2a4a2a", "plaster": "#a8b090", "sign": "frog_spit"}
 	p.obj("hesper_jars", 83, 53)
@@ -65,9 +66,9 @@ static func build(m: MapData) -> void:
 	pit.obj("diary_3", 17, 22)
 	p.link("crypt_stairs", 26, 90, 0, pit, "ladder_up", 10, 22)
 	# Animals, water and wood
-	for a: Array in [["bog_frog", 70, 18, 3], ["bog_frog", 58, 18, 3], ["bog_frog", 76, 40, 3], ["bog_frog", 66, 36, 3], ["bog_frog", 30, 34, 3], ["fen_leech", 12, 34, 3], ["fen_leech", 26, 36, 3], ["fen_leech", 14, 62, 3], ["fen_leech", 30, 62, 3], ["fen_leech", 24, 64, 3],
+	for a: Array in [["bog_frog", 70, 18, 3], ["bog_frog", 58, 18, 3], ["bog_frog", 76, 40, 3], ["bog_frog", 74, 34, 3], ["bog_frog", 22, 28, 3], ["fen_leech", 12, 34, 3], ["fen_leech", 20, 42, 3], ["fen_leech", 14, 62, 3], ["fen_leech", 30, 62, 3], ["fen_leech", 24, 64, 3],
 		["marsh_light", 56, 70, 4], ["marsh_light", 62, 74, 4], ["marsh_light", 44, 68, 4], ["marsh_light", 50, 72, 4], ["drowned", 16, 74, 3], ["drowned", 28, 75, 3], ["drowned", 12, 97, 2], ["drowned", 32, 90, 2], ["drowned", 22, 101, 3], ["drowned", 26, 84, 2], ["fen_hag", 76, 84, 3], ["fen_hag", 80, 82, 3], ["fen_hag", 74, 92, 3], ["reed_stalker", 58, 104, 3], ["reed_stalker", 66, 106, 3], ["reed_stalker", 34, 106, 3], ["ringer", 19, 88, 2], ["ringer", 24, 80, 2]]: p.npc(a[0], a[1], a[2], a[3])
-	for l: Array in LANDINGS: p.obj("punt_stop", l[2], l[3], 0, {"travel": ["punt", l[0]]})
+	for l: Array in LANDINGS: p.obj("punt_stop", l[2], l[3], 0, {"travel": ["punt", l[0]], "dy": 0.57 if p.g(l[2], l[3]) == T.WATER else 0.0})
 	for a: Array in [["fish_eel", 26, 26], ["fish_eel", 66, 26], ["fish_eel", 25, 46], ["fish_eel", 52, 63], ["fish_pike", 66, 70], ["fish_pike", 46, 85], ["fish_pike", 78, 68]]: _water(m, p, a[0], a[1], a[2])
 	for a: Array in [[10, 44], [6, 38], [88, 46], [86, 42], [30, 101], [24, 105]]: _near(m, p, "bog_oak", a[0], a[1])
 	p.scatter("willow", 4, 14, 88, 94, 26, 4, [T.BOG, T.MOSS])
@@ -79,6 +80,34 @@ static func build(m: MapData) -> void:
 	p.area("The Sallowfen", 0, 0, 96, 112, "fen", "fen")
 	p.area("Stiltwick", 32, 24, 32, 24)
 	p.area("The Drowned Abbey", 10, 76, 26, 24)
+
+## The village stands over the marsh: water all round and right up into the middle, boards round the edge, and planks wherever a way led in.
+static func _stilts(m: MapData, p: Plot) -> void:
+	var deck := Rect2i(34, 26, 28, 20)
+	var way := [T.DARKWOOD, T.MUD]
+	for z in range(17, 56): for x in range(25, 72):
+		if deck.has_point(Vector2i(x, z)): continue
+		var far := pow(absf(x + 0.5 - 48.0) / 20.5, 3.0) + pow(absf(z + 0.5 - 36.0) / 16.0, 3.0) + sin(x * 0.9 + z * 0.4) * 0.10 + sin(z * 1.1 - x * 0.3) * 0.08
+		if far >= 1.0: continue
+		if p.g(x, z) in way: p.dock(x, z, 0 if z < 30 else 90)
+		elif p.g(x, z) != T.DOCK: p.rect(x, z, 1, 1, T.WATER)
+	for x in range(deck.position.x, deck.end.x): for z in [deck.position.y, deck.end.y - 1]: p.dock(x, z)
+	for z in range(deck.position.y + 1, deck.end.y - 1): for x in [deck.position.x, deck.end.x - 1]: p.dock(x, z, 90)
+	# Where the punts come in.
+	for x in range(45, 50): p.dock(x, 40)
+	for z in range(41, 45): p.dock(45, z, 90); p.dock(49, z, 90)
+	p.rect(46, 41, 3, 5, T.WATER)
+	# And the last of the boards, where the fog begins.
+	for z in range(46, 49): for x in range(57, 60): p.dock(x, z, 90)
+	for z in range(46, 50): p.dock(53, z, 90)
+	for x in range(50, 53): p.dock(x, 49)
+	for z in range(deck.position.y + 1, deck.end.y): for x in range(deck.position.x + 1, deck.end.x):
+		if not (x in [46, 47, 48, 49] and z >= 41): m.firm[(p.z0 + z) * (MapData.W + 1) + p.x0 + x] = true
+	p.tint_water(48, 36, 19, "#6f9068")
+	for a: Array in [["punt", 47.4, 43.0, 90], ["punt", 63.4, 34.0, 86], ["punt", 32.4, 33.5, 94], ["boat_raft", 40.0, 47.6, 8]]: p.put(a[0], a[1], a[2], a[3])
+	for a: Array in [[46.1, 45.4], [48.9, 45.4], [62.2, 36.0], [62.2, 32.0], [33.8, 31.5], [33.8, 35.5]]: p.put("rope_post", a[0], a[1], 0, 1.0)
+	for a: Array in [[31.0, 29.0], [30.2, 42.0], [38.4, 49.4], [43.6, 50.6], [55.4, 50.6], [65.6, 32.2], [66.0, 44.0], [44.0, 22.6], [36.4, 22.8], [58.0, 21.6]]: p.put("j_lily", a[0], a[1], int(a[0] * 57) % 360)
+	for a: Array in [[29.4, 35.4], [31.6, 47.0], [48.2, 50.4], [58.6, 49.8], [67.0, 38.0], [64.4, 27.0], [50.6, 21.2], [40.4, 21.4], [32.6, 24.0]]: for k in 3: p.put("reeds", a[0] + sin(a[0] + k * 2.1) * 0.8, a[1] + cos(a[1] + k * 1.7) * 0.7, k * 110, 1.0 + 0.15 * k, -0.5)
 
 static func build_late(m: MapData) -> void: m.path([[92, 245], [92, 253]], 3, T.DARKWOOD)
 

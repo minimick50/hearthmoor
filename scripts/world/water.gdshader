@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 uniform sampler2D shore : filter_linear, repeat_disable;
 uniform sampler2D shore_wide : filter_linear, repeat_disable;
+uniform sampler2D tint : filter_linear, repeat_disable, hint_default_transparent;    // water with a colour of its own
 uniform vec2 map_size = vec2(256.0, 128.0);
 uniform vec2 origin = vec2(0.0);    // where the two pictures start on the map
 uniform float bright = 1.0;
@@ -34,7 +35,8 @@ void fragment() {
 	float near = 1.0 - clamp(length(world_pos - CAMERA_POSITION_WORLD) / 55.0, 0.0, 1.0);
 	float depth = smoothstep(0.02, 0.55, s.y);
 	float swell = sin(w.x * 0.33 + TIME * 0.6 + sin(w.y * 0.22) * 1.6) * 0.5 + sin(w.y * 0.42 - TIME * 0.45 + sin(w.x * 0.3)) * 0.5;
-	vec3 c = mix(deep, shallow, depth) * (1.0 + 0.07 * swell);
+	vec4 own = texture(tint, w / map_size);
+	vec3 c = (mix(deep, shallow, depth) * (1.0 - own.a) + own.rgb * mix(0.50, 0.88, depth)) * (1.0 + 0.07 * swell);
 	float r = ripple(vec2(w.x * 0.9, w.y * 1.35), TIME);
 	c += vec3(0.13, 0.16, 0.16) * bright * smoothstep(0.86, 0.98, r) * near * (0.45 + 0.55 * depth);
 	c -= vec3(0.03, 0.03, 0.02) * smoothstep(0.35, 0.0, r) * near;

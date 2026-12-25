@@ -59,6 +59,8 @@ var plots: Dictionary = {}
 var sea_rocks: Array[Array] = []
 ## Planks that are not down at the water: how high they are at their west and east ends, by tile.
 var decks := {}
+## Corners of the ground that stay level however close the water is, for places that are built over it.
+var firm := {}
 ## Hills: x, z, radius x, radius z, height.
 var hills: Array[Array] = []
 ## Coloured water: x, z, radius, colour.
@@ -799,7 +801,7 @@ func _heights() -> void:
 			var k := 1.0 if i in [-1, 0] and j in [-1, 0] else 0.45
 			all += k
 			if inside(x + i, z + j) and not ground[(z + j) * W + x + i] in [T.WATER, T.DOCK]: land += k
-		if land < all: heights[z * vw + x] = lerpf(-0.95, maxf(heights[z * vw + x], 0.0), smoothstep(0.18, 0.80, land / all))
+		if land < all and not firm.has(z * vw + x): heights[z * vw + x] = lerpf(-0.95, maxf(heights[z * vw + x], 0.0), smoothstep(0.18, 0.80, land / all))
 	# Pools in caves have the same soft banks, except where somebody has laid a floor right up to the water.
 	var soft := {}
 	for z in range(SURFACE_H + 2, H - 2): for x in range(2, W - 2):
@@ -1181,6 +1183,13 @@ func chunk_of(t: Vector2i) -> int:
 	if id > 0 and zones[id - 1].kind == "up": return id << 20
 	return (id << 20) | ((t.y / CHUNK) << 10) | (t.x / CHUNK)
 
+## Things that float, and how far above the water they sit. On land they are put down like anything else.
+const FLOATS := {"j_lily": 0.0, "sands_lily": 0.03, "boat": -0.14, "boat_raft": -0.12, "punt": -0.06}
+func _stands(model: String, d: Array) -> float:
+	if model == "dock": return 0.0
+	if FLOATS.has(model) and g(int(d[0]), int(d[1])) == T.WATER: return (-0.32 if d[1] < SURFACE_H else -0.22) + FLOATS[model] - float(d[4])
+	return height(d[0], d[1])
+
 func _sort_decor() -> void:
 	chunks.clear()
 	for model: String in decor:
@@ -1188,7 +1197,7 @@ func _sort_decor() -> void:
 			var key := chunk_of(Vector2i(clampi(int(d[0]), 0, W - 1), clampi(int(d[1]), 0, H - 1)))
 			if not chunks.has(key): chunks[key] = {}
 			if not chunks[key].has(model): chunks[key][model] = PackedFloat32Array()
-			var y := (0.0 if model == "dock" else height(d[0], d[1])) + float(d[4])
+			var y := _stands(model, d) + float(d[4])
 			var rows: PackedFloat32Array = chunks[key][model]
 			rows.append_array(PackedFloat32Array([d[0], y, d[1], deg_to_rad(d[2]), d[3]]))
 			chunks[key][model] = rows
