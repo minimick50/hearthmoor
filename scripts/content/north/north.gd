@@ -5,6 +5,7 @@ const Map := preload("map.gd")
 const Rows := preload("rows.gd")
 const Greyoak := preload("greyoak.gd")
 const Post := preload("post.gd")
+const Toll := preload("toll.gd")
 const Brood := preload("brood.gd")
 const Eastbank := preload("eastbank.gd")
 const Critic := preload("critic.gd")
@@ -99,6 +100,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"elder_hollow", "bundle", "brood_nest", "web_strand", "web_wall_1", "web_wall_2", "web_wall_3": return Brood.act(o, opt)
 		"kiln", "cold_camp", "mushroom_ring", "fox_marks", "fox_start": Greyoak.act(o, opt)
 		"goblin_postbox", "goblin_stall", "framed_threat", "letterbox", "snib_totem": Post.act(o, opt)
+		"snib_toll", "snib_slab": Toll.act(o, opt)
 		"pithead_lift", "deep_lift", "tunnel_mouth", "card_table", "canary_post", "tea_urn", "pie_cart": Eastbank.act(o, opt)
 		"lock_stall": Game.hud.open_shop("colm")
 		"carved_rock", "star_stone", "ogre_table", "grumbolds_pot", "haulage_door": return Critic.act(o, opt)
@@ -118,6 +120,7 @@ func npc_act(n: Npc, opt: String) -> bool:
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	match who:
 		"banker", "snib", "grubble": await Post.talk(t, who)
+		"toll_snib": await Toll.talk(t)
 		"archer":
 			await t.npc("Feet apart. Breathe out. Then let go. Of the string, I mean. Not in general.")
 			if await t.ask(["What have you got?", "Goodbye."]) == 0: t.leave(); Game.hud.open_shop("bows")
@@ -254,6 +257,7 @@ static func calm() -> void:
 ## Things that look different as time goes by: mushroom rings, camps, reviews.
 static func paint() -> void:
 	Greyoak.paint()
+	Toll.paint()
 	Critic.paint()
 
 func started() -> void:

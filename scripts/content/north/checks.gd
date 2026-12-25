@@ -58,6 +58,25 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	t.fresh(20)
 	k.started()
 	t.check(DB.NPCS.goblin.has("aggro"), "snibs are fierce at first")
+	# The toll beside the road: a coin a day, four coins change, and a slab for each of the first four days.
+	var Toll := preload("toll.gd")
+	t.check(not DB.NPCS.toll_snib.has("aggro") and w.of("snib_slab").size() == 4, "the snibs at the toll leave people alone")
+	t.check(w.of("snib_slab").all(func(o: WorldObject) -> bool: return not o.visible), "there's no road to start with")
+	Game.remove_item("coins", Game.count("coins"))
+	k.act(_obj("snib_toll"), "Pay-toll")
+	t.check(Toll.days() == 0, "nobody pays without a coin")
+	Game.add_item("coins", 10)
+	await t.talk("toll_snib", {"Here's a coin": 1})
+	t.check(Toll.days() == 1 and Game.count("coins") == 13 and w.of("snib_slab").filter(func(o: WorldObject) -> bool: return o.visible).size() == 1, "one coin, four back, and one slab")
+	k.act(_obj("snib_toll"), "Pay-toll")
+	t.check(Toll.days() == 1 and Game.count("coins") == 13, "once a day is enough")
+	var clock_was := Game.clock
+	for i in 4:
+		Game.clock += Hours.LONG
+		k.act(_obj("snib_toll"), "Pay-toll")
+	t.check(Toll.days() == 5 and w.of("snib_slab").all(func(o: WorldObject) -> bool: return o.visible), "after four days there's a road")
+	Game.clock = clock_was
+	Game.remove_item("coins", Game.count("coins"))
 	await t.talk("banker", {"wrong with the letters": 1, "get the mail back": 1})
 	t.check(not Quest.started("post"), "the ledger comes first")
 	Game.quests["ledger"] = 100

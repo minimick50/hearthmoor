@@ -13,6 +13,8 @@ const STARS := [[109, 54], [108, 52], [109, 50], [116, 55], [115, 57], [117, 53]
 ## The hollow tree covers four by four tiles from here.
 const HOLLOW := Vector2i(26, 40)
 const LIFT := Vector2i(97, 12)
+const TOLL := Vector2i(49, 29)
+const SLABS := [[50, 30], [50, 28], [50, 31], [50, 27]]
 const TABLE := Vector2i(112, 52)
 
 # Inside the Rootcellar, counted from its corner.
@@ -132,6 +134,11 @@ static func _snibtown(m: MapData, p: Plot) -> void:
 	m.block(33, 25, 1, 1)
 	p.dress(["bone_bits", "pebbles", "twig", "bone_bits"], 16, 14, 18, 16, 40, [T.DIRT])
 	p.label("Snibtown", 25, 27)
+	# A toll, as near the north road as they could agree on.
+	p.blob(50.5, 29.5, 4.2, 3.4, T.DIRT, 0.22)
+	m.obj("snib_toll", TOLL.x, TOLL.y, 0, {})
+	for i in 4: _obj(m, "snib_slab", SLABS[i][0], SLABS[i][1], {"slab": i})
+	for q: Array in [[48, 31], [53, 31], [51, 26], [47, 28]]: p.npc("toll_snib", q[0], q[1], 2)
 	p.area("Snibtown", 15, 13, 21, 19, "snib")
 
 # ---------------------------------------------------------------- the pithead at Ironback

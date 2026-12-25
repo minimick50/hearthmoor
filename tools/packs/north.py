@@ -133,6 +133,42 @@ def props(P, g):
         m.box((-.02, -.225, .9), (.22, .02, .15), "#efe6cf", (0, 6, 0)); m.box((.28, 0, 1.12), (.03, .05, .3), "#d8b040", (0, 12, 0)); m.box((.35, 0, 1.24), (.14, .03, .1), "#d8b040", (0, 12, 0))
         for x in (-1, 1): m.poly([(0, 0), (x * .22, .1), (0, .13)][::x], .04, "#6f9a3c", pos=(-.03 + x * .24, 0, 1.0))
     @add
+    def snib_toll(m):
+        """A curtain pole across two sticks, with most of the curtain still on it, and somewhere to put the money."""
+        BRASS = dye("#d8b040", "metal"); CLOTH = dye("#c98aa0", "cloth"); STICK = shade(BARK, .8)
+        for x, a in ((-1.18, -4), (.52, 5)):
+            m.cyl((x, 0, 0), .085, .062, .98, STICK, 8, (3, a, 0), base=True)
+            for s in (-1, 1): m.cyl((x + a * .016, 0, .93), .052, .03, .34, STICK, 7, (0, a + s * 27, 0), base=True)
+            for k in range(3): m.ball((x + (k - 1) * .17, .1 * (-1) ** k, .03), .13 - .02 * k, shade(STONE, .85 + .1 * k), (1.1, 1, .7), 1, .08)
+        m.cyl((-.32, 0, 1.06), .042, .042, 2.35, WOOD, 10, (0, 91.5, 0))
+        for x, z in ((-1.55, 1.09), (.91, 1.03)): m.ball((x, 0, z), .1, BRASS, sub=2); m.ring((x + (.09 if x < 0 else -.09), 0, z), .055, .02, shade(BRASS, .8), 12, 6, (0, 90, 0))
+        for i in range(7): m.ring((-.98 + i * .19, 0, 1.055 - i * .004), .062, .012, shade(BRASS, .9), 12, 5, (0, 82 + 5 * (i % 4), 0))
+        # The curtain, in folds. It has been cut from, more than once.
+        w = 25; drop = lambda i: .52 + .09 * math.sin(i * .9) - (.2 if 15 < i < 20 else 0)
+        P0 = [(-1.0 + i * .0485, .05 * math.sin(i * 1.55), .985) for i in range(w)]; P1 = [(-1.02 + i * .0505, .085 * math.sin(i * 1.55 + .3), .985 - drop(i)) for i in range(w)]
+        for i in range(w - 1):
+            c = shade(CLOTH, .92 + .16 * (math.sin(i * 1.55) > 0)); t = "#efe2c0" if i % 6 < 2 else c
+            mid0, mid1 = [tuple(a[k] + (b[k] - a[k]) * .82 for k in range(3)) for a, b in ((P0[i], P1[i]), (P0[i + 1], P1[i + 1]))]
+            for A, B, C, D, col in ((P0[i], P0[i + 1], mid1, mid0, t), (mid0, mid1, P1[i + 1], P1[i], "#5a7f4a")): m._add([A, B, C, D], [(0, 1, 2, 3), (3, 2, 1, 0)], col, "vc")
+        # The sign, nailed on upside down once and then turned round, so it has two sets of nails.
+        m.box((.52, -.12, .66), (.62, .05, .34), dye("#a67c4c", "grain"), (0, -7, 0))
+        for x, z in ((.28, .8), (.77, .74), (.27, .56), (.76, .5)): m.ball((x, -.15, z), .017, IRON)
+        ink = "#3a2230"; q = lambda x, z, l, a: m.box((.52 + x, -.149, .66 + z - x * .12), (.028, .012, l), ink, (0, a, 0))
+        q(-.2, 0, .17, -3); q(-.2, .085, .13, 84); m.ring((.465, -.15, .675), .052, .014, ink, 12, 4, (90, 0, 0)); q(.05, -.01, .17, 4); q(.085, -.09, .09, 80)
+        q(.165, 0, .16, -5); [q(.2, z, .08, 86) for z in (.075, 0, -.075)]
+        # A crate for a desk: a jar, a coin in it, a flowerpot for the clerk.
+        m.box((1.16, .05, .25), (.52, .44, .5), dye("#93693c", "grain")); [m.box((1.16, .05 + y, z), (.56, .05, .07), DWOOD) for y in (-.215, .215) for z in (.06, .44)]
+        m.lathe([(0, 0), (.085, 0), (.095, .03), (.095, .17), (.07, .2), (.07, .23)], "#bfe0dc", 12, (1.06, -.02, .5)); m.ring((1.06, -.02, .73), .07, .012, "#e2f2ee", 12, 5); m.cyl((1.06, -.02, .525), .036, .036, .012, BRASS, 10, (14, 8, 0))
+        m.box((1.28, .06, .515), (.2, .26, .03), "#8a4a58", (0, 0, 14)); m.box((1.28, .06, .535), (.18, .24, .02), "#f0e8d2", (0, 0, 14)); [m.box((1.28, .06 + (i - 1) * .06, .548), (.12, .012, .004), ink, (0, 0, 14)) for i in range(3)]
+    @add
+    def snib_slab(m):
+        """One slab of a road. They have put a flower in the corner."""
+        m.box((0, 0, .03), (.86, .86, .1), dye("#a8a49c", "rock"), (0, 0, 4), top=.95)
+        for x, y, r in ((-.47, .2, .06), (.46, -.3, .07), (.3, .48, .05), (-.3, -.47, .055)): m.ball((x, y, .02), r, shade(STONE, .9), (1, 1, .6), 1, .08)
+        for a in range(5): m.poly([(0, 0), (.035, .07), (0, .15), (-.035, .07)], .012, "#5a7f3a", pos=(-.42, -.4, 0), rot=(24, 0, a * 72))
+        m.cyl((-.42, -.4, 0), .008, .007, .24, "#5a7f3a", 5, (6, 5, 0), base=True); m.ball((-.4, -.425, .25), .026, "#e8b83a", sub=1)
+        for a in range(6): m.ball((-.4 + cos(a * 60) * .045, -.425 + sin(a * 60) * .045, .25), .026, "#f0e6f4", (1, 1, .5), 1)
+    @add
     def letterbox(m):
         m.cyl((0, 0, 0), .05, .05, .62, DWOOD, 5, (0, 5, 0), base=True); m.box((.05, 0, .76), (.34, .3, .26), WOOD, (0, 6, 0)); m.box((.05, -.16, .8), (.22, .02, .05), "#1a1210", (0, 6, 0)); m.poly([(-.2, 0), (.2, 0), (0, .16)], .34, shade(RED, .9), pos=(.04, 0, .88), rot=(0, 6, 0)); m.box((.1, -.17, .7), (.13, .015, .1), "#efe6cf", (0, 14, 0))
     @add
