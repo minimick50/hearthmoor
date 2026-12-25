@@ -68,7 +68,7 @@ static func build(m: MapData) -> void:
 	pit.obj("diary_3", 17, 22)
 	p.link("crypt_stairs", 26, 90, 0, pit, "ladder_up", 10, 22)
 	# Animals, water and wood
-	for a: Array in [["bog_frog", 70, 18, 3], ["bog_frog", 58, 18, 3], ["bog_frog", 76, 40, 3], ["bog_frog", 74, 34, 3], ["bog_frog", 22, 28, 3], ["fen_leech", 12, 34, 3], ["fen_leech", 20, 42, 3], ["fen_leech", 14, 62, 3], ["fen_leech", 30, 62, 3], ["fen_leech", 24, 64, 3],
+	for a: Array in [["bog_frog", 70, 18, 3], ["bog_frog", 58, 18, 3], ["bog_frog", 76, 40, 3], ["bog_frog", 74, 34, 3], ["bog_frog", 19, 34, 3], ["fen_leech", 12, 34, 3], ["fen_leech", 22, 37, 3], ["fen_leech", 14, 62, 3], ["fen_leech", 30, 62, 3], ["fen_leech", 24, 64, 3],
 		["marsh_light", 56, 70, 4], ["marsh_light", 62, 74, 4], ["marsh_light", 44, 68, 4], ["marsh_light", 50, 72, 4], ["drowned", 16, 74, 3], ["drowned", 28, 75, 3], ["drowned", 12, 97, 2], ["drowned", 32, 90, 2], ["drowned", 22, 101, 3], ["drowned", 26, 84, 2], ["fen_hag", 76, 84, 3], ["fen_hag", 80, 82, 3], ["fen_hag", 74, 92, 3], ["reed_stalker", 58, 104, 3], ["reed_stalker", 66, 106, 3], ["reed_stalker", 34, 106, 3], ["ringer", 19, 88, 2], ["ringer", 24, 80, 2]]: p.npc(a[0], a[1], a[2], a[3])
 	for l: Array in LANDINGS: p.obj("punt_stop", l[2], l[3], 0, {"travel": ["punt", l[0]], "dy": 0.57 if p.g(l[2], l[3]) == T.WATER else 0.0})
 	for a: Array in [["fish_eel", 26, 26], ["fish_eel", 66, 26], ["fish_eel", 25, 46], ["fish_eel", 52, 63], ["fish_pike", 66, 70], ["fish_pike", 46, 85], ["fish_pike", 78, 68]]: _water(m, p, a[0], a[1], a[2])

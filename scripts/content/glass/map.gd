@@ -56,7 +56,7 @@ static func _ground(p: Plot) -> void:
 	p.blob(24, 0, 27, 6, T.WATER, 0.15)
 	p.blob(55, 20, 9, 5, T.WATER, 0.08)
 	p.blob(49, 17, 4, 3, T.WATER, 0.1)
-	p.tint_water(55, 20, 12, "#a8e0e8")
+	p.tint_water(55, 20, 12, "#4ccfd8")
 	p.rect(0, 47, 6, 7, T.SAND)
 	for h: Array in [[15, 16, 13, 12, 5.5], [112, 21, 19, 18, 4.2], [92, 100, 15, 9, 3.0], [16, 95, 15, 13, 4.0], [44, 100, 14, 7, 2.8], [104, 38, 13, 9, 2.6], [76, 12, 12, 9, 3.4], [44, 76, 11, 9, 2.6], [PIT.x, PIT.y, 31, 30, 7.0]]: p.hill(h[0], h[1], h[2], h[3], h[4])
 	# Roads. The ends in the north and the east are for the Kettle Hills and the Forfeit.
