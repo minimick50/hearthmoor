@@ -359,7 +359,7 @@ def moth():
             w._add([(x*cx, cy, lift(cx)+z+thick)]+up+[(x*cx, cy, lift(cx)+z)]+dn, [(0, 1+k, 1+(k+1) % n) for k in range(n)]+[(n+1, n+2+(k+1) % n, n+2+k) for k in range(n)]+[(1+k, n+2+k, n+2+(k+1) % n, 1+(k+1) % n) for k in range(n)], col, mat, tex="fur")
         def button(a, b, r, z):
             z += lift(a); w.cyl((x*a, b, z), r, r, .010, W, 12, mat="wing", tex="flat"); w.ring((x*a, b, z+.006), r*.86, r*.16, G, 12, 4, mat="wing", tex="flat"); [w.box((x*(a+dx*r*.30), b+dy*r*.30, z+.006), (r*.22, r*.22, .006), K) for dx in (-1, 1) for dy in (-1, 1)]
-        plate(HIND, -.010, K, "vc", 1.07, .005); plate(HIND, -.006, G, "body", .96, .006); plate(FORE, .000, K, "vc", 1.055, .005); plate(FORE, .004, W, "body", .965, .006)
+        plate(HIND, -.010, K, "vc", 1.07, .005); plate(HIND, -.006, G, "body", .96, .006); plate(FORE, .000, K, "vc", 1.055, .005); plate(FORE, .004, W, "body", .965, .006); plate(HIND, -.014, D, "body", .95, .005); plate(FORE, -.004, D, "body", .955, .005); [w.ball((x*a_, b_, lift(a_)+z_), r_, W, (1, 1, .16), 2, mat="wing", tex="flat") for a_, b_, z_, r_ in ((.215, -.130, -.003, .034), (.165, .150, -.013, .028))]
         for k in range(4): a = .30-.052*k; w.ball((x*(a+.030), -.232+.030*k*(k > 0)-.012*(k == 3), lift(a)+.012), .013, W, (1, 1, .4), 1, mat="wing")
         for k in range(4): a = math.radians(-20+34*k); w.ball((x*(.165+math.cos(a)*.082), .150+math.sin(a)*.092, lift(.2)+.002), .011, W, (1, 1, .4), 1, mat="wing")
         [w.loft(tube([(x*.03, -.02, .012), (x*(ex*.5), ey*.55, lift(ex*.5)+.012), (x*ex, ey, lift(ex)+.010)], [.004, .0035, .0015], 4), K) for ex, ey in ((.20, -.24), (.32, -.20), (.30, -.09))]
