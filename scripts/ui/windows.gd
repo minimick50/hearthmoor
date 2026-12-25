@@ -958,7 +958,8 @@ func open_plans() -> void:
 	g.columns = 6
 	v.add_child(g)
 	var pids: Array = House.SPOTS.keys()
-	pids.sort_custom(func(a: String, b: String) -> bool: return int(House.BUILDS[House.SPOTS[a][0]][mini(House.tier(a), House.BUILDS[House.SPOTS[a][0]].size() - 1)][1]) < int(House.BUILDS[House.SPOTS[b][0]][mini(House.tier(b), House.BUILDS[House.SPOTS[b][0]].size() - 1)][1]))
+	var level := func(p: String) -> int: var l: Array = House.BUILDS[House.SPOTS[p][0]]; return int(l[mini(House.tier(p), l.size() - 1)][1])
+	pids.sort_custom(func(a: String, b: String) -> bool: return level.call(a) < level.call(b) or (level.call(a) == level.call(b) and a < b))
 	for pid: String in pids:
 		var list: Array = House.BUILDS[House.SPOTS[pid][0]]
 		var t := House.tier(pid)

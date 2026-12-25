@@ -15,7 +15,13 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Game.xp_gained.connect(_learned)
 
-func hitsplat(e: Mover, n: int) -> void: splats.append([e, n, 0.0, randf_range(-8, 8)])
+## Several blows at once stand next to each other, and not on top of each other.
+func hitsplat(e: Mover, n: int) -> void:
+	var near: Array = splats.filter(func(s: Array) -> bool: return is_same(s[0], e) and s[2] < 0.55)
+	var x := randf_range(-5.0, 5.0)
+	for side: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0]:
+		if near.all(func(s: Array) -> bool: return absf(float(s[3]) - side) > 19.0): x += side; break
+	splats.append([e, n, 0.0, x])
 ## A word that jumps up over somebody's head.
 func shout(e: Mover, what: String, col: Color) -> void: splats.append([e, 0, 0.0, 0.0, what, col])
 ## Somebody has pointed at a place: [who, where, how long ago].
