@@ -58,8 +58,9 @@ static func build(m: MapData) -> void:
 	for a: Array in [[33, 61], [40, 59]]: _shore(m, p, "fish_regal", a[0], a[1])
 	for i in COURSE.size(): p.obj("la_step_%d" % i, COURSE[i][0], COURSE[i][1], 1 if COURSE[i][0] != COURSE[i][2] else 0, {"step": i})
 	for i in PLINTHS.size(): p.obj("la_plinth", PLINTHS[i][0], PLINTHS[i][1], 0, {"k": i})
-	for a: Array in [["trap_log", 63, 41], ["trap_log", 67, 32], ["trap_log", 6, 40]]: p.obj(a[0], a[1], a[2])
-	for a: Array in [["la_hare", 43, 14, 5], ["la_hare", 46, 25, 4], ["la_hare", 27, 20, 4], ["la_hare", 9, 44, 4], ["la_badger", 65, 40, 5], ["la_badger", 66, 28, 4], ["la_badger", 7, 39, 4]]: p.npc(a[0], a[1], a[2], a[3])
+	for a: Array in [["trap_log", 63, 41], ["trap_log", 67, 32], ["trap_log", 64, 35], ["trap_log", 67, 38], ["trap_log", 6, 40]]: p.obj(a[0], a[1], a[2])
+	for a: Array in [["la_hare", 43, 14, 5], ["la_hare", 46, 25, 4], ["la_hare", 27, 20, 4], ["la_hare", 9, 44, 4], ["la_hare", 46, 17, 4], ["la_hare", 41, 11, 4], ["la_hare", 48, 21, 4],
+		["la_badger", 65, 40, 4], ["la_badger", 66, 35, 4], ["la_badger", 63, 37, 4], ["la_badger", 66, 28, 4], ["la_badger", 7, 39, 4], ["la_badger", 9, 42, 4]]: p.npc(a[0], a[1], a[2], a[3])
 	# People who have finished
 	for a: Array in [["la_barnaby", 41, 38, 1], ["la_hesper", 38, 16, 2], ["la_nock", 58, 24, 2], ["la_mabel", 26, 38, 3], ["la_crabtree", 36, 57, 1], ["la_knight", 30, 38, 4], ["la_knight", 48, 40, 4], ["la_knight", 22, 40, 4], ["la_knight", 36, 21, 4]]: p.npc(a[0], a[1], a[2], a[3])
 	for a: Array in [[42, 37, 180], [47, 36, 200], [56, 26, 120], [28, 37, 160], [64, 27, 230], [31, 57, 200], [8, 47, 140]]: p.put("la_deckchair", a[0] + 0.5, a[1] + 0.5, a[2], 1, 0, true)
