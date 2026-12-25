@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 4: 6.19.0 is out and was checked. Nothing uncommitted.
+**finished** · session 4: 6.20.0 is out and was checked. Nothing uncommitted. Next: the open items under "What needs it most".
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -52,6 +52,9 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
+- [ ] **The furniture next to the new beds.** `f_chair_1`, the cupboard, the wardrobe and the other house furniture are plainer than the bed, table and chair that were made again in 6.19 (`tools/build_props.py`).
+- [ ] **The rest of a new player's first two hours.** Session 4 played the first quarter of an hour (`new.sh` in the toolbox) and looked at what there is to fight up to level 9. Go on from there: levels 9 to 20, the first quests in order, the first dungeon.
+- [ ] **The Windows download** is 96.3 MB, and GitHub takes no single file over 100. Before it gets there, put it up another way (two parts, or without what the game never loads). Never by making anything look worse.
 - [x] **Speed.** Sessions 1 to 4 took a picture in the browser from about 27 ms to 12 (`webprof.sh`, `webprofstart.js`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left is Godot itself: `docs/plan.md`, 6.19, says what was tried.
 - [x] **Rooms with little in them.** Session 4: `Homes._upstairs`, and the Tallyman's halls and Miss Finch's rooms by hand.
 - [x] **Animals that are fine but plain.** Session 4.
@@ -61,6 +64,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 4, later. 6.20.0.** Food that catches on the fire can be saved, and so can iron with dirt in it (seven of a new player's first eight fish used to burn). The snibs have a toll beside the north road, for fighters between level 3 and 9, who had nobody safe to fight. Small additions no longer shuffle every bush and boulder in the world (`Pack.build_last`).
 - **Session 4, 25 December. 6.19.0.** The upper floors of inns and houses are furnished, and eight rugs that had been under the floor since they were laid can be seen. Beds have quilts, chairs and tables were made again, and 25 chairs that had their backs to the table were turned round. The goose, the parade ant, the glass beetle and the glass viper were made again. The start in the browser is a quarter of a second shorter; two bigger ideas for it were tried and left (`docs/plan.md`, 6.19).
 - **Session 3, 25 December. 6.18.0.** All 1,063 things and 541 people and animals were looked at. The statues were the weakest: they're made of the game's own people now, and so are the glass travellers, the two children in the ice and the scarecrow (`tools/statues.py`). The training dummies were made again.
 - **Session 3, 25 December. 6.17.0.** Every named place was looked at, and what was weakest was put right: round rooms are round, pools have kerbs, carpets have borders, paving has smooth edges, and the lighthouse looks out over the sea. Six animals that were older than the rest were made again, and everything on four legs has shoulders. Level 97, the bosses and the boat were gone over: fights are timed once, and tall monsters talk under the compass.
