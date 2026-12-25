@@ -1219,9 +1219,21 @@ func _stands(model: String, d: Array) -> float:
 	if FLOATS.has(model) and g(int(d[0]), int(d[1])) == T.WATER: return (-0.32 if d[1] < SURFACE_H else -0.22) + FLOATS[model] - float(d[4])
 	return height(d[0], d[1])
 
+## Nobody sits with their back to the table.
+func _turn_chairs() -> void:
+	var tables: Array[Vector2] = []
+	for kind: String in decor: if kind.contains("table"): for d: Array in decor[kind]: tables.append(Vector2(d[0], d[1]))
+	for kind: String in ["chair", "fc_chair", "named_chair"]:
+		for d: Array in decor.get(kind, []):
+			var at := Vector2(d[0], d[1])
+			var near := Vector2.INF
+			for t in tables: if at.distance_to(t) < minf(1.45, at.distance_to(near)): near = t
+			if near != Vector2.INF and Vector2(sin(deg_to_rad(d[2])), cos(deg_to_rad(d[2]))).dot((near - at).normalized()) < -0.5: d[2] = float(d[2]) + 180.0
+
 const QUILTS := ["bed", "bed_b", "bed_c", "bed_d"]
 func _sort_decor() -> void:
 	chunks.clear()
+	_turn_chairs()
 	var beds := 0
 	for kind: String in decor:
 		for d: Array in decor[kind]:

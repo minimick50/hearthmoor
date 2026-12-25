@@ -202,7 +202,7 @@ static func _shops(p: Plot) -> void:
 	# the smithy
 	_house(p, 37, 58, 8, 8, [[44, 61, E]], T.STONE, {"tint": "#54565a", "sign": "caravan_sabre", "stone": "#d0ae80"}, "stonewall")
 	p.obj("furnace", 38, 58); p.obj("anvil", 40, 62); p.obj("anvil", 42, 62); p.npc("hamm", 42, 60, 1)
-	for a: Array in [["weapon_rack", 41.5, 65.4, 0], ["barrel", 37.5, 64.5, 0], ["crate", 38.5, 65.4, 0], ["weapon_rack", 43.5, 58.6, 180]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	for a: Array in [["weapon_rack", 41.5, 65.4, 0], ["barrel", 37.5, 64.5, 0], ["crate", 38.5, 65.4, 0], ["weapon_rack", 43.5, 58.6, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	# the jeweller
 	_house(p, 47, 58, 6, 6, [[52, 60, E]], T.CARPET, {"tint": "#3fb8b0", "sign": "turquoise_amulet"})
 	p.npc("dray", 49, 60, 1); p.put("counter", 50.5, 58.6, 0, 1, 0, true); p.put("counter", 49.5, 58.6, 0, 1, 0, true); p.put("table", 48.5, 62.5, 0, 1, 0, true); p.put("sands_rug_c", 50.4, 61.6); p.put("sands_jar", 47.5, 58.6, 0, 0.8, 0, true)

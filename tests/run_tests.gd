@@ -236,6 +236,19 @@ func touch(e: Entity, seen: Dictionary) -> Variant:
 	return null
 
 func test_reach() -> void:
+	# Chairs by a table face it.
+	var rooms: MapData = main.world.map
+	var sat: Array = []
+	var laid: Array[Vector2] = []
+	for key: int in rooms.chunks: for m: String in rooms.chunks[key]:
+		var r: PackedFloat32Array = rooms.chunks[key][m]
+		for i in range(0, r.size(), 5):
+			if m in ["chair", "fc_chair", "named_chair"]: sat.append([Vector2(r[i], r[i + 2]), r[i + 3]])
+			elif m.contains("table"): laid.append(Vector2(r[i], r[i + 2]))
+	var wrong := sat.filter(func(c: Array) -> bool:
+		var by := laid.filter(func(t: Vector2) -> bool: return t.distance_to(c[0]) < 1.45)
+		return not by.is_empty() and not by.any(func(t: Vector2) -> bool: return Vector2(sin(c[1]), cos(c[1])).dot((t - c[0]).normalized()) > -0.5))
+	check(sat.size() > 60 and wrong.is_empty(), "nobody sits with their back to the table %s" % [wrong.slice(0, 4)])
 	for q: Dictionary in w.map.zones:
 		if q.kind != "up": continue
 		var c: Vector2i = q.rect.get_center()

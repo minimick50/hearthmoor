@@ -120,7 +120,7 @@ static func _town(p: Plot) -> void:
 	_look(bank, "#5c6a78", "coins", "slate", "#c9a040", 2)
 	_pipes(p, 63, 41, 9)
 	p.obj("bank_chest", 71, 36); p.obj("bank_chest", 71, 39)
-	for a: Array in [["counter", 68.5, 36.5, 90], ["counter", 68.5, 39.5, 90], ["bench", 65.5, 35.6, 180], ["planter", 63.6, 41.3, 0], ["planter", 71.4, 41.3, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	for a: Array in [["counter", 68.5, 36.5, 90], ["counter", 68.5, 39.5, 90], ["bench", 65.5, 35.6, 0], ["planter", 63.6, 41.3, 0], ["planter", 71.4, 41.3, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	p.put("rug", 66.0, 38.5, 90)
 	# The bath-house
 	var baths := p.building(29, 51, 15, 11, [[36, 51, MapData.N], [37, 51, MapData.N]], "stonewall", T.TILES, "#5a7a8a")
