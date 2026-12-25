@@ -1091,7 +1091,7 @@ func wary() -> void:
 	# Somewhere in the open, eight to ten paces off, where they can see each other.
 	var off := Vector2i.ZERO
 	for x in range(-10, 11): for z in range(-10, 11): if off == Vector2i.ZERO and maxi(absi(x), absi(z)) >= 8 and not w.is_blocked(bad.tile + Vector2i(x, z)) and w.clear_line(bad.tile, bad.tile + Vector2i(x, z)) and w.clear_line(bad.tile + Vector2i(x, z), bad.tile): off = Vector2i(x, z)
-	check(off != Vector2i.ZERO, "there is somewhere to stand and look")
+	check(off != Vector2i.ZERO, "there's somewhere to stand and look")
 	p.teleport(bad.tile + off); Wary.reset(); log_lines.clear(); ticks(4)
 	check(log_lines.any(func(l: String) -> bool: return l.begins_with("Careful. That's a cutthroat")), "somebody new is warned about a cutthroat before it gets to them: %s" % [log_lines])
 	log_lines.clear(); ticks(60)

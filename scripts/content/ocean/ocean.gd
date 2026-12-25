@@ -237,6 +237,8 @@ func _spot_flotsam() -> void:
 		_drift = Game.world._add_object({"id": "flotsam", "x": t.x, "z": t.y, "rot": randi() % 4, "until": Game.ticks + 70})
 		Game.say("There's something in the water%s." % (", says Kit, before you can see it" if has_crew("wren") else " ahead"), Color("#000080"))
 		return
+	# No room just here. It's worth another look in a moment.
+	_drift_in = 6
 
 static func open_round(t: Vector2i, r: int) -> bool:
 	for j in range(-r, r + 1): for i in range(-r, r + 1): if not Game.world.sea_open(t + Vector2i(i, j)) or Game.world.object_at(t + Vector2i(i, j)) != null: return false

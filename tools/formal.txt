@@ -378,3 +378,4 @@ PLEASE WAIT. You will be seen SHORTLY.
 The skull on the lock looks at you. \"The road is not quiet,\" it says. \"%d more.\"
 \"%s.\" And under it, in smaller writing: \"Please do not get up.\"
 \"Dear all. Tea is not a human right. I looked it up. You are sacked. Regards, T. Crake.\"
+It says \"Do not read this\". They all say that. It's how you can tell which ones are good.
