@@ -73,7 +73,7 @@ func run(id: String, opt: String) -> void:
 			await npc("Melt it in the furnace, hit it on the anvil, mind your thumb. That's the trade. That's all of it.")
 			await npc("You'll want copper and tin to start with. They make bronze. They're both at the Ironback Mine, north-east, over the river.")
 			while true:
-				match await ask(["What have you got?", "Why is it all so big?", "What's the difference between the metals?", "Thanks."]):
+				match await ask(["What have you got?", "Why is it all so big?", "What's the difference between the metals?", "Could I use a better one than I'm ready for?", "Thanks."]):
 					0: Game.hud.open_shop("smithy"); return
 					1:
 						await npc("I've never made a sword in my life. Nor did my dad. We make things for kitchens. Paring knives, carvers, cleavers, a lid for the pot.")
@@ -82,11 +82,15 @@ func run(id: String, opt: String) -> void:
 					2:
 						await npc("A better metal's better. That's most of it. But wear the hat, the hearthplate and the stovepipes in the same one, and you get something extra. All day, every day.")
 						await npc("It says what on each piece. Nobody knows why it works. I think they like to match.")
+					3:
+						await npc("Put on what you like. Nobody'll stop you. But if it's made for a bigger arm than yours, you'll only get a bit out of it. One your own size does more, until you've grown.")
+						await npc("And when you've outgrown one, don't sell it. Bring it to the anvil, with a bar or two of the next metal up, and beat it over. It comes a lot cheaper than starting again.")
 					_: break
 		"gardener":
 			await npc("Hello, dear! Help yourself to the patches. They're anybody's.")
-			await npc("Rake the weeds out, plant a seed with a dibber, and come back when it's grown. Vegetables want digging up with a spade.")
-			await npc("Put compost on first, and they hardly ever die. That bin over there makes it, if you feed it weeds.")
+			await npc("Rake the weeds out, and there's room for three. Put them in with a dibber, and come back when they've grown. Vegetables want digging up with a spade.")
+			await npc("Mind who you put next to who. Potatoes and cabbages get on, and you'll get more of both. Potatoes and onions haven't spoken in years. Hold a seed over the bed, and you'll soon see.")
+			await npc("They'll come on quicker with compost under them. That bin over there makes it, if you feed it weeds.")
 			if await ask(["What have you got?", "Thanks."]) == 0: Game.hud.open_shop("farming"); return
 		"herbalist":
 			if Game.lvl("herblore") < 3 and not Game.flags.get("yarrow", false):
@@ -122,9 +126,6 @@ func run(id: String, opt: String) -> void:
 		"hermit":
 			await npc("I moved to a volcano to get away from visitors. And yet, here you are.")
 			await npc("Newts to the west, red sneezers to the east, and rocks nobody else is mad enough to mine. Take what you like. Quietly.")
-		"coach":
-			await npc("Six obstacles, one lap. Start with the long table, then follow the course round. Yes, it's my furniture. Finish a full lap for a big bonus!")
-			await npc("The better your footwork, the sooner you get your breath back. There's a short cut over the river, too, to the south, at level 15.")
 		"villager": await npc(["Lovely weather. I don't trust it.", "Have you seen the Pegboard? You can get nearly anything. I got a rake. I've already got a rake.", "Something was howling in the Ashfields last night. It's still going, if you listen.", "My cousin went down that crypt. He says it was shut. He says it a lot.", "Mind your purse. Not because of me. Just generally."].pick_random())
 		"adventurer": await adventurer(who as Adventurer, opt)
 		"farmer": await npc(["They won't grow by themselves. Well, they do. But I like to stand here.", "The snibs had my good hat. I've seen one of them in it. It suits him.", "You can grind wheat at the mill, just up there. Bring a pot."].pick_random())
@@ -337,8 +338,9 @@ func wizard() -> void:
 		else: await npc("Five pinches of grave dust. You've got %d." % Game.count("grave_dust"))
 		return
 	if Game.quests.king == 3 and not Game.has("crypt_key"): await npc("The crypt knows you now. It'll open for you.")
-	await npc("Motes are only bits of weather that have been told to hold still. Dig some motestone at the Ironback Mine, and carry it to a mote well. If it's raining, go to the rill well. If it's blowing, go to the breeze well. They run high in what they're made of, and you'll get half as many again.")
-	await npc("The breeze well's in the south-west, near the coast. The thought well's in the trees, north-west of town. It's usually thinking.")
+	await npc("Motes are only bits of weather that have been told to hold still. Dig some motestone at the Ironback Mine, and carry it to a mote well. Start with the breeze well. Anybody can work that one.")
+	await npc("It's in the south-west, near the coast. Then try the thought well, in the trees north-west of town. It's usually thinking. The rest want somebody with a bit more practice.")
+	await npc("And look at the sky before you go. Breeze when it's blowing, rill when it's raining. They run high in what they're made of, and you'll get half as many again.")
 	if await ask(["What have you got?", "Thanks."]) == 0: Game.hud.open_shop("magic")
 
 func tanner() -> void:

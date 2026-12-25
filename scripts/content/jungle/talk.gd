@@ -208,7 +208,7 @@ static func _lofty(k: Pack, t: Talk) -> void:
 	await t.npc("The Long Way Round. Six goes over nothing, and you're back where you started. That's what makes it good. Level 52, or the net gets cross.")
 	match await t.ask(["Where do I start?", "Have you ever fallen off?", "Goodbye."]):
 		0:
-			await t.npc("The tightrope, on the east side. Then follow it round: vine, branch, net, leap, and slide home. All six in order for the big bonus.")
+			await t.npc("The tightrope, on the east side. Then vine, branch, net, leap, and slide home. I say that. You can take them in any order you like, as long as you do all six. I'll be timing you.")
 			await t.npc("You'll slip a bit at first. By level 70 you won't. Laps so far: %d. There's something in it for you at forty." % k.flag("verge_laps"))
 		1: await t.npc("Once. It was the best four seconds of my life, and then the worst year.")
 

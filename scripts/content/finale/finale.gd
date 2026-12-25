@@ -104,7 +104,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"sold_door": Game.say("You knock. Nobody answers. Somebody has bought the echo as well." if not Rent.gone() else "You knock. A long way off, very politely, something knocks back.")
 		"fish_carp": Actions.fish(o, opt)
 		"black_tree": _apple(o, opt)
-		"refuge": Game.say("It's warm. Nothing can touch you while you stand next to it." if Goals.claimed("forfeit", "easy") else "It hums, but not for you. Bettany says it has to know you first. (Easy area tasks for the Forfeit)")
+		"refuge": Game.say("It's warm. Nothing can touch you while you stand next to it." if Goals.claimed("forfeit", "easy") else "It hums, but not for you. Bettany says it has to know you first. (Patches on the Forfeit quilt)")
 		"patch":
 			var pid: String = o.data.pid
 			if pid.begins_with("straw_bed") and not Rent.garden(): Game.say("Somebody has dug a flower bed on the wrong side of the line. It has a ticket on it: PENDING." if not Quest.done("straw") else "It's a good bed, but the line is still too close for anything to dare."); return true

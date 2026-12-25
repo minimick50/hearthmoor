@@ -1021,7 +1021,30 @@ func test_quests() -> void:
 	await talk("slayer_master", {"Here's your page": 1}); check(not Field.on() and Game.slayer.points > 0, "and she takes the page")
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
+## A word of warning before something far too strong, and none about what is no danger.
+func wary() -> void:
+	fresh(1)
+	var bad := w._add_npc("cutthroat", Vector2i(60, 62), 0); bad.temp = true; bad.awake = true
+	# Somewhere in the open, eight to ten paces off, where they can see each other.
+	var off := Vector2i.ZERO
+	for x in range(-10, 11): for z in range(-10, 11): if off == Vector2i.ZERO and maxi(absi(x), absi(z)) >= 8 and not w.is_blocked(bad.tile + Vector2i(x, z)) and w.clear_line(bad.tile, bad.tile + Vector2i(x, z)) and w.clear_line(bad.tile + Vector2i(x, z), bad.tile): off = Vector2i(x, z)
+	check(off != Vector2i.ZERO, "there is somewhere to stand and look")
+	p.teleport(bad.tile + off); Wary.reset(); log_lines.clear(); ticks(4)
+	check(log_lines.any(func(l: String) -> bool: return l.begins_with("Careful. That's a cutthroat")), "somebody new is warned about a cutthroat before it gets to them: %s" % [log_lines])
+	log_lines.clear(); ticks(60)
+	check(not log_lines.any(func(l: String) -> bool: return "a cutthroat over there" in l), "and only once")
+	w.remove_npc(bad)
+	fresh(40); Wary.reset(); log_lines.clear()
+	bad = w._add_npc("cutthroat", Vector2i(60, 62), 0); bad.temp = true; bad.awake = true
+	p.teleport(bad.tile + off); ticks(6)
+	check(not log_lines.any(func(l: String) -> bool: return "a cutthroat over there" in l), "somebody who can look after themselves isn't")
+	w.remove_npc(bad)
+	fresh(1); Wary.reset(); log_lines.clear()
+	var hen := npc("chicken"); near(hen); ticks(10)
+	check(not log_lines.any(func(l: String) -> bool: return "chicken" in l and l.begins_with("Careful")), "nobody is warned about a hen")
+
 func test_systems() -> void:
+	wary()
 	# A game saved underground in a version with other caves.
 	fresh()
 	p.teleport(MapData.deep(10, 151))

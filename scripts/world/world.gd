@@ -903,6 +903,7 @@ func tick() -> void:
 	Pockets.tick()
 	Graves.tick()
 	Rounds.tick()
+	Wary.tick()
 	Weather.tick()
 	Game.clock += DB.TICK
 	var due: Array = []

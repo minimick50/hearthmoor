@@ -260,7 +260,7 @@
 		"The Reeve's cake was meant to serve twelve.",
 		"Frost wolves hunt in pairs. The second one is behind you.",
 		"There's a shortcut over the river, if you're light on your feet.",
-		"Bones offered at a good altar are worth more than bones in the ground.",
+		"Write down everybody you bury. Then read the names out at your own altar. It does you both good.",
 		"Ember newts nap in lava. I can't even nap in a chair.",
 		"The wrecks up north are frozen solid. The cargo isn't.",
 		"Skeletons drop a grey dust. Yarrow won't say what it's for. Not at the table.",
@@ -697,7 +697,7 @@
 	],
 	"thieving": [
 		[1, "Villagers won't miss three coins. Much."],
-		[5, "The baker's stall, when the guards look away."],
+		[5, "Swap something at the baker's stall. Leave a bun, take a cake. Look honest."],
 		[40, "Guards carry more, and hit harder."]
 	],
 	"prayer": [
@@ -709,7 +709,7 @@
 	],
 	"farming": [
 		[1, "Tansy's patches at Millbrook. Potatoes first."],
-		[9, "Herbs. One seed a patch, and hope."]
+		[9, "Herbs. Put mossleaf next to bitterwort. They bring out the best in each other."]
 	],
 	"slayer": [
 		[1, "Ask Captain Rhea, north-west of the square."]
@@ -739,8 +739,8 @@
 	],
 	"magic": [
 		[1, "The first few spells, on cows. Maelis sells the motes."],
-		[21, "There's one that turns junk into coins. I've turned some good things into junk first."],
-		[55, "A better one. You'll never sell a cleaver again."]
+		[21, "Muddle. It turns a thing into some other thing. I had a perfectly good hat."],
+		[55, "Great Muddle. I put a cleaver in, and got something better. The time before, I got a fish."]
 	]
 }
 }

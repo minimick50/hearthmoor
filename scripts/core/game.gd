@@ -132,6 +132,7 @@ func new_game() -> void:
 	Reel.fish = []
 	belt = []
 	Rounds.reset()
+	Wary.reset()
 	laps = 0
 	clock = 0.0
 	saved_tile = Vector2i(63, 65)

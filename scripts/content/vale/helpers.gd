@@ -109,7 +109,7 @@ static func _tansy(t: Talk) -> bool:
 	if flag("goose_thanks") == 0:
 		Game.flags["goose_thanks"] = 1
 		await t.npc("It came back! It's walking the rows. I saw it look at a slug, and the slug left.")
-		await t.npc("Nothing you plant here will die now. It wouldn't dare. And you can have honey, if you bring a pot.")
+		await t.npc("Nothing you plant here will quarrel now. It wouldn't dare. And you can have honey, if you bring a pot.")
 		return true
 	return false
 
