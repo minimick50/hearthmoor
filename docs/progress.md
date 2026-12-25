@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 3: 6.15.2 is out and was checked. Now looking over the shoulder of players at levels 60 to 100, and on a small screen. Nothing uncommitted.
+**working** · session 3: 6.16.0 is out and was checked. Next: levels 85 to 100 over the shoulder, then what's left of *Speed*. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -52,13 +52,14 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
-- [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick. Session 2 took away the waiting for drawing programs and the lumps while walking (`webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh` and `instr.sh` in the toolbox measure it). What's left is steady work: `char_model.gd` (0.6 ms a picture), the people's turn in a tick (1.6 ms), and what the engine does by itself (about 5.5 ms a picture in a browser). Also the start: 2.5 seconds go on reading the scripts before anything else happens.
+- [ ] **Speed.** Sessions 1 to 3 took a picture in the browser from about 27 ms to 13 (`webprof.sh`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left: the people's turn in a tick (1.6 ms), and the start, where 2.5 seconds go on reading the scripts before anything else happens.
 - [x] **Things that nobody would find.** Session 2: `mentions.py` and `about.py` look for whatever can be used in the world and is never spoken of. Everything has somebody, a quest, a quilt or the guide pointing at it.
 
 ## Log
 
 Newest first: the session, what was done, what was published.
 
+- **Session 3, 25 December. 6.16.0.** The browser no longer waits for the graphics card at the end of every picture, and people, animals, the interface, the roofs and the mouse take a fraction of what they did: a picture went from about 22 ms of the browser's time to 13. Looked over the shoulder at level 70 and on a small screen: what a click will do is said as a sentence, one place for the lines under the compass (they covered the health bar), a name card that always has a face, blows side by side, and dungeons suggested by level.
 - **Session 2, 25 December. 6.15.2.** Looked over the shoulder of players at levels 15 and 40 (`tour.sh`). Chat can be read over anything, "What next?" finishes its sentences, several announcements of a kind are one, and the bank is tidier and says what it's for when it's empty.
 - **Session 2, 25 December. 6.15.1.** No more lumps while walking: objects are looked up by kind instead of going through all of them for every sound and compass mark, people are dressed one after another, and packs have their turn in a picture of their own. The browser's worst picture in a minute of walking went from up to 900 ms to 45 on the same test.
 - **Session 2, 25 December. 6.15.0.** The browser version no longer stops to build drawing programs: 33 instead of 91 before the title, none waited for while playing. Land and houses are laid in small steps. Big weapons are worth carrying from level 10, clerks to pick the pockets of at 20, retired knights no longer carry strongboxes, and the Laurels' badgers have company. Losing to the Tallyman with a found potion no longer goes wrong.
