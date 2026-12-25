@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.12.0 is out. On `next` for 6.13.0: Stiltwick stands over the water, water has colours of its own again, lilies and boats float, and the jungle has a real waterfall. Now furnishing the bare rooms upstairs.
+**working** · session 1: 6.12.0 is out. 6.13.0 is committed on `next` and being tested: Stiltwick stands over the water, water has its colours back, a real waterfall, and every bare house is furnished (`homes.gd`). Next: publish it.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 

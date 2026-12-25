@@ -1110,6 +1110,34 @@ func test_quests() -> void:
 	await talk("slayer_master", {"Here's your page": 1}); check(not Field.on() and Game.slayer.points > 0, "and she takes the page")
 	for id in ["guide", "smith", "gardener", "herbalist", "coach", "villager", "farmer", "tanner", "keeper", "islander", "furrier", "hermit"]: await talk(id, {"What should I do first?": 1, "Where is everything?": 1, "How do I fight?": 1, "Any quests about?": 1})
 
+## Every house can be walked into, and round, and up to everything in it. Furniture stands with its back to the wall, and what floats, floats.
+func rooms() -> void:
+	var m := w.map; var shut: Array = []; var cut: Array = []; var far: Array = []; var turned: Array = []; var sunk: Array = []
+	for r: Dictionary in m.roofs:
+		var box := Rect2i(int(r.x), int(r.z), int(r.w), int(r.h))
+		if box.position.y >= MapData.SURFACE_H or r.doors.is_empty() or box.intersects(Homes.YOURS): continue
+		var from := Vector2i(int(r.doors[0][0]), int(r.doors[0][1]))
+		for d: Array in r.doors: if m.blocked[m.idx(int(d[0]), int(d[1]))]: shut.append([box, d])
+		var seen := {from: true}; var todo: Array[Vector2i] = [from]
+		while not todo.is_empty():
+			var t: Vector2i = todo.pop_back()
+			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if box.has_point(t + d) and not seen.has(t + d) and not m.blocked[m.idx(t.x + d.x, t.y + d.y)]: seen[t + d] = true; todo.append(t + d)
+		if box.get_area() <= 80: for z in range(box.position.y, box.end.y): for x in range(box.position.x, box.end.x): if not m.blocked[m.idx(x, z)] and not seen.has(Vector2i(x, z)) and m.area_ids[m.idx(x, z)] != m.area_ids[m.idx(from.x, from.y)]: cut.append(Vector2i(x, z))
+	check(shut.is_empty(), "nothing stands in a doorway: %s" % [shut.slice(0, 4)])
+	check(cut.is_empty(), "no corner of a small house is cut off: %s" % [cut.slice(0, 6)])
+	const SIDE := {Vector2i(0, -1): MapData.N, Vector2i(0, 1): MapData.S, Vector2i(1, 0): MapData.E, Vector2i(-1, 0): MapData.WW}
+	for key: int in m.chunks: for model: String in m.chunks[key]:
+		var a: PackedFloat32Array = m.chunks[key][model]
+		for i in range(0, a.size(), 5):
+			var t := Vector2i(floori(a[i]), floori(a[i + 2]))
+			if MapData.FLOATS.has(model) and m.g(t.x, t.y) == MapData.T.WATER and a[i + 1] < -0.5: sunk.append([model, t])
+			if not model in MapData.BACKS or not m.inside(t.x, t.y): continue
+			var f := Vector3(0, 0, 1).rotated(Vector3.UP, a[i + 3]); var d := Vector2i(roundi(f.x), roundi(f.z))
+			if SIDE.has(d) and m.walls[m.idx(t.x, t.y)] & int(SIDE[d]) and not m.walls[m.idx(t.x, t.y)] & int(SIDE[-d]): turned.append([model, t])
+	check(turned.is_empty(), "no furniture faces the wall: %s" % [turned.slice(0, 5)])
+	check(sunk.is_empty(), "no lily or boat is on the bottom: %s" % [sunk.slice(0, 5)])
+
 ## The short list of who is about is always the same as looking through everybody, wherever the player has got to and however they got there.
 func about() -> void:
 	fresh(99)
@@ -1150,6 +1178,7 @@ func wary() -> void:
 	check(not log_lines.any(func(l: String) -> bool: return "chicken" in l and l.begins_with("Careful")), "nobody is warned about a hen")
 
 func test_systems() -> void:
+	rooms()
 	about()
 	wary()
 	# A game saved underground in a version with other caves.

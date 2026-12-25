@@ -183,3 +183,14 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 
 - **Clock, gramophone and telescope** (levels 82, 88 and 94) are ordinary rows in `House.BUILDS` and `House.SPOTS`. `House.tune` is asked by `World.region_check` before the place's own music, `Windows.open_records` is the shelf, and `House.look_through` puts together what is going on. `lit=True` in the Blender library keeps the baked shadow off a face, which a clock needs.
 - **Speed.** `World.about()` is the list of everybody near enough to be drawn, and is only made again when somebody wakes, sleeps, comes or goes (`Npc.awake` tells it). Use it in anything that runs every picture or every tick, and never go through `World.npcs` or `World.objects` there. `World._wake` only looks at whoever could come close before long. `World.tick(true)`, which only the running game uses, leaves the adventurers and the upkeep for the next pictures (`World.rest`). In a browser, in the square, with drawing left out: pictures that took over 16 ms went from 30 to 9 in forty seconds.
+
+## 6.13: places that look lived in
+
+- **Stiltwick** stands over the marsh (`fen/map.gd _stilts`): water all round and up into the middle, boards round the edge, an inlet with a punt, and a jetty where the fog begins. `MapData.firm` keeps the ground under it level however close the water is.
+- **Water with a colour of its own.** `Plot.tint_water` had not been read by anything for a long time. `Ground.tints` makes it into a small picture for `water.gdshader`: the jungle's pool, the glass lake, the Laurels' river, the Counting House's black water and the marsh.
+- **What floats, floats** (`MapData.FLOATS`): lilies and rowing boats had been on the bottom.
+- **The Long Drop** falls (`falls.gdshader`, material "fall" in a model): black in the model is what falls and white is the foam.
+- **Homes** (`scripts/world/homes.gd`) fits out every small house that has fewer than one thing to six tiles, from a list for its kind (home, marsh, desert, bank, trade, fish, witch, candles, runes, shop, yard). It never blocks a door, a window or anything that has to be reached, and always does the same house the same way. To furnish one by hand, put more in it, with `Plot.furnish`.
+- **Backs to the wall** (`MapData.BACKS`): two dozen bookshelves, wardrobes and pictures had been facing it.
+- `tests/run_tests.gd rooms()` checks all of that.
+

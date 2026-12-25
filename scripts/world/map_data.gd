@@ -1088,6 +1088,7 @@ func _finish() -> void:
 		var f := WorldObject.footprint(o)
 		if f[1]: continue
 		for j in range(f[0].y): for i in range(f[0].x): if inside(o.x + i, o.z + j): blocked[idx(o.x + i, o.z + j)] = 1
+	Homes.fill(self)
 	_sconces()
 	_steps()
 	area_ids = Paths.label(W, steps)
@@ -1222,7 +1223,7 @@ const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "object
 func layout() -> int: return hash(zones.map(func(z: Dictionary) -> Array: return [z.name, z.rect]))
 
 static func signature() -> String:
-	var files := ["res://scripts/world/map_data.gd", "res://scripts/world/plot.gd", "res://scripts/world/building.gd", "res://scripts/world/ground.gd", "res://scripts/world/world_object.gd", "res://scripts/core/house.gd", "res://scripts/core/sea.gd"]
+	var files := ["res://scripts/world/map_data.gd", "res://scripts/world/plot.gd", "res://scripts/world/building.gd", "res://scripts/world/homes.gd", "res://scripts/world/ground.gd", "res://scripts/world/world_object.gd", "res://scripts/core/house.gd", "res://scripts/core/sea.gd"]
 	Packs.load_all()
 	for p in Packs.all: files.append((p.get_script() as Script).resource_path)
 	for d: String in (DirAccess.get_directories_at("res://scripts/content") if DirAccess.dir_exists_absolute("res://scripts/content") else PackedStringArray()):
