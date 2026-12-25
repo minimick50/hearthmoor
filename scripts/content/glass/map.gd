@@ -153,7 +153,9 @@ static func _wild(p: Plot) -> void:
 	# The hill with the ribs
 	p.put("glass_ribs", 15.5, 17.5, 20, 1.25); p.block(12, 11, 7, 3); p.block(13, 14, 1, 7); p.block(17, 14, 1, 7)
 	# People and animals that she looked at
-	for a: Array in [["glass_statue_man", 72, 33, 200], ["glass_statue_sheep", 90, 33, 40], ["glass_statue_sheep", 92, 35, 80], ["glass_statue_goat", 88, 36, 0], ["glass_statue_man", 20, 52, 90], ["glass_statue_goat", 44, 24 - 12, 30], ["glass_statue_man", 88, 95, 270], ["glass_statue_sheep", 50, 60, 120], ["glass_statue_man", 58, 62, 330], ["glass_statue_man", 112, 42, 160], ["glass_statue_goat", 34, 80, 60]]: p.obj(a[0], a[1], a[2], (int(a[3]) / 90) % 4)
+	for a: Array in [["glass_statue_man", 72, 33, 200], ["glass_statue_sheep", 90, 33, 40], ["glass_statue_sheep", 92, 35, 80], ["glass_statue_goat", 88, 36, 0], ["glass_statue_man", 20, 52, 90], ["glass_statue_goat", 44, 24 - 12, 30], ["glass_statue_man", 88, 95, 270], ["glass_statue_sheep", 50, 60, 120], ["glass_statue_man", 58, 62, 330], ["glass_statue_man", 112, 42, 160], ["glass_statue_goat", 34, 80, 60]]:
+		if a[0] == "glass_statue_man": _person(p, a[1], a[2], (int(a[3]) / 90) % 4)
+		else: p.obj(a[0], a[1], a[2], (int(a[3]) / 90) % 4)
 	# Nobody's Village
 	p.level(14, 60, 6, 6)
 	for a: Array in [["glass_ruin_a", 17.5, 60.5, 0], ["glass_ruin_b", 20.5, 66.5, 90], ["glass_ruin_a", 30.5, 63.5, 90], ["glass_ruin_b", 31.5, 70.5, 180], ["glass_ruin_b", 14.5, 71.5, 0], ["glass_ruin_a", 22.5, 73.5, 180]]:
@@ -200,10 +202,12 @@ static func _wild(p: Plot) -> void:
 	for a: Array in [[96, 98], [100, 103], [98, 92], [94, 88]]: p.npc("glass_mirrorling", a[0], a[1], 3)
 	p.obj("glass_door", 122, 60, 3)
 	# People who were waiting for a drink, and a family who only came for the day
-	for i in 6: p.obj("glass_statue_man" if i != 3 else "glass_statue_goat", 44 + i * 2, 71 + (i % 2), 3)
+	for i in 6:
+		if i == 3: p.obj("glass_statue_goat", 44 + i * 2, 71 + (i % 2), 3)
+		else: _person(p, 44 + i * 2, 71 + (i % 2), 3)
 	p.put("glass_dry_well", 42.5, 71.5, 90, 1, 0, true)
 	p.put("rug", 88.5, 69.5, 20, 1.6); p.put("basket", 88.5, 69.5, 0, 1, 0, true)
-	for a: Array in [[86, 69, 1], [90, 70, 3], [88, 67, 0]]: p.obj("glass_statue_man", a[0], a[1], a[2])
+	for a: Array in [[86, 69, 1], [90, 70, 3], [88, 67, 0]]: _person(p, a[0], a[1], a[2])
 	p.obj("glass_statue_sheep", 91, 67, 2)
 	# Somebody came by sea, once
 	p.put("wreck_small", 88.5, 104.5, 60, 1.0, 0.1); p.block(87, 103, 3, 3)
@@ -212,6 +216,11 @@ static func _wild(p: Plot) -> void:
 	# Lookouts on the tower hill
 	for a: Array in [[48, 80], [84, 76], [55, 96], [80, 96]]: p.npc("glass_sentinel", a[0], a[1], 1)
 	for a: Array in [[6, 56], [12, 44], [56, 30], [74, 26], [104, 32], [48, 90], [53, 47], [19, 52]]: p.obj("glass_sandpile", a[0], a[1], a[0] % 4)
+
+## Somebody whom Oriel looked at. There are three of them, and what is said about each goes by the same number: see Glass.used.
+static func _person(p: Plot, x: int, z: int, rot: int) -> void:
+	var k := (p.x0 + x) % 3
+	p.obj("glass_statue_man", x, z, rot, [{"model": "glass_statue_man_2"}, {}, {"model": "glass_statue_man_3", "name": "Glass shopper"}][k])
 
 # ---------------------------------------------------------------- the tower that goes down
 static func _tower(m: MapData, p: Plot) -> void:

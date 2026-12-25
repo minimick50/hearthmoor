@@ -208,7 +208,14 @@ def hurdle(m): m.box((-.46,0,.35),(.08,.3,.7),DWOOD); m.box((.46,0,.35),(.08,.3,
 @prop
 def stepping_stone(m): m.cyl((0,0,-.25),.4,.34,.42,STONE,8,base=True)
 @prop
-def dummy(m): m.box((0,0,.6),(.1,.1,1.2),DWOOD); m.cyl((0,0,1.05),.24,.28,.65,"#c0a25c",7); m.ball((0,0,1.55),.19,"#cbb06a"); m.box((0,0,1.15),(1.0,.1,.1),WOOD); m.cyl((0,-.28,1.05),.1,.1,.02,"#b03030",8,(90,0,0))
+def dummy(m):
+    """Straw on a post, with string round it and a sack for a head. It has been hit a good deal."""
+    st="#c8a95e"; m.cyl((0,0,0),.055,.05,1.2,DWOOD,8,base=True); m.loft([oval((0,0,.03),.26,.05,8),oval((0,0,.07),.25,.045,8)],DWOOD,tex="planks"); m.loft([oval((0,0,.03),.05,.26,8),oval((0,0,.07),.045,.25,8)],DWOOD,tex="planks")
+    m.lathe([(.12,.72),(.23,.76),(.255,.90),(.215,.98),(.265,1.08),(.275,1.20),(.225,1.30),(.215,1.36),(.10,1.41)],[st,shade(st,1.05),st,shade(st,.92),st,shade(st,1.06),shade(st,.94),st],14,tex="straw"); [m.ring((0,0,z),r,.016,"#7a5a34",16,5) for z,r in((.98,.222),(1.31,.228))]
+    m.cyl((-.52,0,1.16),.040,.040,1.04,WOOD,8,(0,90,0),base=True)
+    for x in(-1,1): m.lathe([(.05,0),(.085,.03),(.080,.17),(.05,.21)],st,10,(x*.33,0,1.16),(0,x*90,0),tex="straw"); m.ring((x*.42,0,1.16),.083,.012,"#7a5a34",10,4,(0,90,0)); [m.cyl((x*.52,math.sin(a)*.03,1.16+math.cos(a)*.03),.012,.002,.12,shade(st,1.1),4,(math.degrees(math.sin(a))*-.4,x*90-math.cos(a)*14,0),base=True,tex="straw") for a in(0,1.3,2.6,3.9,5.2)]
+    m.ball((0,-.01,1.57),.165,"#d8c49a",(.95,.95,1.08),2,tex="cloth"); m.ring((0,0,1.415),.085,.018,"#7a5a34",12,5); [m.box((s*.055,-.155,1.60),(.050,.012,.012),"#3a2a20",(0,r,0)) for s in(-1,1) for r in(45,-45)]; m.box((0,-.160,1.515),(.11,.012,.012),"#3a2a20")
+    [m.cyl((0,-.262-.004*k,1.13),r,r,.012,c,14,(90,0,0)) for k,(r,c) in enumerate(((.115,"#f0e8d8"),(.080,"#b03030"),(.038,"#f0e8d8")))]
 @prop
 def archery_target(m): m.cyl((0,0,.9),.5,.5,.16,"#e8dfc0",10,(90,0,0)); m.cyl((0,-.09,.9),.34,.34,.02,"#c03a30",10,(90,0,0)); m.cyl((0,-.105,.9),.15,.15,.02,"#f2cf3d",10,(90,0,0)); m.box((-.3,.2,.6),(.08,.08,1.3),DWOOD,(-15,0,0)); m.box((.3,.2,.6),(.08,.08,1.3),DWOOD,(-15,0,0))
 @prop
@@ -222,7 +229,17 @@ def dock(m): [m.box((-.375+i*.25,0,0),(.235,1,.08),shade("#8a6a45",.9+.06*(i%3))
 @prop
 def boat(m): m.poly([(-1.3,.55),(-1,0),(1,0),(1.4,.6),(.95,.42),(-.95,.42)],.95,"#7a4f2c"); m.box((0,0,.44),(1.7,.7,.04),"#4a2f1a"); m.box((-.4,0,.5),(.2,.8,.06),WOOD); m.box((.4,0,.5),(.2,.8,.06),WOOD)
 @prop
-def scarecrow(m): m.box((0,0,.8),(.08,.08,1.6),DWOOD); m.box((0,0,1.15),(1.2,.07,.07),DWOOD); m.cyl((0,0,1.05),.25,.18,.6,"#5a6a9a",6); m.ball((0,0,1.55),.18,"#d8bd72"); m.cyl((0,0,1.66),.3,.3,.03,"#6a4a28",8,base=True); m.cyl((0,0,1.68),.16,.1,.22,"#6a4a28",7,base=True)
+def scarecrow(m):
+    """Somebody's old clothes, a sack and a good hat. The birds bring it things."""
+    import statues as S
+    st="#d2b062"; out=dict(armR=(-4,86,0),armL=(-4,-86,0),foreR=(0,10,0),foreL=(-6,14,0),legL=(0,-7,0),legR=(0,7,0),chest=(3,0,3)); m.jit=.02
+    m.cyl((0,.03,0),.045,.040,1.75,DWOOD,8,base=True); m.cyl((-.72,.03,1.44),.030,.030,1.44,DWOOD,7,(0,90,0),base=True); m.tex="flat"
+    S.figure(m,"shirt sleeves",out,"#5f709c",(0,0,.02),0,1.0,"cloth",dark="#3c486c"); S.figure(m,"trousers",out,"#7a6446",(0,0,.02),0,1.0,"cloth",dark="#4e3e2a"); S.figure(m,"scarf",out,"#b8483a",(0,0,.02),0,1.0,"fur",dark="#7e2c24")
+    m.box((.10,-.135,1.18),(.11,.012,.12),"#c89a4a",(4,0,12),tex="cloth"); m.box((-.075,-.115,.62),(.10,.012,.12),"#8a4a52",(0,0,0),tex="cloth")
+    for x in(-1,1):
+        for k in range(7): a=k*.9; m.cyl((x*.70,.0+math.cos(a)*.022,1.415+math.sin(a)*.022),.012,.002,.17,shade(st,.9+.05*(k%4)),4,(math.cos(a)*-16,x*90+math.sin(a)*16,0),base=True,tex="straw"); m.cyl((x*.115+math.cos(a)*.03,.012+math.sin(a)*.03,.20),.013,.002,.17,shade(st,.9+.05*(k%4)),4,(180+math.sin(a)*14,math.cos(a)*14,0),base=True,tex="straw")
+    m.ball((0,.0,1.70),.145,"#dcc79a",(.96,.96,1.1),2,tex="cloth"); [m.cyl((s*.052,-.134,1.735),.020,.020,.012,"#2a2430",10,(90,0,0)) for s in(-1,1)]; [m.box((-.055+.0275*k,-.140+.004*abs(k-2),1.655-.014*(1-abs(k-2)/2)),(.007,.010,.028),"#5a3a28") for k in range(5)]; m.box((0,-.141,1.648),(.125,.008,.006),"#5a3a28"); m.cyl((0,-.13,1.70),.018,.003,.08,"#d8742a",7,(96,0,0),base=True)
+    H="#7a5532"; m.loft([oval((0,.0,z),a,a*.96,16,tilt=(-7,4,0)) for z,a in((1.795,.27),(1.812,.275),(1.822,.165),(1.90,.140),(1.965,.105),(1.975,.05))],[shade(H,.85),H,H,H,shade(H,1.1)],tex="straw"); m.ring((0,.002,1.838),.160,.014,"#3a2a40",16,4,(-7,4,0)); [m.cyl((-.03+.03*k,.13,1.86),.010,.002,.18,st,4,(-28,-12+12*k,0),base=True,tex="straw") for k in range(3)]
 @prop
 def banner(m): m.box((0,0,1.3),(.07,.07,2.6),DWOOD); m.box((.3,0,2.4),(.65,.05,.05),DWOOD); m.poly([(.05,2.38),(.05,1.4),(.32,1.6),(.58,1.4),(.58,2.38)],.03,"#7a2a3a")
 @prop

@@ -64,7 +64,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"rune_altar":
 			if o.data.get("rune", "") != "star": return false
 			_star(o)
-		"glass_statue_man": Game.say(["\"Is this the way to\", he was saying.", "His hat is still at the angle of a man about to be polite.", "Somebody has hung a scarf on him. It gets cold."][o.tile.x % 3])
+		"glass_statue_man": Game.say(["\"Is this the way to\", he was saying.", "His hat is still at the angle of a man about to be polite.", "She's looking up. Whatever it was, she saw it first."][o.tile.x % 3])
 		"glass_statue_sheep": Game.say("You can see right through it. There's a glass turnip half way down.")
 		"glass_statue_goat": Game.say("It looks as if it was winning an argument.")
 		"glass_door": Game.say("You knock. On the other side, in plain sight, nobody at all says \"Occupied\".")

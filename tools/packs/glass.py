@@ -32,18 +32,43 @@ def props(P, g):
         for i in rng(5): a = i*1.26; m.cyl((math.cos(a)*.34, math.sin(a)*.34, .08), .12, .03, .5, PETD, 5, (0, 70, math.degrees(a)), base=True, tex="bark")
     @add
     def petrified_stump(m): m.cyl((0, 0, 0), .46, .3, .4, PETD, 8, base=True, tex="bark"); m.cyl((0, 0, .4), .28, .28, .03, GL, 8, tex="flat"); m.cyl((0, 0, .42), .16, .16, .02, GM, 8, tex="flat")
+    # The people that Oriel looked at, and their animals. They're made of the same parts as everybody else: see statues.py.
+    import statues as S, os
+    from blender_lib import oval
+    def base(m, r=.42): m.tex = "flat"; m.loft([oval((0, 0, z), a, a*.94, 13) for z, a in ((0, r), (.05, r*1.02), (.085, r*.86))], [GD, GM])
+    STAND = dict(legL=(-10, -3, 0), shinL=(8, 0, 0), legR=(9, 4, 0), shinR=(6, 0, 0))
     @add
     def glass_statue_man(m):
-        m.jit = .05; m.tex = "flat"; m.cyl((0, 0, 0), .45, .4, .1, GD, 9, base=True)
-        for x in (-.12, .12): m.cyl((x, 0, .08), .09, .11, .8, GM, 7, base=True)
-        m.cyl((0, 0, .82), .22, .27, .62, GL, 8, base=True, scale=(1, .7, 1)); m.ball((0, 0, 1.62), .17, GL, (1, 1, 1.15), 2); m.cyl((0, 0, 1.7), .3, .28, .04, GM, 10); m.cyl((0, 0, 1.72), .17, .13, .17, GM, 9, base=True)
-        m.cyl((-.27, 0, 1.38), .07, .06, .62, GM, 6, (0, 172, 0), base=True); m.cyl((.25, 0, 1.36), .07, .06, .42, GM, 6, (30, 40, 0), base=True); m.cyl((.5, -.18, 1.66), .055, .05, .4, GL, 6, (50, -40, 0), base=True)
+        """He is raising his hat to somebody."""
+        m.jit = .02; base(m)
+        def hat(q, x):
+            if x > 0: return
+            q.loft([oval((-.256, -.13, z), a, a*1.08, 14) for z, a in ((.800, .185), (.812, .185), (.816, .118), (.900, .100), (.930, .060))], [GM, GD, GL, GL])
+        S.figure(m, "face hair neck shirt vest sleeves hands trousers boots moust", dict(STAND, armR=(-140, 22, 0), foreR=(-52, -20, 0), handR=(175, 0, 0), armL=(6, -8, 0), foreL=(-24, 0, 0), chest=(8, 0, 0), head=(8, 0, -14)), GL, (0, 0, .085), hold=hat, dark=GX)
+    @add
+    def glass_statue_man_2(m):
+        """He was only asking the way, and still is."""
+        m.jit = .02; base(m)
+        def sheet(q, x):
+            if x < 0: return
+            y = -.10; q._add([(.06, y, .90), (.36, y, .90), (.36, y-.24, .92), (.06, y-.24, .92), (.06, y, .892), (.36, y, .892), (.36, y-.24, .912), (.06, y-.24, .912)], [(0, 1, 2, 3), (7, 6, 5, 4)], "#e6fbff"); [q.box((.21, y-.06-.05*k, .908+.004*k), (.20-.05*(k % 2), .010, .004), GX) for k in range(3)]
+        S.figure(m, "face hair_crop neck shirt sleeves jerkin hands trousers shoes strawhat goatee", dict(STAND, armR=(-84, 30, 0), foreR=(-10, 0, 0), armL=(-8, -6, 0), foreL=(-62, 20, 0), handL=(18, 0, 0), head=(2, 0, -30), chest=(0, 0, -10)), GL, (0, 0, .085), hold=sheet, dark=GX)
+    @add
+    def glass_statue_man_3(m):
+        """She has put down her basket and is looking up. Whatever it was, she saw it first."""
+        m.jit = .02; base(m, .46)
+        S.figure(m, "face hair_bun neck bodice sleeves hands skirt shoes scarf", dict(armR=(-128, 6, 0), foreR=(-66, -26, 0), armL=(-20, -26, 0), foreL=(-30, 0, 0), head=(-20, 0, 12), jaw=(14, 0, 0), chest=(-6, 0, 0)), GL, (0, 0, .085), dark=GX)
+        m.loft([oval((.34, -.20, z), a, a*.75, 11) for z, a in ((.085, .12), (.24, .16), (.25, .14))], [GM, GD], tex="straw"); m.ring((.34, -.20, .25), .135, .012, GM, 12, 4, (90, 0, 0), .5); [m.ball((.34+x, -.20+y, .26), .05, GX) for x, y in ((-.05, .0), (.05, .02), (0, -.05))]
     @add
     def glass_statue_sheep(m):
-        m.jit = .05; m.tex = "flat"; m.ball((0, .05, .58), .4, GL, (.9, 1.25, .85), 2, .05); m.ball((0, -.5, .74), .16, GM, (.8, 1.25, 1), 2); [m.cyl((x, y, 0), .05, .06, .4, GM, 6, base=True) for x in (-.17, .17) for y in (-.25, .32)]; [m.ball((x*.16, -.42, .8), .06, GM, (1.5, .5, .6), 1) for x in (-1, 1)]
+        import build_beasts as BB
+        m.jit = .02; base(m, .50); S.animal(m, BB.sheep, GL, (0, .02, .07), pose=dict(head=(10, 0, 16)), dark=GX)
     @add
     def glass_statue_goat(m):
-        m.jit = .05; m.tex = "flat"; m.ball((0, .05, .72), .3, GL, (.8, 1.6, .85), 2, .02); m.cyl((0, -.42, .8), .14, .1, .4, GL, 7, (35, 0, 0), base=True); m.ball((0, -.68, 1.16), .13, GM, (.8, 1.5, .9), 2); [m.cyl((x*.06, -.62, 1.26), .035, .005, .4, GM, 5, (-35, x*12, 0), base=True) for x in (-1, 1)]; [m.cyl((x, y, 0), .045, .055, .55, GM, 6, base=True) for x in (-.14, .14) for y in (-.3, .4)]
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("pack_peaks", os.path.join(os.path.dirname(os.path.abspath(S.__file__)), "packs", "peaks.py")); high = importlib.util.module_from_spec(sp); sp.loader.exec_module(high); C = {}
+        import build_characters as BC
+        high.chars(C, vars(BC)); m.jit = .02; base(m, .50); S.animal(m, C["ibex"], GL, (0, .04, .07), pose=dict(head=(-14, 0, -22)), dark=GX)
     @add
     def glass_ribs(m):
         m.jit = .06; m.tex = "flat"

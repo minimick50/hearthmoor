@@ -48,20 +48,49 @@ def props(P, g):
         [m.box((x,0,1.5),(.28,.4,3.0),STONE) for x in(-1.0,1.0)]; m.box((0,0,3.1),(2.4,.44,.34),STONE); m.box((0,0,1.46),(1.74,.16,2.92),"#6a2f2a"); [m.box((0,-.09,z),(1.74,.04,.12),IRON) for z in(.5,1.5,2.5)]; m.ring((.5,-.14,1.4),.13,.03,"#c8a040",12,5,(90,0,0)); m.box((-.3,-.11,2.05),(.6,.03,.2),"#c8a040"); m.box((0,-.3,.03),(1.3,.5,.05),"#8a6a4a")
     def plinth(m): m.box((0,0,.1),(.96,.96,.2),STONE); m.box((0,0,.45),(.74,.74,.6),MARBLE); m.box((0,0,.8),(.88,.88,.12),STONE); m.box((0,-.38,.46),(.44,.03,.18),"#c8a040")
     P["la_plinth"]=plinth
-    def man(m,arm,robe=False,extra=None):
-        plinth(m); c=MARBLE; z=.86
-        if robe: m.cyl((0,0,z),.26,.13,.72,c,10,base=True)
-        else: [m.cyl((x,0,z),.08,.09,.5,c,7,base=True) for x in(-.1,.1)]; m.cyl((0,0,z+.45),.16,.14,.2,c,9,base=True)
-        m.cyl((0,0,z+.62),.15,.22,.4,c,10,base=True); m.ball((0,0,z+1.18),.15,c,(.95,1,1.15),2)
-        for s,(ax,ay) in zip((-1,1),arm): m.cyl((s*.22,0,z+.98),.055,.045,.52,c,7,(ax,ay,0),base=True)
-        if extra: extra(z)
-    def s0(m): man(m,((180,20),(-30,40)),False,lambda z:(m.box((.52,-.22,z+1.5),(.05,.05,.95),STONE,(-20,38,0)),m.box((.44,-.18,z+1.2),(.26,.06,.05),STONE,(-20,38,0)),m.ball((0,-.28,z-.02),.2,STONE,(1.5,.8,.6),1,.2)))
-    def s1(m): man(m,((-100,-14),(160,-20)),True,lambda z:(m.ball((-.18,-.52,z+1.02),.09,"#e8d8a0",(1,1,1),2),m.ball((0,.05,z+1.2),.17,MARBLE,(1.05,.95,1.15),2,.05)))
-    def s2(m): man(m,((-90,-20),(-90,30)),False,lambda z:(m.ring((-.1,-.52,z+1.0),.4,.025,STONE,16,4,(90,90,0),.5),m.cyl((-.08,-.2,z+1.0),.012,.012,.6,STONE,4,(90,0,0),base=True)))
-    def s3(m): man(m,((150,-10),(150,10)),True,lambda z:(m.ball((.1,.24,z+.7),.12,"#c8a040",(1,1,1.1),1),m.ball((0,.1,z+1.32),.1,MARBLE,(1,1,.8),1)))
-    def s4(m): man(m,((-60,-8),(-60,8)),False,lambda z:(m.box((0,-.02,z+.12),(.7,1.0,.14),STONE),m.box((.42,-.2,z+.72),(.05,.05,1.0),STONE,(40,20,0))))
+    # The six on the plinths are made of the same parts as everybody else: see statues.py.
+    import statues as S
+    from blender_lib import oval, tube, Vector
+    DK="#8f8a7c"; TOP=.86; K=.82
+    def up(m,wear,pose,**k): m.jit=.02; plinth(m); m.tex="flat"; return S.figure(m,wear,pose,MARBLE,(k.pop("x",0),k.pop("y",0),k.pop("z",TOP)),k.pop("turn",0),K,dark=DK,**k)
+    def s0(m):
+        """Sir Roderick, killing something. The sculptor was not told what."""
+        def arms(q,x):
+            if x<0: q.box((-.256,-.60,.885),(.052,.96,.016),STONE,topy=1); q.box((-.256,-.10,.885),(.24,.045,.045),MARBLE); q.cyl((-.256,.10,.885),.022,.022,.18,DK,7,(90,0,0),base=True); q.ball((-.256,.115,.885),.035,MARBLE)
+            else: q.loft([oval((.335,-.03,.98),.27,.23,12,2.6,(0,90,0)),oval((.365,-.03,.98),.24,.20,12,2.6,(0,90,0))],MARBLE); q.ball((.375,-.03,.98),.06,STONE,(.6,1,1),2)
+        up(m,"face moust neck trousers tunic helm_open plate plate_arms plate_legs sabatons gauntlets cape",dict(armR=(-158,16,0),foreR=(-22,-10,0),handR=(42,0,0),armL=(-40,-14,0),foreL=(-58,10,0),legL=(-62,-8,0),shinL=(66,0,0),footL=(-6,0,0),legR=(6,6,0),chest=(8,0,-8),head=(16,0,4),cloak=(10,0,0)),y=.06,hold=arms)
+        m.ball((.10,-.30,TOP+.06),.19,DK,(1.25,1.0,.70),2,.04); m.ball((.30,-.40,TOP+.05),.105,DK,(1,1.1,.85),2); [m.cyl((.30+x*.06,-.42,TOP+.12),.020,.002,.13,STONE,6,(0,x*30,0),base=True) for x in (-1,1)]; [m.ball((.30+x*.045,-.50,TOP+.075),.018,STONE,(1,.6,1),1) for x in (-1,1)]; m.loft(tube([(.31,-.50,TOP+.02),(.34,-.58,TOP+.005),(.38,-.63,TOP-.03)],[(.030,.008),(.034,.007),(.018,.005)],6),STONE)
+    def s1(m):
+        """Dame Philippa, about to say it."""
+        def book(q,x):
+            if x>0: q.box((.250,-.10,.875),(.20,.050,.26),STONE,(0,0,0)); q.box((.250,-.10,.875),(.18,.056,.24),"#efe9d8")
+        at=up(m,"face hair_bun neck necklace bodice sleeves_wide hands skirt shoes scarf",dict(armR=(-62,14,0),foreR=(-92,0,0),armL=(-6,-14,0),foreL=(-70,38,0),chest=(-3,0,0),head=(-8,0,10),jaw=(16,0,0)),hold=book)
+        h=at("handR",(-.250,-.020,.845)); g=at("handR",(-.250,-.020,.760)); m.loft(tube([tuple(h),tuple(g)],[.011,.008],6),MARBLE)
+    def s2(m):
+        """Old Nock, and a fly."""
+        def bow(q,x):
+            if x<0: return
+            q.loft(tube([(.256+.60*k/6,-.035,.880+.24*(k/6)**2) for k in range(-6,7)],[.010+.010*(1-abs(k)/6) for k in range(-6,7)],6),STONE)
+        at=up(m,"face hair_bald beard_long neck shirt vest sleeves hands trousers boots strawhat",dict(torso=(0,0,-34),chest=(0,0,-34),head=(0,0,62),armL=(0,-88,0),foreL=(0,-4,0),armR=(0,84,0),foreR=(-138,0,0),legL=(-6,-14,0),legR=(4,14,0)),turn=42,hold=bow)
+        a=at("handL",(.856,-.035,1.12)); b=at("handL",(-.344,-.035,1.12)); r=at("handR",(-.240,-.050,.860)); t=at("handL",(.256,-.050,.62)); [m.loft(tube([tuple(p),tuple(r)],[.004,.004],4),STONE) for p in (a,b)]; m.loft(tube([tuple(r),tuple(t)],[.007,.007],5),STONE); d=(t-r).normalized(); m.loft(tube([tuple(t),tuple(t+d*.07)],[.022,.002],5),DK)
+        f_=t+d*.02; m.ball((f_.x,f_.y,f_.z+.040),.022,DK,(.8,1.3,.8),1); [m.ball((f_.x+x*.030,f_.y+.01,f_.z+.056),.026,"#efe9d8",(1.2,.7,.18),1,rot=(0,-20*x,0)) for x in (-1,1)]
+    def s3(m):
+        """Fingers Mabel, from behind. It was the only way that she'd stand still."""
+        def loot(q,x):
+            if x<0: q.ball((-.250,-.010,.80),.085,"#c8a040",(1,.9,1.05),2,tex="cloth"); q.ring((-.250,-.010,.880),.034,.012,"#a8842c",9,4); q.ball((-.250,-.010,.905),.034,"#c8a040",(1,.8,.6),1,tex="cloth")
+        up(m,"face hair_tail neck hood shirt sleeves jerkin hands trousers boots purses",dict(armR=(38,-30,0),foreR=(-34,-34,0),armL=(34,30,0),foreL=(-30,34,0),chest=(-4,0,0),head=(-4,0,-52),legL=(-10,-4,0),shinL=(10,0,0),legR=(10,4,0)),turn=180,hold=loot)
+    def s4(m):
+        """Bosun Crabtree, going the other way."""
+        def oar(q,x):
+            if x<0: q.cyl((-.256,-.55,.885),.018,.018,1.15,DK,7,(-90,0,0),base=True); q.box((-.256,-.74,.885),(.035,.42,.15),STONE)
+        plinth(m); m.tex="flat"; h=[(-.70,.05,.36,.0),(-.50,.24,.26,.0),(-.10,.33,.22,.0),(.30,.30,.24,.0),(.52,.20,.28,.0)]
+        m.loft([[Vector((-w,y,TOP+t)),Vector((-w*.72,y,TOP+.02)),Vector((w*.72,y,TOP+.02)),Vector((w,y,TOP+t)),Vector((w*.86,y,TOP+t)),Vector((w*.60,y,TOP+.07)),Vector((-w*.60,y,TOP+.07)),Vector((-w*.86,y,TOP+t))] for y,w,t,_ in h],STONE,tex="planks")
+        S.figure(m,"face beard neck bicorne shirt sleeves vest hands trousers boots",dict(armL=(-92,-26,0),foreL=(-6,0,0),armR=(-22,16,0),foreR=(-52,-18,0),handR=(-20,0,0),legL=(-26,-8,0),shinL=(24,0,0),legR=(16,8,0),shinR=(8,0,0),chest=(6,0,8),head=(-4,0,14)),MARBLE,(0,.06,TOP+.07),180,K*.94,hold=oar,dark=DK)
     def s5(m):
-        plinth(m); c="#c8ccc0"; m.ball((0,.05,1.2),.36,c,(1,1.2,.95),2); m.cyl((0,-.18,1.35),.16,.1,.42,c,9,(28,0,0),base=True); m.ball((0,-.42,1.78),.16,c,(.9,1.5,.85),2); [m.box((s*.44,.18,1.5),(.6,.04,.42),c,(0,s*-34,s*14)) for s in(-1,1)]; m.cyl((0,.45,1.05),.12,.02,.8,c,7,(-110,0,30),base=True); m.box((0,-.52,1.24),(.34,.05,.24),"#e8e0c8",(-30,0,0)); [m.ring((s*.07,-.6,1.8),.05,.012,"#c8a040",9,4,(80,0,0)) for s in(-1,1)]
+        """Grizelda, reading. She has asked for quiet."""
+        import menagerie as MG
+        m.jit=.02; plinth(m); m.tex="flat"; S.animal(m,lambda: MG.drake(True),"#c8ccc0",(0,.14,TOP-.01),0,.42,pose=dict(head=(24,0,0)),dark="#83877c")
+        m.box((0,-.56,TOP+.17),(.46,.022,.32),"#e8e0c8",(-24,0,0)); m.box((0,-.574,TOP+.172),(.012,.024,.32),STONE,(-24,0,0)); [m.box((x*.115,-.580,TOP+.10+.045*k),(.17,.006,.012),DK,(-24,0,0)) for x in (-1,1) for k in range(4)]
     for i,f in enumerate((s0,s1,s2,s3,s4,s5)): P["la_statue_%d"%i]=f
 
 def items(F, g):

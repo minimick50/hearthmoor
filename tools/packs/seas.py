@@ -135,8 +135,15 @@ def props(P, g):
     def hall_door(m): m.box((0, .36, 1.25), (1.7, .16, 2.5), "#3a4a5a"); [m.box((s*.95, .34, 1.35), (.24, .34, 2.7), DWOOD) for s in (-1, 1)]; m.box((0, .34, 2.75), (2.3, .4, .26), DWOOD); [m.box((0, .26, z), (1.5, .04, .1), IRON) for z in (.6, 1.9)]; m.ring((.25, .24, 1.2), .12, .025, GOLD, 9, 4, (90, 0, 0)); m.poly([(-.5, 2.9), (0, 3.3), (.5, 2.9)][::-1], .12, WOOD, pos=(0, .3, 0))
     def hall_chimney(m): m.ball((0, .5, 0), 1, SNOW, (1.0, 1.2, 1.3), 2, .04, tex="snow"); [m.box((-.0, -.42+i*.24, .22+i*.26), (.8, .3, .1), DWOOD) for i in range(5)]
     def jarl_throne(m): m.box((0, 0, .15), (2.0, 1.6, .3), DSTONE); m.box((0, .1, .7), (1.4, 1.0, .8), WOOD); m.box((0, .55, 1.9), (1.5, .2, 2.4), DWOOD); [m.box((s*.75, .05, 1.1), (.2, 1.0, .5), DWOOD) for s in (-1, 1)]; [m.loft(g["tube"]([(s*.7, .5, 3.0), (s*1.2, .4, 3.3), (s*1.4, .2, 3.8)], [.13, .1, .02], 6), BONE, tex="flat") for s in (-1, 1)]; m.box((0, .43, 2.2), (.9, .04, 1.3), "#2a3f5a", tex="cloth"); [m.cyl((x, -.5, .5), .06, 0, h, ICE, 5, (180, 0, 0), base=True) for x, h in ((-.5, .3), (-.2, .45), (.3, .35), (.55, .25))]
-    def frost_child(m, s=1): m.box((0, 0, .12), (.6, .5, .24), DSTONE); m.box((0, 0, .6), (.34, .26, .75), ICE, top=.8); m.ball((0, 0, 1.12), .16, ICE); m.ball((0, .02, 1.2), .165, SNOW, (1, 1, .7)); m.box((s*.22, -.12, .85), (.09, .42, .09), ICE, (-10, 0, 0)); m.box((-s*.2, 0, .72), (.09, .1, .4), ICE)
-    def frost_child_b(m): frost_child(m, -1)
+    def frost_child(m, girl=True):
+        """Two children who were pointing at each other when the ice came down. They still are."""
+        import statues as SS
+        from blender_lib import oval
+        k = 1 if girl else -1; m.jit = .02; m.box((0, 0, .11), (.62, .54, .22), DSTONE); m.tex = "flat"; m.loft([oval((0, 0, z), a, a*.9, 11) for z, a in ((.20, .24), (.25, .22), (.27, .17))], SNOW)
+        near, far = ("R", "L") if girl else ("L", "R"); pose = {"arm"+near: (-8, k*82, 0), "fore"+near: (0, k*6, 0), "arm"+far: (-10, -k*14, 0), "fore"+far: (-64, -k*52, 0), "head": (-4, 0, -k*58), "chest": (0, 0, -k*10), "jaw": (12, 0, 0), "legL": (-4, -5, 0), "legR": (4, 5, 0)}
+        SS.figure(m, "face hair_tail neck bodice sleeves hands skirt boots scarf" if girl else "face hair_curly neck shirt sleeves vest hands trousers boots scarf", pose, "#d6edf8", (0, 0, .25), 0, .60, dark="#6f9cbc")
+        m.ball((0, .01, .25+1.86*.60), .070, SNOW, (1, 1, .55), 2); [m.ball((x*.115, .0, .25+1.47*.60), .050, SNOW, (1.2, 1, .5), 2) for x in (-1, 1)]
+    def frost_child_b(m): frost_child(m, False)
     def hall_gong(m): [m.box((x, 0, .85), (.12, .12, 1.7), DWOOD) for x in (-.62, .62)]; m.box((0, 0, 1.72), (1.6, .14, .14), DWOOD); m.cyl((0, 0, 1.0), .5, .5, .06, GOLD, 16, (90, 0, 0)); m.ball((0, -.05, 1.0), .14, GOLD, (1, .5, 1)); [m.cyl((x, 0, 1.45), .012, .012, .3, ROPE, 4, base=True) for x in (-.2, .2)]
     def frost_patch(m): m.box((0, 0, .012), (.96, .96, .024), "#dcf0fa", tex="snow"); r = R(8); [m.box((r.uniform(-.3, .3), r.uniform(-.3, .3), .03), (.34, .03, .012), "#ffffff", (0, 0, r.uniform(0, 180))) for i in range(6)]
     def long_table(m): m.box((0, 0, .72), (3.6, 1.0, .1), WOOD); [m.box((x, 0, .36), (.14, .8, .7), DWOOD) for x in (-1.5, 1.5)]; [m.cyl((x, y, .77), .15, .17, .03, "#c3c8cc", 9, base=True) for x, y in ((-1.2, -.25), (-.4, .25), (.5, -.25), (1.3, .2))]; [m.cyl((x, y, .77), .06, .07, .2, WOOD, 7, base=True) for x, y in ((-.9, .1), (.1, -.1), (.9, .3))]; m.ball((.05, .05, .86), .2, "#8a5a34", (1.4, 1, .7), 1, .08)
