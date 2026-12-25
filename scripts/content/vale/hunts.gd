@@ -109,12 +109,13 @@ static func _landing(from: Vector2i, near: int, far: int, way := Vector2.ZERO) -
 	for go in 60:
 		var a := randf() * TAU if way == Vector2.ZERO or go > 30 else way.angle() + randf_range(-0.8, 0.8)
 		var t := from + Vector2i(Vector2.from_angle(a) * randf_range(near, far))
-		if _suits(t, go < 45): return t
+		# Right at somebody's feet isn't leading them anywhere.
+		if maxi(absi(t.x - Game.player.tile.x), absi(t.y - Game.player.tile.y)) >= 4 and _suits(t, go < 45): return t
 	# In a tight place she has a proper look round.
 	var l: Array = []
-	for z in range(-far - 3, far + 4): for x in range(-far - 3, far + 4): if maxi(absi(x), absi(z)) >= 2: l.append(from + Vector2i(x, z))
+	for z in range(-far - 3, far + 4): for x in range(-far - 3, far + 4): if maxi(absi(x), absi(z)) >= 3: l.append(from + Vector2i(x, z))
 	l.shuffle()
-	for t: Vector2i in l: if _suits(t, false): return t
+	for apart: int in [near, 3]: for t: Vector2i in l: if maxi(absi(t.x - Game.player.tile.x), absi(t.y - Game.player.tile.y)) >= apart and _suits(t, false): return t
 	return Vector2i(-1, -1)
 
 static func _suits(t: Vector2i, fussy: bool) -> bool:

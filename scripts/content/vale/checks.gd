@@ -60,7 +60,7 @@ static func run(k: Pack, t: Node) -> void:
 		for z in range(-1, 2): for x in range(-1, 2): if w.is_blocked(stand) and not w.is_blocked(Vector2i(r[0] + x, r[1] + z)): stand = Vector2i(r[0] + x, r[1] + z)
 		p.teleport(stand)
 		var none := 0
-		for i in 6: if Hunts._landing(p.tile, 4, 7) == Vector2i(-1, -1): none += 1
+		for i in 6: var at_ := Hunts._landing(p.tile, 4, 7); if at_ == Vector2i(-1, -1) or maxi(absi(at_.x - p.tile.x), absi(at_.y - p.tile.y)) < 3: none += 1
 		t.check(none == 0, "there's always somewhere for her to come down near \"%s\"" % r[2])
 	seed(11)
 	for tier: String in Hunts.DIG:
