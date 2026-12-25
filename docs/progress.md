@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 4, began 25 December 19:37. Session 3 finished properly: nothing uncommitted, and the live page is the build. Working on the start in the browser first.
+**working** · session 4: 6.19.0 is out and was checked. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -52,15 +52,16 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
-- [ ] **Speed.** Sessions 1 to 3 took a picture in the browser from about 27 ms to 13 (`webprof.sh`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left: the people's turn in a tick (1.6 ms), and the start, where 2.5 seconds go on reading the scripts before anything else happens.
-- [ ] **Rooms with little in them.** The upper floors of inns and houses have beds in a row and not much else, and the Long Table's hall is a bare floor when nobody is fighting on it. `rooms_pic.sh` takes the pictures. Keep the middle of the floor free where there's a fight.
-- [ ] **Animals that are fine but plain**, next to the ones that were made again: the goose, the glass beetle, the glass viper and the parade ants.
+- [x] **Speed.** Sessions 1 to 4 took a picture in the browser from about 27 ms to 12 (`webprof.sh`, `webprofstart.js`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left is Godot itself: `docs/plan.md`, 6.19, says what was tried.
+- [x] **Rooms with little in them.** Session 4: `Homes._upstairs`, and the Tallyman's halls and Miss Finch's rooms by hand.
+- [x] **Animals that are fine but plain.** Session 4.
 - [x] **Things that nobody would find.** Session 2: `mentions.py` and `about.py` look for whatever can be used in the world and is never spoken of. Everything has somebody, a quest, a quilt or the guide pointing at it.
 
 ## Log
 
 Newest first: the session, what was done, what was published.
 
+- **Session 4, 25 December. 6.19.0.** The upper floors of inns and houses are furnished, and eight rugs that had been under the floor since they were laid can be seen. Beds have quilts, chairs and tables were made again, and 25 chairs that had their backs to the table were turned round. The goose, the parade ant, the glass beetle and the glass viper were made again. The start in the browser is a quarter of a second shorter; two bigger ideas for it were tried and left (`docs/plan.md`, 6.19).
 - **Session 3, 25 December. 6.18.0.** All 1,063 things and 541 people and animals were looked at. The statues were the weakest: they're made of the game's own people now, and so are the glass travellers, the two children in the ice and the scarecrow (`tools/statues.py`). The training dummies were made again.
 - **Session 3, 25 December. 6.17.0.** Every named place was looked at, and what was weakest was put right: round rooms are round, pools have kerbs, carpets have borders, paving has smooth edges, and the lighthouse looks out over the sea. Six animals that were older than the rest were made again, and everything on four legs has shoulders. Level 97, the bosses and the boat were gone over: fights are timed once, and tall monsters talk under the compass.
 - **Session 3, 25 December. 6.16.0.** The browser no longer waits for the graphics card at the end of every picture, and people, animals, the interface, the roofs and the mouse take a fraction of what they did: a picture went from about 22 ms of the browser's time to 13. Looked over the shoulder at level 70 and on a small screen: what a click will do is said as a sentence, one place for the lines under the compass (they covered the health bar), a name card that always has a face, blows side by side, and dungeons suggested by level.
