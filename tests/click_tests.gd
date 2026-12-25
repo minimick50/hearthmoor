@@ -744,6 +744,18 @@ func touch() -> void:
 	await finger(0, mid(m) - Vector2(30, 0), false)
 	check(m.zoom > z, "and two zoom it")
 	hud.close_windows()
+	# Holding on something shows what can be done with it, and what a mouse would be told by resting on it.
+	hud.show_tab("inv")
+	Game.inv.fill(null)
+	Game.add_item("bronze_platebody")
+	await frames(6)
+	var fg: Fingers = main.get_children().filter(func(n: Node) -> bool: return n is Fingers)[0]
+	await hold(mid(slot_of("bronze_platebody")))
+	check(await until(func() -> bool: return hud.menu_open() and is_instance_valid(fg._tip) and fg._tip.size.y > 60.0, 3.0), "holding an item opens its menu, and the card about it")
+	if is_instance_valid(fg._tip): check(not fg._tip.get_global_rect().intersects(hud.menu.get_global_rect()) and get_viewport().get_visible_rect().encloses(fg._tip.get_global_rect()), "side by side, and both on the screen: %s %s" % [fg._tip.get_global_rect(), hud.menu.get_global_rect()])
+	check(hud.menu.get_global_rect().grow(40).has_point(mid(slot_of("bronze_platebody"))), "the menu is where the finger is")
+	await tap(ground(p.tile + Vector2i(-3, 0)))
+	check(await until(func() -> bool: return not hud.menu_open() and not is_instance_valid(fg._tip), 2.0), "and a tap beside them puts both away")
 	# A list of buttons scrolls under a finger, and nothing in it is pressed.
 	hud.show_tab("inv")
 	await tap(mid(hud.tab_buttons["quests"]))

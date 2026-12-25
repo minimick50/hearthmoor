@@ -554,11 +554,11 @@ func gather(o: WorldObject, opt: String, item: String, skill: String, most := 60
 func worth_going() -> void:
 	var best := 0.0
 	for id: Array in [["willow", 32], ["maple", 47], ["yew", 62], ["elder", 77], ["kingswood", 87], ["laurel", 97]]:
-		fresh(id[1]); Game.add_item("steel_axe")
+		fresh(id[1]); Game.add_item(("steel" if id[1] < 40 else ("cobalt" if id[1] < 60 else ("verdite" if id[1] < 80 else "sunsteel"))) + "_axe")
 		var rate := func(q: String) -> float:
 			var t: Dictionary = DB.TREES[q]
 			var s := {"act": "chop", "skill": "woodcutting", "tool": "axe", "level": int(t.level), "hard": float(t.hard), "xp": float(t.xp), "n": int(t.logs), "easy": 0}
-			return float(t.xp) * int(t.logs) / Toil.minutes(s, Game.best_tool("axe", "woodcutting"))
+			return float(t.xp) * int(t.logs) / (Toil.minutes(s, Game.best_tool("axe", "woodcutting")) + 0.08)
 		best = rate.call(id[0])
 		for q: String in DB.TREES: if int(DB.TREES[q].level) < int(DB.TREES[id[0]].level) - 12: check(rate.call(q) < best, "level %d: %s teaches more than %s" % [id[1], id[0], q])
 	var was := 0.0

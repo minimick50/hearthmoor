@@ -111,7 +111,7 @@ func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable)
 
 func _fill_bank() -> void:
 	Ui.clear(bank_grid)
-	bank_info.text = "%d kinds of thing (there's no limit), worth %s coins" % [Game.bank.size(), Ui.commas(Game.bank_worth())]
+	bank_info.text = "%d kind%s of thing (there's no limit), worth %s coins" % [Game.bank.size(), "" if Game.bank.size() == 1 else "s", Ui.commas(Game.bank_worth())]
 	# The tabs. Drag an item on to one, or right-click it.
 	Ui.clear(_tab_bar)
 	var last := 0
@@ -360,7 +360,7 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 func open_bed(o: WorldObject, pick := -1) -> void:
 	var pid: String = o.data.pid
 	var b := Farming.bed(pid)
-	open("bed", o.display_name(), Vector2(524, 470), "parchment")
+	open("bed", "Herb bed" if o.data.kind == "herb" else "Garden bed", Vector2(524, 470), "parchment")
 	Ui.label(win, "Three to a bed. It matters who's next to whom.%s" % (" It's had its compost." if b.compost else ""), Vector2(20, 44), Color.BLACK, 17, 484, HORIZONTAL_ALIGNMENT_CENTER)
 	if pick < 0 or not b.rows[pick].is_empty():
 		pick = -1
@@ -409,9 +409,13 @@ func open_bed(o: WorldObject, pick := -1) -> void:
 			if pick < 0 or o.dist(Game.player.tile) > 2: return
 			if Farming.sow(o, pick, s): open_bed(o)), entry("Fill the bed with", DB.item_name(s), func() -> void: if o.dist(Game.player.tile) <= 2 and Farming.fill(o, s) > 0: open_bed(o))]
 		g.add_child(q)
-	var words := "You've no seeds for this kind of bed. Tansy has some, and so do birds." if ids.is_empty() else ""
-	if words != "": Ui.label(win, words, Vector2(20, 292), Color.BLACK, 17, 484, HORIZONTAL_ALIGNMENT_CENTER)
-	else: Ui.label(win, " ".join(ids.slice(0, 1).map(func(s: String) -> String: return "Rest on a seed to see who it gets on with.")), Vector2(20, 368), Color("#5a4a3a"), 16, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	if ids.is_empty(): Ui.label(win, "You've no seeds for this kind of bed. Tansy has some, and so do birds.", Vector2(20, 292), Color.BLACK, 17, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		# What is known about whoever is already lying next to the empty place.
+		var next_to: Array = []
+		for k in [pick - 1, pick + 1]: if pick >= 0 and k >= 0 and k < Farming.ROWS and not b.rows[k].is_empty() and not b.rows[k].s in next_to: next_to.append(b.rows[k].s)
+		var known: Array = next_to.map(func(s: String) -> String: return "%s: %s" % [Farming.called(s), Farming.notes(s).strip_edges()])
+		Ui.label(win, "\n".join(known) if not known.is_empty() else ("Press and hold a seed to see who it gets on with." if Fingers.used else "Rest on a seed to see who it gets on with."), Vector2(20, 366), Color("#5a4a3a"), 16, 484, HORIZONTAL_ALIGNMENT_CENTER)
 	var ripe: bool = b.rows.any(Farming.ripe)
 	var x := 262.0 - (156.0 if ripe and Game.has("compost") and not b.compost else 75.0)
 	if Game.has("compost") and not b.compost: Ui.patch(win, "Dig in compost", Rect2(x, 404, 150, 40), func() -> void: if Farming.compost(o): open_bed(o), "moss", 18); x += 162.0
@@ -824,11 +828,11 @@ func open_settings() -> void:
 	toggle.call("day_turns", "Day and night", "If off, it's always the middle of the afternoon.")
 	toggle.call("weather", "Weather", "If off, it's always fair.")
 	toggle.call("flashes", "Flashes and jolts", "Lightning, and a shake when something heavy lands.")
-	toggle.call("little_map", "Little map", "A small map under your name. The key is N.", func(on: bool) -> void: hud.little_map(on))
+	toggle.call("little_map", "Little map", "A small map under your name.%s" % ("" if Fingers.used else " The key is N."), func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
-	toggle.call("item_cards", "Item details", "Rest the mouse on an item to see what it does.")
-	toggle.call("strokes", "Rings while you work", "Press Space as one closes, for an extra go.")
-	toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
+	toggle.call("item_cards", "Item details", "Press and hold an item to see what it does." if Fingers.used else "Rest the mouse on an item to see what it does.")
+	toggle.call("strokes", "Rings while you work", "%s as one closes, for an extra go." % ("Tap the patch" if Fingers.used else "Press Space"))
+	if not Fingers.used: toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
 	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that's above your level." % Fingers.hold())
 	var y := 384.0
 	# The other adventurers: how many there are, and how much they say.

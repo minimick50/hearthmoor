@@ -30,5 +30,5 @@ func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
 		var e := panels.spell_entries(spell)
 		if ev.button_index == MOUSE_BUTTON_LEFT: e[0].fn.call()
-		elif ev.button_index == MOUSE_BUTTON_RIGHT: Game.hud.open_menu(get_global_mouse_position(), e)
+		elif ev.button_index == MOUSE_BUTTON_RIGHT: Game.hud.open_menu(ev.global_position, e)
 		accept_event()

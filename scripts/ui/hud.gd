@@ -349,7 +349,7 @@ func _build_side() -> void:
 		b.tooltip_text = "%s (F%d)" % [TABS[i][1], i + 1]
 		Ui.icon(b, DB.icon(RIBBONS[id][1]) if RIBBONS[id][1] != "" else load("res://assets/ui/gear.png"), Vector2(8, 5), 28)
 		tab_buttons[id] = b
-		if id == "inv": _room = Ui.label(b, "", Vector2(24, 20), Ui.YELLOW, 16, 36, HORIZONTAL_ALIGNMENT_RIGHT)
+		if id == "inv": _room = Ui.label(b, "", Vector2(4, 21), Ui.YELLOW, 16, 38, HORIZONTAL_ALIGNMENT_RIGHT)
 	panels = Panels.new()
 	panels.hud = self
 	panels.position = Vector2(4, 42)

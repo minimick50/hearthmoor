@@ -583,7 +583,7 @@ func update_roofs(cam: Vector3) -> void:
 			if b.open:
 				_show_platforms(b, here.get("kind", "") == "up" and here.base == q, cam, p)
 				continue
-			if q.has_point(player.tile): show = 1
+			if q.has_point(player.tile) or (Placing.on() and q.has_point(Placing.one.at)): show = 1
 			elif not here.is_empty() and here.kind == "up" and here.base == q: show = int(here.level) + 1
 			elif b.shut: show = 99    # nobody is meant to see inside
 			elif AABB(Vector3(q.position.x - 0.3, 0.6, q.position.y - 0.3), Vector3(q.size.x + 0.6, b.high + 1.2, q.size.y + 0.6)).intersects_segment(cam, p) != null: show = 1

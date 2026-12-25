@@ -45,5 +45,5 @@ func _gui_input(ev: InputEvent) -> void:
 		var l := who(); var i := int(ev.position.y / ROW)
 		if i >= 0 and i < l.size():
 			var f: Friend = l[i]
-			hud.open_menu(get_global_mouse_position(), f.options().map(func(o: String) -> Dictionary: return {"verb": o, "target": f.called, "col": "#8fe0c8", "fn": func() -> void: if is_instance_valid(f): Together.one.do(f, o)}))
+			hud.open_menu(ev.global_position, f.options().map(func(o: String) -> Dictionary: return {"verb": o, "target": f.called, "col": "#8fe0c8", "fn": func() -> void: if is_instance_valid(f): Together.one.do(f, o)}))
 		accept_event()

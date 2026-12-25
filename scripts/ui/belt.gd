@@ -47,7 +47,7 @@ class Loop extends Control:
 	func _gui_input(ev: InputEvent) -> void:
 		if not ev is InputEventMouseButton: return
 		if ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed and Rect2(Vector2.ZERO, size).has_point(ev.position): belt.use(i)
-		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed: belt.hud.open_menu(get_global_mouse_position(), _entries())
+		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed: belt.hud.open_menu(ev.global_position, _entries())
 		if ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]: accept_event()
 	func _get_tooltip(_p: Vector2) -> String: return belt.title(i) if what().size() == 2 else "Drag something here from your satchel"
 	func _get_drag_data(_p: Vector2) -> Variant:

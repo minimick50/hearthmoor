@@ -371,7 +371,7 @@ func _prayer() -> void:
 		b.pressed.connect(func() -> void: Actions.toggle_prayer(p.id))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
-				hud.open_menu(b.get_global_mouse_position(), [hud.windows.entry("Keep" if not Game.active_prayers.has(p.id) else "Let go of", p.name, func() -> void: Actions.toggle_prayer(p.id)), hud.windows.entry("Hang on belt", p.name, func() -> void: hud.belt.add("vow:" + p.id))]))
+				hud.open_menu(ev.global_position, [hud.windows.entry("Keep" if not Game.active_prayers.has(p.id) else "Let go of", p.name, func() -> void: Actions.toggle_prayer(p.id)), hud.windows.entry("Hang on belt", p.name, func() -> void: hud.belt.add("vow:" + p.id))]))
 		tabs["prayer"].add_child(b)
 		var lit := Ui.icon(b, DB.icon("vow_flame"), Vector2(20, -7), 20)
 		lit.visible = false

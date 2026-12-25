@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1 (25 December): playing it from the start as somebody new. Nothing changed yet.
+**working** · session 1 (25 December). Done and committed on `next`: a warning before things that are far too strong, a dozen lines that described old ways, better trees and faraway fish worth more, press and hold on a phone shows what a mouse would be told. Next: sounds of their own for felling, splitting, a fish on the line and putting furniture down, then `full.sh` and publishing as 6.10.0.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 

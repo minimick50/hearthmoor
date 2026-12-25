@@ -83,7 +83,7 @@ class Cells extends Control:
 			elif i >= 0 and i == down: down = -1; Sfx.play("click", 0.5); view.pick(view.found[i])
 			accept_event()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
-			if i >= 0: Game.hud.open_menu(get_global_mouse_position(), _entries(view.found[i]))
+			if i >= 0: Game.hud.open_menu(ev.global_position, _entries(view.found[i]))
 			accept_event()
 
 	func _notification(what: int) -> void:

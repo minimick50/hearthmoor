@@ -1,7 +1,7 @@
 class_name Fingers
 extends Node
 ## Fingers on a phone or tablet, turned into the mouse that the rest of the game knows about.
-## Tap: a click. Press and hold: the right-click menu. Drag on the world: turn the camera. Two fingers: zoom.
+## Tap: a click. Press and hold: the right-click menu, and whatever a mouse would be told if it rested there. Drag on the world: turn the camera. Two fingers: zoom.
 ## Drag on a window, a list or an item: the same as dragging it with the mouse.
 
 const HOLD := 420      # thousandths of a second
@@ -24,13 +24,16 @@ var _frames := 0
 var _mode := ""
 var _gap := 0.0
 var _list: ScrollContainer
+var _tip: PanelContainer
 
 func _init(m: Node3D) -> void: main = m
 func _ready() -> void: Input.emulate_mouse_from_touch = false
 
 func _input(ev: InputEvent) -> void:
 	if ev is InputEventScreenTouch:
-		used = true
+		if not used:
+			used = true
+			if Game.hud and Game.hud.line: Game.hud.line._hint()
 		get_viewport().set_input_as_handled()
 		if ev.pressed: _down(ev.index, ev.position)
 		else: _up(ev.index, ev.position)
@@ -39,6 +42,7 @@ func _input(ev: InputEvent) -> void:
 		_move(ev.index, ev.position, ev.position - _at.get(ev.index, ev.position))
 
 func _down(i: int, p: Vector2) -> void:
+	if is_instance_valid(_tip): _tip.queue_free()
 	_at[i] = p
 	if _at.size() == 1:
 		_start = p
@@ -112,6 +116,46 @@ func _process(_delta: float) -> void:
 	_button(MOUSE_BUTTON_RIGHT, true, _start)
 	_button(MOUSE_BUTTON_RIGHT, false, _start)
 	Input.vibrate_handheld(25)
+	_tell(_start)
+
+## The card that a mouse gets by resting on something. A finger gets it by holding, next to the menu if there is one, and it stays until the next touch.
+func _tell(p: Vector2) -> void:
+	var c: Control = get_viewport().gui_get_hovered_control()
+	var t := ""
+	while c != null:
+		t = c.get_tooltip(c.get_global_transform_with_canvas().affine_inverse() * p)
+		if t != "": break
+		c = c.get_parent() as Control
+	if t == "": return
+	var inside: Control = c.call("_make_custom_tooltip", t) if c.has_method("_make_custom_tooltip") else null
+	if inside == null:
+		var l := Label.new()
+		l.text = t
+		l.add_theme_font_override("font", Ui.font)
+		l.add_theme_font_size_override("font_size", 17)
+		l.add_theme_color_override("font_color", Color("#2a1f14"))
+		if t.length() > 34: l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = 240
+		inside = l
+	# The menu opens a moment later.
+	for i in 2: await get_tree().process_frame
+	var hud: Hud = Game.hud
+	if hud == null: inside.queue_free(); return
+	_tip = PanelContainer.new()
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.z_index = 51
+	_tip.add_theme_stylebox_override("panel", Ui.box(Color("#efe3cb"), Color("#8a6248"), 2, 9))
+	_tip.add_child(inside)
+	hud.root.add_child(_tip)
+	await get_tree().process_frame
+	if not is_instance_valid(_tip): return
+	var by := hud.menu.get_global_rect() if hud.menu_open() else Rect2(p - Vector2(30, 30), Vector2(60, 60))
+	var room := hud.root.get_viewport_rect().size
+	var s := _tip.get_combined_minimum_size()
+	_tip.size = s
+	var at := Vector2(by.position.x - s.x - 6.0, by.position.y)
+	if at.x < 4.0: at.x = by.end.x + 6.0
+	if at.x + s.x > room.x - 4.0: at = Vector2(by.get_center().x - s.x / 2.0, by.position.y - s.y - 6.0)
+	_tip.position = Vector2(clampf(at.x, 4.0, maxf(4.0, room.x - s.x - 4.0)), clampf(at.y, 4.0, maxf(4.0, room.y - s.y - 4.0))).floor()
 
 # ---------------------------------------------------------------- the pretend mouse
 ## Events go in at the window, before the picture is stretched to fit it.

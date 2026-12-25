@@ -63,7 +63,7 @@ func _gui_input(ev: InputEvent) -> void:
 	elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
 		if entries.is_valid():
 			var e: Array = entries.call()
-			if not e.is_empty(): Game.hud.open_menu(get_global_mouse_position(), e)
+			if not e.is_empty(): Game.hud.open_menu(ev.global_position, e)
 		accept_event()
 
 func _notification(what: int) -> void:
