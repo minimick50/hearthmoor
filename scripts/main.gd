@@ -126,7 +126,8 @@ func _process(delta: float) -> void:
 		while acc >= DB.TICK and n < 3:
 			acc -= DB.TICK
 			n += 1
-			world.tick()
+			world.tick(true)
+		if n == 0: world.rest()
 		if acc > DB.TICK: acc = 0.0
 	_update_camera(delta)
 	if ink != null and ink.visible: (ink.material_override as ShaderMaterial).set_shader_parameter("split", world.split)

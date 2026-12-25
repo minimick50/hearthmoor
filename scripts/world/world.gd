@@ -928,7 +928,11 @@ func sea_clear(a: Vector2, b: Vector2) -> bool:
 # ---------------------------------------------------------------- ticking
 func later(ticks: int, fn: Callable) -> void: timers.append([Game.ticks + ticks, fn])
 
-func tick() -> void:
+## With spread, the parts that nothing else waits for are left for the next few pictures, so that no single one has to wait for everything.
+var _rest: Array[Callable] = []
+func rest() -> void: if not _rest.is_empty(): _rest.pop_front().call()
+func tick(spread := false) -> void:
+	while not _rest.is_empty(): rest()
 	Game.ticks += 1
 	Beat.tick()
 	Sets.tick()
@@ -958,9 +962,10 @@ func tick() -> void:
 		if g.life <= 0: remove_ground(g)
 	Hazard.tick()
 	Packs.tick()
-	Crowd.tick()
+	if spread: _rest = [Crowd.tick, _player_upkeep]
+	else: Crowd.tick()
 	Together.one.tick()
-	_player_upkeep()
+	if not spread: _player_upkeep()
 	region_check()
 	if Game.ticks % 50 == 0 and Game.hud.main.playing: Game.save_game()
 	if Game.ticks % 30 == 0: Game.hud.windows.restock()

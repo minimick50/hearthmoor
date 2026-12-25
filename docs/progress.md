@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.11.0 is out. A clock, a gramophone and a telescope for the house are done and committed on `next`, for 6.12.0. Now on speed: what runs every frame.
+**working** · session 1: 6.11.0 is out. 6.12.0 (clock, gramophone, telescope, and speed) is committed on `next` and being tested. Next: publish it.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -52,12 +52,13 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [ ] **Look at every town and land again**, by day and by night, and improve whichever looks weakest.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 and Footwork from 60 to 75. Building had nothing after 80, and does now.
-- [ ] **Speed:** time a tick and a frame in the busiest places, and mend whatever is slow without changing the picture.
+- [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick (`probe_cost.gd`, `probe_parts.gd`, `probe_spike.gd` and `webbusy.js` in the toolbox measure it). What's left is `char_model.gd`, `Adventurer.wake`, and what the engine does by itself: about 5.5 ms a picture in a browser before anything is drawn.
 - [ ] **Things that nobody would find.** Go through what exists and make sure that somebody or something points to it.
 
 ## Log
 
 Newest first: the session, what was done, what was published.
 
+- **Session 1, 25 December. 6.12.0.** A clock, a gramophone and a telescope to build at levels 82, 88 and 94, and a corner for them. The scripts do less than half of what they did for every picture and tick.
 - **Session 1, 25 December. 6.11.0.** Trees are raised instead of planted and left: they have names and families, and want things. Favours: everybody who has been helped can be asked for something once a day (57 people). Objects stopped running a routine every frame that only fires and ripples need (524 of them down to 13).
 - **Session 1, 25 December. 6.10.0.** Played as somebody new. A warning before things that are far too strong, because the nearest trees led past level 24 bandits. A dozen lines of speech that described old ways. Elder, kingswood and great laurel now teach more than yew, and faraway fish more than the docks. Press and hold on a phone shows what a mouse would be told. The roof opens while furniture is being put down. Ten new sounds. The quality checks.
