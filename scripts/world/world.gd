@@ -355,6 +355,7 @@ func _show_chunk(key: int) -> void:
 func _drop_chunk(key: int) -> void:
 	var node: Node3D = _live[key]
 	_live.erase(key)
+	if node.has_meta("buildings"): _houses = _houses.filter(func(h: Array) -> bool: return h[0] != node)
 	for o: WorldObject in _by_chunk.get(key, []):
 		o.sleep()
 		if o.get_parent() == node: node.remove_child(o)
@@ -469,7 +470,11 @@ func _building(node: Node3D, r: Dictionary) -> Array[Callable]:
 		top.position = base
 		whole.add_child(top)
 		whole.visible = true
-		node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "open": r.get("open", false), "high": float(plan.height) - 1.7}]))
+		var high := float(plan.height) - 1.7
+		var b := {"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "open": r.get("open", false), "high": high,
+			"box": AABB(Vector3(r.x - 0.3, 0.6, r.z - 0.3), Vector3(r.w + 0.6, high + 1.2, r.h + 0.6))}
+		node.set_meta("buildings", node.get_meta("buildings", []) + [b])
+		_houses.append([node, b]))
 	return out
 
 # ---------------------------------------------------------------- soft round shadows
@@ -619,26 +624,44 @@ func _firelight() -> void:
 		l.light_energy = maxf(f[1][2], 2.4 * dark if not in_depths else 0.0) * (1.0 if in_depths else 0.35 + 0.95 * dark) * (1.0 + 0.10 * sin(tm * 11.0 + i * 2.1) + 0.07 * sin(tm * 17.3 + i))
 
 ## Hides roofs and upper floors that are over the player, or between the player and the camera.
+## The buildings that are drawn: [chunk node, building].
+var _houses: Array = []
+var _roofs_cam := Vector3.INF
+var _roofs_at := Vector3.INF
+var _roofs_mark := -1
 func update_roofs(cam: Vector3) -> void:
+	# Nothing changes while nobody moves, apart from who is walking about upstairs.
+	var mark := Game.ticks * 4096 + _houses.size() * 16 + Settings.edits % 16
+	if mark == _roofs_mark and cam == _roofs_cam and player.position == _roofs_at and not Placing.on(): return
+	_roofs_mark = mark
+	_roofs_cam = cam
+	_roofs_at = player.position
 	var p := player.position + Vector3(0, 1.0, 0)
 	var here := map.zone_at(player.tile)
+	var up: bool = here.get("kind", "") == "up"
+	var base: Rect2i = here.get("base", Rect2i())
+	var level := int(here.get("level", 0))
+	var bare: bool = Settings.read("hide_roofs")
+	var placing := Placing.one.at if Placing.on() else Vector2i(-1, -1)
 	var upper: Array = []
-	for node: Node3D in _live.values():
-		if not node.has_meta("buildings"): continue
-		for b: Dictionary in node.get_meta("buildings"):
-			var q: Rect2i = b.rect
-			var show := 99
-			if b.open:
-				_show_platforms(b, here.get("kind", "") == "up" and here.base == q, cam, p)
-				continue
-			if q.has_point(player.tile) or (Placing.on() and q.has_point(Placing.one.at)): show = 1
-			elif not here.is_empty() and here.kind == "up" and here.base == q: show = int(here.level) + 1
-			elif b.shut: show = 99    # nobody is meant to see inside
-			elif AABB(Vector3(q.position.x - 0.3, 0.6, q.position.y - 0.3), Vector3(q.size.x + 0.6, b.high + 1.2, q.size.y + 0.6)).intersects_segment(cam, p) != null: show = 1
-			b.roof.visible = b.floors.size() + 1 < show and (b.shut or not Settings.read("hide_roofs"))
-			for i in b.floors.size():
-				b.floors[i].visible = i + 1 < show
-				upper.append([map.zones[int(b.ids[i]) - 1].rect, i + 1 < show])
+	for k in _houses.size():
+		var b: Dictionary = _houses[k][1]
+		var q: Rect2i = b.rect
+		if b.open:
+			_show_platforms(b, up and base == q, cam, p)
+			continue
+		var box: AABB = b.box
+		var shut: bool = b.shut
+		var show := 99
+		if q.has_point(player.tile) or q.has_point(placing): show = 1
+		elif up and base == q: show = level + 1
+		elif not shut and box.intersects_segment(cam, p) != null: show = 1    # nobody is meant to see inside one that is shut
+		var floors: Array = b.floors
+		(b.roof as Node3D).visible = floors.size() + 1 < show and (shut or not bare)
+		for i in floors.size():
+			(floors[i] as Node3D).visible = i + 1 < show
+			upper.append([map.zones[int(b.ids[i]) - 1].rect, i + 1 < show])
+	if upper.is_empty(): return
 	# Whoever is up there goes out of sight with the floor that they are standing on.
 	for n in about():
 		if n.tile.y < MapData.SURFACE_H: continue
@@ -833,6 +856,27 @@ func _wake() -> void:
 
 ## True if both tiles are on the same floor or in the same cave.
 func same_floor(a: Vector2i, b: Vector2i) -> bool: return map.zone_ids[map.idx(a.x, a.y)] == map.zone_ids[map.idx(b.x, b.y)]
+
+## The same, but only out of the chunks that a line goes through. What's round each chunk is worked out again now and then.
+var _spans: Dictionary = {}
+func objects_along(from: Vector3, dir: Vector3) -> Array[WorldObject]:
+	var out: Array[WorldObject] = []
+	var key := map.chunk_of(player.tile)
+	var keys: Array = [key]
+	if player.tile.y < MapData.SURFACE_H or map.zone_at(player.tile).get("kind", "") != "up":
+		keys = []
+		for j in range(-2, 3): for i in range(-2, 3): keys.append(key + (j << 10) + i)
+	for k: int in keys:
+		var l: Array = _by_chunk.get(k, [])
+		if l.is_empty(): continue
+		var span: Array = _spans.get(k, [])
+		if span.is_empty() or span[1] != l.size() or Game.ticks >= int(span[2]) or Game.ticks < int(span[2]) - 9:
+			var box: AABB = l[0].pick_box()
+			for o: WorldObject in l: box = box.merge(o.pick_box())
+			span = [box.grow(1.5), l.size(), Game.ticks + 9]
+			_spans[k] = span
+		if (span[0] as AABB).intersects_ray(from, dir) != null: out.append_array(l)
+	return out
 
 ## Objects close enough to be seen and clicked.
 func near_objects() -> Array[WorldObject]:

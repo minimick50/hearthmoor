@@ -90,10 +90,10 @@ static func warm(by: float) -> void:
 static func _grew() -> void:
 	Game.say("The fire in Hearthmoor has grown: %s. The town would like to make something." % title().to_lower(), Color("#7f0000"))
 	Sfx.jingle("new_place")
-	changed()
+	altered()
 
 ## The pack looks after what stands where.
-static func changed() -> void:
+static func altered() -> void:
 	var k := Packs.named("hearth")
 	if k != null: k.call("dress")
 
@@ -112,7 +112,7 @@ static func begin(id: String) -> bool:
 	all().got = {}
 	Game.say("They've started on it already: %s. It wants %s." % [MAKE[id].name.to_lower() if not MAKE[id].name.begins_with("The ") else "t" + MAKE[id].name.substr(1), wanted()], Color("#7f0000"))
 	Sfx.play("smith", 0.6)
-	changed()
+	altered()
 	return true
 
 static func short(what: String) -> int: return maxi(0, int(MAKE[site()].needs.get(what, 0)) - int(all().got.get(what, 0))) if site() != "" else 0
@@ -173,7 +173,7 @@ static func finish() -> void:
 	Game.say("%s: finished. %s" % [MAKE[id].name, MAKE[id].good], Color("#7f0000"))
 	Game.note("making", id)
 	Sfx.jingle("task_done")
-	changed()
+	altered()
 	var k := Packs.named("hearth")
 	if k != null: k.call("unveil", id)
 

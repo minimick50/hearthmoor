@@ -2573,6 +2573,17 @@ func test_quick() -> void:
 	check(p.model._step() == 0.0 and hen.model._step() <= 0.2, "nobody stands still for long")
 
 func test_text() -> void:
+	# Every script is a resource, and has a signal called "changed", a property called "resource_path" and so on. A static thing of the same name is
+	# not what comes back when another script asks for it, and Godot 4.8 can go down over it.
+	var clash: Array = []
+	var taken := {}
+	for q: Dictionary in ClassDB.class_get_signal_list("GDScript") + ClassDB.class_get_property_list("GDScript") + ClassDB.class_get_method_list("GDScript"): taken[String(q.name)] = true
+	for c: Dictionary in ProjectSettings.get_global_class_list():
+		var scr: GDScript = load(c.path)
+		for q: Dictionary in scr.get_script_method_list(): if int(q.flags) & METHOD_FLAG_STATIC and taken.has(String(q.name)): clash.append("%s.%s" % [c.class, q.name])
+		var src := FileAccess.get_file_as_string(c.path)
+		for m in RegEx.create_from_string("(?m)^(?:static var|const) (\\w+)").search_all(src): if taken.has(m.get_string(1)): clash.append("%s.%s" % [c.class, m.get_string(1)])
+	check(clash.is_empty(), "no script has a name that belongs to every script %s" % [clash])
 	# What a click will do is said in one sentence, with the name in it once.
 	var odd: Array = []
 	for e: Variant in w.objects + w.npcs: for o: String in e.options():

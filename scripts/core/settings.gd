@@ -59,10 +59,13 @@ static func read(key: String, other: Variant = null) -> Variant:
 	if not _loaded: _load()
 	return _all.get(key, other)
 
+## Goes up whenever something is changed.
+static var edits := 0
 static func write(key: String, value: Variant) -> void:
 	if not _loaded: _load()
 	if _all.get(key) == value: return
 	_all[key] = value
+	edits += 1
 	if DisplayServer.get_name() == "headless": return
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f: f.store_string(JSON.stringify(_all))

@@ -204,7 +204,7 @@ func pick(mouse: Vector2) -> Dictionary:
 	for n in world.about(): if not n.dead and world.same_floor(n.tile, here): test.call(n)
 	for f in world.friends: test.call(f)
 	for i in world.ground_items: if world.same_floor(i.tile, here): test.call(i)
-	for o in world.near_objects(): test.call(o)
+	for o in world.objects_along(from, dir): test.call(o)
 	test.call(world.boat)
 	hits.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var ents: Array = []
