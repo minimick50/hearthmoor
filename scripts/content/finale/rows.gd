@@ -133,7 +133,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"TREE_SHADE": _shade(),
 	"TRACKS": {"forfeit": ["Arrears", "Land that was repossessed."], "counting": ["Ten Over", "The Counting House."], "notice": ["Final Notice", "His office."], "late": ["A Letter, Late", "A bench by a river."]},
 	"FIGHT": {"arrears_hound": "growl", "c_hound": "growl"}, "VOICES": {"arrears_hound": ["growl", 24.0]},
-	"FISHING": {"Tempt": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_carp", 82, 138.0]]}},
+	"FISHING": {"Tempt": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_carp", 82, 217.0]]}},
 	"CROPS": {"black_cutting": {"level": 80, "plant": 150.0, "harvest": 170.0, "type": "orchard", "gives": "black_apple", "stage": 120, "n": 1}},
 	"ALTARS": {"bond": [88, 18.0, 99]},
 	"SPECIALS": {"served": {"name": "Served", "cost": 50, "acc": 1.15, "hits": 2, "text": "Two blows, one after the other. Both are in writing."}, "last_word": {"name": "Last Word", "cost": 60, "acc": 1.2, "dmg": 1.5, "text": "Half as much damage again. Nobody has ever answered it."}},

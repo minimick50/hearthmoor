@@ -550,7 +550,35 @@ func gather(o: WorldObject, opt: String, item: String, skill: String, most := 60
 		return Game.has(item), most), "%s %s gives %s" % [opt, o.id, item])
 	check(Game.xp[skill] > x or Game.xp[skill] >= 200000000.0, "%s trains %s" % [opt, skill])
 
+## A better tree teaches more than a lesser one, soon after somebody is good enough for it, and there is always a reason to go to new water.
+func worth_going() -> void:
+	var best := 0.0
+	for id: Array in [["willow", 32], ["maple", 47], ["yew", 62], ["elder", 77], ["kingswood", 87], ["laurel", 97]]:
+		fresh(id[1]); Game.add_item("steel_axe")
+		var rate := func(q: String) -> float:
+			var t: Dictionary = DB.TREES[q]
+			var s := {"act": "chop", "skill": "woodcutting", "tool": "axe", "level": int(t.level), "hard": float(t.hard), "xp": float(t.xp), "n": int(t.logs), "easy": 0}
+			return float(t.xp) * int(t.logs) / Toil.minutes(s, Game.best_tool("axe", "woodcutting"))
+		best = rate.call(id[0])
+		for q: String in DB.TREES: if int(DB.TREES[q].level) < int(DB.TREES[id[0]].level) - 12: check(rate.call(q) < best, "level %d: %s teaches more than %s" % [id[1], id[0], q])
+	var was := 0.0
+	for lv in range(20, 100, 4):
+		fresh(lv); var top := 0.0
+		for f: String in DB.FISHING:
+			var l: Array = DB.FISHING[f]["catch"]
+			if int(l[-1][1]) > lv: continue
+			var got := 0.0; var pulls := 0.0
+			for i in 1200: var c: Array = Reel.bite(l); got += float(c[2]) * Reel.lesson(int(c[1])); pulls += maxf(1.0, 1.0 / maxf(0.001, Reel.pull(int(c[1]), l)))
+			top = maxf(top, got / pulls)
+		check(top > was * 0.97, "the best fishing at level %d is no worse than four levels ago (%.0f, %.0f)" % [lv, top, was])
+		was = top
+	fresh(99)
+	for f: String in ["Tempt", "Doze", "Present-fly", "Fly-cast", "Gaff"]:
+		var c: Array = DB.FISHING[f]["catch"][0]
+		check(float(c[2]) * Reel.pull(int(c[1]), [c]) > 114.0 * 0.95, "%s are worth the journey" % Count.plural(Count.thing(c[0])))
+
 func test_skills() -> void:
+	worth_going()
 	# A brand new character does the basics with starting items only.
 	fresh(1)
 	Game.new_game()

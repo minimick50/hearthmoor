@@ -30,7 +30,7 @@ var TREES := {
 	"willow": {"level": 27, "xp": 70.0, "log": "willow_logs", "hard": 2.2, "logs": 5, "respawn": 15},
 	"maple": {"level": 42, "xp": 104.0, "log": "maple_logs", "hard": 3.4, "logs": 5, "respawn": 40},
 	"yew": {"level": 57, "xp": 182.0, "log": "yew_logs", "hard": 5.5, "logs": 5, "respawn": 65},
-	"elder": {"level": 72, "xp": 260.0, "log": "elder_logs", "hard": 9.0, "logs": 5, "respawn": 130}}
+	"elder": {"level": 72, "xp": 293.0, "log": "elder_logs", "hard": 9.0, "logs": 5, "respawn": 130}}
 var ROCKS := {
 	"copper": {"level": 1, "xp": 18.0, "ore": "copper_ore", "hard": 1.0, "lumps": 3, "respawn": 10, "with": "tin_ore"}, "tin": {"level": 1, "xp": 18.0, "ore": "tin_ore", "hard": 1.0, "lumps": 3, "respawn": 10, "with": "copper_ore"},
 	"essence": {"level": 1, "xp": 5.0, "ore": "rune_essence", "hard": 0.7, "respawn": 0}, "iron": {"level": 12, "xp": 36.0, "ore": "iron_ore", "hard": 1.6, "lumps": 3, "respawn": 22, "with": "coal"},
@@ -43,7 +43,7 @@ var FISHING := {
 	"Net": {"tool": "net", "bait": "", "catch": [["raw_anchovies", 12, 42.0], ["raw_shrimp", 1, 10.0]]},
 	"Bait": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_herring", 9, 32.0], ["raw_sardine", 4, 20.0]]},
 	"Lure": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_salmon", 27, 72.0], ["raw_trout", 17, 52.0]]},
-	"Cage": {"tool": "lobster_pot", "bait": "", "catch": [["raw_lobster", 37, 94.0]]},
+	"Cage": {"tool": "lobster_pot", "bait": "", "catch": [["raw_lobster", 37, 118.0]]},
 	"Harpoon": {"tool": "harpoon", "bait": "", "catch": [["raw_shark", 73, 114.0], ["raw_swordfish", 47, 104.0], ["raw_tuna", 32, 84.0]]}}
 var LOGS := {"normal_logs": [1, 42.0], "oak_logs": [12, 62.0], "willow_logs": [27, 94.0], "maple_logs": [42, 140.0], "yew_logs": [57, 210.0], "elder_logs": [72, 316.0]}
 var BONES := {"bones": 5.0, "big_bones": 16.0, "drake_bones": 74.0}

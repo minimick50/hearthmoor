@@ -64,6 +64,8 @@ static func weight(id: String) -> int:
 
 ## A quest worth doing next: the easiest one that is ready to start, or "" if there is none.
 static func suggested() -> String:
+	# The fire comes first. Everything else that anybody does goes into it.
+	if DB.QUESTS.has("keeping") and not started("keeping"): return "keeping"
 	var l: Array = DB.QUESTS.keys().filter(func(q: String) -> bool: return not started(q) and can_start(q))
 	l.sort_custom(func(a: String, b: String) -> bool: return weight(a) < weight(b))
 	return l[0] if not l.is_empty() else ""

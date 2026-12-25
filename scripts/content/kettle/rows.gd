@@ -12,7 +12,7 @@ static func _at(x: int, z: int) -> Array: return [Map.AT.x + x, Map.AT.y + z]
 static func tables(pack: Pack) -> Dictionary: return {
 	"NPCS": _npcs(pack), "LOOKS": _looks(), "OBJECTS": _objects(),
 	"ROCKS": {"limestone": {"level": 12, "xp": 26.0, "ore": "limestone", "hard": 1.4, "lumps": 3, "respawn": 20}},
-	"FISHING": {"Dip-net": {"tool": "net", "bait": "", "catch": [["poached_perch", 48, 74.0]]}},
+	"FISHING": {"Dip-net": {"tool": "net", "bait": "", "catch": [["poached_perch", 48, 122.0]]}},
 	"CROPS": {"hops_seed": {"level": 28, "plant": 23.0, "harvest": 26.0, "type": "allotment", "gives": "hops", "stage": 55, "n": 3}},
 	"PICKPOCKET": {"inspector": {"level": 70, "xp": 112.0, "loot": [["coins", 90, 160], ["coins", 90, 160], ["sprocket", 1, 1], ["coal", 2, 5], ["law_rune", 1, 2]]}},
 	"SHOPS": {

@@ -27,7 +27,11 @@ static func pull(level: int, l: Array = []) -> float:
 	if lv < level: return 0.28 * pow(0.5, (level - lv) / SOFT) * Weather.help("fish")
 	var miss := 1.0 - _ease(lv - level)
 	for c: Array in l: if int(c[1]) != level and lv >= int(c[1]): miss *= 1.0 - _ease(lv - int(c[1]))
+	# Where there's only one kind of fish, it's everything learned in other places that helps.
+	if l.size() == 1: miss *= 1.0 - clampf((lv - 20) * 0.004, 0.0, 0.33)
 	return minf(0.95, (1.0 - miss) * Weather.help("fish"))
+## A fish that is too strong for somebody teaches them more than its share: up to twice as much, from ten levels short.
+static func lesson(level: int) -> float: return 1.0 + clampf((level - Game.lvl("fishing")) * 0.1, 0.0, 1.0)
 static func _ease(over: int) -> float: return clampf(0.28 + over * 0.009, 0.0, 0.85)
 
 static func row(id: String) -> Array:
@@ -40,7 +44,7 @@ static func bite(l: Array) -> Array:
 	var k := l.size() - 1
 	for i in l.size(): if lv >= int(l[i][1]): k = i; break
 	var r := randf()
-	if r > 0.95 and k > 0 and int(l[k - 1][1]) - lv <= A_BIT_MUCH: return l[k - 1]
+	if r > 0.97 and k > 0 and int(l[k - 1][1]) - lv <= A_BIT_MUCH: return l[k - 1]
 	if r > 0.70 and k < l.size() - 1: return l[k + 1]
 	return l[k]
 
@@ -78,7 +82,7 @@ static func _go(o: WorldObject, f: Dictionary) -> bool:
 	var w := minf(pull(int(fish[1]), f["catch"]) * randf_range(0.6, 1.4), 1.0 - line)
 	if _hold: _hold = false; w = 1.0 - line
 	line += w
-	Game.add_xp("fishing", float(fish[2]) * w)
+	Game.add_xp("fishing", float(fish[2]) * w * lesson(int(fish[1])))
 	if line < 0.999:
 		if line > 0.45 and not _turned: _turned = true; _taken()
 		return true

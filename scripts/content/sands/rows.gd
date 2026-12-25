@@ -16,7 +16,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"LOGS": {"tamarisk_logs": [52, 165.0]},
 	"BONES": {"gilded_bones": 34.0},
 	"ROCKS": {"fine_clay": {"level": 35, "xp": 44.0, "ore": "fine_clay", "hard": 2.9, "lumps": 3, "respawn": 22}, "desert_salt": {"level": 42, "xp": 62.0, "ore": "desert_salt", "hard": 3.9, "lumps": 3, "respawn": 63}, "turquoise": {"level": 62, "xp": 92.0, "ore": "turquoise", "hard": 5.5, "lumps": 2, "respawn": 221}},
-	"FISHING": {"Spear": {"tool": "harpoon", "bait": "", "catch": [["raw_sand_carp", 48, 102.0]]}, "Noon-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_noonfish", 64, 134.0]]}},
+	"FISHING": {"Spear": {"tool": "harpoon", "bait": "", "catch": [["raw_sand_carp", 48, 142.0]]}, "Noon-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_noonfish", 64, 176.0]]}},
 	"CROPS": {"melon_seed": {"level": 47, "plant": 48.0, "harvest": 54.0, "type": "allotment", "gives": "melon", "stage": 60, "n": 3}},
 	"PREY": {"jerboa": {"trap": "log", "level": 43, "xp": 206.0, "loot": [["jerboa_tuft", 1, 2]]}, "basking_skink": {"trap": "net", "level": 47, "xp": 226.0, "loot": [["skink_skin", 1, 1]]}},
 	"PICKPOCKET": {"sands_merchant": {"level": 45, "xp": 58.0, "loot": [["coins", 35, 60], ["coins", 35, 60], ["cardamom", 1, 3], ["melon_seed", 1, 1]]}, "sands_noble": {"level": 68, "xp": 118.0, "loot": [["coins", 90, 160], ["coins", 90, 160], ["turquoise", 1, 1], ["silk", 1, 1]]}},

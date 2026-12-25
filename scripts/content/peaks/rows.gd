@@ -102,7 +102,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"TREES": {"larch": {"level": 50, "xp": 138.0, "log": "larch_logs", "hard": 4.4, "logs": 5, "respawn": 45}},
 	"ROCKS": {"hoarstone": {"level": 62, "xp": 88.0, "ore": "hoarstone", "hard": 5.4, "lumps": 2, "respawn": 272}},
 	"LOGS": {"larch_logs": [50, 160.0]},
-	"FISHING": {"Dangle-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_snowfin", 62, 130.0]]}},
+	"FISHING": {"Dangle-line": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_snowfin", 62, 172.0]]}},
 	"STALLS": {"stall_cheese": {"level": 42, "xp": 37.0, "loot": [["goat_cheese", 1, 1]], "respawn": 16}},
 	"SPECIALS": {"lockout": {"name": "Lock Out", "cost": 50, "acc": 1.2, "dmg": 1.2, "stun": 4, "text": "A heavy turn of the key. The target stands outside for a moment."}},
 	"TRAVEL": {

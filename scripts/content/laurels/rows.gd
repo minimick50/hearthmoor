@@ -30,10 +30,10 @@ static func tables() -> Dictionary:
 	things.merge(steps)
 	return {
 	"NPCS": _npcs(), "LOOKS": _looks(), "OBJECTS": things,
-	"TREES": {"kingswood": {"level": 82, "xp": 285.0, "log": "kingswood_logs", "hard": 9.6, "logs": 5, "respawn": 105}, "laurel": {"level": 94, "xp": 380.0, "log": "laurel_logs", "hard": 13.0, "logs": 6, "respawn": 120}},
+	"TREES": {"kingswood": {"level": 82, "xp": 326.0, "log": "kingswood_logs", "hard": 9.6, "logs": 5, "respawn": 105}, "laurel": {"level": 94, "xp": 455.0, "log": "laurel_logs", "hard": 13.0, "logs": 6, "respawn": 120}},
 	"LOGS": {"kingswood_logs": [84, 350.0], "laurel_logs": [94, 430.0]},
 	"ROCKS": {"gloam": {"level": 92, "xp": 160.0, "ore": "gloam_ore", "hard": 12.5, "lumps": 2, "respawn": 714}},
-	"FISHING": {"Doze": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_dozer", 86, 158.0]]}, "Present-fly": {"tool": "fly_rod", "bait": "bright_plume", "catch": [["raw_regal", 95, 230.0]]}},
+	"FISHING": {"Doze": {"tool": "fishing_rod", "bait": "fishing_bait", "catch": [["raw_dozer", 86, 220.0]]}, "Present-fly": {"tool": "fly_rod", "bait": "bright_plume", "catch": [["raw_regal", 95, 262.0]]}},
 	"CROPS": {"la_onion_seed": {"level": 85, "plant": 120.0, "harvest": 138.0, "type": "allotment", "gives": "la_onion", "stage": 110, "n": 3}, "evenbell_seed": {"level": 90, "plant": 190.0, "harvest": 215.0, "type": "herb", "gives": "grimy_evenbell", "stage": 115, "n": 1}},
 	"HERBS": {"evenbell": [85, 24.0]},
 	"POTIONS": {"greater_cordial": ["mining", "woodcutting", "fishing", "hunter", "farming"], "greater_evening": ["magic", "ranged", "defence"]},

@@ -95,7 +95,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"glass_skin": {"name": "Shed skin", "model": "glass_ribs", "opt": ["Look-at"], "ex": "It's nine paces long, and it's the small one.", "h": 1.6, "scale": 0.45}},
 	"TREES": {"petrified_tree": {"level": 88, "xp": 300.0, "log": "petrified_logs", "hard": 12.0, "logs": 6, "respawn": 70}},
 	"ROCKS": {"starstone": {"level": 78, "xp": 120.0, "ore": "uncut_starstone", "hard": 8.0, "lumps": 2, "respawn": 119}},
-	"FISHING": {"Fly-cast": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_mirror_carp", 80, 132.0]]}},
+	"FISHING": {"Fly-cast": {"tool": "fly_rod", "bait": "feather", "catch": [["raw_mirror_carp", 80, 214.0]]}},
 	"ALTARS": {"star": [75, 14.0, 99]},
 	"PICKPOCKET": {"glass_raider": {"level": 74, "xp": 138.0, "loot": [["coins", 80, 160], ["coins", 80, 160], ["star_dust", 1, 4], ["uncut_sapphire", 1, 1], ["moon_melon_seed", 1, 2], ["death_rune", 1, 3]]}},
 	"CROPS": {"moon_melon_seed": {"level": 71, "plant": 78.0, "harvest": 92.0, "type": "allotment", "gives": "moon_melon", "stage": 100, "n": 3}},
