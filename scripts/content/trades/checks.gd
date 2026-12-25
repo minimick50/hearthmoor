@@ -110,11 +110,36 @@ static func run(t: Node, k: Pack) -> void:
 	Game.clock += 700.0
 	k._look(plot)
 	t.check(Grow.state(plot) == "grown" and plot.options() == ["Shake-hands"], "compost hurries it")
+	var who := Grow.called(plot)
+	t.check(who != "" and plot.display_name() == who + ", a willow", "it has a name: %s" % plot.display_name())
 	var had := float(Game.xp.farming)
 	k.act(plot, "Shake-hands")
 	t.check(float(Game.xp.farming) - had == 1150.0 and Game.record.grow.has("willow"), "a healthy willow is worth 1,150 XP")
 	k.act(plot, "Chop-down")
 	t.check(t.until(func() -> bool: return Grow.state(plot) == "empty", 900) and Game.count("willow_logs") >= 12, "your own tree gives %d logs and leaves the plot empty" % Game.count("willow_logs"))
+	# The same kind of tree again is the same family. This one is looked after.
+	Game.inv.fill(null)
+	for i: String in ["spade", "sunsteel_axe", "tr_willow_seed", "normal_logs", "bucket_water", "ball_of_wool"]: Game.give(i)
+	Grow.plant(plot, "tr_willow_seed")
+	t.check(Grow.called(plot) == who + " the Second" and Grow.want(plot) == "", "the next one is %s, and it wants nothing yet" % Grow.called(plot))
+	var need_was := Grow.need(plot)
+	var wants := {}
+	for i in 3:
+		Game.clock += need_was * [0.16, 0.24, 0.24][i]
+		k._look(plot)
+		var asks := Grow.want(plot)
+		t.check(Advice.list().any(func(a: Array) -> bool: return a[1] == Grow.called(plot) + " wants something"), "and What next? says so")
+		t.check(asks != "" and not wants.has(asks) and plot.options()[0] == Grow.WANTS[asks][0], "it wants something: %s, offered as %s" % [asks, plot.options()])
+		wants[asks] = true
+		k.act(plot, plot.options()[0]); t.ticks(16)
+		t.check(Grow.met(plot).size() == i + 1 and Grow.want(plot) == "", "and that's seen to")
+	t.check(Grow.need(plot) < need_was * 0.75, "it grows up sooner for it: %.0f seconds, not %.0f" % [Grow.need(plot), need_was])
+	Game.clock += need_was
+	k._look(plot); k.act(plot, "Shake-hands")
+	t.check(int(Grow.plot(plot).left) >= 18 and Game.record.raise.has("willow"), "there's more on it: %d logs" % int(Grow.plot(plot).left))
+	Game.inv.fill(null); Game.give("sunsteel_axe")
+	k.act(plot, "Chop-down")
+	t.check(t.until(func() -> bool: return Grow.state(plot) == "empty", 1200) and Game.has("tr_willow_seed"), "and it always leaves a seed")
 	Game.inv.fill(null)
 	Game.give("spade"); Game.give("tr_apple_pip")
 	var orchard: WorldObject = objs("tr_plot_fruit")[0]
@@ -127,6 +152,13 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(Game.count("apple") == 6 and Grow.fruit(orchard) == 0, "six apples")
 	Game.clock += 200.0
 	t.check(Grow.fruit(orchard) == 2, "and more come")
+	# A grown fruit tree still wants something now and then.
+	t.check(Grow.want(orchard) == "", "it wants nothing just after")
+	Game.clock += Grow.AGAIN; for i: String in ["normal_logs", "bucket_water", "ball_of_wool"]: Game.give(i)
+	Grow.plot(orchard)["n"] = 0; Grow.plot(orchard)["from"] = Game.clock; k._look(orchard)
+	t.check(Grow.want(orchard) != "" and plot.options()[0] == "Plant", "and later on it does: %s" % Grow.want(orchard))
+	Grow.care(orchard); t.ticks(16)
+	t.check(Grow.fruit(orchard) == Grow.full(orchard) and Grow.want(orchard) == "", "and then all of it is ripe")
 	t.check(not Grow.plant(orchard, "tr_apple_pip"), "one tree to a plot")
 	Game.give("flour")
 	for r in DB.recipes: if r.out == "apple_pie": t.near(t.obj("range")); Actions.produce(r, 1, t.obj("range")); t.ticks(8)

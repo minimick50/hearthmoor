@@ -266,6 +266,48 @@ def house_plans(m):
     for x,z,w,h in((-.18,.70,.30,.012),(-.18,.50,.30,.012),(-.33,.60,.012,.21),(-.03,.60,.012,.21),(-.18,.62,.16,.010),(.20,.72,.26,.012),(.20,.66,.22,.012),(.20,.60,.25,.012),(.20,.54,.16,.012)): m.box((x,-.088-.21*(z-.62),z),(w,.008,h),L,(12,0,0))
     [m.ball((x,-.095-.21*(z-.62),z),.018,"#d85a4a",sub=1) for x,z in((-.37,.88),(.37,.88),(-.37,.38),(.37,.38))]
     m.box((0,-.10,.27),(.94,.08,.03),WOOD); m.cyl((.22,-.12,.285),.012,.012,.18,"#e0b040",6,(0,90,20),base=True)
+# What a tree keeps from everybody who has looked after it. Each stands at the middle of its own file, and Grow puts it where the trunk leaves room.
+from math import cos, sin, pi
+@prop
+def tr_care_prop(m):
+    """A forked pole to lean on. The fork is at the middle, up in the air, and the foot is off to the right."""
+    m.box((.33,0,.45),(.085,.085,1.08),WOOD,(0,-36,0)); m.box((-.01,.075,.96),(.055,.055,.24),DWOOD,(26,-28,0)); m.box((-.01,-.075,.96),(.055,.055,.24),DWOOD,(-26,-28,0))
+    m.cyl((.66,0,0),.13,.10,.06,DWOOD,7,base=True); [m.ring((.03+k*.02,0,.86-k*.03),.062,.016,"#e6dcc0",8) for k in range(3)]
+@prop
+def tr_care_can(m):
+    """A small watering can, left where it'll be wanted again."""
+    c="#5f8f9a"; d=shade(c,.75); m.cyl((0,0,0),.15,.135,.25,c,10,base=True); m.ring((0,0,.02),.15,.014,d,10); m.ring((0,0,.24),.137,.014,d,10)
+    m.cyl((0,0,.245),.115,.115,.012,"#2f5f7a",10,base=True); m.box((.22,0,.20),(.27,.045,.045),c,(0,-34,0)); m.cyl((.345,0,.275),.03,.062,.05,d,8,(0,56,0),base=True)
+    [m.box((x,0,.33+z),(.10,.03,.028),d,(0,r,0)) for x,z,r in((-.085,-.02,-42),(0,.018,0),(.085,-.02,42))]; m.box((-.165,0,.16),(.028,.03,.16),d)
+@prop
+def tr_care_scarf(m):
+    """Somebody knitted it for a person, and then thought again. It goes round a trunk one across, and Grow makes it fit."""
+    a,b="#b8433a","#efe3cb"
+    for i in range(14):
+        t=i/14*2*pi; m.box((cos(t)*.5,sin(t)*.5,.62+.018*sin(3*t)),(.245,.10,.16),a if i%2 else b,(0,0,t*180/pi+90))
+@prop
+def tr_care_ends(m):
+    """The two ends of it, hanging down in front."""
+    a,b="#b8433a","#efe3cb"; m.box((0,-.02,.0),(.17,.09,.14),a)
+    for x,l,k in((-.075,.36,0),(.075,.27,1)):
+        for j in range(3): m.box((x*(1+.25*j),-.035,-.08-j*l/3),(.12,.045,l/3+.006),(b,a)[(j+k)%2],(4,0,0))
+        [m.box((x*1.5+q,-.035,-.08-l*.67-l/6-.03),(.016,.016,.07),(b,a)[k]) for q in(-.04,0,.04)]
+@prop
+def tr_care_stool(m):
+    """A stool for whoever keeps it company, and the book that they never get to the end of."""
+    m.cyl((0,0,.29),.20,.20,.05,WOOD,10,base=True); m.cyl((0,0,.335),.155,.155,.02,"#c98f2c",10,base=True)
+    for i in range(3): t=i/3*2*pi+.4; m.box((cos(t)*.13,sin(t)*.13,.145),(.05,.05,.31),DWOOD,(sin(t)*-12,cos(t)*12,0))
+    m.box((-.02,.01,.375),(.19,.14,.035),"#4a5f8a",(0,0,24)); m.box((-.02,.01,.376),(.175,.145,.022),"#efe3cb",(0,0,24))
+@prop
+def tr_care_sign(m):
+    """NO CATERPILLARS. They can't read, but it's as well to have said so."""
+    m.box((0,.03,.26),(.055,.05,.52),DWOOD); m.box((0,-.005,.47),(.40,.035,.26),"#e0cda0",(0,3,0)); m.box((0,0,.47),(.43,.028,.29),WOOD,(0,3,0))
+    [m.ball((-.115+i*.055,-.032,.455+.022*(i%2)),.032,"#6f9a3f" if i else "#4f7a2f",sub=1) for i in range(5)]; m.box((0,-.045,.47),(.36,.012,.028),"#b8332a",(0,-30,0))
+@prop
+def tr_want(m):
+    """What a tree says when it wants something."""
+    m.box((0,0,.20),(.50,.10,.28),"#efe3cb"); m.box((0,0,.20),(.42,.10,.36),"#efe3cb"); m.box((-.10,0,.02),(.11,.09,.11),"#efe3cb",(0,45,0)); m.box((0,0,.20),(.54,.07,.32),"#8a6248"); m.box((0,0,.20),(.46,.07,.40),"#8a6248"); m.box((-.10,0,.015),(.14,.07,.14),"#8a6248",(0,45,0))
+    [m.ball((x,y,.20),.042,"#5a3a2a",(1,.5,1),1) for x in(-.13,0,.13) for y in(-.05,.05)]
 def f_chair(m,c,arm=0,cush=None,h=.7):
     m.box((0,0,.38),(.56,.52,.09),c); [m.box((x,y,.17),(.08,.08,.34),shade(c,.75)) for x in(-.22,.22) for y in(-.19,.19)]; m.box((0,.22,.42+h/2),(.56,.08,h),c)
     if arm: [m.box((x,0,.6),(.09,.52,.08),shade(c,.85)) for x in(-.27,.27)]; [m.box((x,-.2,.5),(.07,.07,.2),shade(c,.75)) for x in(-.27,.27)]

@@ -16,12 +16,15 @@ static func list() -> Array:
 		elif Hearth.site() != "": out.append(["hammer", "Help them make %s" % Hearth.MAKE[Hearth.site()].name, "It still wants %s." % Hearth.wanted(), HearthView.open])
 		if int(Hearth.all().sat) != Hearth.today(): out.append(["tinderbox", "Sit by the Hearth", "Once a day. It picks a few skills, and you learn them faster.", HearthView.open])
 	var ripe := {}
+	var asking: Array = []
 	for o in Game.world.objects:
 		var ready := false
+		if o.id in ["tr_plot_timber", "tr_plot_fruit"] and Grow.want(o) != "": asking.append(o)
 		if o.id == "patch": ready = Farming.state(o.data.pid) == "ready"
 		elif o.id in ["tr_plot_timber", "tr_plot_fruit"]: ready = Grow.state(o) in ["grown", "ready"] and (o.id == "tr_plot_timber" or Grow.state(o) == "grown" or Grow.fruit(o) > 0)
 		elif o.id == "tr_perch": ready = Grow.nested(o)
 		if ready: var r := _place(o.tile); ripe[r] = int(ripe.get(r, 0)) + 1
+	if not asking.is_empty(): out.append(["tr_acorn", "%s wants something" % Grow.called(asking[0]), "%s, in %s.%s" % [Count.many(1, String(Grow.row(asking[0])[0])).left(1).to_upper() + Count.many(1, String(Grow.row(asking[0])[0])).substr(1), Grow.R.PLOTS[int(asking[0].data.k)][3], "" if asking.size() == 1 else " So %s %s." % [" and ".join(asking.slice(1, 3).map(func(o: WorldObject) -> String: return Grow.called(o))), "does" if asking.size() == 2 else "do"]], Callable()])
 	if not ripe.is_empty(): out.append(["potato", "Something is ready to pick", ", ".join(ripe.keys().slice(0, 4)) + ("" if ripe.size() <= 4 else ", and %d more places" % (ripe.size() - 4)), Callable()])
 	# ---------------- already begun
 	# The quilts that are nearest to paying for something.

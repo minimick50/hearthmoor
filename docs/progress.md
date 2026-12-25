@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.10.0 is out. Now on timber and fruit plots (raising a tree), and after that favours. Nothing of either is committed yet.
+**working** · session 1: 6.10.0 is out. Raising trees is done and committed on `next` (not published). Now on favours (`scripts/core/favours.gd`). After both: `full.sh` and publish as 6.11.0.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 

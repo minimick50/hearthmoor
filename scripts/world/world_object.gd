@@ -95,7 +95,9 @@ func setup(d: Dictionary) -> void:
 	pick_height = o.get("h", 2.6)
 	rotation.y = int(d.rot) * PI / 2.0
 	model_id = d.get("model", o.model)
-	set_process(def.flicker or id.begins_with("fish_"))
+
+## Godot starts this again whenever something with a _process is first put into the world, so it has to be stopped here and not before. Only fires and ripples move.
+func _ready() -> void: set_process(def.flicker or id.begins_with("fish_"))
 
 ## Builds or removes what you see. Objects far from the player have no model.
 func wake() -> void:

@@ -7,6 +7,23 @@ static func all(k: String) -> Dictionary:
 	return Game.flags[k]
 
 # ---------------------------------------------------------------- trees
+## A tree is not planted and left: it's raised. It has a name, and while it's growing it wants something three times over. Nothing bad happens if nobody comes.
+## Whoever does come gets a tree that grows up sooner and has more on it, and everything they brought stays there for people to see.
+## What is kept about each plot: {s: the seed, at: when, fast: compost, name, met: [the wants that have been seen to], ok, n, from, left, cared}.
+const AT := [0.15, 0.42, 0.70]     # how far along it is when it wants something
+const SOONER := 0.09               # of the time, off for each
+const AGAIN := 540.0               # seconds before a grown fruit tree wants something again
+const NAMES := ["Desmond", "Philippa", "Keith", "Ursula", "Norman", "Beryl", "Clive", "Maureen", "Trevor", "Hortense", "Nigel", "Doreen", "Basil", "Gwen", "Humphrey", "Audrey", "Rupert", "Mavis", "Lionel", "Prudence", "Roger", "Enid", "Malcolm", "Olive",
+	"Barnaby", "Cynthia", "Derek", "Edna", "Percival", "Marjorie", "Stanley", "Dilys", "Cuthbert", "Agatha", "Reginald", "Tabitha", "Sheila", "Bernard", "Phyllis", "Angus"]
+const LINE := ["", " the Second", " the Third", " the Fourth", " the Fifth", " the Sixth", " the Seventh", " the Eighth", " the Ninth", " the Umpteenth"]
+## want: [what is clicked, how it looks, what it takes, what happens, what it leaves behind]. "log" is any log.
+const WANTS := {
+	"leans": ["Prop-up", "%s is leaning. Anybody can see that. It wants something to lean on, and a log would do.", "log", "You wedge a log under its elbow. %s stands up straighter, and pretends it always did.", "prop"],
+	"dry": ["Give-a-drink", "%s has gone soft at the edges. A bucket of water would see to it.", "bucket_water", "You pour it in slowly. You can hear %s drinking. It's got no manners at all.", "can"],
+	"cold": ["Wrap-up", "%s is shivering, and there isn't any wind. It could do with a ball of wool.", "ball_of_wool", "It isn't a very good scarf. %s wouldn't take it off for anything.", "scarf"],
+	"lonely": ["Keep-company", "%s has been looking at the road all day. It'd like somebody to sit with it.", "", "Neither of you says much. When you get up, %s is a bit taller.", "stool"],
+	"eaten": ["Pick-off-caterpillars", "Something's been at %s. It's still there. There are eleven of them.", "", "You take them off, one by one, and put them in your pocket. %s has stopped wincing.", "sign"]}
+
 static func kinds(o: WorldObject) -> Dictionary: return R.TIMBER if o.id == "tr_plot_timber" else R.FRUIT
 static func plot(o: WorldObject) -> Dictionary:
 	var p: Dictionary = all("tr_plots").get(str(int(o.data.k)), {})
@@ -19,49 +36,164 @@ static func state(o: WorldObject) -> String:
 	if p.is_empty(): return "empty"
 	if Game.clock - float(p.at) < need(o): return "growing"
 	return "ready" if p.get("ok", false) else "grown"
-static func need(o: WorldObject) -> float: return float(row(o)[2]) * (0.8 if plot(o).get("fast", false) else 1.0)
+static func met(o: WorldObject) -> Array: return plot(o).get("met", [])
+static func need(o: WorldObject) -> float: return float(row(o)[2]) * (0.8 if plot(o).get("fast", false) else 1.0) * (1.0 - SOONER * mini(AT.size(), met(o).size()))
+static func full(o: WorldObject) -> int: return R.FRUITS + mini(AT.size(), met(o).size())
 static func fruit(o: WorldObject) -> int:
 	var p := plot(o)
-	return mini(R.FRUITS, int(p.get("n", 0)) + int((Game.clock - float(p.get("from", Game.clock))) / R.REGROW))
+	return mini(full(o), int(p.get("n", 0)) + int((Game.clock - float(p.get("from", Game.clock))) / R.REGROW))
+
+## Who it is. A tree from an older save gets a name the first time that anybody asks.
+static func called(o: WorldObject) -> String:
+	var p := plot(o)
+	if p.is_empty(): return ""
+	if not p.has("name"): p["name"] = _christen(o, p.s)
+	return p.name
+## A new name, or the old one again with a number, if this is the same kind of tree as the one that stood here before.
+static func _christen(o: WorldObject, s: String) -> String:
+	var lines := all("tr_lines")
+	var k := str(int(o.data.k))
+	var was: Array = lines.get(k, [])
+	if was.size() == 3 and was[0] == s: lines[k] = [s, was[1], int(was[2]) + 1]
+	else:
+		var used: Array = lines.values().map(func(l: Array) -> String: return l[1])
+		lines[k] = [s, NAMES.filter(func(n: String) -> bool: return not n in used).pick_random(), 0]
+	return lines[k][1] + LINE[mini(int(lines[k][2]), LINE.size() - 1)]
+
+## What it wants now, or "". They come in a different order for every tree, and never the same one twice while it grows.
+static func want(o: WorldObject) -> String:
+	var p := plot(o)
+	var had := met(o).size()
+	match state(o):
+		"growing":
+			var along := (Game.clock - float(p.at)) / need(o)
+			if had >= AT.filter(func(a: float) -> bool: return along >= a).size(): return ""
+		"ready":
+			if o.id != "tr_plot_fruit" or Game.clock - float(p.get("cared", p.get("from", Game.clock))) < AGAIN: return ""
+		_: return ""
+	var l: Array = WANTS.keys()
+	var from := absi(hash(called(o) + str(int(p.at))))
+	return l[(from + had * (1 + from % 4)) % l.size()]
+
+static func care(o: WorldObject) -> void:
+	var w := want(o)
+	if w == "": return
+	var p := plot(o)
+	var q: Array = WANTS[w]
+	var with: String = q[2]
+	if with == "log":
+		with = ""
+		for l: String in DB.LOGS: if with == "" and Game.has(l): with = l
+		if with == "": Game.say("You need a log. Any log."); return
+	elif with != "" and not Game.has(with): Game.say("You need %s." % Count.items(with, 1)); return
+	var me: Player = Game.player
+	me.face_target = o
+	var finish := func() -> void:
+		if want(o) != w: return
+		if with != "":
+			if not Game.remove_item(with): return
+			if with == "bucket_water": Game.give("bucket")
+		if w == "eaten": Game.give("fishing_bait", 11)
+		var growing := state(o) == "growing"
+		if not p.has("met"): p["met"] = []
+		p.met.append(w)
+		Game.add_xp("farming", float(row(o)[3]) * 0.10 if growing else float(row(o)[6]) * 8.0)
+		Game.say(q[3] % called(o), Color("#2f6a2a"))
+		Game.note("care", w)
+		Sfx.play({"leans": "chop", "dry": "splash", "cold": "craft", "lonely": "pickup", "eaten": "pickup"}[w], 0.7)
+		if not growing: p["n"] = full(o); p["from"] = Game.clock; p["cared"] = Game.clock; Game.say("Everything on it is ripe at once.", Color("#2f6a2a"))
+		refresh(o)
+	if w == "lonely": me.start("sit", 12, func() -> bool: finish.call(); return false)
+	else: me.play("use" if w != "eaten" else "bend", 0.8); me.busy = 2; finish.call()
+
+## How thick each kind is, half way up to where it branches.
+const GIRTH := {"tr_sapling": 0.06, "tr_young": 0.12, "tree_oak": 0.32, "tree_willow": 0.29, "tree_maple": 0.24, "tree_yew": 0.43, "tree_elder": 0.22, "la_kingswood": 0.30}
+
+## Puts everything that people have brought round the trunk, and what it wants over the top.
+static func dress(o: WorldObject) -> void:
+	if DisplayServer.get_name() == "headless": return
+	var m: Array = met(o) if state(o) != "empty" else []
+	var w := want(o)
+	var now := "%s %s %s" % [o.model_id, m, w]
+	var old := o.get_node_or_null("care")
+	if old != null and old.get_meta("now") == now: return
+	if old != null: old.name = "gone"; old.queue_free()
+	var n := Node3D.new()
+	n.name = "care"
+	n.set_meta("now", now)
+	o.add_child(n)
+	var g: float = GIRTH.get(o.model_id, 0.18)
+	var put := func(id: String, at: Vector3, turn := 0.0) -> MeshInstance3D:
+		var i := MeshInstance3D.new()
+		i.mesh = Models.prop(id)
+		i.position = at
+		i.rotation.y = turn
+		n.add_child(i)
+		return i
+	for x: String in m:
+		match WANTS[x][4]:
+			"prop": put.call("tr_care_prop", Vector3(g + 0.02, 0, 0))
+			"can": put.call("tr_care_can", Vector3(-0.42 - g * 0.6, 0, 0.42), 2.6)
+			"scarf":
+				put.call("tr_care_scarf", Vector3.ZERO).scale = Vector3((g + 0.05) * 2.0, 1, (g + 0.05) * 2.0)
+				put.call("tr_care_ends", Vector3(0.02, 0.62, g + 0.06))
+			"stool": put.call("tr_care_stool", Vector3(0.40 + g * 0.6, 0, 0.55), -0.4)
+			"sign": put.call("tr_care_sign", Vector3(-0.42 - g * 0.6, 0, -0.35), 0.35)
+	if w == "": return
+	var high: float = o.mi.mesh.get_aabb().end.y if o.mi != null and o.mi.mesh != null else 1.6
+	var b: MeshInstance3D = put.call("tr_want", Vector3(0, high + 0.12, 0))
+	var t := b.create_tween().set_loops()
+	t.tween_property(b, "position:y", high + 0.26, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(b, "position:y", high + 0.12, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 static func refresh(o: WorldObject) -> void:
 	var st := state(o)
 	var timber := o.id == "tr_plot_timber"
+	var w := want(o)
 	var opts: Array = {"empty": ["Plant", "Look-at"], "growing": ["Look-at", "Dig-up"], "grown": ["Shake-hands"], "ready": ["Chop-down", "Look-at", "Dig-up"] if timber else ["Pick-fruit", "Look-at", "Dig-up"]}[st]
+	if w != "" and fruit(o) == 0 or st == "growing" and w != "": opts = [WANTS[w][0]] + opts
+	elif w != "": opts = [opts[0], WANTS[w][0]] + opts.slice(1)
 	if o.def.options != opts: o.def.options = opts
+	o.def.name = ("Timber plot" if timber else "Fruit plot") if st == "empty" else "%s, %s" % [called(o), Count.many(1, String(row(o)[0]))]
 	match st:
 		"empty": o.set_model("tr_plot")
 		"growing": o.set_model("tr_sapling" if Game.clock - float(plot(o).at) < need(o) * 0.5 else "tr_young")
 		"grown": o.set_model(row(o)[4])
 		"ready": o.set_model(row(o)[4] if timber or fruit(o) > 0 else "tr_fruit_bare")
+	dress(o)
 
 static func act(o: WorldObject, opt: String) -> void:
 	var p := plot(o)
 	var key := str(int(o.data.k))
 	match opt:
 		"Look-at":
+			var w := want(o)
+			if w != "": Game.say(WANTS[w][1] % called(o))
 			match state(o):
 				"empty": Game.say("It's empty. It wants %s." % ("a timber seed" if o.id == "tr_plot_timber" else "a pip or a stone"))
-				"growing": Game.say("The %s will be grown in about %d minutes." % [row(o)[0], ceili((need(o) - Game.clock + float(p.at)) / 60.0)])
-				_: Game.say("A fine %s.%s" % [row(o)[0], "" if o.id == "tr_plot_timber" else " %d ripe." % fruit(o)])
+				"growing": if w == "": Game.say("This is %s. It'll be grown in about %d minutes.%s" % [called(o), ceili((need(o) - Game.clock + float(p.at)) / 60.0), "" if met(o).is_empty() else " It's glad you came."])
+				_: if w == "": Game.say("%s, all grown up. A fine %s.%s" % [called(o), row(o)[0], "" if o.id == "tr_plot_timber" else " %d ripe." % fruit(o)])
 		"Plant":
 			var l: Array = kinds(o).keys().filter(func(s: String) -> bool: return Game.has(s))
 			if l.is_empty(): Game.say("You need %s. They turn up in birdhouses and locked tins, and Martha sells them." % ("an acorn or another timber seed" if o.id == "tr_plot_timber" else "a pip or a stone")); return
 			Game.hud.pick("Plant what?", l.map(func(s: String) -> String: return "%s (level %d)" % [DB.item_name(s), kinds(o)[s][1]]), func(i: int) -> void: plant(o, l[i]))
 		"Shake-hands":
+			var cared := met(o).size()
 			p["ok"] = true
-			p["n"] = R.FRUITS
+			p["n"] = full(o)
 			p["from"] = Game.clock
-			p["left"] = randi_range(12, 18)
+			p["cared"] = Game.clock
+			p["left"] = randi_range(12, 18) + cared * 2
 			Game.add_xp("farming", float(row(o)[3]))
-			Game.say("You shake hands with the %s. It's grown up, and it knows it." % row(o)[0], Color("#7f0000"))
+			Game.say("You shake hands with %s. %s" % [called(o), ["It's grown up, and it knows it.", "It's grown up, and it remembers you.", "It's grown up well. It had somebody to look up to.", "It's had company all its life, and it shows."][mini(cared, 3)]], Color("#7f0000"))
 			Sfx.jingle("task_done")
 			Game.note("grow", row(o)[0])
+			if cared >= AT.size(): Game.note("raise", row(o)[0])
 			refresh(o)
 		"Pick-fruit":
 			Game.player.face_target = o
 			Game.player.start("bend", 2, func() -> bool:
-				if fruit(o) <= 0: Game.say("That's all of them. More will come."); refresh(o); return false
+				if fruit(o) <= 0: Game.say("That's all of them. %s is making more." % called(o)); refresh(o); return false
 				if not Game.can_hold(row(o)[5]): Game.no_room(); return false
 				p["n"] = fruit(o) - 1
 				p["from"] = Game.clock
@@ -75,8 +207,9 @@ static func act(o: WorldObject, opt: String) -> void:
 		"Chop-down": _fell(o)
 		"Dig-up":
 			if not Game.has_tool("spade"): Game.say("You need a spade for that."); return
-			Game.hud.choose("Dig it up?", ["No, leave it.", "Yes, clear the plot."], func(i: int) -> void:
-				if i == 1: all("tr_plots").erase(key); Game.say("You dig it up. It had been doing well."); refresh(o))
+			Game.hud.choose("Dig up %s?" % called(o), ["No, leave it be.", "Yes, clear the plot."], func(i: int) -> void:
+				if i == 1: Game.say("You dig up %s. It had been doing well." % called(o)); all("tr_plots").erase(key); refresh(o))
+		_: care(o)
 
 static func plant(o: WorldObject, s: String) -> bool:
 	var q: Array = kinds(o)[s]
@@ -85,12 +218,14 @@ static func plant(o: WorldObject, s: String) -> bool:
 	if not Game.remove_item(s): return false
 	var fast := Game.has("compost")
 	if fast: Game.remove_item("compost"); Game.give("bucket")
-	all("tr_plots")[str(int(o.data.k))] = {"s": s, "at": Game.clock, "fast": fast}
+	all("tr_plots")[str(int(o.data.k))] = {"s": s, "at": Game.clock, "fast": fast, "met": []}
 	Game.add_xp("farming", 20.0 + float(q[1]) * 2.0)
 	Game.player.play("bend", 0.7)
 	Sfx.play("rake", 0.5)
 	Game.note("plant", s)
-	Game.say("You plant it%s. It'll be grown in about %d minutes." % [" in compost" if fast else ". Compost would have hurried it", ceili(need(o) / 60.0)])
+	var new := called(o)
+	Game.say("You plant it%s. It'll be grown in about %d minutes, or sooner if you look in on it." % [" in compost" if fast else ". Compost would have hurried it", ceili(need(o) / 60.0)])
+	Game.say("It looks like %s." % (("a " if not new.left(1) in "AEIOU" else "an ") + new if not " the " in new else new), Color("#7f0000"))
 	refresh(o)
 	return true
 
@@ -101,9 +236,13 @@ static func _fell(o: WorldObject) -> void:
 	# It is your own tree, so it comes down more easily than a wild one.
 	Toil.begin(o, {"act": "chop", "skill": "woodcutting", "tool": "axe", "level": int(tr.level), "hard": float(tr.hard), "xp": float(q[6]), "item": q[5], "n": maxi(1, int(pl.get("left", 1))), "back": 0, "easy": 20, "name": String(q[0]), "done": func() -> void:
 		Toil.topple(o, "chop")
+		# Somebody who was there while it grew up nearly always finds a seed.
+		var again: bool = randf() < [0.10, 0.40, 0.70, 1.0][mini(met(o).size(), 3)]
+		var who := called(o)
+		if again: Game.give(pl.s)
 		all("tr_plots").erase(str(int(o.data.k)))
 		refresh(o)
-		Game.say("It comes down exactly where you didn't expect. The plot is ready for another.")})
+		Game.say("%s comes down exactly where you didn't expect.%s" % [who, " There's a seed in the hole it's left. You know what to call it." if again else " The plot is ready for another."])})
 
 # ---------------------------------------------------------------- birdhouses
 ## Birds rent them. They stay for a while, pay with whatever they have found, and leave a review. A house does for a good few families.
