@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.10.0 is out. Raising trees and favours are both done and committed on `next`. Next: `full.sh`, the picture check, and publishing as 6.11.0.
+**working** · session 1: 6.11.0 is out. Now walking through levels 10 to 20 as a player would. Nothing half done.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -59,4 +59,5 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 1, 25 December. 6.11.0.** Trees are raised instead of planted and left: they have names and families, and want things. Favours: everybody who has been helped can be asked for something once a day (56 people). Objects stopped running a routine every frame that only fires and ripples need (524 of them down to 13).
 - **Session 1, 25 December. 6.10.0.** Played as somebody new. A warning before things that are far too strong, because the nearest trees led past level 24 bandits. A dozen lines of speech that described old ways. Elder, kingswood and great laurel now teach more than yew, and faraway fish more than the docks. Press and hold on a phone shows what a mouse would be told. The roof opens while furniture is being put down. Ten new sounds. The quality checks.
