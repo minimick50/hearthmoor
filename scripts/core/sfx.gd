@@ -198,10 +198,11 @@ func _music(delta: float) -> void:
 ## Finds the nearest fire, fountain and so on, and lets nearby animals speak.
 func _area() -> void:
 	var near: Dictionary = {}
-	for id: String in LOOPS: for o: WorldObject in Game.world.of(id):
+	# Without a type, because they may all have gone with the world that they were in.
+	for id: String in LOOPS: for o: Variant in Game.world.of(id):
 		if not is_instance_valid(o) or not o.visible: continue
 		var q: Array = LOOPS[id]
-		var v := 1.0 - o.position.distance_to(Game.player.position) / float(q[1])
+		var v: float = 1.0 - o.position.distance_to(Game.player.position) / float(q[1])
 		if v > float(near.get(q[0], 0.0)): near[q[0]] = v
 	for f: String in ["loop_rain", "loop_wind"]: if Weather.sound(f) > 0.02: near[f] = Weather.sound(f)
 	for f: String in near:
