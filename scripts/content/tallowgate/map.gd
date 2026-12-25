@@ -93,7 +93,8 @@ static func _city(m: MapData) -> void:
 	p.put("candle_stand", 80.5, 19.5, 0, 1, 0, true)
 	for a: Array in [["tapestry", 82.5, 18.3, 0], ["painting", 85.5, 18.3, 0], ["tapestry", 88.0, 18.3, 0], ["weapon_rack", 91.3, 25.5, 90], ["f_globe_1", 84.5, 23.5, 0], ["rug", 81.5, 24.5, 90]]: p.put(a[0], a[1], a[2], a[3])
 	for a: Array in [["f_trophy_2", 90.5, 28.6, 180], ["millstone", 81.5, 21.5, 20], ["tombstone", 88.5, 26.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
-	top.put("bookshelf", 4.5, 0.7, 180, 1, 0, true)
+	top.furnish([["bookshelf", 4.5, 0.7, 180], ["painting", 2.6, 0.12, 180, true], ["tapestry", 6.8, 0.12, 180, true], ["painting", 13.88, 9.2, -90, true], ["tapestry", 13.88, 4.4, -90, true], ["glass_statue_man", 0.8, 0.8, 135], ["bench", 4.4, 11.3, 0], ["tapestry", 9.6, 11.88, 0, true], ["painting", 0.12, 7.4, 90, true]])
+	top.put("ruin_head", 13.0, 11.0, -135, 0.30, 0.08, true)
 	preload("heist.gd").build(p, top, m)
 	# The Moot, where the city is run
 	var moot := p.building(34, 56, 14, 11, [[41, 56, MapData.N]], "stonewall", T.DARKWOOD, "#4a3a5a")
@@ -108,9 +109,11 @@ static func _city(m: MapData) -> void:
 	moot.stairs(12, 8)
 	p.npc("crisp", 40, 64, 1)
 	p.put("bookshelf", 35.5, 65.6, 0, 1, 0, true)
-	office.put("table", 4.5, 4.5, 0, 1, 0, true)
-	office.put("chair", 4.5, 3.5, 180, 1, 0, true)
-	office.put("bookshelf", 1.5, 0.7, 180, 1, 0, true)
+	# The whole city is on the big table, and everything anybody ever asked it for is round the walls.
+	office.rect(4, 3, 6, 5, T.CARPET)
+	office.block(6, 5, 2, 1)
+	office.furnish([["map_table", 7.0, 5.5, 0, true], ["named_chair", 7.0, 4.0, 180], ["named_chair", 5.0, 5.5, 90], ["named_chair", 9.0, 5.5, -90], ["bookshelf", 1.5, 0.7, 180], ["file_shelf", 3.5, 0.6, 180], ["file_shelf", 5.5, 0.6, 180], ["drawers", 8.5, 0.6, 180], ["file_shelf", 10.5, 0.6, 180],
+		["painting", 7.0, 0.12, 180, true], ["ledger_stack", 12.5, 0.8, 20], ["ledger_stack", 11.7, 1.6, 75], ["clerk_desk", 0.8, 3.5, 90], ["ledger_stack", 0.8, 5.2, 10], ["lockers", 0.6, 7.5, 90], ["f_globe_1", 12.6, 3.5, 0], ["fc_sofa", 4.0, 10.2, 0], ["coffee_pot", 6.5, 10.4, 0], ["hat_stand", 1.0, 10.2, 0], ["umbrella_stand", 8.5, 10.5, 0], ["candle_stand", 13.3, 6.4, 0], ["tapestry", 9.8, 10.88, 0, true]])
 	p.obj("odd_board", 37, 54)
 	# Crumb's
 	p.building(18, 55, 11, 9, [[23, 55, MapData.N]], "wall", T.TILES, "#8a3b2e").roof["look"] = {"tint": "#a8543e", "floors": 1, "sign": "cake", "roof": "tile", "trim": "#a83a30", "plaster": "#f0e2c0"}
@@ -132,7 +135,10 @@ static func _city(m: MapData) -> void:
 	p.npc("jory", 37, 23, 2)
 	p.building(18, 40, 8, 6, [[25, 43, MapData.E]], "wall", T.WOOD, "#5a5a62")
 	var snuff := p.building(84, 50, 8, 7, [[86, 50, MapData.N]], "wall", T.DARKWOOD, "#2a2a33")
-	snuff.up(T.CARPET)
+	p.furnish([["counter", 85.5, 54.5, 0], ["counter", 86.5, 54.5, 0], ["barrel_group", 84.9, 56.2, 0], ["jar_shelf", 86.9, 56.5, 0], ["card_table", 85.3, 52.2, 0], ["fc_chair", 84.6, 51.4, 200], ["hat_stand", 91.4, 50.7, 0], ["bench", 89.5, 50.6, 180], ["cobweb", 91.8, 56.0, 0, true]])
+	# Nobody has ever asked where it all comes from.
+	snuff.up(T.CARPET).furnish([["luggage", 1.0, 0.8, 160], ["luggage", 0.8, 2.0, 80], ["f_globe_1", 2.6, 0.8, 0], ["fc_dresser", 4.5, 0.6, 180], ["la_armchair", 6.6, 0.9, 200], ["painting", 0.35, 3.9, 78, true], ["sands_jar", 0.8, 5.0, 0], ["sands_jar", 1.5, 6.3, 60], ["hat_pile", 2.9, 6.3, 0], ["rug", 3.6, 3.4, 90, true], ["card_table", 3.6, 3.4, 0], ["fc_chair", 3.6, 2.4, 180], ["f_clock_1", 4.6, 6.5, 0]])
+	snuff.floors[0].put("ruin_head", 7.2, 2.8, -100, 0.24, 0.05, true)
 	snuff.stairs(6, 5)
 	for h: Array in [[34, 70, 7, 6, 37, 70, MapData.N, "#7a4a3a"], [43, 70, 6, 6, 46, 70, MapData.N, "#5f7a4a"], [18, 69, 8, 7, 21, 69, MapData.N, "#8a6a3a"], [56, 52, 7, 6, 56, 55, MapData.WW, "#6a4a5a"], [57, 61, 5, 6, 57, 63, MapData.WW, "#4a6a7a"], [57, 71, 5, 6, 57, 74, MapData.WW, "#7a5a2a"], [76, 34, 7, 6, 79, 34, MapData.N, "#7a3a3a"], [47, 16, 7, 6, 50, 21, MapData.S, "#6a7a3a"]]:
 		p.building(h[0], h[1], h[2], h[3], [[h[4], h[5], h[6]]], "wall", T.WOOD, h[7]).roof["look"] = {"tint": h[7], "floors": 2 if int(h[0]) % 2 == 1 else 1, "roof": ["tile", "slate", "thatch"][int(h[1]) % 3]}
@@ -152,7 +158,9 @@ static func _city(m: MapData) -> void:
 	p.obj("dummy", 89, 71)
 	p.put("pit_ring", 83.0, 66.0)
 	# Somewhere for people to sit and be wrong about who is going to win.
-	for x: float in [78.0, 82.5, 87.0]: p.put("pit_stand", x, 56.4, 180, 1, 0, true); p.block(int(x) - 2, 55, 4, 2)
+	for x: float in [77.2, 81.4]: p.put("pit_stand", x, 56.4, 180, 1, 0, true); p.block(int(x) - 2, 55, 4, 2)
+	# There's no room for a third behind the Snuff, so its regulars bring their own seats.
+	for x: float in [85.4, 87.6, 89.8]: p.put("bench", x, 57.45, 180, 1, 0, true)
 	for x: float in [79.0, 87.0]: p.put("pit_stand", x, 75.8, 0, 1, 0, true); p.block(int(x) - 2, 75, 4, 2)
 	p.put("pit_rack", 83.0, 75.4, 180, 1, 0, true); p.block(82, 75, 2, 1)
 	for a: Array in [[73.5, 57.5], [92.5, 57.5], [73.5, 74.5], [92.5, 74.5]]: p.put("brazier", a[0], a[1], 0, 1, 0, true)

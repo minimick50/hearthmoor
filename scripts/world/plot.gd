@@ -84,6 +84,8 @@ func tint_water(x: float, z: float, r: float, col: String) -> void: m.water_tint
 # ---------------------------------------------------------------- things
 func put(model: String, x: float, z: float, rot := 0.0, scale := 1.0, y := 0.0, block := false) -> void: m.put(model, x0 + x, z0 + z, rot, scale, y, block)
 ## Marks tiles nobody can walk on, for large scenery.
+## A room at a time: [model, x, z, turn], and a fifth thing, true, for whatever can be walked over or past.
+func furnish(rows: Array) -> void: for a: Array in rows: put(a[0], a[1], a[2], a[3], 1.0, 0.0, a.size() < 5)
 func block(x: int, z: int, bw := 1, bh := 1) -> void: m.block(x0 + x, z0 + z, bw, bh)
 func obj(id: String, x: int, z: int, rot := 0, extra := {}) -> void: m.obj(id, x0 + x, z0 + z, rot, extra)
 func npc(id: String, x: int, z: int, wander := 4) -> void: m.npc(id, x0 + x, z0 + z, wander)

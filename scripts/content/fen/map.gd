@@ -49,12 +49,14 @@ static func build(m: MapData) -> void:
 	for z: int in [82, 85, 88]: for x: int in [17, 24]: p.put("bench", x + 1.0, z + 0.5, 0, 1, 0, true)
 	for a: Array in [["coffin", 16.5, 91.5], ["tombstone", 27.5, 82.5], ["candle_stand", 19.5, 93.5], ["candle_stand", 25.5, 93.5], ["barrel", 28.5, 80.0]]: p.put(a[0], a[1], a[2], 0, 1, 0, true)
 	p.obj("diary_1", 16, 81)
-	for z: float in [83.5, 87.0, 90.5]: for x: float in [16.6, 27.4]: p.put("ab_column", x, z, 90 if x < 20 else -90, 0.86, 0, true)
+	for z: float in [83.5, 87.0, 90.5]: for x: float in [16.6, 27.4]: p.put("ab_column", x, z, 90 if x < 20 else -90, 0.70, 0, true)
 	for a: Array in [[22.0, 85.6, 20], [19.4, 90.2, 130], [25.4, 88.4, 250], [22.6, 81.0, 300]]: p.put("ab_pool", a[0], a[1], a[2], 0.9)
 	p.put("ab_window", 22.0, 95.72, 180, 0.72)
 	loft.obj("diary_2", 3, 4)
-	loft.put("bookshelf", 7.5, 0.7, 180, 1, 0, true)
-	loft.put("f_wheel_1", 8.5, 9.5, 0, 1, 0, true)
+	# The sisters slept at this end and prayed at the other. The roof lets in most of what falls on it.
+	loft.furnish([["bookshelf", 7.5, 0.7, 180], ["f_wheel_1", 8.5, 9.5, 0], ["bed", 1.4, 1.6, 0], ["bed", 10.4, 1.6, 0], ["bed", 12.4, 1.6, 0], ["bed", 14.4, 1.6, 0], ["drawers", 5.4, 0.6, 180], ["candle_stand", 9.2, 0.7, 0], ["rug", 11.4, 3.6, 0, true], ["luggage", 14.8, 4.4, -80], ["cupboard", 0.7, 6.4, 90], ["cupboard", 0.7, 7.8, 90],
+		["votive_rack", 7.0, 17.3, 0], ["candle_ring", 7.0, 15.6, 0, true], ["bench", 4.4, 14.0, 180], ["bench", 9.6, 14.0, 180], ["bench", 4.4, 12.2, 180], ["tapestry", 4.0, 17.88, 0, true], ["tapestry", 10.0, 17.88, 0, true], ["barrel", 14.9, 11.5, 0], ["bucket_stand", 11.6, 8.6, 0], ["cobweb", 0.4, 17.4, 0, true], ["cobweb", 15.6, 0.4, 0, true]])
+	for a: Array in [[11.4, 7.6, 0], [3.4, 9.8, 120], [12.4, 12.4, 220]]: loft.put("ab_pool", a[0], a[1], a[2], 0.7, 0.03)
 	loft.npc("ringer", 7, 13, 2)
 	# Under the abbey
 	var pit := m.cave("The Bell Pit", 28, 28, "fen", "cave")

@@ -171,10 +171,10 @@ static func _palace(p: Plot) -> void:
 	var top := b.up(T.CARPET)
 	b.stairs(16, 3)
 	p.rect(64, 48, 4, 8, T.CARPET)
-	p.put("sands_throne", 66.0, 46.0, 0, 1); p.block(65, 45, 2, 2)
+	p.put("sands_throne", 66.0, 46.0, 0, 0.8); p.block(65, 45, 2, 2)
 	p.npc("regent", 66, 49, 1); p.npc("dosh", 63, 50, 1)
 	for x: float in [62.5, 69.5]: for z: float in [48.5, 52.5]: p.put("sands_column", x, z, 0, 0.72, 0, true)
-	for a: Array in [["sands_brazier", 63.5, 45.5], ["sands_brazier", 68.5, 45.5], ["sands_kingstatue", 58.8, 54.0]]: p.put(a[0], a[1], a[2], 0, 0.9, 0, true)
+	for a: Array in [["sands_brazier", 63.5, 45.5], ["sands_brazier", 68.5, 45.5], ["sands_kingstatue", 58.8, 54.0]]: p.put(a[0], a[1], a[2], 0, 0.8, 0, true)
 	p.put("tapestry", 61.5, 44.2, 180); p.put("tapestry", 70.5, 44.2, 180)
 	# the kitchen, behind a wall on the west side
 	for z in range(44, 53): p.wall(60, z, E); p.wall_piece("sands_innerwall", 60, z, E)

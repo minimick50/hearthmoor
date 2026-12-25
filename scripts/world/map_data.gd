@@ -1056,8 +1056,20 @@ func _tidy() -> void:
 					if Vector2(q[0] - d[0], q[1] - d[1]).length() < 1.3: blocked[idx(t.x, t.y)] = 0; return false
 			return true)
 
+## Whatever has a plain back stands with it to the wall, and not with its face.
+const BACKS := ["bookshelf", "file_shelf", "drawers", "cupboard", "f_wardrobe_1", "painting", "fc_dresser", "jar_shelf", "votive_rack", "fc_sofa", "la_armchair", "f_clock_1", "sands_divan", "lockers", "tally_rack", "rm_goods", "rm_herbs", "rm_hides", "sands_potshelf", "sands_ledgers", "f_bookcase_1", "boot_case"]
+func _face_the_room() -> void:
+	const SIDES := {Vector2i(0, -1): N, Vector2i(0, 1): S, Vector2i(1, 0): E, Vector2i(-1, 0): WW}
+	for model: String in BACKS: for d: Array in decor.get(model, []):
+		var f := Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(d[2]))
+		var way := Vector2i(roundi(f.x), roundi(f.z))
+		if not SIDES.has(way) or not inside(int(d[0]), int(d[1])): continue
+		var side := walls[idx(int(d[0]), int(d[1]))]
+		if side & int(SIDES[way]) and not side & int(SIDES[-way]): d[2] = float(d[2]) + 180.0
+
 func _solid() -> void:
 	_tidy()
+	_face_the_room()
 	# Nothing grows inside the great hollow tree.
 	for h in objects.filter(func(o: Dictionary) -> bool: return o.id == "elder_hollow"):
 		objects = objects.filter(func(o: Dictionary) -> bool: return not (o.id in ["tree", "oak", "maple"] and Vector2(o.x - h.x - 1.0, o.z - h.z - 1.0).length() < 3.4))
