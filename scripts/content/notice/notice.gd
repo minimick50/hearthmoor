@@ -319,8 +319,10 @@ func test(t: Node) -> void:
 		var g: WorldObject = glints()[0]; x = Game.xp[S]
 		p.interact(g, "Look-closer"); t.until(func() -> bool: return glints().is_empty(), 30)
 		t.check(Game.xp[S] > x and Game.record.has("glint"), "and it's worth a look")
-	seed(5); for i in 40: find()
-	t.check(curios() == CURIOS.filter(func(c: Array) -> bool: return int(c[0]) <= Game.lvl(S)).size(), "at level %d there are %d lost things to find" % [Game.lvl(S), curios()])
+	# Finding things teaches, and a new level can bring something new to find, so this goes on until there is nothing left.
+	var there := func() -> int: return CURIOS.filter(func(c: Array) -> bool: return int(c[0]) <= Game.lvl(S)).size()
+	seed(5); for i in 300: if curios() < there.call(): find()
+	t.check(curios() == there.call(), "at level %d there are %d lost things to find" % [Game.lvl(S), curios()])
 	# I spy
 	t.fresh(30); Game.record["visit"] = {"Millbrook Farm": 1, "Saltwhistle Docks": 1}
 	var l := choices(); t.check(l.size() > 40 and l.all(func(q: Dictionary) -> bool: return q.where in ["Hearthmoor", "Millbrook Farm", "Saltwhistle Docks"]), "Iris has %d things to spy, in places you've been" % l.size())

@@ -165,3 +165,11 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The house** (`scripts/core/house.gd`, `scripts/ui/placing.gd`). `House.SPOTS` is only where a thing goes to begin with. `Game.house.at` is where it has been put, `House.fits` says why it can't go somewhere (everything has to stay within reach), and `World.move_object` moves it. `CORNERS` are things that belong together. Rooms are knocked through with planks and bricks, and only the front door costs coins.
 
 Still nearest to the example, for another time: timber and fruit plots, which are planted and left, and the shape of a quest list with points at the end of it.
+
+## 6.10: going over it as somebody new
+
+- **Wary** (`scripts/core/wary.gd`) says so, once for each kind of creature, when something that attacks on sight and is far above the player comes near enough to matter. `Wary.beyond` is the rule.
+- **Gathering is worth moving on for.** A better tree teaches more than a lesser one from a few levels after somebody can cut it, and so does water with only one kind of fish in it: what is known from other places counts there (`Reel.pull`). A fish that is too strong teaches up to twice its share (`Reel.lesson`), so nobody learns less for having gone up a level. `worth_going` in the tests holds it there.
+- **Fingers** (`Fingers._tell`): press and hold shows the menu and, next to it, whatever a mouse would be told by resting there. It asks `get_tooltip` and `_make_custom_tooltip`, so anything with a tooltip works on a phone without more code.
+- **Sounds** for felling, splitting, the line, a big fish, a spade, furniture and the ghost come from `tools/make_moments.py`, which builds them out of recordings that are already in the game.
+- **Quality** (`tools/quality.py`, `tests/quality.json`): see `docs/progress.md`.

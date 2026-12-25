@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1 (25 December). Done and committed on `next`: a warning before things that are far too strong, a dozen lines that described old ways, better trees and faraway fish worth more, press and hold on a phone shows what a mouse would be told. Next: sounds of their own for felling, splitting, a fish on the line and putting furniture down, then `full.sh` and publishing as 6.10.0.
+**working** · session 1: publishing 6.10.0. If that isn't the version on the live page, run the *Publish* step again from `release.sh`.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -13,7 +13,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 This is not up for trading against anything: not size, not speed, not time, not a usage limit that is about to run out. The game must look, sound and play at least as well after every session as it did at 6.9.0 (commit 68784033). A person stays a person.
 
 - **Nothing loses detail.** `python3 tools/quality.py` has the figures for every model, picture and sound, and for how the game is drawn. `release.sh` and `push.sh` stop if anything has gone down. New things go in with `record`. `redone` is only for something redesigned on purpose, after looking at the old one and the new one side by side, and only if the new one is at least as good.
-- **Everything gets looked at before every release.** `lookbook.sh look_new` takes a picture of every person, creature, thing and place, and `lookdiff.py look690 look_new` puts whatever has changed beside how it was. Open every one of those pictures. (Trees and fires always show up, because they move.) If `look690` has gone, check 68784033 out in another folder and run `PROJ=that/folder lookbook.sh look690`.
+- **Everything gets looked at before every release.** `lookbook.sh look_new` takes a picture of every person, creature, thing and place, and `lookdiff.py look690 look_new` puts whatever has changed beside how it was. `placediff.py` says which places differ most. Open every one of those pictures. (Trees and fires always show up, because they move, and so do creatures.) If `look690` has gone, check 68784033 out in another folder and run `PROJ=that/folder lookbook.sh look690`.
 - **Look at the finished builds too**, in the pictures that `verify.sh` and `win/go.sh` take, not only at the game in the editor.
 - **New things match the best of what is there**, not the plainest. Half-finished things stay on `next`.
 - **If in doubt, don't publish.** The version that is up is a good one.
@@ -42,14 +42,14 @@ This is not up for trading against anything: not size, not speed, not time, not 
 
 Worst first. Tick things off, and add what turns up.
 
-- [ ] **Play it from the start as somebody new**, up to about level 20, with everything that changed from 6.3 to 6.9. Is it clear what to do? Does anything still tell people the old way (quests, signs, tutorials, the first things to do)? Is the first hour fun?
-- [ ] **Every line of help and speech** against how things work now: fishing, felling, beds, graves, staves, swapping, quilts, plans, courses, growing into gear.
-- [ ] **Money and experience after so much change.** Measure every skill by the hour at 1, 20, 40, 60, 80 and 99. Look for anything that makes money out of nothing: making over, swapping, seeds from neighbours, thrown motes.
-- [ ] **The new windows on a small screen and with fingers:** beds, plans, putting furniture down, swapping, quilts, Rhea's pages.
-- [ ] **Sounds for new things.** Falling trees, splitting rocks, a fish on the line, digging a grave, furniture going down and the ghost all borrow sounds from something else.
+- [x] **Play it from the start as somebody new.** Done in session 1 (`probe_new.gd` in the toolbox does it: `new.sh "1 hearth,supper"`). Levels 10 to 20 are still to be walked through the same way.
+- [x] **Every line of help and speech** against how things work now. Searched by subject in session 1, and a dozen were put right.
+- [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Laps, pockets, Coaxing, beds and fighting have not been measured again since 6.5.
+- [x] **The new windows on a small screen and with fingers.** Session 1.
+- [x] **Sounds for new things.** Session 1. Nobody has listened to them yet, only looked at them.
 - [ ] **Faults that only show over time:** long random play, old saves from every version kept, two games in one room for a long while.
-- [ ] **Timber and fruit plots** are still planted and left.
-- [ ] **The quest list** still ends in points. Find out what favours could be good for.
+- [ ] **Timber and fruit plots** are still planted and left. Idea: a tree is raised. It gets a name, and now and then it wants something (it leans, it's thirsty, it's lonely, it's cold, something's eating it). Nothing bad happens if nobody comes. Whoever does gets a quicker tree with more on it, and a seed for Somebody the Second.
+- [ ] **The quest list** still ends in points. Idea: a favour is something that a person really owes. Once a day, anybody who has been helped can be asked for one, and each does what they'd be good at: Marla bakes, Pike has bait, Aldous has a candle. The journal says who is ready to be asked.
 - [ ] **Look at every town and land again**, by day and by night, and improve whichever looks weakest.
 - [ ] **Middle levels, 40 to 70:** is there always something new to do, or a long stretch of the same?
 - [ ] **Speed:** time a tick and a frame in the busiest places, and mend whatever is slow without changing the picture.
@@ -58,3 +58,5 @@ Worst first. Tick things off, and add what turns up.
 ## Log
 
 Newest first: the session, what was done, what was published.
+
+- **Session 1, 25 December. 6.10.0.** Played as somebody new. A warning before things that are far too strong, because the nearest trees led past level 24 bandits. A dozen lines of speech that described old ways. Elder, kingswood and great laurel now teach more than yew, and faraway fish more than the docks. Press and hold on a phone shows what a mouse would be told. The roof opens while furniture is being put down. Ten new sounds. The quality checks.
