@@ -1,0 +1,20 @@
+// How long the browser itself is busy for each picture, at three zooms. The window is made tiny first, so that filling in pixels hardly counts.
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const ROOT = process.env.ROOT || '/home/user/hearthmoor/builds/web', T = { html: 'text/html', js: 'text/javascript', wasm: 'application/wasm', png: 'image/png' }, PAGE = 'https://minimick50.github.io/hearthmoor/';
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-frame-rate-limit', '--disable-gpu-vsync'] });
+  const c = await b.newContext({ viewport: { width: 1000, height: 640 }, ignoreHTTPSErrors: true }); const p = await c.newPage(); const errs = [];
+  await c.route(PAGE + '**', r => { const u = new URL(r.request().url()); const f = path.join(ROOT, u.pathname.replace('/hearthmoor/', '') || 'index.html'); if (!f.startsWith(ROOT) || !fs.existsSync(f)) return r.fulfill({ status: 404 }); r.fulfill({ status: 200, contentType: T[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) }); });
+  p.on('console', m => { if (/ERROR|error/i.test(m.text())) errs.push(m.text().slice(0, 160)); });
+  await p.addInitScript(() => { window.__n = 0; window.__draws = 0; window.__busy = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(t => { const a = performance.now(); f(t); const q = performance.now() - a; window.__busy += q; (window.__all = window.__all || []).push(q); window.__n++; });
+    window.__ms = []; const PP = WebGL2RenderingContext.prototype; const rs = PP.renderbufferStorageMultisample; PP.renderbufferStorageMultisample = function (...a) { __ms.push(a.slice(1).join(' ')); return rs.apply(this, a); }; const P = WebGL2RenderingContext.prototype; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { const o = P[k]; P[k] = function (...a) { window.__draws++; if (window.__off) return; return o.apply(this, a); }; } const tf = P.beginTransformFeedback; window.__tf = 0; P.beginTransformFeedback = function (...a) { window.__tf++; return tf.apply(this, a); }; });
+  await p.goto(PAGE); await p.waitForTimeout(9000); await p.mouse.click(285, 199, { delay: 80 }); await p.keyboard.type('Speed', { delay: 50 }); await p.mouse.click(240, 479, { delay: 90 }); await p.waitForTimeout(4500);
+  for (const k of ['Escape', 'Space', 'Space']) { await p.keyboard.press(k, { delay: 120 }); await p.waitForTimeout(800); }
+  await p.setViewportSize({ width: 300, height: 200 }); await p.waitForTimeout(1500);
+  if (process.env.NODRAW) await p.evaluate(() => { __off = true; const P = WebGL2RenderingContext.prototype; window.__calls = 0; window.__h = {}; for (const k of Object.getOwnPropertyNames(P)) { if (/^(draw|canvas|constructor)/.test(k)) continue; let d = Object.getOwnPropertyDescriptor(P, k); if (typeof d.value !== 'function') continue; const o = d.value; P[k] = function (...a) { window.__calls++; __h[k] = (__h[k] || 0) + 1; if (k === 'getParameter') __h['P' + a[0].toString(16)] = (__h['P' + a[0].toString(16)] || 0) + 1; return o.apply(this, a); }; } });
+  // The town square, for forty seconds: how long the page is busy for each picture. The worst ones are what a stutter is made of.
+  await p.evaluate(() => { window.__all = []; }); await p.waitForTimeout(40000);
+  const r = await p.evaluate(() => { const a = __all.slice().sort((x, y) => x - y), q = f => a[Math.min(a.length - 1, Math.floor(a.length * f))]; return { n: a.length, mean: a.reduce((x, y) => x + y, 0) / a.length, mid: q(.5), p90: q(.9), p99: q(.99), worst: a[a.length - 1], over8: a.filter(x => x > 8).length, over16: a.filter(x => x > 16).length }; });
+  if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+  console.log(process.env.NAME || 'new', Object.entries(r).map(([k, v]) => k + ' ' + (+v).toFixed(2)).join('  '), 'errors', errs.length); await b.close(); process.exit(0);
+})();

@@ -1,0 +1,6 @@
+// Imitates a computer where every drawing program takes MS to build, three at once, which is what Windows is like. It says so through the extension that browsers have for it.
+module.exports = ms => `(() => { const MS = ${ms}, free = [0, 0, 0], P = WebGL2RenderingContext.prototype, when = new WeakMap(); window.__built = 0; window.__waited = 0;
+const ge = P.getExtension; P.getExtension = function (n) { return n === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 0x91B1 } : ge.call(this, n); };
+const gs = P.getSupportedExtensions; P.getSupportedExtensions = function () { return gs.call(this).concat(['KHR_parallel_shader_compile']); };
+const lp = P.linkProgram; P.linkProgram = function (p) { const n = performance.now(); let k = 0; for (let i = 1; i < 3; i++) if (free[i] < free[k]) k = i; free[k] = Math.max(n, free[k]) + MS; when.set(p, free[k]); window.__built++; return lp.call(this, p); };
+const gp = P.getProgramParameter; P.getProgramParameter = function (p, w) { const r = when.get(p) || 0; if (w === 0x91B1) return performance.now() >= r; if (w === this.LINK_STATUS && performance.now() < r) { const a = performance.now(); while (performance.now() < r); window.__waited += performance.now() - a; } return gp.call(this, p, w); }; })();`;

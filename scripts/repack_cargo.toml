@@ -1,0 +1,8 @@
+[package]
+name = "repack"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+optivorbis = "0.3.2"
+[profile.release]
+opt-level = 3
