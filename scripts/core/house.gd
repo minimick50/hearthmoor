@@ -22,10 +22,11 @@ const SPOTS := {
 	"bed": ["bed", 65, 35, 0, "bedroom"], "wardrobe": ["wardrobe", 66, 35, 0, "bedroom"], "strongbox": ["strongbox", 67, 35, 0, "bedroom"],
 	"globe": ["globe", 74, 35, 0, "study"], "portal": ["portal", 76, 35, 0, "study"],
 	"altar": ["altar", 74, 30, 0, "chapel"], "lamp_1": ["lamp", 73, 30, 0, "chapel"], "lamp_2": ["lamp", 76, 30, 0, "chapel"],
+	"clock": ["clock", 73, 39, 1, "study"], "gramophone": ["gramophone", 69, 39, 1, "parlour"], "telescope": ["telescope", 76, 39, 0, "study"],
 	"garden_1": ["garden", 66, 41, 0, "garden"], "garden_2": ["garden", 74, 41, 0, "garden"]}
 const SIZES := {"altar": [2, 1], "bed": [1, 2], "garden": [2, 2]}
 ## Plank XP. Other materials add a little.
-const MAT_XP := {"kingswood_plank": 205.0, "laurel_plank": 270.0, "normal_plank": 29.0, "oak_plank": 60.0, "willow_plank": 75.0, "maple_plank": 100.0, "yew_plank": 125.0, "elder_plank": 160.0, "cloth": 15.0, "stone_brick": 12.0, "iron_bar": 15.0, "steel_bar": 25.0, "gold_bar": 60.0, "cobalt_bar": 50.0, "stoat_fur": 30.0, "badger_fur": 60.0, "lynx_fur": 120.0}
+const MAT_XP := {"kingswood_plank": 205.0, "laurel_plank": 270.0, "normal_plank": 29.0, "oak_plank": 60.0, "willow_plank": 75.0, "maple_plank": 100.0, "yew_plank": 125.0, "elder_plank": 160.0, "cloth": 15.0, "stone_brick": 12.0, "iron_bar": 15.0, "steel_bar": 25.0, "gold_bar": 60.0, "cobalt_bar": 50.0, "bellmetal_bar": 90.0, "glass_orb": 60.0, "stoat_fur": 30.0, "badger_fur": 60.0, "lynx_fur": 120.0}
 ## Furniture, cheapest first: name, level, materials, what it does.
 const BUILDS := {
 	"chair": [["Crude chair", 1, {"normal_plank": 2, "nails": 2}, "Somewhere to sit. Rests your legs."], ["Cushioned chair", 14, {"oak_plank": 2, "cloth": 1}, "Rests your legs faster."], ["Rocking chair", 38, {"maple_plank": 3, "cloth": 1}, "Rests your legs very fast."], ["Moonwood throne", 78, {"elder_plank": 5, "cloth": 2, "gold_bar": 2}, "Fit for a king. Restores all your energy."]],
@@ -45,8 +46,11 @@ const BUILDS := {
 	"portal": [["Maple portal", 50, {"maple_plank": 4, "law_rune": 20}, "Takes you straight round the island."], ["Moonwood portal", 76, {"elder_plank": 5, "law_rune": 50}, "Reaches every port you can sail to as well."]],
 	"altar": [["Oak altar", 45, {"oak_plank": 5, "cloth": 2}, "Light your candle here, and read out the names of everybody you've laid to rest, for half their XP again."], ["Stone altar", 58, {"stone_brick": 12, "cloth": 3, "yew_plank": 2}, "Names read out here give all of their XP again."], ["Gilded altar", 75, {"stone_brick": 12, "gold_bar": 6, "elder_plank": 3, "cloth": 4}, "Names read out here give their XP again, one and a half times."]],
 	"lamp": [["Steel lamp", 47, {"steel_bar": 2, "maple_plank": 1}, "It's easier to read the names. Each lamp adds a quarter."], ["Golden lamp", 66, {"gold_bar": 3, "yew_plank": 2}, "Easier still. Each one adds a half."]],
+	"clock": [["Long-case clock", 82, {"elder_plank": 5, "bellmetal_bar": 1, "gold_bar": 2}, "Sit by it for as long as you like, and get up at whatever hour you want."]],
+	"gramophone": [["Foxglove gramophone", 88, {"kingswood_plank": 4, "gold_bar": 3}, "Plays any tune that you've heard, whenever you're at home."]],
+	"telescope": [["Brass telescope", 94, {"laurel_plank": 3, "glass_orb": 2, "gold_bar": 3}, "See what's going on a long way off: Big Ones, Dolly, the weather, and any tree that wants something."]],
 	"garden": [["Flower bed", 10, {"normal_plank": 4, "compost": 1}, "Tend it now and then for Growing XP."], ["Lily pond", 36, {"stone_brick": 10, "bucket_water": 2}, "Fills buckets and vials. Newts love it."], ["Marble fountain", 70, {"stone_brick": 16, "gold_bar": 2, "bucket_water": 4}, "Drink from it to restore your stats."]]}
-const USES := {"chair": ["Sit-in"], "bookcase": ["Read"], "trophy": ["Admire"], "fireplace": ["Cook"], "stove": ["Cook"], "sink": ["Fill"], "larder": ["Take-food"], "tools": ["Take-tool"], "anvil": ["Smith"], "wheel": ["Spin"], "bed": ["Sleep-in"], "wardrobe": ["Change-clothes"], "strongbox": ["Bank"], "globe": ["Study"], "portal": ["Enter"], "altar": ["Pray-at", "Read-names"], "lamp": ["Light-lamp"], "garden": []}
+const USES := {"chair": ["Sit-in"], "bookcase": ["Read"], "trophy": ["Admire"], "fireplace": ["Cook"], "stove": ["Cook"], "sink": ["Fill"], "larder": ["Take-food"], "tools": ["Take-tool"], "anvil": ["Smith"], "wheel": ["Spin"], "bed": ["Sleep-in"], "wardrobe": ["Change-clothes"], "strongbox": ["Bank"], "globe": ["Study"], "portal": ["Enter"], "altar": ["Pray-at", "Read-names"], "lamp": ["Light-lamp"], "clock": ["Wait"], "gramophone": ["Wind-up"], "telescope": ["Look-through"], "garden": []}
 const STATIONS := {"fireplace": "fire", "stove": "range", "anvil": "anvil", "wheel": "spinning_wheel"}
 const BASIC_TOOLS := ["hammer", "saw", "knife", "chisel", "tinderbox"]
 const MORE_TOOLS := ["needle", "shears", "rake", "spade", "seed_dibber", "butterfly_net", "net"]
@@ -164,7 +168,8 @@ static func put(pid: String, x: int, z: int, rot: int) -> bool:
 const CORNERS := {
 	"reading": ["A reading corner", ["chair", "bookcase", "fireplace"], "Sitting down mends you, too."], "kitchen": ["A proper kitchen", ["stove", "sink", "larder"], "Nothing you cook at home burns."],
 	"work": ["The working end", ["anvil", "tools", "wheel"], "Things made here teach a tenth more."], "bed": ["Somebody's bedroom", ["bed", "wardrobe", "strongbox"], "Sleeping gives you 5 Heart over what you can hold."],
-	"quiet": ["The quiet end", ["altar", "lamp_1", "lamp_2"], "Names read out here are worth a quarter more."], "map": ["The captain's corner", ["globe", "portal", "trophy"], "The globe lifts Seafaring by 4, not 2."]}
+	"quiet": ["The quiet end", ["altar", "lamp_1", "lamp_2"], "Names read out here are worth a quarter more."], "map": ["The captain's corner", ["globe", "portal", "trophy"], "The globe lifts Seafaring by 4, not 2."],
+	"lookout": ["The lookout", ["telescope", "clock", "globe"], "Noticing things teaches a tenth more, wherever you are."]}
 
 static func _apart(a: String, b: String) -> int:
 	var n := 99
@@ -377,6 +382,9 @@ static func use(o: WorldObject, opt: String) -> void:
 		"Enter": portal(t)
 		"Read-names": Graves.read_out()
 		"Light-lamp": Game.say("The lamp burns steadily. By this light, a name read out at your altar gives %d%% of its XP again." % roundi((altar_power() - 1.0) * 100.0))
+		"Wait": wait()
+		"Wind-up": Game.hud.windows.open_records()
+		"Look-through": look_through(pid)
 		"Tend":
 			var w := wait_left(pid, 300.0)
 			if w > 0: Game.say("The flowers look happy. They'll need you again in %d seconds." % w); return
@@ -392,6 +400,54 @@ static func use(o: WorldObject, opt: String) -> void:
 			Sfx.play("drink")
 			Game.stats_changed.emit()
 			Game.say("The water is cold and clear. You feel wonderful.")
+
+const HOURS := [["First light", 0.03], ["Midday", 0.26], ["Late afternoon", 0.48], ["Dusk", 0.60], ["Night", 0.84]]
+static func wait() -> void:
+	Game.hud.choose("It ticks as if it had nothing else to do. Sit here until when?", HOURS.map(func(h: Array) -> String: return h[0]) + ["Never mind"], func(i: int) -> void:
+		if i >= HOURS.size(): return
+		var by := fposmod(float(HOURS[i][1]) - Hours.real(), 1.0)
+		await Scene.fade_out(0.6)
+		Game.flags["waited"] = fposmod(float(Game.flags.get("waited", 0.0)) + by, 1.0)
+		Sfx.play("bell")
+		await Scene.fade_in(0.8)
+		Game.say("The clock clears its throat, and strikes. It's %s." % Hours.title().to_lower()))
+
+## What the gramophone is playing, for as long as the player is at home. World asks.
+static func tune() -> String:
+	if tier("gramophone") == 0 or not Game.flags.has("gramophone") or Game.aboard or Game.world.in_depths or room_at(Game.player.tile) == "": return ""
+	return Game.flags.gramophone
+
+## Puts a record on, or takes it off again.
+static func play(id: String) -> void:
+	Sfx.play("click")
+	if id == "": Game.flags.erase("gramophone"); Game.say("You lift the needle. The house listens to itself."); return
+	Game.flags["gramophone"] = id
+	Sfx.mode = "area"
+	Game.say("\"%s\". It crackles, and then it remembers how it goes." % Sfx.TRACKS[id][0], Color("#5a3a7a"))
+
+static func look_through(pid: String) -> void:
+	var out: Array = []
+	var minutes := func(s: float) -> String: return "about %d minute%s" % [maxi(1, ceili(s / 60.0)), "" if s <= 60.0 else "s"]
+	var big := Packs.named("giants")
+	if big != null:
+		if big._now != "": out.append("There's a crowd at %s, and %s in the middle of it." % [big.BIG[big._now].place, Count.beasts(big._now, 1)])
+		else: out.append("Hattie Bellows is asleep with her mouth open. She'll be shouting about something in %s." % minutes.call(maxf(1.0, float(Game.flags.get("gi_next", Game.clock)) - Game.clock)))
+	var run := Packs.named("runaway")
+	if run != null:
+		if run.on(): out.append("Dolly's off! She's on the road to %s." % run.R.WAYS[run.r.k].to)
+		else: out.append("Dolly is on her hook, thinking about it. You'd give her %s." % minutes.call(maxf(1.0, float(Game.flags.get("ra_next", Game.clock)) - Game.clock)))
+	var sky := Weather.ahead(3)
+	var turns: Array = []
+	for k: String in sky: if turns.is_empty() or turns[-1] != k: turns.append(k)
+	if turns.size() == 1: out.append("There's more of the same coming over the hill." if turns[0] == Weather.now() else "Coming over the hill: %s, and plenty of it." % String(Weather.KINDS[turns[0]][0]).to_lower())
+	elif not turns.is_empty(): out.append("Coming over the hill: %s." % ", then ".join(turns.map(func(k: String) -> String: return String(Weather.KINDS[k][0]).to_lower())))
+	var asking: Array = Game.world.objects.filter(func(o: WorldObject) -> bool: return o.id in ["tr_plot_timber", "tr_plot_fruit"] and Advice.Grow.want(o) != "")
+	if not asking.is_empty(): out.append("%s could do with some company." % " and ".join([", ".join(asking.slice(0, -1).map(func(o: WorldObject) -> String: return Advice.Grow.called(o))), Advice.Grow.called(asking[-1])] if asking.size() > 1 else [Advice.Grow.called(asking[0])]))
+	if wait_left(pid, 300.0) <= 0:
+		Game.house.used[pid] = Game.clock
+		Game.add_xp("noticing", 60.0 + Game.lvl("noticing") * 9.0)
+	Game.note("telescope")
+	Game.hud.windows.open_book("Through the telescope", "\n\n".join(out))
 
 static func altar_power() -> float:
 	var t := tier("altar")

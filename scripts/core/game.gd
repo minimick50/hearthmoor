@@ -159,6 +159,7 @@ func max_hp() -> int: return lvl("hitpoints")
 func add_xp(skill: String, amount: float) -> void:
 	if amount <= 0.0: return
 	amount *= Charms.lesson(skill) * Hearth.favour(skill) * Charms.moonlit() * Embers.bonus() * Company.help()
+	if skill == "noticing" and House.corner("lookout"): amount *= 1.1
 	var before := lvl(skill)
 	var past := Knacks.mastery(skill) if before >= DB.TOP else DB.TOP
 	xp[skill] = minf(200000000.0, xp[skill] + amount)

@@ -989,7 +989,7 @@ func region_check(at_once := false) -> void:
 			if not small.is_empty(): Packs.entered(small.name); Game.note("visit", small.name)
 	if Game.aboard: track = "sea"; look = "sea"
 	set_climate(look if mood == "" else mood, at_once)
-	Sfx.music(track if tune == "" else tune)
+	Sfx.music(tune if tune != "" else (House.tune() if House.tune() != "" else track))
 
 ## True if the player is in a place with this name, or close to a map label with it.
 func is_in(place: String) -> bool:

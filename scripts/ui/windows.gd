@@ -827,6 +827,19 @@ func open_music() -> void:
 		v.add_child(b)
 	Ui.label(win, "Heard %d of %d" % [Sfx.unlocked.size(), Sfx.TRACKS.size()], Vector2(0, 364), Color("#e0d4b8"), 18, 480, HORIZONTAL_ALIGNMENT_CENTER)
 
+## The same pieces on records, for the gramophone at home.
+func open_records() -> void:
+	open("records", "What's on the shelf", Vector2(440, 420), "parchment")
+	var on: String = Game.flags.get("gramophone", "")
+	Ui.label(win, "Every tune you've heard. It plays while you're at home.", Vector2(20, 44), Color("#5a4a30"), 17, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(20, 72, 400, 284 if on != "" else 332))
+	for id: String in Sfx.TRACKS:
+		if not Sfx.unlocked.has(id): continue
+		var b := Ui.button(v, Sfx.TRACKS[id][0], Rect2(0, 0, 384, 32), func() -> void: House.play(id); open_records(), 18)
+		b.custom_minimum_size = Vector2(384, 32)
+		if id == on: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a2f1f")))
+	if on != "": Ui.patch(win, "Take it off", Rect2(145, 364, 150, 40), func() -> void: House.play(""); open_records(), "ember", 18)
+
 func open_settings() -> void:
 	open("settings", "Settings", Vector2(560, 546))
 	# A list, because a function made here can only change what is inside something.

@@ -6,7 +6,7 @@ P = {}
 def prop(f): P[f.__name__] = f; return f
 WOOD="#8a6038"; DWOOD="#66462a"; STONE="#8c8880"; DSTONE="#66635d"; IRON="#5a5c60"; THATCH="#b7964f"; PLASTER="#cdbf9f"
 # Which texture goes with which paint. Shades made with shade() and mix() keep the texture of the colour they came from.
-for _t, _c in dict(grain=(WOOD, DWOOD, "#8a5f38", "#8a6039", "#b5823a", "#8a5f35", "#77583a", "#6a4a28", "#8a6a45", "#b98d58", "#c99a5a", "#a9a266", "#c4703f", "#8f4f33", "#6f93ab", "#6a4526", "#8a5a34", "#7a4a2c", "#4a3530"), planks=("#93693c", "#a37a3e", "#a07a4a", "#6a4a6a"), rock=(STONE, DSTONE, "#a5a199", "#d5d0c4", "#ece8dc", "#4a4450", "#3a3540", "#5a5460", "#7b7a74", "#7a766e"),
+for _t, _c in dict(grain=(WOOD, DWOOD, "#8a3f2c", "#8a5f38", "#8a6039", "#b5823a", "#8a5f35", "#77583a", "#6a4a28", "#8a6a45", "#b98d58", "#c99a5a", "#a9a266", "#c4703f", "#8f4f33", "#6f93ab", "#6a4526", "#8a5a34", "#7a4a2c", "#4a3530"), planks=("#93693c", "#a37a3e", "#a07a4a", "#6a4a6a"), rock=(STONE, DSTONE, "#a5a199", "#d5d0c4", "#ece8dc", "#4a4450", "#3a3540", "#5a5460", "#7b7a74", "#7a766e"),
                  metal=(IRON, "#6d7076", "#3d3f43", "#c9a23a", "#f2cf3d", "#c3c8cc"), thatch=(THATCH,), plaster=(PLASTER,), rooftile=("#8a3b2e",), straw=("#d2b352", "#d8bd62", "#c0a25c", "#cbb06a", "#d8bd72"), cloth=("#9a7f52", "#b04a4a", "#a8433a", "#efeadb", "#8a2a3a", "#7a2a3a", "#b59c69", "#a68d5b", "#a83232", "#efe6cf", "#8a3a8a", "#e0d0e8", "#2a4a8a", "#d8d8e8", "#d8cba8"), dirt=("#5a3d24", "#4a3019", "#6b5a3a"), fur=("#b98a5a", "#a8703f", "#6f6f74", "#d8d2c4")).items():
     for _h in _c: dye(_h, _t)
 
@@ -243,7 +243,7 @@ def exchange_desk(m):
 def cobweb(m): [m.box((0,0,.6),(1.2,.02,.03),"#d8d8d8",(0,a,0)) for a in(0,45,90,135)]; m.ring((0,0,.6),.4,.015,"#d8d8d8",8,3,(90,0,0)); m.ring((0,0,.6),.2,.015,"#d8d8d8",8,3,(90,0,0))
 
 # --- timber yard and house
-PW=dict(normal="#b98d58",oak="#c99a5a",willow="#a9a266",maple="#c4703f",yew="#8f4f33",elder="#6f93ab")
+PW=dict(normal="#b98d58",oak="#c99a5a",willow="#a9a266",maple="#c4703f",yew="#8f4f33",elder="#6f93ab",kingswood="#8a3f2c")
 @prop
 def sawmill(m):
     m.box((0,0,.42),(1.9,.8,.1),WOOD); [m.box((x,y,.2),(.12,.12,.4),DWOOD) for x in(-.8,.8) for y in(-.3,.3)]; m.cyl((.15,0,.55),.36,.36,.03,"#c3c8cc",14,(90,0,0)); m.cyl((.15,0,.55),.07,.07,.06,IRON,6,(90,0,0)); m.cyl((-.5,0,.6),.16,.16,.9,"#8a5f35",7,(0,90,0)); m.cyl((-.955,0,.6),.13,.13,.02,"#d9b780",7,(0,90,0)); m.box((.65,.12,.5),(.7,.3,.06),PW["normal"]); m.box((.68,.1,.56),(.7,.3,.06),PW["oak"])
@@ -400,6 +400,35 @@ def f_portal_1(m): f_portal(m,PW["maple"],"#ffffff",0)
 def f_portal_2(m): f_portal(m,PW["elder"],"#ffffff",1)
 @prop
 def f_globe_1(m): m.cyl((0,0,0),.26,.2,.1,DWOOD,8,base=True); m.cyl((0,0,.1),.05,.05,.5,DWOOD,6,base=True); m.ball((0,0,.95),.34,"#3b6ea5",(1,1,1),2); [m.ball((x,y,z),r,"#5c7f32",(1,1,.8)) for x,y,z,r in((-.12,-.24,1.05,.13),(.2,-.18,.9,.11),(.05,-.28,.8,.08),(-.24,.1,.95,.13),(.12,.25,1.1,.12))]; m.ring((0,0,.95),.4,.03,"#f2cf3d",14,4,(70,0,0))
+@prop
+def f_clock_1(m):
+    """A long-case clock, taller than anybody, with the moon on its forehead."""
+    c=PW["elder"]; d=shade(c,.72); g="#f2cf3d"; m.box((0,0,.10),(.56,.40,.20),d); m.box((0,0,.74),(.40,.30,1.10),c); m.box((0,0,1.29),(.52,.38,.06),d); m.box((0,0,1.55),(.48,.34,.48),c); m.box((0,0,1.81),(.56,.42,.06),d)
+    m.poly([(-.24,1.84),(.24,1.84),(.16,1.98),(0,2.04),(-.16,1.98)],.30,c); m.ball((0,-.03,2.09),.05,g,sub=1); m.box((0,-.152,.74),(.24,.014,.86),"#20182c"); [m.box((x,-.16,.74),(.028,.02,.92),d) for x in(-.13,.13)]; [m.box((0,-.16,z),(.29,.02,.03),d) for z in(.29,1.19)]
+    m.box((0,-.168,.82),(.016,.012,.56),g); m.cyl((0,-.166,.52),.075,.075,.02,g,12,(90,0,0),lit=True); m.cyl((0,-.166,1.55),.185,.185,.02,"#efe3cb",16,(90,0,0),lit=True); m.ring((0,-.182,1.55),.19,.018,g,16,4,(90,0,0))
+    [m.box((sin(i*pi/6)*.15,-.192,1.55+cos(i*pi/6)*.15),(.012,.008,.03),"#3a2a3a",(0,i*30,0)) for i in range(12)]; m.box((.032,-.198,1.59),(.016,.008,.10),"#3a2a3a",(0,38,0)); m.box((-.045,-.198,1.575),(.013,.008,.13),"#3a2a3a",(0,-60,0)); m.ball((0,-.198,1.55),.016,g,sub=1)
+@prop
+def f_gramophone_1(m):
+    """The horn is a foxglove. It was one, once."""
+    c=PW["kingswood"]; d=shade(c,.7); g="#f2cf3d"; [m.box((x,y,.30),(.06,.06,.60),d) for x in(-.24,.24) for y in(-.18,.18)]; m.box((0,0,.61),(.62,.50,.05),c); m.box((0,0,.74),(.46,.40,.20),d); m.box((0,0,.85),(.50,.44,.03),c)
+    m.cyl((-.02,-.03,.865),.17,.17,.02,"#241c2c",16,base=True); m.cyl((-.02,-.03,.885),.055,.055,.006,"#b8433a",10,base=True); m.cyl((.29,0,.74),.016,.016,.10,g,6,(0,90,0)); m.cyl((.345,0,.70),.016,.016,.09,g,6); m.ball((.345,0,.655),.025,d,sub=1)
+    m.cyl((.14,.13,.86),.03,.024,.26,g,8,base=True); m.box((.07,.05,1.02),(.022,.20,.022),g,(18,0,38))
+    p=[(.14,.13,1.12,.035),(.13,.10,1.22,.05),(.09,.04,1.32,.085),(.03,-.05,1.40,.14),(-.05,-.17,1.45,.23),(-.10,-.24,1.47,.29)]
+    for i in range(len(p)-1):
+        x,y,z,r=p[i]; X,Y,Z,Q=p[i+1]; L=((X-x)**2+(Y-y)**2+(Z-z)**2)**.5; import mathutils
+        e=mathutils.Vector((X-x,Y-y,Z-z)).to_track_quat("Z","Y").to_euler(); m.cyl(((x+X)/2,(y+Y)/2,(z+Z)/2),r,Q,L*1.08,"#8f6ac0" if i>1 else "#6f4fa0",12,tuple(math.degrees(a) for a in e))
+    v=mathutils.Vector((-.05,-.07,.02)).normalized(); e=tuple(math.degrees(a) for a in v.to_track_quat("Z","Y").to_euler()); o=mathutils.Vector(p[-1][:3])
+    for s,R,h in((.012,.285,"#6a4590"),(.018,.225,"#4a2f68"),(.024,.160,"#2e1c44"),(.030,.090,"#150d20")): m.cyl(tuple(o+v*s),R,R,.012,h,14,e)
+    m.ring(tuple(o+v*.012),.292,.018,"#c9a8e0",14,4,e)
+@prop
+def f_telescope_1(m):
+    """Brass, on three legs, and pointed at whatever is the least of your business."""
+    c=PW["elder"]; b="#c9a23a"; g="#f2cf3d"
+    for i in range(3): t=i/3*2*pi+pi/2; m.box((cos(t)*.21,sin(t)*.21,.50),(.055,.055,1.08),c,(-sin(t)*-22,cos(t)*-22,0)); m.ball((cos(t)*.41,sin(t)*.41,.03),.04,b,sub=1)
+    m.cyl((0,0,.98),.085,.07,.10,b,10,base=True); m.ball((0,0,1.12),.07,g,sub=2); a=28; r=math.radians(a); ax=lambda s:(0,-cos(r)*s,1.20+sin(r)*s); q=(90-a,0,0)
+    m.cyl(ax(.30),.115,.115,.52,b,14,q); m.cyl(ax(-.12),.085,.085,.36,shade(b,.86),14,q); m.cyl(ax(-.36),.060,.060,.18,b,12,q); m.cyl(ax(-.47),.075,.055,.05,"#2a2030",12,q)
+    for s,R in((.55,.128),(.06,.122),(-.29,.092)): m.cyl(ax(s),R,R,.035,g,14,q)
+    m.cyl(ax(.572),.108,.108,.012,"#7fc0d8",14,q); m.cyl((.10,.02,1.24),.012,.012,.10,g,6,(0,90,0)); m.ball((.16,.02,1.24),.028,DWOOD,sub=1)
 def f_altar(m,c,cloth,gold):
     m.box((0,0,.42),(1.6,.66,.84),c); m.box((0,0,.88),(1.8,.82,.1),shade(c,1.15)); m.box((0,0,.94),(.6,.84,.03),cloth); m.box((0,-.42,.75),(.6,.02,.4),cloth); g="#f2cf3d" if gold else "#c3c8cc"; [m.cyl((x,0,.93),.05,.05,.35,"#f3efd9",6,base=True) for x in(-.6,.6)]; [m.ball((x,0,1.36),.06,"#ffc83a",(1,1,1.6)) for x in(-.6,.6)]; m.box((0,.2,1.3),(.1,.08,.75),g); m.box((0,.2,1.42),(.4,.08,.1),g)
     if gold: [m.box((x,-.34,.42),(.08,.05,.84),g) for x in(-.75,.75)]; m.box((0,-.41,.84),(1.8,.05,.06),g); m.ring((0,.2,1.45),.24,.03,g,10,4,(90,0,0))

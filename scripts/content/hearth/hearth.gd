@@ -6,7 +6,7 @@ const Words := preload("res://scripts/content/hearth/words.gd")
 const View := preload("res://scripts/ui/hearth_view.gd")
 const Tales := preload("res://scripts/content/tales/tales.gd")
 const AT := Vector2i(61, 60)
-const HOUR_NAMES := [["First light", 0.03], ["Midday", 0.26], ["Late afternoon", 0.48], ["Dusk", 0.60], ["Night", 0.84]]
+const HOUR_NAMES := House.HOURS
 
 ## Where each making stands: its corner, its size, the model, what can be done with it, what it is like to look at, how high it is, whether people walk
 ## through it, and any other tiles that it closes.

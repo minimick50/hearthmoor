@@ -363,6 +363,32 @@ func staves() -> void:
 	n.max_hp = int(n.def.hp); n.hp = n.max_hp; p.stop()
 	fresh()
 
+## A clock, a gramophone and a telescope, for people who have built everything else.
+func late_things() -> void:
+	fresh(99)
+	Game.house = {"rooms": House.ROOMS.keys(), "built": {"clock": 1, "gramophone": 1, "telescope": 1, "globe": 1}, "used": {}, "at": {}}
+	House.refresh()
+	p.teleport(Vector2i(74, 37))
+	Game.hud.auto_choose = 0; Hours.held = -1.0
+	House.use(spot("clock"), "Wait")
+	for i in 40: await get_tree().process_frame
+	check(absf(wrapf(Hours.real() - 0.03, -0.5, 0.5)) < 0.02, "the clock gets it to be first light: %.2f" % Hours.real())
+	Game.hud.auto_choose = -1
+	check(House.tune() == "", "the gramophone waits to be asked")
+	House.play("town")
+	check(House.tune() == "town", "and then it plays")
+	p.teleport(Vector2i(63, 65)); check(House.tune() == "", "but only at home")
+	p.teleport(Vector2i(74, 37)); House.play(""); check(House.tune() == "", "and it can be stopped")
+	Game.hud.windows.open_records(); Game.hud.close_windows()
+	var x: float = Game.xp.noticing
+	House.use(spot("telescope"), "Look-through")
+	check(Game.xp.noticing > x and Game.hud.windows.win != null, "there's a lot to see through the telescope")
+	x = Game.xp.noticing; House.use(spot("telescope"), "Look-through"); check(Game.xp.noticing == x, "but it only teaches somebody now and then")
+	Game.hud.close_windows()
+	Game.house.at = {"telescope": [75, 37, 0], "clock": [74, 36, 0], "globe": [76, 36, 0]}; House.refresh()
+	check(House.corner("lookout"), "three things to look at make a lookout")
+	x = Game.xp.noticing; Game.add_xp("noticing", 100.0); check(Game.xp.noticing - x >= 109.9, "and it helps: %.0f" % (Game.xp.noticing - x))
+
 ## Furniture goes where it's put, and what goes together does something.
 func arrange() -> void:
 	var kept: Dictionary = Game.house.duplicate(true)
@@ -1266,6 +1292,7 @@ func spot(pid: String) -> WorldObject: return w.objects.filter(func(o: WorldObje
 func door(room: String) -> WorldObject: return w.objects.filter(func(o: WorldObject) -> bool: return o.id == "house_door" and o.data.room == room)[0]
 
 func test_house() -> void:
+	await late_things()
 	Game.hud.auto_choose = 0
 	# From a pile of logs to a first chair, as a new player.
 	fresh(1)
