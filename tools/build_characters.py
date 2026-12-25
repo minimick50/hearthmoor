@@ -30,21 +30,6 @@ def maud():
     for s,x in (("R",-1),("L",1)):
         w = M(); [w.ring((x*(.10+i*.13),0,-.02-i*.05),.07,.022,"#5a5d62",7,4,(90*(i%2),0,0) if i%2 else (90,0,0)) for i in range(6)]; w.cyl((x*.86,0,-.42),.02,.13,.24,"#6a6e74",6,base=True); w.obj("wing"+s,bo,(x*.40,0,.10))
     return root
-def heron():
-    root = empty("root"); m = M(); m.ball((0,0,0),.2,W,(.8,1.4,.8),1,.04,mat="body"); m.box((0,.3,.0),(.14,.26,.05),G,(-18,0,0),mat="wing"); bo = m.obj("body",root,(0,0,.72))
-    h = M(); h.cyl((0,-.02,.18),.05,.04,.44,W,6,(14,0,0),mat="body"); h.ball((0,-.1,.42),.085,W,mat="body"); h.cyl((0,-.28,.41),.03,0,.3,"#e0a03a",4,(90,0,0)); h.box((0,.06,.46),(.03,.2,.03),"#2a2a30",(20,0,0)); eyes(h,.065,-.13,.44,.022); h.obj("head",bo,(0,-.2,.06))
-    for s,x in(("R",-1),("L",1)): M().box((0,.06,-.02),(.04,.36,.18),W,mat="wing",topy=.8).obj("wing"+s,bo,(x*.15,0,.04)); M().box((0,0,-.3),(.025,.025,.6),"#d8a040").box((0,-.05,-.6),(.09,.13,.015),"#d8a040").obj("leg"+("0" if x<0 else "1"),root,(x*.07,0,.61))
-    return root
-def butterfly():
-    root = empty("root"); bo = M().cyl((0,0,0),.022,.012,.26,"#201814",5,(90,0,0)).ball((0,-.14,.0),.035,"#201814").box((-.03,-.2,.05),(.008,.1,.008),"#201814",(-30,0,15)).box((.03,-.2,.05),(.008,.1,.008),"#201814",(-30,0,-15)).obj("body",root,(0,0,.9))
-    for s,x in(("L",1),("R",-1)): M().poly([(0,.0),(x*.3,.2),(x*.34,.02),(x*.2,-.04)][::x],.012,W,rot=(90,0,0),mat="body").poly([(0,-.0),(x*.2,-.04),(x*.24,-.2),(x*.08,-.18)][::-x],.012,G,rot=(90,0,0),mat="body").ball((x*.24,-.07,.008),.045,W,(1,1,.3),mat="wing").ball((x*.16,.13,.008),.035,W,(1,1,.3),mat="wing").obj("wing"+s,bo,(x*.01,0,.01))
-    return root
-def newt():
-    def b(m): m.ball((0,0,0),.15,W,(1,2.0,.65),1,.04,mat="body"); [m.cyl((0,-.18+i*.12,.07),.03,0,.07,W,4,base=True,mat="wing") for i in range(4)]
-    def h(m): m.ball((0,-.08,.01),.13,W,(1,1.1,.7),mat="body"); [m.ball((x*.07,-.12,.08),.04,W,mat="wing") for x in(-1,1)]; [m.ball((x*.08,-.15,.09),.02,"#15110f") for x in(-1,1)]
-    root = empty("root"); bo = M(); b(bo); bo = bo.obj("body",root,(0,0,.13)); hd = M(); h(hd); hd.obj("head",bo,(0,-.28,.02)); M().cyl((0,.22,0),.08,.01,.5,G,6,(-90,0,0),mat="body").obj("tail",bo,(0,.24,0))
-    for i,(x,y) in enumerate(((-1,-.16),(1,-.16),(-1,.18),(1,.18))): M().box((x*.08,0,-.03),(.18,.05,.05),G,(0,x*18,x*-20),mat="body").obj(f"leg{i}",root,(x*.1,y,.11))
-    return root
 
 def rocks():
     root = empty("root"); m = M(); m.ball((0,.03,.06),.38,W,(1.25,1.02,.62),1,.09,mat="body"); m.ball((-.34,-.2,.02),.17,G,(1.1,1,.75),1,.13,mat="body"); m.ball((.36,.18,.02),.15,G,(1,1.1,.8),1,.13,mat="body"); m.ball((.24,-.3,.0),.11,W,(1.1,1,.8),1,.13,mat="body")
@@ -52,7 +37,7 @@ def rocks():
 
 if __name__ == "__main__":
     import re
-    all_ = dict(goose=goose, maud=maud, heron=heron, butterfly=butterfly, newt=newt, rocks=rocks)
+    all_ = dict(goose=goose, maud=maud, rocks=rocks)
     import glob, importlib.util
     for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
         if os.path.basename(f_).startswith("items_"): continue      # those write a table when they are read, with the names from before tools/words.py

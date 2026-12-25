@@ -263,3 +263,10 @@ def tube(path, radii, n=8, sq=2.0, side=(0, 1, 0), start=.5):
             g = 2*math.pi*(i+start)/n; x, y = math.cos(g), math.sin(g); f = (abs(x)**sq+abs(y)**sq)**(-1/sq) if sq != 2 else 1; pts.append(c+b*(x*f*rx)+a*(y*f*ry))
         out.append(pts)
     return out
+def bend(pts, k=3):
+    """The same points with k steps between each two, along a smooth curve."""
+    P = [Vector(p) for p in pts]; P = [P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; out = []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        for i in range(k): t = i/k; out.append(tuple(((b*2)+(c-a)*t+(a*2-b*5+c*4-d)*t*t+(b*3-a-c*3+d)*t**3)*.5))
+    return out+[tuple(P[-2])]
+def ease(rs, k=3): return [rs[i]+(rs[i+1]-rs[i])*j/k for i in range(len(rs)-1) for j in range(k)]+[rs[-1]]

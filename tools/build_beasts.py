@@ -21,8 +21,8 @@ def eyes(m, x, y, z, r=.024, c="#1a1410", white=None):
 def legs(root, at, h, knee, r, col, mat="vc", foot=None, hind=.10, tex="fur"):
     """at: (x, y) of the front pair and the hind pair. knee is its height. The hind knee sits forward and the hock back."""
     for i, (sx, k) in enumerate(((-1, 0), (1, 0), (-1, 1), (1, 1))):
-        x, y = at[k][0]*sx, at[k][1]; b = hind if k else 0; m = M(i+2); m.loft(tube([(0, 0, .06), (0, -b*.4, -(h-knee)*.45), (0, -b*.2, -(h-knee))], [(r*1.35, r*1.9 if k else r*1.6), (r*1.05, r*1.35), (r*.72, r*.82)], 6), col, mat, tex=tex); up = m.obj(f"leg{i}", root, (x, y, h))
-        m = M(i+6); m.loft(tube([(0, 0, .03), (0, b*.9, -knee*.42), (0, b*.45, -knee*.86)], [(r*.72, r*.82), (r*.56, r*.62), (r*.60, r*.66)], 6), col, mat, tex=tex); (foot or hoof)(m, 0, b*.45, -knee, r); m.obj(f"knee{i}", up, (0, -b*.2, -(h-knee)))
+        x, y = at[k][0]*sx, at[k][1]; b = hind if k else 0; m = M(i+2); m.loft(tube([(0, 0, .06+r*1.1), (0, 0, .06+r*.75), (0, 0, .06), (0, -b*.4, -(h-knee)*.45), (0, -b*.2, -(h-knee))], [(r*.45, r*.6), (r*1.05, r*1.35), (r*1.35, r*1.9 if k else r*1.6), (r*1.05, r*1.35), (r*.72, r*.82)], 8), col, mat, tex=tex); up = m.obj(f"leg{i}", root, (x, y, h))
+        m = M(i+6); m.loft(tube([(0, 0, .03), (0, b*.9, -knee*.42), (0, b*.45, -knee*.86)], [(r*.72, r*.82), (r*.56, r*.62), (r*.60, r*.66)], 8), col, mat, tex=tex); (foot or hoof)(m, 0, b*.45, -knee, r); m.obj(f"knee{i}", up, (0, -b*.2, -(h-knee)))
 def hoof(m, x, y, z, r): m.loft([hoop_flat(x, y, z+.0, r*.80, r*.98), hoop_flat(x, y, z+r*.95, r*.66, r*.76)], "#2a221c", tex="metal")
 def hoop_flat(x, y, z, a, b, n=6): return [Vector((x+math.cos(2*math.pi*(i+.5)/n)*a, y+math.sin(2*math.pi*(i+.5)/n)*b, z)) for i in range(n)]
 def paw(col, mat, claws="#2a2420"):

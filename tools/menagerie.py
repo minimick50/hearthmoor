@@ -51,7 +51,7 @@ def cow():
     m.ball((0, .42, -.37), .12, "#e6a79a", (1, 1.1, .7), 1, tex="flat"); bo = m.obj("body", root, (0, 0, .86))
     h = M(3); trunk(h, [(.12, -.04, .14, .17, .22), (-.06, .04, .14, .15, .17), (-.20, .05, .13, .125, .13), (-.34, .0, .11, .10, .11)], lambda k, i: W, "hide", n=9); trunk(h, [(-.33, -.005, .105, .095, .105), (-.44, -.03, .100, .085, .092), (-.485, -.03, .075, .062, .070)], "#e8b4a4", tex="flat", n=9); [h.ball((s*.040, -.488, -.012), .015, "#7a4038") for s in (-1, 1)]
     hang(h, [(x, -.17-.03*(j == 1), .20-.10*abs(x)-.02*j, x*2, -1) for j in range(2) for x in (-.12, -.075, -.025, .025, .075, .12)], .24, [W, G, "#f2f2f2"], "hide", spread=.045, seed=5); h.ball((0, -.08, .17), .085, W, (1.3, 1, .6), 1, mat="hide", tex="fur")
-    for s in (-1, 1): h.loft(tube([(s*.09, -.06, .17), (s*.26, -.08, .18), (s*.42, -.12, .24), (s*.50, -.14, .38), (s*.52, -.12, .47)], [.044, .040, .032, .020, .003], 7), ["#d8c8a0", "#e8dcc0", "#efe6cc", "#5a4a3a"], tex="flat"); hang(h, [(s*(.15+.045*k), -.02, .10-.012*k, .1*s, -1) for k in range(4)], .13, [W, G], "hide", spread=.035); h.ball((s*.21, -.01, .10), .055, G, (2.0, .45, .7), 1, mat="hide", tex="fur")
+    for s in (-1, 1): h.loft(tube(bend([(s*.09, -.06, .17), (s*.26, -.08, .18), (s*.42, -.12, .24), (s*.50, -.14, .38), (s*.52, -.12, .47)]), ease([.044, .040, .032, .020, .003]), 8), lambda k, i: "#5a4a3a" if k > 9 else ("#d8c8a0" if k < 3 else "#e8dcc0"), tex="flat"); hang(h, [(s*(.15+.045*k), -.02, .10-.012*k, .1*s, -1) for k in range(4)], .13, [W, G], "hide", spread=.035); h.ball((s*.21, -.01, .10), .055, G, (2.0, .45, .7), 1, mat="hide", tex="fur")
     h.obj("head", bo, (0, -.68, .20))
     legs(root, ((.18, -.46), (.19, .48)), .58, .28, .078, W, "hide"); t = M(4); t.loft(tube([(0, 0, 0), (0, .09, -.10), (0, .11, -.34), (0, .11, -.50)], [.030, .024, .018, .012], 5), G, "hide", tex="fur"); t.ball((0, .11, -.60), .055, W, (1, 1, 2.0), mat="hide", tex="fur"); t.obj("tail", bo, (0, .71, .12)); return root
 def spider(red="#b8342e", dark="#8a2420", leaf="#4a7a3c", steel="#aab0ba"):
@@ -257,13 +257,13 @@ def mole():
 def mammoth():
     """There is a village's worth of wool on it, and it has not been combed."""
     c = "#7a5440"; d = "#5f4032"; e = "#8f684e"; root = empty("root"); m = M()
-    trunk(m, [(-1.10, .30, .28, .30, .36), (-.92, .34, .50, .52, .58), (-.50, .30, .64, .60, .70), (.05, .10, .66, .52, .66), (.60, -.02, .58, .46, .58), (.92, -.08, .28, .26, .32)], lambda k, i: (c, d, e)[(k*2+i) % 3]); P = []
+    trunk(m, [(-1.10, .30, .28, .30, .36), (-.92, .34, .50, .52, .58), (-.50, .30, .64, .60, .70), (.05, .10, .66, .52, .66), (.60, -.02, .58, .46, .58), (.92, -.08, .28, .26, .32)], lambda k, i: e if 2 <= i <= 4 else (d if i >= 7 else c), n=14); P = []
     for s in (-1, 1):
         for row, (rz, q) in enumerate(((.10, 1.0), (-.12, .985), (-.34, .86))):
             for k in range(11): y = -.94+.172*k+.08*(row % 2); w = lerp_(y, ((-1.10, .28), (-.92, .50), (-.50, .64), (.05, .66), (.60, .58), (.92, .28))); P.append((s*w*q, y, rz+lerp_(y, ((-1.10, .30), (-.50, .30), (.05, .10), (.60, -.02), (.92, -.08))), s, .1))
-    hang(m, P, .40, [c, d, e], spread=.13, sway=.06); hang(m, [(x, y, .86-.22*(y+.7), x*3, -.4) for y in (-.72, -.50, -.28) for x in (-.18, -.06, .06, .18)], .34, [e, c], spread=.11); bo = m.obj("body", root, (0, 0, 1.52))
-    h = M(3); h.ball((0, -.20, .28), .44, c, (.92, .92, 1.06), 2, .03, tex="fur"); h.ball((0, -.16, .70), .26, e, (1, .9, .8), 1, .10, tex="fur"); hang(h, [(x, -.52+abs(x)*.5, .62-abs(x)*.5, x*2, -1) for x in (-.26, -.17, -.08, 0, .08, .17, .26)], .32, [c, d, e], spread=.075); h.loft(tube([(0, -.52, .20), (0, -.74, -.05), (0, -.80, -.42), (0, -.78, -.80), (0, -.92, -1.05), (0, -1.06, -1.02)], [.20, .165, .125, .100, .085, .070], 9), [c, d, c, d, c], tex="fur"); eyes(h, .30, -.50, .28, .034)
-    for s in (-1, 1): h.loft(tube([(s*.20, -.50, -.02), (s*.34, -.78, -.36), (s*.46, -1.16, -.52), (s*.44, -1.52, -.36), (s*.30, -1.70, -.04)], [.085, .080, .068, .048, .006], 8), ["#efe4c8", "#f6eed8", "#efe4c8", "#e2d4b0"], tex="flat"); h.loft([[(s*.36, -.12, .48), (s*.38, -.04, .12)], [(s*.60, .04, .52), (s*.58, .10, .10)], [(s*.72, .14, .38), (s*.68, .18, .14)]], d, tex="fur", closed=False); h.loft([[(s*.38, -.03, .12), (s*.36, -.11, .48)], [(s*.58, .11, .10), (s*.60, .05, .52)], [(s*.68, .19, .14), (s*.72, .15, .38)]], "#a87a68", closed=False)
+    hang(m, P, .40, [c, d, e], spread=.13, sway=.06); hang(m, [(x, y, .86-.22*(y+.7), x*3, -.4) for y in (-.72, -.50, -.28) for x in (-.18, -.06, .06, .18)], .34, [e, c], spread=.11); [m.ball((s*.40, y, -.42), .31, d, (.95, 1.05, 1.05), 2, tex="fur") for s in (-1, 1) for y in (-.62, .62)]; bo = m.obj("body", root, (0, 0, 1.52))
+    h = M(3); trunk(h, [(.26, .20, .20, .26, .26), (.12, .24, .36, .42, .38), (-.14, .28, .42, .44, .42), (-.40, .26, .36, .36, .38), (-.58, .18, .23, .22, .27), (-.66, .12, .12, .12, .15)], lambda k, i: e if 2 <= i <= 4 else (d if i >= 7 else c), n=14); trunk(h, [(.06, .62, .08, .08, .10), (-.04, .66, .20, .19, .16), (-.20, .66, .23, .20, .16), (-.34, .60, .17, .14, .14), (-.42, .56, .06, .06, .08)], e, n=12); hang(h, [(x, -.52+abs(x)*.5, .62-abs(x)*.5, x*2, -1) for x in (-.26, -.17, -.08, 0, .08, .17, .26)], .32, [c, d, e], spread=.075); h.loft(tube(bend([(0, -.48, .24), (0, -.74, -.05), (0, -.80, -.42), (0, -.78, -.80), (0, -.92, -1.05), (0, -1.06, -1.02)]), ease([.21, .165, .125, .100, .085, .070]), 10), lambda k, i: c if k % 3 else d, tex="fur"); eyes(h, .30, -.50, .28, .034)
+    for s in (-1, 1): h.loft(tube(bend([(s*.20, -.50, -.02), (s*.34, -.78, -.36), (s*.46, -1.16, -.52), (s*.44, -1.52, -.36), (s*.30, -1.70, -.04)]), ease([.085, .080, .068, .048, .006]), 9), lambda k, i: ("#d8c8a0", "#efe4c8", "#f6eed8", "#f2e8cc")[min(3, k//2)], tex="flat"); h.loft([[(s*.36, -.12, .48), (s*.38, -.04, .12)], [(s*.60, .04, .52), (s*.58, .10, .10)], [(s*.72, .14, .38), (s*.68, .18, .14)]], d, tex="fur", closed=False); h.loft([[(s*.38, -.03, .12), (s*.36, -.11, .48)], [(s*.58, .11, .10), (s*.60, .05, .52)], [(s*.68, .19, .14), (s*.72, .15, .38)]], "#a87a68", closed=False)
     h.obj("head", bo, (0, -1.02, .26)); legs(root, ((.38, -.62), (.38, .62)), 1.02, .50, .175, d, foot=lambda m, x, y, z, r: (m.loft([hoop_flat(x, y, z, r*1.25, r*1.35, 9), hoop_flat(x, y, z+.16, r*1.0, r*1.05, 9)], "#4a342a", tex="fur"), [m.ball((x+dx*r, y-r*1.22, z+.05), .045, "#d8c8a8", (1, .6, .9), 1) for dx in (-.7, 0, .7)]), hind=.05)
     t = M(5); t.loft(tube([(0, 0, 0), (0, .12, -.16), (0, .12, -.50)], [.06, .045, .03], 6), d, tex="fur"); t.ball((0, .12, -.60), .09, c, (1, 1, 1.7), 1, .1, tex="fur"); t.obj("tail", bo, (0, .92, -.04)); return root
 def bird():
@@ -318,12 +318,109 @@ def hobnail():
     for i in range(8):
         s = -1 if i < 4 else 1; k = i % 4; l = M(i); l.loft(tube([(0, 0, .02), (s*.13, 0, .03), (s*.19, 0, -.10)], [.026, .024, .020], 6), "#5a4a2a", tex="rock"); c = C[(k*2+(s > 0)) % 8]; l.cyl((s*.19, 0, -.235), .048, .044, .14, c, 7, base=True, tex="metal"); l.ball((s*.19, -.05, -.235), .050, c, (.95, 1.5, .75), 1, tex="metal"); l.box((s*.19, -.035, -.268), (.10, .185, .022), "#2a1e18"); l.ring((s*.19, 0, -.100), .046, .010, shade(c, 1.3), 7, 4); [l.box((s*.19, -.052, -.165-.026*j), (.050, .010, .008), "#f0e4c8", (20, 0, 0)) for j in range(2)]; l.obj(f"leg{i}", root, (s*.13, -.38+k*.27, .285))
     return root
+def crest(m, pts, w=.010, mat="wing", col=W, tex="flat"):
+    """Low plates in a row, one behind the other, each leaning back: (y, z, length, height)."""
+    for y, z, l, t in pts: m._add([(-w, y, z), (w, y, z), (0, y+l, z), (0, y+l*.72, z+t)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], col, mat, tex=tex, ghost=True)
+def heron():
+    """It has been fishing here longer than you have. The float is its own."""
+    Y = "#d8a040"; K = "#2a2a30"; root = empty("root"); m = M()
+    trunk(m, [(-.29, .07, .045, .05, .06), (-.21, .05, .100, .085, .13), (-.05, .01, .145, .120, .15), (.12, .0, .125, .100, .11), (.25, -.02, .070, .055, .06), (.34, -.04, .030, .020, .02)], lambda k, i: "#efe9dc" if 6 <= i <= 8 and k < 3 else W, "body", n=12)
+    hang(m, [(x, -.25+abs(x)*.6, .03-abs(x)*.3, x*4, -1) for x in (-.07, -.035, 0, .035, .07)], .19, [W, "#efe9dc"], "body", spread=.022)
+    for x in (-.05, 0, .05): m.loft(tube([(x*.6, .24, .0), (x*1.2, .38, -.03), (x*1.4, .47, -.06)], [(.026, .010), (.028, .007), (.008, .003)], 6), G, "wing", tex="fur")
+    bo = m.obj("body", root, (0, 0, .74)); h = M(3)
+    h.loft(tube([(0, .03, -.05), (0, -.07, .02), (0, -.125, .12), (0, -.10, .23), (0, -.035, .32), (0, -.02, .42)], [.070, .056, .042, .035, .032, .036], 9), W, "body", tex="fur")
+    trunk(h, [(.06, .455, .026, .026, .026), (.02, .46, .048, .042, .042), (-.05, .46, .047, .038, .038), (-.10, .452, .027, .022, .022)], W, "body", n=9)
+    for s in (-1, 1): h.loft(tube([(s*.046, -.06, .485), (s*.050, .00, .495), (s*.030, .07, .490)], [(.006, .012), (.006, .016), (.004, .008)], 5), K, tex="fur"); h.loft(tube([(s*.014, .05, .488), (s*.022, .17, .492), (s*.030, .30, .440)], [.011, .008, .002], 5), K, tex="fur")
+    h.loft(tube([(0, -.09, .455), (0, -.26, .440), (0, -.45, .424)], [(.022, .020), (.014, .013), (.002, .002)], 7), "#e0a03a", tex="flat"); eyes(h, .043, -.052, .470, .011, "#15110f", "#f2d84a")
+    h.box((0, -.425, .335), (.004, .004, .18), "#d8d4c8"); h.ball((0, -.425, .235), .026, "#c8322a", (1, 1, .8), 1); h.ball((0, -.425, .215), .025, "#f4eee2", (1, 1, .8), 1); h.cyl((0, -.425, .170), .003, .003, .05, "#5a4a3a", 4)
+    h.obj("head", bo, (0, -.2, .06))
+    for s, x in (("R", -1), ("L", 1)):
+        w = M(4); w.ball((x*.010, .02, .0), .165, W, (.20, 1.15, .66), 2, mat="wing", tex="fur")
+        for k in range(4): w.loft(tube([(x*.022, .06, .02-.040*k), (x*.024, .25+.02*k, -.02-.034*k), (x*.010, .37-.03*k, -.06-.022*k)], [(.030, .008), (.027, .007), (.005, .003)], 5), (G, W, D, G)[k], "wing", tex="fur")
+        w.obj("wing"+s, bo, (x*.135, -.02, .05)); l = M(5); l.loft(tube([(0, 0, .04), (0, .010, -.06), (0, .020, -.15)], [.052, .036, .016], 7), W, "body", tex="fur"); l.loft(tube([(0, .018, -.13), (0, .030, -.33), (0, .0, -.60)], [.012, .018, .011], 6), Y, tex="scales")
+        for a in (-26, 0, 26): l.loft(tube([(0, .005, -.600), (math.sin(math.radians(a))*.12, -.115, -.604)], [.011, .005], 5), Y, tex="scales")
+        l.loft(tube([(0, .0, -.600), (0, .075, -.604)], [.010, .005], 5), Y, tex="scales"); l.obj("leg"+("0" if x < 0 else "1"), root, (x*.07, 0, .61))
+    return root
+def moth():
+    """Moths have eaten a good many clothes over the years, and kept the buttons."""
+    K = "#2e2228"; root = empty("root"); m = M()
+    trunk(m, [(-.02, .0, .034, .032, .032), (.05, -.004, .036, .034, .034), (.12, -.010, .029, .027, .027), (.19, -.020, .017, .016, .016), (.225, -.026, .004, .004, .004)], lambda k, i: "#7a6454" if k % 2 else "#4a3a34", n=9)
+    trunk(m, [(-.13, .004, .020, .020, .020), (-.10, .006, .044, .042, .040), (-.04, .004, .047, .044, .042), (.01, .0, .032, .030, .030)], "#efe2c8", n=10); hang(m, [(math.cos(a)*.040, -.005, .004+math.sin(a)*.038, math.cos(a), .8) for a in [k*math.tau/9 for k in range(9)]], .035, ["#efe2c8", "#dccaa8"], spread=.016)
+    m.ball((0, -.145, .004), .034, "#4a3a34", (1, .95, .95), 2, tex="fur"); [m.ball((s*.026, -.158, .010), .015, "#15110f", (.8, 1, 1), 1) for s in (-1, 1)]
+    for s in (-1, 1):
+        m.loft(tube([(s*.012, -.165, .026), (s*.040, -.225, .060), (s*.085, -.265, .062), (s*.110, -.262, .040)], [.0045, .004, .0035, .002], 4), K); [m.box((s*(.040+.018*k), -.232-.008*k, .060), (.004, .034-.004*k, .003), K, (0, 0, s*(50-10*k)), ghost=True) for k in range(4)]
+        for y in (-.09, -.05, .0): m.loft(tube([(s*.030, y, -.025), (s*.070, y-.01, -.030), (s*.085, y-.015, -.070)], [.006, .005, .002], 4), K)
+    bo = m.obj("body", root, (0, 0, .9))
+    FORE = [(.0, -.045), (.05, -.13), (.13, -.215), (.22, -.265), (.30, -.275), (.350, -.245), (.362, -.185), (.338, -.115), (.285, -.055), (.205, -.012), (.11, .012), (.0, .020)]; HIND = [(.0, -.005), (.10, .000), (.19, .020), (.250, .070), (.272, .135), (.255, .205), (.205, .262), (.145, .275), (.085, .235), (.040, .160), (.0, .080)]
+    for s, x in (("L", 1), ("R", -1)):
+        w = M(6); w.ao = .3; lift = lambda px: .30*px*px
+        def plate(pts, z, col, mat, grow=1.0, thick=.007):
+            cx = sum(p[0] for p in pts)/len(pts); cy = sum(p[1] for p in pts)/len(pts); q = [(cx+(a-cx)*grow, cy+(b-cy)*grow) for a, b in pts]; n = len(q); up = [(x*a, b, lift(a)+z+thick) for a, b in q]; dn = [(x*a, b, lift(a)+z) for a, b in q]
+            w._add([(x*cx, cy, lift(cx)+z+thick)]+up+[(x*cx, cy, lift(cx)+z)]+dn, [(0, 1+k, 1+(k+1) % n) for k in range(n)]+[(n+1, n+2+(k+1) % n, n+2+k) for k in range(n)]+[(1+k, n+2+k, n+2+(k+1) % n, 1+(k+1) % n) for k in range(n)], col, mat, tex="fur")
+        def button(a, b, r, z):
+            z += lift(a); w.cyl((x*a, b, z), r, r, .010, W, 12, mat="wing", tex="flat"); w.ring((x*a, b, z+.006), r*.86, r*.16, G, 12, 4, mat="wing", tex="flat"); [w.box((x*(a+dx*r*.30), b+dy*r*.30, z+.006), (r*.22, r*.22, .006), K) for dx in (-1, 1) for dy in (-1, 1)]
+        plate(HIND, -.010, K, "vc", 1.07, .005); plate(HIND, -.006, G, "body", .96, .006); plate(FORE, .000, K, "vc", 1.055, .005); plate(FORE, .004, W, "body", .965, .006)
+        for k in range(4): a = .30-.052*k; w.ball((x*(a+.030), -.232+.030*k*(k > 0)-.012*(k == 3), lift(a)+.012), .013, W, (1, 1, .4), 1, mat="wing")
+        for k in range(4): a = math.radians(-20+34*k); w.ball((x*(.165+math.cos(a)*.082), .150+math.sin(a)*.092, lift(.2)+.002), .011, W, (1, 1, .4), 1, mat="wing")
+        [w.loft(tube([(x*.03, -.02, .012), (x*(ex*.5), ey*.55, lift(ex*.5)+.012), (x*ex, ey, lift(ex)+.010)], [.004, .0035, .0015], 4), K) for ex, ey in ((.20, -.24), (.32, -.20), (.30, -.09))]
+        button(.215, -.130, .040, .012); button(.165, .150, .034, .000); w.obj("wing"+s, bo, (x*.01, 0, .01))
+    return root
+def newt():
+    root = empty("root"); m = M(); R = RND(5)
+    trunk(m, [(-.32, .0, .058, .046, .044), (-.22, .0, .100, .070, .056), (-.05, .0, .128, .086, .062), (.12, .0, .112, .076, .058), (.25, .0, .070, .058, .046), (.31, .0, .045, .044, .036)], lambda k, i: G if i in (0, 5) else W, "body", tex="scales", n=12); m.ball((0, -.02, -.022), .115, "#efe0b8", (.92, 2.1, .42), 2, tex="flat")
+    for k in range(11): a = R.uniform(.35, 2.79); y = -.22+.044*k; r = lerp_(y, ((-.32, .05), (-.05, .128), (.31, .045))); m.ball((math.cos(a)*r*.96, y, math.sin(a)*r*.68), R.uniform(.012, .021), W, (1, 1.2, .5), 1, mat="wing")
+    crest(m, [(-.24+.058*k, .050+.026*math.sin((k+1)/10*math.pi), .090, .040+.018*math.sin((k+1)/10*math.pi)) for k in range(9)]); bo = m.obj("body", root, (0, 0, .13))
+    h = M(3); trunk(h, [(.06, .0, .062, .048, .044), (-.04, .004, .098, .060, .052), (-.13, .0, .096, .050, .046), (-.19, -.006, .066, .034, .034), (-.215, -.010, .030, .016, .018)], lambda k, i: G if 6 <= i <= 10 else W, "body", tex="scales", n=12)
+    for s in (-1, 1): h.ball((s*.062, -.080, .046), .032, W, (1, 1, .95), 2, mat="wing"); h.ball((s*.076, -.094, .054), .020, "#15110f", (.9, 1, 1), 1); h.ball((s*.080, -.106, .062), .006, "#f6f0e0", sub=1); h.ball((s*.018, -.212, .004), .005, "#2a2020", sub=1)
+    h.loft(tube([(math.sin(math.radians(a))*.088, -.085-math.cos(math.radians(a))*.128, -.012+.012*abs(math.sin(math.radians(a)))) for a in range(-70, 71, 20)], [.0045]*8, 4), "#2a2020"); h.obj("head", bo, (0, -.28, .02))
+    t = M(4); t.loft(tube([(0, -.03, 0), (0, .12, .0), (.030, .28, -.005), (.010, .44, -.010), (-.040, .57, -.012)], [(.048, .044), (.036, .046), (.022, .040), (.012, .026), (.002, .005)], 9), lambda k, i: W if k < 3 else G, "body", tex="scales"); crest(t, [(.0+.075*k, .036-.004*k, .10, .044-.005*k) for k in range(6)]); t.obj("tail", bo, (0, .28, 0))
+    for i, (x, y) in enumerate(((-1, -.17), (1, -.17), (-1, .19), (1, .19))):
+        b = -1 if i < 2 else 1; l = M(i); l.loft(tube([(0, 0, .0), (x*.085, b*.018, .006), (x*.125, b*.010, -.050), (x*.130, 0, -.096)], [.031, .025, .019, .016], 7), W, "body", tex="scales"); [l.loft(tube([(x*.130, 0, -.098), (x*(.130+math.sin(math.radians(a))*.055), -math.cos(math.radians(a))*.055, -.102)], [.010, .006], 5), G, "body") for a in (-40, -8, 24, 56)]; l.obj(f"leg{i}", root, (x*.090, y, .11))
+    return root
+def monkey():
+    """The helmet belongs to the expedition. It has made that clear, and so has the expedition."""
+    F_ = "#e0b890"; F2 = "#c89a72"; root = empty("root"); m = M()
+    m.loft(tube([(0, .05, -.22), (0, .05, -.14), (0, .035, -.02), (0, .0, .10), (0, -.015, .20), (0, -.015, .27)], [(.105, .095), (.155, .135), (.165, .140), (.160, .125), (.130, .105), (.065, .065)], 12), W, "body", tex="fur"); m.ball((0, -.060, -.02), .125, F_, (.86, .72, 1.28), 2, tex="flat")
+    hang(m, [(math.cos(a)*.150, -.015+math.sin(a)*.115, .215, math.cos(a), math.sin(a)) for a in [k*math.tau/12 for k in range(12)]], .11, [W, G], "body", spread=.040); bo = m.obj("body", root, (0, 0, .46))
+    h = M(3); h.ball((0, .010, .105), .150, W, (1, 1, 1), 2, mat="body", tex="fur"); h.ball((0, -.060, .092), .118, F_, (1.04, .80, .98), 2, tex="flat"); h.ball((0, -.140, .040), .072, F_, (1.25, .95, .88), 2, tex="flat"); h.ball((0, -.196, .026), .030, "#4a1c1a", (1.25, .55, 1.15), 2); h.ball((0, -.206, .014), .017, "#c8605a", (1.2, .5, .7), 1)
+    [h.ball((s*.018, -.206, .066), .007, "#3a241c", sub=1) for s in (-1, 1)]; eyes(h, .046, -.138, .118, .019, "#17120e", "#f8f2e4"); h.loft(tube([(-.085, -.120, .158), (0, -.158, .152), (.085, -.120, .158)], [.014, .017, .014], 6), W, "body", tex="fur")
+    for s in (-1, 1): h.ball((s*.150, .010, .100), .052, W, (.45, 1, 1.1), 1, mat="body", tex="fur"); h.ball((s*.160, -.006, .100), .038, F_, (.4, 1, 1.1), 1); hang(h, [(s*(.128-.018*k), -.050-.024*k, .040-.014*k, s, -.5) for k in range(4)], .085, [W, G], "body", spread=.024)
+    T_ = "#d8c69c"; tilt = lambda r: [Vector((p.x, p.y, p.z+.10*p.x-.10*p.y)) for p in r]; h.loft([tilt(oval((0, .0, z), a, b, 16)) for z, a, b in ((.168, .205, .235), (.176, .212, .242), (.190, .168, .178), (.245, .150, .158), (.290, .110, .116), (.312, .050, .054))], T_, tex="cloth"); h.loft([tilt(oval((0, .0, z), a, b, 16)) for z, a, b in ((.186, .176, .186), (.212, .166, .176))], "#8a5038", tex="cloth"); h.ball((0, .0, .315), .016, "#8a5038", sub=1)
+    h.obj("head", bo, (0, -.05, .24)); t = M(4); t.loft(tube(bend([(0, 0, 0), (0, .16, -.09), (0, .34, -.06), (0, .46, .10), (0, .45, .28), (0, .34, .35), (0, .25, .27)], 2), ease([.034, .032, .030, .028, .026, .022, .012], 2), 8), lambda k, i: W if k < 9 else G, "body", tex="fur"); t.obj("tail", bo, (0, .14, -.14))
+    for i, x in enumerate((-1, 1)):
+        a = M(i); a.ball((0, 0, .020), .062, W, (.95, 1, 1), 2, mat="body", tex="fur"); a.loft(tube([(0, 0, .035), (x*.045, .010, -.08), (x*.055, .0, -.20), (x*.040, -.030, -.33), (x*.020, -.055, -.45)], [.052, .050, .044, .040, .034], 8), W, "body", tex="fur"); a.ball((x*.018, -.070, -.488), .040, F2, (1, 1.15, .85), 2, tex="flat"); [a.loft(tube([(x*.018+dx, -.090, -.492), (x*.018+dx*1.4, -.120, -.512)], [.012, .008], 5), F2) for dx in (-.022, 0, .022)]; a.obj(f"leg{i}", root, (x*.185, -.02, .56))
+        l = M(i+2); l.loft(tube([(0, .0, .03), (x*.030, -.060, -.07), (x*.030, -.030, -.16), (x*.022, .005, -.225)], [.078, .062, .044, .036], 8), W, "body", tex="fur"); l.ball((x*.022, -.055, -.250), .046, F2, (1, 1.9, .58), 2, tex="flat"); [l.ball((x*.022+dx, -.140, -.256), .014, F2, (1, 1.4, .8), 1) for dx in (-.026, 0, .026)]; l.obj(f"leg{i+2}", root, (x*.11, .05, .28))
+    return root
+def croc():
+    """From above it's a log. It has worked hard at being a log."""
+    c = "#5f7040"; d = "#46542f"; b = "#c2b884"; BK = "#6a5238"; B2 = "#54402c"; root = empty("root"); m = M()
+    ROWS = [(-.84, .0, .19, .12, .10), (-.62, .01, .32, .165, .14), (-.25, .02, .415, .195, .17), (.15, .02, .420, .195, .17), (.50, .01, .33, .165, .14), (.74, .0, .21, .13, .11)]
+    trunk(m, ROWS, lambda k, i: b if 8 <= i <= 11 else (d if 1 <= i <= 4 else c), tex="scales", n=14); back = []
+    for y, z, rx, u, dn in ROWS: back.append([Vector((math.cos(a)*rx*1.02, y*1.0, z+math.sin(a)*u*1.10+.012)) for a in [math.radians(28+124*k/7) for k in range(8)]]+[Vector((math.cos(a)*rx*.90, y, z+math.sin(a)*u*.86)) for a in [math.radians(152-124*k/7) for k in range(8)]])
+    m.loft(back, lambda k, i: BK if i % 3 else B2, tex="bark")
+    for s in (-1, 1): crest_ = [(-.66+.165*k, .19+.035*math.sin((k+1)/9*math.pi)) for k in range(8)]; [m._add([(s*.15-.035, y, z-.02), (s*.15+.035, y, z-.02), (s*.15, y+.14, z-.02), (s*.15, y+.09, z+.065)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], B2, tex="bark", ghost=True) for y, z in crest_]
+    m.loft(tube([(.22, -.20, .16), (.30, -.26, .28), (.33, -.30, .40)], [.055, .046, .040], 8), BK, tex="bark"); m.ball((.331, -.302, .402), .038, "#cda878", (1, 1, .3), 2, tex="flat"); m.loft(tube([(.29, -.25, .27), (.40, -.22, .34)], [.016, .008], 5), BK, tex="bark"); [m.ball((.43+.05*k, -.21-.05*k, .36+.03*k), .050, "#7a9a48", (1.3, .7, .25), 1, rot=(20*k, -20, 30*k), tex="leaves") for k in range(2)]
+    for x, y, z, r in ((-.30, .10, .135, .13), (-.18, .34, .175, .10), (.20, .28, .165, .12)): m.ball((x, y, z), r, "#6f8a48", (1, 1.2, .35), 2, .06, tex="grass")
+    for x, y, z, r in ((-.375, -.16, .10, .055), (-.390, -.06, .07, .042), (-.360, -.26, .06, .036)): m.ball((x, y, z), r, "#c87a4a", (1.1, 1.1, .45), 2, tex="flat"); m.ball((x+.01, y, z-.014), r*.8, "#ead8b8", (1.1, 1.1, .30), 1, tex="flat")
+    bo = m.obj("body", root, (0, 0, .34)); h = M(3)
+    trunk(h, [(.12, .01, .185, .12, .09), (-.02, .04, .215, .13, .09), (-.18, .03, .180, .105, .08), (-.36, .0, .130, .070, .062), (-.62, -.012, .105, .052, .050), (-.88, -.010, .110, .054, .048), (-1.00, -.012, .085, .044, .042), (-1.05, -.016, .035, .020, .022)], lambda k, i: b if 8 <= i <= 11 else (d if 2 <= i <= 4 else c), tex="scales", n=14)
+    for s in (-1, 1):
+        h.ball((s*.115, -.085, .135), .066, c, (1, 1.15, .95), 2, tex="scales"); h.ball((s*.140, -.115, .150), .043, "#e8c030", sub=2); h.box((s*.150, -.156, .152), (.012, .010, .056), "#15110f", (0, 0, s*14)); h.ball((s*.036, -.965, .040), .026, d, (1, 1.1, .8), 1, tex="scales"); h.ball((s*.038, -.985, .050), .010, "#15110f", sub=1)
+        for k in range(8): h.cyl((s*(.132-.004*k if k < 6 else .100), -.34-.088*k, -.042), .015, 0, .055+.03*(k in (1, 6)), "#f2ead6", 5, (180, 0, 0), base=True)
+    hd = h.obj("head", bo, (0, -.72, .02)); j = M(4); trunk(j, [(.06, .0, .165, .015, .060), (-.18, .0, .135, .012, .055), (-.50, .0, .098, .010, .045), (-.78, .0, .090, .010, .038), (-.88, .0, .040, .008, .018)], lambda k, i: b, tex="scales", n=12); trunk(j, [(.02, .012, .120, .006, .010), (-.40, .010, .082, .006, .010), (-.80, .008, .060, .005, .008)], "#b8605a", tex="flat", n=8)
+    [j.cyl((s*(.098-.004*k), -.32-.10*k, .008), .012, 0, .05, "#f2ead6", 5, base=True) for s in (-1, 1) for k in range(5)]; j.obj("jaw", hd, (0, -.10, -.075))
+    t = M(5); t.loft(tube([(0, -.04, 0), (0, .28, -.02), (.05, .62, -.07), (.03, 1.00, -.12), (-.06, 1.34, -.15), (-.12, 1.56, -.16)], [(.205, .125), (.160, .120), (.110, .105), (.065, .085), (.030, .050), (.004, .010)], 12), lambda k, i: d if 2 <= i <= 4 else c, tex="scales")
+    for k in range(9): y = .06+.155*k; z = .115-.024*k; x = lerp_(y, ((0, 0), (.62, .05), (1.0, .03), (1.34, -.06), (1.56, -.12))); t._add([(x-.022, y, z-.03), (x+.022, y, z-.03), (x, y+.15, z-.04), (x, y+.10, z+.075-.004*k)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], d, tex="scales", ghost=True)
+    t.obj("tail", bo, (0, .70, .02))
+    for i, (x, y) in enumerate(((-1, -.44), (1, -.44), (-1, .42), (1, .42))):
+        l = M(i); q = -1 if i < 2 else 1; l.loft(tube([(-x*.06, 0, .03), (x*.10, q*.02, .02), (x*.17, q*.01, -.08), (x*.17, -.02, -.20)], [.105, .092, .070, .052], 8), c, tex="scales"); l.ball((x*.18, -.06, -.225), .070, d, (1.05, 1.35, .48), 2, tex="scales"); [l.cyl((x*.18+dx, -.140, -.232), .017, .003, .065, "#2e2a20", 5, (96, 0, -dx*300), base=True) for dx in (-.05, -.017, .017, .05)]; l.obj(f"leg{i}", root, (x*.31, y, .26))
+    return root
 def attic_spider(): return spider("#dfe8ee", "#a8c4d6", "#7fa8c8", "#c8dcea")
 def ridge_drake(): return drake(True)
 def snow_bear(): return bear(False)
 def barrow_hog(): return boar(True)
 MORE = dict(rat=rat, chicken=hen, cow=cow, spider=spider, attic_spider=attic_spider, shade=shade_lamp, owed=owed, golem=golem, auditor=auditor, waxman=waxman, drake=drake, ridge_drake=ridge_drake, crab=crab, crab_castle=crab_castle, crab_cairn=crab_cairn, castle=castle, cairn=cairn,
-    bear=bear, snow_bear=snow_bear, boar=boar, barrow_hog=barrow_hog, lynx=cat, mole=mole, mammoth=mammoth, bird=bird, critter=critter, hopper=hopper, frog=frog, slime=slime, crawler=hobnail)
+    bear=bear, snow_bear=snow_bear, boar=boar, barrow_hog=barrow_hog, lynx=cat, mole=mole, mammoth=mammoth, bird=bird, critter=critter, hopper=hopper, frog=frog, slime=slime, crawler=hobnail, heron=heron, butterfly=moth, newt=newt, monkey=monkey, croc=croc)
 if __name__ == "__main__":
     for n, f in MORE.items():
         if len(sys.argv) > 1 and n not in sys.argv[1].split(","): continue

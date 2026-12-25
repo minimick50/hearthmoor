@@ -225,3 +225,13 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **`StatusLine`** is the one place for a line about what's going on (arrears, Number Thirteen, the vault's clock, Old Jack): it hangs under the compass, any number of them under one another, and announcements come below (`Hud.hang`). They used to lie on top of the compass and the health bar.
 - The picture on the name card is drawn for a third of a second (`Chathead.settle`), because one drawing could come too soon and leave it empty.
 - "What next?" names the hardest dungeon that you're ready for, and not the easiest one you've missed.
+
+### 6.17: rooms, floors and animals looked at one by one
+
+- **Round rooms are round.** `Plot.disc(x, z, r, floor)` carries a round floor on under its wall (`MapData.discs`, drawn by `Ground.Piece._rim`), because the squares stop short of it. Put the wall round the circle at even steps, as `Map._walls` does for the Inverted Tower, and not on the squares outside the floor.
+- **Pools in a laid floor** have stone sides and a kerb (`Ground.Piece._kerb`). A wooden floor ends in a beam. Pools in rock and sand keep their soft banks.
+- **Carpets** have a dark hem and a line of thread (`Ground.Piece._carpet`), on every side that doesn't meet a wall. Nothing has to be placed for it: any `T.CARPET` or `T.BLUECARPET` gets it.
+- **Paving outdoors** is filled in along its slants like the paths are, and a track that ends has no square corners (`_round_off`).
+- **The top of the lighthouse** looks out over its island, the sea and the sky (`World._outlook`, the `lamp` climate).
+- **The heron, newt, moths, monkey, crocodile and mammoth** were made again in `menagerie.py`: they were older than the rest, and made of boxes. The heron has a float of its own, the moths kept the buttons, the monkey has the expedition's helmet and the crocodile is a log. Legs made by `build_beasts.legs` have shoulders now, and `bend` and `ease` in `blender_lib.py` make a smooth curve out of a few points (horns, tusks, tails).
+- `rooms_pic.sh`, `lands2.sh` and `close.sh` in the toolbox take pictures of named rooms, of every named place above ground, and of any animal from three sides.
