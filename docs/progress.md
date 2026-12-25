@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 3: 6.18.0 is out and was checked. Nothing uncommitted. Next: *What needs it most*, below.
+**working** · session 4, began 25 December 19:37. Session 3 finished properly: nothing uncommitted, and the live page is the build. Working on the start in the browser first.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
