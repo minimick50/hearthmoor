@@ -7,7 +7,7 @@
 <style>
 html,body{margin:0;height:100%;background:#1c1328;overflow:hidden}
 #canvas{display:block;outline:none;touch-action:none}
-#load{position:absolute;inset:0;background:#1c1328 url(index.png) center/cover no-repeat;color:#f1e7d8;font:18px/1.4 Georgia,serif}
+#load{position:absolute;inset:0;background:#1c1328 url(index.png) center/cover no-repeat;color:#f1e7d8;font:18px/1.4 Georgia,serif;transition:opacity .4s}
 @media(max-aspect-ratio:1/1){#load{background-size:contain}}
 #box{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(440px,84vw);text-align:center}
 #bar{height:18px;margin-top:10px;border-radius:12px;border:3px solid #1c1328;outline:2px dashed #e6d8bf99;outline-offset:3px;background:#3f3054;overflow:hidden}
@@ -34,7 +34,17 @@ else new Engine(config).startGame({onProgress(now, total) {
 	if (!total) return;
 	fill.style.width = Math.min(100, now / total * 100) + '%';
 	msg.textContent = now >= total ? 'Lighting the lamps' : 'Loading Hearthmoor, ' + (now / 1048576).toFixed(0) + ' of ' + (total / 1048576).toFixed(0) + ' MB';
-}}).then(() => { load.remove(); document.getElementById('canvas').focus(); }, fail);
+}}).then(() => {
+	document.getElementById('canvas').focus();
+	// The engine counts what is still being got ready. The picture stays up until there's nothing left, so that nobody sees half a town.
+	let calm = 0; const since = performance.now();
+	const look = () => {
+		calm = window.hearthmoorWaiting ? 0 : calm + 1;
+		if (calm > 3 || performance.now() - since > 20000) { load.style.opacity = 0; load.style.pointerEvents = 'none'; setTimeout(() => load.remove(), 500); }
+		else requestAnimationFrame(look);
+	};
+	requestAnimationFrame(look);
+}, fail);
 document.getElementById('canvas').addEventListener('contextmenu', e => e.preventDefault());
 }
 </script>

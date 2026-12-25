@@ -231,15 +231,22 @@ func _pools() -> void:
 	var any := false
 	for q in map.zones:
 		if q.kind != "cave": continue
-		for z in range(q.rect.position.y, q.rect.end.y): for x in range(q.rect.position.x, q.rect.end.x):
-			var t := map.ground[map.idx(x, z)]
-			if t != MapData.T.WATER:
-				if t == MapData.T.VOID or t in MapData.HARD: continue
-				var wet := false
-				for j in range(-2, 3): for i in range(-2, 3): if q.rect.has_point(Vector2i(x + i, z + j)) and map.ground[map.idx(x + i, z + j)] == MapData.T.WATER: wet = true
-				if not wet: continue
+		# Every tile of water, and the two tiles round it that aren't rock.
+		var wet := {}
+		var w: int = MapData.T.WATER
+		for z in range(q.rect.position.y, q.rect.end.y):
+			var row := map.idx(q.rect.position.x, z)
+			var x := map.ground.find(w, row)
+			while x >= 0 and x < row + q.rect.size.x:
+				var at := Vector2i(q.rect.position.x + x - row, z)
+				for j in range(-2, 3): for i in range(-2, 3): wet[at + Vector2i(i, j)] = true
+				x = map.ground.find(w, x + 1)
+		for t: Vector2i in wet:
+			if not q.rect.has_point(t): continue
+			var g := map.ground[map.idx(t.x, t.y)]
+			if g == MapData.T.VOID or g in MapData.HARD: continue
 			any = true
-			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]: st.add_vertex(Vector3(x + c[0], -0.22, z + c[1]))
+			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]: st.add_vertex(Vector3(t.x + c[0], -0.22, t.y + c[1]))
 	if not any: return
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -301,8 +308,8 @@ func stream(now := false) -> void:
 				if not _live.has(key): next = key; break
 				place += 1
 			if next < 0: return
-			# Ground close by is wanted at once. The rest can come when there is time.
-			if place < 25: end = maxi(end, began + 12000)
+			# Ground under your feet is wanted at once. The rest can come when there is time.
+			if place < 9: end = maxi(end, began + 12000)
 			_show_chunk(next)
 		if Time.get_ticks_usec() > end: return
 
@@ -321,18 +328,21 @@ func _show_chunk(key: int) -> void:
 	(depths if key >> 20 else surface).add_child(node)
 	var box := Rect2i(c * MapData.CHUNK, Vector2i(MapData.CHUNK, MapData.CHUNK))
 	var at := Vector3(box.position.x, 0, box.position.y)
+	var add := func(steps: Array[Callable]) -> void: for one in steps: _todo.append([node, one])
+	var land := Ground.Piece.new(ground, box, key >> 20)
+	add.call(land.steps())
 	_todo.append([node, func() -> void:
-		var land := ground.piece(box, key >> 20)
-		if land == null: return
+		if land.mesh == null: return
 		var mi := MeshInstance3D.new()
-		mi.mesh = land
+		mi.mesh = land.mesh
 		mi.position = at
 		node.add_child(mi)])
-	_todo.append([node, func() -> void:
-		for o: WorldObject in _by_chunk.get(key, []): if o.get_parent() == null: node.add_child(o); o.wake()
-		_decor(node, key, at)])
+	var here: Array = _by_chunk.get(key, [])
+	for k in range(0, here.size(), 6): _todo.append([node, func() -> void:
+		for o: WorldObject in here.slice(k, k + 6): if o.get_parent() == null: node.add_child(o); o.wake()])
+	add.call(_decor(node, key, at))
 	_todo.append([node, func() -> void: _still_shadows(node, key)])
-	for i: int in _buildings.get(key, []): _todo.append([node, func() -> void: _show_building(node, map.roofs[i])])
+	for i: int in _buildings.get(key, []): add.call(_building(node, map.roofs[i]))
 
 func _drop_chunk(key: int) -> void:
 	var node: Node3D = _live[key]
@@ -348,10 +358,12 @@ const SMALL := ["grass_tuft", "flowers", "bush", "fern", "pebbles", "mushrooms",
 
 ## All the scenery of a chunk, and every object in it that stands still, joined into a few meshes so that it costs almost nothing to draw.
 ## An object that changes later on is taken out again: see WorldObject.loosen.
-func _decor(node: Node3D, key: int, origin: Vector3) -> void:
+## It comes in steps, which are done one after another when there's time. shift moves it all, for floors that are drawn above where they are on the map.
+func _decor(node: Node3D, key: int, origin: Vector3, shift := Vector3.ZERO) -> Array[Callable]:
+	var out: Array[Callable] = []
 	var heaps: Dictionary = {}
 	var lists: Dictionary = map.chunks.get(key, {})
-	for model: String in lists:
+	for model: String in lists: out.append(func() -> void:
 		var mesh := Models.prop(model)
 		var rows: PackedFloat32Array = lists[model]
 		var at: Array[Transform3D] = []
@@ -360,35 +372,41 @@ func _decor(node: Node3D, key: int, origin: Vector3) -> void:
 			var mat: Material = part[0]
 			if mat != null and mat.resource_name == "glow": mat = Models.tinted(Color("#a8d8e8"), true)
 			var h := _heap(heaps, model in SMALL, mat)
-			for t in at: _pile(h, part, t)
-	var joining: Array = []
-	for o: WorldObject in _by_chunk.get(key, []):
-		if o.get_parent() != node or not o.still(): continue
-		var places: Array = []
-		var parts := Models.loose(o.mi.mesh)
-		var t := Transform3D(Basis.IDENTITY, -origin) * o.transform * o.mi.transform
-		for s in parts.size():
-			var h := _heap(heaps, false, o.mi.get_active_material(s))
-			places.append([h, h.v.size(), parts[s][1].size()])
-			_pile(h, parts[s], t)
-		joining.append([o, places])
-	for small: bool in [true, false]:
-		var mesh := ArrayMesh.new()
-		for k: Array in heaps:
-			var h: Dictionary = heaps[k]
-			if k[0] != small or h.v.is_empty(): continue
-			var a := []; a.resize(Mesh.ARRAY_MAX)
-			a[Mesh.ARRAY_VERTEX] = h.v; a[Mesh.ARRAY_NORMAL] = h.n; a[Mesh.ARRAY_COLOR] = h.c; a[Mesh.ARRAY_TEX_UV] = h.u
-			h.at = [mesh, mesh.get_surface_count()]
-			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-			mesh.surface_set_material(h.at[1], k[1])
-		if mesh.get_surface_count() == 0: continue
-		var mi := MeshInstance3D.new()
-		mi.mesh = mesh
-		mi.position = origin
-		mi.visibility_range_end = 46.0 if small else 0.0
-		node.add_child(mi)
-	for q: Array in joining: q[0].join(q[1].map(func(p: Array) -> Array: return [p[0].at[0], p[0].at[1], p[1], p[2]]))
+			for t in at: _pile(h, part, t))
+	out.append(func() -> void: _join_heaps(node, heaps, true, origin + shift))
+	# Something that stands still now may not in a moment, so these are looked at and joined in one go.
+	out.append(func() -> void:
+		var joining: Array = []
+		for o: WorldObject in _by_chunk.get(key, []):
+			if o.get_parent() != node or not o.still(): continue
+			var places: Array = []
+			var parts := Models.loose(o.mi.mesh)
+			var t := Transform3D(Basis.IDENTITY, -origin) * o.transform * o.mi.transform
+			for s in parts.size():
+				var h := _heap(heaps, false, o.mi.get_active_material(s))
+				places.append([h, h.v.size(), parts[s][1].size()])
+				_pile(h, parts[s], t)
+			joining.append([o, places])
+		_join_heaps(node, heaps, false, origin + shift)
+		for q: Array in joining: q[0].join(q[1].map(func(p: Array) -> Array: return [p[0].at[0], p[0].at[1], p[1], p[2]])))
+	return out
+
+func _join_heaps(node: Node3D, heaps: Dictionary, small: bool, at: Vector3) -> void:
+	var mesh := ArrayMesh.new()
+	for k: Array in heaps:
+		var h: Dictionary = heaps[k]
+		if k[0] != small or h.v.is_empty(): continue
+		var a := []; a.resize(Mesh.ARRAY_MAX)
+		a[Mesh.ARRAY_VERTEX] = h.v; a[Mesh.ARRAY_NORMAL] = h.n; a[Mesh.ARRAY_COLOR] = h.c; a[Mesh.ARRAY_TEX_UV] = h.u
+		h.at = [mesh, mesh.get_surface_count()]
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		mesh.surface_set_material(h.at[1], k[1])
+	if mesh.get_surface_count() == 0: return
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.position = at
+	mi.visibility_range_end = 46.0 if small else 0.0
+	node.add_child(mi)
 
 func _heap(heaps: Dictionary, small: bool, mat: Material) -> Dictionary:
 	var k := [small, mat]
@@ -402,39 +420,49 @@ func _pile(h: Dictionary, part: Array, t: Transform3D) -> void:
 	h.u.append_array(part[4])
 
 # ---------------------------------------------------------------- buildings
-## Adds a building's walls, its upper floors and its roof.
-func _show_building(node: Node3D, r: Dictionary) -> void:
-	var plan := Houses.build(r)
-	var base := Vector3(0, map.height(r.x + r.w / 2.0, r.z + r.h / 2.0), 0)
-	var low := MeshInstance3D.new()
-	low.mesh = plan.walls
-	low.position = base
-	node.add_child(low)
-	if not plan.sign.is_empty(): low.add_child(Houses.sign_node(plan.sign))
-	var top := MeshInstance3D.new()
-	top.mesh = plan.top
-	top.position = base
-	node.add_child(top)
+## Adds a building's walls, its upper floors and its roof. It's made in steps, and nothing of it is seen until all of it is there.
+func _building(node: Node3D, r: Dictionary) -> Array[Callable]:
+	var plan := {}
+	var out := Houses.steps(r, plan)
+	var whole := Node3D.new()
 	var floors: Array[Node3D] = []
+	var base := Vector3(0, map.height(r.x + r.w / 2.0, r.z + r.h / 2.0), 0)
+	whole.visible = false
+	node.add_child(whole)
 	for n: int in r.floors.size():
 		var f: int = r.floors[n]
 		var z: Dictionary = map.zones[f - 1]
+		var land := Ground.Piece.new(ground, z.rect, f)
+		out.append_array(land.steps())
 		var fl := Node3D.new()
-		var mi := MeshInstance3D.new()
-		mi.mesh = ground.piece(z.rect, f)
-		mi.position = Vector3(z.rect.position.x, 0.03, z.rect.position.y) + z.off
-		fl.add_child(mi)
-		_decor(fl, f << 20, Vector3(z.rect.position.x, 0, z.rect.position.y))
-		for c in fl.get_children(): if c != mi: c.position += z.off
-		var walls := MeshInstance3D.new()
-		walls.mesh = plan.rooms[n]
-		walls.position = base + Vector3(0, MapData.STOREY * (n + 1), 0)
-		fl.add_child(walls)
-		node.add_child(fl)
-		_live[f << 20] = fl
-		for o: WorldObject in _by_chunk.get(f << 20, []): fl.add_child(o); o.wake()
+		whole.add_child(fl)
 		floors.append(fl)
-	node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "open": r.get("open", false), "high": float(plan.height) - 1.7}])
+		out.append(func() -> void:
+			var mi := MeshInstance3D.new()
+			mi.mesh = land.mesh
+			mi.position = Vector3(z.rect.position.x, 0.03, z.rect.position.y) + z.off
+			fl.add_child(mi)
+			var walls := MeshInstance3D.new()
+			walls.mesh = plan.rooms[n]
+			walls.position = base + Vector3(0, MapData.STOREY * (n + 1), 0)
+			fl.add_child(walls))
+		out.append_array(_decor(fl, f << 20, Vector3(z.rect.position.x, 0, z.rect.position.y), z.off))
+		out.append(func() -> void:
+			_live[f << 20] = fl
+			for o: WorldObject in _by_chunk.get(f << 20, []): fl.add_child(o); o.wake())
+	out.append(func() -> void:
+		var low := MeshInstance3D.new()
+		low.mesh = plan.walls
+		low.position = base
+		whole.add_child(low)
+		if not plan.sign.is_empty(): low.add_child(Houses.sign_node(plan.sign))
+		var top := MeshInstance3D.new()
+		top.mesh = plan.top
+		top.position = base
+		whole.add_child(top)
+		whole.visible = true
+		node.set_meta("buildings", node.get_meta("buildings", []) + [{"rect": Rect2i(r.x, r.z, r.w, r.h), "roof": top, "floors": floors, "ids": r.floors, "shut": r.get("shut", false), "open": r.get("open", false), "high": float(plan.height) - 1.7}]))
+	return out
 
 # ---------------------------------------------------------------- soft round shadows
 static var _blob: Mesh

@@ -96,8 +96,17 @@ static func side(r: Dictionary, s: int, grow := 0.0, y := 0.0) -> Array:
 	return [Transform3D(Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT), Vector3(x0, y, z0)), z1 - z0]
 
 static func build(r: Dictionary) -> Dictionary:
+	var out := {}
+	for c in steps(r, out): c.call()
+	return out
+
+const SIDES := [MapData.N, MapData.E, MapData.S, MapData.WW]
+## A building in small steps, to be called in order. Afterwards out has its walls, rooms, top, height and sign.
+static func steps(r: Dictionary, out: Dictionary) -> Array[Callable]:
 	# Platforms in the open: only the floors that the pack has made, without walls or a roof.
-	if r.get("open", false): return {"walls": ArrayMesh.new(), "rooms": range(1, int(r.storeys)).map(func(_i: int) -> ArrayMesh: return ArrayMesh.new()), "top": ArrayMesh.new(), "height": 9.0, "sign": {}}
+	if r.get("open", false):
+		out.merge({"walls": ArrayMesh.new(), "rooms": range(1, int(r.storeys)).map(func(_i: int) -> ArrayMesh: return ArrayMesh.new()), "top": ArrayMesh.new(), "height": 9.0, "sign": {}})
+		return []
 	var k: Dictionary = LOOKS.get(Vector2i(r.x, r.z), r.get("look", {}))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = r.x * 977 + r.z * 131
@@ -107,38 +116,42 @@ static func build(r: Dictionary) -> Dictionary:
 	var low := Pen.new(); low.rng.seed = 5
 	var top := Pen.new(); top.rng.seed = 6
 	low.dark_top = o.y
-	for s: int in [MapData.N, MapData.E, MapData.S, MapData.WW]:
+	var rooms: Array[ArrayMesh] = []
+	var y: float = o.y * int(r.get("storeys", 1))
+	var grow := 0.16 if o.floors > 1 else 0.0
+	var eaves: float = y + (UPPER_H if o.floors > 1 else 0.0)
+	out.merge({"rooms": rooms, "height": eaves + minf(minf(r.w, r.h) * 0.5, 3.0) + 0.6, "sign": _sign_spot(r, k)})
+	var todo: Array[Callable] = []
+	for s: int in SIDES: todo.append(func() -> void:
 		var q := side(r, s)
 		low.at = q[0]
-		_ground_wall(low, r, s, roundi(q[1]), o)
+		_ground_wall(low, r, s, roundi(q[1]), o))
+	todo.append(func() -> void: out["walls"] = low.mesh())
 	# Storeys you can climb to are whole rooms of their own.
-	var rooms: Array[ArrayMesh] = []
 	for f in range(1, int(r.get("storeys", 1))):
 		var up := Pen.new()
 		up.rng.seed = 7 + f
 		up.dark_top = o.y
-		for s: int in [MapData.N, MapData.E, MapData.S, MapData.WW]:
+		for s: int in SIDES: todo.append(func() -> void:
 			var q := side(r, s)
 			up.at = q[0]
-			_ground_wall(up, {"x": r.x, "z": r.z, "w": r.w, "h": r.h, "doors": []}, s, roundi(q[1]), o)
-		rooms.append(up.mesh())
-	var y: float = o.y * int(r.get("storeys", 1))
-	var grow := 0.0
+			_ground_wall(up, {"x": r.x, "z": r.z, "w": r.w, "h": r.h, "doors": []}, s, roundi(q[1]), o))
+		todo.append(func() -> void: rooms.append(up.mesh()))
 	if o.floors > 1:
-		grow = 0.16
-		top.dark_top = y + UPPER_H
-		for s: int in [MapData.N, MapData.E, MapData.S, MapData.WW]:
+		for s: int in SIDES: todo.append(func() -> void:
 			var q := side(r, s, grow)
+			top.dark_top = eaves
 			top.at = q[0]
-			_upper_wall(top, q[1], y, o)
-		y += UPPER_H
-	top.dark_top = 99.0
-	if r.kind == "flat":
-		top.at = Transform3D.IDENTITY
-		top.box(Vector3(r.x - 0.1, y - 0.06, r.z - 0.1), Vector3(r.x + r.w + 0.1, y + 0.04, r.z + r.h + 0.1), o.wall.darkened(0.12), ASHLAR, "b")
-	elif k.has("roof_by"): (load(k.roof_by) as GDScript).call("roof", top, r, y, grow, k, o)      # a pack that draws its own roofs
-	else: _roof(top, r, y, grow, k, o)
-	return {"walls": low.mesh(), "rooms": rooms, "top": top.mesh(), "height": y + minf(minf(r.w, r.h) * 0.5, 3.0) + 0.6, "sign": _sign_spot(r, k)}
+			_upper_wall(top, q[1], y, o))
+	todo.append(func() -> void:
+		top.dark_top = 99.0
+		if r.kind == "flat":
+			top.at = Transform3D.IDENTITY
+			top.box(Vector3(r.x - 0.1, eaves - 0.06, r.z - 0.1), Vector3(r.x + r.w + 0.1, eaves + 0.04, r.z + r.h + 0.1), o.wall.darkened(0.12), ASHLAR, "b")
+		elif k.has("roof_by"): (load(k.roof_by) as GDScript).call("roof", top, r, eaves, grow, k, o)      # a pack that draws its own roofs
+		else: _roof(top, r, eaves, grow, k, o))
+	todo.append(func() -> void: out["top"] = top.mesh())
+	return todo
 
 static func _door_at(r: Dictionary, s: int) -> Array:
 	var out: Array = []

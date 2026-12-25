@@ -53,7 +53,7 @@ Worst first. Tick things off, and add what turns up.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
 - [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick (`probe_cost.gd`, `probe_parts.gd`, `probe_spike.gd` and `webbusy.js` in the toolbox measure it). What's left is `char_model.gd`, `Adventurer.wake`, and what the engine does by itself: about 5.5 ms a picture in a browser before anything is drawn.
-- [ ] **Things that nobody would find.** Go through what exists and make sure that somebody or something points to it.
+- [x] **Things that nobody would find.** Session 2: `mentions.py` and `about.py` look for whatever can be used in the world and is never spoken of. Everything has somebody, a quest, a quilt or the guide pointing at it.
 
 ## Log
 

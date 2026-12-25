@@ -59,6 +59,8 @@ static func notices() -> int:
 
 ## Doses of a potion count as one thing, so that drinking does not look like finding.
 static func _key(id: String) -> String: return id.left(id.length() - 2) if "_potion_" in id else id
+## A potion goes by its name without the doses, which is no item by itself. None of them stack.
+static func _stacks(k: String) -> bool: return DB.items.has(k) and DB.stackable(k)
 static func _worth(k: String) -> int: return int(DB.items[k if DB.items.has(k) else k + "_3"].value)
 
 static func _holding() -> Dictionary:
@@ -269,7 +271,7 @@ static func death() -> void:
 	var keep := slots()
 	var lost := 0
 	var ids: Array = h.keys()
-	ids.sort_custom(func(a: String, b: String) -> bool: return _worth(a) * (int(h[a]) if DB.stackable(a) else 1) > _worth(b) * (int(h[b]) if DB.stackable(b) else 1))
+	ids.sort_custom(func(a: String, b: String) -> bool: return _worth(a) * (int(h[a]) if _stacks(a) else 1) > _worth(b) * (int(h[b]) if _stacks(b) else 1))
 	for k: String in ids:
 		var id: String = k
 		for i in Game.INV_SIZE: if Game.inv[i] != null and _key(Game.inv[i].id) == k: id = Game.inv[i].id

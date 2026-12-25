@@ -1,0 +1,572 @@
+diff -ru a/drivers/gles3/rasterizer_scene_gles3.cpp b/drivers/gles3/rasterizer_scene_gles3.cpp
+--- a/drivers/gles3/rasterizer_scene_gles3.cpp	2026-12-25 10:17:41.000000000 +0000
++++ b/drivers/gles3/rasterizer_scene_gles3.cpp	2026-12-25 10:46:05.898957509 +0000
+@@ -32,6 +32,10 @@
+ 
+ #ifdef GLES3_ENABLED
+ 
++#ifdef WEB_ENABLED
++#include <emscripten/em_asm.h>
++#endif
++
+ #include "core/config/project_settings.h"
+ #include "core/templates/sort_array.h"
+ #include "drivers/gles3/effects/copy_effects.h"
+@@ -2450,6 +2454,30 @@
+ 	Ref<RenderSceneBuffersGLES3> rb = p_render_buffers;
+ 	ERR_FAIL_COND(rb.is_null());
+ 
++	// In the main picture, a kind of surface that nobody has seen yet may turn up a moment late, so that nothing stops for it.
++	// Small pictures (portraits) are often taken once, so everything has to be there.
++	struct Patience {
++		bool main = false;
++		Patience(bool p_main) {
++			main = p_main && ShaderGLES3::parallel;
++			ShaderGLES3::frame++;
++			ShaderGLES3::can_wait = main;
++			if (main) {
++				ShaderGLES3::waiting = 0;
++			}
++		}
++		~Patience() {
++			ShaderGLES3::can_wait = false;
++#ifdef WEB_ENABLED
++			static int told = -1;
++			if (main && told != ShaderGLES3::waiting) {
++				told = ShaderGLES3::waiting;
++				EM_ASM({ window.hearthmoorWaiting = $0; }, told);
++			}
++#endif
++		}
++	} patience(rb->internal_size.x >= 640);
++
+ 	// View count of our render target must match our camera data.
+ 	ERR_FAIL_COND(rb->get_view_count() != p_camera_data->view_count);
+ 
+@@ -4764,7 +4792,7 @@
+ 		}
+ 		material_storage->shaders.scene_shader.initialize(global_defines);
+ 		scene_globals.shader_default_version = material_storage->shaders.scene_shader.version_create();
+-		material_storage->shaders.scene_shader.version_bind_shader(scene_globals.shader_default_version, SceneShaderGLES3::MODE_COLOR);
++		material_storage->shaders.scene_shader.spare_mask = SceneShaderGLES3::DISABLE_LIGHT_OMNI;
+ 	}
+ 
+ 	{
+diff -ru a/drivers/gles3/shader_gles3.cpp b/drivers/gles3/shader_gles3.cpp
+--- a/drivers/gles3/shader_gles3.cpp	2026-12-25 10:17:41.000000000 +0000
++++ b/drivers/gles3/shader_gles3.cpp	2026-12-25 10:46:05.893775464 +0000
+@@ -263,18 +263,6 @@
+ 	}
+ }
+ 
+-static void _display_error_with_code(const String &p_error, const String &p_code) {
+-	int line = 1;
+-	Vector<String> lines = p_code.split("\n");
+-
+-	for (int j = 0; j < lines.size(); j++) {
+-		print_line(itos(line) + ": " + lines[j]);
+-		line++;
+-	}
+-
+-	ERR_PRINT(p_error);
+-}
+-
+ void ShaderGLES3::_get_uniform_locations(Version::Specialization &spec, Version *p_version) {
+ 	glUseProgram(spec.id);
+ 
+@@ -317,112 +305,31 @@
+ 	glUseProgram(0);
+ }
+ 
+-void ShaderGLES3::_compile_specialization(Version::Specialization &spec, uint32_t p_variant, Version *p_version, uint64_t p_specialization) {
++bool ShaderGLES3::parallel = false;
++bool ShaderGLES3::can_wait = false;
++int ShaderGLES3::waiting = 0;
++uint64_t ShaderGLES3::frame = 0;
++
++// Hands both halves and the joining of them to the driver, without asking how it went. Asking makes everything stop until it's done.
++void ShaderGLES3::_start_specialization(Version::Specialization &spec, uint32_t p_variant, Version *p_version, uint64_t p_specialization) {
+ 	spec.id = glCreateProgram();
+ 	spec.ok = false;
+-	GLint status;
++	spec.pending = true;
++	spec.since = frame;
+ 
+-	//vertex stage
+-	{
++	for (int stage = 0; stage < 2; stage++) {
+ 		StringBuilder builder;
+-		_build_variant_code(builder, p_variant, p_version, STAGE_TYPE_VERTEX, p_specialization);
+-
+-		spec.vert_id = glCreateShader(GL_VERTEX_SHADER);
+-		String builder_string = builder.as_string();
+-		CharString cs = builder_string.utf8();
++		_build_variant_code(builder, p_variant, p_version, stage == 0 ? STAGE_TYPE_VERTEX : STAGE_TYPE_FRAGMENT, p_specialization);
++		GLuint id = glCreateShader(stage == 0 ? GL_VERTEX_SHADER : GL_FRAGMENT_SHADER);
++		CharString cs = builder.as_string().utf8();
+ 		const char *cstr = cs.ptr();
+ 		GLint cstr_len = cs.length();
+-		glShaderSource(spec.vert_id, 1, &cstr, &cstr_len);
+-		glCompileShader(spec.vert_id);
+-
+-		glGetShaderiv(spec.vert_id, GL_COMPILE_STATUS, &status);
+-		if (status == GL_FALSE) {
+-			GLsizei iloglen;
+-			glGetShaderiv(spec.vert_id, GL_INFO_LOG_LENGTH, &iloglen);
+-
+-			if (iloglen < 0) {
+-				glDeleteShader(spec.vert_id);
+-				glDeleteProgram(spec.id);
+-				spec.id = 0;
+-
+-				ERR_PRINT("No OpenGL vertex shader compiler log.");
+-			} else {
+-				if (iloglen == 0) {
+-					iloglen = 4096; // buggy driver (Adreno 220+)
+-				}
+-
+-				char *ilogmem = (char *)Memory::alloc_static_zeroed(iloglen + 1);
+-				glGetShaderInfoLog(spec.vert_id, iloglen, &iloglen, ilogmem);
+-
+-				String err_string = name + ": Vertex shader compilation failed:\n";
+-
+-				err_string += ilogmem;
+-
+-				_display_error_with_code(err_string, builder_string);
+-
+-				Memory::free_static(ilogmem);
+-				glDeleteShader(spec.vert_id);
+-				glDeleteProgram(spec.id);
+-				spec.id = 0;
+-			}
+-
+-			ERR_FAIL();
+-		}
++		glShaderSource(id, 1, &cstr, &cstr_len);
++		glCompileShader(id);
++		glAttachShader(spec.id, id);
++		(stage == 0 ? spec.vert_id : spec.frag_id) = id;
+ 	}
+ 
+-	//fragment stage
+-	{
+-		StringBuilder builder;
+-		_build_variant_code(builder, p_variant, p_version, STAGE_TYPE_FRAGMENT, p_specialization);
+-
+-		spec.frag_id = glCreateShader(GL_FRAGMENT_SHADER);
+-		String builder_string = builder.as_string();
+-		CharString cs = builder_string.utf8();
+-		const char *cstr = cs.ptr();
+-		GLint cstr_len = cs.length();
+-		glShaderSource(spec.frag_id, 1, &cstr, &cstr_len);
+-		glCompileShader(spec.frag_id);
+-
+-		glGetShaderiv(spec.frag_id, GL_COMPILE_STATUS, &status);
+-		if (status == GL_FALSE) {
+-			GLsizei iloglen;
+-			glGetShaderiv(spec.frag_id, GL_INFO_LOG_LENGTH, &iloglen);
+-
+-			if (iloglen < 0) {
+-				glDeleteShader(spec.frag_id);
+-				glDeleteProgram(spec.id);
+-				spec.id = 0;
+-
+-				ERR_PRINT("No OpenGL fragment shader compiler log.");
+-			} else {
+-				if (iloglen == 0) {
+-					iloglen = 4096; // buggy driver (Adreno 220+)
+-				}
+-
+-				char *ilogmem = (char *)Memory::alloc_static_zeroed(iloglen + 1);
+-				glGetShaderInfoLog(spec.frag_id, iloglen, &iloglen, ilogmem);
+-
+-				String err_string = name + ": Fragment shader compilation failed:\n";
+-
+-				err_string += ilogmem;
+-
+-				_display_error_with_code(err_string, builder_string);
+-
+-				Memory::free_static(ilogmem);
+-				glDeleteShader(spec.frag_id);
+-				glDeleteProgram(spec.id);
+-				spec.id = 0;
+-			}
+-
+-			ERR_FAIL();
+-		}
+-	}
+-
+-	glAttachShader(spec.id, spec.frag_id);
+-	glAttachShader(spec.id, spec.vert_id);
+-
+-	// If feedback exists, set it up.
+-
+ 	if (feedback_count) {
+ 		Vector<const char *> feedback;
+ 		for (int i = 0; i < feedback_count; i++) {
+@@ -438,43 +345,62 @@
+ 	}
+ 
+ 	glLinkProgram(spec.id);
++}
+ 
+-	glGetProgramiv(spec.id, GL_LINK_STATUS, &status);
+-	if (status == GL_FALSE) {
+-		GLsizei iloglen;
+-		glGetProgramiv(spec.id, GL_INFO_LOG_LENGTH, &iloglen);
+-
+-		if (iloglen < 0) {
+-			glDeleteShader(spec.frag_id);
+-			glDeleteShader(spec.vert_id);
+-			glDeleteProgram(spec.id);
+-			spec.id = 0;
++bool ShaderGLES3::_is_ready(Version::Specialization &spec) {
++	if (!parallel || frame - spec.since > 600) {
++		return true;
++	}
++	if (spec.asked == frame) {
++		return false;
++	}
++	spec.asked = frame;
++	GLint done = 0;
++	glGetProgramiv(spec.id, 0x91B1, &done); // COMPLETION_STATUS_KHR
++	return done != 0;
++}
+ 
+-			ERR_PRINT("No OpenGL program link log. Something is wrong.");
+-			ERR_FAIL();
+-		}
++void ShaderGLES3::_show_log(GLuint p_id, bool p_program, const char *p_what) {
++	GLsizei len = 0;
++	if (p_program) {
++		glGetProgramiv(p_id, GL_INFO_LOG_LENGTH, &len);
++	} else {
++		glGetShaderiv(p_id, GL_INFO_LOG_LENGTH, &len);
++	}
++	if (len <= 0) {
++		len = 4096; // buggy driver (Adreno 220+)
++	}
++	char *mem = (char *)Memory::alloc_static_zeroed(len + 1);
++	if (p_program) {
++		glGetProgramInfoLog(p_id, len, &len, mem);
++	} else {
++		glGetShaderInfoLog(p_id, len, &len, mem);
++	}
++	ERR_PRINT(name + ": " + p_what + " failed:\n" + String::utf8(mem));
++	Memory::free_static(mem);
++}
+ 
+-		if (iloglen == 0) {
+-			iloglen = 4096; // buggy driver (Adreno 220+)
++void ShaderGLES3::_finish_specialization(Version::Specialization &spec, Version *p_version) {
++	spec.pending = false;
++	GLint status = GL_FALSE;
++	glGetProgramiv(spec.id, GL_LINK_STATUS, &status);
++	if (status == GL_FALSE) {
++		GLint half = GL_FALSE;
++		glGetShaderiv(spec.vert_id, GL_COMPILE_STATUS, &half);
++		if (half == GL_FALSE) {
++			_show_log(spec.vert_id, false, "Vertex shader compilation");
++		}
++		half = GL_FALSE;
++		glGetShaderiv(spec.frag_id, GL_COMPILE_STATUS, &half);
++		if (half == GL_FALSE) {
++			_show_log(spec.frag_id, false, "Fragment shader compilation");
+ 		}
+-
+-		char *ilogmem = (char *)Memory::alloc_static(iloglen + 1);
+-		ilogmem[iloglen] = '\0';
+-		glGetProgramInfoLog(spec.id, iloglen, &iloglen, ilogmem);
+-
+-		String err_string = name + ": Program linking failed:\n";
+-
+-		err_string += ilogmem;
+-
+-		_display_error_with_code(err_string, String());
+-
+-		Memory::free_static(ilogmem);
++		_show_log(spec.id, true, "Program linking");
+ 		glDeleteShader(spec.frag_id);
+ 		glDeleteShader(spec.vert_id);
+ 		glDeleteProgram(spec.id);
+ 		spec.id = 0;
+-
+-		ERR_FAIL();
++		return;
+ 	}
+ 
+ 	_get_uniform_locations(spec, p_version);
+@@ -672,6 +598,10 @@
+ 			f->store_64(specialization_key);
+ 
+ 			const Version::Specialization *specialization = &kv.value;
++			if (!specialization->ok) {
++				f->store_32(0);
++				continue;
++			}
+ 			GLint program_size = 0;
+ 			glGetProgramiv(specialization->id, GL_PROGRAM_BINARY_LENGTH, &program_size);
+ 			if (program_size == 0) {
+@@ -722,12 +652,6 @@
+ 	p_version->variants.reserve(variant_count);
+ 	for (int i = 0; i < variant_count; i++) {
+ 		p_version->variants.push_back(AHashMap<uint64_t, Version::Specialization>());
+-		Version::Specialization spec;
+-		_compile_specialization(spec, i, p_version, specialization_default_mask);
+-		p_version->variants[i].insert(specialization_default_mask, spec);
+-	}
+-	if (use_cache) {
+-		_save_to_cache(p_version);
+ 	}
+ }
+ 
+diff -ru a/drivers/gles3/shader_gles3.h b/drivers/gles3/shader_gles3.h
+--- a/drivers/gles3/shader_gles3.h	2026-12-25 10:17:41.000000000 +0000
++++ b/drivers/gles3/shader_gles3.h	2026-12-25 10:46:05.903611200 +0000
+@@ -95,6 +95,10 @@
+ 			LocalVector<GLint> texture_uniform_locations;
+ 			bool build_queued = false;
+ 			bool ok = false;
++			// Given to the driver, and not asked about yet.
++			bool pending = false;
++			uint64_t since = 0;
++			uint64_t asked = 0;
+ 			Specialization() {
+ 				id = 0;
+ 				vert_id = 0;
+@@ -103,10 +107,14 @@
+ 		};
+ 
+ 		LocalVector<AHashMap<uint64_t, Specialization>> variants;
++		uint32_t drawn = 0; // A bit for each variant that has been on the screen.
+ 	};
+ 
+ 	void _get_uniform_locations(Version::Specialization &spec, Version *p_version);
+-	void _compile_specialization(Version::Specialization &spec, uint32_t p_variant, Version *p_version, uint64_t p_specialization);
++	void _start_specialization(Version::Specialization &spec, uint32_t p_variant, Version *p_version, uint64_t p_specialization);
++	void _finish_specialization(Version::Specialization &spec, Version *p_version);
++	bool _is_ready(Version::Specialization &spec);
++	void _show_log(GLuint p_id, bool p_program, const char *p_what);
+ 
+ 	void _clear_version(Version *p_version);
+ 	void _initialize_version(Version *p_version);
+@@ -194,23 +202,31 @@
+ 
+ 		Version::Specialization *spec = version->variants[p_variant].getptr(p_specialization);
+ 		if (!spec) {
+-			if (false) {
+-				// Queue load this specialization and use defaults in the meantime (TODO)
+-
+-				spec = version->variants[p_variant].getptr(specialization_default_mask);
+-			} else {
+-				// Compile on the spot
+-				Version::Specialization s;
+-				_compile_specialization(s, p_variant, version, p_specialization);
+-				version->variants[p_variant].insert(p_specialization, s);
+-				spec = version->variants[p_variant].getptr(p_specialization);
+-				if (shader_cache_dir_valid) {
+-					_save_to_cache(version);
++			// Only what is really drawn with gets compiled, the first time that it's wanted.
++			Version::Specialization fresh;
++			_start_specialization(fresh, p_variant, version, p_specialization);
++			version->variants[p_variant].insert(p_specialization, fresh);
++			if (can_wait && spare_mask != 0) {
++				// The same thing with a lamp near it, or without one, is sure to be wanted sooner or later.
++				uint64_t other = p_specialization ^ spare_mask;
++				if (!version->variants[p_variant].getptr(other)) {
++					Version::Specialization spare;
++					_start_specialization(spare, p_variant, version, other);
++					version->variants[p_variant].insert(other, spare);
+ 				}
+ 			}
+-		} else if (spec->build_queued) {
+-			// Still queued, wait
+-			spec = version->variants[p_variant].getptr(specialization_default_mask);
++			spec = version->variants[p_variant].getptr(p_specialization);
++		}
++		if (spec->pending) {
++			// Something that has never been seen can turn up a moment late. Something that has been seen must not blink.
++			if (can_wait && !(version->drawn & (1u << p_variant)) && !_is_ready(*spec)) {
++				waiting++;
++				return false;
++			}
++			_finish_specialization(*spec, version);
++			if (shader_cache_dir_valid) {
++				_save_to_cache(version);
++			}
+ 		}
+ 
+ 		if (!spec || !spec->ok) {
+@@ -220,6 +236,7 @@
+ 
+ 		glUseProgram(spec->id);
+ 		current_shader = spec;
++		version->drawn |= 1u << p_variant;
+ 		return true;
+ 	}
+ 
+@@ -237,6 +254,13 @@
+ 	virtual void _init() = 0;
+ 
+ public:
++	// Set around the drawing of the main picture, where the driver can take its time (browsers only).
++	static bool parallel;
++	static bool can_wait;
++	static int waiting;
++	static uint64_t frame;
++	uint64_t spare_mask = 0;
++
+ 	RID version_create();
+ 
+ 	void version_set_code(RID p_version, const HashMap<String, String> &p_code, const String &p_uniforms, const String &p_vertex_globals, const String &p_fragment_globals, const Vector<String> &p_custom_defines, const LocalVector<ShaderGLES3::TextureUniformData> &p_texture_uniforms, bool p_initialize = false);
+diff -ru a/drivers/gles3/storage/mesh_storage.cpp b/drivers/gles3/storage/mesh_storage.cpp
+--- a/drivers/gles3/storage/mesh_storage.cpp	2026-12-25 10:28:51.000000000 +0000
++++ b/drivers/gles3/storage/mesh_storage.cpp	2026-12-25 10:46:05.908560489 +0000
+@@ -216,6 +216,11 @@
+ 	Mesh::Surface *s = memnew(Mesh::Surface);
+ 
+ 	s->format = new_surface.format;
++#ifdef WEB_ENABLED
++	if (new_surface.vertex_data.size() + new_surface.attribute_data.size() < 160000 && mesh->blend_shape_count == 0) {
++		s->kept = memnew(RenderingServerTypes::SurfaceData(new_surface));
++	}
++#endif
+ 	s->primitive = new_surface.primitive;
+ 
+ 	if (new_surface.vertex_data.size()) {
+@@ -488,6 +493,10 @@
+ 		GLES3::Utilities::get_singleton()->buffer_free_data(s.wireframe->index_buffer);
+ 		memdelete(s.wireframe);
+ 	}
++	if (s.kept) {
++		memdelete(s.kept);
++		s.kept = nullptr;
++	}
+ 
+ 	if (s.lod_count) {
+ 		for (uint32_t j = 0; j < s.lod_count; j++) {
+@@ -544,6 +553,10 @@
+ 
+ 	uint64_t data_size = p_data.size();
+ 	ERR_FAIL_COND(p_offset + data_size > mesh->surfaces[p_surface]->vertex_buffer_size);
++	if (mesh->surfaces[p_surface]->kept) {
++		memdelete(mesh->surfaces[p_surface]->kept);
++		mesh->surfaces[p_surface]->kept = nullptr;
++	}
+ 	const uint8_t *r = p_data.ptr();
+ 
+ 	glBindBuffer(GL_ARRAY_BUFFER, mesh->surfaces[p_surface]->vertex_buffer);
+@@ -559,6 +572,10 @@
+ 
+ 	uint64_t data_size = p_data.size();
+ 	ERR_FAIL_COND(p_offset + data_size > mesh->surfaces[p_surface]->attribute_buffer_size);
++	if (mesh->surfaces[p_surface]->kept) {
++		memdelete(mesh->surfaces[p_surface]->kept);
++		mesh->surfaces[p_surface]->kept = nullptr;
++	}
+ 	const uint8_t *r = p_data.ptr();
+ 
+ 	glBindBuffer(GL_ARRAY_BUFFER, mesh->surfaces[p_surface]->attribute_buffer);
+@@ -574,6 +591,10 @@
+ 
+ 	uint64_t data_size = p_data.size();
+ 	ERR_FAIL_COND(p_offset + data_size > mesh->surfaces[p_surface]->skin_buffer_size);
++	if (mesh->surfaces[p_surface]->kept) {
++		memdelete(mesh->surfaces[p_surface]->kept);
++		mesh->surfaces[p_surface]->kept = nullptr;
++	}
+ 	const uint8_t *r = p_data.ptr();
+ 
+ 	glBindBuffer(GL_ARRAY_BUFFER, mesh->surfaces[p_surface]->skin_buffer);
+@@ -589,6 +610,10 @@
+ 
+ 	uint64_t data_size = p_data.size();
+ 	ERR_FAIL_COND(p_offset + data_size > mesh->surfaces[p_surface]->index_buffer_size);
++	if (mesh->surfaces[p_surface]->kept) {
++		memdelete(mesh->surfaces[p_surface]->kept);
++		mesh->surfaces[p_surface]->kept = nullptr;
++	}
+ 	const uint8_t *r = p_data.ptr();
+ 
+ 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh->surfaces[p_surface]->index_buffer);
+@@ -621,6 +646,14 @@
+ 
+ 	Mesh::Surface &s = *mesh->surfaces[p_surface];
+ 
++	if (s.kept) {
++		RenderingServerTypes::SurfaceData whole = *s.kept;
++		whole.material = RID();
++		memdelete(s.kept);
++		s.kept = nullptr;
++		return whole;
++	}
++
+ 	RenderingServerTypes::SurfaceData sd;
+ 	sd.format = s.format;
+ 	if (s.vertex_buffer != 0) {
+diff -ru a/drivers/gles3/storage/mesh_storage.h b/drivers/gles3/storage/mesh_storage.h
+--- a/drivers/gles3/storage/mesh_storage.h	2026-12-25 10:28:51.000000000 +0000
++++ b/drivers/gles3/storage/mesh_storage.h	2026-12-25 10:46:05.915578166 +0000
+@@ -70,6 +70,9 @@
+ 		uint32_t attribute_buffer_size = 0;
+ 		uint32_t skin_buffer_size = 0;
+ 
++		// What a small surface was made of, until somebody asks for it. Reading it back from the graphics card makes a browser wait for everything in the queue.
++		RenderingServerTypes::SurfaceData *kept = nullptr;
++
+ 		// Cache vertex arrays so they can be created
+ 		struct Version {
+ 			uint32_t input_mask = 0;
+diff -ru a/platform/web/display_server_web.cpp b/platform/web/display_server_web.cpp
+--- a/platform/web/display_server_web.cpp	2026-12-25 10:18:41.000000000 +0000
++++ b/platform/web/display_server_web.cpp	2026-12-25 10:46:05.884230622 +0000
+@@ -1154,6 +1154,7 @@
+ 		if (!emscripten_webgl_enable_extension(webgl_ctx, "OVR_multiview2")) {
+ 			print_verbose("Failed to enable WebXR extension.");
+ 		}
++		ShaderGLES3::parallel = emscripten_webgl_enable_extension(webgl_ctx, "KHR_parallel_shader_compile");
+ 		RasterizerGLES3::make_current(false);
+ 
+ 	} else {
+diff -ru a/scene/resources/material.cpp b/scene/resources/material.cpp
+--- a/scene/resources/material.cpp	2026-12-25 10:28:51.000000000 +0000
++++ b/scene/resources/material.cpp	2026-12-25 10:46:05.889223941 +0000
+@@ -652,6 +652,11 @@
+ 
+ 	dirty_materials.clear();
+ 
++	for (KeyValue<MaterialKey, ShaderData> &E : shader_map) {
++		RS::get_singleton()->free_rid(E.value.shader);
++	}
++	shader_map.clear();
++
+ 	memdelete(shader_names);
+ 	shader_names = nullptr;
+ }
+@@ -670,13 +675,8 @@
+ 		MutexLock lock(shader_map_mutex);
+ 		ShaderData *v = shader_map.getptr(current_key);
+ 		if (v) {
++			// Kept for the next one that looks like this. A puff of dust would otherwise be compiled again every time.
+ 			v->users--;
+-			if (v->users == 0) {
+-				// Deallocate shader which is no longer in use.
+-				shader_rid = RID();
+-				RS::get_singleton()->free_rid(v->shader);
+-				shader_map.erase(current_key);
+-			}
+ 		}
+ 
+ 		current_key = mk;
+@@ -4043,11 +4043,6 @@
+ 		MutexLock lock(shader_map_mutex);
+ 		if (shader_map.has(current_key)) {
+ 			shader_map[current_key].users--;
+-			if (shader_map[current_key].users == 0) {
+-				// Deallocate shader which is no longer in use.
+-				RS::get_singleton()->free_rid(shader_map[current_key].shader);
+-				shader_map.erase(current_key);
+-			}
+ 		}
+ 	}
+ 

@@ -10,6 +10,8 @@ OFF="deprecated=no minizip=no vulkan=no d3d12=no accesskit=no sdl=no graphite=no
 cd "$SRC"
 # Panels and people take fewer calls to draw, which matters in a browser, where every call has to be passed on. Applied once.
 patch -p1 -N -r - < "$HERE/fewer_calls.patch" || true
+# Drawing programs are built when something is first drawn with them, side by side where the browser can, and kept. The game doesn't stop to wait for them.
+patch -p1 -N -r - < "$HERE/no_waiting.patch" || true
 case $WHAT in
 	linux) scons platform=linuxbsd target=template_release arch=x86_64 production=yes lto=${LTO:-full} wayland=no $KEEP $OFF -j$J ;;
 	# ANGLE stays: it draws the game through Direct3D on computers whose OpenGL driver is too old.
