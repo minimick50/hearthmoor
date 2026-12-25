@@ -208,7 +208,7 @@ func sawyer() -> void:
 func trapper() -> void:
 	await npc("Shh. You walk like a cow in boots. You'll never meet anybody like that. Do you want to know how it's done?")
 	while true:
-		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "Goodbye."]):
+		match await ask(["Yes, teach me.", "Where are the animals?", "What do you sell?", "What are those bushes?", "Goodbye."]):
 			0:
 				await npc("Start with a bird table. Set it out on open ground near the red finches, just south of here. Then go and sit down, and look at something else. That's the hard part.")
 				await npc("If somebody comes, say hello, and see what they've left you. If they've knocked it over, set it out again. And if you know what they like, put some of it out. Finches like wheat. Badgers would sell you the moor for a strawberry.")
@@ -220,6 +220,9 @@ func trapper() -> void:
 				await npc("Marsh newts like the pond's south bank. There's an old bath there. Fill it from a bucket, and wait. Stoats and badgers come in from the cold: there's a stove at every place worth sitting, and all it wants is a log and a tinderbox.")
 				await npc("The best company's over the sea. Sneezers, snow lynx, ember newts. You'll want a boat.")
 			2: talk_done = true; Game.hud.open_shop("hunting"); return
+			3:
+				await npc("Hazels. You don't fell a hazel. You give it a haircut. Cut every pole off it, and there are new ones before you've turned round. You'll want about level 18 Woodcraft, or some patience.")
+				await npc("Two poles and a bowstring make a rod that does for worms and for flies, and it bends where the others snap. Five make a hurdle. I've got a hurdle for every badger I've ever met. They like something to lean on.")
 			_: return
 
 func shipwright() -> void:

@@ -17,7 +17,7 @@ const PAINT := {
 const TRACK := ["#93805a", "#87744f", 26, 2.0]    # the same path outside a town
 const BLUR := 3
 const SIDE := MapData.CHUNK
-const TREES := {"tree": 0.13, "oak": 0.17, "willow": 0.17, "maple": 0.13, "yew": 0.17, "elder": 0.13, "pine": 0.13, "palm": 0.05, "dead_tree": 0.05}
+const TREES := {"tree": 0.13, "hazel": 0.12, "oak": 0.17, "willow": 0.17, "maple": 0.13, "yew": 0.17, "elder": 0.13, "pine": 0.13, "palm": 0.05, "dead_tree": 0.05}
 
 var map: MapData
 var vw := MapData.W + 1

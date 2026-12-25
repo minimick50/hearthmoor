@@ -12,6 +12,55 @@ static func rate(name: String, skill: String, began: int, had: float) -> float:
 	print("    %-34s %-12s level %2d  %7s XP an hour" % [name, skill, Game.lvl(skill), Ui.commas(int(r))])
 	return r
 
+## Hazel: cut the poles, see the stool grow back, and make everything that they're good for.
+static func _hazel(t: Node) -> void:
+	var p: Player = Game.player
+	t.fresh(20)
+	var all := objs("hazel")
+	t.check(all.size() == 12 and all.all(func(o: WorldObject) -> bool: return not Game.world.find_path(Vector2i(63, 65), o.tile + Vector2i(0, 1)).is_empty() or not Game.world.find_path(Vector2i(88, 200), o.tile + Vector2i(0, 1)).is_empty()), "%d hazels, and all can be walked to" % all.size())
+	var o: WorldObject = all[0]
+	Game.give("steel_axe"); Game.give("knife")
+	p.teleport(o.tile + Vector2i(0, 1))
+	var began := Game.ticks; var had := float(Game.xp.woodcutting)
+	p.interact(o, "Chop down")
+	t.check(t.until(func() -> bool: return o.depleted, 400) and Game.count("hazel_pole") >= 6, "one hazel gives %d poles in %d seconds" % [Game.count("hazel_pole"), int((Game.ticks - began) * DB.TICK)])
+	t.check(t.until(func() -> bool: return not o.depleted, 30), "and it's back within twenty seconds")
+	var lot := all.filter(func(q: WorldObject) -> bool: return q.dist(o.tile) < 9)
+	while Game.ticks - began < 1500:
+		for q: WorldObject in lot:
+			Game.inv = Game.inv.map(func(e: Variant) -> Variant: return null if e != null and e.id == "hazel_pole" else e)
+			if q.depleted: continue
+			p.interact(q, "Chop down"); t.until(func() -> bool: return q.depleted, 200)
+	var r := rate("Hazel", "woodcutting", began, had)
+	t.fresh(20); Game.give("steel_axe"); began = Game.ticks; had = float(Game.xp.woodcutting)
+	var oaks: Array = objs("oak").filter(func(q: WorldObject) -> bool: return q.tile.y < 128 and q.tile.x < 128)
+	while Game.ticks - began < 1200:
+		for q: WorldObject in oaks.slice(0, 4):
+			Game.inv = Game.inv.map(func(e: Variant) -> Variant: return null if e != null and e.id == "oak_logs" else e)
+			if q.depleted: continue
+			p.teleport(q.tile + Vector2i(0, 1)); p.interact(q, "Chop down"); t.until(func() -> bool: return q.depleted, 200)
+	var oak := rate("Oak, at the same level", "woodcutting", began, had)
+	t.check(r > oak and r < oak * 1.9, "hazel is the thing to cut at level 20")
+	# What it turns into.
+	t.fresh(25)
+	Game.give("knife"); Game.give("hazel_pole", 8); Game.give("bowstring")
+	for want: String in ["arrow_shaft", "tr_hurdle", "hazel_rod"]:
+		var rec: Array = DB.recipes.filter(func(q: Dictionary) -> bool: return q.out == want and q["in"].has("hazel_pole"))
+		t.check(rec.size() == 1, "hazel poles make %s" % want)
+		if rec.size() == 1: Actions.produce(rec[0], 1); t.until(func() -> bool: return Game.has(want), 40)
+		t.check(Game.has(want), "%s is made" % want)
+	t.check(Game.count("hazel_pole") == 0, "eight poles do for one of each")
+	# It fishes like either rod, and quicker.
+	t.check(not Game.has("fly_rod") and Hazel.has("fly_rod") and Hazel.has("fishing_rod") and not Hazel.has("harpoon"), "it does for either rod, and for nothing else")
+	var f: Dictionary = DB.FISHING["Lure"]; var pulls := []
+	for with_it: bool in [true, false]:
+		t.fresh(30); Game.give("feather", 500); Game.give("hazel_rod" if with_it else "fly_rod")
+		seed(5); had = float(Game.xp.fishing); Reel.fish = []
+		var spot: WorldObject = objs("fish_fly")[0] if not objs("fish_fly").is_empty() else Game.world.objects.filter(func(q: WorldObject) -> bool: return "Lure" in q.options())[0]
+		for i in 900: Game.inv = Game.inv.map(func(e: Variant) -> Variant: return null if e != null and String(e.id).begins_with("raw_") else e); Reel._go(spot, f)
+		pulls.append(float(Game.xp.fishing) - had)
+	t.check(pulls[0] > pulls[1] * 1.07 and pulls[0] < pulls[1] * 1.25, "a hazel rod brings in %d%% more than a fly rod" % roundi((pulls[0] / pulls[1] - 1.0) * 100.0))
+
 static func run(t: Node, k: Pack) -> void:
 	var w: World = Game.world
 	var p: Player = Game.player
@@ -43,6 +92,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.flags["tr_chits"] = 0
 	t.check(not Orders.buy(0), "nothing for nothing")
 
+	await _hazel(t)
 	# ------------------------------------------------ carriers and charms
 	t.fresh(50)
 	Game.give("tr_log_carrier")

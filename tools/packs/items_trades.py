@@ -56,6 +56,9 @@ for p, n, sl, mod, at, de, v in (("vambraces", "Riveted vambraces", "hands", "gl
     it("tr_riveted_" + p, n, "Leather, but with an opinion about arrows.", v, mod, "#7a4a28", "#c4c8cc", equip=eq(sl, {"ranged": 10, "defence": 10}, atk_ranged=at, def_melee=de, def_ranged=de, def_magic=de))
 # ---- odds and ends
 for k, n, ex, v, c, c2 in ((0, "Small locked tin", "It rattles.", 60, "#8a8f96", "#c08a4a"), (1, "Locked tin", "It rattles in a more expensive way.", 300, "#6a7a8a", "#c0c4c8"), (2, "Battered strongbox", "Somebody has tried to open it with a horse.", 1400, "#5a4a3a", "#4a6fc8"), (3, "Banded strongbox", "It does not rattle. It is too full.", 5200, "#3a3a44", "#e8b04a")): it("tr_box_%d" % k, n, ex, v, "tr_lockbox", c, c2)
+it("hazel_pole", "Hazel pole", "Long, straight, and full of ideas about being something else.", 34, "tr_poles", "#8a6c4c", "#e6d3a0")
+it("tr_hurdle", "Hazel hurdle", "A fence that you can carry. Sheep have been known to look at one and give up.", 240, "tr_hurdle", "#8a6c4c", "#a88a5c")
+it("hazel_rod", "Hazel rod", "It does the work of a worm rod and a fly rod, and it bends where they'd snap. Fish come in faster on it.", 520, "fly_rod", "#a07a48", "#d8c25a")
 it("paydirt", "Pay dirt", "Mud with prospects. Wash it in a trough.", 30, "ore", "#6a5236", "#c8a040")
 it("tr_old_bones", "Old bones", "They have been down there long enough to have opinions.", 150, "bigbone", "#c8bc98")
 json.dump(I, open(os.path.join(os.path.dirname(__file__), "../../data/items_trades.json"), "w"), indent=1)

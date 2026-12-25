@@ -94,4 +94,11 @@ def items(F, g):
     def lockbox(m,c,d): m.box((0,0,-.08),(.62,.42,.3),c,tex="metal"); m.box((0,0,.12),(.66,.46,.12),shade(c,1.15),tex="metal"); [m.box((x,0,.02),(.06,.48,.4),d) for x in(-.22,.22)]; m.box((0,-.24,.03),(.14,.05,.17),d); m.cyl((0,-.27,.03),.028,.028,.03,"#141414",8,(90,0,0))
     def basket(m,c,d):
         m.cyl((0,0,-.24),.24,.34,.4,c,14,base=True); [m.ring((0,0,z),r,.022,shade(c,.78),16,4) for z,r in((-.16,.27),(-.04,.3),(.08,.325))]; m.ring((0,0,.16),.34,.035,d,16,5); m.ring((0,0,.16),.32,.022,d,18,4,(90,0,0),.5)
-    for n,f,v in(("tr_fruit",fruit,(66,0,25)),("tr_firework",firework,(70,0,30)),("tr_birdhouse",birdhouse,(68,0,28)),("tr_lockbox",lockbox,(60,0,28)),("tr_basket",basket,(58,0,25))): F[n]=(f,v)
+    from blender_lib import tube
+    def poles(m,c,d):
+        for i,(y,z) in enumerate(((-.13,-.10),(.02,-.12),(.16,-.08),(-.06,.03),(.10,.05),(.02,.17))): m.cyl((0,y,z),.062,.052,1.35-.06*(i%3),shade(c,.88+.06*(i%4)),8,(0,90,3-2*(i%3)),tex="bark"); m.cyl((.66-.03*(i%3),y,z),.05,.05,.02,d,8,(0,90,3-2*(i%3)))
+        [m.ring((x,.02,.02),.215,.022,"#c8b070",16,5,(0,90,0)) for x in(-.36,.34)]
+    def hurdle(m,c,d):
+        for i in range(6): m.cyl((-.55+.22*i,0,-.46),.030,.026,.98+.05*(i%2),shade(c,.9+.05*(i%3)),7,base=True,tex="bark")
+        for k in range(9): m.loft(tube([(-.66+.11*j,(.050 if (j//1+k*2)%4<2 else -.050) if 0<j<12 else 0,-.34+.085*k+.008*math.sin(j*1.7+k)) for j in range(13)],[.026]*13,5),shade(d,.84+.07*(k%4)),tex="bark")
+    for n,f,v in(("tr_poles",poles,(62,0,32)),("tr_hurdle",hurdle,(74,0,24)),("tr_fruit",fruit,(66,0,25)),("tr_firework",firework,(70,0,30)),("tr_birdhouse",birdhouse,(68,0,28)),("tr_lockbox",lockbox,(60,0,28)),("tr_basket",basket,(58,0,25))): F[n]=(f,v)

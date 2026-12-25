@@ -1197,5 +1197,29 @@
   "model": "bigbone",
   "col": "#c8bc98",
   "col2": "#6b4a2b"
+ },
+ "hazel_pole": {
+  "name": "Hazel pole",
+  "examine": "Long, straight, and full of ideas about being something else.",
+  "value": 34,
+  "model": "tr_poles",
+  "col": "#8a6c4c",
+  "col2": "#e6d3a0"
+ },
+ "tr_hurdle": {
+  "name": "Hazel hurdle",
+  "examine": "A fence that you can carry. Sheep have been known to look at one and give up.",
+  "value": 240,
+  "model": "tr_hurdle",
+  "col": "#8a6c4c",
+  "col2": "#a88a5c"
+ },
+ "hazel_rod": {
+  "name": "Hazel rod",
+  "examine": "It does the work of a worm rod and a fly rod, and it bends where they'd snap. Fish come in faster on it.",
+  "value": 520,
+  "model": "fly_rod",
+  "col": "#a07a48",
+  "col2": "#d8c25a"
  }
 }

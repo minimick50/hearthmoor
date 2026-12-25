@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 1: 6.13.0 is out. Next: walk through levels 10 to 20 as a player (Woodcraft has nothing new from 12 to 27), then old saves and two games in one room for a long while.
+**working** · session 1: 6.13.0 is out. Hazel (level 18 Woodcraft, a hazel rod, hurdles) is on `next` for 6.14.0. Next: levels 10 to 20 as a player, and the big plain halls.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -47,11 +47,11 @@ Worst first. Tick things off, and add what turns up.
 - [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Laps, pockets, Coaxing, beds and fighting have not been measured again since 6.5: that's still to do.
 - [x] **The new windows on a small screen and with fingers.** Session 1.
 - [x] **Sounds for new things.** Session 1. Nobody has listened to them yet, only looked at them.
-- [ ] **Faults that only show over time:** long random play, old saves from every version kept, two games in one room for a long while.
+- [x] **Faults that only show over time.** Session 1: 48 full saves from eight old versions open and play on (`oldsave.sh`, `probe_old.gd`), 37 hours of play in three games with nothing piling up (`probe_soak.gd`), and two games in one room for five minutes, round ten lands, in step throughout (`pairlong.sh`). Do it again after big changes.
 - [x] **Timber and fruit plots.** A tree is raised now. Session 1.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (the Moot, the baths, the refuge) are still plain inside.
-- [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 and Footwork from 60 to 75. Building had nothing after 80, and does now.
+- [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
 - [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick (`probe_cost.gd`, `probe_parts.gd`, `probe_spike.gd` and `webbusy.js` in the toolbox measure it). What's left is `char_model.gd`, `Adventurer.wake`, and what the engine does by itself: about 5.5 ms a picture in a browser before anything is drawn.
 - [ ] **Things that nobody would find.** Go through what exists and make sure that somebody or something points to it.
 

@@ -194,3 +194,6 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Backs to the wall** (`MapData.BACKS`): two dozen bookshelves, wardrobes and pictures had been facing it.
 - `tests/run_tests.gd rooms()` checks all of that.
 
+## 6.14: hazel
+
+`trades/hazel.gd`: a dozen poles from one stool, which grows back in under twenty seconds, for the levels between an oak (12) and a willow (27). Two copses, at Sable's Camp and outside Tallowgate's wall (`Hazel.SPOTS`). Poles burn, make 40 arrow shafts each, weave into hurdles, and make the hazel rod, which does for a worm rod and a fly rod and brings fish in 15% faster (`Reel.WHIPPY`). To add an item to a pack, put it in `tools/packs/items_*.py` and in `data/items_*.json` by hand: running the script writes over names that were changed since.

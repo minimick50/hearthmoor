@@ -41,6 +41,23 @@ def tree_elder(m):
     leafy(m, "#4fb0c0", "#7b8a96", 1.75, [(.12, 0, 2.86, .74, 1.08), (.62, .20, 2.36, .50, .94), (-.50, -.22, 2.42, .54, 1.0), (.0, .54, 2.22, .46, .88)], .28, .13, .26)
     for i in range(9): a = i*2.4; m.ball((.12+math.cos(a)*.86, math.sin(a)*.80, 2.18+.14*(i % 5)), .06, "#e4fdff", mat="glow")
 @new
+def hazel(m):
+    """Many poles from one stool, leaning away from each other, with leaves up the top half and catkins under them."""
+    m.grad = (.80, 1.08); m.ao = .5; m.aod = .7; bark = dye("#7d6248", "bark"); col = "#8db53e"; m.ball((0, 0, .02), .40, "#5d4a34", (1, 1, .42), 2, .10, tex="bark")
+    for i in range(11):
+        a = i*2.4; q = .10+.022*i; far = .34+.055*i; h = 2.55-.075*i+.18*((i*5) % 3); ca, sa = math.cos(a), math.sin(a); P = [(ca*q, sa*q, .04), (ca*(q+far*.16), sa*(q+far*.16), h*.34), (ca*(q+far*.50), sa*(q+far*.50), h*.70), (ca*(q+far), sa*(q+far), h)]
+        m.loft(tube(P, [.050, .042, .032, .014], 6), shade(bark, .92+.05*(i % 4)), tex="bark"); top = P[3]; mid = P[2]
+        clump(m, (top[0], top[1], top[2]-.06), .30+.03*(i % 3), shade(col, .90+.05*(i % 5)), .80, .16); sprigs(m, (top[0], top[1], top[2]-.06), .31, col, 5)
+        if i % 2: clump(m, (mid[0]*1.12, mid[1]*1.12, mid[2]+.04), .22, shade(col, .82), .78, .16); sprigs(m, (mid[0]*1.12, mid[1]*1.12, mid[2]), .23, col, 3)
+        for k in range(2): x, y, z = top[0]*(1.10+.16*k), top[1]*(1.10+.16*k), top[2]-.30-.12*k; m.loft(tube([(x, y, z), (x*1.01, y*1.01, z-.10), (x*1.02, y*1.02, z-.24)], [.022, .030, .012], 5), "#d8c25a", tex="fur")
+@new
+def hazel_cut(m):
+    """The stool with the poles gone: pale slanting cuts, and new shoots already."""
+    m.ao = .5; bark = dye("#7d6248", "bark"); m.ball((0, 0, .02), .40, "#5d4a34", (1, 1, .42), 2, .10, tex="bark"); m.ball((.20, -.16, .10), .13, "#6f8a3a", (1, 1, .5), 1, .10, tex="fur")
+    for i in range(11):
+        a = i*2.4; q = .10+.022*i; h = .26+.07*((i*5) % 4); ca, sa = math.cos(a), math.sin(a); m.loft(tube([(ca*q, sa*q, .04), (ca*(q+.05), sa*(q+.05), h)], [.050, .046], 6), shade(bark, .92+.05*(i % 4)), tex="bark"); m.ball((ca*(q+.05), sa*(q+.05), h), .046, "#e6d3a0", (1, 1, .22), 1, 0, tex="grain")
+    for i in range(7): a = i*.92+.3; q = .20+.04*(i % 3); ca, sa = math.cos(a), math.sin(a); m.loft(tube([(ca*q, sa*q, .10), (ca*(q+.05), sa*(q+.05), .30), (ca*(q+.11), sa*(q+.11), .52+.05*(i % 3))], [.012, .010, .006], 4), "#8aa04a"); clump(m, (ca*(q+.11), sa*(q+.11), .53+.05*(i % 3)), .075, "#a4cc48", .8, .16, False)
+@new
 def tree_willow(m):
     m.grad = (.78, 1.06); m.ao = .5; col = "#93a94a"; trunk(m, [(0, 0, 0), (.02, 0, .5), (.12, .04, 1.25), (.10, .05, 1.95)], [.32, .22, .17, .13], "#6d6440"); clump(m, (.1, .04, 2.42), 1.02, col, .62, .08)
     for ring, (rad, z0, ln, n) in enumerate(((1.02, 2.42, 1.62, 11), (.66, 2.30, 1.20, 7))):

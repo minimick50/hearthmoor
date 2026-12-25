@@ -16,6 +16,9 @@ func tables() -> Dictionary: return {
 	"TRACKS": {"trades": ["Thursday, They Said", "The Trades Cellar."]},
 	"ROCKS": {"paydirt": {"level": 25, "xp": 29.0, "ore": "paydirt", "hard": 2.2, "respawn": 0, "grows": 0.022}},
 	"BONES": {"tr_old_bones": 34.0},
+	"TREES": {"hazel": {"level": 18, "xp": 54.0, "log": "hazel_pole", "hard": 1.75, "logs": 6, "respawn": 8}},
+	"LOGS": {"hazel_pole": [18, 76.0]}, "TREE_SHADE": {"hazel": 1.05},
+	"SITES": {"hazels": {"act": "chop", "what": "hazel", "at": [Hazel.SPOTS[0][0] + 1, Hazel.SPOTS[0][1] + 1], "r": 9, "low": 18, "high": 40, "cap": 2, "bank": "town"}},
 	"POTIONS": {"angler": ["fishing", "cooking"], "sneaking": ["thieving", "agility"], "workshop": ["smithing", "crafting", "fletching", "construction"], "greater_battle": ["attack", "strength", "defence", "ranged"], "greater_prayer": [], "greater_energy": []},
 	"SPELLS": [{"id": "loafcraft", "name": "Loafcraft", "level": 15, "runes": {"nature_rune": 1, "earth_rune": 2, "water_rune": 2}, "xp": 25.0, "type": "item", "col": "#d8a860", "desc": "Turns all the bones in your satchel into bread."},
 		{"id": "straighten", "name": "Straighten", "level": 43, "runes": {"nature_rune": 1, "air_rune": 4, "earth_rune": 4}, "xp": 52.0, "type": "item", "col": "#a87840", "desc": "Turns a log into a plank, without a sawmill or a fee."}],
@@ -45,6 +48,9 @@ func recipes() -> void:
 	var stones := [["sapphire", "oak", 24, 90.0], ["emerald", "willow", 34, 140.0], ["ruby", "maple", 48, 210.0], ["diamond", "yew", 63, 300.0], ["starstone", "elder", 79, 420.0]]
 	for q: Array in stones: DB.recipe("fletching", q[2], q[3], {q[1] + "_logs": 2, q[0]: 1, "nature_rune": 5}, "tr_staff_" + q[0], 1, "", ["knife"], {"event": "fletch", "verb": "carve"})
 	for q: Array in [["vambraces", 10, 24.0, 4], ["coif", 11, 26.0, 4], ["chaps", 13, 34.0, 8], ["body", 16, 48.0, 12]]: DB.recipe("crafting", q[1], q[2], {"leather_" + q[0]: 1, "nails": q[3]}, "tr_riveted_" + q[0], 1, "", ["hammer"], {"event": "craft", "verb": "rivet"})
+	DB.recipe("fletching", 18, 14.0, {"hazel_pole": 1}, "arrow_shaft", 40, "", ["knife"], {"event": "fletch", "verb": "carve"})
+	DB.recipe("crafting", 18, 96.0, {"hazel_pole": 5}, "tr_hurdle", 1, "", ["knife"], {"event": "craft", "verb": "weave"})
+	DB.recipe("fletching", 22, 130.0, {"hazel_pole": 2, "bowstring": 1}, "hazel_rod", 1, "", ["knife"], {"event": "fletch", "verb": "whip"})
 	DB.recipe("crafting", 26, 84.0, {"leather": 1, "cloth": 1, "mind_rune": 30, "thread": 1}, "tr_primer", 1, "", ["needle"], {"event": "craft", "verb": "bind"})
 	DB.recipe("crafting", 49, 190.0, {"tr_primer": 1, "wolfhide": 1, "chaos_rune": 25, "thread": 1}, "tr_grimoire", 1, "", ["needle"], {"event": "craft", "verb": "bind"})
 	var bake := {"ticks": 4, "event": "cook", "verb": "bake", "anim": "use", "sfx": "cook"}
@@ -100,6 +106,7 @@ func build(m: MapData) -> void:
 	p.cave_walls("cavewall", 1.0, 1.2)
 
 func build_late(m: MapData) -> void:
+	Hazel.plant(m)
 	var clear: Callable = preload("res://scripts/content/vale/rows.gd").clear
 	var c: Array = m.plots[CELLAR]
 	var d: Vector2i = clear.call(m, 57, 60)

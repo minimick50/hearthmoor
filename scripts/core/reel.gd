@@ -8,6 +8,7 @@ const SOFT := 8.0        # every so many levels short halves how fast it comes i
 const SLIPS := 0.006     # chance to get away, each pull, for every level short
 const TAKEN := 0.09      # of fish that something bigger goes for
 const REACH := 22        # and how many levels above you that can be
+const WHIPPY := 1.15     # how much more of it comes in on a hazel rod
 const A_BIT_MUCH := 12   # levels above you that a fish may be, and still bite by itself
 ## Who eats whom.
 const BIGGER := {"raw_shrimp": "raw_sardine", "raw_anchovies": "raw_herring", "raw_sardine": "raw_herring", "raw_herring": "raw_tuna", "raw_trout": "raw_salmon", "raw_lobster": "raw_swordfish", "raw_tuna": "raw_swordfish", "raw_swordfish": "raw_shark", "raw_eel": "raw_pike", "raw_salmon": "raw_pike"}
@@ -51,7 +52,7 @@ static func bite(l: Array) -> Array:
 static func begin(o: WorldObject, opt: String) -> void:
 	var f: Dictionary = DB.FISHING[opt]
 	var low: Array = f["catch"][-1]
-	if not Game.has(f.tool): Game.say("You need a %s to fish here." % Count.thing(f.tool)); return
+	if not Hazel.has(f.tool): Game.say("You need a %s to fish here." % Count.thing(f.tool)); return
 	if f.bait != "" and not Game.has(f.bait): Game.say("You don't have any %s left." % Count.thing(f.bait)); return
 	if not Game.room_for(low[0]): Game.no_room("There's no room left for fish."); return
 	if int(low[1]) - Game.lvl("fishing") > FURTHEST:
@@ -80,7 +81,7 @@ static func _go(o: WorldObject, f: Dictionary) -> bool:
 		_gone(f)
 		Game.say("It got away. It was this big.")
 		return true
-	var w := minf(pull(int(fish[1]), f["catch"]) * randf_range(0.6, 1.4), 1.0 - line)
+	var w := minf(pull(int(fish[1]), f["catch"]) * (WHIPPY if Hazel.bent(f.tool) else 1.0) * randf_range(0.6, 1.4), 1.0 - line)
 	if _hold: _hold = false; w = 1.0 - line
 	line += w
 	Game.add_xp("fishing", float(fish[2]) * w * lesson(int(fish[1])))
