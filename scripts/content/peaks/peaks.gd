@@ -102,7 +102,7 @@ func killed(n: Npc) -> void:
 
 ## The fire in the Chimney shows how the story stands.
 func _dress() -> void:
-	for o in Game.world.objects: if o.id == "long_fire": o.set_model("long_embers" if Quest.stage("peaks_deposit") in [3, 4, 5] else "long_fire")
+	for o: WorldObject in Game.world.of("long_fire"): o.set_model("long_embers" if Quest.stage("peaks_deposit") in [3, 4, 5] else "long_fire")
 
 # ---------------------------------------------------------------- things to click
 func act(o: WorldObject, opt: String) -> bool:
@@ -245,7 +245,7 @@ const MEANS := {"black": "not", "white": "warm", "yellow": "come down", "blue": 
 
 static func lit() -> int: return _lit.size()
 
-func _set_beacons() -> void: for o in Game.world.objects: if o.id == "roof_beacon": o.set_model("beacon_lit" if _lit.has(int(o.data.n)) else "beacon_cold")
+func _set_beacons() -> void: for o: WorldObject in Game.world.of("roof_beacon"): o.set_model("beacon_lit" if _lit.has(int(o.data.n)) else "beacon_cold")
 
 func _beacon(o: WorldObject) -> void:
 	var n := int(o.data.n)

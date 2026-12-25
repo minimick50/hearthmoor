@@ -2,7 +2,7 @@ extends RefCounted
 ## The Hearth, from cold ashes to a copper roof.
 
 static func _obj(id: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id: return o
+	for o: WorldObject in Game.world.of(id): return o
 	return null
 
 static func run(t: Node, k: Pack) -> void:
@@ -111,7 +111,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(oven.visible and by.tile != oven.tile and not w.is_blocked(by.tile) and not w.is_blocked(p.tile) and w.is_blocked(oven.tile), "nobody is walled in by the oven")
 	# And the same for things that come and go by themselves, such as the beehive.
 	var hive: WorldObject = null
-	for o in w.objects: if o.id == "ha_hive": hive = o
+	for o: WorldObject in w.of("ha_hive"): hive = o
 	Hearth.all().made.erase("beds"); k.dress()
 	by.place(hive.tile); p.place(hive.tile)
 	t.check(not hive.visible and not w.is_blocked(hive.tile), "no beds, no bees")

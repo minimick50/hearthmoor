@@ -146,7 +146,7 @@ static func _act(n: Npc, t: int) -> bool:
 
 # ------------------------------------------------ the moves
 static func _candles(on: bool) -> void:
-	for o in Game.world.objects: if o.id == "dl_wick": o.set_model("dl_candle_on" if on else "dl_candle_off")
+	for o: WorldObject in Game.world.of("dl_wick"): o.set_model("dl_candle_on" if on else "dl_candle_off")
 static func _burning() -> Array: return Game.world.objects.filter(func(o: WorldObject) -> bool: return o.id == "dl_wick" and o.model_id == "dl_candle_on")
 static func snuff(o: WorldObject) -> void:
 	if o.model_id != "dl_candle_on": Game.say("It's already out."); return

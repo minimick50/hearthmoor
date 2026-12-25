@@ -7,7 +7,7 @@ const Duke := preload("duke.gd")
 const Helpers := preload("helpers.gd")
 
 static func _obj(id: String, key := "", val := "") -> WorldObject:
-	for o in Game.world.objects: if o.id == id and (key == "" or o.data[key] == val): return o
+	for o: WorldObject in Game.world.of(id): if (key == "" or o.data[key] == val): return o
 	return null
 
 static func run(k: Pack, t: Node) -> void:

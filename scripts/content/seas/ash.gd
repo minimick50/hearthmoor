@@ -319,7 +319,7 @@ static func wind_tick() -> void:
 	Game.say("Your second wind arrives, slightly out of breath.", Color("#7f0000"))
 
 static func paint() -> void:
-	for o in Game.world.objects: if o.id == "open_grave": o.set_model("grave_filled" if flag("graves") & int(GRAVES[o.data.grave][1]) else "open_grave")
+	for o: WorldObject in Game.world.of("open_grave"): o.set_model("grave_filled" if flag("graves") & int(GRAVES[o.data.grave][1]) else "open_grave")
 
 # ---------------------------------------------------------------- conversations
 static func talk(t: Talk, who: String) -> bool:

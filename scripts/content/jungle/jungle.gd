@@ -17,7 +17,7 @@ static func inside(place: String, x := 0, z := 0) -> Vector2i:
 	var q: Array = Game.world.map.plots[place]
 	return Vector2i(int(q[0]) + x, int(q[1]) + z)
 static func find(id_: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id_: return o
+	for o: WorldObject in Game.world.of(id_): return o
 	return null
 
 func arrivals() -> Array[Vector2i]: return [at(6, 80)]

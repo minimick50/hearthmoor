@@ -36,9 +36,10 @@ static func limit() -> int:
 	for l: int in [25, 50, 75]: if Game.lvl("hunter") >= l: n += 1
 	return n
 
+const PLACES := ["trap", "trap_log", "trap_net"]
 static func active_traps() -> Array[WorldObject]:
 	var l: Array[WorldObject] = []
-	for o in Game.world.objects: if o.trap != "" : l.append(o)
+	for id: String in PLACES: for o: WorldObject in Game.world.of(id): if o.trap != "": l.append(o)
 	return l
 
 static func gear() -> int:

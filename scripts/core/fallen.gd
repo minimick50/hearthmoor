@@ -9,7 +9,7 @@ const STRING := 0.05
 
 static func row() -> Dictionary: return Game.flags.get("fallen", {})
 static func object() -> WorldObject:
-	for o: WorldObject in Game.world.objects: if o.id == "my_satchel": return o
+	for o: WorldObject in Game.world.of("my_satchel"): return o
 	return null
 
 ## Leaves the satchel on this tile. What cannot be sold stays with whoever it belongs to, and so does all of it under a Keeper's Vow.

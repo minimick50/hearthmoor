@@ -142,7 +142,7 @@ func rescued() -> bool:
 	p.dying = false
 	p.model.shot = ""
 	_leave()
-	for o in Game.world.objects: if o.id == "jk_gate": p.teleport(o.tile + Vector2i(0, 1)); break
+	for o: WorldObject in Game.world.of("jk_gate"): p.teleport(o.tile + Vector2i(0, 1)); break
 	Game.say("You wake up outside the gate, in a blanket. Bridie has gone back in for the others.", Color("#7f0000"))
 	Game.stats_changed.emit()
 	return true

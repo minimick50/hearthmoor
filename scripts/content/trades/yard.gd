@@ -116,7 +116,7 @@ static func new_job() -> void:
 	Game.say("Job: mend three things in %s. Each wants %s and 4 nails. Bring a hammer and a saw." % [R.TOWNS[i][0], Count.items(wood(), planks())], Color("#7f0000"))
 	refresh_all()
 
-static func refresh_all() -> void: for o in Game.world.objects: if o.id == "tr_mend": refresh(o)
+static func refresh_all() -> void: for o: WorldObject in Game.world.of("tr_mend"): refresh(o)
 
 static func mend(o: WorldObject) -> void:
 	var j := job()

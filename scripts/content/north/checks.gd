@@ -4,7 +4,7 @@ const Map := preload("map.gd")
 const KIT := {"weapon": "verdite_sword", "body": "verdite_platebody", "legs": "verdite_platelegs", "head": "verdite_helm", "shield": "verdite_shield"}
 
 static func _obj(id: String, key := "", val: Variant = null) -> WorldObject:
-	for o in Game.world.objects: if o.id == id and (key == "" or o.data[key] == val): return o
+	for o: WorldObject in Game.world.of(id): if (key == "" or o.data[key] == val): return o
 	return null
 
 static func _wear(kit: Dictionary) -> void:
@@ -30,7 +30,7 @@ static func _duel(t: Node, who: Callable, dodge: bool, kick := false, most := 90
 		var bad := {}
 		for h: Dictionary in Hazard.live: for q: Vector2i in h.tiles: bad[q] = true
 		if kick and p.stunned == 0:
-			for o in w.objects: if o.id == "nan_keg" and o.dist(p.tile) <= 1: p.interact(o, "Kick"); return false
+			for o: WorldObject in w.of("nan_keg"): if o.dist(p.tile) <= 1: p.interact(o, "Kick"); return false
 		if dodge and bad.has(p.tile):
 			var best := p.tile
 			for z in range(-4, 5): for x in range(-4, 5):

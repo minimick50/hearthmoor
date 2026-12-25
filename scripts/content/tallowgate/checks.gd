@@ -238,7 +238,7 @@ static func run(k: Pack, t: Node) -> void:
 	t.check(p.tile == Vector2i(114, 181), "standing in front of a guard gets you shown out")
 	# Somebody who looks where the guards look can get to the case: search every step in time.
 	var stairs: WorldObject = null
-	for o in w.objects: if o.id == "stairs_down" and box.has_point(o.tile): stairs = o
+	for o: WorldObject in w.of("stairs_down"): if box.has_point(o.tile): stairs = o
 	p.teleport(box.position + Vector2i(12, 3))
 	Game.hud.auto_choose = 0
 	var route := _sneak(H, w, box, box.position + Vector2i(12, 3))

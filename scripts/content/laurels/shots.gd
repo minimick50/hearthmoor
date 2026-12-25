@@ -13,7 +13,7 @@ static func run(t: Node, _k: Pack) -> void:
 			await t.snap("l_" + q[0], 1.6)
 	if OS.get_environment("PART") in ["", "b"]:
 		Game.flags["la_statues"] = {"0": true, "1": true, "2": true, "3": true, "4": true, "5": true}
-		for o in Game.world.objects: if o.id == "la_plinth": _k._statue(o)
+		for o: WorldObject in Game.world.of("la_plinth"): _k._statue(o)
 		t.go(a.x + 36, a.y + 51, 0, 32, 12)
 		await t.snap("l_avenue", 1.6)
 		for i: int in [1, 5]: t.go(a.x + Map.COURSE[i][0] + 1, a.y + Map.COURSE[i][1] + 2, 0, 38, 11); await t.snap("l_step%d" % i, 1.2)

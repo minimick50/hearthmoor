@@ -48,7 +48,7 @@ static func shots(k: Pack, t: Node) -> void:
 		await t.snap("ride", 2.5)
 
 static func _obj(id: String, n := -1) -> WorldObject:
-	for o in Game.world.objects: if o.id == id and (n < 0 or int(o.data.get("n", -1)) == n): return o
+	for o: WorldObject in Game.world.of(id): if (n < 0 or int(o.data.get("n", -1)) == n): return o
 	return null
 
 static func run(k: Pack, t: Node) -> void:

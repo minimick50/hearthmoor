@@ -128,7 +128,7 @@ static func cupboard(o: WorldObject, opt: String) -> void:
 
 static func _paint() -> void:
 	if Game.world == null: return
-	for o in Game.world.objects: if o.id == "rune_door": o.set_model("rune_door" if o.data.rune in _gone or Quest.at("cupboard", 2) or Quest.done("cupboard") else "rune_door_open")
+	for o: WorldObject in Game.world.of("rune_door"): o.set_model("rune_door" if o.data.rune in _gone or Quest.at("cupboard", 2) or Quest.done("cupboard") else "rune_door_open")
 
 static func rune_door(o: WorldObject) -> void:
 	var r: String = o.data.rune

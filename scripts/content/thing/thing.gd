@@ -72,7 +72,7 @@ func _turn(k: int) -> void:
 	if s[2] != "melee": d["range"] = 6
 	else: d.erase("range")
 	_foe.tell = {}
-	if _foe.awake:
+	if _foe.awake and _foe.model != null:
 		_foe.refresh()
 		var i := 0
 		for mat: String in _foe.model.surfaces.keys(): _foe.model.tint(mat, Color(["#6a5c84", "#8a7aa6", "#54486c"][i % 3])); i += 1

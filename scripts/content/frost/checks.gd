@@ -112,7 +112,7 @@ static func _play(t: Node, k: Pack, most: int) -> int:
 
 static func shots(t: Node, k: Pack) -> void:
 	var gate: WorldObject = null
-	for o in Game.world.objects: if o.id == "jk_gate": gate = o
+	for o: WorldObject in Game.world.of("jk_gate"): gate = o
 	t.go(gate.tile.x, gate.tile.y + 2, 0, 40, 11)
 	await t.snap("j_gate", 1.5)
 	k.act(gate, "Go-through")

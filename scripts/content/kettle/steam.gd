@@ -69,27 +69,29 @@ static func _milk() -> void:
 	var m: MapData = Game.world.map
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var mi := MeshInstance3D.new()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.name = "milk"
+	Game.world.surface.add_child(mi)
 	var wet := func(x: int, z: int) -> bool: return m.g(Map.AT.x + x, Map.AT.y + z) in [MapData.T.WATER, MapData.T.DOCK]
-	for r: Array in [[72, 60, 36, 28, 0.62], [-4, 8, 14, 88, 0.42]]:
-		for z in range(r[1], r[1] + r[3]): for x in range(r[0], r[0] + r[2]):
+	# Two rows of tiles at a time, when there's a moment.
+	for r: Array in [[72, 60, 36, 28, 0.62], [-4, 8, 14, 88, 0.42]]: for top in range(r[1], r[1] + r[3], 2): Game.world.soon(mi, func() -> void:
+		for z in range(top, mini(top + 2, r[1] + r[3])): for x in range(r[0], r[0] + r[2]):
 			if not wet.call(x, z): continue
 			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:
 				var n := 0
 				for k: Array in [[0, 0], [-1, 0], [0, -1], [-1, -1]]: if wet.call(x + c[0] + k[0], z + c[1] + k[1]): n += 1
 				var ends := clampf(minf(z + c[1] - r[1], r[1] + r[3] - z - c[1]) / 8.0, 0.0, 1.0) * clampf((r[0] + r[2] - x - c[0]) / 6.0, 0.0, 1.0) if r[0] < 0 else 1.0
 				st.set_color(Color(Color("#8fdccb"), float(r[4]) * ends * (0.55 + 0.45 * n / 4.0)))
-				st.add_vertex(Vector3(Map.AT.x + x + c[0], -0.29, Map.AT.y + z + c[1]))
-	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.render_priority = Models.OVER_INK
-	mat.vertex_color_use_as_albedo = true
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.name = "milk"
-	Game.world.surface.add_child(mi)
+				st.add_vertex(Vector3(Map.AT.x + x + c[0], -0.29, Map.AT.y + z + c[1])))
+	Game.world.soon(mi, func() -> void:
+		mi.mesh = st.commit()
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.render_priority = Models.OVER_INK
+		mat.vertex_color_use_as_albedo = true
+		mi.material_override = mat)
 
 static func tick() -> void:
 	if DisplayServer.get_name() == "headless": return

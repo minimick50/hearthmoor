@@ -174,7 +174,7 @@ static func _landing(lv: int) -> Vector2i:
 	return R.org(lv) + b.position + b.size / 2 + Vector2i(0, 1)
 
 static func mouth(lv: int) -> Vector2i:
-	for o in Game.world.objects: if o.id == "dl_in_%d" % lv: return o.tile + Vector2i(o.size.x / 2, o.size.y)
+	for o: WorldObject in Game.world.of("dl_in_%d" % lv): return o.tile + Vector2i(o.size.x / 2, o.size.y)
 	return Vector2i(63, 65)
 
 # ---------------------------------------------------------------- going in and out

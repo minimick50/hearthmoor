@@ -58,7 +58,7 @@ var _began := 0
 func started() -> void:
 	_next = 0
 	Grizel.reset()
-	for o in Game.world.objects: if o.id == "la_plinth": _statue(o)
+	for o: WorldObject in Game.world.of("la_plinth"): _statue(o)
 
 func _step(o: WorldObject) -> void:
 	var i := int(o.data.step)

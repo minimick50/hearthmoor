@@ -2,7 +2,7 @@ extends RefCounted
 ## Where the Moths Go, and everything that is only there after dark.
 
 static func _obj(id: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id: return o
+	for o: WorldObject in Game.world.of(id): return o
 	return null
 static func _npc(id: String) -> Npc:
 	for n in Game.world.npcs: if n.id == id: return n

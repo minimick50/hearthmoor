@@ -37,17 +37,17 @@ func _look() -> void:
 		_marks.append([where.distance_to(Game.player.flat), "satchel", where, null])
 	var kinds := {}
 	for i: Array in Game.world.map.icons:
-		if not NEAR.has(i[0]) or not MapView.wanted(i): continue
-		if i[0] == "quest" and not Quest.can_start(i[3]): continue
+		if not NEAR.has(i[0]): continue
 		var at := Vector2(i[1] + 0.5, i[2] + 0.5)
 		var d := at.distance_to(Game.player.flat)
-		if d > NEAR[i[0]]: continue
+		if d > NEAR[i[0]] or not MapView.wanted(i): continue
+		if i[0] == "quest" and not Quest.can_start(i[3]): continue
 		if not kinds.has(i[0]): kinds[i[0]] = []
 		kinds[i[0]].append([d, i[0], at, i])
 	for k: String in kinds:
 		kinds[k].sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 		_marks.append_array(kinds[k].slice(0, 4 if k == "quest" else 1))
-	if Game.lvl("noticing") >= 25: for o: WorldObject in Game.world.objects: if o.id == "glint": var at := Vector2(o.tile) + Vector2(0.5, 0.5); _marks.append([at.distance_to(Game.player.flat), "glint", at, null])
+	if Game.lvl("noticing") >= 25: for o: WorldObject in Game.world.of("glint"): var at := Vector2(o.tile) + Vector2(0.5, 0.5); _marks.append([at.distance_to(Game.player.flat), "glint", at, null])
 	var her: Npc = preload("res://scripts/content/vale/hunts.gd").bird
 	if is_instance_valid(her) and her.def.name == "Duchess": _marks.append([her.flat.distance_to(Game.player.flat), "duchess", her.flat, null])
 	for f in Game.world.friends: if f.tile.y < MapData.SURFACE_H and Game.player.tile.y < MapData.SURFACE_H: _marks.append([f.flat.distance_to(Game.player.flat), "friend", f.flat, f])

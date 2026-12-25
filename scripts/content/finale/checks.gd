@@ -11,7 +11,7 @@ const BEFORE := ["cake", "ledger", "king", "low_road", "notches", "gap", "bell",
 const PLATE := {"weapon": "bellmetal_sword", "body": "bellmetal_platebody", "legs": "bellmetal_platelegs", "head": "bellmetal_helm", "shield": "bellmetal_shield", "feet": "bellmetal_boots", "neck": "ruby_amulet", "cape": "champion_cape"}
 
 static func _obj(id: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id: return o
+	for o: WorldObject in Game.world.of(id): return o
 	return null
 
 static func _wear(set_: Dictionary) -> void:
@@ -65,7 +65,7 @@ static func _bout(t: Node, dodge: bool, food: int, wards: bool) -> Array:
 		if dodge and _dodge(): return false
 		if int(Settle._b.interest) >= 6 and Settle._b.phase == 2:
 			var g: WorldObject = null
-			for o in Game.world.objects: if o.id == "office_grate" and Game.ticks >= int(Settle._b.cool[0 if o.tile.x < Settle.office(10, 0).x else 1]) and (g == null or o.dist(p.tile) < g.dist(p.tile)): g = o
+			for o: WorldObject in Game.world.of("office_grate"): if Game.ticks >= int(Settle._b.cool[0 if o.tile.x < Settle.office(10, 0).x else 1]) and (g == null or o.dist(p.tile) < g.dist(p.tile)): g = o
 			if g != null and p.target != g: p.interact(g, "Burn-interest"); return false
 			if g != null: return false
 		if p.target == null and p.path.is_empty(): p.interact(n, "Attack")
@@ -279,7 +279,7 @@ static func _gather(k: Pack, t: Node) -> void:
 		t.check(Game.has(q[1]) or (r.has("burn") and Game.has("burnt_food")), "make %s" % q[1])
 	Game.inv.fill(null)
 	Game.give("rune_essence", 5)
-	for o in w.objects: if o.id == "rune_altar" and o.data.rune == "bond": k.act(o, "Craft-rune")
+	for o: WorldObject in w.of("rune_altar"): if o.data.rune == "bond": k.act(o, "Craft-rune")
 	t.check(Game.count("bond_rune") == 5 and not w.is_blocked(_obj("altar_gate").tile), "the bond altar signs for five motes")
 	# Gear that does something
 	Game.equip = {"weapon": {"id": "quill", "qty": 1}}

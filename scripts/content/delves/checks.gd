@@ -93,7 +93,7 @@ static func step(t: Node, to: Vector2i, most := 60) -> void:
 		t.ticks(1)
 
 static func use(_t: Node, id: String, opt: String, k := -1) -> void:
-	for o in Game.world.objects: if o.id == id and R.which(o.tile) == Tricks.lv and (k < 0 or int(o.data.get("k", 0)) == k): Tricks.act(o, opt); return
+	for o: WorldObject in Game.world.of(id): if R.which(o.tile) == Tricks.lv and (k < 0 or int(o.data.get("k", 0)) == k): Tricks.act(o, opt); return
 
 static func solve(t: Node, lv: int) -> void:
 	var p: Player = Game.player

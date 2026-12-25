@@ -33,7 +33,7 @@ func floor_of(i: int) -> Array:
 	for z in range(b.position.y, b.end.y): for x in range(b.position.x, b.end.x): if not Game.world.is_blocked(Vector2i(x, z)): out.append(Vector2i(x, z))
 	return out
 func home() -> Vector2i:
-	for o in Game.world.objects: if o.id == "n13_door": return o.tile + Vector2i(0, 1)
+	for o: WorldObject in Game.world.of("n13_door"): return o.tile + Vector2i(0, 1)
 	return Vector2i(86, 204)
 func kind() -> String: return "" if r.is_empty() or int(r.i) < 0 else ("lady" if int(r.i) >= 5 else String(r.rooms[r.i]))
 func tier() -> int: return int(r.tier)

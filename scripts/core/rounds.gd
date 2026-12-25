@@ -34,6 +34,7 @@ static func over(id: String, title: String, i: int, n: int, anim: String) -> boo
 	if course != id:
 		reset()
 		course = id
+		things = Game.world.objects.filter(func(o: WorldObject) -> bool: return o.data.has("step"))
 		_title = title
 		_of = n
 		_began = Game.ticks
@@ -81,4 +82,6 @@ static func line() -> String:
 	if course == "": return ""
 	var b := int(best(course).get("t", 0))
 	return "%s   %d of %d   %s%s" % [_title, _done.size(), _of, secs(took()), "" if b == 0 else "   best %s" % secs(b)]
+## Everything in the world that belongs to a course, gathered when somebody sets off.
+static var things: Array = []
 static func left(o: WorldObject) -> bool: return course != "" and o.data.has("step") and not _done.has(int(o.data.step))

@@ -208,7 +208,7 @@ static func heat_tick() -> void:
 	if Game.ticks % 60 == 0: Game.say("You're cooking, slowly. A cooling draught would help.")
 
 static func paint() -> void:
-	for o in Game.world.objects: if o.id == "ember_nest": o.set_model("nest_egg" if flag("egg_home") == 1 else "nest")
+	for o: WorldObject in Game.world.of("ember_nest"): o.set_model("nest_egg" if flag("egg_home") == 1 else "nest")
 
 static func _matriarch(t: Talk) -> void:
 	match Quest.stage("cole"):

@@ -123,8 +123,8 @@ func _draw() -> void:
 	# Going round a course: how it's going, and what is left to go over.
 	if Rounds.running():
 		_mid(self, Vector2(size.x / 2.0, size.y - 128.0), Rounds.line(), Color("#ffe39a"), 19, Ui.font_big)
-		for o: WorldObject in Game.world.objects:
-			if not Rounds.left(o) or not o.is_awake() or o.position.distance_to(Game.player.position) > 40.0: continue
+		for o: WorldObject in Rounds.things:
+			if not is_instance_valid(o) or not Rounds.left(o) or not o.is_awake() or o.position.distance_to(Game.player.position) > 40.0: continue
 			var top := o.position + Vector3(0, 1.9 + 0.12 * sin(Time.get_ticks_msec() / 260.0), 0)
 			if cam.is_position_behind(top): continue
 			var c := cam.unproject_position(top)

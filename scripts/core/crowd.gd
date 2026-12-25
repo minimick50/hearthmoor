@@ -302,8 +302,10 @@ static func spots(id: String) -> Array:
 		for z in range(c.y - int(s.r), c.y + int(s.r) + 1): for x in range(c.x - int(s.r), c.x + int(s.r) + 1):
 			var t := Vector2i(x, z)
 			if not w.is_blocked(t) and w.object_at(t) == null and _reach(c, t): l.append([t, null])
-	for o: WorldObject in w.objects:
-		if not o.id in ids or o.dist(c) > int(s.r): continue
+	var here: Array = []
+	for i: String in ids: here.append_array(w.of(i))
+	for o: WorldObject in here:
+		if o.dist(c) > int(s.r): continue
 		var far := int(o.def.far)
 		var near_by: Array = []
 		for z in range(o.tile.y - far, o.tile.y + o.size.y + far): for x in range(o.tile.x - far, o.tile.x + o.size.x + far):

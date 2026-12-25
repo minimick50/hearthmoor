@@ -51,7 +51,7 @@ func build_late(m: MapData) -> void:
 
 # ---------------------------------------------------------------- what stands where
 func _thing(oid: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == oid: return o
+	for o: WorldObject in Game.world.of(oid): return o
 	return null
 func stone(t: String) -> WorldObject: return _thing("em_stone_" + t)
 

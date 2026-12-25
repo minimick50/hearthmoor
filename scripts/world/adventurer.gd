@@ -139,7 +139,9 @@ func settle() -> void:
 	path.clear()
 	model.loop_anim = ""
 	face_target = aim if phase == "bank" else null
-	if _holding == "-" or _tool() != _holding: dress()
+	# Somebody who has only just come into the picture is dressed when there's a moment, one person after another.
+	if _holding == "-" and DisplayServer.get_name() != "headless": Game.world.soon(self, func() -> void: if awake and _holding == "-": dress())
+	elif _holding == "-" or _tool() != _holding: dress()
 	if phase == "rest": _look_about()
 
 func far(n: int) -> void:

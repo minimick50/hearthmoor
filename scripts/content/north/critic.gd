@@ -12,7 +12,7 @@ static func flag(k: String) -> int: return North.flag(k)
 static func dishes() -> Array: return Game.flags.get("grum_dishes", [])
 
 static func paint() -> void:
-	for o in Game.world.objects:
+	for o: WorldObject in Game.world.of("star_stone") + Game.world.of("ogre_table"):
 		match o.id:
 			"star_stone": o.visible = int(o.data.star) < dishes().size()
 			"ogre_table": o.set_model("ogre_table_laid" if Quest.stage("ogre") >= 3 else "ogre_table")

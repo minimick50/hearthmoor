@@ -16,7 +16,7 @@ static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 ## Inside the east gate of Tallowgate, for the checks.
 static func city_gate() -> Vector2i: return Vector2i(120, 202)
 static func object(id_: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id_: return o
+	for o: WorldObject in Game.world.of(id_): return o
 	return null
 
 func arrivals() -> Array[Vector2i]: return [at(49, 45)]

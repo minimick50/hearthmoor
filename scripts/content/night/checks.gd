@@ -33,7 +33,7 @@ static func run(t: Node, k: Pack) -> void:
 		t.check(k.r.points > 500, "and %d points" % k.r.points)
 		t.ticks(4)
 		var chest: WorldObject = null
-		for o: WorldObject in w.objects: if o.id == "n13_chest": chest = o
+		for o: WorldObject in w.of("n13_chest"): chest = o
 		t.check(chest != null and not w.path_to_entity(p.tile, chest).is_empty() or chest.beside(p.tile), "the lost property can be reached")
 		k.act(chest, "Open")
 		t.check(k.r.is_empty() and not k.here() and k.step == 99 and Game.record.has("n13"), "home again, with something under one arm")

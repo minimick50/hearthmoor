@@ -37,6 +37,6 @@ static func said(r: String) -> String: return " The well's running high." if hig
 ## A well that is running high can be seen from across a field.
 static func tick() -> void:
 	if Game.ticks % 7 != 0 or Game.player == null: return
-	for o: WorldObject in Game.world.objects:
-		if o.id == "rune_altar" and o.is_inside_tree() and o.dist(Game.player.tile) < 22 and high(o.data.rune):
+	for o: WorldObject in Game.world.of("rune_altar"):
+		if o.is_inside_tree() and o.dist(Game.player.tile) < 22 and high(o.data.rune):
 			Game.world.burst(o.position + Vector3(0, 1.3, 0), Color(DB.items[String(o.data.rune) + "_rune"].get("col", "#ffffff")), 9)

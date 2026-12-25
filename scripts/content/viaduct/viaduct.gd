@@ -85,7 +85,7 @@ func short(k: int, item: String) -> int: return maxi(0, int(wants(k).get(item, 0
 func ready_for_key(k: int) -> bool: return k == built() and WORDS.keys().all(func(i: String) -> bool: return short(k, i) == 0)
 
 func started() -> void:
-	for o in Game.world.objects: if o.id == "vd_arch": _look(o)
+	for o: WorldObject in Game.world.of("vd_arch"): _look(o)
 
 func _look(o: WorldObject) -> void:
 	var k := int(o.data.k)
@@ -98,7 +98,7 @@ func _look(o: WorldObject) -> void:
 	o.def.options = (["Mend", "Look-at"] if bad else []) if up else ["Build", "Look-at"]
 	if not up and ready_for_key(k): o.def.options = ["Say-a-few-words" if int(all().n.get("vd_key", 0)) > 0 else "Set-keystone", "Look-at"]
 func _arch(k: int) -> WorldObject:
-	for o in Game.world.objects: if o.id == "vd_arch" and int(o.data.k) == k: return o
+	for o: WorldObject in Game.world.of("vd_arch"): if int(o.data.k) == k: return o
 	return null
 
 func _near() -> bool:

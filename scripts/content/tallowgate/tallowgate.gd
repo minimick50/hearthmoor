@@ -192,7 +192,7 @@ static var _row: Array = []
 static var _lit: Dictionary = {}
 
 func _row_lamps(on: Array) -> void:
-	for o in Game.world.objects: if o.id == "row_lamp": o.set_model("lamp_post" if o.data.corner in on else "lamp_unlit")
+	for o: WorldObject in Game.world.of("row_lamp"): o.set_model("lamp_post" if o.data.corner in on else "lamp_unlit")
 
 func _row_lamp(o: WorldObject) -> void:
 	var c: String = o.data.corner
@@ -249,7 +249,7 @@ func _city_lamp(o: WorldObject) -> void:
 	Game.give("coins", pay)
 	Game.note("light", "lamp_round")
 	Game.say("That's all twenty-four. Jory's knees thank you, and so does the city: %d coins." % pay, Color("#7f0000"))
-	Game.world.later(8, func() -> void: for q in Game.world.objects: if q.id == "city_lamp" and not _lit.has(q.data.lamp): q.set_model("lamp_unlit"))
+	Game.world.later(8, func() -> void: for q: WorldObject in Game.world.of("city_lamp"): if not _lit.has(q.data.lamp): q.set_model("lamp_unlit"))
 
 # ---------------------------------------------------------------- the Pit, and His Excellency
 ## The bout going on now: {who, rank, box}. Nobody loses anything in one of these.
@@ -688,5 +688,5 @@ func shots(t: Node) -> void:
 	await t.snap("h_museum", 3.0)
 	for n: Npc in Game.world.npcs: if n.id == "harriet": t.go(n.tile.x + 1, n.tile.y, 0, 45, 9); break
 	await t.snap("h_harriet", 1.5)
-	for o in Game.world.objects: if o.id == "wall_safe": t.go(o.tile.x, o.tile.y + 1, 0, 45, 9); break
+	for o: WorldObject in Game.world.of("wall_safe"): t.go(o.tile.x, o.tile.y + 1, 0, 45, 9); break
 	await t.snap("h_safe", 1.5)

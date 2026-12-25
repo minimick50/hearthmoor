@@ -198,9 +198,9 @@ func _music(delta: float) -> void:
 ## Finds the nearest fire, fountain and so on, and lets nearby animals speak.
 func _area() -> void:
 	var near: Dictionary = {}
-	for o in Game.world.objects:
-		if not is_instance_valid(o) or not LOOPS.has(o.id) or not o.visible: continue
-		var q: Array = LOOPS[o.id]
+	for id: String in LOOPS: for o: WorldObject in Game.world.of(id):
+		if not is_instance_valid(o) or not o.visible: continue
+		var q: Array = LOOPS[id]
 		var v := 1.0 - o.position.distance_to(Game.player.position) / float(q[1])
 		if v > float(near.get(q[0], 0.0)): near[q[0]] = v
 	for f: String in ["loop_rain", "loop_wind"]: if Weather.sound(f) > 0.02: near[f] = Weather.sound(f)
@@ -216,11 +216,12 @@ func _area() -> void:
 		var v := area_volume * pow(clampf(near.get(f, 0.0), 0.0, 1.0), 1.5)
 		if v > 0.01 and not p.playing and not _silent(): p.play()
 		if v <= 0.01 and p.playing: p.stop()
-		create_tween().tween_property(p, "volume_db", linear_to_db(maxf(v, 0.0005)), 0.5)
+		var loud := linear_to_db(maxf(v, 0.0005))
+		if absf(p.volume_db - loud) > 0.05: create_tween().tween_property(p, "volume_db", loud, 0.5)
 
 func _voices() -> void:
 	var l: Array = []
-	for n in Game.world.npcs: if is_instance_valid(n) and VOICES.has(n.id) and n.visible and not n.dead and n.position.distance_to(Game.player.position) < HEAR: l.append(n)
+	for n in Game.world.about(): if is_instance_valid(n) and VOICES.has(n.id) and n.visible and not n.dead and n.position.distance_to(Game.player.position) < HEAR: l.append(n)
 	if l.is_empty(): return
 	var n: Npc = l.pick_random()
 	at(VOICES[n.id][0], n.position, area_volume)

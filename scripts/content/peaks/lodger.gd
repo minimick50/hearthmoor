@@ -69,7 +69,7 @@ static func _away() -> void:
 
 static func _lamps(lit: int) -> void:
 	_stove = lit
-	for o in Game.world.objects: if o.id == "room_stove": o.set_model("stove_lit" if int(o.data.n) == lit else "stove_cold")
+	for o: WorldObject in Game.world.of("room_stove"): o.set_model("stove_lit" if int(o.data.n) == lit else "stove_cold")
 
 static func stove_at(i: int) -> Vector2i: return room().position + Vector2i(Map.STOVES[i][0], Map.STOVES[i][1])
 

@@ -473,7 +473,7 @@ func _rub() -> void:
 	var l: Array = range(R.BOARDS.size()).filter(func(i: int) -> bool: return i == 0 or Yard.visited(R.BOARDS[i][0]))
 	Game.hud.pick("Which orders board? (%d left in the ring)" % Charms.left("tr_ring_guild"), l.map(func(i: int) -> String: return R.BOARDS[i][0]), func(i: int) -> void:
 		var o: WorldObject = null
-		for q in Game.world.objects: if q.id == "tr_board" and int(q.data.get("k", -1)) == l[i]: o = q
+		for q: WorldObject in Game.world.of("tr_board"): if int(q.data.get("k", -1)) == l[i]: o = q
 		if o == null: return
 		var worn := Charms.worn("tr_ring_guild")
 		if worn: Charms.use("tr_ring_guild")

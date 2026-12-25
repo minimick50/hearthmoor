@@ -64,6 +64,16 @@ static func skeleton() -> Skeleton3D:
 		s.set_bone_pose(i, bones[i][2])
 	return s
 
+## A piece of clothing in a colour. Most of a crowd has the same few colours on, so each is only mixed once.
+static var _dyed: Dictionary = {}
+static func _dye(part: String, n: int, a: Array, dye: Color) -> PackedColorArray:
+	var k := [part, n, dye.to_rgba32()]
+	if not _dyed.has(k):
+		var pc: PackedColorArray = a[Mesh.ARRAY_COLOR].duplicate()
+		for i in pc.size(): var q := pc[i]; pc[i] = Color(q.r * dye.r, q.g * dye.g, q.b * dye.b, q.a)
+		_dyed[k] = pc
+	return _dyed[k]
+
 ## One mesh out of many parts. cols maps a material name (skin, hair, shirt, trim...) to its dye.
 static func compose(list: Array, cols: Dictionary) -> ArrayMesh:
 	ready()
@@ -72,12 +82,12 @@ static func compose(list: Array, cols: Dictionary) -> ArrayMesh:
 	var v := PackedVector3Array(); var nm := PackedVector3Array(); var c := PackedColorArray(); var uv := PackedVector2Array()
 	var bn := PackedInt32Array(); var wt := PackedFloat32Array(); var ix := PackedInt32Array()
 	for p: String in list:
-		for s: Array in parts.get(p, []):
+		var pieces: Array = parts.get(p, [])
+		for n in pieces.size():
+			var s: Array = pieces[n]
 			var a: Array = s[1]
-			var dye := Color(cols.get(s[0], "#ffffff"))
 			var from := v.size()
-			var pc: PackedColorArray = a[Mesh.ARRAY_COLOR].duplicate()
-			if cols.has(s[0]): for i in pc.size(): var q := pc[i]; pc[i] = Color(q.r * dye.r, q.g * dye.g, q.b * dye.b, q.a)
+			var pc: PackedColorArray = _dye(p, n, a, Color(cols[s[0]])) if cols.has(s[0]) else a[Mesh.ARRAY_COLOR]
 			v.append_array(a[Mesh.ARRAY_VERTEX]); nm.append_array(a[Mesh.ARRAY_NORMAL]); c.append_array(pc); uv.append_array(a[Mesh.ARRAY_TEX_UV])
 			bn.append_array(a[Mesh.ARRAY_BONES]); wt.append_array(a[Mesh.ARRAY_WEIGHTS])
 			var pi: PackedInt32Array = a[Mesh.ARRAY_INDEX].duplicate()

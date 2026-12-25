@@ -181,7 +181,7 @@ func shots(t: Node) -> void:
 	Game.flags["boss_best"] = {"excellency": 71, "hollow_king": 142, "winifred": 190}
 	Game.flags["seals"] = 12
 	var o: WorldObject = null
-	for q in Game.world.objects: if q.id == "contract_board": o = q
+	for q: WorldObject in Game.world.of("contract_board"): o = q
 	t.go(o.tile.x, o.tile.y + 2, 0, 40, 9)
 	await t.snap("board", 1.5)
 	log_window()

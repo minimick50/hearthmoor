@@ -16,7 +16,7 @@ static func tick() -> void:
 
 ## Shows what is where today.
 static func paint() -> void:
-	for o in Game.world.objects:
+	for o: WorldObject in Game.world.of("mushroom_ring") + Game.world.of("cold_camp"):
 		match o.id:
 			"mushroom_ring": o.visible = int(o.data.ring) == North.day() % Map.RINGS.size() and flag("ring_day") != North.day()
 			"cold_camp": o.set_model("cold_camp_blue" if Quest.at("charcoal", 1) and not North.has_bit("camps", o.data.camp) else "cold_camp")
@@ -147,7 +147,7 @@ static func _dir(a: Vector2i, b: Vector2i) -> String:
 	return names[posmod(int(round(d.angle() / (PI / 4.0))), 8)]
 
 static func _place(n: int) -> Vector2i:
-	for o in Game.world.objects: if o.id == "fox_marks" and int(o.data.spot) == n: return o.tile
+	for o: WorldObject in Game.world.of("fox_marks"): if int(o.data.spot) == n: return o.tile
 	return Vector2i.ZERO
 
 static func _track() -> void:
@@ -191,7 +191,7 @@ static func chopped(what: String) -> void:
 		Game.say("A magpie's nest falls out of the tree. Somebody above you is furious.", Color("#7f0000"))
 		Sfx.play("pickup")
 	if what == "elder_logs" and Goals.claimed("greyoak", "hard"):
-		Game.world.later(1, func() -> void: for o in Game.world.objects: if o.id == "elder" and o.depleted and o.respawn > int(DB.TREES.elder.respawn) / 2 + 1: o.respawn = int(DB.TREES.elder.respawn) / 2)
+		Game.world.later(1, func() -> void: for o: WorldObject in Game.world.of("elder"): if o.depleted and o.respawn > int(DB.TREES.elder.respawn) / 2 + 1: o.respawn = int(DB.TREES.elder.respawn) / 2)
 
 static func nest(slot: int) -> void:
 	Game.remove_at(slot)

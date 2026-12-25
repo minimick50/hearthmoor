@@ -81,7 +81,7 @@ func build(m: MapData) -> void:
 var _hearth: WorldObject
 func hearth() -> WorldObject:
 	if is_instance_valid(_hearth): return _hearth
-	for o in Game.world.objects: if o.id == "ha_hearth": _hearth = o; return o
+	for o: WorldObject in Game.world.of("ha_hearth"): _hearth = o; return o
 	return null
 func _thing(m: String) -> WorldObject:
 	for o in Game.world.objects: if o.id == "ha_" + m: return o

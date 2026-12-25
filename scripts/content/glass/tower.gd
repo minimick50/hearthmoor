@@ -137,7 +137,7 @@ static func pressed(now: int, i: int) -> int:
 	return now
 static func show_lamps() -> void:
 	var now := 511 if solved(4) else lamps()
-	for o in Game.world.objects: if o.id == "glass_star_lamp": o.set_model("glass_star_on" if now & (1 << int(o.data.lamp)) else "glass_star_off")
+	for o: WorldObject in Game.world.of("glass_star_lamp"): o.set_model("glass_star_on" if now & (1 << int(o.data.lamp)) else "glass_star_off")
 static func _press(i: int) -> void:
 	if solved(4): Game.say("It winks at you. All nine are awake, and staying up late."); return
 	Game.flags["glass_lamps"] = pressed(lamps(), i)

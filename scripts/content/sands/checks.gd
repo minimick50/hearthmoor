@@ -2,7 +2,7 @@ extends RefCounted
 ## Plays the Long Dry from start to finish.
 
 static func _obj(id: String, n := -1) -> WorldObject:
-	for o in Game.world.objects: if o.id == id and (n < 0 or int(o.data.get("n", -1)) == n): return o
+	for o: WorldObject in Game.world.of(id): if (n < 0 or int(o.data.get("n", -1)) == n): return o
 	return null
 
 static func _flush(t: Node, frames := 40) -> void: for i in frames: await t.get_tree().process_frame
@@ -38,7 +38,7 @@ static func _ship(k: Pack, t: Node, w: World, p: Player) -> void:
 		p.teleport(Vector2i(k.Map.SHIP_AT[i][0], k.Map.SHIP_AT[i][1]))
 		var sign: WorldObject = null
 		var marl: Npc = null
-		for o in w.objects: if o.id == "ship_sign" and o.dist(p.tile) < 9: sign = o
+		for o: WorldObject in w.of("ship_sign"): if o.dist(p.tile) < 9: sign = o
 		for n in w.npcs: if n.id == "marl" and n.dist(p.tile) < 9: marl = n
 		t.check(sign != null and marl != null and not w.path_to_entity(p.tile, sign).is_empty() and k.Words._stop(marl) == sign.data.travel[1], "a sign and the captain wait at harbour %d" % i)
 	t.check(w.find_path(Vector2i(63, 65), Vector2i(70, 109)).back() == Vector2i(70, 109), "you can walk to the ship from Hearthmoor")

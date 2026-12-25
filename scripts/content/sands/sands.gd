@@ -264,7 +264,7 @@ func _slot(opt: String) -> void:
 	Game.say("A slot, a plate wide. You put your ear to it. A long way off, somebody is saying \"any moment now\"." if opt == "Look-at" else "It's shut. A line of small letters says WE OPEN IN THE MORNING.")
 
 static func _spring() -> Vector2i:
-	for o in Game.world.objects: if o.id == "spring_way": return o.tile + Vector2i(0, 1)
+	for o: WorldObject in Game.world.of("spring_way"): return o.tile + Vector2i(0, 1)
 	return at(20, 72)
 
 # ---------------------------------------------------------------- across the dunes
@@ -364,7 +364,7 @@ func _mirror(o: WorldObject) -> void:
 func _tomb(opt: String) -> void:
 	if Quest.stage("sunset") >= 5:
 		if opt == "Knock": Game.say("\"GOOD MORNING,\" says the door. \"WE ARE OPEN. PLEASE TAKE A TICKET.\""); return
-		for o in Game.world.objects: if o.id == "tomb_steps": Actions.travel_fade(o.tile + Vector2i(0, -1), "The steps go down and down. At the bottom there's a queue.")
+		for o: WorldObject in Game.world.of("tomb_steps"): Actions.travel_fade(o.tile + Vector2i(0, -1), "The steps go down and down. At the bottom there's a queue.")
 		return
 	Game.say("You knock. After a while a voice says: \"WE OPEN IN THE MORNING.\"" if opt == "Knock" else "It's shut. WE OPEN IN THE MORNING, it says, in letters as long as your arm. It's the middle of the day.")
 
@@ -476,7 +476,7 @@ func homecoming() -> void:
 
 ## A tile in the King's dining room.
 static func top_floor(x: int, z: int) -> Vector2i:
-	for o in Game.world.objects: if o.id == "supper_table": return o.tile + Vector2i(x - 8, z - 4)
+	for o: WorldObject in Game.world.of("supper_table"): return o.tile + Vector2i(x - 8, z - 4)
 	return at(66, 60)
 
 func talk(t: Talk, who: String, _opt: String) -> bool: return await Words.talk(self, t, who)

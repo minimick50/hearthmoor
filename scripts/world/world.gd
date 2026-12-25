@@ -313,6 +313,14 @@ func stream(now := false) -> void:
 			_show_chunk(next)
 		if Time.get_ticks_usec() > end: return
 
+## Something to be done for the sake of a node when there's a moment to spare, after the land that is on its way. It's forgotten if the node goes first.
+func soon(who: Node, what: Callable) -> void: _todo.append([who, what])
+
+func far_off(n: Npc) -> bool:
+	if DisplayServer.get_name() == "headless" or n.temp or player == null: return false
+	var d := (n.tile + n.shift - map.below(player.tile)).abs()
+	return maxi(d.x, d.y) > 26
+
 ## Draws everything in view before going on. Only for times when the player is looking at a loading screen.
 func finish_drawing() -> void:
 	for i in 200:
@@ -659,6 +667,8 @@ func _add_object(d: Dictionary) -> WorldObject:
 	if o.id.begins_with("fish_"): o.position.y = -0.7
 	if o.def.sea: o.position.y = -0.32
 	objects.append(o)
+	if not _by_id.has(o.id): _by_id[o.id] = []
+	_by_id[o.id].append(o)
 	if not o.def.free:
 		for j in o.size.y: for i in o.size.x: object_tiles[o.tile + Vector2i(i, j)] = o
 	else: object_tiles[o.tile] = o
@@ -671,6 +681,10 @@ func _add_object(d: Dictionary) -> WorldObject:
 	if o.needs_tick(): _ticking[o] = true
 	if WorldObject.row(o.id).has("if"): _conditional.append(o)
 	return o
+
+## Every object of one kind. There are thousands of objects, so anything that is done often asks here and doesn't go through them all.
+var _by_id: Dictionary = {}
+func of(id: String) -> Array: return _by_id.get(id, [])
 
 ## Objects that are only there at certain times: their row in OBJECTS has "if", a function that returns true while they are there.
 ## With "gate" set as well, the way is blocked while the object stands there.
@@ -708,6 +722,7 @@ func watch(o: WorldObject) -> void: _ticking[o] = true
 
 func remove_object(o: WorldObject) -> void:
 	objects.erase(o)
+	_by_id[o.id].erase(o)
 	object_tiles.erase(o.tile)
 	_by_chunk[o.chunk].erase(o)
 	_ticking.erase(o)
@@ -993,9 +1008,8 @@ func tick(spread := false) -> void:
 		g.life -= 1
 		if g.life <= 0: remove_ground(g)
 	Hazard.tick()
-	Packs.tick()
-	if spread: _rest = [Crowd.tick, _player_upkeep]
-	else: Crowd.tick()
+	if spread: _rest = [Packs.tick, Crowd.tick, _player_upkeep]
+	else: Packs.tick(); Crowd.tick()
 	Together.one.tick()
 	if not spread: _player_upkeep()
 	region_check()

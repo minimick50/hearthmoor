@@ -73,7 +73,9 @@ func wake(parent: Node3D) -> void:
 	# Nobody was here to see it walk home and rest.
 	if target == null and not dead and not scripted and max_hp > 0 and Game.ticks - seen > 60: hp = max_hp; tile = spawn; retreat = false
 	place(tile)
-	_dress()
+	# Somebody who is still a long way off is dressed as soon as there's a moment. Ten of them at once would be felt.
+	if Game.world.far_off(self): Game.world.soon(self, func() -> void: if awake and model == null: _dress())
+	else: _dress()
 
 ## Some people are only here at certain times. Their row has "if": a function that returns true.
 func present() -> bool: return not def.has("if") or def["if"].call()
@@ -335,7 +337,7 @@ func _chase(goal: Vector2i) -> void:
 
 ## Draws the person again after a change, such as a shorn sheep.
 func refresh() -> void:
-	if not awake: return
+	if not awake or model == null: return
 	model.queue_free()
 	_dress()
 

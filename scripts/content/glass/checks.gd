@@ -26,7 +26,7 @@ static func shots(k: Pack, t: Node) -> void:
 	k.Panels.shut()
 
 static func _obj(id: String, key := "", v: Variant = null) -> WorldObject:
-	for o in Game.world.objects: if o.id == id and (key == "" or o.data.get(key) == v): return o
+	for o: WorldObject in Game.world.of(id): if (key == "" or o.data.get(key) == v): return o
 	return null
 
 static func _leads(a: Vector2i, b: Vector2i) -> bool:
@@ -191,7 +191,7 @@ static func _digging(k: Pack, t: Node) -> void:
 	var got := [0]
 	for i in 40:
 		if got[0] > 0: break
-		for q in Game.world.objects: if q.id == "glass_dig" and not q.depleted: o = q; break
+		for q: WorldObject in Game.world.of("glass_dig"): if not q.depleted: o = q; break
 		_use(t, o, "Excavate", 2)
 		t.until(func() -> bool:
 			for s: Array in k.Digs.SETS: for r: String in s[2]: if Game.has(r): got[0] += 1
@@ -230,7 +230,7 @@ static func _tower(k: Pack, t: Node) -> void:
 	_use(t, _obj("glass_stairs_in"), "Climb-down", 2)
 	t.check(Tower.floor_at(p.tile) == 1, "the first floor down")
 	var stairs: Array = []
-	for n in range(1, 9): for o in w.objects: if o.id == "glass_stairs_down" and Tower.floor_at(o.tile) == n: stairs.append(o)
+	for n in range(1, 9): for o: WorldObject in w.of("glass_stairs_down"): if Tower.floor_at(o.tile) == n: stairs.append(o)
 	t.check(stairs.size() == 8, "eight flights of stairs")
 	for n in range(1, 9):
 		if n == 6: Tower.act(stairs[5], "Climb-down")
@@ -379,7 +379,7 @@ static func _after(k: Pack, t: Node) -> void:
 	_use(t, _obj("glass_stairs_in"), "Climb-down", 2)
 	for n in range(1, 9):
 		Game.hp = Game.max_hp()
-		for o in w.objects: if o.id == "glass_stairs_down" and k.Tower.floor_at(o.tile) == n: _use(t, o, "Slide-down", 2)
+		for o: WorldObject in w.of("glass_stairs_down"): if k.Tower.floor_at(o.tile) == n: _use(t, o, "Slide-down", 2)
 	t.check(k.flag("glass_runs") == 1 and k.Tower.floor_at(p.tile) == 9, "a run from top to bottom counts once")
 	_use(t, _obj("glass_lift"), "Ride", 2)
 	t.check(p.tile.y < MapData.SURFACE_H, "the dumb waiter goes up")

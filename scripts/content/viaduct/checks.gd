@@ -2,7 +2,7 @@ extends RefCounted
 ## Half a Bridge, from the first word to the first crack.
 
 static func _obj(id: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id: return o
+	for o: WorldObject in Game.world.of(id): return o
 	return null
 
 static func run(t: Node, k: Pack) -> void:

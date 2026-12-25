@@ -2,7 +2,7 @@ extends RefCounted
 ## Plays the Sallowfen from start to finish.
 
 static func _obj(id: String) -> WorldObject:
-	for o in Game.world.objects: if o.id == id: return o
+	for o: WorldObject in Game.world.of(id): return o
 	return null
 
 static func run(k: Pack, t: Node) -> void:

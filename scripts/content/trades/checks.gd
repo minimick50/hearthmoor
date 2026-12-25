@@ -128,7 +128,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.inv.fill(null)
 	Game.give("rune_essence", 20); Game.give("water_rune", 30)
 	var alt: WorldObject = null
-	for o in w.objects: if o.id == "rune_altar" and o.data.rune == "air": alt = o
+	for o: WorldObject in w.of("rune_altar"): if o.data.rune == "air": alt = o
 	t.near(alt)
 	t.check("Combine" in alt.options(), "an altar offers to combine")
 	Game.hud.auto_choose = 0

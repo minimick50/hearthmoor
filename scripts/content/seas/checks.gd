@@ -2,8 +2,8 @@ extends RefCounted
 ## Plays all six quests from start to finish, every new spot and recipe, and the three bosses.
 
 static func _obj(id: String, key := "", val: Variant = null) -> WorldObject:
-	for o in Game.world.objects: if o.id == id and o.tile.y < MapData.SURFACE_H and (key == "" or o.data.get(key) == val): return o
-	for o in Game.world.objects: if o.id == id and (key == "" or o.data.get(key) == val): return o
+	for o: WorldObject in Game.world.of(id): if o.tile.y < MapData.SURFACE_H and (key == "" or o.data.get(key) == val): return o
+	for o: WorldObject in Game.world.of(id): if (key == "" or o.data.get(key) == val): return o
 	return null
 
 static func _make(t: Node, out: String, at: String, bring: Dictionary, tools: Array = []) -> void:
@@ -237,7 +237,7 @@ static func _light(k: Pack, t: Node) -> void:
 	Hazard.clear()
 	for id: String in ["squid"]: pass
 	var up := _obj("shoal_ladder")
-	for o in Game.world.objects: if o.id == "ladder_up" and Vector2i(o.data.to[0], o.data.to[1]) == up.tile + Vector2i(0, 1): p.teleport(o.tile + Vector2i(0, 1)); p.interact(o, "Climb-up")
+	for o: WorldObject in Game.world.of("ladder_up"): if Vector2i(o.data.to[0], o.data.to[1]) == up.tile + Vector2i(0, 1): p.teleport(o.tile + Vector2i(0, 1)); p.interact(o, "Climb-up")
 	t.ticks(4)
 	t.check(Game.world.is_in("The Long Shoal"), "the far end comes out on the Long Shoal, at %s" % p.tile)
 	Game.inv.fill(null)
