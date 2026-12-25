@@ -18,6 +18,9 @@ const TRACK := ["#93805a", "#87744f", 26, 2.0]    # the same path outside a town
 const BLUR := 3
 const AROUND: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]
 const SIDE := MapData.CHUNK
+const POOL := -0.4    # how far down the sides of a pool in a cave can be seen
+const HEM := [0.07, 0.17, 0.25]    # where a carpet's hem stops, and where its thread starts and stops
+const THREAD := Color("#d8a850")
 const TREES := {"tree": 0.13, "hazel": 0.12, "oak": 0.17, "willow": 0.17, "maple": 0.13, "yew": 0.17, "elder": 0.13, "pine": 0.13, "palm": 0.05, "dead_tree": 0.05}
 
 var map: MapData
@@ -82,6 +85,7 @@ class Piece:
 
 	func steps() -> Array[Callable]:
 		var out: Array[Callable] = []
+		if oz >= MapData.SURFACE_H: for d: Array in map.discs: if d[4] == zone and Rect2i(ox, oz, bw, bh).has_point(Vector2i(int(d[0]), int(d[1]))): out.append(_rim.bind(d))
 		for k in range(0, th, 8): out.append(_paints.bind(k, mini(th, k + 8)))
 		for k in range(0, th, 8): out.append(_along.bind(k, mini(th, k + 8)))
 		for k in range(0, bh + 1, 6): out.append(_down.bind(k, mini(bh + 1, k + 6)))
@@ -167,8 +171,100 @@ class Piece:
 			var k: int = (j + q.y) * kw + i + q.x
 			var col := paint[paint_of] if paint_of >= 0 else soft[k]
 			var s := 1.0 - minf(0.55, dark[k])
-			v.append(Vector3(i + q.x, map.heights[(z + q.y) * g.vw + x + q.x], j + q.y)); nm.append(norm[k]); uv.append(Vector2(x + q.x, z + q.y) / wide); c.append(Color(col.r * s, col.g * s, col.b * s, a))
+			var y := map.heights[(z + q.y) * g.vw + x + q.x]
+			v.append(Vector3(i + q.x, y, j + q.y)); nm.append(norm[k]); uv.append(Vector2(x + q.x, z + q.y) / wide); c.append(Color(col.r * s, col.g * s, col.b * s, a))
 		for n: int in list: ix.append(from + n)
+
+	## Four corners, clockwise as seen from the side that shows. shade is how dark the first two and the last two are.
+	func _quad(at: Array, way: Vector3, col: Color, look: Array, shade := Vector2.ONE) -> void:
+		var from := v.size()
+		var a := float(look[2]) * 8.0 / 255.0
+		for k in 4:
+			var q: Vector3 = at[k]
+			var s := shade.x if k < 2 else shade.y
+			v.append(q); nm.append(way); c.append(Color(col.r * s, col.g * s, col.b * s, a))
+			uv.append((Vector2(q.x + ox, q.z + oz) if way.y > 0.5 else Vector2(q.x + ox + q.z + oz, -q.y)) / float(look[3]))
+		for n: int in [0, 1, 2, 0, 2, 3]: ix.append(from + n)
+
+	## A carpet has a dark hem, and a line of thread a little way in from it. The tile is cut up where the thread runs.
+	func _carpet(i: int, j: int, t: int, me: int) -> bool:
+		var x := ox + i
+		var z := oz + j
+		var out := {}
+		for d in Paths.STEPS: if _ends(x, z, d, t): out[d] = true
+		if out.is_empty(): return false
+		var xs := _cuts(out.keys().any(func(d: Vector2i) -> bool: return d.x < 0), out.keys().any(func(d: Vector2i) -> bool: return d.x > 0))
+		var zs := _cuts(out.keys().any(func(d: Vector2i) -> bool: return d.y < 0), out.keys().any(func(d: Vector2i) -> bool: return d.y > 0))
+		var look := g._look(t, x, z)
+		var plain := paint[me]
+		var y := map.heights[z * g.vw + x]
+		for b in zs.size() - 1: for a in xs.size() - 1:
+			var mid := Vector2(xs[a] + xs[a + 1], zs[b] + zs[b + 1]) / 2.0
+			var near := 1.0
+			for d: Vector2i in out: near = minf(near, maxf(0.0 if d.x == 0 else (mid.x if d.x < 0 else 1.0 - mid.x), 0.0 if d.y == 0 else (mid.y if d.y < 0 else 1.0 - mid.y)))
+			var col := plain.darkened(0.42) if near < HEM[0] else (THREAD if near > HEM[1] and near < HEM[2] else plain)
+			var s := 1.0 - minf(0.55, dark[j * kw + i])
+			_quad([Vector3(i + xs[a], y, j + zs[b]), Vector3(i + xs[a + 1], y, j + zs[b]), Vector3(i + xs[a + 1], y, j + zs[b + 1]), Vector3(i + xs[a], y, j + zs[b + 1])], Vector3.UP, col, look, Vector2(s, s))
+		return true
+
+	func _cuts(low: bool, high: bool) -> Array:
+		var l: Array = [0.0]
+		if low: l.append_array(HEM)
+		if high: l.append_array([1.0 - HEM[2], 1.0 - HEM[1], 1.0 - HEM[0]])
+		return l + [1.0]
+
+	## Whether a carpet stops on this side. One that goes right up to a wall has its hem under the skirting board.
+	func _ends(x: int, z: int, d: Vector2i, t: int) -> bool:
+		if not map.inside(x + d.x, z + d.y): return false
+		var o := map.g(x + d.x, z + d.y)
+		if o == t or o == T.VOID: return false
+		if d.x != 0 and d.y != 0: return map.g(x + d.x, z) == t and map.g(x, z + d.y) == t
+		return not map.walls[map.idx(x, z)] & {Vector2i(0, -1): MapData.N, Vector2i(0, 1): MapData.S, Vector2i(1, 0): MapData.E, Vector2i(-1, 0): MapData.WW}[d]
+
+	## A pool in a laid floor has sides, and a kerb of the same stone. A wooden floor just ends in a beam.
+	func _kerb(i: int, j: int, d: Vector2i) -> void:
+		var x := ox + i + d.x
+		var z := oz + j + d.y
+		var t := map.g(x, z)
+		var wood := t in [T.WOOD, T.DARKWOOD]
+		var wide := 0.12 if wood else 0.24
+		var top := 0.04 if wood else 0.09
+		var along := Vector2i(absi(d.y), absi(d.x))
+		var look := g._look(t, x, z)
+		var col := g._paint(x, z, t)
+		col = col.darkened(0.25) if wood else col.lightened(0.10)
+		# From one end to the other. A corner of the pool belongs to the kerbs on the north and south.
+		var a := Vector2(maxi(d.x, 0), maxi(d.y, 0))
+		var b := a + Vector2(along)
+		if d.x == 0:
+			if _laid(ox + i - 1, oz + j) and _laid(x - 1, z): a.x -= wide
+			if _laid(ox + i + 1, oz + j) and _laid(x + 1, z): b.x += wide
+		var o := Vector2(i, j)
+		a += o; b += o
+		var back := Vector2(d) * wide
+		var way := Vector3(-d.x, 0, -d.y)
+		var up := func(p: Vector2, y: float) -> Vector3: return Vector3(p.x, y, p.y)
+		var turn := d in [Vector2i(0, -1), Vector2i(1, 0)]
+		var l := b if turn else a
+		var r := a if turn else b
+		# The top, the side over the floor, and the side that goes down into the water.
+		_quad([up.call(l + back, top), up.call(l, top), up.call(r, top), up.call(r + back, top)], Vector3.UP, col, look)
+		_quad([up.call(l + back, top), up.call(r + back, top), up.call(r + back, 0.0), up.call(l + back, 0.0)], -way, col, look, Vector2(0.9, 0.7))
+		_quad([up.call(r, top), up.call(l, top), up.call(l, POOL), up.call(r, POOL)], way, col, look, Vector2(0.8, 0.3))
+
+	func _laid(x: int, z: int) -> bool: return map.inside(x, z) and g._hard[map.g(x, z)] == 1 and map.g(x, z) != T.VOID
+
+	## The edge of a round floor, which goes on under the wall instead of stopping at the last whole square.
+	func _rim(d: Array) -> void:
+		var look := g._look(d[3], int(d[0]), int(d[1]))
+		var col := g._paint(int(d[0]), int(d[1]), d[3])
+		for k in 48:
+			var a := Vector2.from_angle(k * TAU / 48.0)
+			var b := Vector2.from_angle((k + 1) * TAU / 48.0)
+			if minf(absf(a.y), absf(b.y)) * d[2] < d[5]: continue
+			var o := Vector2(d[0] - ox, d[1] - oz)
+			var q := [o + a * d[2], o + b * d[2], o + b * (d[2] - 1.8), o + a * (d[2] - 1.8)]
+			_quad(q.map(func(p: Vector2) -> Vector3: return Vector3(p.x, -0.03, p.y)), Vector3.UP, col, look, Vector2(0.62, 0.95))
 
 	func _lay(top: int, bottom: int) -> void:
 		var vw := g.vw
@@ -177,10 +273,12 @@ class Piece:
 			var z := oz + j
 			if not map.inside(x, z): continue
 			var t := map.g(x, z)
-			if t == T.VOID or (t == T.WATER and g._deep(x, z)): continue
 			if zone > 0 and map.zone_ids[z * MapData.W + x] != zone: continue
+			if t == T.WATER and z >= MapData.SURFACE_H: for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: if _laid(x + d.x, z + d.y): _kerb(i, j, d)
+			if t == T.VOID or (t == T.WATER and g._deep(x, z)): continue
 			var hard := g._hard[t] == 1
 			var me := (j + BLUR) * tw + i + BLUR
+			if (t == T.CARPET or t == T.BLUECARPET) and _carpet(i, j, t, me): continue
 			if not hard and not g.indoors[map.idx(x, z)]:
 				# A path on two sides that meet: the corner between them belongs to the path.
 				var n := map.g(x, z - 1); var s := map.g(x, z + 1); var w := map.g(x - 1, z); var e := map.g(x + 1, z)

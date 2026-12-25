@@ -79,6 +79,8 @@ func hill(cx: float, cz: float, rx: float, rz: float, by: float) -> void: m.hill
 ## Keeps an area level, for squares and camps.
 func level(x: int, z: int, rw: int, rh: int) -> void: for j in rh: for i in rw: if m.inside(x0 + x + i, z0 + z + j): m.flat[m.idx(x0 + x + i, z0 + z + j)] = 1
 func dock(x: int, z: int, rot := 0) -> void: m.dock(x0 + x, z0 + z, rot)
+## A round floor: see MapData.discs.
+func disc(x: float, z: float, r: float, t: int, waist := 0.0) -> void: m.discs.append([x0 + x, z0 + z, r, t, zone, waist])
 func tint_water(x: float, z: float, r: float, col: String) -> void: m.water_tints.append([x0 + x, z0 + z, r, col])
 
 # ---------------------------------------------------------------- things

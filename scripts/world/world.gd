@@ -199,7 +199,9 @@ func _paint_sky(delta: float) -> void:
 	var high := sin(f * PI) * 0.16 + 0.07
 	sky.set_shader_parameter("sun_way", Vector3(sin(deg_to_rad(turn)), high, -cos(deg_to_rad(turn))))
 	sky.set_shader_parameter("dark", dark)
-	sky.set_shader_parameter("shut", 1.0 if in_depths else 0.0)
+	var out := climate == "lamp"    # the top of the lighthouse is kept with the caves, but the sky goes all the way round it
+	sky.set_shader_parameter("shut", 1.0 if in_depths and not out else 0.0)
+	if is_instance_valid(_view): _view.visible = out; _pool_water.visible = not out
 	var want: float = {"fair": 0.47, "haze": 0.40, "rain": 0.72, "storm": 0.80, "mist": 0.30, "snow": 0.66, "dust": 0.25}.get(Weather.shown, 0.47)
 	_cover = move_toward(_cover, want, delta * 0.05 if Weather.held == "" else 1.0)
 	sky.set_shader_parameter("cover", _cover)
@@ -264,6 +266,61 @@ func _pools() -> void:
 	sm.set_shader_parameter("bright", 0.45)
 	mi.material_override = sm
 	depths.add_child(mi)
+	_pool_water = mi
+	_outlook()
+
+var _pool_water: MeshInstance3D
+var _view: Node3D
+## What can be seen from the top of the lighthouse: the tower going down, the rock that it stands on, and the sea.
+func _outlook() -> void:
+	const DROP := 17.0
+	var at := Vector3.INF
+	for q in map.zones: if q.name == "The Gull Rock Light": at = Vector3(q.rect.position.x + 8.5, 0, q.rect.position.y + 7.5)
+	if at == Vector3.INF: return
+	_view = Node3D.new()
+	_view.position = at
+	_view.visible = false
+	depths.add_child(_view)
+	var sea := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(240, 240)
+	sea.mesh = plane
+	sea.position.y = -DROP
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://scripts/world/water.gdshader")
+	var none := ImageTexture.create_from_image(Image.create_empty(2, 2, false, Image.FORMAT_L8))
+	sm.set_shader_parameter("shore", none)
+	sm.set_shader_parameter("shore_wide", none)
+	sm.set_shader_parameter("origin", Vector2(at.x, at.z))
+	sea.material_override = sm
+	_view.add_child(sea)
+	for k in 6:
+		var band := MeshInstance3D.new()
+		var tube := CylinderMesh.new()
+		tube.radial_segments = 32; tube.rings = 1; tube.cap_top = false; tube.cap_bottom = false
+		tube.top_radius = 5.98 + k * 0.16; tube.bottom_radius = 5.98 + (k + 1) * 0.16; tube.height = DROP / 6.0
+		band.mesh = tube
+		band.position.y = -DROP / 6.0 * (k + 0.5) - 0.05
+		band.material_override = Models.tinted(Color("#e9e2d2") if k % 2 == 0 else Color("#b8432f"))
+		_view.add_child(band)
+	# The island is as flat as it is on the map: sand, grass, the three willows, and the stacks that boats go round.
+	for l: Array in [[Vector3(-3.0, 0.1, 3.0), 15.0, 17.0, 0.9, "#cdb87c"], [Vector3(-3.5, 0.55, 2.5), 11.0, 12.0, 0.5, "#74853c"]]:
+		var land := MeshInstance3D.new()
+		var disc := CylinderMesh.new()
+		disc.radial_segments = 17; disc.rings = 1; disc.cap_bottom = false
+		disc.top_radius = l[1]; disc.bottom_radius = l[2]; disc.height = l[3]
+		land.mesh = disc
+		land.position = l[0] - Vector3(0, DROP, 0)
+		land.scale = Vector3(1.15, 1.0, 0.85)
+		land.material_override = Models.tinted(Color(l[4]))
+		_view.add_child(land)
+	for r: Array in [["tree_willow", -10.5, 5.5, 1.1, 0.8], ["tree_willow", -7.5, 9.0, 0.9, 0.8], ["tree_willow", 2.5, 9.5, 1.0, 0.8], ["bush", -11.0, 1.0, 1.4, 0.8], ["bush", 5.5, 7.0, 1.2, 0.8], ["sea_stack", 16.0, 9.0, 1.3, -0.2], ["sea_stack", 18.5, 6.0, 0.8, -0.2], ["sea_stack", -21.0, -4.0, 1.4, -0.2], ["sea_stack", 9.0, -15.0, 1.6, -0.2], ["sea_stack", -8.0, 21.0, 1.1, -0.2]]:
+		var thing := MeshInstance3D.new()
+		thing.mesh = Models.prop(r[0])
+		thing.position = Vector3(r[1], r[4] - DROP, r[2])
+		thing.scale = Vector3.ONE * float(r[3])
+		thing.rotation.y = r[1]
+		_view.add_child(thing)
 
 func _layer(z: int) -> Node3D: return depths if z >= MapData.SURFACE_H else surface
 

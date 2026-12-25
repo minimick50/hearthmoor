@@ -331,6 +331,7 @@ static func _under(m: MapData, p: Plot) -> void:
 	q.cave_walls("cavewall", 1.05, 1.35)
 	for k in 10: if k != 5: q.put("hung_roots", 15.5 + sin(k * TAU / 10) * 12.0, 15.5 - cos(k * TAU / 10) * 12.0, k * 36, 1.2, 0, true)
 	for a: Array in [[5.5, 15.5], [25.5, 15.5], [15.5, 4.5], [9.5, 24.5], [21.5, 24.5]]: q.put("ruin_lantern", a[0], a[1], 0, 1, 0, true)
+	q.dress(["fern", "grass_tuft", "grass_tuft", "cave_mushrooms", "flowers", "pebbles"], 3, 3, 25, 25, 70, [T.DIRT, T.MOSS], false, 0.7, 1.2)
 	for i in TAPS.size(): q.obj("pot_tap", TAPS[i][0], TAPS[i][1], TAPS[i][2], {"n": i})
 	u.obj("pot_crack", 44, 6, 3, {"to": q.to(15, 24)})
 	q.obj("pot_way_out", 17, 26, 2, {"to": u.to(43, 6)})

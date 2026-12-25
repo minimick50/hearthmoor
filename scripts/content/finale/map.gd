@@ -290,6 +290,9 @@ static func _inside(m: MapData, p: Plot) -> void:
 	h.obj("great_grate", 25, 28, 3)
 	h.obj("halves_table", 13, 30)
 	for a: Array in [["candle_stand", 8.5, 26.5, 0], ["candle_stand", 21.5, 26.5, 0], ["candle_stand", 8.5, 35.5, 0], ["candle_stand", 21.5, 35.5, 0], ["ledger_stack", 6.5, 36.5, 0], ["ledger_stack", 24.5, 36.5, 30]]: h.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	for a: Array in [["clerk_desk", 9.5, 28.5, 90], ["clerk_desk", 9.5, 32.5, 90], ["clerk_desk", 20.5, 28.5, -90], ["clerk_desk", 20.5, 32.5, -90], ["f_globe_1", 18.0, 36.5, 0], ["f_chair_2", 23.5, 26.5, 215], ["f_chair_2", 23.5, 31.5, -35], ["hat_stand", 24.5, 24.5, 0],
+		["ledger_stack", 11.5, 24.5, 15], ["ledger_stack", 17.4, 24.4, 60], ["ledger_stack", 5.4, 35.0, 100], ["ledger_stack", 10.4, 36.4, 40]]: h.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	for a: Array in [["painting", 12.4, 23.12, 0], ["painting", 17.6, 23.12, 0]]: h.put(a[0], a[1], a[2], a[3])
 	h.obj("hall_gate_b", 14, 21)
 	# the hall of sums
 	for z in [9, 12, 15]: for x in [7, 10, 18, 21]: h.put("clerk_desk", x + 0.5, z + 0.5, 0, 1, 0, true)

@@ -52,7 +52,7 @@ func recipes() -> void:
 func gifts() -> Array: return ["rhea_helm", "wisp_jar", "wisp_lantern"]
 
 func build(m: MapData) -> void:
-	var u := m.cave(UP, 26, 18, "town", "mild")
+	var u := m.cave(UP, 26, 18, "town", "hall")
 	preload("res://scripts/content/finale/map.gd")._room(u, 2, 3, 22, 12, T.WOOD, [], [])
 	u.rect(16, 4, 7, 10, T.TILES)
 	u.rect(8, 7, 6, 4, T.CARPET)

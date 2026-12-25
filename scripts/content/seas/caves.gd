@@ -138,9 +138,10 @@ static func _tubes(p: Plot) -> void:
 ## The top of the lighthouse. The sky goes all the way round.
 static func _lamp(p: Plot) -> void:
 	p.blob(8.5, 7.5, 5.2, 5.2, T.WOOD, 0.0)
+	p.disc(8.5, 7.5, 5.95, T.WOOD)
 	p.obj("lens_lamp", 7, 6)
-	for k in 29:
-		var a := k * TAU / 29.0
-		p.put("sea_window", 8.5 + cos(a) * 5.35, 7.5 + sin(a) * 5.35, 90 - rad_to_deg(a), 1.12)
+	for k in 32:
+		var a := k * TAU / 32.0
+		p.put("sea_window", 8.5 + cos(a) * 5.95, 7.5 + sin(a) * 5.95, 90 - rad_to_deg(a), 1.12)
 	_solid(p, [["f_chair_1", 5.5, 9.5, 30], ["barrel", 11.5, 5.5], ["table", 11.5, 9.5]])
 	p.put("rug", 8.5, 10.0, 90)

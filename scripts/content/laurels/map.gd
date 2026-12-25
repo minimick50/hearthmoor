@@ -88,7 +88,7 @@ static func build(m: MapData) -> void:
 	c.link("la_door", 38, 22, 0, g, "la_door_back", 12, 21, 0, [0, 1], [0, -1])
 	g.blob(13, 11, 12, 10, T.DARKWOOD, 0.05, -1, 3.0)
 	g.rect(11, 19, 4, 3, T.DARKWOOD)
-	g.blob(13, 10.5, 7, 6, T.CARPET, 0.04)
+	g.blob(13, 10.5, 7.3, 6.3, T.CARPET, 0.0)
 	for a: Array in [["ember_hearth", 13, 1], ["la_armchair", 8, 3], ["la_teatable", 10, 3], ["bookshelf", 18, 2], ["big_slippers", 20, 5], ["strongbox", 4, 7], ["strongbox", 5, 5], ["candle_ring", 22, 13]]: g.put(a[0], a[1] + 0.5, a[2] + 0.5, 180 if a[0] == "la_armchair" else 0, 1.6 if a[0] == "la_armchair" else 1.0, 0, a[0] != "candle_ring")
 	for a: Array in [[2, 12], [23, 10], [6, 19], [20, 19]]: g.put("torch", a[0] + 0.5, a[1] + 0.5, 0, 1, 0, true)
 	g.npc("la_grizelda", 11, 9, 0)

@@ -67,6 +67,8 @@ var firm := {}
 var hills: Array[Array] = []
 ## Coloured water: x, z, radius, colour.
 var water_tints: Array[Array] = []
+## Round floors: the middle, radius, kind of floor, number of the cave, and how much of the middle has no edge. The squares stop short of a round wall, and this fills in what's left.
+var discs: Array[Array] = []
 var rng := RandomNumberGenerator.new()
 ## What lies about on cave floors.
 const LITTER := ["pebbles", "pebbles", "bone_bits", "cave_mushrooms", "pebbles", "twig"]
@@ -826,7 +828,7 @@ func _heights() -> void:
 		if t == T.LAVA:
 			for c: Array in corners: heights[(z + c[1]) * vw + x + c[0]] = -0.18
 		elif z >= SURFACE_H and t == T.WATER:
-			for c: Array in corners: if not soft.has((z + c[1]) * vw + x + c[0]): heights[(z + c[1]) * vw + x + c[0]] = -0.75
+			for c: Array in corners: if not soft.has((z + c[1]) * vw + x + c[0]): heights[(z + c[1]) * vw + x + c[0]] = 0.0 if _paved(x + c[0], z + c[1]) else -0.75
 	# Raise the bank where a bridge or dock meets the land.
 	for z in H: for x in W:
 		if g(x, z) == T.DOCK:
@@ -835,6 +837,13 @@ func _heights() -> void:
 					for c: Array in corners:
 						for e: Array in corners:
 							if x + c[0] == x + d[0] + e[0] and z + c[1] == z + d[1] + e[1]: heights[(z + c[1]) * vw + x + c[0]] = 0.0
+
+## Whether a laid floor comes right up to this corner. It stays level there, and has a kerb.
+func _paved(x: int, z: int) -> bool:
+	for k: Vector2i in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		var t := g(x + k.x, z + k.y)
+		if t in HARD and t != T.VOID: return true
+	return false
 
 ## How much the hills lift each corner. Falls to nothing near water, and is even across every level piece of ground.
 func _rise() -> PackedFloat32Array:
@@ -1220,7 +1229,7 @@ func _sort_decor() -> void:
 			chunks[key][model] = rows
 
 # ---------------------------------------------------------------- the saved copy
-const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "decks", "water_tints", "steps", "area_ids", "sea_steps", "sea_areas", "chunks", "dry"]
+const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "decks", "water_tints", "discs", "steps", "area_ids", "sea_steps", "sea_areas", "chunks", "dry"]
 
 ## A fingerprint of everything that shapes the map. Empty in an exported game, where the scripts are not readable as text.
 ## A number that changes when the caves and upper floors are laid out differently, as they are in most new versions.

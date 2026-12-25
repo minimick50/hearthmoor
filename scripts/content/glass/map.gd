@@ -254,8 +254,8 @@ static func _floor(m: MapData, n: int) -> Plot:
 	if n == 6:
 		# Two ledges, and nine rows of floor that may not be there.
 		for z in range(8, 17): for x in size: if x < 8 or x > 16: f.rect(x, z, 1, 1, T.VOID)
-	elif n in [2, 5, 8, 9]: _round(f, c, c, 3.4 if not big else 5.0, func(x: int, z: int) -> void: f.rect(x, z, 1, 1, {2: T.BLUECARPET, 5: T.ICE, 8: T.MARBLE, 9: T.BLUECARPET}[n]))
-	_walls(f, c, n)
+	elif n in [2, 5, 8, 9]: _round(f, c, c, 3.4 if not big else 4.7, func(x: int, z: int) -> void: f.rect(x, z, 1, 1, {2: T.BLUECARPET, 5: T.ICE, 8: T.MARBLE, 9: T.BLUECARPET}[n]))
+	_walls(f, c, n, r, kind)
 	for a: Array in ([[5.5, 9.5], [19.5, 9.5], [7.5, 18.5], [17.5, 18.5]] if not big else [[5.5, 8.5], [22.5, 8.5], [6.5, 21.5], [21.5, 21.5]]): if f.g(int(a[0]), int(a[1])) != T.VOID: f.put("candle_stand", a[0], a[1], 0, 1, 0, true)
 	match n:
 		1:
@@ -297,16 +297,22 @@ static func _floor(m: MapData, n: int) -> Plot:
 			f.npc("glass_oriel", 13, 12, 0)
 	return f
 
-static func _walls(f: Plot, c: int, n: int) -> void:
-	for z in range(-1, f.h + 1): for x in range(-1, f.w + 1):
-		if f.g(x, z) != T.VOID: continue
-		for d: Vector2i in Paths.STEPS:
-			if f.g(x + d.x, z + d.y) == T.VOID: continue
-			var to := Vector2(x + 0.5, z + 0.5) - Vector2(c + 0.5, c + 0.5)
-			var model := "glass_wall_low" if to.y > 2.5 else ("glass_wall_window" if (x * 5 + z * 3) % 4 == 0 else "glass_wall")
-			if n == 6 and absf(to.y) < 4.0: model = "glass_wall_low"
-			f.put(model, x + 0.5, z + 0.5, rad_to_deg(atan2(-to.x, -to.y)))
-			break
+static func _walls(f: Plot, c: int, n: int, r: float, kind: int) -> void:
+	var out := r + 0.9
+	var mid := Vector2(c + 0.5, c + 0.5)
+	var many := roundi(TAU * out / 1.5)
+	# The sixth floor is two ledges with a bridge between them, so its wall comes in at the waist.
+	var waist := 4.15 if n == 6 else 0.0
+	f.disc(mid.x, mid.y, out, kind, waist)
+	for k in many:
+		var a := k * TAU / many
+		var to := Vector2(sin(a), -cos(a)) * out
+		if absf(to.y) < waist: continue
+		f.put("glass_wall_low" if to.y > 2.5 else ("glass_wall_window" if k % 4 == 0 else "glass_wall"), mid.x + to.x, mid.y + to.y, rad_to_deg(atan2(-to.x, -to.y)))
+	if n != 6: return
+	for side: int in [-1, 1]:
+		for k in 6: f.put("glass_wall_low", mid.x + side * 4.85, mid.y - 3.6 + k * 1.44, 90)
+		for up: int in [-1, 1]: for k in 3: f.put("glass_wall_low", mid.x + side * (5.55 + k * 1.3), mid.y + up * waist, 0)
 
 # ---------------------------------------------------------------- under the ground
 static func _under(m: MapData, p: Plot) -> void:
