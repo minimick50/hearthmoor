@@ -389,7 +389,7 @@ func arrange() -> void:
 	check(House.fits("bookcase", 74, 31, 0) == "", "there's still a way round")
 	Game.house.at["bookcase"] = [74, 31, 0]; Game.house.at["sink"] = [74, 34, 0]
 	check(House.fits("strongbox", 74, 33, 0) == "", "a wall of cupboards is all right as long as there's a way past")
-	Game.house.built["globe"] = 1
+	Game.house.built["globe"] = 1; Game.house.built["anvil"] = 1; Game.house.at["anvil"] = [76, 31, 0]
 	check(House.fits("globe", 74, 30, 0) != "", "and not when there isn't: %s" % House.fits("globe", 74, 30, 0))
 	# It is all in the save
 	Game.house.at = {}; House.put("sink", 71, 31, 1)

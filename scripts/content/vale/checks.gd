@@ -63,6 +63,8 @@ static func run(k: Pack, t: Node) -> void:
 		for i in 6: var at_ := Hunts._landing(p.tile, 4, 7); if at_ == Vector2i(-1, -1) or maxi(absi(at_.x - p.tile.x), absi(at_.y - p.tile.y)) < 3: none += 1
 		t.check(none == 0, "there's always somewhere for her to come down near \"%s\"" % r[2])
 	seed(11)
+	# Her best places are in hard country, and a beginner dies there now and then, which is no fault of hers.
+	for sk: String in ["hitpoints", "defence"]: Game.xp[sk] = float(DB.xp_for(DB.TOP))
 	for tier: String in Hunts.DIG:
 		p.teleport(Vector2i(63, 76)); t.ticks(2)
 		Game.inv.fill(null)
