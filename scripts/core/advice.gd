@@ -15,6 +15,8 @@ static func list() -> Array:
 		if Hearth.owed() > 0 and Hearth.site() == "": out.append(["tinderbox", "Choose what the town makes next", "The Hearth in Hearthmoor has grown.", HearthView.open])
 		elif Hearth.site() != "": out.append(["hammer", "Help them make %s" % Hearth.MAKE[Hearth.site()].name, "It still wants %s." % Hearth.wanted(), HearthView.open])
 		if int(Hearth.all().sat) != Hearth.today(): out.append(["tinderbox", "Sit by the Hearth", "Once a day. It picks a few skills, and you learn them faster.", HearthView.open])
+	var owed: Array = Favours.everybody().filter(func(k: String) -> bool: return not Favours.asked(k))
+	if not owed.is_empty(): out.append(["honey", "%s %s you a favour" % [DB.NPCS[owed[0]].name if owed.size() == 1 else "%d people" % owed.size(), "owes" if owed.size() == 1 else "owe"], "Everybody you've helped can be asked, once a day.", func() -> void: win.open_favours()])
 	var ripe := {}
 	var asking: Array = []
 	for o in Game.world.objects:

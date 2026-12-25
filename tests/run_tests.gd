@@ -992,7 +992,40 @@ func talk(id: String, picks: Dictionary) -> void:
 	Game.hud.auto_talk = Callable()
 	check(Game.hud.cur_talk == null, "conversation with %s ends" % id)
 
+## Everybody whose quest is finished can be asked for a favour, once a day, and gives something that really exists.
+func favours() -> void:
+	fresh(1)
+	check(Favours.everybody().is_empty() and not npc("baker").options().has("Ask-a-favour"), "nobody owes a stranger anything")
+	for q: String in DB.QUESTS: if DB.QUESTS[q].has("giver"): check(Favours.WHAT.has(DB.QUESTS[q].giver), "%s has something to give for %s" % [DB.QUESTS[q].giver, q])
+	for k: String in Favours.WHAT:
+		var r: Array = Favours.WHAT[k]
+		check(DB.NPCS.has(k) and DB.QUESTS.values().any(func(q: Dictionary) -> bool: return q.get("giver", "") == k), "%s gives a quest" % k)
+		for g: Array in r[2]: check(DB.items.has(g[1] if r.size() > 4 else g[0]), "%s gives something real: %s" % [k, g])
+		check(r.size() < 5 or r[4] in DB.SKILLS and int(r[2][0][0]) == 1, "%s has something for everybody" % k)
+	Game.quests["cake"] = 100
+	check(Favours.everybody() == ["baker"] and npc("baker").options().slice(0, 2) == ["Talk-to", "Ask-a-favour"], "Marla owes one: %s" % [npc("baker").options()])
+	var ask := func(id: String) -> void:
+		var n := npc(id); near(n)
+		Game.hud.auto_talk = func(o: Array) -> int: return o.size() - 1
+		p.interact(n, "Ask-a-favour"); ticks(3)
+		for i in 30: await get_tree().process_frame
+		Game.hud.auto_talk = Callable()
+	await ask.call("baker")
+	check(Game.count("bread") == 4 and Favours.asked("baker") and not npc("baker").options().has("Ask-a-favour"), "four loaves, and that's it for today: %d" % Game.count("bread"))
+	Game.clock += Hours.LONG
+	check(Favours.ready("baker"), "tomorrow is another day")
+	fresh(60); Game.inv.fill(null)
+	for q: String in DB.QUESTS: Game.quests[q] = 100
+	Game.hp = 3; Game.prayer_points = 0; Game.energy = 5.0
+	await ask.call("damper")
+	check(Game.hp == Game.max_hp() and Game.prayer_points >= Game.lvl("prayer") and Game.energy > 90.0, "the Prior's chimney does you good all over")
+	await ask.call("slayer_master")
+	check(int(Game.boosts.attack) == 8, "three favours from Rhea are worth more than one: %d" % int(Game.boosts.attack))
+	check(Favours.everybody().size() == Favours.WHAT.size() and Favours.everybody().all(func(k: String) -> bool: return Favours.where(k) != ""), "everybody can be found")
+	Game.hud.windows.open_favours(); check(Game.hud.windows.win != null, "and there's a list of them"); Game.hud.close_windows()
+
 func test_quests() -> void:
+	await favours()
 	fresh(70)
 	await talk("priest", {})
 	check(Game.quests.king == 0, "final quest is locked at first")

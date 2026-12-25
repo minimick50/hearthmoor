@@ -591,6 +591,27 @@ func open_next() -> void:
 		Ui.label(row, cut.call(q[2], 16), Vector2(48, 26), Color("#3a3020"), 16)
 		if q[3].is_valid(): Ui.button(row, "Show", Rect2(438, 9, 70, 30), q[3], 17)
 
+# ---------------------------------------------------------------- who owes you what
+func open_favours() -> void:
+	var l := Favours.everybody()
+	open("favours", "Who owes you a favour", Vector2(560, 480), "parchment")
+	var able := l.filter(func(k: String) -> bool: return not Favours.asked(k)).size()
+	Ui.label(win, "Everybody that you've helped. %s to one of them and ask, once a day. %s" % ["Press and hold" if Fingers.used else "Right-click", "%d of %d can be asked today." % [able, l.size()]] if not l.is_empty() else "Nobody, yet. Finish somebody's quest, and they won't forget it.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(14, 66, 532, 400))
+	v.add_theme_constant_override("separation", 0)
+	for k: String in l:
+		var row := Control.new()
+		row.custom_minimum_size.y = 46
+		v.add_child(row)
+		var no := Favours.asked(k)
+		var g := Favours.gift(k)
+		var ic := Ui.icon(row, DB.icon(g[0][0]) if not g.is_empty() else load("res://assets/ui/heart.png"), Vector2(6, 7), 30)
+		if no: ic.modulate.a = 0.4
+		var n := Favours.owes(k)
+		Ui.label(row, DB.NPCS[k].name if k != "hesper_frog" else DB.NPCS["hesper"].name, Vector2(48, 3), Color("#7f0000") if not no else Color("#8a7a5c"), 18)
+		Ui.label(row, "%s. %s" % [Favours.where(k), "One favour" if n == 1 else "%d favours" % n], Vector2(48, 23), Color("#3a3020") if not no else Color("#8a7a5c"), 16)
+		Ui.label(row, "Tomorrow" if no else "Can be asked", Vector2(380, 13), Color("#8a7a5c") if no else Color("#2f6a2a"), 16, 128, HORIZONTAL_ALIGNMENT_RIGHT)
+
 # ---------------------------------------------------------------- the monster book
 var _book_top := 0
 func open_beasts(id := "") -> void:
@@ -719,7 +740,10 @@ func open_quest(q: String) -> void:
 		l.add_theme_font_size_override("font_size", 18)
 		v.add_child(l)
 	for e: Array in Quest.journal(q): line.call(e[0], Color("#8a7a5c") if e[1] else Color.BLACK)
-	if Quest.done(q): line.call("Finished!", Color("#7f0000"))
+	if Quest.done(q):
+		line.call("Finished!", Color("#7f0000"))
+		var owes := Favours.key(d.get("giver", ""))
+		if owes != "": line.call("%s owes you %s. You can ask for one a day." % [DB.NPCS[owes].name, "a favour" if Favours.owes(owes) == 1 else "%d favours" % Favours.owes(owes)], Color("#2f6a2a"))
 	elif not Quest.started(q):
 		var n := Quest.needs(q)
 		if not n.is_empty(): line.call("You need:", Color("#7f0000"))

@@ -59,6 +59,10 @@ func ask(options: Array) -> int:
 	return 0
 
 func run(id: String, opt: String) -> void:
+	if opt == "Ask-a-favour":
+		await Favours.ask(self)
+		Game.hud.end_talk(self)
+		return
 	if await Packs.talk(self, id, opt):
 		Game.hud.end_talk(self)
 		return

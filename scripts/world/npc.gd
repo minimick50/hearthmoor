@@ -126,6 +126,7 @@ func options() -> Array:
 		o.insert(o.size() - 1, "Attack")
 		o.erase("Talk-to")
 		o.insert(0, "Talk-to")
+	if "Talk-to" in o and Favours.ready(id): o.insert(o.find("Talk-to") + 1, "Ask-a-favour")
 	return o
 
 func display_name() -> String: return def.disguise.name if hiding else (def.name + ", " + measure() if attackable() else def.name)

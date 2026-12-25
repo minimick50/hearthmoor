@@ -488,6 +488,8 @@ func refresh_quests() -> void:
 			head.text = "%d of %d done, %d favours" % [done, DB.QUESTS.size(), Game.quest_points()]
 			row.call("What next?", Color("#ffe060"), func() -> void: hud.windows.open_next())
 			row.call("The Hearth: %s" % (Hearth.title().to_lower() if Hearth.lit() else "out"), Color("#ffb050"), HearthView.open)
+			var owed := Favours.everybody()
+			if not owed.is_empty(): row.call("%d %s you a favour" % [owed.size(), "person owes" if owed.size() == 1 else "people owe"], Color("#b8e0a0"), func() -> void: hud.windows.open_favours())
 			if Field.on(): row.call("%s: %d of %d" % [DB.NPCS[Field.npc()].name, Field.answered(), Field.ASK.size()], Color("#ffb0a0"), Field.open)
 			for k in 4:
 				if groups[k].is_empty(): continue

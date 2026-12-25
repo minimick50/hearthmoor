@@ -570,7 +570,7 @@ static func _npc(n: Npc, opt: String) -> void:
 			var a := n as Adventurer
 			a.me.friend = opt == "Add friend"
 			Game.say("%s is %s your friends list." % [a.me.name, "now on" if a.me.friend else "no longer on"])
-		"Talk-to", "Assignment", "Trade with", "Team up":
+		"Talk-to", "Assignment", "Trade with", "Team up", "Ask-a-favour":
 			n.face_target = Game.player
 			Game.note("talk", n.id)
 			Talk.start(n, opt)
