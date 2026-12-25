@@ -157,7 +157,7 @@ func _cut() -> void:
 	if pick < 0: Game.say("You need a pickaxe."); return
 	if not Actions.need("mining", 60, "cut stone for a bridge"): return
 	if Game.free_slots() == 0: Game.say("You can't carry any more."); return
-	Game.player.model.hold(DB.TOOLS[pick] + "_pickaxe", "")
+	Game.player.model.hold(DB.TOOLS[Game.owned_tool("pickaxe")] + "_pickaxe", "")
 	Game.player.start("mine", 3, func() -> bool:
 		if Game.free_slots() == 0: Game.say("You can't carry any more."); return Actions._end_gather()
 		Sfx.play("mine", 0.6)

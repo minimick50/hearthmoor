@@ -467,6 +467,10 @@ func _build_recipes() -> void:
 		var base: int = [1, 12, 27, 47, 67, 82][i]
 		for f: Array in forge:
 			_r("smithing", mini(99, base + f[1]), 13.0 * (i + 1) * f[2], {TIERS[i] + "_bar": f[2]}, TIERS[i] + "_" + f[0], f[3], "anvil", ["hammer"], {"ticks": 5, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
+			if i == 0 or f[0] == "arrowtips": continue
+			# What somebody has already can be made over into the next metal. It takes half the bars, and what comes off a small thing is theirs to keep.
+			var bars := ceili(int(f[2]) / 2.0)
+			_r("smithing", mini(99, base + f[1]), 13.0 * (i + 1) * bars, {TIERS[i - 1] + "_" + f[0]: 1, TIERS[i] + "_bar": bars}, TIERS[i] + "_" + f[0], 1, "anvil", ["hammer"], {"ticks": 5, "event": "smith", "verb": "make over", "anim": "smith", "sfx": "smith", "old": true, "over": true}.merged({"returns": [TIERS[i - 1] + "_bar"]} if int(f[2]) == 1 else {}))
 		_r("smithing", mini(99, base + 3), 13.0 * (i + 1), {TIERS[i] + "_bar": 1}, "nails", [5, 10, 15, 25, 35, 50][i], "anvil", ["hammer"], {"ticks": 4, "event": "smith", "verb": "smith", "anim": "smith", "sfx": "smith"})
 	# Planks: the fee is paid in coins
 	for i in 6:

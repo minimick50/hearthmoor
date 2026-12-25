@@ -327,7 +327,8 @@ func offer_sell(id: String) -> void:
 # ---------------------------------------------------------------- making things
 func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 	list = list.duplicate()
-	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.level < b.level)
+	# What can be made out of something that you have already comes first.
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.level < b.level if a.has("over") == b.has("over") else a.has("over"))
 	var cols := mini(6, maxi(3, list.size()))
 	var rows := ceili(list.size() / float(cols))
 	var s := Vector2(cols * 84 + 44, minf(130 + rows * 94, 470))
@@ -340,17 +341,63 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(80, 88)
 		b.focus_mode = Control.FOCUS_NONE
-		var ok := Game.lvl(r.skill) >= int(r.level) and Actions.can_make(r)
+		var slow := Actions.slow(r)
+		var ok := slow > 0.0 and Actions.can_make(r)
 		var needs := ""
 		for i: String in r["in"]: needs += "\n" + Count.items(i, int(r["in"][i]))
-		b.tooltip_text = "%s\n%s level %d, %s XP%s" % [DB.item_name(r.out), DB.skill_name(r.skill), r.level, str(r.xp).trim_suffix(".0"), needs]
+		b.tooltip_text = "%s\n%s level %d, %s XP%s%s" % [DB.item_name(r.out) + (", made over" if r.has("over") else ""), DB.skill_name(r.skill), r.level, str(r.xp).trim_suffix(".0"), needs, "" if slow <= 1.0 else "\nIt'll take you %.1f times as long" % slow]
 		b.pressed.connect(func() -> void: var q := make_qty; hud.close_windows(); Actions.produce(r, q, at))
 		g.add_child(b)
 		var ic := Ui.icon(b, DB.icon(r.out), Vector2(20, 4), 40)
+		if r.has("over"): b.add_theme_stylebox_override("normal", Ui.button_box(Color("#8a4a1f"))); Ui.icon(b, DB.icon(r["in"].keys()[0]), Vector2(2, 2), 22); Ui.label(b, ">", Vector2(20, 0), Ui.YELLOW, 15)
 		if not ok: ic.modulate = Color(0.3, 0.3, 0.3)
 		Ui.label(b, DB.item_name(r.out), Vector2(2, 44), Color.WHITE if ok else Color("#a09080"), 15, 76, HORIZONTAL_ALIGNMENT_CENTER)
 		if r.qty > 1: Ui.label(b, "x%d" % r.qty, Vector2(4, 0), Ui.YELLOW, 15)
 	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, Game.INV_SIZE], make_qty, func(n: int) -> void: make_qty = n)
+
+# ---------------------------------------------------------------- a stall
+## Theirs along the top, yours underneath, and what your chances are.
+func open_swap(o: WorldObject, mine := "", pick := 0) -> void:
+	open("swap", o.def.name, Vector2(440, 424), "parchment")
+	Ui.label(win, "Take something, and leave something like it.", Vector2(20, 44), Color.BLACK, 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	var l := Swap.shelf(o)
+	for i in l.size():
+		var it: Dictionary = l[i]
+		var sold: bool = int(it.back) > 0
+		var s := ItemSlot.new()
+		s.frame = true
+		s.custom_minimum_size = Vector2(64, 60)
+		s.position = Vector2(220 - l.size() * 41 + i * 82 + 9, 74)
+		s.size = Vector2(64, 60)
+		s.selected = i == pick and not sold
+		s.dim = sold
+		s.put(it.id, int(it.n))
+		s.entries = func() -> Array: return [entry("Take", DB.item_name(it.id), func() -> void: open_swap(o, mine, i))]
+		win.add_child(s)
+		if sold: Ui.label(win, "yours", Vector2(s.position.x, 134), Color("#8a7a5c"), 15, 64, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "What will you leave?", Vector2(20, 158), Color("#7f0000"), 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(24, 184, 396, 142))
+	var g := GridContainer.new()
+	g.columns = 8
+	v.add_child(g)
+	var ids: Array = []
+	for e: Variant in Game.inv: if e != null and not e.id in ids and Swap.can_leave(e.id): ids.append(e.id)
+	for id: String in ids:
+		var s := ItemSlot.new()
+		s.custom_minimum_size = Vector2(46, 44)
+		s.put(id, Game.count(id))
+		s.selected = id == mine
+		s.entries = func() -> Array: return [entry("Leave", DB.item_name(id), func() -> void: open_swap(o, id, pick))]
+		g.add_child(s)
+	var free: bool = pick < l.size() and int(l[pick].back) == 0
+	var c := Swap.chance(o, l[pick].id, mine) if free and mine in ids else 0.0
+	var words := "You've nothing you could leave." if ids.is_empty() else ("They're watching you. Wait a bit." if Swap.watched(o) > 0 else ("Choose one of each." if c <= 0.0 else "%s (%d in 100)" % [Swap.say(c), roundi(c * 100.0)]))
+	Ui.label(win, words, Vector2(20, 334), Color.BLACK, 18, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.patch(win, "Swap them", Rect2(140, 366, 160, 40), func() -> void:
+		if c <= 0.0: return
+		if Game.player.busy > 0: return
+		Swap.swap(o, pick, mine)
+		if win_name == "swap": open_swap(o, mine if Game.has(mine) else "", pick if int(Swap.shelf(o)[pick].back) == 0 else (pick + 1) % Swap.SHELF), "ember", 19)
 
 # ---------------------------------------------------------------- skill guides
 ## Things to do that are not in any table: courses, locks, altars and the like.
@@ -366,7 +413,7 @@ static func unlocks(skill: String) -> Array:
 	var l: Array = []
 	for id: String in DB.items:
 		var it: Dictionary = DB.items[id]
-		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Carry " if it.equip.slot in ["weapon", "shield"] else ("Fire " if it.equip.slot == "ammo" else "Wear ")) + it.name.to_lower(), id])
+		if it.has("equip") and it.equip.req.has(skill): l.append([it.equip.req[skill], ("Grown into: " if Fit.grows(it) else "Wear ") + it.name.to_lower(), id])
 	for r in DB.recipes: if r.skill == skill and r.xp > 1.0 and not r.has("old"): l.append([r.level, "%s: %s" % [String(r.verb).get_slice(" ", 0).capitalize(), DB.item_name(r.out)], r.out])
 	match skill:
 		"strength":
@@ -389,7 +436,7 @@ static func unlocks(skill: String) -> Array:
 			for c: String in trees.FRUIT: l.append([trees.FRUIT[c][1], "Grow a " + trees.FRUIT[c][0], c])
 		"thieving":
 			for p: String in DB.PICKPOCKET: l.append([DB.PICKPOCKET[p].level, "Pickpocket: " + DB.NPCS[p].name, "coins"])
-			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Steal from the %s" % WorldObject.DEFS[s].name.to_lower(), DB.STALLS[s].loot[0][0]])
+			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Swap things at the %s" % WorldObject.DEFS[s].name.to_lower(), DB.STALLS[s].loot[0][0]])
 			l.append([45, "Pick the lock on the old chest", "uncut_emerald"])
 		"construction":
 			for m: String in House.ROOMS: if m != "garden": l.append([House.ROOMS[m][0], "Room: " + m, "stone_brick"])
@@ -424,8 +471,8 @@ static func unlocks_at(skill: String, level: int) -> Array:
 	return o
 
 const HOW := {"attack": "Land blows with something sharp. The lighter it is, the more it teaches.", "strength": "Hit things with something heavy: a cleaver, a bread knife, a bedpost.", "defence": "Keep a lid on your arm, and let things miss you.", "hitpoints": "Grows by itself when you hit things, and when things hit you.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Keep a vow, and it helps you. A chapel lights your candle again, and so does a grave.",
-	"mining": "Take a pickaxe to a rock until it splits. You can try any of them. Below its level it's slow going.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil.", "fishing": "Get something on the line, and bring it in. You can try for any of them. The stronger ones take longer, and get away.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Take an axe to a tree until it comes down. You can try any of them. Below its level it's slow going.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
-	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Put a hand in somebody's pocket, and take it out in time. Or help yourself from the stalls.", "herblore": "Clean some herbs, and brew them over a fire, with water and something odd.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, wants to know about things. Go and find out, and write it up.",
+	"mining": "Take a pickaxe to a rock until it splits. You can try any of them. Below its level it's slow going.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil. An anvil makes things you have over into the next metal, too.", "fishing": "Get something on the line, and bring it in. You can try for any of them. The stronger ones take longer, and get away.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Take an axe to a tree until it comes down. You can try any of them. Below its level it's slow going.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
+	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Put a hand in somebody's pocket, and take it out in time. Or swap things at the stalls.", "herblore": "Clean some herbs, and brew them over a fire, with water and something odd.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, wants to know about things. Go and find out, and write it up.",
 	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Run errands, chart the sea, haul up wrecks, race.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
 
 func open_guide(skill: String, ways := false) -> void:

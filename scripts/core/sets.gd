@@ -64,7 +64,9 @@ static func count(name: String) -> int:
 static func on() -> String:
 	if not Game.equip.has("body"): return ""
 	var m := of(Game.equip.body.id)
-	return m if m != "" and count(m) == SLOTS.size() else ""
+	if m == "" or count(m) != SLOTS.size(): return ""
+	# Nor does it do anything until all three of them fit.
+	return m if SLOTS.all(func(s: String) -> bool: return int(Fit.short(DB.items[Game.equip[s].id])[1]) <= 0) else ""
 
 static func effect(what: String) -> float:
 	var m := on()

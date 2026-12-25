@@ -53,7 +53,7 @@ static func begin(o: WorldObject, s: Dictionary) -> void:
 	elif Game.lvl(s.skill) < int(s.level): Game.say("It's a lot of %s for you. About %s of it." % ["tree" if s.act == "chop" else "rock", how_long(m)])
 	else: Game.say("You set to work on the tree." if s.act == "chop" else "You start on the rock.")
 	var p: Player = Game.player
-	p.model.hold(DB.TOOLS[tool] + "_" + s.tool, "")
+	p.model.hold(DB.TOOLS[Game.owned_tool(s.tool)] + "_" + s.tool, "")
 	p.face_target = o
 	p.start(s.act, every(s, tool), func() -> bool: return _blow(o, s, tool))
 

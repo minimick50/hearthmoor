@@ -65,7 +65,7 @@ func _step(o: WorldObject) -> void:
 	var s: Array = Map.COURSE[i]
 	if not Actions.need("agility", LAP, "take the Constitutional"): return
 	if i != _next and i != 0: Game.say("One goes round in order, dear. The %s is next." % String(Map.COURSE[_next][5]).to_lower()); return
-	if i == 0: _began = Game.ticks
+	if i == 0: _began = Game.ticks; Rounds.reset()
 	var p: Player = Game.player
 	var to := Map.at(s[2], s[3])
 	p.stop()
@@ -74,13 +74,15 @@ func _step(o: WorldObject) -> void:
 	Sfx.play("jump", 0.6)
 	Game.world.glide(p, to, 3, s[4])
 	_next = i + 1
+	Rounds.over("laurels", "The Constitutional", i, Map.COURSE.size(), {"jump": "jump", "climb": "climb", "balance": "balance"}[s[4]])
 	Game.world.later(3, func() -> void:
 		Game.add_xp("agility", 34.0)
+		var worth := Rounds.done(i)
 		if i < Map.COURSE.size() - 1: return
 		_next = 0
 		var took := Game.ticks - _began
 		var brisk := Game.lvl("agility") >= BRISK and took <= QUICK
-		Game.add_xp("agility", 520.0 if not brisk else 760.0)
+		Game.add_xp("agility", (520.0 if not brisk else 760.0) * maxf(1.0, worth))
 		Game.flags["la_laps"] = flag("la_laps") + 1
 		Game.event("lap")
 		Game.note("lap", "laurels")

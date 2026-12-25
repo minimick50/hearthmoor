@@ -120,6 +120,16 @@ func _draw() -> void:
 		var q := cam.unproject_position(Game.player.position + Vector3(cos(a) * 0.75, 1.15 + sin(a * 1.7) * 0.12, sin(a) * 0.75))
 		var r := 13.0 + 17.0 * Vows.flare
 		draw_texture_rect(DB.icon("vow_flame"), Rect2(q - Vector2(r, r), Vector2(r, r) * 2.0), false, {"magic": Color("#d9a8ff"), "ranged": Color("#b8ffa0"), "melee": Color("#ffc0a0")}[DB.prayer(id).ward])
+	# Going round a course: how it's going, and what is left to go over.
+	if Rounds.running():
+		_mid(self, Vector2(size.x / 2.0, size.y - 128.0), Rounds.line(), Color("#ffe39a"), 19, Ui.font_big)
+		for o: WorldObject in Game.world.objects:
+			if not Rounds.left(o) or not o.is_awake() or o.position.distance_to(Game.player.position) > 40.0: continue
+			var top := o.position + Vector3(0, 1.9 + 0.12 * sin(Time.get_ticks_msec() / 260.0), 0)
+			if cam.is_position_behind(top): continue
+			var c := cam.unproject_position(top)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -10), c + Vector2(9, 0), c + Vector2(0, 10), c + Vector2(-9, 0)]), Color("#1c1328"))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -7), c + Vector2(6, 0), c + Vector2(0, 7), c + Vector2(-6, 0)]), Color("#ffd060"))
 	# How much of a tree or a rock has gone: one round for each log or lump in it.
 	var job: Entity = Game.player.face_target if is_instance_valid(Game.player.face_target) else null
 	if job is WorldObject and (job as WorldObject).work > 0.0 and not (job as WorldObject).depleted and Game.player.activity.is_valid():

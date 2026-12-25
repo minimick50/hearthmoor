@@ -120,6 +120,12 @@ static func station(o: WorldObject) -> void:
 
 static func _gone(o: Variant) -> bool: return not is_instance_valid(o) or (o as Node).is_queued_for_deletion()
 
+## How many times as long something takes, for somebody who isn't good enough at it yet, or -1 if there is no point. Only a forge is that patient.
+static func slow(r: Dictionary) -> float:
+	var short := int(r.level) - Game.lvl(r.skill)
+	if short <= 0: return 1.0
+	return pow(2.0, short / 8.0) if r.skill == "smithing" and short <= 25 else -1.0
+
 static func can_make(r: Dictionary) -> bool:
 	for i: String in r["in"]: if not Game.has(i, r["in"][i]): return false
 	for t: String in r.tools: if not Game.has_tool(t): return false
@@ -127,7 +133,8 @@ static func can_make(r: Dictionary) -> bool:
 
 static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 	var p: Player = Game.player
-	if not need(r.skill, r.level, "%s that" % r.verb): return
+	var hard := slow(r)
+	if hard < 0.0: need(r.skill, r.level, "%s that" % r.verb); return
 	if r.has("quest") and not Quest.done(r.quest): Game.say("You don't know how to %s that. Finish %s first." % [r.verb, DB.QUESTS[r.quest].name]); return
 	if not can_make(r): Game.say("You don't have everything you need to %s that." % r.verb); return
 	p.stop()
@@ -137,7 +144,9 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 	if here: p.face_target = at
 	var left := [qty]
 	p.model.hold("hammer" if r.anim == "smith" else "", "")
-	p.start(r.anim, r.ticks, func() -> bool:
+	var ticks := roundi(int(r.ticks) * hard)
+	if hard > 1.0: Game.say("That's hard metal for you. It'll take about %d seconds%s." % [roundi(ticks * DB.TICK), " each" if qty > 1 else ""])
+	p.start(r.anim, ticks, func() -> bool:
 		if here and _gone(at): Game.say("The fire has gone out."); return _end_gather()
 		if not can_make(r): return _end_gather()
 		if r.skill in ["smithing", "fletching"] and r.out != "nothing" and Knacks.lucky(r.skill): Game.say("%s: you didn't need the materials after all." % Knacks.ROWS[r.skill][0])
@@ -155,10 +164,10 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 			Game.add_xp(r.skill, r.xp)
 			if r.event != "": Game.event(r.event)
 			Game.note({"smithing": "smelt" if r.station == "furnace" else "smith", "crafting": "craft", "fletching": "fletch", "herblore": "brew", "cooking": "cook", "construction": "saw"}.get(r.skill, "make"), r.out, r.qty)
-			Game.say("You %s %s." % [r.verb, _article(r)])
+			Game.say("You %s %s." % [r.verb, _article(r)] if not r.has("over") else "It goes in as one thing, and comes out as %s. It still knows your hand." % _article(r))
 		left[0] -= 1
 		if left[0] <= 0 or not can_make(r): return _end_gather()
-		return true, r.ticks)
+		return true, ticks)
 
 static func _article(r: Dictionary) -> String:
 	var n := Count.thing(r.out)
@@ -321,25 +330,7 @@ static func compost() -> void:
 	Game.say("You turn the weeds into a bucket of compost.")
 
 # ---------------------------------------------------------------- thieving
-static func stall(o: WorldObject) -> void:
-	var d: Dictionary = DB.STALLS[o.id]
-	if not need("thieving", d.level, "steal from this stall"): return
-	if Game.free_slots() == 0: Game.no_room(); return
-	for n: Npc in Game.world.npcs:
-		if n.id == "guard" and not n.dead and n.target == null and n.dist(Game.player.tile) <= 3:
-			n.say("Oi! I saw that!")
-			n.target = Game.player
-			Game.say("A guard has seen you!")
-			return
-	Game.player.model.play("use", 0.5)
-	var l: Array = d.loot.pick_random()
-	Game.give(l[0], randi_range(l[1], l[2]))
-	Game.add_xp("thieving", d.xp)
-	Game.note("steal", o.id)
-	Game.say("You steal %s." % ("a " + Count.thing(l[0]) if not DB.item_name(l[0]).ends_with("s") else Count.thing(l[0])))
-	Sfx.play("steal")
-	o.depleted = true
-	o.respawn = d.respawn
+static func stall(o: WorldObject) -> void: Game.hud.windows.open_swap(o)
 
 static func treasure(o: WorldObject) -> void:
 	if not need("thieving", 45, "pick this lock"): return
@@ -377,6 +368,7 @@ static func agility(o: WorldObject) -> void:
 	var p: Player = Game.player
 	var to := Vector2i(o.data.to[0], o.data.to[1])
 	var anim: String = {"ag_log": "balance", "ag_net": "climb", "ag_hurdle": "jump", "ag_rope": "jump", "ag_pipe": "crawl", "ag_stones": "jump"}[o.id]
+	var again: bool = o.data.has("step") and not Rounds.over("fenn", "Fenn's Course", int(o.data.step), 6, anim)
 	var secs := maxi(2, int(ceilf(Vector2(to - p.tile).length() / 2.0)))
 	p.busy = secs
 	p.model.loop_anim = ""
@@ -384,19 +376,16 @@ static func agility(o: WorldObject) -> void:
 	Sfx.play("jump", 0.6)
 	Game.world.glide(p, to, secs, anim)
 	Game.world.later(secs, func() -> void:
+		if again: Game.say("You've been over that one this time round."); return
 		Game.add_xp("agility", 10.0 if not o.data.has("level") else 6.0)
 		if not o.data.has("step"): return
-		var s: int = o.data.step
-		if s == 0: Game.lap_step = 1
-		elif Game.lap_step == s: Game.lap_step = s + 1
-		if s == 5 and Game.lap_step == 6:
-			Game.lap_step = 0
-			Game.laps += 1
-			Game.add_xp("agility", 45.0)
-			Game.give("coins", 25)
-			Game.say("You complete a lap of the course. Total laps: %d." % Game.laps, Color("#7f0000"))
-			Game.event("lap")
-			Game.note("lap", "fenn"))
+		var worth := Rounds.done(int(o.data.step))
+		if worth <= 0.0: return
+		Game.laps += 1
+		Game.add_xp("agility", 45.0 * worth)
+		Game.give("coins", 25)
+		Game.event("lap")
+		Game.note("lap", "fenn"))
 
 static func dummy(o: WorldObject) -> void:
 	var p: Player = Game.player

@@ -99,7 +99,9 @@ static func details(id: String) -> Array:
 	var it: Dictionary = DB.items[id]
 	var out: Array = [[it.name, Color("#7f0000")]]
 	if it.has("equip"):
-		for s: String in it.equip.req: if int(it.equip.req[s]) > 1: out.append(["Needs %s %d" % [DB.skill_name(s), it.equip.req[s]], Color("#005f00") if Game.lvl(s) >= int(it.equip.req[s]) else Color("#a00000")])
+		var soft := Fit.grows(it)
+		for s: String in it.equip.req: if int(it.equip.req[s]) > 1: out.append([("Made for %s %d" if soft else "Needs %s %d") % [DB.skill_name(s), it.equip.req[s]], Color("#005f00") if Game.lvl(s) >= int(it.equip.req[s]) else Color("#a00000")])
+		if soft and int(Fit.short(it)[1]) > 0: out.append(["Too heavy for you yet: %d%% of all this" % roundi(Fit.part(id) * 100.0), Color("#a00000")])
 		var on: Dictionary = DB.items[Game.equip[it.equip.slot].id].equip.bonus if Game.equip.has(it.equip.slot) else {}
 		for r: Array in STATS:
 			var n := int(it.equip.bonus.get(r[0], 0))

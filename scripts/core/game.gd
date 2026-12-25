@@ -64,7 +64,6 @@ var belt: Array = []
 var special_on := false
 var active_prayers: Dictionary = {}
 var kills: Dictionary = {}
-var lap_step := 0
 var laps := 0
 var ticks := 0
 var clock := 0.0
@@ -132,7 +131,7 @@ func new_game() -> void:
 	Graves.clear()
 	Reel.fish = []
 	belt = []
-	lap_step = 0
+	Rounds.reset()
 	laps = 0
 	clock = 0.0
 	saved_tile = Vector2i(63, 65)
@@ -200,7 +199,9 @@ func restore_prayer(n: float) -> void:
 
 func bonus(id: String) -> int:
 	var t := 0
-	for s: String in equip: t += int(DB.items[equip[s].id].equip.bonus.get(id, 0))
+	for s: String in equip:
+		var n := int(DB.items[equip[s].id].equip.bonus.get(id, 0))
+		t += n if n <= 0 else int(n * Fit.part(equip[s].id))
 	return t
 
 func quest_points() -> int:
@@ -297,9 +298,12 @@ func remove_at(slot: int, n := 1) -> void:
 	inv_changed.emit()
 
 func best_tool(kind: String, skill: String) -> int:
-	for i in range(6, -1, -1):
-		var id: String = DB.TOOLS[i] + "_" + kind
-		if has_tool(id) and lvl(skill) >= [1, 1, 6, 21, 31, 41, 90][i]: return i
+	var can := 0
+	for i in 7: if lvl(skill) >= [1, 1, 6, 21, 31, 41, 90][i]: can = i
+	return mini(can, owned_tool(kind))
+## The best one that there is to hand, whoever it was made for. It works as well as one of your own level would.
+func owned_tool(kind: String) -> int:
+	for i in range(6, -1, -1): if has_tool(DB.TOOLS[i] + "_" + kind): return i
 	return -1
 
 # ---------------------------------------------------------------- equipment
@@ -309,10 +313,12 @@ func equip_slot(i: int) -> void:
 	if s == null: return
 	var it: Dictionary = DB.items[s.id]
 	if not it.has("equip"): return
-	for r: String in it.equip.req:
+	if not Fit.grows(it): for r: String in it.equip.req:
 		if lvl(r) < int(it.equip.req[r]):
 			say("You need level %d %s to use that." % [it.equip.req[r], DB.skill_name(r)])
 			return
+	var heavy := Fit.words(s.id)
+	if heavy != "": say(heavy)
 	var slot: String = it.equip.slot
 	var off: Array = []
 	var same: bool = equip.has(slot) and equip[slot].id == s.id and it.get("stack", false)

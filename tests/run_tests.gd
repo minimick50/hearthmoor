@@ -363,6 +363,53 @@ func staves() -> void:
 	n.max_hp = int(n.def.hp); n.hp = n.max_hp; p.stop()
 	fresh()
 
+## Nothing to wear or hold is locked, but what is too heavy for somebody never does them more good than the best thing of their own level.
+func fitting() -> void:
+	var kinds := {"weapon": ["atk_melee", "atk_ranged", "atk_magic"], "body": ["def_melee", "atk_ranged", "atk_magic"], "legs": ["def_melee"], "head": ["def_melee"], "shield": ["def_melee"], "ammo": ["rstr"]}
+	for l: int in [1, 5, 10, 20, 30, 40, 50, 60, 70, 80]:
+		fresh(l)
+		for sl: String in kinds: for stat: String in kinds[sl]:
+			var mine := 0.0
+			var other := 0.0
+			var who := ""
+			for id: String in DB.items:
+				var it: Dictionary = DB.items[id]
+				if not it.has("equip") or it.equip.slot != sl or not Fit.grows(it): continue
+				var n := float(it.equip.bonus.get(stat, 0))
+				if int(Fit.short(it)[1]) <= 0: mine = maxf(mine, n)
+				elif n * Fit.part(id) > other: other = n * Fit.part(id); who = id
+			check(other <= mine + 0.5 or (stat != Fit._for(DB.items[who]) and other <= mine * 1.3 + 2.0), "level %d, %s %s: %s is worth %.1f, and the best that fits %.1f" % [l, sl, stat, who, other, mine])
+	fresh(1)
+	Game.add_item("sunsteel_sword"); Game.equip_slot(slot("sunsteel_sword"))
+	check(Game.bonus("atk_melee") <= 5 and "hardly lift" in log_lines[-1], "sunsteel is no use to a beginner: %d" % Game.bonus("atk_melee"))
+	for k in 3: Game.equip[Sets.SLOTS[k]] = {"id": Sets.pieces("sunsteel")[k], "qty": 1}
+	check(Sets.on() == "", "and nor is a set of it")
+	fresh(40); for k in 3: Game.equip[Sets.SLOTS[k]] = {"id": Sets.pieces("sunsteel")[k], "qty": 1}
+	check(Sets.on() == "sunsteel" and Game.bonus("def_melee") == 82 + 30 + int(DB.items.sunsteel_platelegs.equip.bonus.def_melee), "until they've grown into it")
+	fresh(1); Game.add_item("sunsteel_axe"); check(Game.best_tool("axe", "woodcutting") == 1 and Game.owned_tool("axe") == 5, "a sunsteel axe is an axe, in anybody's hands")
+	fresh(1); Game.add_item("fenn_cap"); Game.equip_slot(slot("fenn_cap")); check(not Game.equip.has("head"), "clothes that go with a trade still want the trade")
+	# Making things over
+	fresh(40)
+	var over: Array = DB.recipes.filter(func(r: Dictionary) -> bool: return r.has("over"))
+	check(over.size() == 50, "fifty things can be made over: %d" % over.size())
+	for r: Dictionary in over: check(DB.items.has(r.out) and r["in"].keys().all(func(i: String) -> bool: return DB.items.has(i)), "%s from %s" % [r.out, r["in"]])
+	var anvil := obj("anvil"); near(anvil)
+	Game.add_item("hammer"); Game.add_item("iron_platebody"); Game.add_item("steel_bar", 3)
+	var body: Dictionary = over.filter(func(r: Dictionary) -> bool: return r.out == "steel_platebody")[0]
+	fresh(50); near(anvil); Game.add_item("hammer"); Game.add_item("iron_platebody"); Game.add_item("steel_bar", 3)
+	Actions.produce(body, 1, anvil); ticks(8)
+	check(Game.has("steel_platebody") and not Game.has("iron_platebody") and not Game.has("steel_bar"), "an iron hearthplate and three bars are a steel one: %s" % log_lines[-1])
+	Game.add_item("steel_sword"); Game.add_item("cobalt_bar")
+	Actions.produce(over.filter(func(r: Dictionary) -> bool: return r.out == "cobalt_sword")[0], 1, anvil); ticks(8)
+	check(Game.has("cobalt_sword") and Game.has("steel_bar") and not Game.has("cobalt_bar"), "a carver gives its old metal back")
+	# Hard metal
+	fresh(20); near(anvil); Game.add_item("hammer"); Game.add_item("steel_bar")
+	var dag: Dictionary = DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "steel_dagger" and not r.has("over"))[0]
+	check(Actions.slow(dag) > 1.2 and Actions.slow(dag) < 2.5, "seven levels short is slower: %.2f" % Actions.slow(dag))
+	Actions.produce(dag, 1, anvil); ticks(5); check(not Game.has("steel_dagger"), "it takes a while"); ticks(12); check(Game.has("steel_dagger"), "but it can be done")
+	fresh(1); check(Actions.slow(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "sunsteel_dagger")[0]) < 0.0 and Actions.slow(DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == "lobster")[0]) < 0.0, "there are limits, and cooking isn't like that")
+	fresh()
+
 ## Trees come down whole and rocks fall open, and nothing is locked.
 func toil() -> void:
 	fresh(1)
@@ -500,7 +547,20 @@ func test_skills() -> void:
 			var goal := Vector2i(ob.data.to[0], ob.data.to[1])
 			check(until(func() -> bool: return p.tile == goal and p.busy == 0, 80), "agility obstacle %d, at %s" % [id, p.tile])
 			ticks(2)
-	check(Game.laps == 2 and Game.xp.agility >= 210.0, "two laps counted, xp %s" % Game.xp.agility)
+	check(Game.laps == 2 and Game.xp.agility >= 205.0, "two laps counted, xp %s" % Game.xp.agility)
+	check(int(Rounds.best("fenn").get("t", 0)) > 20 and (Rounds.best("fenn").way as Array).size() > 40 and not Rounds.running(), "the best one is remembered: %s" % Rounds.best("fenn").get("t"))
+	# Backwards, and slower than last time
+	var bx: float = Game.xp.agility
+	var things: Array = w.objects.filter(func(o: WorldObject) -> bool: return o.id.begins_with("ag_") and o.data.has("step"))
+	for id in [5, 5, 3, 4, 0, 2, 1]:
+		var ob: WorldObject = things.filter(func(o: WorldObject) -> bool: return o.data.step == id)[0]
+		p.interact(ob, ob.def.options[0])
+		check(until(func() -> bool: return p.busy > 0, 120) and until(func() -> bool: return p.busy == 0, 30), "over number %d in any order" % id); ticks(2)
+	check(Game.laps == 3 and Game.xp.agility - bx >= 60.0 + 45.0 * 0.89 and Game.xp.agility - bx < 60.0 + 45.0 * 1.26, "that's a lap too, and the one that was done twice only counted once: %s" % (Game.xp.agility - bx))
+	var again: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict())); Game.from_dict(again)
+	check(int(Rounds.best("fenn").get("t", 0)) > 20, "and it's in the save")
+	Rounds.over("fenn", "Fenn's Course", 0, 6, "jump"); check(Rounds.running() and "0 of 6" in Rounds.line() and "best" in Rounds.line(), Rounds.line())
+	p.teleport(Vector2i(20, 160)); ticks(2); check(not Rounds.running(), "going somewhere else is giving up")
 	fresh()
 	p.teleport(Vector2i(83, 78)); p.interact(w.objects.filter(func(o: WorldObject) -> bool: return o.id == "ag_stones")[0], "Cross")
 	check(until(func() -> bool: return p.tile.x > 90, 30), "stepping stones shortcut")
@@ -532,7 +592,23 @@ func test_skills() -> void:
 		for g in w.npcs: if g.id == "guard": g.place(Vector2i(45, 60))
 		var ob := obj(st)
 		near(ob); p.interact(ob, "Steal-from"); ticks(2)
-		check(Game.free_slots() < Game.INV_SIZE, "steal from " + st)
+		check(Game.hud.windows.win_name == "swap" and Swap.shelf(ob).size() == Swap.SHELF, "there are things on the " + st)
+		var want: Dictionary = Swap.shelf(ob)[1]
+		Game.add_item("potato", 6); var tx: float = Game.xp.thieving
+		check(until(func() -> bool: ob.data["wary"] = 0; return Swap.swap(ob, 1, "potato"), 60), "swap a potato at " + st)
+		check(Game.count(want.id) >= int(want.n) and Game.count("potato") <= 5 and Swap.shelf(ob)[1].id == "potato" and Game.xp.thieving > tx, "and it's yours, and the potato's theirs")
+		check(not Swap.swap(ob, 1, "potato"), "the potato can't be had back")
+		check(until(func() -> bool: return int(Swap.shelf(ob)[1].back) == 0, 400), "somebody buys the potato")
+		Game.hud.close_windows()
+	fresh(10)
+	var sb := obj("stall_bakery"); near(sb); Game.add_item("bread", 3); Game.add_item("bones"); Game.add_item("coins", 50); sb.data["shelf"] = [{"id": "cake", "n": 1, "back": 0}, {"id": "bread", "n": 1, "back": 0}, {"id": "bread", "n": 1, "back": 0}]
+	check(Swap.chance(sb, "cake", "bread") > Swap.chance(sb, "cake", "bones") + 0.1, "bread is more like a cake than a bone is")
+	check(not Swap.can_leave("coins") and not Swap.swap(sb, 1, "bread") and "same thing" in log_lines[-1], "bread for bread is no good to anybody")
+	seed(1); sb.data["wary"] = 0
+	check(until(func() -> bool: sb.data["wary"] = 0; Swap.swap(sb, 1, "bones"); return "Oi!" in log_lines[-1] or Game.count("bones") == 0, 40), "sooner or later something happens")
+	Game.inv.fill(null); Game.add_item("bones"); sb.data["shelf"][0] = {"id": "cake", "n": 1, "back": 0}; sb.data["wary"] = Game.ticks + 20; p.busy = 0
+	check(not Swap.swap(sb, 0, "bones") and Game.has("bones") and "looking at you" in log_lines[-1], "nothing can be done while they're looking")
+	Game.hud.windows.open_swap(sb, "bones", 0); check(Game.hud.windows.win_name == "swap", "the window opens"); Game.hud.close_windows()
 	for g in w.npcs: if g.id == "guard": g.place(g.spawn)
 	fresh()
 	var ch := obj("treasure_chest"); near(ch); p.interact(ch, "Pick-lock"); ticks(2)
@@ -674,6 +750,7 @@ func test_combat() -> void:
 		var kit := {}
 		for k in 3: var sl: String = Sets.SLOTS[k]; kit[sl] = {"id": Sets.pieces(m)[k], "qty": 1}; check(DB.items[kit[sl].id].equip.slot == sl, "%s goes on the %s" % [kit[sl].id, sl]); check(DB.items.has(kit[sl].id) and Sets.of(kit[sl].id) == m, "%s is a piece of the %s set" % [kit[sl].id, m])
 		Game.equip = kit
+		for piece: Dictionary in kit.values(): for sk: String in DB.items[piece.id].equip.req: Game.xp[sk] = maxf(float(Game.xp[sk]), float(DB.xp_for(int(DB.items[piece.id].equip.req[sk]))))
 		check(Sets.on() == m and ItemSlot.details(kit.head.id).any(func(l: Array) -> bool: return Sets.ALL[m][0] in l[0]), "the %s set: %s" % [m, Sets.ALL[m][0]])
 		Game.hud.panels.refresh_combat()
 		for l: Label in Game.hud.panels.tabs["combat"].find_children("*", "Label", true, false): if Sets.ALL[m][0] in l.text and not l.is_queued_for_deletion(): check(Ui.font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, 214, 15).y <= 2.2 * Ui.font.get_height(15), "%s fits on two lines" % l.text)
@@ -681,7 +758,11 @@ func test_combat() -> void:
 		for h in 10: Hours.held = h / 10.0; same_.append([Combat.heft("melee"), Combat.attack_roll("ranged"), Combat.defence_roll("melee"), Sets.on()])
 		Hours.held = was_h; check(same_.all(func(q: Array) -> bool: return q == same_[0]), "and it's the same all day and all night")
 		Game.equip.erase("legs"); check(Sets.on() == "" and Sets.count(m) == 2, "two pieces are only two pieces")
-	var wear := func(m: String) -> void: for k in 3: Game.equip[Sets.SLOTS[k]] = {"id": Sets.pieces(m)[k], "qty": 1}
+	# Whoever wears it here has grown into it.
+	var wear := func(m: String) -> void: for k in 3:
+		var piece: String = Sets.pieces(m)[k]
+		Game.equip[Sets.SLOTS[k]] = {"id": piece, "qty": 1}
+		for sk: String in DB.items[piece].equip.req: Game.xp[sk] = maxf(float(Game.xp[sk]), float(DB.xp_for(int(DB.items[piece].equip.req[sk]))))
 	wear.call("iron"); var soft := 0; seed(3)
 	for i in 4000: soft += Sets.softer(10)
 	check(absf(soft / 40000.0 - 0.95) < 0.02, "iron takes a twentieth off: %.3f" % (soft / 40000.0)); wear.call("cobalt"); var none_ := 0
@@ -900,7 +981,8 @@ func test_systems() -> void:
 	# Equipment
 	fresh(1)
 	Game.add_item("steel_sword"); Actions.item_action(0, "Wield")
-	check(not Game.equip.has("weapon"), "steel needs level 5 Swordplay")
+	check(Game.equip.has("weapon") and "too much for you" in log_lines[-1], "anybody can hold a steel carver, and is told about it: %s" % log_lines[-1])
+	fitting()
 	fresh()
 	for i in ["steel_sword", "steel_shield", "maple_longbow"]: Game.add_item(i)
 	Actions.item_action(0, "Wield"); Actions.item_action(1, "Wield"); Actions.item_action(2, "Wield")

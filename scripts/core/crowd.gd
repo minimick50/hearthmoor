@@ -891,10 +891,10 @@ static func _race() -> void:
 			if k == 6:
 				race.state = "run"
 				race.laps = Game.laps
-				Game.lap_step = 0
+				Rounds.reset()
 				a.stage = 0
 				a.cool = 2
-				Game.say("One full lap, starting with the long table. Go!", Color("#7f0000"))
+				Game.say("One full lap, in any order you like. Go!", Color("#7f0000"))
 		"run":
 			if Game.laps > int(race.laps):
 				Game.give("coins", STAKE)

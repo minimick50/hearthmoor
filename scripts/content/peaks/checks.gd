@@ -130,7 +130,7 @@ static func _ways(k: Pack, t: Node) -> void:
 # ---------------------------------------------------------------- gathering and making
 static func _gather(k: Pack, t: Node) -> void:
 	Game.auto_retaliate = false
-	for q: Array in [["larch", "Chop down", "larch_logs"], ["rock_hoarstone", "Mine", "hoarstone"], ["ice_hole", "Dangle-line", "raw_snowfin"], ["stall_cheese", "Steal-from", "goat_cheese"]]:
+	for q: Array in [["larch", "Chop down", "larch_logs"], ["rock_hoarstone", "Mine", "hoarstone"], ["ice_hole", "Dangle-line", "raw_snowfin"]]:
 		Game.inv.fill(null)
 		for i: String in ["sunsteel_axe", "sunsteel_pickaxe", "fishing_rod"]: Game.give(i)
 		Game.give("fishing_bait", 60)
@@ -140,6 +140,8 @@ static func _gather(k: Pack, t: Node) -> void:
 		t.until(func() -> bool: Game.hp = Game.max_hp(); return Game.has(q[2]), 700)
 		t.check(Game.has(q[2]), "%s gives %s" % [q[0], q[2]])
 		Game.player.stop()
+	var ch := _obj("stall_cheese"); t.near(ch); Game.give("potato", 9)
+	t.check(t.until(func() -> bool: ch.data["wary"] = 0; Swap.swap(ch, 0, "potato"); return Game.has("goat_cheese"), 60), "cheese for a potato")
 	# Hares and hat boxes
 	Game.inv.fill(null)
 	Game.give("box_trap", 2)

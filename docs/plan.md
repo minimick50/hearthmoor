@@ -152,4 +152,11 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Staves** (`Actions.spend_runes`, `Combat._motes_home`). `infinite` on a staff is the kind of mote that it wants back. `Npc.motes` remembers what has been thrown.
 - **The ring** can be asked for now: `Stroke.ask(word, what to do if it's caught)`.
 
-Still nearest to the example, for another time: laps of a course for Footwork, metals that come in a row of levels, and stalls that empty and fill again.
+## 6.8: courses, metals and stalls
+
+- **Courses** (`scripts/core/rounds.gd`, `scripts/world/ghost.gd`). `Game.flags.rounds` keeps the best time for each course, and where somebody was at every tick of it, in hundredths. The geyser steps and the Constitutional still go in order, because of the ground and because of the manners.
+- **Growing into things** (`scripts/core/fit.gd`). `req` on something for fighting isn't a lock any more. `Fit.part` says how much of it works, and a test makes sure that it's never more than the best thing of somebody's own level. A set does nothing until all of it fits. Clothes that go with a trade are still locked.
+- **The forge** (`Actions.slow`) takes longer for metal that's too hard, up to 25 levels, and makes things over into the next metal (recipes with `over`).
+- **Stalls** (`scripts/core/swap.gd`, `Windows.open_swap`). `DB.STALLS` is as it was. What somebody leaves is sold after a while, and that is what brings something new.
+
+Still nearest to the example, for another time: beds of crops that are raked, planted and left, and building by filling in marked places in a house.

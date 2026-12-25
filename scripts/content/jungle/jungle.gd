@@ -251,7 +251,7 @@ func _poured(i: int, three: int, five: int) -> void:
 			Quest.to("verge_winifred", 3)
 
 # ---------------------------------------------------------------- up in the trees
-## Level 52. Six ways to be over nothing, then a bonus for all six in order.
+## Level 52. Six ways to be over nothing, then a bonus for all six, in any order.
 func _obstacle(o: WorldObject) -> void:
 	if not Actions.need("agility", 52, "run the Long Way Round"): return
 	var p: Player = Game.player
@@ -261,6 +261,7 @@ func _obstacle(o: WorldObject) -> void:
 	p.busy = secs
 	p.model.loop_anim = ""
 	var anim: String = ["balance", "jump", "balance", "climb", "jump", "jump"][s]
+	var again := not Rounds.over("verge", "The Long Way Round", s, 6, anim)
 	p.model.play(anim, secs * DB.TICK)
 	Sfx.play("jump", 0.6)
 	Game.world.glide(p, to, secs, anim)
@@ -269,13 +270,12 @@ func _obstacle(o: WorldObject) -> void:
 		if slip:
 			p.hurt(mini(randi_range(3, 6), Game.hp - 1))
 			Game.say(["The rope goes left. You go right. Somebody hauls you up by the belt.", "Your foot finds nothing, and then finds it again.", "You land on your dignity."].pick_random())
+		if again: Game.say("You've been over that one this time round."); return
 		Game.add_xp("agility", 20.0 if not slip else 8.0)
-		if s == 0: Game.flags["verge_step"] = 1
-		elif flag("verge_step") == s: Game.flags["verge_step"] = s + 1
-		if s != 5 or flag("verge_step") != 6: return
-		Game.flags["verge_step"] = 0
+		var worth := Rounds.done(s)
+		if worth <= 0.0: return
 		Game.flags["verge_laps"] = flag("verge_laps") + 1
-		Game.add_xp("agility", 130.0 * (1.25 if Goals.claimed("verge", "medium") else 1.0))
+		Game.add_xp("agility", 130.0 * worth * (1.25 if Goals.claimed("verge", "medium") else 1.0))
 		Game.say("Once round the Long Way Round. Laps so far: %d." % flag("verge_laps"), Color("#7f0000"))
 		Game.event("lap")
 		Game.note("lap", "verge")

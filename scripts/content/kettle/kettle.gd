@@ -309,13 +309,16 @@ func _hop(o: WorldObject) -> void:
 	p.model.play("jump", secs * DB.TICK)
 	Sfx.play("jump", 0.6)
 	Game.world.glide(p, to, secs, "jump")
+	if i == 0: Rounds.reset()
+	Rounds.over("geyser", "The geyser steps", i, Map.STEPS.size() - 1, "jump")
 	Game.world.later(secs, func() -> void:
 		Game.add_xp("agility", 24.0)
+		var worth := Rounds.done(i)
 		if i == 0: _lap = 1
 		elif _lap == i: _lap = i + 1
 		if i < Map.STEPS.size() - 2 or _lap != Map.STEPS.size() - 1: return
 		_lap = 0
-		Game.add_xp("agility", 242.0 if Goals.claimed("kettle", "hard") else 220.0)
+		Game.add_xp("agility", (242.0 if Goals.claimed("kettle", "hard") else 220.0) * maxf(1.0, worth))
 		Game.event("lap")
 		Game.note("lap", "geyser")
 		Game.say("A whole lap, and still dry on the inside. Laps of the geyser steps: %d." % int(Game.record.get("lap", {}).get("geyser", 0)), Color("#7f0000")))

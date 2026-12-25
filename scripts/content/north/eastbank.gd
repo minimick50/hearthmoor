@@ -219,7 +219,7 @@ static func lap() -> void:
 	Game.give("ribbon", n)
 
 static func _fenn(t: Talk) -> void:
-	await t.npc("Six obstacles, one lap. Start with the long table, then follow the course round. Finish a full lap for a big bonus!")
+	await t.npc("Six obstacles, and you can take them in any order you like. When you've done all six, that's a lap. I'll be timing you. I tell everybody the same thing: there's only one person here to beat, and it's you.")
 	while true:
 		match await t.ask(["What are the ribbons for?", "Spend ribbons. (You have %d)" % Game.count("ribbon"), "Any tips?", "Goodbye."]):
 			0:

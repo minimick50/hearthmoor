@@ -5,7 +5,7 @@ const S := "smithing"
 # ---------------------------------------------------------------- orders
 ## skill: [what Game.note calls it, how the job is worded]
 const JOBS := {"woodcutting": ["chop", "Chop %s"], "mining": ["mine", "Mine %s"], "fishing": ["fish", "Catch %s"], "smithing": ["smith", "Smith %s"], "crafting": ["craft", "Make %s"], "fletching": ["fletch", "Fletch %s"],
-	"cooking": ["cook", "Cook %s"], "herblore": ["brew", "Brew %s"], "farming": ["harvest", "Harvest %s"], "firemaking": ["light", "Burn %s"], "runecraft": ["rune", "Craft %s"], "thieving": ["steal", "Steal %d times from: %s"],
+	"cooking": ["cook", "Cook %s"], "herblore": ["brew", "Brew %s"], "farming": ["harvest", "Harvest %s"], "firemaking": ["light", "Burn %s"], "runecraft": ["rune", "Craft %s"], "thieving": ["steal", "Swap %d things at: %s"],
 	"hunter": ["hunt", "Have a visit from %s"], "prayer": ["bury", "Lay %s to rest"], "agility": ["lap", "Finish %d laps of any course"], "construction": ["mend", "Mend %d broken things"]}
 const SHOP := [["tr_log_carrier", 25], ["tr_creel", 25], ["tr_satchel", 30], ["tr_barrow", 35], ["Bag of tree seeds", 6], ["tr_box_2", 8], ["advice_1", 14], ["advice_2", 42], ["tr_guild_gloves", 40], ["tr_guild_boots", 40], ["tr_guild_hat", 55], ["tr_guild_apron", 80]]
 const BOARDS := [["Hearthmoor", 53, 60], ["Tallowgate", 88, 197], ["Kettlebeck", 207, 197], ["Tamarisk", 362, 80], ["Eaveswick", 409, 385], ["Stiltwick", 59, 291], ["The Laurels", 325, 214]]
