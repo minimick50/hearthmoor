@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.13.0 is out. Hazel (level 18 Woodcraft, a hazel rod, hurdles) is on `next` for 6.14.0. Next: levels 10 to 20 as a player, and the big plain halls.
+**finished** · session 1: 6.14.0 is out. Next: walk through levels 10 to 20 as a player, measure laps, pockets, Coaxing, beds and fighting again, and look for things that nobody would find.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
