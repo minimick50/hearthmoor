@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.12.0 (clock, gramophone, telescope, and speed) is tested, built and being published. Next: check that the live page is it.
+**finished** · session 1: 6.12.0 is out and the live page is it. Next: look at every town and land by day and by night, and improve the weakest.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -44,7 +44,7 @@ Worst first. Tick things off, and add what turns up.
 
 - [x] **Play it from the start as somebody new.** Done in session 1 (`probe_new.gd` in the toolbox does it: `new.sh "1 hearth,supper"`). Levels 10 to 20 are still to be walked through the same way.
 - [x] **Every line of help and speech** against how things work now. Searched by subject in session 1, and a dozen were put right.
-- [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Laps, pockets, Coaxing, beds and fighting have not been measured again since 6.5.
+- [x] **Money and experience after so much change.** Recipes, swapping, seeds, trees, rocks and fish in session 1. Laps, pockets, Coaxing, beds and fighting have not been measured again since 6.5: that's still to do.
 - [x] **The new windows on a small screen and with fingers.** Session 1.
 - [x] **Sounds for new things.** Session 1. Nobody has listened to them yet, only looked at them.
 - [ ] **Faults that only show over time:** long random play, old saves from every version kept, two games in one room for a long while.
