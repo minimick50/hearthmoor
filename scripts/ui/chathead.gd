@@ -41,6 +41,16 @@ static func make(parent: Control, at: Vector2, size_: Vector2, right: bool, dres
 	v.add_child(e)
 	return c
 
+## For a picture that stays as it is: it's drawn for a moment, until everything in it is in its place, and then left alone. One drawing can come too soon and be empty.
+static func settle(v: SubViewport) -> void:
+	v.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var t := Timer.new()
+	t.one_shot = true
+	t.wait_time = 0.35
+	t.autostart = true
+	t.timeout.connect(v.set_update_mode.bind(SubViewport.UPDATE_DISABLED))
+	v.add_child(t)
+
 ## Any creature, seen whole, for the monster book.
 static func whole(parent: Control, at: Vector2, size_: Vector2, def: Dictionary) -> SubViewportContainer:
 	var c := SubViewportContainer.new()

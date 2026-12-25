@@ -255,7 +255,7 @@ static func _altar(k: Pack, t: Node) -> void:
 	Game.give("larch_logs", 3); Game.give("big_bones", 3); Game.give("tinderbox")
 	var before := [Game.xp.prayer, Game.xp.firemaking]
 	t.near(_obj("ash_altar"))
-	Game.player.interact(_obj("ash_altar"), "Offer")
+	Game.player.interact(_obj("ash_altar"), "Offer-up")
 	t.ticks(24)
 	t.check(Game.count("blessed_ash") == 3 and not Game.has("big_bones") and Game.xp.prayer > before[0] and Game.xp.firemaking > before[1], "the ash altar takes a log and a bone, and gives ash and XP for both")
 	Game.give("ash_incense")
@@ -441,6 +441,6 @@ static func _perks(k: Pack, t: Node) -> void:
 	Game.goals["claim_roof_hard"] = true
 	Game.give("larch_logs", 14); Game.give("big_bones", 14)
 	t.near(_obj("ash_altar"))
-	Game.player.interact(_obj("ash_altar"), "Offer")
+	Game.player.interact(_obj("ash_altar"), "Offer-up")
 	t.ticks(80)
 	t.check(Game.has("big_bones") and not Game.has("larch_logs"), "the altar gives some bones back")

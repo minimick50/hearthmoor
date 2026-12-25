@@ -80,8 +80,7 @@ var _team: Array = []
 var _jack: Npc
 var _worn := -1
 var _gust := 0
-var _panel: Control
-var _label: Label
+var _panel: StatusLine
 
 func org() -> Vector2i:
 	var c: Array = Game.world.map.plots.get(YARD, [0, 0]) if Game.world.map.plots.has(YARD) else []
@@ -548,12 +547,8 @@ func talk(t: Talk, who: String, _opt: String) -> bool:
 func _show() -> void:
 	if DisplayServer.get_name() == "headless": return
 	if not is_instance_valid(_panel):
-		_panel = Control.new()
-		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		Game.hud.add_child(_panel)
-		_label = Ui.label(_panel, "", Vector2(307, 72), Color("#fff4d8"), 20, 660, HORIZONTAL_ALIGNMENT_CENTER)
-		_label.add_theme_color_override("font_outline_color", Color("#2a1c3a")); _label.add_theme_constant_override("outline_size", 6)
-	_label.text = "Old Jack will sit down in %d seconds" % ceili(_wait * DB.TICK) if _wait > 0 else ("The cardigan: %d%%     Points: %d%s" % [roundi(done() * 100.0), _points, ("" if _points >= WANT else " of %d" % WANT) + "\nWanted: " + ", ".join(_frames.map(func(f: Dictionary) -> String: return COLOURS[int(f.want)] if f.st == "knit" else "help!"))] if _left > 0 else "Buttons to go: %d%s     Points: %d" % [_buttons, ". You've got one" if _holding else "", _points])
+		_panel = StatusLine.make()
+	_panel.text = "Old Jack will sit down in %d seconds" % ceili(_wait * DB.TICK) if _wait > 0 else ("The cardigan: %d%%     Points: %d%s" % [roundi(done() * 100.0), _points, ("" if _points >= WANT else " of %d" % WANT) + "\nWanted: " + ", ".join(_frames.map(func(f: Dictionary) -> String: return COLOURS[int(f.want)] if f.st == "knit" else "help!"))] if _left > 0 else "Buttons to go: %d%s     Points: %d" % [_buttons, ". You've got one" if _holding else "", _points])
 
 func gaffer() -> Array: return []
 func shots(t: Node) -> void: await load("res://scripts/content/frost/checks.gd").shots(t, self)

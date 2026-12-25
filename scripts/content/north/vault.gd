@@ -104,14 +104,13 @@ static func rob() -> void:
 	Game.say("The door shuts behind you. Three minutes. Keep out of the lights.", Color("#7f0000"))
 
 ## The time left and the boxes so far, at the top of the screen.
-static var _clock: Panel
+static var _clock: StatusLine
 static func _show_clock() -> void:
 	if DisplayServer.get_name() == "headless": return
 	if not is_instance_valid(_clock):
-		_clock = Ui.panel(Game.hud.root, Rect2(maxf(8.0, (Game.hud.root.size.x - Hud.RIGHT - 220) / 2.0), 8, 220, 40), "dark")
-		Ui.label(_clock, "", Vector2(0, 8), Ui.ORANGE, 20, 220, HORIZONTAL_ALIGNMENT_CENTER)
+		_clock = StatusLine.make()
 	var left := maxi(0, int((int(_job.until) - Game.ticks) * DB.TICK))
-	(_clock.get_child(_clock.get_child_count() - 1) as Label).text = "%d:%02d    Boxes: %d of 4" % [left / 60, left % 60, _job.open.size()]
+	_clock.text = "%d:%02d     Boxes: %d of 4" % [left / 60, left % 60, _job.open.size()]
 
 static func _reach() -> int: return 2 if Game.equip.has("hands") and Game.equip.hands.id == "burglar_gloves" else 3
 

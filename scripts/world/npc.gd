@@ -134,7 +134,8 @@ func options() -> Array:
 	if "Talk-to" in o and Favours.ready(id): o.insert(o.find("Talk-to") + 1, "Ask-a-favour")
 	return o
 
-func display_name() -> String: return def.disguise.name if hiding else (def.name + ", " + measure() if attackable() else def.name)
+func display_name() -> String: return plain_name() + (", " + measure() if attackable() and not hiding else "")
+func plain_name() -> String: return def.disguise.name if hiding else def.name
 ## How it looks to somebody like you. The figures are in the monster book.
 func measure() -> String:
 	var lv := int(def.level)

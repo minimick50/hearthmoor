@@ -2573,6 +2573,16 @@ func test_quick() -> void:
 	check(p.model._step() == 0.0 and hen.model._step() <= 0.2, "nobody stands still for long")
 
 func test_text() -> void:
+	# What a click will do is said in one sentence, with the name in it once.
+	var odd: Array = []
+	for e: Variant in w.objects + w.npcs: for o: String in e.options():
+		if o == "Attack": continue
+		var a := {"verb": o, "target": e.display_name(), "who": "person" if e is Npc else "thing"}
+		if e is Npc: a["plain"] = e.plain_name()
+		var parts := Phrases.of(a).split("%s")
+		var said := parts[0].to_lower()
+		if parts.size() != 2 or "rune" in said or "-" in said or (said.get_slice(" ", 0) + " ") in Phrases.named(a).to_lower() + " " and said.count(" ") == 1 and not said.begins_with("pull"): odd.append("%s + %s" % [Phrases.of(a), Phrases.named(a)])
+	check(odd.is_empty(), "every label beside the mouse reads as a sentence %s" % [odd.slice(0, 5)])
 	# Nothing has quietly gone back to being called what it was called in version 2.
 	var old := RegEx.create_from_string("(?i)\\b(kiteshield|tall shield|platebody|breastplate|platelegs|full helm|runes?|battleaxe|greatsword|shortbow|longbow|vambraces|chaps|coif|potion|arrowtips|cape of|goblins?|shrimps?|anchov(y|ies)|sardines?|salmon|tuna|lobsters?|swordfish|sharks?|harpoon|fishing (net|rod|bait)|bird snare|box trap|big bones|cowhide|pay dirt|seed dibber|headless|grimy|uncut|mystic|staff of (air|water|earth|fire)|holy symbol|robe (top|bottom))\\b|\\(\\d\\)|\\(u\\)")
 	var back := DB.items.values().filter(func(d: Dictionary) -> bool: return old.search(d.name) != null).map(func(d: Dictionary) -> String: return d.name)

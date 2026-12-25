@@ -226,12 +226,12 @@ func menu_for(mouse: Vector2) -> Array:
 				var it: String = Game.inv[sl].id
 				if DB.items[it].has("heal") and e.hp < e.max_hp: out.append({"verb": "Feed %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: Company.feed(e, sl)})
 				if Company.can_give(it): out.append({"verb": "Give %s ->" % DB.item_name(it), "target": e.called, "col": "#8fe0c8", "fn": func() -> void: FriendsView.how_many(e, sl)})
-			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): (out if o == "Attack" else others).append({"verb": o, "target": e.display_name(), "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
+			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): (out if o == "Attack" else others).append({"verb": o, "target": e.display_name(), "who": "person", "col": "#8fe0c8", "fn": func() -> void: Together.one.do(e, o)})
 			continue
 		if e is Adventurer:
 			var lv := Crowd.combat_level(e.me) - Game.combat_level()
 			var c := "#ffff00" if lv == 0 else (Color("#ffff00").lerp(Color("#ff3020"), clampf(lv / 10.0, 0, 1)) if lv > 0 else Color("#ffff00").lerp(Color("#30ff30"), clampf(-lv / 10.0, 0, 1))).to_html(false)
-			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "col": c, "fn": func() -> void: p.interact(e, o)})
+			if hud.sel_item < 0 and spell.is_empty(): for o: String in e.options(): others.append({"verb": o, "target": e.display_name(), "plain": (e as Npc).plain_name(), "who": "person", "col": c, "fn": func() -> void: p.interact(e, o)})
 			continue
 		var col := "#ffff00" if e.kind == "npc" else ("#ff9040" if e.kind == "item" else "#00ffff")
 		var nm := e.display_name()
@@ -244,11 +244,12 @@ func menu_for(mouse: Vector2) -> Array:
 			if e is Npc and e.attackable() and spell.type == "combat": out.append({"verb": "Cast %s ->" % spell.name, "target": nm, "col": col, "fn": func() -> void: p.interact(e, "Cast", -1, spell.id)})
 			continue
 		for o: String in e.options():
-			var row := {"verb": o, "target": nm, "col": col, "fn": func() -> void: p.interact(e, o)}
+			var row := {"verb": o, "target": nm, "col": col, "who": "person" if e is Npc else "thing", "fn": func() -> void: p.interact(e, o)}
+			if e is Npc: row["plain"] = (e as Npc).plain_name()
 			# A stronger monster is not attacked by a plain click. The option is still there with a right click.
 			if o == "Attack" and int(e.def.get("level", 0)) > Game.combat_level() and not Settings.read("danger_click"): risky.append(row)
 			else: out.append(row)
-		if e is Npc and e.attackable() and not Beasts.page(e.id).is_empty(): others.append({"verb": "Look-up", "target": nm, "col": col, "fn": func() -> void: hud.windows.open_beasts(e.id)})
+		if e is Npc and e.attackable() and not Beasts.page(e.id).is_empty(): others.append({"verb": "Look-up", "target": nm, "plain": (e as Npc).plain_name(), "who": "person", "col": col, "fn": func() -> void: hud.windows.open_beasts(e.id)})
 	if r.ground != Vector3.INF:
 		var g: Vector3 = r.ground
 		if hud.sel_item < 0 and spell.is_empty(): 

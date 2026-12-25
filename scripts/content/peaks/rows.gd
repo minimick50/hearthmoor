@@ -84,7 +84,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"smoke_book": {"name": "Book of Smokes", "model": "diary", "opt": ["Read"], "ex": "It's chained to the post, in case of readers.", "h": 0.8},
 		"sweeps_gate": {"name": "Sweeps' gate", "model": "gate_bar", "opt": ["Knock"], "ex": "NO COLD CALLERS. Somebody thought about that for a long time.", "size": [4, 1], "h": 1.2, "gate": true, "if": func() -> bool: return Quest.stage("peaks_smoke") < 3},
 		"long_fire": {"name": "The Long Fire", "model": "long_fire", "opt": ["Look-at"], "ex": "It's burned for two hundred and twelve years. Nobody has ever put anything on it.", "size": [3, 1], "h": 2.4},
-		"ash_altar": {"name": "Ash altar", "model": "ash_altar", "opt": ["Offer"], "ex": "A log for the fire, and a bone for whoever it belonged to.", "h": 1.4},
+		"ash_altar": {"name": "Ash altar", "model": "ash_altar", "opt": ["Offer-up"], "ex": "A log for the fire, and a bone for whoever it belonged to.", "h": 1.4},
 		"sweep_book": {"name": "Sweeps' day book", "model": "diary", "opt": ["Read"], "ex": "Two hundred years of very short entries.", "h": 0.8},
 		"rockfall": {"name": "Rockfall", "model": "rockfall", "opt": ["Clear"], "ex": "The ceiling has come down to see what the floor is like.", "size": [3, 1], "h": 1.9, "gate": true, "if": func() -> bool: return not Game.flags.get("roof_fall", false)},
 		"rent_book": {"name": "Rent book", "model": "diary", "opt": ["Read"], "ex": "Every room in Eaveswick, and who has paid.", "h": 0.8},

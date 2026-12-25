@@ -323,9 +323,13 @@ func _cache() -> void:
 
 # ---------------------------------------------------------------- Orla
 ## The dungeon that suits the player best: the first one not yet beaten, if they are ready for it.
+## The hardest one that this player is ready for and hasn't been through. When those are all done, the easiest that's left.
 static func next() -> Dictionary:
-	for d in R.ALL: if cleared(d.lv) == 0: return d
-	return {}
+	var cb := Game.combat_level()
+	var l: Array = R.ALL.filter(func(d: Dictionary) -> bool: return cleared(d.lv) == 0)
+	if l.is_empty(): return {}
+	var ready_for: Array = l.filter(func(d: Dictionary) -> bool: return int(d.lv) <= cb + 4)
+	return l[0] if ready_for.is_empty() else ready_for[-1]
 
 func npc_act(n: Npc, opt: String) -> bool:
 	if n.id != "dl_orla" or not opt in ["Trade", "Dungeons", "Ropes"]: return false

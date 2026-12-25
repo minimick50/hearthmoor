@@ -227,8 +227,9 @@ func _draw() -> void:
 	var top: Array = action_ui if not action_ui.is_empty() else action
 	if top.is_empty() or Fingers.used or Game.hud.menu_open(): return
 	var a: Dictionary = top[0]
-	var deed := Ui.deed(a.verb)
-	var words: String = deed + ((" " + a.target) if a.get("target", "") != "" else "")
+	var name := Phrases.named(a)
+	var said := PackedStringArray([Ui.deed(a.verb), ""]) if name == "" else Phrases.of(a).split("%s")
+	var words := said[0] + name + said[1]
 	# Nothing is said about bare ground. Over the pages and windows it is written just above the belt, out of the way of the item's own card.
 	if action_ui.is_empty() and a.has("walk") and top.size() < 2: return
 	var w := Ui.font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
@@ -238,6 +239,8 @@ func _draw() -> void:
 	if not action_ui.is_empty(): at = Vector2((size.x - w - w2) / 2.0, size.y - 78.0)
 	at = at.clamp(Vector2(10, 24), size - Vector2(w + w2 + 14, 12)).floor()
 	draw_style_box(_tag, Rect2(at - Vector2(9, 17), Vector2(w + w2 + 18, 24)))
-	draw_string(Ui.font, at, deed, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
-	if a.get("target", "") != "": draw_string(Ui.font, at + Vector2(Ui.font.get_string_size(deed + " ", HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x, 0), a.target, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.bright(Color(a.get("col", "#ffffff"))))
+	var wide := func(t: String) -> float: return Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	draw_string(Ui.font, at, said[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
+	if said[1] != "": draw_string(Ui.font, at + Vector2(wide.call(said[0] + name), 0), said[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.CREAM)
+	if name != "": draw_string(Ui.font, at + Vector2(wide.call(said[0]), 0), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Ui.bright(Color(a.get("col", "#ffffff"))))
 	if more != "": draw_string(Ui.font, at + Vector2(w, 0), more, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#a894c4"))

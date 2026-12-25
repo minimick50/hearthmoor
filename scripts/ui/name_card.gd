@@ -35,8 +35,7 @@ func dress() -> void:
 	_face = Chathead.make(self, Vector2(15, 11), Vector2(FACE, FACE), false, func(m: CharModel) -> void: m.wear(Game.equip, Game.look))
 	_face.model.talking = false
 	_face.show_behind_parent = false
-	var v: SubViewport = _face.get_child(0)
-	v.render_target_update_mode = SubViewport.UPDATE_ONCE
+	Chathead.settle(_face.get_child(0))
 	_face.material = _round()
 	move_child(_face, 0)
 	queue_redraw()

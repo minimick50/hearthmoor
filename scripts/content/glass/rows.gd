@@ -83,7 +83,7 @@ static func tables(pack: Pack) -> Dictionary:
 		"glass_star_lamp": {"name": "Star lamp", "model": "glass_star_off", "opt": ["Press"], "ex": "It's a star, on a stick, with opinions about its neighbours.", "h": 0.9},
 		"glass_novel": {"name": "Novel", "model": "diary", "opt": ["Read"], "ex": "\"The Heiress of Mossend\", in three volumes. This is the third.", "h": 0.9},
 		"glass_rod": {"name": "Lightning rod", "model": "glass_vane", "opt": ["Wait-by"], "ex": "Every so often, it's very interesting.", "h": 2.2},
-		"glass_clock": {"name": "Clock and door", "model": "glass_clock", "opt": ["Read-clock", "Try-door"], "ex": "A tall clock, with a small door in it.", "h": 2.6},
+		"glass_clock": {"name": "Tall clock", "model": "glass_clock", "opt": ["Read-clock", "Try-door"], "ex": "A tall clock, with a small door in it.", "h": 2.6},
 		"glass_musicbox": {"name": "Music box", "model": "glass_musicbox", "opt": ["Wind-up"], "ex": "A dancer the size of your thumb.", "h": 1.2},
 		"glass_lens": {"name": "The great lens", "model": "glass_lens", "opt": ["Look-into"], "ex": "It looks at you the way you look at soup.", "size": [4, 1], "h": 4.2},
 		"glass_tea": {"name": "Tea table", "model": "glass_tea", "opt": ["Look-at"], "ex": "There are two cups.", "h": 1.0},

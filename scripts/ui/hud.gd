@@ -177,7 +177,23 @@ func scene_mode(on: bool) -> void:
 var _notices: Array = []
 var _notice: Panel
 ## How much room something that hangs under the strip at the top is taking up, so that notices come out below it.
-var hung := 0.0
+## What hangs under the compass, one thing under another: [control, how tall].
+var _hanging: Array = []
+var hung: float:
+	get:
+		var y := 0.0
+		for h: Array in _hanging: if is_instance_valid(h[0]) and h[0].visible: y += float(h[1])
+		return y
+
+## Where something that hangs under the compass goes.
+func hang(c: Control, tall: float) -> float:
+	_hanging = _hanging.filter(func(h: Array) -> bool: return is_instance_valid(h[0]) and not h[0].is_queued_for_deletion())
+	var y := 76.0
+	for h: Array in _hanging:
+		if h[0] == c: h[1] = tall; return y
+		if h[0].visible: y += float(h[1])
+	_hanging.append([c, tall])
+	return y
 func toast(head: String, text: String) -> void: _announce(head, text, "", "dark", 3.2)
 
 func _announce(head: String, text: String, picture: String, cloth: String, secs: float) -> void:

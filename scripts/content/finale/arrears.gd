@@ -14,8 +14,7 @@ static var _safe := Vector2i.ZERO
 static var _last := Vector2i.ZERO
 static var _next := 0
 static var _acc: Dictionary = {}
-static var _panel: Panel
-static var _text: Label
+static var _panel: StatusLine
 
 static func local(x: int, z: int) -> Vector2i: return Map.AT + Vector2i(x, z)
 
@@ -323,11 +322,8 @@ static func wake(t: Vector2i) -> void:
 static func _show() -> void:
 	if DisplayServer.get_name() == "headless" or Game.hud == null or Game.hud.root == null: return
 	if not is_instance_valid(_panel):
-		_panel = Ui.panel(Game.hud.root, Rect2(8, 34, 196, 82), "parchment")
-		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_text = Ui.label(_panel, "", Vector2(12, 7), Color("#3a1a12"), 17, 176)
-	_panel.visible = open() and not Scene.playing
-	if not _panel.visible: return
+		_panel = StatusLine.make()
+	if not open(): _panel.text = ""; return
 	var k := notices()
-	_text.text = "Arrears: %d%s\nNotices: %d of 5\nHaul: %s" % [int(arrears()), " / %d" % NOTICES[k] if k < 5 else "", k, Ui.commas(int(Game.flags.rent.v))]
-	_text.add_theme_color_override("font_color", Ui.ink([Color("#3a2a1a"), Color("#5a3a12"), Color("#8a4a10"), Color("#a83a10"), Color("#b02010"), Color("#c00000")][k]))
+	_panel.text = "Arrears: %d%s     Notices: %d of 5     Haul: %s" % [int(arrears()), " / %d" % NOTICES[k] if k < 5 else "", k, Ui.commas(int(Game.flags.rent.v))]
+	_panel.col = [Color("#f1e7d8"), Color("#ffe39a"), Color("#ffc860"), Color("#ffa050"), Color("#ff8050"), Color("#ff6a5a")][k]

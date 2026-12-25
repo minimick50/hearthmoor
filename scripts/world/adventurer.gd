@@ -53,6 +53,7 @@ func enter(m: Dictionary, t: Vector2i) -> void:
 
 func attackable() -> bool: return false
 func display_name() -> String: return "%s, renown %d" % [me.name, Crowd.combat_level(me)]
+func plain_name() -> String: return me.name
 
 func options() -> Array:
 	var o := ["Talk-to", "Trade with", "Follow"]

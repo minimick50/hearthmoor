@@ -325,7 +325,7 @@ func _dress() -> void:
 	e.environment.ambient_light_color = Color("#b4a4d8")
 	e.environment.ambient_light_energy = 0.8
 	v.add_child(e)
-	v.render_target_update_mode = SubViewport.UPDATE_ONCE
+	Chathead.settle(v)
 
 func refresh_worn() -> void:
 	for s: String in worn_slots:

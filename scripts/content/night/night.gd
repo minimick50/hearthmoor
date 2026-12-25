@@ -11,8 +11,7 @@ static var step := 99
 var r: Dictionary = {}
 ## A friend's night that you could still walk in on: {who, tier, rooms, when}.
 var offer: Dictionary = {}
-var _panel: Control
-var _label: Label
+var _panel: StatusLine
 
 func _init() -> void: id = "night"
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
@@ -880,11 +879,8 @@ func status() -> String:
 func _show() -> void:
 	if DisplayServer.get_name() == "headless": return
 	if not is_instance_valid(_panel):
-		_panel = Control.new()
-		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		Game.hud.add_child(_panel)
-		_label = Ui.label(_panel, "", Vector2(180, 34), Color("#ffe8b0"), 20, 720, HORIZONTAL_ALIGNMENT_CENTER)
-	_label.text = status()
+		_panel = StatusLine.make()
+	_panel.text = status()
 
 func shots(t: Node) -> void: await load("res://scripts/content/night/checks.gd").shots(t, self)
 func test(t: Node) -> void: await load("res://scripts/content/night/checks.gd").run(t, self)
