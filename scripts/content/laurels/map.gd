@@ -26,7 +26,8 @@ static func build(m: MapData) -> void:
 	p.blob(59, 31, 5.5, 3.6, T.WATER, 0.1)
 	for w: Array in [[[[36, 60], [36, 40], [36, 35]], 3], [[[14, 40], [60, 40]], 3], [[[36, 24], [36, 13]], 2], [[[36, 22], [54, 14]], 2], [[[35, 20], [19, 15]], 2], [[[14, 40], [10, 33]], 2]]: p.path(w[0], w[1], T.COBBLE)
 	for z in range(56, 63): for x in range(35, 38): p.dock(x, z, 90)
-	p.tint_water(59, 31, 9, "#c89a6a")
+	p.tint_water(59, 31, 9, "#58a88c")
+	for a: Array in [[56.6, 29.8, 40], [61.8, 31.9, 210], [58.4, 32.8, 120]]: p.put("j_lily", a[0], a[1], a[2], 0.9)
 	# The clubhouse, and four cottages with better chairs than beds.
 	p.building(29, 26, 15, 9, [[36, 34, MapData.S]], "wall", T.DARKWOOD, "#7a4a2a")
 	p.obj("bank_chest", 30, 27)
