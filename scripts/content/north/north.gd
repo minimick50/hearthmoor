@@ -14,6 +14,7 @@ const Vault := preload("vault.gd")
 func _init() -> void: id = "north"
 func tables() -> Dictionary: return Rows.tables(self)
 func build_late(m: MapData) -> void: Map.build_late(m)
+func build_last(m: MapData) -> void: Map.build_last(m)
 
 static func flag(k: String) -> int: return int(Game.flags.get(k, 0))
 ## Remembers one of several things as a bit. True when all n are done.

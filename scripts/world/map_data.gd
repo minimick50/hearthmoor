@@ -239,6 +239,9 @@ func build() -> void:
 	Packs.load_all()
 	for p in Packs.all: p.build(self)
 	for p in Packs.all: p.build_late(self)
+	var luck := rng.state
+	for p in Packs.all: p.build_last(self)
+	rng.state = luck
 	_coast()
 	_level_out()
 	_heights()
@@ -913,7 +916,6 @@ func _heath() -> void:
 	n.seed = 77
 	n.frequency = 0.045
 	var r := RandomNumberGenerator.new()
-	r.seed = 77
 	# Where people walk and plough, it is kept off: [x, z, how far].
 	var kept := [[63.0, 62.0, 25.0], [52.0, 94.0, 20.0], [70.0, 110.0, 13.0]]
 	for z in 130:
@@ -925,6 +927,8 @@ func _heath() -> void:
 	for z in SURFACE_H:
 		for x in W:
 			if ground[idx(x, z)] != T.HEATH or blocked[idx(x, z)] == 1: continue
+			# Each square has luck of its own, so that something new in one place changes nothing anywhere else.
+			r.seed = hash(Vector2i(x, z))
 			var q := r.randf()
 			if q > 0.15 or used(x, z, 1): continue
 			put(["heather_a", "heather_a", "heather_b"][r.randi() % 3] if q > 0.02 else "gorse", x + r.randf_range(0.2, 0.8), z + r.randf_range(0.2, 0.8), r.randf_range(0, 360), r.randf_range(0.85, 1.45))

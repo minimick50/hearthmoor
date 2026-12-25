@@ -17,6 +17,9 @@ func recipes() -> void: pass
 func build(_m: MapData) -> void: pass
 ## The same, after every pack has built its land. For things that stand in somebody else's.
 func build_late(_m: MapData) -> void: pass
+## The last of all, after everything has been scattered. A small thing that's added to a place that's already there goes here:
+## anything put in earlier uses up luck, and then every bush and boulder in the world after it stands somewhere else.
+func build_last(_m: MapData) -> void: pass
 
 ## Map tiles the player can get to in a way the map does not show, such as the far end of a ferry run by a person. Used by the tests.
 func arrivals() -> Array[Vector2i]: return []
