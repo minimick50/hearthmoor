@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 1: 6.11.0 is out. 6.12.0 (clock, gramophone, telescope, and speed) is committed on `next` and being tested. Next: publish it.
+**working** · session 1: 6.12.0 (clock, gramophone, telescope, and speed) is tested, built and being published. Next: check that the live page is it.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
