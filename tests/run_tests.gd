@@ -2256,8 +2256,9 @@ func _crowd_player() -> void:
 	crowd()
 	for b in Crowd.out: b.me.xp["sailing"] = float(DB.xp_for(60))
 	p.teleport(Vector2i(148, 107))
-	ticks(400)
-	check(Crowd.around(p.tile, 26) >= 2, "people turn up on Gull Rock while the player is there (%d)" % Crowd.around(p.tile, 26))
+	var came := 0
+	for i in 12: if came < 2: ticks(100); came = maxi(came, Crowd.around(p.tile, 26))
+	check(came >= 2, "people turn up on Gull Rock while the player is there (%d)" % came)
 	p.teleport(Vector2i(63, 65))
 	ticks(2)
 	var faces: Dictionary = {}

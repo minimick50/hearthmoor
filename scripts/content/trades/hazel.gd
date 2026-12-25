@@ -2,7 +2,7 @@ class_name Hazel
 ## Hazel: a dozen poles from one root, back again a few seconds after it's been cut. For the levels between an oak and a willow.
 
 ## Where it grows: the middle, how far out, and how many.
-const SPOTS := [[37, 77, 8, 6], [112, 244, 9, 6]]
+const SPOTS := [[55, 107, 6, 6], [112, 244, 9, 6]]
 const RODS := ["fishing_rod", "fly_rod"]
 
 static func plant(m: MapData) -> void:

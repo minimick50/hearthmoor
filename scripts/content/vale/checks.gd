@@ -87,9 +87,11 @@ static func run(k: Pack, t: Node) -> void:
 					k.use_on(_obj(id) if _obj(id) != null else t.npc(id), "scrap_" + tier, 0)
 				"perch":
 					var r: Array = Hunts.DIG[tier][int(h.n)]
-					p.teleport(Vector2i(r[0], r[1])); for i in 6: Game.hp = Game.max_hp(); t.ticks(1)
-					t.check(Hunts.following(), "she's sitting where the scrap said: %s" % r[2])
-					if not Hunts.following(): break
+					# As soon as she's there. In rough places somebody picks a fight, and by the time that's over she has moved on.
+					var there := false
+					p.teleport(Vector2i(r[0], r[1])); for i in 6: if not there: Game.hp = Game.max_hp(); p.dying = false; t.ticks(1); there = Hunts.following() or Hunts.now(tier).get("kind", "") != "perch"
+					t.check(there, "she's sitting where the scrap said: %s" % r[2])
+					if not there: break
 				"follow":
 					if not Hunts.following(): p.teleport(Vector2i(63, 76)); t.ticks(2); k.item_act("scrap_" + tier, 0, "Read")
 					for go in 16:

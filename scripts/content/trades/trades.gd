@@ -18,7 +18,7 @@ func tables() -> Dictionary: return {
 	"BONES": {"tr_old_bones": 34.0},
 	"TREES": {"hazel": {"level": 18, "xp": 54.0, "log": "hazel_pole", "hard": 1.75, "logs": 6, "respawn": 8}},
 	"LOGS": {"hazel_pole": [18, 76.0]}, "TREE_SHADE": {"hazel": 1.05},
-	"SITES": {"hazels": {"act": "chop", "what": "hazel", "at": [Hazel.SPOTS[0][0] + 1, Hazel.SPOTS[0][1] + 1], "r": 9, "low": 18, "high": 40, "cap": 2, "bank": "town"}},
+	"SITES": {"hazels": {"act": "chop", "what": "hazel", "at": [Hazel.SPOTS[0][0] + 1, Hazel.SPOTS[0][1] + 1], "r": 9, "low": 18, "high": 40, "cap": 2, "bank": "docks"}},
 	"POTIONS": {"angler": ["fishing", "cooking"], "sneaking": ["thieving", "agility"], "workshop": ["smithing", "crafting", "fletching", "construction"], "greater_battle": ["attack", "strength", "defence", "ranged"], "greater_prayer": [], "greater_energy": []},
 	"SPELLS": [{"id": "loafcraft", "name": "Loafcraft", "level": 15, "runes": {"nature_rune": 1, "earth_rune": 2, "water_rune": 2}, "xp": 25.0, "type": "item", "col": "#d8a860", "desc": "Turns all the bones in your satchel into bread."},
 		{"id": "straighten", "name": "Straighten", "level": 43, "runes": {"nature_rune": 1, "air_rune": 4, "earth_rune": 4}, "xp": 52.0, "type": "item", "col": "#a87840", "desc": "Turns a log into a plank, without a sawmill or a fee."}],
