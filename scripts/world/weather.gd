@@ -65,9 +65,7 @@ static func tick() -> void:
 		if _said != "" and Game.hud != null and Game.hud.main.playing: Game.say("%s %s" % [KINDS[k][1], KINDS[k][2] if k != "fair" else ""], Color("#2050a0"))
 		_said = k
 	if k == "rain" and Game.ticks % 10 == 0:
-		for pid: String in Game.patches:
-			var p: Dictionary = Game.patches[pid]
-			if p.get("seed", "") != "": p.at = float(p.at) - 3.0
+		for pid: String in Game.patches.keys(): Farming.hurry(pid, 3.0)
 
 # ---------------------------------------------------------------- what it looks like
 ## Lays the weather over the light that a place has at this hour. want is the list that World._light works with.

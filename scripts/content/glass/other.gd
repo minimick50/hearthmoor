@@ -143,20 +143,18 @@ static func _job(t: Talk) -> void:
 		Game.bank_add(list[i - 1][1], 40)
 		await t.npc("Back! ... Forty of them. I put them in Left Luggage. The porter said I'd lost weight.")
 
-## Weeds out, sick crops cured, and everything that was planted is ready to pick.
+## Weeds out, and everything that was planted is ready to pick.
 static func farm() -> String:
 	var n := 0
 	for o in Game.world.objects:
 		if o.id != "patch": continue
-		var p: Dictionary = Game.patches.get(o.data.pid, {})
-		if p.get("seed", "") != "":
-			if Farming.state(p) in ["growing", "dead"]: n += 1
-			p["at"] = Game.clock - float(DB.CROPS[p.seed].stage) * 3.0 - 1.0
-			p["dies_at"] = -1
-			Game.patches[o.data.pid] = p
-		else: Game.patches[o.data.pid] = {"weeds": 0, "seed": "", "compost": p.get("compost", false)}
+		var b := Farming.bed(o.data.pid)
+		if Farming.state(o.data.pid) == "growing": n += 1
+		Farming.hurry(o.data.pid, 1.0, 1.0)
+		b.weeds = 0
+		Game.patches[o.data.pid] = b
 		o.refresh_patch()
-	return "%d patch%s ready to pick, and the rest are weeded." % [n, "" if n == 1 else "es"]
+	return "%d bed%s ready to pick, and the weeds are out of the others." % [n, "" if n == 1 else "s"]
 
 ## Somebody who let it go can change their mind.
 static func wave() -> bool:

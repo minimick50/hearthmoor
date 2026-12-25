@@ -47,7 +47,6 @@ func act(o: WorldObject, opt: String) -> bool:
 
 func noted(kind: String, what: String, _n: int) -> void:
 	if kind == "fish" and what == "raw_eel" and Goals.claimed("fen", "easy") and randf() < 0.2 and Game.can_hold("raw_eel"): Game.add_item("raw_eel"); Game.say("There were two of them, tied together.")
-	if kind == "plant" and Goals.claimed("fen", "medium"): for pid: String in ["fen_herb_1", "fen_herb_2"]: if Game.patches.has(pid): Game.patches[pid]["dies_at"] = -1
 
 # ---------------------------------------------------------------- the missing boards
 const GROUND := [["cotton", "moss", "rushes"], ["rushes", "cotton", "cotton"], ["cotton", "moss", "rushes"], ["cotton", "cotton", "rushes"], ["moss", "cotton", "rushes"], ["rushes", "rushes", "cotton"]]

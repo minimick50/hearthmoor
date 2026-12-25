@@ -27,7 +27,7 @@ static func fruit(o: WorldObject) -> int:
 static func refresh(o: WorldObject) -> void:
 	var st := state(o)
 	var timber := o.id == "tr_plot_timber"
-	var opts: Array = {"empty": ["Plant", "Look-at"], "growing": ["Look-at", "Dig-up"], "grown": ["Check-health"], "ready": ["Chop-down", "Look-at", "Dig-up"] if timber else ["Pick-fruit", "Look-at", "Dig-up"]}[st]
+	var opts: Array = {"empty": ["Plant", "Look-at"], "growing": ["Look-at", "Dig-up"], "grown": ["Shake-hands"], "ready": ["Chop-down", "Look-at", "Dig-up"] if timber else ["Pick-fruit", "Look-at", "Dig-up"]}[st]
 	if o.def.options != opts: o.def.options = opts
 	match st:
 		"empty": o.set_model("tr_plot")
@@ -48,13 +48,13 @@ static func act(o: WorldObject, opt: String) -> void:
 			var l: Array = kinds(o).keys().filter(func(s: String) -> bool: return Game.has(s))
 			if l.is_empty(): Game.say("You need %s. They turn up in birdhouses and locked tins, and Martha sells them." % ("an acorn or another timber seed" if o.id == "tr_plot_timber" else "a pip or a stone")); return
 			Game.hud.pick("Plant what?", l.map(func(s: String) -> String: return "%s (level %d)" % [DB.item_name(s), kinds(o)[s][1]]), func(i: int) -> void: plant(o, l[i]))
-		"Check-health":
+		"Shake-hands":
 			p["ok"] = true
 			p["n"] = R.FRUITS
 			p["from"] = Game.clock
 			p["left"] = randi_range(12, 18)
 			Game.add_xp("farming", float(row(o)[3]))
-			Game.say("You look the %s up and down. It's in very good health." % row(o)[0], Color("#7f0000"))
+			Game.say("You shake hands with the %s. It's grown up, and it knows it." % row(o)[0], Color("#7f0000"))
 			Sfx.jingle("task_done")
 			Game.note("grow", row(o)[0])
 			refresh(o)

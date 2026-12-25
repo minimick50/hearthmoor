@@ -256,14 +256,14 @@ static func _gather(k: Pack, t: Node) -> void:
 	# Farming the black apples, and the garden
 	Game.inv.fill(null)
 	Rent._dismiss()
-	for i: String in ["rake", "seed_dibber", "spade", "black_cutting"]: Game.give(i)
+	for i: String in ["rake", "seed_dibber", "spade"]: Game.give(i)
+	Game.give("black_cutting", 3)
 	for o in w.objects:
 		if o.id != "patch" or o.data.pid != "orchard_bed_1": continue
 		p.teleport(o.tile + Vector2i(0, 2))
-		Game.patches["orchard_bed_1"] = {"weeds": 0, "seed": ""}
+		Game.patches["orchard_bed_1"] = Farming.fresh(); Game.patches["orchard_bed_1"].weeds = 0
 		Actions.plant(o, "black_cutting")
-		Game.patches["orchard_bed_1"].dies_at = -1
-		Game.clock += 400.0
+		Game.clock += 1000.0
 		Actions.farm(o, "Harvest")
 		t.until(func() -> bool: Game.hp = 99; _calm(); return Game.count("black_apple") >= 5, 60)
 		t.check(Game.count("black_apple") >= 5, "a black apple tree grows and is picked")

@@ -180,19 +180,27 @@ def patch(m):
     m.box((0,.375,.135),(.62,.13,.075),"#d8ccac",(8,0,0),top=.85); m.box((0,-.36,.118),(.92,.15,.035),"#a85a5a",tex="cloth"); [m.box((-.36+k*.18,-.36,.139),(.10,.10,.006),("#e0c890","#5a7a8a")[k%2],(0,0,45)) for k in range(5)]
 @prop
 def patch_weeds(m): patch(m); [m.cyl((math.cos(i*2.4)*.32,math.sin(i*2.4)*.32,.1),.07,0,.3+.04*(i%3),"#7d8f35",3,(10*math.sin(i),10*math.cos(i),0),base=True) for i in range(11)]
-def crop(m,st,c,fruit):
+def bedrow(m,st):
+    """One of the three rows in a garden bed: sprouts, then leaves, then more leaves."""
+    n,l,w,t=((3,.10,.014,38),(7,.19,.026,46),(11,.27,.032,56))[st]
+    for i in range(3):
+        y=-.22+i*.20
+        for k in range(n): a=k*2.4+i*.8; q=t*(.45+.55*((k*37)%10)/10); m.cyl((0,y,.15),w,.002,l*(.75+.25*((k*53)%10)/10),("#5d9a3e","#6fac48","#4f8a34","#83bd55")[k%4],4,(q*math.sin(a),q*math.cos(a),0),base=True)
+        if st: m.ball((0,y,.17),.030+.02*st,"#4f8a34",(1,1,.7),1)
+def crop_dead(m):
     patch(m)
-    for i in range(6):
-        x,y=(i%3-1)*.3,(i//3-.5)*.45; s=.4+.3*st; m.cyl((x,y,.12),.05*s,.14*s,.3*s,c,5,base=True); m.ball((x,y,.12+.32*s),.14*s,shade(c,1.12),(1,1,.8),1,.1)
-        if st==2: m.ball((x+.07,y-.07,.18+.2*s),.085,fruit)
+    for i in range(6): x,y=(i%3-1)*.3,(i//3-.5)*.45; m.cyl((x,y,.12),.035,.098,.21,"#5d4a30",5,base=True); m.ball((x,y,.344),.098,shade("#5d4a30",1.12),(1,1,.8),1,.1)
+prop(crop_dead)
 @prop
-def crop_0(m): crop(m,0,"#6aa03c","#ffffff")
+def row_0(m): bedrow(m,0)
 @prop
-def crop_1(m): crop(m,1,"#5a9038","#ffffff")
+def row_1(m): bedrow(m,1)
 @prop
-def crop_2(m): crop(m,2,"#4d8432","#d8a04a")
+def row_2(m): bedrow(m,2)
 @prop
-def crop_dead(m): crop(m,1,"#5d4a30","#5d4a30")
+def row_fruit(m):
+    for i in range(3):
+        for k in range(3): a=k*2.1+i*1.1; m.ball((math.cos(a)*.085,-.22+i*.20+math.sin(a)*.085,.20+.045*k),.040,"#ffffff" if k%2 else "#e8e8e8",(1,1,1.05),2)
 @prop
 def compost_bin(m): m.box((0,0,.4),(.9,.8,.8),DWOOD); m.box((0,0,.8),(.76,.66,.06),"#3b2a1a")
 @prop

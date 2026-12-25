@@ -106,6 +106,7 @@ func wake() -> void:
 	mi.scale = Vector3.ONE * float(row(id).get("scale", 1.0))
 	_show()
 	if id.begins_with("fish_"): _ripples()
+	if id == "patch": refresh_patch()
 
 func is_awake() -> bool: return _awake and mi != null and mi.mesh != null
 
@@ -181,21 +182,18 @@ func options() -> Array:
 	if id == "mooring": return ["Dock"] if Game.aboard else ["Board"]
 	if id == "chart_spot" and data.chart in Game.boat.chart: return []
 	if id == "patch":
-		var p: Dictionary = Game.patches.get(data.pid, {})
-		var st := Farming.state(p)
-		match st:
+		match Farming.state(data.pid):
 			"weeds": return ["Rake"]
-			"empty": return ["Plant", "Compost"]
-			"growing": return ["Inspect"]
-			"ready": return ["Harvest"]
-			"dead": return ["Clear"]
+			"ready": return ["Harvest", "Look-over"]
+		return ["Look-over"]
 	return def.options
 
 func display_name() -> String:
 	if id == "patch":
-		var p: Dictionary = Game.patches.get(data.pid, {})
-		if p.get("seed", "") != "": return DB.item_name(DB.CROPS[p.seed].gives).replace("Muddy ", "").capitalize() + " patch"
-		return ("Herb" if data.kind == "herb" else "Allotment") + " patch"
+		var who: Array = []
+		for r: Dictionary in Farming.bed(data.pid).rows: if not r.is_empty() and not Farming.called(r.s) in who: who.append(Farming.called(r.s))
+		if who.is_empty(): return {"herb": "Herb bed", "orchard": "Orchard bed"}.get(data.kind, "Garden bed")
+		return " and ".join([", ".join(who.slice(0, -1)), who[-1]] if who.size() > 1 else who).replace(" And ", " and ")
 	if id == "house_spot": return House.spot_name(self)
 	if id == "chart_spot" and data.chart in Game.boat.chart: return "Charted spot"
 	if id == "mooring": return "%s mooring" % Sea.PORTS[data.port].name
@@ -228,14 +226,31 @@ func tick() -> void:
 	if id == "patch": refresh_patch()
 	if trap != "": Hunter.tick(self)
 
+## What the rows in a bed looked like when they were last put there.
+var _rows := ""
 func refresh_patch() -> void:
-	var p: Dictionary = Game.patches.get(data.pid, {})
-	match Farming.state(p):
-		"weeds": set_model("patch_weeds")
-		"empty": set_model("patch")
-		"growing": set_model("crop_%d" % mini(1, Farming.stage(p)))
-		"ready": set_model("crop_2")
-		"dead": set_model("crop_dead")
+	var b := Farming.bed(data.pid)
+	set_model("patch_weeds" if int(b.weeds) > 0 else "patch")
+	if mi == null: _rows = ""; return
+	var now := ""
+	for r: Dictionary in b.rows: now += "-" if r.is_empty() else "%s%d" % [r.s, int(Farming.along(r) * 2.0)]
+	if now == _rows and mi.get_child_count() > 0: return
+	_rows = now
+	Ui.clear(mi)
+	if int(b.weeds) > 0: return
+	for i in Farming.ROWS:
+		var r: Dictionary = b.rows[i]
+		if r.is_empty(): continue
+		var k := int(Farming.along(r) * 2.0)
+		_row(["row_0", "row_1", "row_2"][k], i, null)
+		if k == 2: _row("row_fruit", i, Models.tinted(Color(DB.items[String(DB.CROPS[r.s].gives).trim_prefix("grimy_")].col)))
+
+func _row(m: String, i: int, paint: Material) -> void:
+	var c := MeshInstance3D.new()
+	c.mesh = Models.prop(m)
+	if paint: c.material_override = paint
+	c.position = Vector3((i - 1) * 0.28, 0, 0)
+	mi.add_child(c)
 
 func _process(delta: float) -> void:
 	if mi == null: return

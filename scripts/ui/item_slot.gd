@@ -117,6 +117,7 @@ static func details(id: String) -> Array:
 	if it.has("infinite"):
 		var motes := Count.items(it.infinite, 2).substr(2)
 		out.append(["%s come back when what you threw them at goes down. Other spells take none" % (motes.left(1).to_upper() + motes.substr(1)), Color("#7a4a00")])
+	if DB.CROPS.has(id): out.append([Farming.notes(id), Color("#7a4a00")])
 	if id == LongCape.ID:
 		out.append(["%d of %d bands" % [LongCape.sewn().size(), DB.SKILLS.size()], Color("#5a3a7a")])
 		out.append(["While worn: the knack of every skill in it is two ranks better", Color("#7a4a00")])

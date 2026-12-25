@@ -54,7 +54,7 @@ static func perform(e: Entity, opt: String) -> void:
 			if o.id == "compost_bin": compost()
 			else: fill_all()
 		"Pick": pick(o)
-		"Rake", "Plant", "Compost", "Inspect", "Harvest", "Clear": farm(o, opt)
+		"Rake", "Look-over", "Compost", "Harvest": farm(o, opt)
 		"Steal-from": stall(o)
 		"Craft-rune": runecraft(o)
 		"Hit": dummy(o)
@@ -239,89 +239,33 @@ static func light(slot: int) -> void:
 # ---------------------------------------------------------------- farming
 static func farm(o: WorldObject, opt: String) -> void:
 	var pid: String = o.data.pid
-	var p: Dictionary = Game.patches.get(pid, {})
 	var pl: Player = Game.player
 	pl.face_target = o
 	match opt:
 		"Rake":
-			if not Game.has_tool("rake"): Game.say("You need a rake to weed this patch. Tansy sells them."); return
-			var left := [int(p.get("weeds", 3))]
+			if not Game.has_tool("rake"): Game.say("You need a rake to get these weeds out of bed. Tansy sells them."); return
+			var b := Farming.bed(pid)
+			Game.patches[pid] = b
 			pl.model.hold("rake", "")
 			pl.start("rake", 3, func() -> bool:
-				left[0] -= 1
+				b.weeds = int(b.weeds) - 1
 				Sfx.play("rake", 0.7)
 				Game.give("weeds")
 				Game.add_xp("farming", 4.0)
-				Game.patches[pid] = {"weeds": left[0], "seed": ""}
 				o.refresh_patch()
-				if left[0] <= 0: Game.say("You clear the weeds."); return _end_gather()
-				return true)
-		"Plant":
-			var seeds: Array[String] = []
-			for s: String in DB.CROPS: if DB.CROPS[s].type == o.data.kind and Game.has(s, DB.CROPS[s].n): seeds.append(s)
-			if seeds.is_empty(): Game.say("You need %s to plant here." % ("a herb seed" if o.data.kind == "herb" else "3 vegetable seeds")); return
-			var names: Array = []
-			for s in seeds: names.append("%s (level %d)" % [DB.item_name(s), DB.CROPS[s].level])
-			Game.hud.pick("Plant which seed?", names, func(i: int) -> void: plant(o, seeds[i]))
-		"Compost":
-			if Farming.state(p) != "empty": Game.say("Compost goes on a raked patch, before you plant anything."); return
-			if p.get("compost", false): Game.say("This patch already has compost."); return
-			if not Game.remove_item("compost"): Game.say("You need some compost."); return
-			Game.give("bucket")
-			p["compost"] = true
-			Game.patches[pid] = p
-			Game.add_xp("farming", 18.0)
-			pl.model.play("bend", 0.6)
-			Game.say("You treat the patch with compost. Crops are less likely to die.")
-		"Inspect":
-			var c: Dictionary = DB.CROPS[p.seed]
-			var secs := maxf(0.0, float(c.stage) * 3.0 - (Game.clock - float(p.at)))
-			Game.say("The %s will be ready in about %d seconds." % [Count.thing(c.gives).replace("muddy ", ""), int(secs)])
+				if int(b.weeds) > 0: return true
+				Game.say("That's the weeds out of bed. There's room for three.")
+				return _end_gather())
+		"Look-over": Game.hud.windows.open_bed(o)
+		"Compost": Farming.compost(o)
 		"Harvest":
-			if o.data.kind != "herb" and not Game.has_tool("spade"): Game.say("You need a spade to dig up the crop."); return
-			var c: Dictionary = DB.CROPS[p.seed]
-			if not p.has("yield"): p["yield"] = randi_range(5, 8) + (2 if p.get("compost", false) else 0)
+			if o.data.kind != "herb" and not Game.has_tool("spade"): Game.say("You need a spade to dig that up."); return
 			pl.start("bend", 2, func() -> bool:
-				if not Game.room_for(c.gives): Game.no_room(); return _end_gather()
-				Game.gather(c.gives)
-				if Charms.worn("tr_amulet_harvest") and randf() < 0.2 and Charms.use("tr_amulet_harvest"): Game.give(c.gives)
-				Game.add_xp("farming", c.harvest)
-				Game.event("harvest")
-				Game.note("harvest", c.gives)
-				Sfx.play("pickup", 0.6)
-				p["yield"] = int(p["yield"]) - 1
-				if p["yield"] <= 0:
-					Game.patches[pid] = {"weeds": 0, "seed": ""}
-					o.refresh_patch()
-					Game.say("You've harvested the whole patch.")
-					return _end_gather()
-				return true)
-		"Clear":
-			if not Game.has_tool("spade"): Game.say("You need a spade to clear this patch."); return
-			pl.model.play("bend", 0.6)
-			Game.patches[pid] = {"weeds": 0, "seed": ""}
-			o.refresh_patch()
-			Game.say("You clear the dead plants.")
+				if Farming.pick(o): return true
+				if Farming.state(pid) != "ready": Game.say("That's all of it, for now.")
+				return _end_gather())
 
-static func plant(o: WorldObject, seed_id: String) -> void:
-	var c: Dictionary = DB.CROPS[seed_id]
-	if not need("farming", c.level, "plant that"): return
-	if not Game.has_tool("seed_dibber"): Game.say("You need a dibber to plant seeds."); return
-	if c.type != o.data.kind: Game.say("That won't grow in this kind of patch."); return
-	if Farming.state(Game.patches.get(o.data.pid, {})) != "empty": Game.say("This patch isn't ready for planting."); return
-	if not Game.remove_item(seed_id, c.n): Game.say("You need %d of those seeds." % c.n); return
-	var old: Dictionary = Game.patches.get(o.data.pid, {})
-	var comp: bool = old.get("compost", false)
-	var dies := -1
-	if randf() < (0.05 if comp else 0.18): dies = randi_range(1, 2)
-	Game.patches[o.data.pid] = {"weeds": 0, "seed": seed_id, "at": Game.clock, "compost": comp, "dies_at": dies}
-	o.refresh_patch()
-	Game.player.model.play("bend", 0.7)
-	Sfx.play("rake", 0.5)
-	Game.add_xp("farming", c.plant)
-	Game.event("plant")
-	Game.note("plant", seed_id)
-	Game.say("You plant the seeds. They'll take about %d seconds to grow." % (int(c.stage) * 3))
+static func plant(o: WorldObject, seed_id: String) -> void: Farming.fill(o, seed_id)
 
 static func compost() -> void:
 	if Game.count("weeds") < 3 or not Game.has("bucket"): Game.say("Bring 3 weeds and an empty bucket to make compost."); return

@@ -120,9 +120,6 @@ func tick() -> void:
 
 func noted(kind: String, what: String, _n: int) -> void:
 	if kind == "fish": Fishing.weigh(what)
-	# The goose looks after the patches at Millbrook.
-	if kind == "plant" and Quest.done("goose"):
-		for pid: String in ["allotment_1", "allotment_2", "herb_1", "herb_2"]: if Game.patches.has(pid): Game.patches[pid]["dies_at"] = -1
 
 func _dig() -> void:
 	var p: Player = Game.player

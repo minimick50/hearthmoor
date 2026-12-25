@@ -299,11 +299,11 @@ static func _works(k: Pack, t: Node) -> void:
 	Game.auto_retaliate = true
 	Game.inv.fill(null)
 	var plot := _obj("patch", "pid", "kettle_allotment")
-	Game.patches["kettle_allotment"] = {"weeds": 0, "seed": "", "compost": false}
+	Game.patches["kettle_allotment"] = Farming.fresh(); Game.patches["kettle_allotment"].weeds = 0
 	Game.give("hops_seed", 3); Game.give("seed_dibber")
 	t.near(plot)
 	Actions.plant(plot, "hops_seed")
-	t.check(Game.patches["kettle_allotment"].get("seed", "") == "hops_seed", "hops grow on the south slope")
+	t.check(Farming.bed("kettle_allotment").rows.all(func(r: Dictionary) -> bool: return r.get("s", "") == "hops_seed"), "hops grow on the south slope")
 	# The pouring floor
 	for metal: Array in k.METALS:
 		Game.inv.fill(null)

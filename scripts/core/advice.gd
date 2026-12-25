@@ -18,7 +18,7 @@ static func list() -> Array:
 	var ripe := {}
 	for o in Game.world.objects:
 		var ready := false
-		if o.id == "patch": ready = Farming.state(Game.patches.get(o.data.pid, {})) == "ready"
+		if o.id == "patch": ready = Farming.state(o.data.pid) == "ready"
 		elif o.id in ["tr_plot_timber", "tr_plot_fruit"]: ready = Grow.state(o) in ["grown", "ready"] and (o.id == "tr_plot_timber" or Grow.state(o) == "grown" or Grow.fruit(o) > 0)
 		elif o.id == "tr_perch": ready = Grow.nested(o)
 		if ready: var r := _place(o.tile); ripe[r] = int(ripe.get(r, 0)) + 1

@@ -98,7 +98,7 @@ static func run(t: Node, k: Pack) -> void:
 	Game.patches[patch.data.pid] = {"seed": "potato_seed", "at": Game.clock, "weeds": 0}
 	Game.give("morning_dew", 2)
 	k.use_on(patch, "morning_dew", 0); k.use_on(patch, "morning_dew", 0)
-	t.check(Farming.stage(Game.patches[patch.data.pid]) == 1 and Game.count("morning_dew") == 1, "a crop grows a stage, once")
+	t.check(is_equal_approx(Farming.along(Farming.bed(patch.data.pid).rows[1]), 1.0 / 3.0) and Game.count("morning_dew") == 1, "a crop grows a stage, once")
 	for id: String in ["mo_jory", "mo_dimity", "mo_baker", "mo_buyer"]: await t.talk(id, {"looking": 1})
 	Hours.held = -1.0
 	t.ticks(1)

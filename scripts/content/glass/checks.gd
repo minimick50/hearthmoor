@@ -418,7 +418,7 @@ static func _other(k: Pack, t: Node) -> void:
 		t.check(t.npc("glass_double").present(), "it's by the fountain")
 		Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock, "dies_at": 1}
 		await t.talk("glass_double", {"farming patches": 1} if pick == 0 else {"some ore": 1})
-		if pick == 0: t.check(Farming.state(Game.patches["herb_1"]) == "ready" and Farming.state(Game.patches.get("herb_2", {})) == "empty", "it's been round the patches")
+		if pick == 0: t.check(Farming.state("herb_1") == "ready" and Farming.state("herb_2") == "empty", "it's been round the patches")
 		else: t.check(Game.bank_index("verdite_ore") >= 0, "it's been down a mine")
 		Game.bank.clear()
 		await t.talk("glass_double", {"some logs": 1})

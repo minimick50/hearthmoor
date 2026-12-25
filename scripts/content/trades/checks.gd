@@ -109,9 +109,9 @@ static func run(t: Node, k: Pack) -> void:
 	t.check(plot.options()[0] == "Plant" and Grow.plant(plot, "tr_willow_seed") and Grow.state(plot) == "growing" and Game.has("bucket"), "a willow goes in")
 	Game.clock += 700.0
 	k._look(plot)
-	t.check(Grow.state(plot) == "grown" and plot.options() == ["Check-health"], "compost hurries it")
+	t.check(Grow.state(plot) == "grown" and plot.options() == ["Shake-hands"], "compost hurries it")
 	var had := float(Game.xp.farming)
-	k.act(plot, "Check-health")
+	k.act(plot, "Shake-hands")
 	t.check(float(Game.xp.farming) - had == 1150.0 and Game.record.grow.has("willow"), "a healthy willow is worth 1,150 XP")
 	k.act(plot, "Chop-down")
 	t.check(t.until(func() -> bool: return Grow.state(plot) == "empty", 900) and Game.count("willow_logs") >= 12, "your own tree gives %d logs and leaves the plot empty" % Game.count("willow_logs"))
@@ -121,7 +121,7 @@ static func run(t: Node, k: Pack) -> void:
 	t.near(orchard)
 	k.use_on(orchard, "tr_apple_pip", 0)
 	Game.clock += 700.0
-	k._look(orchard); k.act(orchard, "Check-health")
+	k._look(orchard); k.act(orchard, "Shake-hands")
 	k.act(orchard, "Pick-fruit")
 	t.ticks(30)
 	t.check(Game.count("apple") == 6 and Grow.fruit(orchard) == 0, "six apples")

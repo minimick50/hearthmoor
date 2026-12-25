@@ -148,9 +148,8 @@ static func run(k: Pack, t: Node) -> void:
 	var hive := _obj("beehive")
 	k.act(hive, "Take-honey")
 	t.check(Game.has("honey") and hive.depleted, "honey from the hive")
-	Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock, "dies_at": 1}
-	Game.note("plant", "mossleaf_seed")
-	t.check(int(Game.patches.herb_1.dies_at) == -1, "the goose keeps the crops alive")
+	for pid: String in ["herb_1", "tallow_herb"]: Game.patches[pid] = {"weeds": 0, "compost": false, "rows": [{"s": "mossleaf_seed", "at": 0.0, "by": 1.0}, {"s": "emberroot_seed", "at": 0.0, "by": 1.0}, {}]}
+	t.check(Farming.mood("tallow_herb", 0) == -1 and Farming.mood("herb_1", 0) == 0, "nothing quarrels where the goose can see it")
 	# A Door in a Field
 	Game.inv.fill(null)
 	var door := _obj("old_door", "door", "vale")

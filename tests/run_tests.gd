@@ -363,6 +363,42 @@ func staves() -> void:
 	n.max_hp = int(n.def.hp); n.hp = n.max_hp; p.stop()
 	fresh()
 
+## Three to a bed, and who is next to whom.
+func beds() -> void:
+	for f: Array in Farming.FRIENDS: check(DB.CROPS.has(f[0]) and DB.CROPS.has(f[1]) and DB.CROPS.has(f[2]) and DB.CROPS[f[0]].type == DB.CROPS[f[1]].type and DB.CROPS[f[2]].type == DB.CROPS[f[0]].type, "%s and %s share a kind of bed" % [f[0], f[1]])
+	for f: Array in Farming.QUARRELS: check(DB.CROPS.has(f[0]) and DB.CROPS.has(f[1]) and DB.CROPS[f[0]].type == DB.CROPS[f[1]].type and Farming.between(f[0], f[1])[0] == -1, "%s and %s could meet" % [f[0], f[1]])
+	# Everything but what the farms sell can be bred from something easier.
+	for kind: String in ["allotment", "herb"]:
+		var have := {}
+		for c: String in DB.CROPS: if DB.CROPS[c].type == kind and int(DB.CROPS[c].level) <= 13: have[c] = true
+		for i in 8: for f: Array in Farming.FRIENDS: if have.has(f[0]) and have.has(f[1]): have[f[2]] = true
+		for c: String in DB.CROPS: if DB.CROPS[c].type == kind: check(have.has(c), "%s can be had from its neighbours" % c)
+	fresh(40)
+	for i: Array in [["seed_dibber", 1], ["spade", 1], ["potato_seed", 9], ["cabbage_seed", 9], ["onion_seed", 9], ["melon_seed", 2], ["mossleaf_seed", 2], ["la_onion_seed", 1]]: Game.add_item(i[0], i[1])
+	var o: WorldObject = w.objects.filter(func(q: WorldObject) -> bool: return q.id == "patch" and q.data.pid == "tallow_allotment")[0]
+	Game.patches["tallow_allotment"] = Farming.fresh(); Game.patches["tallow_allotment"].weeds = 0; near(o)
+	check(Farming.notes("potato_seed").begins_with("You don't know"), "nobody knows who gets on with whom to begin with")
+	check(Farming.sow(o, 0, "potato_seed") and Farming.sow(o, 1, "cabbage_seed") and "get on" in log_lines[-1] and "cabbage" in Farming.notes("potato_seed"), "until they've seen it: %s" % Farming.notes("potato_seed"))
+	check(not Farming.sow(o, 0, "onion_seed") and not Farming.sow(o, 2, "mossleaf_seed") and not Farming.sow(o, 2, "la_onion_seed"), "not two in a row, nor a herb with the vegetables, nor anything far too grand")
+	check(Farming.sow(o, 2, "melon_seed") and Farming.takes(Farming.bed("tallow_allotment").rows[2]) > 180.0 * 1.7, "what's a bit too grand takes its time")
+	check(Farming.mood("tallow_allotment", 0) == 1 and Farming.mood("tallow_allotment", 1) == 1 and Farming.mood("tallow_allotment", 2) == 0, "and how they all feel about it")
+	var sums := {1: 0, 0: 0, -1: 0}
+	for m: int in sums:
+		Game.patches["tallow_allotment"].rows = [{"s": "potato_seed", "at": 0.0, "by": 1.0}, {1: {"s": "cabbage_seed", "at": 0.0, "by": 1.0}, 0: {}, -1: {"s": "onion_seed", "at": 0.0, "by": 1.0}}[m], {}]
+		for i in 300: sums[m] += Farming.crop_of("tallow_allotment", 0)
+	check(sums[1] > sums[0] + 250 and sums[0] > sums[-1] + 250, "friends give more, and a quarrel gives less: %s" % sums)
+	seed(5); Game.xp.farming = float(DB.xp_for(99)); var found_ := 0
+	for i in 120:
+		Game.inv.fill(null); Game.add_item("spade"); Game.patches["tallow_allotment"] = {"weeds": 0, "compost": false, "rows": [{"s": "potato_seed", "at": -9999.0, "by": 1.0}, {"s": "cabbage_seed", "at": -9999.0, "by": 1.0}, {}]}
+		while Farming.pick(o): pass
+		found_ += Game.count("strawberry_seed")
+	check(found_ > 8 and found_ < 40, "now and then they leave a strawberry between them: %d of 120" % found_)
+	# What was growing before version 6.9
+	Game.patches = {"tallow_allotment": {"weeds": 0, "seed": "onion_seed", "at": Game.clock - 20.0, "compost": true, "dies_at": 1}, "herb_1": {"weeds": 2, "seed": ""}}
+	check(Farming.state("tallow_allotment") == "growing" and Farming.bed("tallow_allotment").rows.size() == 3 and Farming.bed("tallow_allotment").compost and Farming.state("herb_1") == "weeds" and Farming.state("herb_2") == "weeds", "an old bed is three of a kind, and quite well")
+	Game.hud.windows.open_bed(o); check(Game.hud.windows.win_name == "bed", "the bed has a window"); Game.hud.close_windows()
+	fresh()
+
 ## Nothing to wear or hold is locked, but what is too heavy for somebody never does them more good than the best thing of their own level.
 func fitting() -> void:
 	var kinds := {"weapon": ["atk_melee", "atk_ranged", "atk_magic"], "body": ["def_melee", "atk_ranged", "atk_magic"], "legs": ["def_melee"], "head": ["def_melee"], "shield": ["def_melee"], "ammo": ["rstr"]}
@@ -618,26 +654,20 @@ func test_skills() -> void:
 		var d: Dictionary = DB.CROPS[c]
 		fresh()
 		for i in ["rake", "seed_dibber", "spade", "compost"]: Game.add_item(i)
-		Game.add_item(c, 5)
+		Game.add_item(c, 3)
 		var pa: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch" and o.data.kind == d.type)[0]
+		var pid: String = pa.data.pid
 		pa.refresh_patch()
 		near(pa); p.interact(pa, "Rake")
-		check(until(func() -> bool: return Farming.state(Game.patches.get(pa.data.pid, {})) == "empty", 30), "rake for " + c)
+		check(until(func() -> bool: return Farming.state(pid) == "empty", 30), "rake for " + c)
 		while Game.has("weeds"): Game.remove_item("weeds")
-		p.interact(pa, "Compost"); ticks(2)
+		check(Farming.compost(pa) and not Farming.compost(pa), "compost goes in once")
 		Actions.plant(pa, c)
-		check(Farming.state(Game.patches[pa.data.pid]) == "growing", "plant " + c)
-		Game.patches[pa.data.pid].dies_at = -1
-		check(until(func() -> bool: Game.hp = 99; return Farming.state(Game.patches[pa.data.pid]) == "ready", 800), "grow " + c)
-		p.interact(pa, "Harvest")
-		check(until(func() -> bool: Game.hp = 99; return Farming.state(Game.patches[pa.data.pid]) == "empty", 60) and Game.count(d.gives) >= 5, "harvest " + c)
-	fresh()
-	Game.add_item("spade")
-	Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock - 1000, "dies_at": 1}
-	var pat: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch" and o.data.pid == "herb_1")[0]
-	check(pat.options() == ["Clear"], "dead crops can be cleared")
-	near(pat); p.interact(pat, "Clear"); ticks(2)
-	check(Farming.state(Game.patches["herb_1"]) == "empty", "clearing dead crops works")
+		check(Farming.state(pid) == "growing" and not Game.has(c) and Farming.bed(pid).rows.all(func(r: Dictionary) -> bool: return r.s == c), "plant " + c)
+		check(until(func() -> bool: Game.hp = 99; return Farming.state(pid) == "ready", 800), "grow " + c)
+		near(pa); p.interact(pa, "Harvest")
+		check(until(func() -> bool: Game.hp = 99; return Farming.state(pid) == "empty", 60) and Game.count(d.gives) >= 6 and Game.count(d.gives) <= 14, "harvest %s: %d" % [c, Game.count(d.gives)])
+	beds()
 	# Herblore cleaning and prayer
 	for h: Array in [["mossleaf", 1], ["bitterwort", 1], ["silverthyme", 1], ["emberroot", 1], ["dreamcap", 1], ["frostbloom", 1]]:
 		fresh(); Game.add_item("grimy_" + h[0]); Actions.item_action(0, "Clean")
@@ -1093,12 +1123,12 @@ func test_systems() -> void:
 	# Save and load
 	fresh(40); Game.player_name = "Testy"
 	Game.add_item("shark", 3); Game.add_item("coins", 12345); Game.bank_add("yew_logs", 77); Game.equip["weapon"] = {"id": "steel_sword", "qty": 1}
-	Game.quests.cake = 1; Game.tasks["chop"] = true; Game.patches["herb_1"] = {"weeds": 0, "seed": "mossleaf_seed", "at": Game.clock, "dies_at": -1}
+	Game.quests.cake = 1; Game.tasks["chop"] = true; Game.patches["herb_1"] = {"weeds": 0, "compost": false, "rows": [{"s": "mossleaf_seed", "at": Game.clock, "by": 1.0}, {}, {}]}
 	Exchange.place(0, false, "shark", 1, 700); p.teleport(Vector2i(70, 107))
 	var before := JSON.stringify(Game.to_dict()["xp"]); check(Game.save_game(), "save")
 	Game.new_game(); check(Game.load_game(), "load")
 	check(JSON.stringify(Game.to_dict()["xp"]) == before and Game.player_name == "Testy" and Game.count("shark") == 2 and Game.count("coins") == 12345 and Game.bank[0].qty == 77 and Game.equip.weapon.id == "steel_sword", "items and skills survive a save")
-	check(Game.quests.cake == 1 and Game.tasks.has("chop") and Game.patches.herb_1.seed == "mossleaf_seed" and Game.offers[0].id == "shark" and Game.saved_tile == Vector2i(70, 107), "quests, crops, offers and position survive a save")
+	check(Game.quests.cake == 1 and Game.tasks.has("chop") and Game.patches.herb_1.rows[0].s == "mossleaf_seed" and Game.offers[0].id == "shark" and Game.saved_tile == Vector2i(70, 107), "quests, crops, offers and position survive a save")
 	check(Game.bank[0].qty is int and Game.quests.cake is int, "numbers load as whole numbers")
 	ticks(20)
 	# Long soak: 3,000 ticks (30 minutes of play) with the world running.
@@ -1577,7 +1607,7 @@ func test_fixes() -> void:
 	fresh(); Game.add_item("shears"); var sh := npc("sheep"); near(sh); Actions.shear(sh); Actions.shear(sh); Actions.shear(sh)
 	check(Game.count("wool") == 1, "a shorn sheep gives no more wool")
 	fresh(); Game.add_item("compost"); var pa: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.id == "patch")[0]; near(pa); p.interact(pa, "Use", slot("compost")); ticks(3)
-	check(Game.has("compost") and Farming.state(Game.patches.get(pa.data.pid, {})) == "weeds", "compost isn't wasted on weeds")
+	check(Game.has("compost") and Farming.state(pa.data.pid) == "weeds", "compost isn't wasted on weeds")
 	fresh(); Game.equip["ammo"] = {"id": "bronze_arrow", "qty": 10}; Game.add_item("bronze_arrow", 5); Game.add_item("iron_arrow", 20); Actions.item_action(slot("iron_arrow"), "Wield")
 	check(Game.inv.filter(func(i: Variant) -> bool: return i != null and i.id == "bronze_arrow").size() == 1 and Game.count("bronze_arrow") == 15, "arrows taken off join the stack in the bag")
 	fresh(); Game.add_item("iron_sword"); Game.equip_slot(0); Game.combat_style = 1; Game.add_item("steel_sword"); Game.equip_slot(slot("steel_sword"))
@@ -2785,9 +2815,9 @@ func test_weather() -> void:
 		Weather.held = k
 		check(Weather.HELP.has(k) and Weather.title() != "", "%s does something" % k)
 	Weather.held = "rain"
-	Game.patches = {"x": {"seed": "potato_seed", "at": 500.0}}
+	Game.patches = {"x": {"weeds": 0, "rows": [{"s": "potato_seed", "at": 500.0, "by": 1.0}, {}, {}]}}
 	for i in 10: Game.ticks += 1; Weather.tick()
-	check(float(Game.patches.x.at) == 497.0, "rain brings on the crops")
+	check(float(Game.patches.x.rows[0].at) == 497.0, "rain brings on the crops")
 	Game.patches = {}
 	Weather.held = "storm"
 	Weather.shown = "storm"; Weather.much = 1.0

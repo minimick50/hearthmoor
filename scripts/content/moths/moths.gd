@@ -220,17 +220,16 @@ func item_act(item: String, slot: int, opt: String) -> bool:
 
 func use_on(e: Entity, item: String, _slot: int) -> bool:
 	if item != "morning_dew" or not e is WorldObject or e.id != "patch": return false
-	var p: Dictionary = Game.patches.get(e.data.pid, {})
-	if Farming.state(p) != "growing": Game.say("It would be wasted on that."); return true
-	if p.get("dewed", false): Game.say("It's had some already. It's glowing slightly."); return true
+	var rows: Array = Farming.bed(e.data.pid).rows.filter(func(r: Dictionary) -> bool: return not r.is_empty() and not Farming.ripe(r))
+	if rows.is_empty(): Game.say("It would be wasted on that."); return true
+	if rows.all(func(r: Dictionary) -> bool: return r.get("dewed", false)): Game.say("It's had some already. It's glowing slightly."); return true
 	Game.remove_item("morning_dew")
 	Game.give("vial")
-	p.at = float(p.at) - float(DB.CROPS[p.seed].stage)
-	p["dewed"] = true
+	for r: Dictionary in rows: if not r.get("dewed", false): r.at = float(r.at) - Farming.takes(r) / 3.0; r["dewed"] = true
 	Game.player.model.play("plant", 1.0)
 	Sfx.play("drink", 0.5)
 	(e as WorldObject).refresh_patch()
-	Game.say("It looks up. Then it's taller.")
+	Game.say("They look up. Then they're taller.")
 	return true
 
 func _shop() -> void:

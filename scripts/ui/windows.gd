@@ -355,6 +355,68 @@ func open_make(list: Array[Dictionary], at: WorldObject) -> void:
 		if r.qty > 1: Ui.label(b, "x%d" % r.qty, Vector2(4, 0), Ui.YELLOW, 15)
 	_amounts(win, Vector2(24, win.size.y - 44), [1, 5, 10, Game.INV_SIZE], make_qty, func(n: int) -> void: make_qty = n)
 
+# ---------------------------------------------------------------- a garden bed
+## The three rows, who is in them and how they get on. A seed that is clicked goes to bed in the row that is picked out.
+func open_bed(o: WorldObject, pick := -1) -> void:
+	var pid: String = o.data.pid
+	var b := Farming.bed(pid)
+	open("bed", o.display_name(), Vector2(524, 470), "parchment")
+	Ui.label(win, "Three to a bed. It matters who's next to whom.%s" % (" It's had its compost." if b.compost else ""), Vector2(20, 44), Color.BLACK, 17, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	if pick < 0 or not b.rows[pick].is_empty():
+		pick = -1
+		for i in Farming.ROWS: if pick < 0 and b.rows[i].is_empty(): pick = i
+	var live: Array = []
+	for i in Farming.ROWS:
+		var r: Dictionary = b.rows[i]
+		var c := Ui.panel(win, Rect2(20 + i * 166, 72, 152, 116), "dark")
+		if i == pick: c.add_theme_stylebox_override("panel", Ui.box(Color("#4a3a62"), Ui.ORANGE, 3))
+		c.mouse_filter = Control.MOUSE_FILTER_STOP
+		c.gui_input.connect(func(e: InputEvent) -> void: if e is InputEventMouseButton and e.pressed and r.is_empty(): open_bed(o, i))
+		if r.is_empty(): Ui.label(c, "Empty", Vector2(0, 46), Color("#b7a8cf"), 18, 152, HORIZONTAL_ALIGNMENT_CENTER); continue
+		Ui.icon(c, DB.icon(String(DB.CROPS[r.s].gives).trim_prefix("grimy_")), Vector2(56, 6), 40)
+		Ui.label(c, Farming.called(r.s), Vector2(0, 46), Ui.ORANGE, 18, 152, HORIZONTAL_ALIGNMENT_CENTER)
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.position = Vector2(16, 74); bar.size = Vector2(120, 8); bar.max_value = 1.0
+		bar.add_theme_stylebox_override("background", Ui.box(Color("#1c1328"), Color(0, 0, 0, 0), 0))
+		bar.add_theme_stylebox_override("fill", Ui.box(Color("#8fbf6a"), Color(0, 0, 0, 0), 0))
+		c.add_child(bar)
+		var l := Ui.label(c, "", Vector2(0, 86), Color("#e0d4b8"), 16, 152, HORIZONTAL_ALIGNMENT_CENTER)
+		live.append([r, bar, l])
+	var tell := func() -> void:
+		for q: Array in live: q[1].value = Farming.along(q[0]); q[2].text = "Ready" if Farming.ripe(q[0]) else Farming.wait(Farming.left(q[0]))
+	tell.call()
+	var clock := Timer.new()
+	clock.wait_time = 1.0; clock.autostart = true
+	clock.timeout.connect(tell)
+	win.add_child(clock)
+	for i in Farming.ROWS - 1:
+		var m := Farming.between(b.rows[i].get("s", ""), b.rows[i + 1].get("s", ""))
+		if m[0] == 0: continue
+		Ui.label(win, m[1], Vector2(24 + i * 242, 194), Color("#2f6a2a") if m[0] > 0 else Color("#a02a1a"), 16, 234, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "Who's next?" if pick >= 0 else "The bed's full.", Vector2(20, 240), Color("#7f0000"), 18, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(28, 266, 472, 98))
+	var g := GridContainer.new()
+	g.columns = 9
+	v.add_child(g)
+	var ids: Array = DB.CROPS.keys().filter(func(s: String) -> bool: return DB.CROPS[s].type == o.data.kind and Game.has(s))
+	for s: String in ids:
+		var q := ItemSlot.new()
+		q.custom_minimum_size = Vector2(48, 46)
+		q.put(s, Game.count(s))
+		q.dim = pick < 0
+		q.entries = func() -> Array: return [entry("Tuck in", DB.item_name(s), func() -> void:
+			if pick < 0 or o.dist(Game.player.tile) > 2: return
+			if Farming.sow(o, pick, s): open_bed(o)), entry("Fill the bed with", DB.item_name(s), func() -> void: if o.dist(Game.player.tile) <= 2 and Farming.fill(o, s) > 0: open_bed(o))]
+		g.add_child(q)
+	var words := "You've no seeds for this kind of bed. Tansy has some, and so do birds." if ids.is_empty() else ""
+	if words != "": Ui.label(win, words, Vector2(20, 292), Color.BLACK, 17, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	else: Ui.label(win, " ".join(ids.slice(0, 1).map(func(s: String) -> String: return "Rest on a seed to see who it gets on with.")), Vector2(20, 368), Color("#5a4a3a"), 16, 484, HORIZONTAL_ALIGNMENT_CENTER)
+	var ripe: bool = b.rows.any(Farming.ripe)
+	var x := 262.0 - (156.0 if ripe and Game.has("compost") and not b.compost else 75.0)
+	if Game.has("compost") and not b.compost: Ui.patch(win, "Dig in compost", Rect2(x, 404, 150, 40), func() -> void: if Farming.compost(o): open_bed(o), "moss", 18); x += 162.0
+	if ripe: Ui.patch(win, "Pick it all", Rect2(x, 404, 150, 40), func() -> void: close_all(); Game.player.interact(o, "Harvest"), "ember", 18)
+
 # ---------------------------------------------------------------- a stall
 ## Theirs along the top, yours underneath, and what your chances are.
 func open_swap(o: WorldObject, mine := "", pick := 0) -> void:
@@ -472,7 +534,7 @@ static func unlocks_at(skill: String, level: int) -> Array:
 
 const HOW := {"attack": "Land blows with something sharp. The lighter it is, the more it teaches.", "strength": "Hit things with something heavy: a cleaver, a bread knife, a bedpost.", "defence": "Keep a lid on your arm, and let things miss you.", "hitpoints": "Grows by itself when you hit things, and when things hit you.", "ranged": "Take a bow in hand, and put some arrows with it.", "magic": "Cast spells. They're made of motes.", "prayer": "Lay bones to rest. Keep a vow, and it helps you. A chapel lights your candle again, and so does a grave.",
 	"mining": "Take a pickaxe to a rock until it splits. You can try any of them. Below its level it's slow going.", "smithing": "Melt ore in a furnace, and beat the bars on an anvil. An anvil makes things you have over into the next metal, too.", "fishing": "Get something on the line, and bring it in. You can try for any of them. The stronger ones take longer, and get away.", "cooking": "Cook on a range, or on any fire.", "woodcutting": "Take an axe to a tree until it comes down. You can try any of them. Below its level it's slow going.", "firemaking": "Put a tinderbox to some logs.", "crafting": "Sew leather, spin wool, cut stones and make jewellery.", "fletching": "Take a knife to logs, for bows and arrows.",
-	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Put a hand in somebody's pocket, and take it out in time. Or swap things at the stalls.", "herblore": "Clean some herbs, and brew them over a fire, with water and something odd.", "farming": "Rake, plant and gather at the garden beds of Millbrook Farm.", "slayer": "Captain Rhea, north-west of the square, wants to know about things. Go and find out, and write it up.",
+	"runecraft": "Carry raw motestone to a mote well.", "agility": "Run Fenn's Course, over the furniture, east of the river.", "thieving": "Put a hand in somebody's pocket, and take it out in time. Or swap things at the stalls.", "herblore": "Clean some herbs, and brew them over a fire, with water and something odd.", "farming": "Put three things to bed in a garden bed, and find out who gets on with whom. Good neighbours give more.", "slayer": "Captain Rhea, north-west of the square, wants to know about things. Go and find out, and write it up.",
 	"construction": "Turn logs into planks at the Timber Yard, buy the house next door, then build furniture inside it.", "hunter": "Put out something that an animal likes, sit down close by, and be no bother. Start at Sable's Camp.", "sailing": "Get a raft from Merrin at Saltwhistle Docks. Run errands, chart the sea, haul up wrecks, race.", "noticing": "Look closely at things you've never looked at before. Then ask Iris Peep, on the south road, for a game of I spy."}
 
 func open_guide(skill: String, ways := false) -> void:
