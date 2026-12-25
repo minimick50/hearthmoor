@@ -136,6 +136,17 @@ func test_rules() -> void:
 	check(Game.combat_level() in [118, 119, 120], "the most renown there's is about 120, got %d" % Game.combat_level())
 	check(DB.SKILLS.size() == 25, "25 skills")
 	check(Combat.max_hit("melee") == int(((99 + Combat.START) * 64 + 320) / 640.0), "max hit formula")
+	# Whatever is in your hand, a minute of it is worth about the same, and the slowest things land the heaviest blows.
+	for q: Array in [[15, "steel"], [30, "verdite"], [40, "sunsteel"]]:
+		fresh(q[0]); var each := {}; var blow := {}
+		for k: String in ["dagger", "sword", "battleaxe", "greatsword"]:
+			Game.equip = {"weapon": {"id": "%s_%s" % [q[1], k], "qty": 1}}
+			var h := Combat.heft("melee"); blow[k] = h
+			each[k] = Combat.hit_chance(Combat.attack_roll("melee"), (int(q[0]) + 9) * 64) * (h + 1.0) / 2.0 / int(Game.weapon().speed)
+		check(each.values().min() > each.values().max() * 0.72, "at level %d every kind of blade is worth carrying: %s" % [q[0], each])
+		check(blow.greatsword > blow.battleaxe and blow.battleaxe > blow.sword and blow.sword > blow.dagger, "and the biggest hits hardest: %s" % blow)
+	fresh(90); Game.equip = {"weapon": {"id": "sunsteel_greatsword", "qty": 1}}; check(Combat.swing() == 1.0, "by level 90 it's all the weapon's own doing")
+	fresh(99); Game.equip.clear()
 	Game.combat_style = Moods.CROSS; check(Combat.max_hit("melee") == int(((99 + Combat.START) * 64 + 320) / 640.0 * 1.1), "somebody cross hits harder"); Game.combat_style = 0
 	check(is_equal_approx(Combat.hit_chance(100, 50), 1.0 - 52.0 / 202.0) and is_equal_approx(Combat.hit_chance(50, 100), 50.0 / 202.0), "hit chance formula")
 	for r in DB.recipes:

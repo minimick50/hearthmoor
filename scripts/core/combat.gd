@@ -31,7 +31,12 @@ static func heft(kind: String, spell := "") -> float:
 	match kind:
 		"ranged": return (effective("ranged") * (Game.bonus("rstr") + 64) + 320) / 640.0 * Moods.weight() * Sets.hard()
 		"magic": return DB.spell(spell).max * cast_weight(spell) * (1.0 + Game.bonus("mdmg") / 100.0) * Weather.help("spell") * Moods.weight() * Sets.hard()
-	return (effective("strength") * (Game.bonus("str") + 64) + 320) / 640.0 * Knacks.more("strength") * Moods.weight() * Sets.hard()
+	return (effective("strength") * (Game.bonus("str") + 64.0 * swing()) + 320) / 640.0 * Knacks.more("strength") * Moods.weight() * Sets.hard()
+## Whatever takes longer to swing comes down harder, or nobody would ever pick up anything bigger than a paring knife. Later on the weapon
+## itself does most of the work, and this fades away: none of it is left at level 90.
+static func swing() -> float:
+	if not Game.equip.has("weapon"): return 1.0
+	return lerpf(1.0, pow(int(Game.weapon().get("speed", 4)) / 3.0, 1.12), clampf((90.0 - Game.lvl("strength")) / 70.0, 0.0, 1.0))
 static func lucky(n: float) -> int: return int(n) + (1 if randf() < n - int(n) else 0)
 
 static func defence_roll(kind: String) -> int:

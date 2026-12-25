@@ -197,3 +197,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 ## 6.14: hazel
 
 `trades/hazel.gd`: a dozen poles from one stool, which grows back in under twenty seconds, for the levels between an oak (12) and a willow (27). Two copses, west of Saltwhistle Docks and outside Tallowgate's wall (`Hazel.SPOTS`). Poles burn, make 40 arrow shafts each, weave into hurdles, and make the hazel rod, which does for a worm rod and a fly rod and brings fish in 15% faster (`Reel.WHIPPY`). To add an item to a pack, put it in `tools/packs/items_*.py` and in `data/items_*.json` by hand: running the script writes over names that were changed since.
+
+## 6.15: levels 10 to 40
+
+- **Swinging** (`Combat.swing`): the part of a blow that doesn't come from the weapon grows with how long the weapon takes to swing, and fades out by level 90. Before, that part was the same for a dagger and a greatsword, and at low levels it's most of the damage, so everything big was a mistake until about level 50. `probe_weap.gd` measures every kind of weapon at six levels. Magic stays ahead from bolts upwards, because bolts cost about 100,000 coins an hour.
