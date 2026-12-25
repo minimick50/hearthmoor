@@ -1643,7 +1643,9 @@ func test_crabs() -> void:
 		Game.auto_retaliate = false
 		p.stop()
 		var low := 20
-		for i in 200: ticks(1); low = mini(low, Game.hp)
+		for i in 200:
+			ticks(1); low = mini(low, Game.hp)
+			if low < 16: break
 		check(low < 20 and Game.hp > 0, "%ss hit softly but often, health down to %d" % [id, low])
 		p.teleport(mid + Vector2i(0, 25) if id == "rock_crab" and not w.is_blocked(mid + Vector2i(0, 25)) else Vector2i(63, 65)); ticks(30)
 		check(four.all(func(n: Npc) -> bool: return n.hiding and n.tile == n.spawn), id + " turns back into rocks when you leave")

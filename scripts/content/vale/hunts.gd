@@ -109,13 +109,21 @@ static func _landing(from: Vector2i, near: int, far: int, way := Vector2.ZERO) -
 	for go in 60:
 		var a := randf() * TAU if way == Vector2.ZERO or go > 30 else way.angle() + randf_range(-0.8, 0.8)
 		var t := from + Vector2i(Vector2.from_angle(a) * randf_range(near, far))
-		if not w.map.inside(t.x, t.y) or w.is_blocked(t) or w.object_at(t) != null or not w.same_floor(t, Game.player.tile) or not w.paths.same_area(Game.player.tile, t): continue
-		# She has been shut in a pantry before.
-		if t.y < MapData.SURFACE_H and w.map.g(t.x, t.y) in MapData.FLOORS and go < 45: continue
-		var path := w.find_path(Game.player.tile, t)
-		if path.is_empty() or path.size() > 32: continue
-		return t
+		if _suits(t, go < 45): return t
+	# In a tight place she has a proper look round.
+	var l: Array = []
+	for z in range(-far - 3, far + 4): for x in range(-far - 3, far + 4): if maxi(absi(x), absi(z)) >= 2: l.append(from + Vector2i(x, z))
+	l.shuffle()
+	for t: Vector2i in l: if _suits(t, false): return t
 	return Vector2i(-1, -1)
+
+static func _suits(t: Vector2i, fussy: bool) -> bool:
+	var w: World = Game.world
+	if not w.map.inside(t.x, t.y) or w.is_blocked(t) or w.object_at(t) != null or not w.same_floor(t, Game.player.tile) or not w.paths.same_area(Game.player.tile, t): return false
+	# She has been shut in a pantry before.
+	if fussy and t.y < MapData.SURFACE_H and w.map.g(t.x, t.y) in MapData.FLOORS: return false
+	var path := w.find_path(Game.player.tile, t)
+	return not path.is_empty() and path.size() <= 32
 
 static func where() -> String:
 	var d := Vector2(bird.tile - Game.player.tile)

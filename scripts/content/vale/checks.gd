@@ -55,6 +55,13 @@ static func run(k: Pack, t: Node) -> void:
 	t.check(lands.size() > 0, "lands are known")
 	Game.quests = kept
 	w.refresh_conditions()
+	for tier: String in Hunts.DIG: for r: Array in Hunts.DIG[tier]:
+		var stand := Vector2i(r[0], r[1])
+		for z in range(-1, 2): for x in range(-1, 2): if w.is_blocked(stand) and not w.is_blocked(Vector2i(r[0] + x, r[1] + z)): stand = Vector2i(r[0] + x, r[1] + z)
+		p.teleport(stand)
+		var none := 0
+		for i in 6: if Hunts._landing(p.tile, 4, 7) == Vector2i(-1, -1): none += 1
+		t.check(none == 0, "there's always somewhere for her to come down near \"%s\"" % r[2])
 	seed(11)
 	for tier: String in Hunts.DIG:
 		p.teleport(Vector2i(63, 76)); t.ticks(2)

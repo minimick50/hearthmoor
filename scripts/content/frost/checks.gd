@@ -53,6 +53,7 @@ static func run(t: Node, k: Pack) -> void:
 	# The wrong colour, stitches that run, and the buttons.
 	for q: Dictionary in k._team: q.frozen = true; q.thaw = Game.ticks + 400
 	k._gust = Game.ticks + 9999
+	for f: Dictionary in k._frames: f.st = "knit"
 	k._frames[1].st = "knit"; k._frames[1].want = 2; k._paint(1); Game.inv.fill(null); Game.give("shears"); Game.give("knife"); Game.give("jk_logs", 3)
 	t.near(k._objs[1]); var left_: int = k._left; k.act(k._objs[1], "Knit"); t.ticks(6)
 	t.check(k._left == left_ and Game.count("jk_logs") == 3 and "moss" in t.log_lines[-1], "a frame only takes the colour it asks for")

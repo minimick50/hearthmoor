@@ -110,7 +110,7 @@ static func station(o: WorldObject) -> void:
 	var list: Array[Dictionary] = []
 	for r in DB.recipes_for_station(st):
 		if st == "anvil":
-			if Game.count(r["in"].keys()[0]) > 0: list.append(r)
+			if Game.count(r["in"].keys()[0]) > 0 and (not r.has("over") or can_make(r)): list.append(r)
 		elif can_make(r): list.append(r)
 	if st == "anvil" and not Game.has("hammer"): Game.say("You'll need a hammer for that."); return
 	if list.is_empty():
