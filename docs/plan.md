@@ -246,3 +246,7 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The goose, the parade ant, the glass beetle and the glass viper** were made again in `menagerie.py`. `insect_legs` makes six jointed legs.
 - **Room in models**: `Mesh.share` gives corners where faces meet smoothly one shadow between them, and `jit = 0` one colour, so that they're stored once. It halves whatever is made of balls and tubes, and looks the same.
 - **Tried and left alone**: an engine built for speed instead of size (`optimize=speed`) is 10 MB bigger and no faster in the browser. Godot reads every script twice when it starts, once for whoever refers to it and once for itself. That could be changed in the engine for about a tenth of the start, but it isn't worth the risk.
+
+### 6.20: nothing burns by bad luck alone
+
+- **Food that starts to catch can be saved**, and so can iron with dirt in it (`Actions.produce`). Whether something is going to go wrong is settled when it's begun (`_goes_wrong`), a ring opens round it with a word of its own ("It's catching!", "Skim it!"), and whoever catches the ring loses nothing. Whoever isn't looking loses about 4 in 10 at the lowest level for that food, instead of 5 in 10, and none at the highest. With the rings turned off in the settings, less goes wrong.

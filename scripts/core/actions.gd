@@ -146,29 +146,62 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 	var left := [qty]
 	p.model.hold("hammer" if r.anim == "smith" else "", "")
 	var ticks := roundi(int(r.ticks) * hard)
+	# Whether this one is going to go wrong is settled as it's begun, so that there's time to do something about it.
+	var turn := {"n": 0, "state": WELL, "until": 0, "work": 0}
+	var open := func() -> void:
+		turn.state = GOING
+		if not Stroke.working(): return
+		turn.until = Game.ticks + 3
+		Stroke.ask("It's catching!" if r.has("burn") else "Skim it!", func() -> void: turn.state = SAVED)
+		if here and not _gone(at): Game.world.burst(at.position + Vector3(0, 1.0, 0), Color("#6a625c"), 10)
+		if int(Game.flags.get("caught", 0)) < 3:
+			Game.flags["caught"] = int(Game.flags.get("caught", 0)) + 1
+			Game.say("%s %s just as the ring shuts, and you'll save it." % ["It's starting to catch!" if r.has("burn") else "There's dirt coming up in the iron.", "Tap the patch" if Fingers.used else "Press Space"], Color("#7f0000"))
+	var next := func() -> void:
+		turn.n += 1
+		turn.state = GOES_WRONG if _goes_wrong(r, at) else WELL
+		if turn.state == GOES_WRONG:
+			var n: int = turn.n
+			Game.world.later(1, func() -> void: if turn.n == n and turn.state == GOES_WRONG and is_instance_valid(p) and p.activity.is_valid() and p.activity.hash() == turn.work: open.call())
 	if hard > 1.0: Game.say("That's hard metal for you. It'll take about %d seconds%s." % [roundi(ticks * DB.TICK), " each" if qty > 1 else ""])
 	p.start(r.anim, ticks, func() -> bool:
 		if here and _gone(at): Game.say("The fire has gone out."); return _end_gather()
 		if not can_make(r): return _end_gather()
+		if turn.state == GOES_WRONG: open.call(); return true
+		# An extra go doesn't run past a ring that has only just opened.
+		if turn.state == GOING and Game.ticks < int(turn.until): return true
+		var lost: bool = turn.state == GOING
+		var saved: bool = turn.state == SAVED
 		if r.skill in ["smithing", "fletching"] and r.out != "nothing" and Knacks.lucky(r.skill): Game.say("%s: you didn't need the materials after all." % Knacks.ROWS[r.skill][0])
 		else: for i: String in r["in"]: Game.remove_item(i, r["in"][i])
 		Sfx.play(r.sfx, 0.7)
-		if r.has("burn") and randf() < burn_chance(r) * _care(at) * Knacks.less("cooking") / Combat.prayer_mult("steady"):
+		if lost and r.has("burn"):
 			Game.give("burnt_food")
 			Game.say("Burnt. The gulls will have it.")
-		elif r.has("fail") and randf() < float(r.fail) / Combat.prayer_mult("steady") and not Charms.use("tr_ring_forge"):
+		elif lost:
 			Game.say("The iron crumbles. Too much dirt in it.")
 		else:
 			Game.give(r.out, r.qty)
 			if r.station == "furnace" and r.skill == "smithing" and Charms.worn("tr_ring_forge") and randf() < 0.1 and Charms.use("tr_ring_forge"): Game.give(r.out); Game.say("Your ring glows, and there are two.")
 			for b: String in r.get("returns", []): Game.give(b)
-			Game.add_xp(r.skill, r.xp * (1.1 if at != null and at.id == "house_spot" and at.data.kind in ["anvil", "wheel"] and House.corner("work") else 1.0))
+			if saved: Game.say("Just in time. It's all the better for it.")
+			Game.add_xp(r.skill, r.xp * (1.1 if saved else 1.0) * (1.1 if at != null and at.id == "house_spot" and at.data.kind in ["anvil", "wheel"] and House.corner("work") else 1.0))
 			if r.event != "": Game.event(r.event)
 			Game.note({"smithing": "smelt" if r.station == "furnace" else "smith", "crafting": "craft", "fletching": "fletch", "herblore": "brew", "cooking": "cook", "construction": "saw"}.get(r.skill, "make"), r.out, r.qty)
 			Game.say("You %s %s." % [r.verb, _article(r)] if not r.has("over") else "It goes in as one thing, and comes out as %s. It still knows your hand." % _article(r))
 		left[0] -= 1
 		if left[0] <= 0 or not can_make(r): return _end_gather()
+		next.call()
 		return true, ticks)
+	turn.work = p.activity.hash()
+	next.call()
+
+enum {WELL, GOES_WRONG, GOING, SAVED}
+## Food catches on the fire, and dirt comes up in the iron. Whoever sees it in time loses nothing: see Stroke.ask.
+static func _goes_wrong(r: Dictionary, at: WorldObject) -> bool:
+	var luck := Combat.prayer_mult("steady") * (1.0 if Settings.read("strokes") else 1.4)
+	if r.has("burn"): return randf() < burn_chance(r) * _care(at) * Knacks.less("cooking") / luck
+	return r.has("fail") and randf() < float(r.fail) / luck and not Charms.use("tr_ring_forge")
 
 static func _article(r: Dictionary) -> String:
 	var n := Count.thing(r.out)
@@ -186,7 +219,7 @@ static func _care(at: WorldObject) -> float:
 
 static func burn_chance(r: Dictionary) -> float:
 	var stop_at := float(r.burn)
-	return clampf(0.5 * (stop_at - Game.cur("cooking")) / maxf(1.0, stop_at - float(r.level)), 0.0, 0.55)
+	return clampf(0.42 * (stop_at - Game.cur("cooking")) / maxf(1.0, stop_at - float(r.level)), 0.0, 0.46)
 
 static func tan_hides() -> void:
 	var done := 0

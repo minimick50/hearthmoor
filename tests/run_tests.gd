@@ -799,7 +799,30 @@ func test_skills() -> void:
 		check(Game.xp.firemaking > x, "burn " + l)
 		for o in w.objects.duplicate(): if o.id == "fire": w.remove_object(o)
 
+func _saved_from_burning() -> void:
+	# Something that starts to catch can be saved, and so can iron with dirt in it.
+	for q: Array in [["raw_shrimp", "shrimp", "burnt_food", "range", "It's catching!", 1], ["iron_ore", "iron_bar", "", "furnace", "Skim it!", 20]]:
+		for quick: bool in [true, false]:
+			fresh(int(q[5]))
+			var by: WorldObject = w.objects.filter(func(o: WorldObject) -> bool: return o.def.station == q[3] and not o.def.has("if"))[0]
+			near(by)
+			for i in Game.INV_SIZE: Game.inv[i] = null
+			Game.add_item(q[0], 26)
+			var rec: Dictionary = DB.recipes.filter(func(r: Dictionary) -> bool: return r.out == q[1] and r["in"].has(q[0]))[0]
+			Actions.produce(rec, 26, by)
+			var asked := 0
+			for i in 400:
+				if not p.activity.is_valid(): break
+				ticks(1)
+				if Stroke.left > 0.0 and Stroke.cue() == q[4]:
+					asked += 1
+					if quick: Stroke.left = 0.2; Stroke.strike()
+					else: Stroke.left = 0.0
+			var made := Game.count(q[1])
+			check(asked >= 3 and (made == 26 if quick else made < 25 and made > 6), "%s: %d made of 26 by somebody who is %s, with %d that went wrong" % [q[1], made, "quick" if quick else "not looking", asked])
+
 func test_make() -> void:
+	_saved_from_burning()
 	seed(5)
 	# Buying materials, making something and selling it pays a wage, not a fortune.
 	for r in DB.recipes:
