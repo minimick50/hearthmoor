@@ -340,10 +340,16 @@ func tints(caves := false) -> ImageTexture:
 ## The same for the caves, which are on the southern half of the map.
 func shore(caves := false) -> Array[ImageTexture]:
 	var tall := MapData.H - MapData.SURFACE_H if caves else MapData.SURFACE_H
+	var kept: Array = map.shores[1 if caves else 0]
+	return [ImageTexture.create_from_image(Image.create_from_data(MapData.W * 2, tall * 2, false, Image.FORMAT_L8, kept[0])), ImageTexture.create_from_image(Image.create_from_data(MapData.W, tall, false, Image.FORMAT_L8, kept[1]))]
+
+## What those pictures are made from. It takes a while, so it's done with the rest of the map and kept with it.
+static func coast(map: MapData, caves: bool) -> Array:
+	var tall := MapData.H - MapData.SURFACE_H if caves else MapData.SURFACE_H
 	var bytes := map.dry.slice(MapData.W * MapData.SURFACE_H) if caves else map.dry.slice(0, MapData.W * MapData.SURFACE_H)
 	var im := Image.create_from_data(MapData.W, tall, false, Image.FORMAT_L8, bytes)
 	var wide: Image = im.duplicate()
 	wide.resize(MapData.W / 4, tall / 4, Image.INTERPOLATE_BILINEAR)
 	wide.resize(MapData.W, tall, Image.INTERPOLATE_CUBIC)
 	im.resize(MapData.W * 2, tall * 2, Image.INTERPOLATE_CUBIC)
-	return [ImageTexture.create_from_image(im), ImageTexture.create_from_image(wide)]
+	return [im.get_data(), wide.get_data()]

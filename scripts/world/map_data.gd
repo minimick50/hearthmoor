@@ -37,6 +37,8 @@ const PICTURE := "res://data/world_map.bin"
 var ground := PackedByteArray()
 ## 0 where there's water or a jetty over it, 255 everywhere else: what the water shader is told about the land.
 var dry := PackedByteArray()
+## Pictures of how much land there is close to each point, for the water: see Ground.shore.
+var shores: Array = []
 var blocked := PackedByteArray()
 var walls := PackedByteArray()
 var flat := PackedByteArray()
@@ -1110,6 +1112,7 @@ func _finish() -> void:
 	_find_icons()
 	dry.resize(W * H)
 	for i in dry.size(): dry[i] = 0 if ground[i] == T.WATER or ground[i] == T.DOCK else 255
+	shores = [Ground.coast(self, false), Ground.coast(self, true)]
 
 ## Nobody starts out inside a tree, a post box or a barrel: whoever would is moved to the nearest free tile. The band is meant to be on its bandstand.
 func _step_aside() -> void:
@@ -1229,7 +1232,7 @@ func _sort_decor() -> void:
 			chunks[key][model] = rows
 
 # ---------------------------------------------------------------- the saved copy
-const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "decks", "water_tints", "discs", "steps", "area_ids", "sea_steps", "sea_areas", "chunks", "dry"]
+const KEEP := ["ground", "blocked", "walls", "flat", "heights", "roofs", "objects", "npcs", "labels", "icons", "areas", "zones", "zone_ids", "plots", "sea_rocks", "decks", "water_tints", "discs", "steps", "area_ids", "sea_steps", "sea_areas", "chunks", "dry", "shores"]
 
 ## A fingerprint of everything that shapes the map. Empty in an exported game, where the scripts are not readable as text.
 ## A number that changes when the caves and upper floors are laid out differently, as they are in most new versions.
