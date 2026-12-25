@@ -252,6 +252,23 @@ class Piece:
 		_quad([up.call(l + back, top), up.call(r + back, top), up.call(r + back, 0.0), up.call(l + back, 0.0)], -way, col, look, Vector2(0.9, 0.7))
 		_quad([up.call(r, top), up.call(l, top), up.call(l, POOL), up.call(r, POOL)], way, col, look, Vector2(0.8, 0.3))
 
+	func _paving(t: int, x: int, z: int) -> bool: return t == T.PATH or t == T.COBBLE or (t in [T.STONE, T.SLATE, T.MARBLE, T.TILES] and map.inside(x, z) and not g.indoors[map.idx(x, z)])
+
+	## A track that stops, or turns, has no square corners: the outermost bit of the tile is left to the grass.
+	func _round_off(i: int, j: int, x: int, z: int, me: int) -> bool:
+		if map.paved(x, z): return false
+		for d: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(1, 1), Vector2i(-1, 1)]:
+			var a := map.g(x + d.x, z)
+			var b := map.g(x, z + d.y)
+			if not map.inside(x + d.x, z + d.y) or g._hard[a] or g._hard[b] or a == T.WATER or b == T.WATER or g._hard[map.g(x + d.x, z + d.y)]: continue
+			# On a slant the steps are filled in already.
+			if map.g(x - d.x, z + d.y) in [T.PATH, T.COBBLE] or map.g(x + d.x, z - d.y) in [T.PATH, T.COBBLE] or g.indoors[map.idx(x + d.x, z)] or g.indoors[map.idx(x, z + d.y)]: continue
+			var cut: Array = {Vector2i(-1, -1): [0, 1, 3, 1, 2, 3], Vector2i(1, -1): [0, 1, 2, 0, 2, 3], Vector2i(1, 1): [1, 2, 3, 0, 1, 3], Vector2i(-1, 1): [0, 2, 3, 0, 1, 2]}[d]
+			_tile(i, j, a, -1, cut.slice(0, 3))
+			_tile(i, j, T.PATH, me, cut.slice(3))
+			return true
+		return false
+
 	func _laid(x: int, z: int) -> bool: return map.inside(x, z) and g._hard[map.g(x, z)] == 1 and map.g(x, z) != T.VOID
 
 	## The edge of a round floor, which goes on under the wall instead of stopping at the last whole square.
@@ -280,15 +297,16 @@ class Piece:
 			var me := (j + BLUR) * tw + i + BLUR
 			if (t == T.CARPET or t == T.BLUECARPET) and _carpet(i, j, t, me): continue
 			if not hard and not g.indoors[map.idx(x, z)]:
-				# A path on two sides that meet: the corner between them belongs to the path.
+				# Paving on two sides that meet: the corner between them is paved as well.
 				var n := map.g(x, z - 1); var s := map.g(x, z + 1); var w := map.g(x - 1, z); var e := map.g(x + 1, z)
-				var pn := n in [T.PATH, T.COBBLE]; var ps := s in [T.PATH, T.COBBLE]; var pw := w in [T.PATH, T.COBBLE]; var pe := e in [T.PATH, T.COBBLE]
+				var pn := _paving(n, x, z - 1); var ps := _paving(s, x, z + 1); var pw := _paving(w, x - 1, z); var pe := _paving(e, x + 1, z)
 				if pn != ps and pw != pe:
 					var from := me - tw if pn else me + tw
 					var cut: Array = ([0, 1, 3, 1, 2, 3] if pw else [0, 1, 2, 0, 2, 3]) if pn else ([0, 2, 3, 0, 1, 2] if pw else [1, 2, 3, 0, 1, 3])
 					_tile(i, j, n if pn else s, from, cut.slice(0, 3))
 					_tile(i, j, t, -1, cut.slice(3))
 					continue
+			if t == T.PATH and _round_off(i, j, x, z, me): continue
 			# Split along the flatter diagonal, so slopes do not look like saw teeth.
 			var flat := absf(map.heights[z * vw + x] - map.heights[(z + 1) * vw + x + 1]) <= absf(map.heights[z * vw + x + 1] - map.heights[(z + 1) * vw + x])
 			_tile(i, j, t, me if hard else -1, [0, 1, 2, 0, 2, 3] if flat else [0, 1, 3, 1, 2, 3])
