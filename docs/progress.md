@@ -52,13 +52,14 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
-- [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick (`probe_cost.gd`, `probe_parts.gd`, `probe_spike.gd` and `webbusy.js` in the toolbox measure it). What's left is `char_model.gd`, `Adventurer.wake`, and what the engine does by itself: about 5.5 ms a picture in a browser before anything is drawn.
+- [ ] **Speed.** Session 1 halved what the scripts do for a picture and a tick. Session 2 took away the waiting for drawing programs and the lumps while walking (`webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh` and `instr.sh` in the toolbox measure it). What's left is steady work: `char_model.gd` (0.6 ms a picture), the people's turn in a tick (1.6 ms), and what the engine does by itself (about 5.5 ms a picture in a browser). Also the start: 2.5 seconds go on reading the scripts before anything else happens.
 - [x] **Things that nobody would find.** Session 2: `mentions.py` and `about.py` look for whatever can be used in the world and is never spoken of. Everything has somebody, a quest, a quilt or the guide pointing at it.
 
 ## Log
 
 Newest first: the session, what was done, what was published.
 
+- **Session 2, 25 December. 6.15.1.** No more lumps while walking: objects are looked up by kind instead of going through all of them for every sound and compass mark, people are dressed one after another, and packs have their turn in a picture of their own. The browser's worst picture in a minute of walking went from up to 900 ms to 45 on the same test.
 - **Session 2, 25 December. 6.15.0.** The browser version no longer stops to build drawing programs: 33 instead of 91 before the title, none waited for while playing. Land and houses are laid in small steps. Big weapons are worth carrying from level 10, clerks to pick the pockets of at 20, retired knights no longer carry strongboxes, and the Laurels' badgers have company. Losing to the Tallyman with a found potion no longer goes wrong.
 - **Session 1, 25 December. 6.14.0.** Hazel, at Woodcraft 18: poles that grow back in seconds, hurdles, and a hazel rod that fishes for two. The big halls are furnished.
 - **Session 1, 25 December. 6.13.0.** Stiltwick stands over the marsh, water has its own colour in every land, the jungle has a real waterfall, lilies and boats float, furniture no longer faces the wall, and every bare house is furnished.
