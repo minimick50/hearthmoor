@@ -59,6 +59,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 2, 25 December. 6.15.0.** The browser version no longer stops to build drawing programs: 33 instead of 91 before the title, none waited for while playing. Land and houses are laid in small steps. Big weapons are worth carrying from level 10, clerks to pick the pockets of at 20, retired knights no longer carry strongboxes, and the Laurels' badgers have company. Losing to the Tallyman with a found potion no longer goes wrong.
 - **Session 1, 25 December. 6.14.0.** Hazel, at Woodcraft 18: poles that grow back in seconds, hurdles, and a hazel rod that fishes for two. The big halls are furnished.
 - **Session 1, 25 December. 6.13.0.** Stiltwick stands over the marsh, water has its own colour in every land, the jungle has a real waterfall, lilies and boats float, furniture no longer faces the wall, and every bare house is furnished.
 - **Session 1, 25 December. 6.12.0.** A clock, a gramophone and a telescope to build at levels 82, 88 and 94, and a corner for them. The scripts do less than half of what they did for every picture and tick.
