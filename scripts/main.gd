@@ -292,6 +292,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN and ev.pressed: zoom = minf(30.0 if Game.aboard else 24.0, zoom + 1.0)
 		# On a phone the keyboard comes up in the middle of a tap on a box for typing, and the same tap then arrives here as well.
 		elif ev.pressed and hud.mouse_over_ui(ev.position): return
+		elif ev.pressed and Placing.on() and Placing.one.click(ev, tile_under(ev.position)): return
 		elif ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			hud.line.leave()
 			var list := menu_for(ev.position)
@@ -307,6 +308,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 		yaw -= ev.relative.x * 0.4
 		pitch += ev.relative.y * 0.3
 	elif ev is InputEventMagnifyGesture: zoom = clampf(zoom / ev.factor, 5.0, 24.0)
+
+## The tile that is under a place on the screen, or (-1, -1).
+func tile_under(m: Vector2) -> Vector2i:
+	var g := _ground_hit(cam.project_ray_origin(m), cam.project_ray_normal(m))
+	return Vector2i(-1, -1) if g == Vector3.INF else Vector2i(floori(g.x), floori(g.z))
 
 func _ground_or(m: Vector2) -> Vector3:
 	var g := _ground_hit(cam.project_ray_origin(m), cam.project_ray_normal(m))

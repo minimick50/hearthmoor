@@ -363,6 +363,46 @@ func staves() -> void:
 	n.max_hp = int(n.def.hp); n.hp = n.max_hp; p.stop()
 	fresh()
 
+## Furniture goes where it's put, and what goes together does something.
+func arrange() -> void:
+	var kept: Dictionary = Game.house.duplicate(true)
+	check(House.tiles("altar", 74, 30, 1).size() == 2 and House.tiles("altar", 74, 30, 1)[1] == Vector2i(74, 31), "things can be turned round")
+	Game.house.rooms = House.ROOMS.keys(); House.refresh()
+	for pid: String in House.SPOTS:
+		Game.house.built = {pid: 1}; Game.house.at = {}
+		var q: Array = House.SPOTS[pid]
+		check(House.fits(pid, q[1], q[2], q[3]) == "", "the %s fits where it usually goes: %s" % [pid, House.fits(pid, q[1], q[2], q[3])])
+	Game.house.built = {}; for pid: String in House.SPOTS: Game.house.built[pid] = 1
+	Game.house.at = {}
+	for pid: String in House.SPOTS: check(House.fits(pid, House.SPOTS[pid][1], House.SPOTS[pid][2], House.SPOTS[pid][3]) == "", "and so it does with everything else there: " + pid)
+	House.refresh()
+	check(House.fits("chair", 70, 39, 0) != "" and House.fits("chair", 69, 35, 0) != "" and House.fits("chair", 60, 60, 0) != "" and House.fits("chair", 66, 42, 0) != "" and House.fits("garden_1", 70, 37, 0) != "" and House.fits("altar", 72, 38, 0) != "", "not in a doorway, nor on the bookcase, nor in the street, nor in the rain, nor through a wall")
+	check(House.put("chair", 71, 36, 2) and w.is_blocked(Vector2i(71, 36)) and not w.is_blocked(Vector2i(72, 39)) and spot("chair").tile == Vector2i(71, 36) and w.object_at(Vector2i(71, 36)) == spot("chair") and w.object_at(Vector2i(72, 39)) == null, "a chair goes where it's put")
+	check(House.corner("reading") and Game.flags.corners.has("reading"), "by the fire, next to the books")
+	Game.energy = 90.0; Game.xp.hitpoints = float(DB.xp_for(40)); Game.hp = 10; near(spot("chair")); p.interact(spot("chair"), "Sit-in"); ticks(12); check(Game.hp >= 35, "and it does you good: %d" % Game.hp); p.stop()
+	check(House.put("chair", 74, 38, 0) and not House.corner("reading"), "not from the next room, though")
+	check(House.fits("trophy", 75, 37, 0) != "" and House.fits("trophy", 76, 38, 3) == "" and House.fits("trophy", 76, 38, 1) != "", "a picture wants a wall, and its back to it")
+	check(House.put("stove", 66, 38, 3) and spot("stove").tile == Vector2i(66, 38) and House.room_at(Vector2i(66, 38)) == "bedroom", "somebody might want an oven in the bedroom")
+	# Walling somebody in
+	Game.house.at = {}; Game.house.built = {"wardrobe": 1, "strongbox": 1, "bookcase": 1, "sink": 1}; House.refresh()
+	House.put("wardrobe", 74, 32, 0); House.put("strongbox", 74, 33, 0)
+	check(House.fits("bookcase", 74, 31, 0) == "", "there's still a way round")
+	Game.house.at["bookcase"] = [74, 31, 0]; Game.house.at["sink"] = [74, 34, 0]
+	check(House.fits("strongbox", 74, 33, 0) == "", "a wall of cupboards is all right as long as there's a way past")
+	Game.house.built["globe"] = 1
+	check(House.fits("globe", 74, 30, 0) != "", "and not when there isn't: %s" % House.fits("globe", 74, 30, 0))
+	# It is all in the save
+	Game.house.at = {}; House.put("sink", 71, 31, 1)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict())); Game.from_dict(d); House.refresh()
+	check(House.place_of("sink") == [71, 31, 1] and spot("sink").tile == Vector2i(71, 31), "and it stays there")
+	d.house.erase("at"); Game.from_dict(d); House.refresh(); check(spot("sink").tile == Vector2i(70, 30), "an old house is just as it was")
+	# Too hard, and much too hard
+	fresh(20); Game.house.rooms = ["parlour"]; House.refresh(); p.teleport(Vector2i(70, 37))
+	for i: Array in [["hammer", 1], ["saw", 1], ["willow_plank", 4], ["yew_plank", 5]]: Game.add_item(i[0], i[1])
+	House.build(spot("bookcase"), 3); ticks(4); check(House.tier("bookcase") == 0, "nobody at level 20 makes a yew bookcase")
+	House.build(spot("bookcase"), 2); ticks(4); check(House.tier("bookcase") == 0, "a willow one takes a while"); ticks(8); check(House.tier("bookcase") == 2, "but it gets there")
+	Game.house = kept; House.refresh()
+
 ## Three to a bed, and who is next to whom.
 func beds() -> void:
 	for f: Array in Farming.FRIENDS: check(DB.CROPS.has(f[0]) and DB.CROPS.has(f[1]) and DB.CROPS.has(f[2]) and DB.CROPS[f[0]].type == DB.CROPS[f[1]].type and DB.CROPS[f[2]].type == DB.CROPS[f[0]].type, "%s and %s share a kind of bed" % [f[0], f[1]])
@@ -1158,15 +1198,18 @@ func test_house() -> void:
 	check(not w.is_blocked(Vector2i(70, 39)) and not door("parlour").visible, "the front door opens")
 	p.walk_to(Vector2i(70, 37)); check(until(func() -> bool: return p.tile == Vector2i(70, 37), 20), "walk into the parlour")
 	var ch := spot("chair")
-	check(ch.options() == ["Build"] and ch.visible and not spot("stove").visible, "only the rooms you own have building spaces")
-	p.interact(ch, "Build"); check(until(func() -> bool: return Game.hud.windows.win_name == "build", 20), "clicking a space opens the build window")
+	check(not ch.visible and ch.options().is_empty() and not w.is_blocked(Vector2i(72, 39)), "it's empty, and there's nothing in the way")
+	near(obj("house_plans")); p.interact(obj("house_plans"), "Look-at-the-plans"); check(until(func() -> bool: return Game.hud.windows.win_name == "plans", 20), "the plans are by the door")
+	Game.hud.windows.open_build(ch); check(Game.hud.windows.win_name == "build", "and each of them can be looked at")
 	Game.hud.close_windows()
 	var x: float = Game.xp.construction
-	House.build(ch, 1); ticks(6)
+	p.teleport(Vector2i(50, 44)); House.build(ch, 1); ticks(6); check(House.tier("chair") == 0 and "at home" in log_lines[-1], "it's made at home")
+	p.teleport(Vector2i(70, 37)); House.build(ch, 1); ticks(6)
 	check(House.tier("chair") == 1 and Game.count("normal_plank") == 4 and Game.count("nails") == 18 and is_equal_approx(Game.xp.construction - x, 58.0), "build a chair for 58 xp")
 	check(Game.tasks.has("saw") and Game.tasks.has("build"), "starter tasks for Construction")
-	House.build(ch, 2); ticks(6)
-	check(House.tier("chair") == 1, "better chairs need a higher level")
+	House.build(ch, 3); ticks(6)
+	check(House.tier("chair") == 1, "a throne is a long way off")
+	arrange()
 	# Every room and every piece of furniture.
 	fresh()
 	Game.house.rooms = []
@@ -1174,8 +1217,12 @@ func test_house() -> void:
 	Game.add_item("coins", 1000000)
 	for room: String in House.ROOMS:
 		if room == "garden": continue
-		near(door(room)); p.interact(door(room), "Open-up"); ticks(3)
-		check(House.owned(room), "buy the " + room)
+		Game.inv.fill(null)
+		for i: String in ["hammer", "saw"]: Game.add_item(i)
+		if room == "parlour": Game.add_item("coins", 1000)
+		else: check(House.missing(House.ROOMS[room][1]).size() == House.ROOMS[room][1].size(), "nothing to do it with"); for i: String in House.ROOMS[room][1]: Game.add_item(i, House.ROOMS[room][1][i])
+		near(door(room)); p.interact(door(room), "Open-up"); ticks(20)
+		check(House.owned(room) and not Game.has("coins") and Game.free_slots() >= Game.INV_SIZE - 2, "through to the " + room)
 	for pid: String in House.SPOTS:
 		var o := spot(pid)
 		var k: String = o.data.kind
@@ -1185,21 +1232,20 @@ func test_house() -> void:
 			Game.add_item("hammer"); Game.add_item("saw")
 			for i: String in House.BUILDS[k][t - 1][2]: Game.add_item(i, House.BUILDS[k][t - 1][2][i])
 			check(House.missing(House.BUILDS[k][t - 1][2]).is_empty(), "%s fits in one satchel" % House.BUILDS[k][t - 1][0])
-			near(o); ticks(1)
-			p.interact(o, "x"); check(p.in_reach(), "can stand at " + pid)
-			House.build(o, t); ticks(6)
+			p.teleport(Vector2i(70, 37)); House.build(o, t); ticks(6)
+			near(o); ticks(1); p.interact(o, "x"); check(p.in_reach(), "can stand at " + pid); p.stop()
 			check(House.tier(pid) == t and o.model_id == House.model(k, t), "build " + House.BUILDS[k][t - 1][0])
 			check(ResourceLoader.exists("res://assets/icons/%s.png" % House.model(k, t)), "furniture has an icon: " + House.model(k, t))
 			Game.inv.fill(null)
 			for opt: String in o.options():
-				if opt in ["Upgrade", "Remove"]: continue
+				if opt in ["Upgrade", "Remove", "Move"]: continue
 				near(o)
 				Game.clock += 1000.0
 				p.interact(o, opt); ticks(5)
 				p.busy = 0
 				Game.hud.close_windows()
 				p.stop()
-	check(House.altar_power() == 3.5, "two golden lamps and the gilded altar give 3.5 times the xp, got %s" % House.altar_power())
+	check(House.corner("quiet") and House.altar_power() == 3.75, "two golden lamps and the gilded altar, all together, give 3.75 times the xp, got %s" % House.altar_power())
 	# What the furniture does.
 	Game.inv.fill(null)
 	var al := spot("altar")
@@ -1213,7 +1259,7 @@ func test_house() -> void:
 	Actions.item_action(slot("big_bones"), "Bury"); ticks(14)
 	check(not Game.has("big_bones") and Graves.names() == 4, "four long bones are four names")
 	x = Game.xp.prayer; near(al); p.interact(al, "Read-names"); ticks(12)
-	check(Graves.names() == 0 and is_equal_approx(Game.xp.prayer - x, DB.BONES.big_bones * 2.5 * 4), "reading them out at the best altar gives two and a half times as much again, got %s" % (Game.xp.prayer - x))
+	check(Graves.names() == 0 and is_equal_approx(Game.xp.prayer - x, DB.BONES.big_bones * 2.75 * 4), "reading them out at the best altar gives two and three quarter times as much again, got %s" % (Game.xp.prayer - x))
 	Game.clock += 1000.0
 	near(spot("larder")); p.interact(spot("larder"), "Take-food"); ticks(3)
 	check(Game.count("flour") == 2 and Game.count("egg") == 2, "the oak larder gives two of each")
@@ -1241,7 +1287,7 @@ func test_house() -> void:
 	Game.load_game(); House.refresh()
 	check(House.tier("altar") == 3 and House.owned("chapel") and not w.is_blocked(Vector2i(70, 39)) and spot("altar").model_id == "f_altar_3", "the house survives a save")
 	House.remove(spot("altar"))
-	check(House.tier("altar") == 0 and spot("altar").options() == ["Build"], "remove furniture")
+	check(House.tier("altar") == 0 and spot("altar").options().is_empty() and not spot("altar").visible and not w.is_blocked(Vector2i(74, 30)), "take furniture apart")
 	Game.hud.auto_choose = -1
 	await talk("sawyer", {"How do I build things?": 1, "What should I build next?": 1})
 

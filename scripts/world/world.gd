@@ -674,6 +674,29 @@ func remove_object(o: WorldObject) -> void:
 	o.loosen()
 	o.queue_free()
 
+## Puts an object somewhere else.
+func move_object(o: WorldObject, t: Vector2i, rot: int) -> void:
+	if o.tile == t and int(o.data.rot) == rot and object_tiles.get(t) == o: return
+	for k: Vector2i in object_tiles.keys(): if object_tiles[k] == o: object_tiles.erase(k)
+	o.loosen()
+	o.tile = t
+	o.data.x = t.x; o.data.z = t.y; o.data.rot = rot
+	o.size = WorldObject.footprint(o.data)[0]
+	o.rotation.y = rot * PI / 2.0
+	o.position = map.world_pos(t.x + o.size.x / 2.0, t.y + o.size.y / 2.0)
+	for j in o.size.y: for i in o.size.x: object_tiles[t + Vector2i(i, j)] = o
+	var c := map.chunk_of(t)
+	if c == o.chunk: return
+	_by_chunk[o.chunk].erase(o)
+	o.chunk = c
+	if not _by_chunk.has(c): _by_chunk[c] = []
+	_by_chunk[c].append(o)
+	o.sleep()
+	if o.get_parent(): o.get_parent().remove_child(o)
+	if _live.has(c):
+		_live[c].add_child(o)
+		o.wake()
+
 func spawn_fire(t: Vector2i, ticks: int) -> void:
 	var o := _add_object({"id": "fire", "x": t.x, "z": t.y, "rot": 0})
 	o.life = ticks

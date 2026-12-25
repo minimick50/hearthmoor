@@ -448,6 +448,7 @@ func _yard() -> void:
 	for x in range(65, 77): if x != 70: wall(x, 43, S); wall_piece("fence", x, 43, S)
 	for z in range(40, 46): for x in range(64, 78): flat[idx(x, z)] = 1
 	rect(70, 40, 1, 5, T.PATH); path([[70, 44], [64, 43]], 1, T.PATH)
+	obj("house_plans", 71, 41, 0)
 	for d: Array in House.DOORS: obj("house_door", d[1], d[2], d[3], {"room": d[0]})
 	for id: String in House.SPOTS:
 		var q: Array = House.SPOTS[id]

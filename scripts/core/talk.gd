@@ -187,15 +187,15 @@ func sawyer() -> void:
 		match await ask(["How do I build things?", "Tell me about the house." if not own else "What should I build next?", "What do you sell?", "Goodbye."]):
 			0:
 				await npc("You need a hammer, a saw and planks. Most jobs take nails too, and you can smith those from any bar.")
-				await npc("Stand by one of the blue building spaces in your house and choose Build. Better wood gives a lot more experience.")
+				await npc("There's a board with plans on it by your front door. Pick something, make it, and put it wherever you like. Better wood gives a lot more experience.")
 			1:
 				if not own:
 					await npc("See that big house just east of here? It's empty, and it's yours for 1,000 coins. Click the boarded front door.")
-					await npc("It starts with a parlour and a garden. The other rooms are boarded up until you're skilled enough to open them.")
+					await npc("It starts with a parlour and a garden. The other rooms are behind boards. You'll have to knock through to them, and prop the ceiling up after.")
 				else:
 					var next := ""
 					for r: String in House.ROOMS: if next == "" and not House.owned(r): next = r
-					if next != "": await npc("The %s is next. You'll need Building level %d and %s coins." % [next, House.ROOMS[next][0], Ui.commas(House.ROOMS[next][1])])
+					if next != "": await npc("The %s's next. You'll want %s to hold it up. It's about right for level %d Building." % [next, House.wants(House.ROOMS[next][1]), House.ROOMS[next][0]])
 					else: await npc("Every room is open! Work on that altar. Everybody you lay to rest goes in a book, and it does you good to read it out at home.")
 			2: talk_done = true; Game.hud.open_shop("timber"); return
 			_: return

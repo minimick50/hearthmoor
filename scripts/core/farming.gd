@@ -16,7 +16,7 @@ const FRIENDS := [
 	["melon_seed", "moon_melon_seed", "la_onion_seed", "They hum the same note."], ["cabbage_seed", "la_onion_seed", "moon_melon_seed", "The cabbage is very proud."],
 	["mossleaf_seed", "bitterwort_seed", "silverthyme_seed", "One's soft and one's sour. It works."], ["bitterwort_seed", "silverthyme_seed", "emberroot_seed", "They've agreed on which way is up."],
 	["silverthyme_seed", "emberroot_seed", "dreamcap_seed", "One keeps the other warm."], ["emberroot_seed", "dreamcap_seed", "moonfern_seed", "They tell each other what they dreamed."],
-	["dreamcap_seed", "moonfern_seed", "frostbloom_seed", "Neither of them has slept in years, and they're very happy."], ["moonfern_seed", "frostbloom_seed", "evenbell_seed", "It's so quiet between them that you can hear it."]]
+	["dreamcap_seed", "moonfern_seed", "frostbloom_seed", "Neither of them has slept in years, and they're very happy."], ["moonfern_seed", "frostbloom_seed", "evenbell_seed", "It's so quiet between them you can hear it."]]
 const QUARRELS := [["potato_seed", "onion_seed", "They haven't spoken since the stew."], ["cabbage_seed", "strawberry_seed", "The strawberry says it isn't about the smell."], ["onion_seed", "melon_seed", "Somebody always ends up crying."],
 	["potato_seed", "moon_melon_seed", "The potato thinks it's putting it on."], ["hops_seed", "la_onion_seed", "One's too loud, and the other's too grand."],
 	["mossleaf_seed", "emberroot_seed", "The moss keeps getting singed."], ["bitterwort_seed", "dreamcap_seed", "It says things while the other one's asleep."], ["silverthyme_seed", "frostbloom_seed", "There's only room for one silver thing."], ["emberroot_seed", "frostbloom_seed", "You can hear the hissing from the gate."]]

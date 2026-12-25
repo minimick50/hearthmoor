@@ -37,6 +37,7 @@ static func perform(e: Entity, opt: String) -> void:
 		"Exchange": Game.hud.open_exchange()
 		"Smelt", "Smith", "Cook", "Spin", "Grind", "Saw", "Weave": station(o)
 		"Open-up": House.buy(o.data.room)
+		"Look-at-the-plans": Game.hud.windows.open_plans()
 		"Make-ready", "Greet", "Set-out-again", "Pack-up", "Put-out-a-treat": Hunter.use(o, opt)
 		"Pick-up" when o.id == "my_satchel": Fallen.pick_up()
 		"Board": Sailing.board(o.data.port)
@@ -161,7 +162,7 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 			Game.give(r.out, r.qty)
 			if r.station == "furnace" and r.skill == "smithing" and Charms.worn("tr_ring_forge") and randf() < 0.1 and Charms.use("tr_ring_forge"): Game.give(r.out); Game.say("Your ring glows, and there are two.")
 			for b: String in r.get("returns", []): Game.give(b)
-			Game.add_xp(r.skill, r.xp)
+			Game.add_xp(r.skill, r.xp * (1.1 if at != null and at.id == "house_spot" and at.data.kind in ["anvil", "wheel"] and House.corner("work") else 1.0))
 			if r.event != "": Game.event(r.event)
 			Game.note({"smithing": "smelt" if r.station == "furnace" else "smith", "crafting": "craft", "fletching": "fletch", "herblore": "brew", "cooking": "cook", "construction": "saw"}.get(r.skill, "make"), r.out, r.qty)
 			Game.say("You %s %s." % [r.verb, _article(r)] if not r.has("over") else "It goes in as one thing, and comes out as %s. It still knows your hand." % _article(r))
@@ -179,7 +180,7 @@ static func _article(r: Dictionary) -> String:
 static func _care(at: WorldObject) -> float:
 	if at == null: return 1.0
 	if at.id == "ha_oven": return 0.0
-	if at.id == "house_spot": return 1.0 - 0.3 * House.tier(at.data.pid)
+	if at.id == "house_spot": return 0.0 if House.corner("kitchen") else 1.0 - 0.3 * House.tier(at.data.pid)
 	if at.data.get("marla", false) and Quest.done("cake"): return 0.4
 	return 1.0
 
@@ -495,7 +496,6 @@ static func use_on(e: Entity, slot: int) -> void:
 			if o.data.kind == "altar" and DB.BONES.has(id): Game.say("Not on the furniture. Lay them to rest somewhere nice, and then come and read their names out."); return
 			if o.data.kind == "sink" or (o.data.kind == "garden" and House.tier(o.data.pid) > 1): fill_all(); return
 			if o.data.kind == "strongbox": Game.hud.open_bank(); return
-		if o.id == "house_spot" and House.tier(o.data.pid) == 0: House.use(o, "Build"); return
 		if o.id in ["trap_log", "trap_net"] and o.trap == "": Hunter.set_site(o); return
 		if o.trap == "set": Hunter.treat(o, id); return
 		if o.id == "palm": Game.say("Shaking it by hand works better."); return

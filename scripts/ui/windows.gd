@@ -902,23 +902,54 @@ func _needs(parent: Control, needs: Dictionary, pos: Vector2, coins := 0) -> voi
 		var l := Ui.label(parent, "%s/%s" % [Ui.qty_text(have), Ui.qty_text(all[i])], Vector2(x + 27, pos.y + 4), Color("#60f060") if have >= int(all[i]) else Color("#ff7050"), 16)
 		x += 34 + l.get_minimum_size().x + 6
 
+## Everything that the house could have in it, and what goes with what.
+func open_plans() -> void:
+	open("plans", "Plans", Vector2(560, 500))
+	Ui.label(win, "Make something, and put it wherever you like. You can move it later.", Vector2(20, 42), Color("#e0d4b8"), 17, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	var v := Ui.scroll(win, Rect2(18, 70, 528, 416))
+	var g := GridContainer.new()
+	g.columns = 6
+	v.add_child(g)
+	var pids: Array = House.SPOTS.keys()
+	pids.sort_custom(func(a: String, b: String) -> bool: return int(House.BUILDS[House.SPOTS[a][0]][mini(House.tier(a), House.BUILDS[House.SPOTS[a][0]].size() - 1)][1]) < int(House.BUILDS[House.SPOTS[b][0]][mini(House.tier(b), House.BUILDS[House.SPOTS[b][0]].size() - 1)][1]))
+	for pid: String in pids:
+		var list: Array = House.BUILDS[House.SPOTS[pid][0]]
+		var t := House.tier(pid)
+		var next: Array = list[mini(t, list.size() - 1)]
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(83, 92)
+		b.focus_mode = Control.FOCUS_NONE
+		b.tooltip_text = "%s\n%s" % [next[0], "Finished" if t == list.size() else "Building level %d" % next[1]]
+		b.pressed.connect(func() -> void: open_build(House.object(pid)))
+		if t > 0: b.add_theme_stylebox_override("normal", Ui.button_box(Color("#5a3f1f") if t < list.size() else Color("#33552f")))
+		g.add_child(b)
+		var ic := Ui.icon(b, DB.icon(House.model(House.SPOTS[pid][0], maxi(1, t))), Vector2(18, 3), 46)
+		if t == 0: ic.modulate = Color(0.45, 0.42, 0.55)
+		Ui.label(b, House.named(pid), Vector2(2, 50), Color.WHITE if t > 0 else Color("#b7a8cf"), 14, 79, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(v, "Things that go together, within a step or two of each other:", Vector2.ZERO, Ui.ORANGE, 18, 508)
+	for id: String in House.CORNERS:
+		var c: Array = House.CORNERS[id]
+		Ui.label(v, "%s: %s. %s" % [c[0], ", ".join(c[1].map(func(p: String) -> String: return {"stove": "range", "tools": "tool rack", "wheel": "spinning wheel", "lamp_1": "a lamp", "lamp_2": "and another"}.get(p, p))), c[2]], Vector2.ZERO, Ui.GREEN if House.corner(id) else Color("#e0d4b8"), 16, 508)
+	var shut: Array = House.ROOMS.keys().filter(func(r: String) -> bool: return not House.owned(r))
+	if not shut.is_empty(): Ui.label(v, "Still behind boards: %s." % ", ".join(shut.map(func(r: String) -> String: return "the %s (level %d)" % [r, House.ROOMS[r][0]])), Vector2.ZERO, Color("#c4b49a"), 16, 508)
+
 func open_build(o: WorldObject) -> void:
 	var k: String = o.data.kind
 	var list: Array = House.BUILDS[k]
 	var now := House.tier(o.data.pid)
-	open("build", "Build: %s" % House.spot_name(o).replace(" space", ""), Vector2(500, 92 + list.size() * 92))
+	open("build", House.spot_name(o), Vector2(500, 92 + list.size() * 92))
 	for i in list.size():
 		var b: Array = list[i]
 		var p := Ui.panel(win, Rect2(14, 46 + i * 92, 472, 86), "dark")
-		var ok := Game.lvl("construction") >= int(b[1])
+		var ok := House.slow(int(b[1])) > 0.0
 		var ic := Ui.icon(p, DB.icon(House.model(k, i + 1)), Vector2(8, 10), 64)
 		if not ok: ic.modulate = Color(0.35, 0.35, 0.35)
 		Ui.label(p, "%s  (level %d)" % [b[0], b[1]], Vector2(82, 5), Ui.ORANGE if ok else Color("#ff7050"), 19)
 		Ui.label(p, b[3], Vector2(82, 27), Color("#e0d4b8"), 16)
 		_needs(p, b[2], Vector2(82, 52))
-		if now == i + 1: Ui.label(p, "Built", Vector2(384, 30), Ui.GREEN, 20, 76, HORIZONTAL_ALIGNMENT_CENTER)
+		if now == i + 1: Ui.label(p, "Yours", Vector2(384, 30), Ui.GREEN, 20, 76, HORIZONTAL_ALIGNMENT_CENTER)
 		else:
-			var bt := Ui.button(p, "Build", Rect2(388, 26, 72, 34), func() -> void: hud.close_windows(); House.build(o, i + 1), 20)
+			var bt := Ui.button(p, "Build" if now == 0 else "Do up", Rect2(388, 26, 72, 34), func() -> void: hud.close_windows(); House.build(o, i + 1), 20)
 			bt.tooltip_text = "%s XP" % Ui.commas(int(House.xp_of(b[2])))
 			bt.disabled = not ok
 	Ui.label(win, "You need a hammer and a saw. Better materials give more XP.", Vector2(14, win.size.y - 36), Color("#e0d4b8"), 17, 472, HORIZONTAL_ALIGNMENT_CENTER)

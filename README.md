@@ -186,6 +186,7 @@ A **vow** is a promise. The Vow of the Ox makes you hit harder for as long as yo
 - **The monster book.** In the journal's log, on the Lore page, or right-click a creature and choose *Look-up*. Each creature has a page that fills in as you beat more of them: what it is weak to, what it carries, and the odds of getting it. New ranks give Lore experience, presents, and a little more damage against that creature. Kills from older saves count.
 - **The Viaduct.** From level 60 in Delving, Kindling and Building (and 50 in Footwork, Motecraft and Vows), talk to Isolde Marl on the east coast of the Kettle Hills. Cut stone, burn lime, shape beams, and build eight arches across the sea to the Laurels. Each one stays where you put it, and at the end you can walk across. After that the weather cracks an arch now and then, and Isolde pays for repairs.
 - **Hedge magic.** From level 45 Spellwork, talk to the woman in the hedge at Millbrook Farm. There are twelve more spells to learn, which burn over time, slow a creature down, spread to its friends, or give some of the damage back to you as Health. The Spells page has a part for them, and one each for fighting, travelling and everything else.
+- **Garden beds.** They sleep three. Put something different in each row, and find out who gets on with whom: good neighbours give more, and now and then they leave a seed between them of something better than either. Some of them can't stand each other. The bed will say so.
 - **Courses.** Take what's on a course in any order you like, each thing once, and that's a lap. The best you've ever done goes round with you as a ghost. The closer you keep to it the more you learn, and most of all when you get in front.
 - **Growing into things.** Nobody stops you from putting anything on. If it's made for a stronger arm than yours, it only does a part of what it could until you've grown into it. At an anvil, what you have already can be made over into the next metal, for fewer bars than a new one, and it still knows your hand.
 - **Stalls.** Take something, and leave something of yours in its place. The more alike they are, the less likely it is that anybody notices. Bread for a cake is a good bet. A bone for a ruby isn't.
@@ -234,7 +235,8 @@ The others see the name you typed in, what your character wears, where it is, ho
 1. Take logs and some coins to the Timber Yard, north of the chapel. Click the sawmill to make planks.
 2. Buy a hammer, a saw and nails from Bram, who stands beside it.
 3. Click the boarded front door of the big house next to the yard. It costs 1,000 coins.
-4. Click a blue building space inside and choose what to build. More rooms open as you level up.
+4. Look at the plans by the front door. Make something, put it wherever you like, and move it later if you change your mind. Things that go together, like a chair by the fire next to a bookcase, make a corner that does something for you.
+5. Knock through to the other rooms, with planks to hold the ceiling up.
 
 **Coaxing**
 1. Talk to Sable at the camp west of the forge. Ask to be taught and you get a free bird table.

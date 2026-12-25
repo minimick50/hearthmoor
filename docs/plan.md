@@ -159,4 +159,9 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The forge** (`Actions.slow`) takes longer for metal that's too hard, up to 25 levels, and makes things over into the next metal (recipes with `over`).
 - **Stalls** (`scripts/core/swap.gd`, `Windows.open_swap`). `DB.STALLS` is as it was. What somebody leaves is sold after a while, and that is what brings something new.
 
-Still nearest to the example, for another time: beds of crops that are raked, planted and left, and building by filling in marked places in a house.
+## 6.9: garden beds and the house
+
+- **Garden beds** (`scripts/core/farming.gd`, `Windows.open_bed`). `Game.patches[bed]` is {weeds, compost, rows}, and each of the three rows has its own seed and its own time. `FRIENDS` and `QUARRELS` say who gets on. Every crop can be bred from something easier, and a test sees to that. `Farming.bed(id)` turns a bed from an older save into three rows of the same.
+- **The house** (`scripts/core/house.gd`, `scripts/ui/placing.gd`). `House.SPOTS` is only where a thing goes to begin with. `Game.house.at` is where it has been put, `House.fits` says why it can't go somewhere (everything has to stay within reach), and `World.move_object` moves it. `CORNERS` are things that belong together. Rooms are knocked through with planks and bricks, and only the front door costs coins.
+
+Still nearest to the example, for another time: timber and fruit plots, which are planted and left, and the shape of a quest list with points at the end of it.
