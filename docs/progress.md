@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 2: 6.15.2 is out and was checked. Next: the same look over the shoulder at levels 60 to 100 and on a small screen, then what's left of *Speed* below. Nothing uncommitted.
+**working** · session 3: 6.15.2 is out and was checked. Now looking over the shoulder of players at levels 60 to 100, and on a small screen. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
