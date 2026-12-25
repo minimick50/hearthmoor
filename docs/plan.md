@@ -236,3 +236,13 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The heron, newt, moths, monkey, crocodile and mammoth** were made again in `menagerie.py`: they were older than the rest, and made of boxes. The heron has a float of its own, the moths kept the buttons, the monkey has the expedition's helmet and the crocodile is a log. Legs made by `build_beasts.legs` have shoulders now, and `bend` and `ease` in `blender_lib.py` make a smooth curve out of a few points (horns, tusks, tails).
 - `rooms_pic.sh`, `lands2.sh` and `close.sh` in the toolbox take pictures of named rooms, of every named place above ground, and of any animal from three sides.
 - **Statues are made of people.** `tools/statues.py` takes the parts that everybody in the game is dressed in, puts them in a pose and makes one still thing of one colour (`figure`), or does the same with an animal (`animal`). The glass people of the Glassmoor, the six in the Laurels, the two children in the ice and the scarecrow come from it. There are three glass people (`glass_statue_man`, `_2`, `_3`), and `Map._person` picks by the tile, as what's said about them does.
+
+### 6.19: upstairs
+
+- **`Homes` furnishes upper floors** as well (`_upstairs`, with the sets `loft`, `sands_loft` and `study`), up to 130 tiles, by the same rules as downstairs. The way in is wherever somebody can step off the stairs. Bigger floors, and the halls that people fight in, are done by hand, with everything against the walls.
+- **Rugs upstairs were under the floor.** An upper floor is drawn 3 cm above the top of the walls below, and what stood on it wasn't. `World._building` lifts both now.
+- **Nobody sits with their back to the table**: `MapData._turn_chairs` turns whatever chair faces the wrong way, and the `reach` suite checks.
+- **Beds** have quilts, four of them (`bed`, `bed_b`, `bed_c`, `bed_d`), dealt out in turn by `MapData._sort_decor`. Everything else still says `bed`.
+- **The goose, the parade ant, the glass beetle and the glass viper** were made again in `menagerie.py`. `insect_legs` makes six jointed legs.
+- **Room in models**: `Mesh.share` gives corners where faces meet smoothly one shadow between them, and `jit = 0` one colour, so that they're stored once. It halves whatever is made of balls and tubes, and looks the same.
+- **Tried and left alone**: an engine built for speed instead of size (`optimize=speed`) is 10 MB bigger and no faster in the browser. Godot reads every script twice when it starts, once for whoever refers to it and once for itself. That could be changed in the engine for about a tenth of the start, but it isn't worth the risk.

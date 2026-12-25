@@ -415,12 +415,98 @@ def croc():
     for i, (x, y) in enumerate(((-1, -.44), (1, -.44), (-1, .42), (1, .42))):
         l = M(i); q = -1 if i < 2 else 1; l.loft(tube([(-x*.06, 0, .03), (x*.10, q*.02, .02), (x*.17, q*.01, -.08), (x*.17, -.02, -.20)], [.105, .092, .070, .052], 8), c, tex="scales"); l.ball((x*.18, -.06, -.225), .070, d, (1.05, 1.35, .48), 2, tex="scales"); [l.cyl((x*.18+dx, -.140, -.232), .017, .003, .065, "#2e2a20", 5, (96, 0, -dx*300), base=True) for dx in (-.05, -.017, .017, .05)]; l.obj(f"leg{i}", root, (x*.31, y, .26))
     return root
+def T(seed=7): m = M(seed); m.jit = 0; m.share = True; return m
+def goose():
+    """It has tucked in somebody's napkin. It means to stay for dinner."""
+    F = "#f6f3ea"; F2 = "#e6e0d2"; O = "#ee8f28"; root = empty("root"); m = M()
+    trunk(m, [(-.34, .05, .050, .06, .07), (-.27, .03, .120, .11, .14), (-.12, .0, .185, .150, .185), (.06, .0, .195, .155, .180), (.22, .03, .150, .130, .125), (.34, .08, .080, .070, .060), (.42, .12, .030, .024, .022)], lambda k, i: "#ffffff" if i < 6 else F2, n=14)
+    for r, (y, z, l) in enumerate(((.30, .10, .15), (.33, .125, .17), (.31, .155, .13))):
+        for x in (-.06, 0, .06): m.loft(tube([(x*.6, y-.06, z-.03), (x, y+.05, z), (x*1.25, y+l, z+.035)], [(.030, .010), (.032, .008), (.010, .003)], 6), F if r % 2 else F2, tex="fur")
+    hang(m, [(math.cos(a)*.17, -.05+.06*k, math.sin(a)*.13-.06, math.cos(a), .1) for k in range(4) for a in (-.35, -.9, -1.57, -2.24, -2.8)], .055, [F, F2], spread=.035, seed=4); bo = m.obj("body", root, (0, 0, .42))
+    h = M(3); P_ = bend([(0, .05, -.06), (0, -.04, .06), (0, -.075, .20), (0, -.045, .33), (0, -.040, .44)]); h.loft(tube(P_, ease([.108, .080, .058, .052, .056]), 11), F, tex="fur")
+    trunk(h, [(.06, .475, .035, .036, .034), (.02, .485, .066, .058, .054), (-.06, .488, .070, .058, .056), (-.12, .478, .056, .044, .044), (-.15, .470, .042, .030, .032)], F, n=11)
+    trunk(h, [(-.135, .470, .043, .034, .026), (-.19, .458, .036, .024, .018), (-.25, .446, .030, .015, .012), (-.285, .440, .016, .009, .008)], O, tex="flat", n=9); trunk(h, [(-.14, .446, .034, .008, .018), (-.20, .438, .028, .006, .012), (-.262, .432, .018, .004, .008)], "#d87a1c", tex="flat", n=8); h.ball((0, -.276, .449), .012, "#3a2a20", (1.1, 1, .6), 1)
+    for s in (-1, 1): h.ball((s*.022, -.196, .472), .006, "#8a4a14", sub=1); h.ball((s*.060, -.072, .505), .021, "#fdfbf2", (.6, 1, 1), 2); h.ball((s*.067, -.078, .503), .013, "#15110f", (.7, 1, 1), 1); h.box((s*.060, -.080, .531), (.034, .058, .014), "#8a8474", (24, s*-16, s*10), top=.8)
+    # the napkin: a band round the neck, a knot behind, and a corner hanging down the front
+    N = lambda k, i: ("#c8413a", "#f6efe0")[(k+i) % 2]; h.loft([[Vector((math.cos(a)*r, -.052+math.sin(a)*r*1.02+dy, z+.018*math.sin(a))) for a in [math.tau*q/16 for q in range(16)]] for z, r, dy in ((.075, .094, .010), (.100, .098, .004), (.128, .086, -.004), (.146, .074, -.008))], N, tex="cloth", caps=(False, False))
+    grid = [[Vector((u*(.095-.082*t), -.142-.052*math.sin(t*2.2)-.010*(1-abs(u)), .118-.185*t)) for u in (-1, -.5, 0, .5, 1)] for t in (0, .22, .44, .66, .86, 1)]
+    for r in range(5):
+        for c in range(4): a, b, c2, d2 = grid[r][c], grid[r][c+1], grid[r+1][c+1], grid[r+1][c]; bk = Vector((0, .008, 0)); h._add([a, b, c2, d2, a+bk, b+bk, c2+bk, d2+bk], [(3, 2, 1, 0), (4, 5, 6, 7)], N(r, c), tex="cloth", ghost=True)
+    h.ball((0, .052, .115), .026, "#c8413a", (1.2, .8, 1), 1, tex="cloth"); [h.loft(tube([(s*.01, .060, .118), (s*.055, .090, .140), (s*.080, .100, .095)], [(.012, .008), (.026, .007), (.020, .003)], 6), "#f6efe0" if s < 0 else "#c8413a", tex="cloth") for s in (-1, 1)]
+    h.obj("head", bo, (0, -.25, .08))
+    for s, x in (("R", -1), ("L", 1)):
+        w = M(4); w.ball((x*.012, .05, .0), .175, F2, (.20, 1.35, .68), 2, tex="fur")
+        for row, (y0, z0, l, n) in enumerate(((-.08, .055, .20, 5), (.02, .010, .26, 5))):
+            for k in range(n): w.loft(tube([(x*(.030+.004*row), y0+.045*k, z0-.030*k+.03), (x*(.036+.004*row), y0+.045*k+l*.6, z0-.030*k), (x*.018, y0+.045*k+l, z0-.030*k+.012)], [(.036, .007), (.032, .006), (.008, .003)], 6), ("#ffffff", F, F2)[(k+row) % 3], tex="fur")
+        w.obj("wing"+s, bo, (x*.175, -.04, .05)); l = M(5); l.loft(tube([(0, 0, .05), (0, .008, -.02), (0, .010, -.07)], [.050, .036, .020], 8), F, tex="fur"); l.loft(tube([(0, .010, -.05), (0, .012, -.13), (0, .0, -.236)], [.018, .015, .017], 7), O, tex="scales")
+        web = [(0, .03), (-.030, -.01), (-.088, -.108), (-.046, -.098), (0, -.140), (.046, -.098), (.088, -.108), (.030, -.01)]; l._add([(a, b, -.240) for a, b in web]+[(a, b, -.226 if q in (0, 1, 7) else -.233) for q, (a, b) in enumerate(web)], [tuple(range(7, -1, -1)), tuple(range(8, 16))]+[(q, (q+1) % 8, 8+(q+1) % 8, 8+q) for q in range(8)], O, tex="flat")
+        [l.loft(tube([(0, .0, -.230), (a, b, -.231)], [.012, .005], 5), "#f4a040", tex="scales") for a, b in ((-.080, -.100), (0, -.130), (.080, -.100))]; l.obj("leg"+("0" if x < 0 else "1"), root, (x*.09, 0, .25))
+    return root
+def insect_legs(root, at, rows, turns, r, up, down, col, col2, tex="flat", skip=()):
+    """Six legs with a thigh, a shin and a foot. rows is how far along the body each pair is; names go up the right side and then the left."""
+    per = len(rows)
+    for i in range(per*2):
+        s = -1 if i < per else 1; k = i % per
+        if (i in skip): continue
+        l = T(i); l.ball((0, 0, 0), r*1.5, col, sub=2, tex=tex); l.loft(tube(bend([(0, 0, 0), (s*up*.55, 0, up*.62), (s*up, 0, up*.72)], 3), ease([r*1.25, r*1.15, r*.85], 3), 8), col, tex=tex); l.ball((s*up, 0, up*.72), r*1.05, col2, sub=2, tex=tex)
+        l.loft(tube(bend([(s*up, 0, up*.72), (s*(up+down*.30), 0, up*.72-down*.45), (s*(up+down*.42), 0, up*.72-down*.92)], 3), ease([r*.85, r*.62, r*.38], 3), 7), col2, tex=tex); l.loft(tube([(s*(up+down*.42), 0, up*.72-down*.92), (s*(up+down*.52), -.02, up*.72-down)], [r*.38, r*.16], 6), col, tex=tex)
+        o = l.obj(f"leg{i if per == 3 and not skip else i}", root, (s*at[0], rows[k], at[1])); o.rotation_euler = (0, 0, s*math.radians(turns[k]))
+def ant():
+    """It's in the band. It has been in the band since it hatched."""
+    c = "#8a3520"; d = "#4e1f16"; hi = "#a84a2c"; GD = "#e0b440"; root = empty("root"); m = T(); m.smooth = 80
+    trunk(m, [(.10, .02, .030, .03, .03), (.17, .05, .125, .11, .11), (.30, .08, .215, .175, .165), (.44, .08, .235, .190, .180), (.58, .06, .180, .145, .150), (.68, .03, .070, .055, .070), (.71, .02, .015, .012, .015)], lambda k, i: (d if k in (1, 3) else (hi if 2 <= i <= 5 else c)), tex="flat", n=16)
+    trunk(m, [(-.24, .02, .045, .04, .04), (-.18, .03, .105, .09, .09), (-.08, .04, .125, .105, .100), (.02, .03, .095, .085, .08), (.08, .03, .045, .045, .045), (.12, .035, .040, .050, .040)], lambda k, i: hi if 3 <= i <= 5 else c, tex="flat", n=14)
+    [m.ball((s*.105, -.13, .085), .042, "#c8352c", (1.1, 1.2, .6), 2, tex="cloth") for s in (-1, 1)]; [m.cyl((s*(.105+.028*math.cos(a)), -.13+.034*math.sin(a), .075), .006, .004, .045, GD, 4, (0, s*150, 0), base=True) for s in (-1, 1) for a in (0, 1.2, 2.4, 3.6, 4.8)]
+    bo = m.obj("body", root, (0, 0, .42)); h = T(3); h.smooth = 80
+    trunk(h, [(.04, .02, .040, .04, .04), (-.02, .04, .125, .105, .10), (-.11, .045, .158, .125, .115), (-.20, .03, .125, .095, .095), (-.26, .01, .060, .045, .050)], lambda k, i: hi if 3 <= i <= 5 else c, tex="flat", n=14)
+    for s in (-1, 1):
+        h.ball((s*.118, -.150, .075), .042, "#14100e", (.75, 1, 1.15), 2); h.ball((s*.138, -.172, .096), .011, "#f4efe0", sub=1); h.loft(tube(bend([(s*.055, -.235, .0), (s*.125, -.320, -.030), (s*.060, -.410, -.035)], 3), ease([.030, .024, .004], 3), 7), d, tex="flat")
+        h.loft(tube(bend([(s*.050, -.200, .115), (s*.115, -.255, .245), (s*.165, -.370, .270), (s*.180, -.440, .235)], 3), ease([.013, .011, .011, .014], 3), 6), d, tex="flat")
+    # the cap: a shako with a badge, a peak and a plume
+    tilt = (-10, 0, 0); h.loft([oval((0, -.055+.02*(z-.13), z), r, r, 14, tilt=tilt) for z, r in ((.130, .100), (.150, .104), (.152, .098), (.285, .108), (.300, .112), (.302, .100))], lambda k, i: GD if k in (0, 3) else "#c8352c", tex="cloth"); h.loft([[Vector((math.cos(a)*r, -.060+math.sin(a)*r*1.15, z)) for a in [math.radians(q) for q in range(200, 341, 20)]] for r, z in ((.096, .150), (.150, .128))], "#1c1a22", closed=False, tex="metal")
+    h.ball((0, -.160, .225), .030, GD, (1, .35, 1.2), 2, tex="metal"); h.loft(tube(bend([(0, -.140, .285), (0, -.130, .370), (0, -.070, .450), (0, -.010, .440)], 3), ease([.016, .040, .034, .006], 3), 8), "#f4efe0", tex="fur"); h.obj("head", bo, (0, -.26, .04))
+    # what it plays
+    q = T(4); q.cyl((0, 0, 0), .150, .150, .150, "#f0e6cc", 18, (0, 0, 0), base=True, tex="planks"); [q.ring((0, 0, z), .152, .014, GD, 18, 5, tex="metal") for z in (.010, .140)]; q.cyl((0, 0, .150), .140, .140, .004, "#fbf6e8", 18, base=True)
+    for k in range(9): a = k*math.tau/9; b = a+math.tau/18; q.loft(tube([(math.cos(a)*.156, math.sin(a)*.156, .130), (math.cos(b)*.156, math.sin(b)*.156, .020)], [.005, .005], 4), "#c8352c"); q.loft(tube([(math.cos(b)*.156, math.sin(b)*.156, .020), (math.cos(a+math.tau/9)*.156, math.sin(a+math.tau/9)*.156, .130)], [.005, .005], 4), "#c8352c")
+    [(q.cyl((s*-.10, -.03, .165+.012*(s > 0)), .009, .007, .24, "#c89a5a", 6, (0, s*88, 28), base=True), q.ball((s*.128, .035+.09*(s < 0)-.045, .170+.012*(s > 0)), .016, "#c89a5a", sub=1)) for s in (-1, 1)]; q.obj("hat", bo, (0, .36, .245))
+    insect_legs(root, (.085, .43), (-.13, 0, .13, .26), (-36, 0, 34, 60), .024, .22, .56, d, c, skip=(3, 7)); return root
+def glass_beetle():
+    """Its shell is a window. Somebody leaded it, a long time ago, and it grew."""
+    LEAD = "#24302e"; PANE = ("#7ad0c8", "#a8e8dc", "#e8c860", "#5aa8c0", "#d8f4ec", "#e08a5a", "#8ad0a0"); root = empty("root"); m = T(); m.ao = .4; m.ball((0, .10, -.04), .40, LEAD, (1.02, 1.24, .52), 2)
+    U = 7; VV = 6; pt = lambda s, u, v, g=0: Vector((s*(.018+math.sin(math.pi*.5*v/VV)*(.47+g)*math.sin(math.pi*(.10+.86*u/U))**.62), .10-(.56+g)*math.cos(math.pi*(.06+.90*u/U)), .02+(.36+g)*math.cos(math.pi*.5*v/VV)*math.sin(math.pi*(.10+.86*u/U))**.5))
+    for s in (-1, 1):
+        for u in range(U):
+            for v in range(VV): q = [pt(s, u, v), pt(s, u+1, v), pt(s, u+1, v+1), pt(s, u, v+1)]; m._add(q if s > 0 else q[::-1], [(0, 1, 2, 3)], PANE[(u*3+v*5+(u*v) % 4) % 7], tex="flat", lit=True)
+        for u in range(U+1): m.loft(tube([tuple(pt(s, u, v, .004)) for v in range(VV+1)], [.013]*(VV+1), 5), LEAD, tex="metal", ghost=True)
+        for v in range(VV+1): m.loft(tube([tuple(pt(s, u, v, .004)) for u in range(U+1)], [.013 if v else .020]*(U+1), 5), LEAD, tex="metal", ghost=True)
+        [m.ball(tuple(pt(s, 1+3*k, 1, .010)), .055, "#ffffff", (1, 1.5, .35), 1, mat="flame") for k in (0, 1)]
+    trunk(m, [(-.62, .0, .12, .10, .10), (-.54, .02, .27, .20, .16), (-.42, .02, .34, .25, .20), (-.36, .02, .32, .24, .20)], lambda k, i: "#8ad8cc" if 2 <= i <= 5 else "#3a5a56", tex="flat", n=16); bo = m.obj("body", root, (0, 0, .4))
+    h = T(3); trunk(h, [(.06, .0, .13, .11, .10), (-.06, .02, .18, .14, .12), (-.17, .0, .13, .10, .09), (-.22, -.01, .06, .05, .05)], lambda k, i: "#8ad8cc" if 3 <= i <= 5 else "#3a5a56", tex="flat", n=14)
+    for s in (-1, 1): h.loft(tube(bend([(s*.075, -.18, -.02), (s*.190, -.32, -.03), (s*.170, -.46, .0), (s*.060, -.54, .03)], 3), ease([.048, .040, .026, .004], 3), 8), LEAD, tex="metal"); h.ball((s*.130, -.130, .070), .042, "#ffcf4a", sub=2, mat="flame"); h.loft(tube(bend([(s*.07, -.17, .09), (s*.17, -.28, .20), (s*.27, -.30, .19)], 3), ease([.012, .010, .018], 3), 6), LEAD, tex="metal")
+    h.loft(tube(bend([(0, -.15, .11), (0, -.24, .27), (0, -.20, .44)], 4), ease([.055, .036, .004], 4), 9), lambda k, i: "#d8f4ec" if k % 2 else "#8ad8cc", tex="flat"); h.obj("head", bo, (0, -.56, .0))
+    insect_legs(root, (.30, .30), (-.26, .02, .30), (-26, 0, 26), .036, .20, .46, LEAD, "#3a5a56", tex="metal"); return root
+def glass_viper():
+    """It was a necklace. The clasp is still on the end."""
+    B_ = ("#c8f4ec", "#5ab8c8", "#e8c860", "#8ad8cc", "#d88a9a", "#a8d0f0"); GD = "#d8b04a"; root = empty("root"); m = T(); m.smooth = 80
+    P_ = bend([(.0, -.32, .10), (.10, -.18, .095), (.14, .0, .085), (.05, .15, .080), (-.09, .25, .080), (-.16, .39, .080), (-.08, .54, .080)], 2)
+    for i, p in enumerate(P_): r = .108-.0032*i; m.ball(p, r*(1 if i % 2 == 0 else .74), B_[(i//2*2+i) % 6], (1, 1, .92), 2, tex="flat"); m.ball((p[0]-.02, p[1]-.02, p[2]+r*.70), r*.24, "#ffffff", (1.3, 1, .5), 1, mat="flame")
+    for a, b in zip(P_, P_[1:]): A, B2 = Vector(a), Vector(b); d = B2-A; an = math.degrees(math.atan2(d.x, -d.y)); m.ring(tuple((A+B2)/2), .050, .016, GD, 12, 5, (90, 0, an), tex="metal")
+    for k in range(4): z = .16+.085*k; y = -.34-.045*k; m.ball((0, y, z), .082-.006*k, B_[(k*2+1) % 6], sub=2, tex="flat"); m.ring((0, y-.022, z+.043), .048, .014, GD, 12, 5, (28, 0, 0), tex="metal")
+    fan = [(-.050, -.10), (.050, -.10), (.170, .02), (.215, .16), (.170, .30), (.075, .37), (-.075, .37), (-.170, .30), (-.215, .16), (-.170, .02)]; T_ = lambda x, z, y=0: Vector((x, -.44+y-.40*z+.9*x*x, .32+z*.92)); mid = T_(0, .14)
+    for k in range(10): a, b = fan[k], fan[(k+1) % 10]; bk = Vector((0, .018, .008)); m._add([mid, T_(*a), T_(*b), mid+bk, T_(*a)+bk, T_(*b)+bk], [(0, 2, 1), (3, 4, 5)], ("#8ad8cc", "#c8f4ec", "#e8c860", "#5ab8c8", "#d8f4ec")[k % 5], tex="flat", lit=True); m.loft(tube([tuple(mid+bk*.5), tuple(T_(*a)+bk*.5)], [.008, .007], 5), GD, tex="metal"); m.loft(tube([tuple(T_(*a)+bk*.5), tuple(T_(*b)+bk*.5)], [.011, .011], 5), GD, tex="metal")
+    bo = m.obj("body", root, (0, 0, .02)); h = T(3); h.smooth = 80
+    trunk(h, [(.06, .02, .045, .04, .04), (.0, .03, .100, .070, .060), (-.09, .03, .122, .076, .062), (-.18, .02, .092, .056, .046), (-.25, .01, .055, .034, .030), (-.275, .008, .020, .014, .014)], lambda k, i: "#8ad8cc" if 2 <= i <= 4 else "#c8f4ec", tex="flat", n=14); trunk(h, [(.0, -.045, .080, .014, .020), (-.12, -.048, .076, .012, .018), (-.23, -.040, .034, .008, .012)], "#5aa8a8", tex="flat", n=10)
+    for s in (-1, 1): h.ball((s*.080, -.130, .072), .032, "#ff7a3a", sub=2, mat="flame"); h.box((s*.084, -.160, .074), (.010, .012, .044), "#2a1a14"); h.box((s*.078, -.128, .100), (.060, .080, .014), GD, (0, s*-18, s*8), tex="metal"); h.cyl((s*.034, -.226, -.018), .012, 0, .085, "#ffffff", 6, (180, 0, 0), base=True)
+    h.loft(tube(bend([(0, -.255, -.026), (0, -.330, -.034), (0, -.390, -.020)], 3), ease([.012, .009, .006], 3), 5), "#d8405a"); [h.loft(tube([(0, -.385, -.020), (s*.030, -.430, -.006)], [.006, .002], 4), "#d8405a") for s in (-1, 1)]; h.obj("head", bo, (0, -.54, .53))
+    t = T(5); t.smooth = 80; Q = [(math.sin(i*.62)*.085, .06+i*.072, 0) for i in range(11)]
+    for i, p in enumerate(Q): r = .080-.0048*i; t.ball(p, r*(1 if i % 2 else .76), B_[(i*2+1) % 6], (1, 1, .92), 2, tex="flat")
+    x, y, _ = Q[-1]; t.cyl((x, y+.02, 0), .018, .018, .05, GD, 8, (-90, 0, 0), base=True, tex="metal"); t.ring((x, y+.115, 0), .046, .012, GD, 16, 6, tex="metal"); t.ball((x+.046, y+.115, 0), .016, GD, sub=1, tex="metal"); t.obj("tail", bo, (-.05, .60, .07)); return root
 def attic_spider(): return spider("#dfe8ee", "#a8c4d6", "#7fa8c8", "#c8dcea")
 def ridge_drake(): return drake(True)
 def snow_bear(): return bear(False)
 def barrow_hog(): return boar(True)
 MORE = dict(rat=rat, chicken=hen, cow=cow, spider=spider, attic_spider=attic_spider, shade=shade_lamp, owed=owed, golem=golem, auditor=auditor, waxman=waxman, drake=drake, ridge_drake=ridge_drake, crab=crab, crab_castle=crab_castle, crab_cairn=crab_cairn, castle=castle, cairn=cairn,
-    bear=bear, snow_bear=snow_bear, boar=boar, barrow_hog=barrow_hog, lynx=cat, mole=mole, mammoth=mammoth, bird=bird, critter=critter, hopper=hopper, frog=frog, slime=slime, crawler=hobnail, heron=heron, butterfly=moth, newt=newt, monkey=monkey, croc=croc)
+    bear=bear, snow_bear=snow_bear, boar=boar, barrow_hog=barrow_hog, lynx=cat, mole=mole, mammoth=mammoth, bird=bird, critter=critter, hopper=hopper, frog=frog, slime=slime, crawler=hobnail, heron=heron, butterfly=moth, newt=newt, monkey=monkey, croc=croc, goose=goose, ant=ant, glass_beetle=glass_beetle, glass_viper=glass_viper)
 if __name__ == "__main__":
     for n, f in MORE.items():
         if len(sys.argv) > 1 and n not in sys.argv[1].split(","): continue

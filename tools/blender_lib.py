@@ -68,6 +68,7 @@ class Mesh:
         self.tex = None          # texture for everything that has no texture of its own
     def _uv(self, P, t, off=(0, 0)):
         """Lays the texture on a face: courses of stone stay level, wood grain follows the longest edge."""
+        if t == "flat": return [(0, 0)]*len(P)      # it has no pattern, so every corner can look at the same spot of it, and corners that agree are stored once
         n = Vector((0, 0, 0))
         for i in range(1, len(P)-1): n += (P[i]-P[0]).cross(P[i+1]-P[0])
         if n.length < 1e-9: return [(0, 0)]*len(P)

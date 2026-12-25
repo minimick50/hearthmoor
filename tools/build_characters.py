@@ -14,13 +14,6 @@ def quad(body, head, legh, legw, bl, bw, bh, headf, extra=None, legc=None, tail=
     if tail: t = M(); tail(t); t.obj("tail",bo,(0,bl/2,bh*.25))
     return root
 def eyes(h,x,y,z,s=.03,c="#15110f"): [h.box((sx*x,y,z),(s,s,s),c) for sx in(-1,1)]
-def goose():
-    root = empty("root"); F="#f6f3ea"; O="#ee8f28"
-    bo = M().ball((0,0,0),.23,F,(.88,1.4,.88),2,.02).ball((0,.24,.05),.13,"#e6e0d2",(.8,1.3,.6),1,.03).box((0,.40,.10),(.14,.16,.04),F,(-20,0,0)).ball((0,-.20,.02),.17,F,(.9,.9,1),1,.02).obj("body",root,(0,0,.42))
-    M().cyl((0,.0,.0),.075,.05,.44,F,8,(10,0,0),base=True).ball((0,-.10,.47),.085,F,(.85,1.2,.9),2).cyl((0,-.19,.455),.042,.02,.14,O,6,(96,0,0),base=True).ball((0,-.185,.485),.03,O).ball((-.06,-.135,.495),.016,"#15110f").ball((.06,-.135,.495),.016,"#15110f").box((-.06,-.135,.522),(.03,.05,.012),"#8a8474",(18,-14,0)).box((.06,-.135,.522),(.03,.05,.012),"#8a8474",(18,14,0)).obj("head",bo,(0,-.25,.08))
-    for s,x in(("R",-1),("L",1)):
-        M().ball((x*.02,.06,-.02),.17,"#e4ded0",(.22,1.45,.75),1,.02).box((x*.03,.27,-.01),(.035,.18,.09),"#c8c2b4",(-8,0,0)).obj("wing"+s,bo,(x*.18,-.02,.05)); M().box((0,0,-.12),(.035,.035,.24),O).box((0,-.06,-.235),(.14,.17,.02),O,(0,0,0)).obj("leg"+("0" if x<0 else "1"),root,(x*.09,0,.25))
-    return root
 def maud():
     """A great bronze bell with a face in it, hung with chain."""
     root = empty("root"); C="#a8895a"; D="#7a6340"; V="#4f7a6a"
@@ -37,7 +30,7 @@ def rocks():
 
 if __name__ == "__main__":
     import re
-    all_ = dict(goose=goose, maud=maud, rocks=rocks)
+    all_ = dict(maud=maud, rocks=rocks)
     import glob, importlib.util
     for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"packs","[a-z]*[!c].py"))):
         if os.path.basename(f_).startswith("items_"): continue      # those write a table when they are read, with the names from before tools/words.py

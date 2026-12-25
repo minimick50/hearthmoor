@@ -313,25 +313,6 @@ def items(F, g):
 def chars(C, g):
     empty, M, shade, export = g["empty"], g["M"], g["shade"], g.get("export")
     W, G = g.get("W"), g.get("G"); W = "#ffffff" if W is None else W; G = "#ffffff" if G is None else G
-    def beetle():
-        """A scarab the size of a cart, with a shell you can see your face in."""
-        root = empty("root"); m = M(); m.ball((0, .14, .06), .44, "#7ac8c0", (1.05, 1.2, .72), 2, .015, tex="flat"); m.box((0, .16, .37), (.025, .86, .04), "#2a4a48"); m.ball((0, -.32, .02), .3, "#a8e8dc", (1.1, .7, .75), 2, .01, tex="flat"); m.ball((0, .1, -.12), .38, "#24302e", (1, 1.25, .5), 1)
-        [m.ball((x*.2, .02+.24*k, .32-.05*k), .06, "#e8fffa", (1, 1.6, .4), 1, mat="flame") for x in (-1, 1) for k in (0, 1)]; bo = m.obj("body", root, (0, 0, .4))
-        h = M(); h.ball((0, -.08, 0), .19, "#3a5a56", (1.1, 1, .8), 2, tex="flat"); [h.cyl((x*.09, -.2, -.02), .045, .0, .36, "#24302e", 5, (100, 0, x*24), base=True) for x in (-1, 1)]; h.cyl((0, -.18, .1), .05, .0, .34, "#a8e8dc", 5, (55, 0, 0), base=True, tex="flat"); [h.ball((x*.13, -.15, .08), .04, "#ffcf4a", mat="flame") for x in (-1, 1)]; h.obj("head", bo, (0, -.5, .0))
-        for i in range(6):
-            s = -1 if i < 3 else 1; k = i % 3; l = M(); l.cyl((s*.16, 0, .06), .045, .035, .36, "#24302e", 5, (0, s*64, 0)); l.cyl((s*.36, 0, -.1), .035, .01, .42, "#3a5a56", 5, (0, s*160, 0)); o = l.obj(f"leg{i}", root, (s*.3, -.26+k*.28, .32)); o.rotation_euler = (0, 0, s*math.radians(-26+k*26))
-        return root
-    C["glass_beetle"] = beetle
-    def viper():
-        """A snake made of clear glass. It moves in one long curve, so its body is a row of beads."""
-        root = empty("root"); m = M(); m.jit = .05
-        pts = [(.0, -.30, .10), (.10, -.16, .09), (.13, .0, .08), (.05, .14, .08), (-.09, .24, .08), (-.16, .38, .08), (-.08, .52, .08)]
-        for i, (x, y, z) in enumerate(pts): m.ball((x, y, z), .115-.004*i, ("#c8f4ec", "#8ad8cc")[i % 2], (1, 1.25, .85), 1, .02, tex="flat"); m.ball((x, y, z+.075), .045, "#ffffff", (1, 1.4, .4), 1, mat="flame")
-        m.cyl((0, -.3, .1), .1, .085, .42, "#a8e8dc", 7, (28, 0, 0), base=True, tex="flat"); m.poly([(-.05, -.02), (.05, -.02), (.2, .16), (.12, .34), (-.12, .34), (-.2, .16)], .05, "#8ad8cc", pos=(0, -.42, .26), rot=(24, 0, 0), tex="flat"); bo = m.obj("body", root, (0, 0, .02))
-        h = M(); h.ball((0, -.08, .02), .12, "#c8f4ec", (1, 1.35, .7), 2, tex="flat"); h.box((0, -.16, -.05), (.13, .2, .03), "#6ab8b0", tex="flat"); [h.ball((x*.075, -.13, .075), .03, "#ff7a3a", mat="flame") for x in (-1, 1)]; [h.cyl((x*.035, -.21, -.02), .014, 0, .1, "#ffffff", 4, (180, 0, 0), base=True) for x in (-1, 1)]; h.box((0, -.3, -.02), (.02, .16, .008), "#d8405a"); h.obj("head", bo, (0, -.52, .50))
-        t = M(); [t.ball((math.sin(i*1.1)*.09, .08+i*.12, 0), .09-.014*i, ("#c8f4ec", "#8ad8cc")[i % 2], (1, 1.3, .85), 1, tex="flat") for i in range(6)]; t.cyl((.0, .78, .02), .03, .0, .2, "#ffcf6a", 5, (-70, 0, 0), base=True); t.obj("tail", bo, (-.05, .58, .08))
-        return root
-    C["glass_viper"] = viper
     def sentinel():
         """A lens on three brass legs. It was told to look out."""
         root = empty("root"); m = M(); m.lathe([(.2, -.22), (.34, -.1), (.34, .1), (.2, .24), (.12, .3)], ["#8a6a2a", "#c9a23a", "#8a6a2a", "#c9a23a"], 10); m.cyl((0, .0, .3), .07, .07, .3, "#5a5c60", 7, base=True); m.box((0, .34, .02), (.36, .24, .34), "#5a5c60"); [m.cyl((x*.12, .46, .22), .035, .03, .3, "#8a6a2a", 6, base=True) for x in (-1, 1)]; bo = m.obj("body", root, (0, 0, 1.15))

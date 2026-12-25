@@ -378,14 +378,6 @@ def items(F, g):
 # ---------------------------------------------------------------- animals and worse
 def chars(C, g):
     empty, M, W, G, eyes, quad, bpy_ = g["empty"], g["M"], g["W"], g["G"], g["eyes"], g["quad"], g["bpy"]
-    def ant():
-        root = empty("root"); c = "#7a2f1e"; d = "#4a1c14"; bo = M().ball((0, .34, .06), .28, c, (.9, 1.3, .85), 1, .03).ball((0, .02, .02), .15, d, (.9, 1.3, .9), 1).ball((0, -.16, .02), .13, c).cyl((0, .16, .04), .05, .05, .14, d, 5, (90, 0, 0)).obj("body", root, (0, 0, .42))
-        h = M().ball((0, -.10, .03), .17, c, (1.05, 1, .85), 1); [h.cyl((x*.09, -.24, -.02), .04, .004, .22, d, 5, (100, 0, x*-24), base=True) for x in (-1, 1)]; [h.cyl((x*.06, -.14, .14), .014, .008, .26, d, 4, (38, x*24, 0), base=True) for x in (-1, 1)]; eyes(h, .12, -.17, .08, .05, "#14100e"); h.obj("head", bo, (0, -.26, .04))
-        m = M(); [m.box((-.12+i*.08, .1, .30+.02*(i % 2)), (.05, .3, .02), "#4f9a3c", (6, 0, i*7-10)) for i in range(4)]; m.obj("hat", bo, (0, .1, .02))
-        for i in range(8):
-            if i in (3, 7): continue
-            s = -1 if i < 4 else 1; k = i % 4; l = M(); l.cyl((s*.17, 0, .10), .030, .022, .42, d, 4, (0, s*58, 0)); l.cyl((s*.42, 0, -.02), .022, .008, .56, c, 4, (0, s*157, 0)); o = l.obj(f"leg{i}", root, (s*.10, -.14+k*.13, .42)); o.rotation_euler = (0, 0, s*R_(-34+k*34))
-        return root
     def beetle():
         root = empty("root"); m = M(); [m.ball((x*.16, .12, .05), .42, W, (.85, 1.35, .8), 2, .015, mat="body") for x in (-1, 1)]; m.box((0, .15, .36), (.03, 1.0, .05), "#2a1f18"); m.ball((0, -.42, .02), .32, G, (1.15, .7, .8), 1, .03, mat="body"); m.ball((0, .1, -.12), .42, "#3a2a20", (1, 1.2, .5)); [m.ball((x*.3, y, .33-.06*abs(y)), .06, W, (1, 1, .5), mat="wing") for x in (-1, 1) for y in (-.12, .2, .5)]
         bo = m.obj("body", root, (0, 0, .44)); h = M().ball((0, -.06, 0), .20, "#3a2a20", (1.1, .9, .8), 1); h.loft(tube([(0, -.16, .02), (0, -.5, .08), (0, -.74, .30), (0, -.80, .50)], [.09, .07, .05, .02], 7), "#3a2a20"); [h.cyl((x*.05, -.78, .42), .035, 0, .18, "#3a2a20", 5, (0, x*55, 0), base=True) for x in (-1, 1)]; eyes(h, .17, -.12, .06, .05, "#f0c040"); h.obj("head", bo, (0, -.62, -.02))
@@ -456,4 +448,4 @@ def chars(C, g):
         b.loft(tube([(0, -.2, .02), (0, -.7, .06), (.08, -1.1, -.05), (.05, -1.35, -.3)], [(.16, .05), (.14, .05), (.10, .04), (.02, .02)], 7), "#e08090", tex="flat"); hd = a.obj("head", bo, (0, -.12, 1.72)); hd.rotation_euler = (R_(-10), 0, 0); b.obj("jaw", hd, (0, 0, -.04)).rotation_euler = (R_(28), 0, 0)
         for s, x in (("L", 1), ("R", -1)): m = M(); m.loft(tube([(0, 0, 0), (x*.6, -.05, .35), (x*1.15, -.3, .15), (x*1.4, -.6, -.35)], [.15, .12, .10, .07], 7), st, tex="fur"); [m.cyl((x*q, -.1-.2*i, z+.05), .045, 0, .26, "#d8c890", 5, (0, x*30, 0), base=True) for i, (q, z) in enumerate(((.5, .34), (.9, .28), (1.2, .1)))]; [m.loft(tube([(x*1.4, -.6, -.35), (x*1.4+dx, -.8, -.5), (x*1.4+dx*1.5, -.85, -.8)], [.06, .045, .005], 5), "#d8c890") for dx in (-.16, 0, .16)]; m.obj("wing"+s, bo, (x*.2, .15, .75))
         return root
-    for f in (ant, beetle, snapper, potman, sporecap, strangler, rootling, tendril, winifred): C[f.__name__] = f
+    for f in (beetle, snapper, potman, sporecap, strangler, rootling, tendril, winifred): C[f.__name__] = f
