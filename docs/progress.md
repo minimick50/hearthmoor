@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 3: 6.18.0 is out and was checked. Nothing uncommitted.
+**finished** · session 3: 6.18.0 is out and was checked. Nothing uncommitted. Next: *What needs it most*, below.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -53,6 +53,8 @@ Worst first. Tick things off, and add what turns up.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
 - [ ] **Speed.** Sessions 1 to 3 took a picture in the browser from about 27 ms to 13 (`webprof.sh`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left: the people's turn in a tick (1.6 ms), and the start, where 2.5 seconds go on reading the scripts before anything else happens.
+- [ ] **Rooms with little in them.** The upper floors of inns and houses have beds in a row and not much else, and the Long Table's hall is a bare floor when nobody is fighting on it. `rooms_pic.sh` takes the pictures. Keep the middle of the floor free where there's a fight.
+- [ ] **Animals that are fine but plain**, next to the ones that were made again: the goose, the glass beetle, the glass viper and the parade ants.
 - [x] **Things that nobody would find.** Session 2: `mentions.py` and `about.py` look for whatever can be used in the world and is never spoken of. Everything has somebody, a quest, a quilt or the guide pointing at it.
 
 ## Log
