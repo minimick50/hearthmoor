@@ -53,27 +53,27 @@ var bank_tab := 0
 var _tab_bar: Control
 
 func open_bank() -> void:
-	open("bank", "Left Luggage", Vector2(500, 520))
+	open("bank", "Left Luggage", Vector2(530, 526))
 	hud.show_tab("inv")
 	hud.set_mode("bank")
 	bank_search = ""
 	var s := LineEdit.new()
 	s.placeholder_text = "Search"
-	s.position = Vector2(14, 44)
+	s.position = Vector2(26, 46)
 	s.size = Vector2(150, 28)
 	s.text_changed.connect(func(t: String) -> void: bank_search = t.to_lower(); _fill_bank())
 	win.add_child(s)
-	bank_info = Ui.label(win, "", Vector2(172, 49), Color("#e0d4b8"), 16)
+	bank_info = Ui.label(win, "", Vector2(186, 51), Color("#e0d4b8"), 16)
 	_tab_bar = Control.new()
-	_tab_bar.position = Vector2(14, 78)
+	_tab_bar.position = Vector2(26, 82)
 	win.add_child(_tab_bar)
-	var v := Ui.scroll(win, Rect2(14, 112, 472, 354))
+	var v := Ui.scroll(win, Rect2(28, 118, 476, 350))
 	bank_grid = GridContainer.new()
 	bank_grid.columns = 9
 	v.add_child(bank_grid)
-	_amounts(win, Vector2(14, 480), [1, 5, 10, 1 << 30], hud.panels.bank_mode, func(n: int) -> void: hud.panels.bank_mode = n; hud.panels.refresh_inv())
-	Ui.button(win, "Put all in", Rect2(302, 476, 90, 30), func() -> void: Game.deposit_all(), 17)
-	Ui.button(win, "Take off all", Rect2(396, 476, 92, 30), func() -> void: Game.deposit_worn(), 17)
+	_amounts(win, Vector2(26, 480), [1, 5, 10, 1 << 30], hud.panels.bank_mode, func(n: int) -> void: hud.panels.bank_mode = n; hud.panels.refresh_inv())
+	Ui.button(win, "Put all in", Rect2(320, 476, 88, 30), func() -> void: Game.deposit_all(), 17)
+	Ui.button(win, "Take off all", Rect2(412, 476, 92, 30), func() -> void: Game.deposit_worn(), 17)
 	Game.bank_tab = bank_tab
 	_fill_bank()
 
@@ -111,7 +111,7 @@ func _amounts(parent: Control, at: Vector2, list: Array, now: int, cb: Callable)
 
 func _fill_bank() -> void:
 	Ui.clear(bank_grid)
-	bank_info.text = "%d kind%s of thing (there's no limit), worth %s coins" % [Game.bank.size(), "" if Game.bank.size() == 1 else "s", Ui.commas(Game.bank_worth())]
+	bank_info.text = "%d kind%s (there's no limit), worth %s coins" % [Game.bank.size(), "" if Game.bank.size() == 1 else "s", Ui.commas(Game.bank_worth())]
 	# The tabs. Drag an item on to one, or right-click it.
 	Ui.clear(_tab_bar)
 	var last := 0
@@ -158,6 +158,14 @@ func _fill_bank() -> void:
 			for t in mini(last + 2, 10): if t != at: l.append(entry("Move to %s" % ("no tab" if t == 0 else ("a new tab" if t > last else "tab %d" % t)), DB.item_name(id), func() -> void: bank_move(id, t)))
 			return l
 		bank_grid.add_child(s)
+	if bank_grid.get_child_count() > 0: return
+	var l := Label.new()
+	l.text = "Nothing in here is called that." if bank_search != "" else "Nothing yet. Click on something in your satchel, and it'll be looked after for as long as you like. You can ask for it at any Left Luggage, in any town."
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 440
+	l.add_theme_font_size_override("font_size", 18)
+	l.add_theme_color_override("font_color", Color("#cdbfe0"))
+	bank_grid.add_child(l)
 
 func bank_move(id: String, to: int) -> void:
 	var i := Game.bank_index(id)
@@ -502,7 +510,7 @@ static func unlocks(skill: String) -> Array:
 			for c: String in trees.FRUIT: l.append([trees.FRUIT[c][1], "Grow a " + trees.FRUIT[c][0], c])
 		"thieving":
 			for p: String in DB.PICKPOCKET: l.append([DB.PICKPOCKET[p].level, "Pickpocket: " + DB.NPCS[p].name, "coins"])
-			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Swap things at the %s" % WorldObject.DEFS[s].name.to_lower(), DB.STALLS[s].loot[0][0]])
+			for s: String in DB.STALLS: l.append([DB.STALLS[s].level, "Swap things at %s" % Swap.called(s), DB.STALLS[s].loot[0][0]])
 			l.append([45, "Pick the lock on the old chest", "uncut_emerald"])
 		"construction":
 			for m: String in House.ROOMS: if m != "garden": l.append([House.ROOMS[m][0], "Room: " + m, "stone_brick"])
@@ -578,17 +586,15 @@ func open_next() -> void:
 	v.add_theme_constant_override("separation", 0)
 	for q: Array in Advice.list():
 		var row := Control.new()
-		row.custom_minimum_size.y = 50
 		v.add_child(row)
-		Ui.icon(row, DB.icon(q[0]), Vector2(4, 7), 34)
 		var wide := 380 if q[3].is_valid() else 462
-		var f := Ui.font
-		var cut := func(t: String, sz: int) -> String:
-			if f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x <= wide: return t
-			while t.length() > 4 and f.get_string_size(t + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > wide: t = t.left(-1)
-			return t.strip_edges() + "..."
-		Ui.label(row, cut.call(q[1], 18), Vector2(48, 5), Color("#7f0000"), 18)
-		Ui.label(row, cut.call(q[2], 16), Vector2(48, 26), Color("#3a3020"), 16)
+		# As many lines as it takes to say it.
+		var head := Ui.font.get_multiline_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, wide, 18).y
+		var rest := Ui.font.get_multiline_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, wide, 16).y
+		row.custom_minimum_size.y = maxf(50.0, 7.0 + head + rest + 7.0)
+		Ui.icon(row, DB.icon(q[0]), Vector2(4, 7), 34)
+		Ui.label(row, q[1], Vector2(48, 5), Color("#7f0000"), 18, wide)
+		Ui.label(row, q[2], Vector2(48, 7.0 + head), Color("#3a3020"), 16, wide)
 		if q[3].is_valid(): Ui.button(row, "Show", Rect2(438, 9, 70, 30), q[3], 17)
 
 # ---------------------------------------------------------------- who owes you what
@@ -748,7 +754,7 @@ func open_quest(q: String) -> void:
 		var n := Quest.needs(q)
 		if not n.is_empty(): line.call("You need:", Color("#7f0000"))
 		for e: Array in n: line.call("%s  %s" % ["Done:" if e[1] else "Still to do:", e[0]], Color("#005f00") if e[1] else Color("#7f0000"))
-	Ui.label(win, "Reward: " + ", ".join(Quest.reward_lines(q)), Vector2(26, 376), Color("#000080"), 17, 410)
+	Ui.label(win, "Reward: " + Quest.rewards_said(q), Vector2(26, 376), Color("#000080"), 17, 410)
 
 ## The four stages of area tasks for one part of the world.
 func open_tasks(id: String) -> void:
@@ -901,7 +907,7 @@ func quest_complete(q: String) -> void:
 	open("quest_done", "Quest finished", Vector2(420, 260), "parchment")
 	Ui.label(win, "%s" % DB.QUESTS[q].name, Vector2(20, 54), Color.BLACK, 24, 380, HORIZONTAL_ALIGNMENT_CENTER)
 	Ui.icon(win, DB.icon(DB.QUESTS[q].get("icon", "coins")), Vector2(178, 118), 64)
-	Ui.label(win, "You gain: " + ", ".join(Quest.reward_lines(q)), Vector2(30, 196), Color("#000080"), 18, 360, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "You gain: " + Quest.rewards_said(q), Vector2(30, 196), Color("#000080"), 18, 360, HORIZONTAL_ALIGNMENT_CENTER)
 
 # ---------------------------------------------------------------- world map
 func toggle_map() -> void:

@@ -10,16 +10,24 @@ const ALIKE := [["bread", "cake", "pie", "bun", "flapjack", "biscuit"], ["silk",
 	["cheese", "butter", "milk", "egg"], ["cardamom", "salt", "herb", "mossleaf", "bitterwort"], ["lamp", "lantern", "candle", "lens"]]
 
 static func row(o: WorldObject) -> Dictionary: return DB.STALLS[o.id]
+## "the cheese stall", but "Patch and Thread", which is a name.
+static func called(id: String) -> String:
+	var n: String = WorldObject.DEFS[id].name
+	return n if " and " in n else "the " + n.to_lower()
 
 ## What is on the stall now: [{id, n, back: when what you left has been sold, or 0}].
 static func shelf(o: WorldObject) -> Array:
-	if not o.data.has("shelf"): o.data["shelf"] = range(SHELF).map(func(_i: int) -> Dictionary: return _fresh(o))
+	if not o.data.has("shelf"):
+		o.data["shelf"] = []
+		for i in SHELF: o.data.shelf.append(_fresh(o))
 	var l: Array = o.data.shelf
 	for i in l.size(): if int(l[i].back) > 0 and Game.ticks >= int(l[i].back): l[i] = _fresh(o)
 	return l
 
 static func _fresh(o: WorldObject) -> Dictionary:
 	var l: Array = row(o).loot.pick_random()
+	# Three of the same would be a poor sort of stall, so it looks again if there's one like it out already.
+	for i in 3: if o.data.get("shelf", []).any(func(e: Dictionary) -> bool: return e.id == l[0] and int(e.back) == 0): l = row(o).loot.pick_random()
 	return {"id": l[0], "n": randi_range(l[1], l[2]), "back": 0}
 
 static func _group(id: String) -> int:

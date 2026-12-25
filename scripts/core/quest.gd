@@ -82,6 +82,11 @@ static func reward_lines(id: String) -> Array:
 	out.append_array(r.get("text", []))
 	return out
 
+## All of it in one sentence. Some of them have commas of their own.
+static func rewards_said(id: String) -> String:
+	var l := reward_lines(id)
+	return ("; " if l.any(func(t: String) -> bool: return "," in t.replace(",0", "").replace(",5", "") and not t.ends_with(" XP")) else ", ").join(l)
+
 ## The journal: every step so far, oldest first, as [text, finished].
 static func journal(id: String) -> Array:
 	var d: Dictionary = DB.QUESTS[id]

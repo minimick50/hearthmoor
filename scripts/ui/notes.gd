@@ -32,16 +32,31 @@ func _process(delta: float) -> void:
 		lines[i][2] += delta
 	if any: queue_redraw()
 
+## A soft shade that runs out to the right, so that the words can be read over snow and cobbles.
+static var _shade: GradientTexture2D
+static func shade() -> Texture2D:
+	if _shade == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0)])
+		_shade = GradientTexture2D.new()
+		_shade.gradient = g
+		_shade.width = 128
+		_shade.height = 1
+	return _shade
+
 func _draw() -> void:
 	var y := size.y
+	var rows: Array = []
 	for i in range(lines.size() - 1, maxi(-1, lines.size() - 8), -1):
 		var l: Array = lines[i]
 		var a := 1.0 if open else clampf(_stay(l) + 1.0 - l[2], 0.0, 1.0)
 		if a <= 0.0: continue
 		var t: String = l[0] if l[3] == 1 else "%s  (%d)" % [l[0], l[3]]
-		var h := Ui.font.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17).y
-		y -= h + 3.0
+		var s := Ui.font.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17)
+		y -= s.y + 3.0
 		if y < 0.0: break
-		var p := Vector2(0, y + 14.0 + (1.0 - clampf(l[2] / 0.18, 0.0, 1.0)) * 8.0)
-		draw_multiline_string_outline(Ui.font, p, t, HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17, -1, 5, Color(0.10, 0.05, 0.16, 0.62 * a))
-		draw_multiline_string(Ui.font, p, t, HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17, -1, Color(l[1], a))
+		rows.append([Vector2(0, y + 14.0 + (1.0 - clampf(l[2] / 0.18, 0.0, 1.0)) * 8.0), t, l[1], a])
+		draw_texture_rect(shade(), Rect2(-10, y - 1.5, s.x + 64.0, s.y + 3.0), false, Color(0.10, 0.06, 0.16, 0.55 * a))
+	for r: Array in rows: draw_multiline_string_outline(Ui.font, r[0], r[1], HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17, -1, 5, Color(0.10, 0.05, 0.16, 0.62 * r[3]))
+	for r: Array in rows: draw_multiline_string(Ui.font, r[0], r[1], HORIZONTAL_ALIGNMENT_LEFT, WIDE, 17, -1, Color(r[2], r[3]))

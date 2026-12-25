@@ -213,7 +213,7 @@ static func _arrears(k: Pack, t: Node) -> void:
 	p.hurt(999)
 	t.ticks(8)
 	t.check(p.tile.x < k.at(24, 0).x and not p.dying and Game.hp == Game.max_hp(), "you wake up at the inn")
-	t.check(Game.count("uncut_ruby") == 6 and not Game.has("greater_strength_potion_3"), "the carpet bag keeps the six best finds, and he keeps the other three and the potion")
+	t.check(Game.count("uncut_ruby") == 6 and not Game.has("greater_strength_potion_3"), "the carpet bag keeps the six best finds, and he keeps the other three and the draught")
 	t.check(Game.flags.has("pawn") and Game.equip.has("body") and not Game.has("shark"), "what you had on stays on, and what was in your satchel goes to Bettany's back room")
 	t.check(Game.has("carpet_bag"), "nobody can take the carpet bag")
 	var price := Rent.pawn_price()

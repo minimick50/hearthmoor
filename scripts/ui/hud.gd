@@ -182,7 +182,13 @@ func toast(head: String, text: String) -> void: _announce(head, text, "", "dark"
 
 func _announce(head: String, text: String, picture: String, cloth: String, secs: float) -> void:
 	if DisplayServer.get_name() == "headless": return
-	_notices.append([head, text, picture, cloth, secs])
+	# Several of one kind at the same time are one announcement, and not a queue of them.
+	for q: Array in _notices:
+		if q[0] != head or q[2] != picture or text == "": continue
+		q[5].append(text)
+		q[1] = ", ".join(q[5]) if q[5].size() < 5 else "%s and %d more" % [", ".join(q[5].slice(0, 3)), q[5].size() - 3]
+		return
+	_notices.append([head, text, picture, cloth, secs, [text]])
 	if _notice == null: _next_notice()
 
 func _next_notice() -> void:

@@ -81,6 +81,7 @@ static func options(o: WorldObject) -> Array:
 static func spot_name(o: WorldObject) -> String: return named(o.data.pid)
 static func named(pid: String) -> String:
 	var k: String = SPOTS[pid][0]
+	if tier(pid) == 0 and pid in ["lamp_2", "garden_2"]: return "Second lamp" if k == "lamp" else "Something else for the garden"
 	return String(BUILDS[k][tier(pid) - 1][0]) if tier(pid) > 0 else {"garden": "Something for the garden", "tools": "Tool rack", "wheel": "Spinning wheel", "stove": "Range", "globe": "Globe"}.get(k, k.capitalize())
 static func object(pid: String) -> WorldObject:
 	for o: WorldObject in Game.world.of("house_spot"): if o.data.pid == pid: return o
