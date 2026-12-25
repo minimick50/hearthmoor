@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 2: 6.14.0 is out and was checked. Now walking through levels 10 to 20 as a player. Nothing uncommitted.
+**working** · session 2: 6.15.0 is out. Next: more of what makes the browser version heavy (first picture, `char_model.gd`). Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
