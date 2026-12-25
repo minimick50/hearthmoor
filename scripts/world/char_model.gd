@@ -383,10 +383,85 @@ func _pose_person(delta: float) -> void:
 		if fidget_in <= 0.0 and stance in ["none", "one"]:
 			fidget_in = randf_range(9.0, 30.0)
 			play(FIDGETS.pick_random(), 2.0)
+	if sk == null: _pose_loose(base, name_, k, quick, delta); return
+	var shielded := shield_node != null and shot == "" and loop_anim == ""
+	if name_ != _plan_of or stance != _plan_in or shielded != _plan_shield:
+		_plan_of = name_; _plan_in = stance; _plan_shield = shielded
+		_plan_now = _worked_out(name_, shielded)
+	var times: PackedFloat32Array = _plan_now[0]
+	var i := 0
+	var last := times.size() - 2
+	while i < last and k > times[i + 1]: i += 1
+	var f := clampf((k - times[i]) / maxf(0.0001, times[i + 1] - times[i]), 0.0, 1.0)
+	f = f * f * (3.0 - 2.0 * f)
+	var from: PackedVector3Array = _plan_now[1][i]
+	var to: PackedVector3Array = _plan_now[1][i + 1]
+	var n := from.size() - 2
+	var ease := 1.0 - exp(-delta * quick)
+	var extra: bool = (carrying != "" and shot == "" and loop_anim == "") or talking or build.has("lean")
+	if joints.is_empty():
+		joints.resize(n)
+		for b in n: joints[b] = _extra(b, from[b].lerp(to[b], f)) if extra else from[b].lerp(to[b], f)
+	if extra:
+		for b in n: joints[b] = joints[b].lerp(_extra(b, from[b].lerp(to[b], f)), ease)
+	else: for b in n: joints[b] = joints[b].lerp(from[b].lerp(to[b], f), ease)
+	for b in n: sk.set_bone_pose_rotation(b, Quaternion.from_euler(joints[b] * (PI / 180.0)))
+	# The last two are where the hips are and how far the whole figure leans.
+	var at := from[n].lerp(to[n], f)
+	if floaty: at.y += 0.12 + sin(t * 2.2) * 0.07
+	at.y -= drop
+	root.position = root.position.lerp(at, ease)
+	root.rotation.x = deg_to_rad(lerpf(from[n + 1].x, to[n + 1].x, f))
+
+## Each joint's own angles, in the order that the skeleton has them.
+var joints := PackedVector3Array()
+var _plan_of := ""
+var _plan_in := ""
+var _plan_shield := false
+var _plan_now: Array = []
+static var _plans: Dictionary = {}
+## A movement for a skeleton, with every joint filled in for every moment that it goes through: [the moments, the angles at each]. Looking joints
+## up by name for every picture took more time than moving them.
+func _worked_out(name_: String, shielded: bool) -> Array:
+	var id := [name_, stance, shielded]
+	if _plans.has(id): return _plans[id]
+	var base: Dictionary = People.stances[stance]
+	var keys: Array = People.anims[name_].keys
+	var times := PackedFloat32Array()
+	var angles: Array[PackedVector3Array] = []
+	for key: Array in keys:
+		times.append(key[0])
+		var l := PackedVector3Array()
+		for b in sk.get_bone_count():
+			var at := StringName(sk.get_bone_name(b))
+			var from: StringName = &"cloak" if at == &"cape" else at
+			var z: Vector3 = base.get(from, Vector3.ZERO)
+			var held_up: bool = shielded and People.stances.shield.has(at)
+			if held_up: z = People.stances.shield[at]
+			var v: Vector3 = key[1].get(from, z)
+			l.append(z.lerp(v, 0.25) if held_up else v)
+		l.append(key[1].get(&"at", Vector3.ZERO))
+		l.append(key[1].get(&"tilt", Vector3.ZERO))
+		angles.append(l)
+	_plans[id] = [times, angles]
+	return _plans[id]
+
+## What somebody is carrying, saying, or bent with age comes on top of the movement.
+func _extra(i: int, v: Vector3) -> Vector3:
+	var b := StringName(sk.get_bone_name(i))
+	if carrying != "" and shot == "" and loop_anim == "" and (b == &"armL" or b == &"foreL"): v = (ALOFT.get(carrying, ALOFT.over)[b] as Vector3).lerp(v, 0.06)
+	elif talking and People.anims.talk.keys[0][1].has(b): v += _talk(b)
+	if build.has("lean"):
+		if b == &"torso": v.x += float(build.lean)
+		elif b == &"head": v.x -= float(build.lean) * 0.8
+	return v
+
+## The same for a figure that is made of loose parts.
+func _pose_loose(base: Dictionary, name_: String, k: float, quick: float, delta: float) -> void:
 	var s := sample(People.anims[name_], k)
 	var ease := 1.0 - exp(-delta * quick)
 	var shielded := shield_node != null and shot == "" and loop_anim == ""
-	for b: StringName in (bone if sk != null else rest):
+	for b: StringName in rest:
 		var from: StringName = &"cloak" if b == &"cape" else b
 		var z: Vector3 = base.get(from, Vector3.ZERO)
 		if shielded and People.stances.shield.has(b): z = People.stances.shield[b]
@@ -399,8 +474,7 @@ func _pose_person(delta: float) -> void:
 			elif b == &"head": v.x -= float(build.lean) * 0.8
 		v = (now.get(b, v) as Vector3).lerp(v, ease)
 		now[b] = v
-		if sk != null: sk.set_bone_pose_rotation(bone[b], Quaternion.from_euler(v * (PI / 180.0)))
-		else: _turn(String(b), Basis.from_euler(v * (PI / 180.0)))
+		_turn(String(b), Basis.from_euler(v * (PI / 180.0)))
 	var at: Vector3 = (s.a.get(&"at", Vector3.ZERO) as Vector3).lerp(s.b.get(&"at", Vector3.ZERO), s.f)
 	var tilt := lerpf((s.a.get(&"tilt", Vector3.ZERO) as Vector3).x, (s.b.get(&"tilt", Vector3.ZERO) as Vector3).x, s.f)
 	if floaty: at.y += 0.12 + sin(t * 2.2) * 0.07
@@ -413,27 +487,48 @@ func _talk(b: StringName) -> Vector3:
 	return (s.a.get(b, Vector3.ZERO) as Vector3).lerp(s.b.get(b, Vector3.ZERO), s.f)
 
 # ---------------------------------------------------------------- animals
-func _rot(part: String, x := 0.0, y := 0.0, z := 0.0) -> void:
-	if _has(part): _turn(part, Basis.from_euler(Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z))))
+## Everything that an animal can move, and where that is on this one: which bone it is, or which loose part, and how it was made. Looked up once.
+const MOVES := ["leg0", "leg1", "leg2", "leg3", "leg4", "leg5", "leg6", "leg7", "knee0", "knee1", "knee2", "knee3", "wheel0", "wheel1", "wheel2", "wheel3", "lid", "body", "head", "jaw", "tail", "wingL", "wingR"]
+enum {LEG = 0, KNEE = 8, WHEEL = 12, LID = 16, BODY, HEAD, JAW, TAIL, WING_L, WING_R}
+var _where: Array = []
+var _made: Array[Transform3D] = []
+var _turned := PackedVector3Array()
+func _find_parts() -> void:
+	_where.resize(MOVES.size()); _made.resize(MOVES.size()); _turned.resize(MOVES.size())
+	_turned.fill(Vector3.INF)
+	for k in MOVES.size():
+		var part: String = MOVES[k]
+		_where[k] = (part_bone[part] if frame != null else parts[part]) if _has(part) else null
+		if _where[k] != null: _made[k] = rest[part]
+
+## Turns one part, in radians. One that is already like that is left alone.
+func _set_turn(k: int, e: Vector3) -> void:
+	var at: Variant = _where[k]
+	if at == null or e == _turned[k]: return
+	_turned[k] = e
+	var to := _made[k] * Transform3D(Basis.from_euler(e), Vector3.ZERO)
+	if frame != null: frame.set_bone_pose(at, to)
+	else: (at as Node3D).transform = to
+func _rot(k: int, x := 0.0, y := 0.0, z := 0.0) -> void: if _where[k] != null: _set_turn(k, Vector3(deg_to_rad(x), deg_to_rad(y), deg_to_rad(z)))
 
 func _pose_animal(delta: float) -> void:
 	var y := 0.0
 	var beat := t * 8.5
 	var sw := 26.0 if moving else 0.0
-	for i in 8:
-		if _has("leg4"):
-			var ph := 1.0 if (i % 2 == 0) == (i < 4) else -1.0
-			_rot("leg%d" % i, sin(t * 10.0) * sw * 0.38 * ph, sin(t * 10.0) * sw * 0.64 * ph, 0.0)
-		elif i < 4:
-			var ph := beat + (0.0 if i in [0, 3] else PI)
-			_rot("leg%d" % i, sin(ph) * sw)
-			_rot("knee%d" % i, maxf(0.0, cos(ph)) * sw * 1.5)
+	if _where.is_empty(): _find_parts()
+	if _where[LEG + 4] != null:
+		var way := sin(t * 10.0) * sw
+		for i in 8: var ph := 1.0 if (i % 2 == 0) == (i < 4) else -1.0; _rot(LEG + i, way * 0.38 * ph, way * 0.64 * ph, 0.0)
+	else: for i in 4:
+		var ph := beat + (0.0 if i == 0 or i == 3 else PI)
+		_rot(LEG + i, sin(ph) * sw)
+		_rot(KNEE + i, maxf(0.0, cos(ph)) * sw * 1.5)
 	if moving: y = absf(sin(beat)) * 0.025
 	# Something on wheels, with a lid that is not screwed down.
-	if _has("wheel0"):
+	if _where[WHEEL] != null:
 		if moving: rolled += delta * 2.6
-		for i in 4: _turn("wheel%d" % i, Basis(Vector3.RIGHT, rolled))
-	if _has("lid"): _turn("lid", Basis.from_euler(Vector3(sin(t * 17.0) * 0.05, 0.0, sin(t * 13.0) * 0.06) * boiling))
+		for i in 4: _set_turn(WHEEL + i, Vector3(rolled, 0.0, 0.0))
+	if _where[LID] != null: _set_turn(LID, Vector3(sin(t * 17.0) * 0.05, 0.0, sin(t * 13.0) * 0.06) * boiling)
 	var hx := sin(t * 1.3) * 4.0 + (sin(beat * 2.0) * 3.0 if moving else 0.0)
 	var hy := sin(t * 0.7) * 10.0
 	var bx := 0.0
@@ -452,12 +547,12 @@ func _pose_animal(delta: float) -> void:
 		hx = 14.0 * back - 22.0 * lunge; bx = -7.0 * back + 4.0 * lunge; bite = 26.0 * maxf(back, 1.0 - absf(q - 0.45) * 5.0 if absf(q - 0.45) < 0.2 else 0.0)
 		lunge -= back * 0.35
 	elif shot == "block": hx = -16.0 * sin(clampf(shot_t / shot_len, 0.0, 1.0) * PI); lunge = -0.3 * sin(clampf(shot_t / shot_len, 0.0, 1.0) * PI)
-	_rot("body", bx, 0, 0)
-	_rot("head", hx, hy, 0)
-	_rot("jaw", bite, 0, 0)
-	_rot("tail", 0, sin(t * (7.0 if moving else 2.4)) * 16.0, 0)
+	_rot(BODY, bx, 0, 0)
+	_rot(HEAD, hx, hy, 0)
+	_rot(JAW, bite, 0, 0)
+	_rot(TAIL, 0, sin(t * (7.0 if moving else 2.4)) * 16.0, 0)
 	var flap := sin(t * (9.0 if lunge > 0.05 else 2.0)) * 14.0
 	if floaty: flap = 25.0 + sin(t * 15.0) * 50.0; y += sin(t * 1.7) * 0.18
-	_rot("wingL", 0, 0, flap); _rot("wingR", 0, 0, -flap)
+	_rot(WING_L, 0, 0, flap); _rot(WING_R, 0, 0, -flap)
 	root.position = Vector3(0, y, lunge * 0.25)
 	root.rotation.z = deg_to_rad(90.0 * smoothstep(0.0, 0.8, shot_t / shot_len)) if shot == "death" else 0.0
