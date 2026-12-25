@@ -512,7 +512,8 @@ func _building(node: Node3D, r: Dictionary) -> Array[Callable]:
 			walls.mesh = plan.rooms[n]
 			walls.position = base + Vector3(0, MapData.STOREY * (n + 1), 0)
 			fl.add_child(walls))
-		out.append_array(_decor(fl, f << 20, Vector3(z.rect.position.x, 0, z.rect.position.y), z.off))
+		# The floor is laid a little higher than the top of the walls below. What lies flat on it has to come up as well, or nobody sees the rugs.
+		out.append_array(_decor(fl, f << 20, Vector3(z.rect.position.x, 0, z.rect.position.y), z.off + Vector3(0, 0.03, 0)))
 		out.append(func() -> void:
 			_live[f << 20] = fl
 			for o: WorldObject in _by_chunk.get(f << 20, []): fl.add_child(o); o.wake())
@@ -565,7 +566,7 @@ func _on_slope(x: float, z: float, wide: float) -> Transform3D:
 
 static var TREE_SHADE := {"tree": 1.15, "oak": 1.6, "maple": 1.25, "yew": 1.8, "elder": 1.2, "willow": 1.5, "pine": 1.25, "palm": 1.1, "dead_tree": 0.5}
 static var PROP_SHADE := {"boulder": 1.0, "boulder_snow": 1.0, "barrel": 0.48, "crate": 0.48, "sacks": 0.48, "haybale": 0.48, "tent": 1.5, "lamp_post": 0.48, "signpost": 0.48, "table": 0.48, "bookshelf": 0.48, "counter": 0.48, "standing_stone": 0.48, "tombstone": 0.48, "scarecrow": 0.48, "cart": 1.0, "banner": 0.48,
-	"coffin": 0.95, "torch": 0.48, "stalagmite": 0.48, "bush": 0.48, "bed": 0.8, "chair": 0.48, "lumber_pile": 1.0, "plank_pile": 0.9, "bench": 0.75, "planter": 0.48, "notice_board": 0.6, "woodpile": 0.8, "crate_stack": 0.7, "barrel_group": 0.65, "wheelbarrow": 0.7, "trough": 0.75, "basket": 0.34, "hedge": 0.6, "bollard": 0.26, "candle_stand": 0.3, "cauldron": 0.5}
+	"coffin": 0.95, "torch": 0.48, "stalagmite": 0.48, "bush": 0.48, "bed": 0.8, "bed_b": 0.8, "bed_c": 0.8, "bed_d": 0.8, "chair": 0.48, "lumber_pile": 1.0, "plank_pile": 0.9, "bench": 0.75, "planter": 0.48, "notice_board": 0.6, "woodpile": 0.8, "crate_stack": 0.7, "barrel_group": 0.65, "wheelbarrow": 0.7, "trough": 0.75, "basket": 0.34, "hedge": 0.6, "bollard": 0.26, "candle_stand": 0.3, "cauldron": 0.5}
 
 ## Shadows under everything in a chunk that stands still.
 func _still_shadows(node: Node3D, key: int) -> void:

@@ -15,6 +15,10 @@ const SETS := {
 	"runes": ["bookshelf", "f_lamp_1", "drawers", "table", "|", "bookshelf", "candle_stand", "f_globe_1", "painting", "crate", "ledger_stack"],
 	"shop": ["drawers", "jar_shelf", "crate", "barrel", "|", "sacks", "basket", "cupboard", "umbrella_stand", "candle_stand", "painting"],
 	"yard": ["weapon_rack", "barrel", "crate", "|", "table", "f_tools_1", "sacks", "basket", "cupboard"],
+	# Upstairs, where the beds were put by hand and nothing else was.
+	"loft": ["rug", "drawers", "candle_stand", "|", "f_wardrobe_1", "luggage", "basket", "painting", "f_chair_1", "bucket_stand", "bookshelf", "f_clock_1", "hat_stand", "planter", "cupboard", "umbrella_stand", "la_armchair", "strongbox"],
+	"sands_loft": ["sands_jar", "sands_rug", "|", "sands_divan", "sands_potshelf", "sands_pots", "basket", "sands_ledgers", "sands_screen", "candle_stand", "sands_rugs"],
+	"study": ["bookshelf", "candle_stand", "|", "drawers", "ledger_stack", "file_shelf", "painting", "la_armchair", "f_clock_1", "f_lamp_1", "cupboard", "planter", "rug", "f_chair_1"],
 	# Big rooms, which have something in the middle already.
 	"hall": ["f_fireplace_1", "bench", "file_shelf", "bench", "painting", "f_clock_1", "umbrella_stand", "bench", "hat_stand", "|", "ledger_stack", "painting", "drawers"],
 	"baths": ["bench", "bucket_stand", "cupboard", "planter", "f_sink_1", "bench", "towels", "bucket_stand", "|", "planter", "basket", "hat_stand"],
@@ -67,6 +71,25 @@ static func fill(m: MapData) -> void:
 		if n >= want - 1: continue
 		if kind == "": kind = _place(m, box, room)
 		_furnish(room, kind, want - n)
+	for q: Dictionary in m.zones: if q.kind == "up" and q.rect.get_area() <= 130 and mini(q.rect.size.x, q.rect.size.y) >= 6: _upstairs(m, q, by_tile, people, put_down)
+
+## An upper floor. It has no doors: the way in is wherever somebody can step off the stairs.
+static func _upstairs(m: MapData, q: Dictionary, by_tile: Dictionary, people: Dictionary, put_down: Dictionary) -> void:
+	var box: Rect2i = q.rect
+	var room := {"m": m, "box": box, "doors": [], "has": {}, "things": [], "people": people, "ways": []}
+	var n := 0
+	for z in range(box.position.y, box.end.y): for x in range(box.position.x, box.end.x):
+		var t := Vector2i(x, z)
+		for model: String in put_down.get(t, []): room.has[model] = true; n += 1
+		if not by_tile.has(t): continue
+		room.things.append(t); n += 1
+		if not String(by_tile[t]).contains("stairs"): continue
+		for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]: if box.has_point(t + d) and m.blocked[m.idx(x + d.x, z + d.y)] == 0: room.ways.append(t + d)
+	var want := ceili(box.get_area() * FULL)
+	if room.ways.is_empty() or n >= want - 1: return
+	var at: Rect2i = q.base
+	var sandy := Rect2i(m.plots["The Long Dry"][0], m.plots["The Long Dry"][1], m.plots["The Long Dry"][2], m.plots["The Long Dry"][3]).has_point(at.position)
+	_furnish(room, "sands_loft" if sandy else ("loft" if room.has.has("bed") else "study"), want - n)
 
 static func _place(m: MapData, box: Rect2i, room: Dictionary) -> String:
 	for p: Array in [["The Long Dry", "sands"], ["The Sallowfen", "fen"]]:

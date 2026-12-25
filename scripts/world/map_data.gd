@@ -1219,10 +1219,15 @@ func _stands(model: String, d: Array) -> float:
 	if FLOATS.has(model) and g(int(d[0]), int(d[1])) == T.WATER: return (-0.32 if d[1] < SURFACE_H else -0.22) + FLOATS[model] - float(d[4])
 	return height(d[0], d[1])
 
+const QUILTS := ["bed", "bed_b", "bed_c", "bed_d"]
 func _sort_decor() -> void:
 	chunks.clear()
-	for model: String in decor:
-		for d: Array in decor[model]:
+	var beds := 0
+	for kind: String in decor:
+		for d: Array in decor[kind]:
+			# No two beds in a row have the same quilt.
+			var model := kind
+			if kind == "bed": model = QUILTS[beds % 4]; beds += 1
 			var key := chunk_of(Vector2i(clampi(int(d[0]), 0, W - 1), clampi(int(d[1]), 0, H - 1)))
 			if not chunks.has(key): chunks[key] = {}
 			if not chunks[key].has(model): chunks[key][model] = PackedFloat32Array()

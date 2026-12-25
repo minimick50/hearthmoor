@@ -64,6 +64,9 @@ func build(m: MapData) -> void:
 	for a: Array in [["chair", 4.5, 4.6, 0], ["table", 8.6, 13.4, 0], ["bookshelf", 14.5, 3.7, 180], ["bed", 13.4, 12.8, 90]]: u.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	for a: Array in [[17.5, 12.5], [20.5, 12.5], [22.4, 10.5], [16.6, 4.6]]: u.put("planter", a[0], a[1], 0, 1, 0, true)
 	for x in [5.0, 9.0, 13.5, 18.0, 21.0]: u.put("lit_window", x, 3.1, 0)
+	# What somebody keeps who has shown people round other people's houses for forty years.
+	u.furnish([["fc_sofa", 8.0, 12.2, 180], ["la_armchair", 5.4, 11.2, 70], ["la_teatable", 7.0, 10.6, 0], ["f_clock_1", 7.4, 3.7, 0], ["f_wardrobe_1", 15.4, 13.4, 180], ["drawers", 11.6, 14.3, 180], ["hat_stand", 2.8, 9.4, 0], ["umbrella_stand", 2.7, 10.6, 0],
+		["fc_dresser", 2.7, 6.4, 90], ["luggage", 2.9, 4.2, 40], ["bucket_stand", 22.5, 13.4, 0], ["basket", 19.4, 13.5, 0], ["f_lamp_1", 4.4, 14.3, 0], ["rug", 13.2, 11.0, 90, true]])
 
 func build_late(m: MapData) -> void:
 	m.obj("crooked_shelf", 73, 36); m.obj("old_cases", 69, 36, 1)

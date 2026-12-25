@@ -311,18 +311,25 @@ static func _inside(m: MapData, p: Plot) -> void:
 	o.obj("office_grate", 2, 11, 1); o.obj("office_grate", 21, 11, 3)
 	for a: Array in [["bookshelf", 4.5, 3.6, 180], ["bookshelf", 6.0, 3.6, 180], ["bookshelf", 18.0, 3.6, 180], ["bookshelf", 19.5, 3.6, 180], ["hat_stand", 2.7, 3.8, 0], ["ledger_stack", 20.8, 4.6, 0], ["candle_stand", 8.5, 4.5, 0], ["candle_stand", 15.5, 4.5, 0]]: o.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	o.put("painting", 8.0, 3.12, 0); o.put("painting", 16.4, 3.12, 0); o.put("lit_window", 12.0, 3.1, 0)
+	# Everything else goes against the walls. The middle is wanted.
+	o.furnish([["file_shelf", 2.6, 8.4, 90], ["file_shelf", 2.6, 15.6, 90], ["file_shelf", 21.4, 8.4, -90], ["file_shelf", 21.4, 15.6, -90], ["ledger_stack", 2.8, 18.2, 15], ["ledger_stack", 3.8, 18.5, 70], ["ledger_stack", 21.2, 18.3, 40], ["ledger_stack", 2.7, 6.0, 0],
+		["bench", 6.8, 18.4, 180], ["bench", 17.2, 18.4, 180], ["f_clock_1", 9.4, 18.5, 180], ["umbrella_stand", 14.6, 18.4, 0], ["big_scales", 19.4, 18.2, 160]])
 	# where the long table stands
 	var d := m.cave("The Long Table", 28, 24, "counting", "hall")
 	_room(d, 2, 3, 24, 18, T.TILES, [], [13, 14])
 	d.rect(5, 9, 18, 10, T.DARKWOOD)
 	d.rect(13, 21, 2, 1, T.CARPET)
 	d.put("long_table", 14.0, 5.5, 0); d.block(9, 5, 10, 1)
-	for i in 7: d.put("chair", 9.8 + 1.4 * i, 4.4, 180)
+	for i in 7: d.put("chair", 9.8 + 1.4 * i, 4.4, 0)
 	d.block(9, 4, 10, 1)
 	d.obj("host_bell", 20, 6)
 	d.obj("your_chair", 7, 5, 0)
 	for a: Array in [["candle_stand", 4.5, 4.5, 0], ["candle_stand", 23.5, 4.5, 0], ["candle_stand", 3.5, 19.5, 0], ["candle_stand", 24.5, 19.5, 0], ["f_larder_2", 3.5, 8.5, 90], ["f_sink_1", 3.5, 10.5, 90]]: d.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	for a: Array in [["tapestry", 6.0, 3.12, 180], ["tapestry", 22.0, 3.12, 180], ["painting", 11.0, 3.12, 0], ["painting", 17.0, 3.12, 0]]: d.put(a[0], a[1], a[2], a[3])
+	d.furnish([["fc_dresser", 2.7, 6.5, 90], ["f_fireplace_1", 2.7, 13.0, 90], ["la_armchair", 3.0, 15.4, 70], ["la_armchair", 3.0, 17.2, 90], ["f_clock_1", 25.3, 8.6, -90], ["piano", 25.2, 12.6, -90], ["hat_stand", 25.3, 15.8, 0], ["umbrella_stand", 25.3, 16.8, 0],
+		["bench", 8.4, 20.4, 180], ["bench", 19.6, 20.4, 180], ["planter", 5.4, 20.3, 0], ["planter", 22.6, 20.3, 0], ["f_larder_1", 25.3, 6.4, -90]])
+	for k in 8: d.put("chair", 9.5 + 1.28 * k, 6.75, 180)
+	d.block(9, 6, 10, 1)
 	# the ways in and out
 	p.link("counting_door", DOOR.x, DOOR.y, 0, h, "counting_out", 14, 53, 2, [0, 1], [0, -1])
 	h.link("office_door", 14, 2, 0, o, "office_out", 11, 19, 2, [0, 1], [0, -1])

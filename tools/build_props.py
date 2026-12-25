@@ -128,11 +128,59 @@ def loom(m): m.box((-.45,0,.7),(.1,.5,1.4),DWOOD); m.box((.45,0,.7),(.1,.5,1.4),
 def tanning_rack(m):
     m.box((-.45,0,.65),(.08,.08,1.3),DWOOD); m.box((.45,0,.65),(.08,.08,1.3),DWOOD); m.box((0,0,1.26),(1,.08,.08),WOOD); m.poly([(-.3,.3),(.3,.3),(.38,.8),(.25,1.2),(-.25,1.2),(-.38,.8)],.04,"#b98a5a")
 @prop
-def table(m): m.box((0,0,.62),(1.0,.8,.08),WOOD); [m.box((x,y,.3),(.09,.09,.6),DWOOD) for x in(-.42,.42) for y in(-.32,.32)]; m.cyl((.2,.1,.66),.09,.09,.16,"#9c8a6a",7,base=True)
+def table(m):
+    """Five boards on turned legs, and somebody's mug."""
+    m.jit=.03
+    for k in range(5): y=-.32+.16*k; x=.006*((k*7)%5-2); m.loft([[Vector((x+sx,y+sy,z)) for sx,sy in((-w,-.077),(w,-.077),(w,.077),(-w,.077))] for z,w in((.585,.485),(.592,.498),(.648,.498),(.656,.490))],shade(WOOD,.94+.05*((k*3)%4)),tex="grain")
+    for y in(-.31,.31): m.box((0,y,.535),(.80,.030,.10),DWOOD)
+    for x in(-.40,.40): m.box((x,0,.535),(.030,.60,.10),DWOOD)
+    for x in(-.40,.40):
+        for y in(-.31,.31): m.box((x,y,.535),(.075,.075,.11),DWOOD); m.lathe([(.022,0),(.034,.02),(.026,.06),(.034,.20),(.042,.34),(.030,.41),(.040,.44),(.028,.47),(.036,.485)],DWOOD,9,(x,y,0),tex="grain")
+    m.lathe([(.050,.656),(.058,.668),(.056,.74),(.060,.768),(.050,.768),(.046,.735)],"#9a8f80",12,(.15,.05,0)); m.ring((.218,.05,.712),.030,.009,"#9a8f80",10,4,(90,0,0)); m.cyl((.15,.05,.752),.047,.047,.004,"#5a3a22",12)
+    m.lathe([(.05,.656),(.105,.664),(.125,.678),(.112,.674),(.06,.667)],"#e6dcc8",16,(-.20,-.08,0)); m.ball((-.20,-.08,.690),.052,"#c8924a",(1.2,.9,.55),2,.04,tex="flat")
 @prop
-def chair(m): m.box((0,0,.4),(.45,.45,.07),WOOD); [m.box((x,y,.2),(.06,.06,.4),DWOOD) for x in(-.18,.18) for y in(-.18,.18)]; m.box((0,.2,.75),(.45,.06,.65),WOOD)
+def chair(m):
+    """Ladder-backed, with a rush seat."""
+    m.jit=.03; T=lambda z: .185+max(0,z-.42)*.16      # the back leans
+    for x in(-.18,.18):
+        m.loft(tube([(x*1.04,.200,0),(x,T(.42),.42),(x*.98,T(.75),.75),(x*.96,T(1.0),1.0)],[.026,.024,.021,.015],8),DWOOD,tex="grain"); m.ball((x*.96,T(1.0),1.005),.024,DWOOD,sub=2,tex="grain"); m.lathe([(.018,0),(.026,.03),(.021,.09),(.027,.24),(.021,.36),(.025,.42)],DWOOD,8,(x*1.08,-.19,0),tex="grain")
+        for z in(.14,.27): m.cyl((x*1.05,.195,z),.012,.012,.385,DWOOD,6,(90,0,0),base=True)
+    for z in(.18,.30): m.cyl((-.19,-.19,z),.012,.012,.38,DWOOD,6,(0,90,0),base=True)
+    m.cyl((-.19,.198,.20),.012,.012,.38,DWOOD,6,(0,90,0),base=True)
+    m.loft([oval((0,0,z),a,b,20,5) for z,a,b in((.405,.205,.200),(.425,.225,.218),(.445,.222,.215),(.452,.190,.185))],"#c9a968",tex="straw")
+    for k in range(3): z=.62+.145*k; m.loft([[Vector((x,T(z)+.010-.050*(1-(x/.17)**2)*.6+dy,z+dz)) for dy,dz in((-.010,-.036),(.010,-.036),(.010,.030+.022*(1-(x/.17)**2)),(-.010,.030+.022*(1-(x/.17)**2)))] for x in(-.175,-.10,-.035,.035,.10,.175)],WOOD,tex="grain")
 @prop
-def bed(m): m.box((0,0,.3),(.9,1.8,.25),DWOOD); m.box((0,-.1,.48),(.84,1.5,.14),"#a8433a"); m.box((0,.7,.52),(.7,.34,.16),"#efeadb"); m.box((0,.9,.6),(.9,.08,.8),WOOD)
+def bed(m, look=0):
+    """A bed that somebody made, with a quilt that somebody else made. look picks the quilt."""
+    F,FD=(WOOD,DWOOD) if look%2==0 else ("#7a5434","#4e3320"); m.jit=.02
+    for y,h in((.885,.98),(-.885,.60)):
+        for x in(-.415,.415): m.loft([oval((x,y,z),r,r,8) for z,r in((0,.034),(.06,.040),(h-.10,.036),(h-.06,.028))],F,tex="grain"); m.ball((x,y,h-.022),.044,F,sub=2,tex="grain")
+        m.box((0,y,h-.13),(.80,.036,.075),F); m.box((0,y,.27),(.80,.036,.11),F); n=7
+        for k in range(n): m.box((-.33+.66*k/(n-1),y,(h+.12)/2+.02),(.036,.020,h-.42),FD)
+    for x in(-.425,.425): m.box((x,0,.27),(.034,1.74,.12),F)
+    m.loft([oval((0,.0,z),w,l,28,7) for z,w,l in((.27,.40,.85),(.30,.415,.865),(.44,.415,.865),(.475,.395,.845))],"#efe8d8",tex="cloth")
+    for x,y,t,c in((0,.655,0,"#fbf6ea"),): m.loft([[Vector((px*k+x,(py*k)*.62+y,z)) for px,py in [(q.x,q.y) for q in oval((0,0,0),.325,.26,20,3.4)]] for z,k in((.475,.80),(.500,.97),(.535,1.0),(.575,.90),(.600,.62),(.606,.30))],c,tex="cloth")
+    SETS=(["#b8483e","#d8a83a","#ece0c6","#6a8a5a","#4a7a9a","#8a5a8a"],["#466a96","#ece2cc","#7b9cc0"],["#5c7c4c","#e2cf98","#8aa866","#c0803a"],["#7c4a6c","#e3b0ac","#efe0d2","#a8607e"]); C_=SETS[look]
+    cut=[(-.462,.285),(-.476,.40),(-.455,.505),(-.370,.560),(-.185,.572),(0,.576),(.185,.572),(.370,.560),(.455,.505),(.476,.40),(.462,.285)]; rows=[-.852,-.845,-.800,-.625,-.450,-.275,-.100,.075,.250,.330,.420]; dz=[-.235,-.10,-.010,0,.004,.002,.005,.002,.004,.012,.010]
+    puff=random.Random(look+3); V=[[Vector((x,y,max(.27,z+(d if 2<=i<=8 else d*.4)))) for i,(x,z) in enumerate(cut)] for y,d in zip(rows,dz)]
+    def shade_of(r,c):
+        if r>=8: return "#f6f0e2" if r==9 else C_[0]       # turned down at the top
+        if look==0: return C_[(r*5+c*2+(r*c)%3)%6]
+        if look==1: return C_[(r+c)%2] if not (r in(3,4,5) and c in(4,5)) else C_[2]
+        if look==2: return C_[(0,1,2,1,0,0,1,2,1,0)[c]] if r%4!=3 else C_[3]
+        return C_[(c+abs(r%4-2))%4]
+    for r in range(len(rows)-1):
+        for c in range(len(cut)-1):
+            a,b,d_,e=V[r][c],V[r][c+1],V[r+1][c+1],V[r+1][c]; mid=(a+b+d_+e)/4; mid=mid+Vector((0 if 2<=c<=7 else (-.012 if c<2 else .012),0,.013 if 2<=c<=7 else 0)); col=shade_of(r,c)
+            m._add([a,b,d_,e,mid],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],col,tex="cloth")
+    for side in(0,-1): m.loft(tube([tuple(V[r][side]) for r in range(len(rows))],[.012]*len(rows),5),shade(C_[0],.8),tex="cloth",ghost=True)
+    m.loft(tube([tuple(p+Vector((0,.006,.004))) for p in V[-1]],[.015]*len(cut),6),shade(C_[0],.85),tex="cloth",ghost=True)
+@prop
+def bed_b(m): bed(m,1)
+@prop
+def bed_c(m): bed(m,2)
+@prop
+def bed_d(m): bed(m,3)
 @prop
 def bookshelf(m):
     m.box((0,.12,.95),(1,.1,1.9),DWOOD); m.box((-.46,0,.95),(.08,.34,1.9),WOOD); m.box((.46,0,.95),(.08,.34,1.9),WOOD)
