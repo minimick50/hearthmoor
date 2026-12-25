@@ -2300,7 +2300,7 @@ func test_fuzz() -> void:
 	var env := OS.get_environment("FUZZ").split(",") if OS.has_environment("FUZZ") else PackedStringArray(["1", "2"])
 	seed(int(env[0]))
 	Game.hud.auto_talk = func(opts: Array) -> int: return randi() % opts.size()
-	var ids: Array = DB.items.keys()
+	var ids: Array = DB.items.keys().filter(func(i: String) -> bool: return i != LongCape.ID)  # which nobody has without its bands
 	var clicks := 0
 	for life in int(env[1]):
 		fresh([1, 15, 40, 70, 99].pick_random())
@@ -2366,6 +2366,7 @@ func test_fuzz() -> void:
 		var one: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
 		Game.from_dict(one.duplicate(true))
 		var two: Dictionary = JSON.parse_string(JSON.stringify(Game.to_dict()))
+		if OS.get_environment("LOUD") != "": for q: String in ["flags", "inv", "look"]: if JSON.stringify(one[q]) != JSON.stringify(two[q]): print("DIFF %s\nDIFF one %s\nDIFF two %s" % [q, JSON.stringify(one[q]), JSON.stringify(two[q])])
 		for q: String in one: if not (q == "hp" and int(one.hp) < 1) and not q in ["time", "clock", "folk", "tile", "remains", "offers", "house", "found"]: check(JSON.stringify(one[q]) == JSON.stringify(two.get(q)), "seed %s: %s comes back from a save the same" % [env[0], q])
 	Game.hud.auto_talk = Callable()
 	Game.hud.auto_choose = -1
