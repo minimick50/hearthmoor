@@ -7,7 +7,7 @@ def props(P, g):
     from mathutils import Vector
     from blender_lib import dye, oval, tube, bend, mix
     WOOD, DWOOD, STONE, DSTONE, shade = g["WOOD"], g["DWOOD"], g["STONE"], g["DSTONE"], g["shade"]
-    J = SimpleNamespace(**g["JOINERY"]); add, slab, sin, cos = J.add, J.slab, J.sin, J.cos; MOSS = "#5c7f32"; SNOW = dye("#eef5fa", "snow"); CAVE = "#5b5660"
+    J = SimpleNamespace(**g["JOINERY"]); add, slab, sin, cos = J.add, J.slab, J.sin, J.cos; MOSS = "#5c7f32"; SNOW = dye("#eef5fa", "snow"); CAVE = "#4f4a54"
     def rod(m, pts, r, col, n=7, tex="grain"): m.loft(tube(pts, r if isinstance(r, list) else [r] * len(pts), n), col, tex=tex)
     def cap(m, raw, at, top, thick, col, seed, tex, proud=.030):
         """Whatever has settled on top of a stone, down to so far below its highest point."""
