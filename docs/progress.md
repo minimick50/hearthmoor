@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · 6.20.1 is out and was checked. Nothing uncommitted. Next: "People invisible in some browsers", then the other open items under "What needs it most".
+**working** · session 5 (26 December, 01:27 UTC): "People invisible in some browsers". 6.20.1 is out and was found in order. Nothing else begun.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
