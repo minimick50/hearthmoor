@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 5: 6.22.0 is out and was checked. Nothing uncommitted.
+**finished** · session 5 ended with 6.23.0 out and checked. Nothing uncommitted. Next: the list below, from the top.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -55,7 +55,8 @@ Worst first. Tick things off, and add what turns up.
 - [ ] **People invisible in the Claude app's browser.** Session 5 found what it looks like (`bones.js nosub` and `nofeed` in the toolbox give the same picture) and made the page try it out first. Not known: which of the two steps fails there. `https://minimick50.github.io/hearthmoor/?check` says, so if the player sends what it shows, go on from there. If it says "yes" and they're still invisible, put Godot's own way of sending the bones back (`fewer_calls.patch`).
 - [x] **The furniture next to the new beds.** Session 5: all of it, `tools/packs/furniture.py`.
 - [ ] **The rest of a new player's first two hours.** Session 4 played the first quarter of an hour (`new.sh` in the toolbox) and looked at what there is to fight up to level 9. Go on from there: levels 9 to 20, the first quests in order, the first dungeon.
-- [ ] **The Windows download** is 95.9 MB since `tools/squeeze.py`, and GitHub takes no single file over 104.8 (100 of its own megabytes). If it gets there: GitHub's releases page takes files of up to 2 GB and keeps them out of the repository, but it's a new address, so ask the player first. 40 MB is music, 27 is models, and the engine has been cut down already. Never make anything look or sound worse for it.
+- [ ] **Things that still look plain** (`plain.py` in the toolbox lists models with few triangles for their size, and how often they're used): boat, luggage, old door, millstone, stone wall, lava pool, black glass, sands jars and lanterns, trough, letterbox, tanning rack, ogre table, compost bin, plinths. Look at one with `closeprop.sh` before deciding. `peek.py` shows a model from Blender without putting it in the game.
+- [ ] **The Windows download** is 97.0 MB since `tools/squeeze.py`, and GitHub takes no single file over 104.8 (100 of its own megabytes). If it gets there: GitHub's releases page takes files of up to 2 GB and keeps them out of the repository, but it's a new address, so ask the player first. 40 MB is music, 27 is models, and the engine has been cut down already. Never make anything look or sound worse for it.
 - [x] **Speed.** Sessions 1 to 4 took a picture in the browser from about 27 ms to 12 (`webprof.sh`, `webprofstart.js`, `webstart.js`, `webwalk.js`, `slowgl.js`, `walk.sh`, `stand.sh` and `instr.sh` in the toolbox measure it). What's left is Godot itself: `docs/plan.md`, 6.19, says what was tried.
 - [x] **Rooms with little in them.** Session 4: `Homes._upstairs`, and the Tallyman's halls and Miss Finch's rooms by hand.
 - [x] **Animals that are fine but plain.** Session 4.
@@ -65,6 +66,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 5, last. 6.23.0.** All 22 ore rocks, the loom, sawmill, workbench, piano, armchair, torches, pillars, hedges and gorse designed again. The Quiet Hall has walls. Models are packed tighter (`tools/squeeze.py`), so every download is 4 to 5 MB smaller than it would have been. Two packs can no longer make the same model by accident.
 - **Session 5, later. 6.22.0.** Barrels, crates, sacks, lamps, fences, wells, carts, desks, shelves, hangings and gravestones designed again. Six pictures, five rugs, four bookshelves and four gravestones are dealt out in turn, where there used to be one of each.
 - **Session 5, 26 December. 6.21.0.** Where a browser can't do one of the two steps that people are drawn with, everybody is invisible and the town looks fine: that's exactly what the player saw. The page tries both before it starts, goes round the first by itself, and says so if it's the second. Everything that can be built for a house was designed again, and with it the anvils, ranges, wheels, counters and benches of the world. (One walk in the browser version noted an error in the console and eight more didn't. `webwalk.js` prints what it says now.)
 - **26 December, just after midnight. 6.20.1.** The player wrote that everyone in the game was invisible. It was in the browser that's built into the Claude app; in Chrome it worked. One fault of that kind was found and put right: the engine leaves out whatever the graphics card is still getting ready, and in a browser that never says it's ready, the sky and a hundred other things never came. Now that's only allowed under the loading picture (`web/shell.html`; `badgl.js` in the toolbox imitates such browsers). It isn't known whether that was what hid the people.
