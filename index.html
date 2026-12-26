@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthmoor</title>
+<style>
+html,body{margin:0;height:100%;background:#1c1328;overflow:hidden}
+#canvas{display:block;outline:none;touch-action:none}
+#load{position:absolute;inset:0;background:#1c1328 url(index.png) center/cover no-repeat;color:#f1e7d8;font:18px/1.4 Georgia,serif;transition:opacity .4s}
+@media(max-aspect-ratio:1/1){#load{background-size:contain}}
+#box{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(440px,84vw);text-align:center}
+#bar{height:18px;margin-top:10px;border-radius:12px;border:3px solid #1c1328;outline:2px dashed #e6d8bf99;outline-offset:3px;background:#3f3054;overflow:hidden}
+#fill{height:100%;width:0;background:#f0a94a;border-radius:9px}
+#load.words{background-image:none}
+#load.words #bar{display:none}
+#load.words #box{bottom:auto;top:12%;width:min(620px,88vw)}
+#load.words p{margin:0 0 12px;overflow-wrap:anywhere;user-select:text}
+#load.words button{margin:10px 8px;padding:9px 20px;border:0;border-radius:12px;background:#c9502d;color:#fff4e2;font:inherit;cursor:pointer}
+#msg{text-shadow:0 0 6px #1c1328,0 2px 4px #1c1328}
+#turn{display:none;position:fixed;left:0;right:0;top:42%;padding:14px;background:#1c1328e6;color:#f1e7d8;font:17px/1.4 Georgia,serif;text-align:center;pointer-events:none}
+@media(orientation:portrait) and (pointer:coarse) and (max-width:600px){#turn{display:block}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<div id="load" role="status"><div id="box"><div id="msg">Loading Hearthmoor</div><div id="bar"><div id="fill"></div></div></div></div>
+<div id="turn">Turn your phone on its side to play.</div>
+<script>
+// While the loading picture is up, whatever the graphics card is still getting ready is left out, and several can be got ready at once.
+// Afterwards nothing may be left out: the engine is told that everything is ready, and waits for it if it isn't. Some browsers never say.
+window.hearthmoorCovered = true;
+if (window.WebGL2RenderingContext) {
+	const P = WebGL2RenderingContext.prototype, ask = P.getProgramParameter, READY = 0x91B1;
+	P.getProgramParameter = function (program, what) { return what === READY && !window.hearthmoorCovered ? true : ask.call(this, program, what); };
+}
+</script>
+<script>
+// People and animals are bent into shape by the graphics card: their bones go to it as a picture, and it writes the bent body down for later.
+// Nothing else in the game does that, so where it goes wrong everybody is invisible, and the town looks fine. This tries the same two steps on
+// one dot. Says "good", "whole" (the bones only arrive if the whole picture is sent, which is then what happens), "none", or "no webgl".
+window.hearthmoorBones = (() => {
+	const canvas = document.createElement('canvas'); canvas.width = canvas.height = 8;
+	const g = canvas.getContext('webgl2', {antialias: false}); if (!g) return 'no webgl';
+	const program = (vertex, pixel, keep) => {
+		const p = g.createProgram();
+		for (const [kind, code] of [[g.VERTEX_SHADER, vertex], [g.FRAGMENT_SHADER, pixel]]) { const s = g.createShader(kind); g.shaderSource(s, '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n' + code); g.compileShader(s); g.attachShader(p, s); }
+		if (keep) g.transformFeedbackVaryings(p, keep, g.INTERLEAVED_ATTRIBS);
+		g.linkProgram(p); return p;
+	};
+	const bend = program('uniform sampler2D bones; layout(location=0) in vec3 at; out vec3 to; out vec3 back; void main() { mat4 m = transpose(mat4(texelFetch(bones, ivec2(75, 0), 0), texelFetch(bones, ivec2(76, 0), 0), texelFetch(bones, ivec2(77, 0), 0), vec4(0, 0, 0, 1))); to = (m * vec4(at, 1.0)).xyz; back = at; gl_Position = vec4(0); gl_PointSize = 1.0; }', 'out vec4 c; void main() { c = vec4(1); }', ['to', 'back']);
+	const show = program('layout(location=0) in vec3 at; void main() { gl_Position = vec4(at, 1); gl_PointSize = 2.0; }', 'out vec4 c; void main() { c = vec4(1); }');
+	const attempt = whole => {
+		const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const k of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, k, g.NEAREST);
+		g.texImage2D(g.TEXTURE_2D, 0, g.RGBA32F, 256, 1, 0, g.RGBA, g.FLOAT, null);
+		const bones = new Float32Array(78 * 4); bones.set([1, 0, 0, -4.5, 0, 1, 0, 0.5, 0, 0, 1, 0], 75 * 4);
+		if (whole) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA32F, 78, 1, 0, g.RGBA, g.FLOAT, bones); else g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, 78, 1, g.RGBA, g.FLOAT, bones);
+		const from = g.createBuffer(), to = g.createBuffer(), a = g.createVertexArray(), b = g.createVertexArray();
+		g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, from); g.bufferData(g.ARRAY_BUFFER, new Float32Array([5, 0, 0]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 3, g.FLOAT, false, 0, 0);
+		g.bindBuffer(g.ARRAY_BUFFER, to); g.bufferData(g.ARRAY_BUFFER, new Float32Array([5, 5, 5, 5, 5, 5]), g.DYNAMIC_DRAW); g.bindBuffer(g.ARRAY_BUFFER, null);
+		g.useProgram(bend); g.enable(g.RASTERIZER_DISCARD); g.bindBufferBase(g.TRANSFORM_FEEDBACK_BUFFER, 0, to);
+		g.beginTransformFeedback(g.POINTS); g.drawArrays(g.POINTS, 0, 1); g.endTransformFeedback(); g.bindBufferBase(g.TRANSFORM_FEEDBACK_BUFFER, 0, null); g.disable(g.RASTERIZER_DISCARD);
+		g.bindVertexArray(b); g.bindBuffer(g.ARRAY_BUFFER, to); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 3, g.FLOAT, false, 24, 0);
+		g.viewport(0, 0, 8, 8); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); g.useProgram(show); g.drawArrays(g.POINTS, 0, 1);
+		// It starts far outside, and the bone moves it to the upper right. Without the bone it would be in the middle.
+		const dot = new Uint8Array(4), at = (x, y) => { g.readPixels(x, y, 1, 1, g.RGBA, g.UNSIGNED_BYTE, dot); return dot[0] > 128; }; g.bindVertexArray(null); return at(6, 6) && !at(4, 4);
+	};
+	let says; try { says = attempt(false) ? 'good' : attempt(true) ? 'whole' : 'none'; } catch (e) { says = 'none'; }
+	const e = g.getExtension('WEBGL_debug_renderer_info'); window.hearthmoorCard = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+	const lose = g.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+	return says;
+})();
+if (window.hearthmoorBones === 'whole') {
+	const P = WebGL2RenderingContext.prototype, part = P.texSubImage2D;
+	P.texSubImage2D = function (...a) { return a.length > 8 && a[2] === 0 && a[3] === 0 && a[6] === this.RGBA && a[7] === this.FLOAT ? this.texImage2D(a[0], a[1], this.RGBA32F, a[4], a[5], 0, a[6], a[7], ...a.slice(8)) : part.apply(this, a); };
+}
+</script>
+<script src="index.js"></script>
+<script>
+{
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":54285276,"index.wasm":20532937},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const load = document.getElementById('load'), msg = document.getElementById('msg'), fill = document.getElementById('fill'), bar = document.getElementById('bar');
+const fail = e => { console.error(e); bar.remove(); msg.textContent = 'The game could not start: ' + (e && e.message ? e.message : e); };
+const missing = Engine.getMissingFeatures({threads: false});
+const begin = () => {
+load.className = '';
+msg.textContent = 'Loading Hearthmoor';
+new Engine(config).startGame({onProgress(now, total) {
+	if (!total) return;
+	fill.style.width = Math.min(100, now / total * 100) + '%';
+	msg.textContent = now >= total ? 'Lighting the lamps' : 'Loading Hearthmoor, ' + (now / 1048576).toFixed(0) + ' of ' + (total / 1048576).toFixed(0) + ' MB';
+}}).then(() => {
+	document.getElementById('canvas').focus();
+	// The engine counts what is still being got ready. The picture stays up until there's nothing left, so that nobody sees half a town.
+	let calm = 0; const since = performance.now();
+	const look = () => {
+		calm = window.hearthmoorWaiting ? 0 : calm + 1;
+		if (window.hearthmoorCovered && (calm > 3 || performance.now() - since > 12000)) { window.hearthmoorCovered = false; calm = 0; }
+		if (!window.hearthmoorCovered && calm > 3) { load.style.opacity = 0; load.style.pointerEvents = 'none'; setTimeout(() => load.remove(), 500); }
+		else requestAnimationFrame(look);
+	};
+	requestAnimationFrame(look);
+}, fail);
+};
+const say = (lines, ...buttons) => {
+	load.className = 'words'; msg.textContent = '';
+	for (const l of lines) { const p = document.createElement('p'); p.textContent = l; msg.append(p); }
+	for (const [word, fn] of buttons) { const b = document.createElement('button'); b.textContent = word; b.onclick = fn; msg.append(b); }
+};
+const address = location.origin + location.pathname, copy = async e => { try { await navigator.clipboard.writeText(address); e.target.textContent = 'Copied'; } catch { e.target.textContent = address; } };
+const bones = {good: 'yes', whole: 'yes, the second way', none: 'NO', 'no webgl': 'NO, there is no 3D at all'}[window.hearthmoorBones];
+if (new URLSearchParams(location.search).has('check')) {
+	const kinds = performance.now(); let steps = new Set(); while (performance.now() - kinds < 30) steps.add(performance.now());
+	say(['What this browser can do', 'Can it draw people and animals? ' + bones, 'Graphics: ' + (window.hearthmoorCard || 'none'), 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' by ' + innerHeight + ', ' + devicePixelRatio + ' dots a point. Clock: ' + steps.size + ' steps in 30 ms', 'Missing: ' + (missing.join(', ') || 'nothing')], ['Play', begin]);
+}
+else if (missing.length) fail('this browser is missing ' + missing.join(', '));
+else if (window.hearthmoorBones === 'none') say(['This browser can only draw half of Hearthmoor: the town, but nobody in it.', 'It works in Chrome, Edge, Firefox and Safari. Paste this in there:', address], ['Copy the address', copy], ['Play anyway', begin]);
+else begin();
+document.getElementById('canvas').addEventListener('contextmenu', e => e.preventDefault());
+}
+</script>
+</body>
+</html>
+
