@@ -312,3 +312,13 @@ The robot went on with the quests from level 30 to the last one, this time with 
 - **Grass has no ink on it.** It used to guess that the ground behind it was flat, so on every slope and bank, and wherever somebody had trodden, it came out in black scratches. `Ground.lie` is a small picture of how high the land is, and `land.gdshaderinc` finds the ground (or the water) behind a blade with it.
 - **Small plants** (`m.soft()` when a model is finished, `tuft.gdshader`): heather, ferns, flowers, dry leaves and scrub sway with the grass and have no ink round them either.
 - `nature.py`: ferns, dry leaves, twigs, shells and willows made again. `moor.py`: heather. `tools/packs/wayside.py`: the bazaar's tents, copper pipes, the charcoal clamp, the anglers' board, a float, bones and rubble.
+
+## 6.28: things that look like themselves
+A potato, an onion, a cabbage, a strawberry and an apple were one shape in five colours. So were 39 kinds of seed, 36 letters and all the herbs, and every crop grew as the same green cones.
+- **`tools/greens.py`** draws whatever grows in a garden bed, half grown and ready, and what's picked from it. `tools/packs/crops.py` puts the plants in the beds (`crop_<name>_1` and `_2`, looked up by `WorldObject.plant`) and the pickings in the bag. A new crop needs a line in `PLANTS`, or the test in `skills` fails.
+- **`tools/packs/belongings.py`**: about 230 things in the bag with a shape of their own. `items(F, g)` adds shapes under `"=" + id`, and `build_items.py` takes that before the kind in the data. To make only some of them: `build_items.py 0/1 potato,onion`. These share corners (`m.share`), which halves their size.
+- **Pets** have portraits. `tests/portraits.gd` (`godot --path . -- --portraits folder`) photographs the living ones, and `tools/portraits.py folder` draws the ink round them. Put down, they're all in the same basket (`pet_basket`).
+- **Every tree stands on roots** (`nature.rooted`), and willows have leaves of their own (`27_willow.png`).
+- `tools/packs/yard_fires.py`: charcoal kilns of real turf, the potters' kiln, mushrooms.
+- **Fingers**: a flick on a list runs on, and a finger can drag a scroll bar. `HANDS=fingers` makes `click_tests.gd` do everything with fingers on a screen the shape of a phone's (`hands.sh` in the toolbox), and it's part of the full run.
+- The downloads are zipped with 7-Zip, which makes ordinary zips that are 0.7 MB smaller.

@@ -83,32 +83,11 @@ def props(P, g):
             m.cyl((s * 1.5, -.1, .3), .16, .03, 1.2, shade(BARK, .8), 5, (62, 0, s * 40), base=True)
         for x, l in ((-.7, .6), (.1, .9), (.75, .5)): m.cyl((x, 0, 2.1), .05, .012, l, shade(BARK, .9), 4, (180, 6, 0), base=True)
     @add
-    def glow_shroom(m):
-        for x, y, s in ((0, 0, 1), (.3, .12, .66), (-.24, .2, .74), (.08, -.28, .5)):
-            m.cyl((x, y, 0), .06 * s, .05 * s, .5 * s, "#d8e4dc", 6, base=True); m.cyl((x, y, .46 * s), .24 * s, .04, .2 * s, "#54c8b0", 8, base=True); m.cyl((x, y, .44 * s), .22 * s, .22 * s, .025, "#c0fff0", 8, base=True, mat="glow")
-    @add
-    def mushroom_ring(m):
-        for i in range(11):
-            a, s = i * 360 / 11 + (i % 3) * 5, .8 + .35 * ((i * 7) % 5) / 4
-            x, y = cos(a) * .95, sin(a) * .95
-            m.cyl((x, y, 0), .05 * s, .04 * s, .2 * s, "#efe6d2", 6, base=True); m.cyl((x, y, .18 * s), .15 * s, .03, .13 * s, "#c8402f" if i % 4 else "#d8a03a", 8, base=True); m.ball((x + .05, y - .06, .27 * s), .025, "#fff6e4"); m.ball((x - .05, y - .04, .25 * s), .02, "#fff6e4")
-        for i in range(7): a = i * 51; m.cyl((cos(a) * .4, sin(a) * .4, 0), .03, 0, .16, "#6fa040", 3, base=True)
-    @add
     def fox_marks(m):
         for i, (x, y) in enumerate(((-.3, .34), (-.08, .12), (-.28, -.1), (-.02, -.34))):
             m.ball((x, y, .02), .055, "#3a2a1c", (1, 1.2, .25)); [m.ball((x + d * .05, y - .085, .02), .022, "#3a2a1c", (1, 1, .3)) for d in (-1, 0, 1)]
         for i in range(9): a = i * 40; r = .25 + .09 * (i % 3); m.box((.22 + cos(a) * r * .7, .05 + sin(a) * r, .04 + .015 * (i % 3)), (.15, .09, .015), ["#a8642c", "#8a4a24", "#c08a3a"][i % 3], (8 * (i % 3), 12, a * 1.7))
     # ------------------------------------------------ charcoal
-    def kiln_(m, lit):
-        m.lathe([(1.0, 0), (.98, .3), (.86, .75), (.6, 1.15), (.28, 1.36), (.2, 1.38)], [TURF, shade(TURF, .9), shade(TURF, 1.1), "#6b5a3a", "#5a4a30"], 12)
-        for i in range(12): a = i * 30; m.cyl((cos(a) * .98, sin(a) * .98, 0), .1, .09, .34, WOOD, 6, base=True)
-        m.cyl((0, 0, 1.3), .2, .2, .1, "#241c18", 9, base=True); m.box((0, -.94, .3), (.42, .2, .42), "#1c1512")
-        if lit: m.box((0, -1.0, .24), (.32, .1, .24), "#ff8a2a", mat="glow"); m.cyl((0, 0, 1.38), .16, .1, .08, "#ff7a20", 8, base=True, mat="glow")
-        for x, y in ((-.5, .4), (.45, .5), (.6, -.3)): m.ball((x, y, .85), .2, shade(TURF, 1.15), (1, 1, .5), 1, .15)
-    @add
-    def kiln(m): kiln_(m, False)
-    @add
-    def kiln_lit(m): kiln_(m, True)
     @add
     def turf_pile(m): [m.box(((i % 3 - 1) * .3 + .06 * (i // 3), .05 * (i % 2), .08 + .15 * (i // 3)), (.29, .42, .14), shade(TURF, .85 + .07 * (i % 4)), (0, 0, 4 * (i % 3))) for i in range(9)]
     # ------------------------------------------------ Snibtown

@@ -166,8 +166,6 @@ def fern(m):
         m._add([P(0)-u*.010, P(0)+u*.010, P(.5)+u*.006, P(1), P(.5)-u*.006], [(0, 1, 2, 3, 4)], shade(c, .62), tex="flat")
     m.soft()
 @new
-def mushrooms(m): [(m.cyl((x, y, 0), .022*s, .018*s, .11*s, "#e8dfcc", 5, base=True), m.lathe([(.075*s, .085*s), (.068*s, .125*s), (.030*s, .160*s), (.004, .168*s)], c, 7, (x, y, 0))) for x, y, s, c in ((0, 0, 1.25, "#b8452f"), (.12, .07, .85, "#c25a3a"), (-.09, .10, .7, "#b8452f"), (.05, -.12, .6, "#c9a26a"))]
-@new
 def leaf_litter(m):
     """What the trees have finished with."""
     m.ao = 0; m.smooth = 0; C = ("#a8743a", "#8a5a2e", "#c08a40", "#7d6a34", "#b5552e", "#c9a24a")

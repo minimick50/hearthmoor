@@ -255,8 +255,6 @@ def props(P, g):
     @add
     def potshelf(m): m.box((0, .2, .9), (1.8, .1, 1.8), DARK); [m.box((0, 0, z), (1.8, .5, .06), WOOD) for z in (.3, .85, 1.4)]; [m.lathe([(.07, z), (.14, z+.10), (.12, z+.24), (.06, z+.30), (.08, z+.34)], c, 8, (-.7+.35*i, 0, 0)) for j, z in enumerate((.33, .88, 1.43)) for i, c in enumerate((CLAY, CLAY2, "#d8c0a0", CLAY, TURQ)) if (i+j) % 4]
     @add
-    def kiln(m): m.lathe([(.92, 0), (.98, .7), (.80, 1.25), (.42, 1.62), (.24, 1.75), (.22, 2.15), (.15, 2.13)], [ADOBE2, CLAY2, CLAY, CLAY, DARK, "#2a1a14"], 12); m.box((0, -.90, .42), (.66, .30, .72), CLAY2); m.box((0, -1.02, .38), (.44, .12, .5), "#ff7a1e", lit=True); m.box((0, -1.06, .28), (.26, .08, .24), "#ffd24a", lit=True); [m.box((.95, y, .1+.12*k), (.18, .18, .12), CLAY2) for k in range(3) for y in (-.4, -.2)]
-    @add
     def wheel(m): m.cyl((0, 0, .06), .44, .44, .10, WOOD, 14, base=True); m.cyl((0, 0, .1), .06, .06, .5, DARK, 7, base=True); m.cyl((0, 0, .60), .30, .30, .06, STONE2, 14, base=True); m.lathe([(.12, .66), (.18, .76), (.15, .90), (.10, .98), (.12, 1.02), (.08, 1.0)], CLAY, 10); m.box((0, .62, .28), (.6, .3, .56), WOOD)
     @add
     def bath(m): m.box((0, 0, .02), (1, 1, .04), TURQ); m.box((0, 0, .05), (.9, .9, .02), "#7fd8d8", lit=True)
