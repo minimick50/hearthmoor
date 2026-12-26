@@ -22,6 +22,15 @@ $GODOT_HEAD_INCLUDE
 <canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
 <div id="load" role="status"><div id="box"><div id="msg">Loading Hearthmoor</div><div id="bar"><div id="fill"></div></div></div></div>
 <div id="turn">Turn your phone on its side to play.</div>
+<script>
+// While the loading picture is up, whatever the graphics card is still getting ready is left out, and several can be got ready at once.
+// Afterwards nothing may be left out: the engine is told that everything is ready, and waits for it if it isn't. Some browsers never say.
+window.hearthmoorCovered = true;
+if (window.WebGL2RenderingContext) {
+	const P = WebGL2RenderingContext.prototype, ask = P.getProgramParameter, READY = 0x91B1;
+	P.getProgramParameter = function (program, what) { return what === READY && !window.hearthmoorCovered ? true : ask.call(this, program, what); };
+}
+</script>
 <script src="$GODOT_URL"></script>
 <script>
 {
@@ -40,7 +49,8 @@ else new Engine(config).startGame({onProgress(now, total) {
 	let calm = 0; const since = performance.now();
 	const look = () => {
 		calm = window.hearthmoorWaiting ? 0 : calm + 1;
-		if (calm > 3 || performance.now() - since > 20000) { load.style.opacity = 0; load.style.pointerEvents = 'none'; setTimeout(() => load.remove(), 500); }
+		if (window.hearthmoorCovered && (calm > 3 || performance.now() - since > 12000)) { window.hearthmoorCovered = false; calm = 0; }
+		if (!window.hearthmoorCovered && calm > 3) { load.style.opacity = 0; load.style.pointerEvents = 'none'; setTimeout(() => load.remove(), 500); }
 		else requestAnimationFrame(look);
 	};
 	requestAnimationFrame(look);
