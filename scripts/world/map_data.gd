@@ -1234,16 +1234,17 @@ func _turn_chairs() -> void:
 			for t in tables: if at.distance_to(t) < minf(1.45, at.distance_to(near)): near = t
 			if near != Vector2.INF and Vector2(sin(deg_to_rad(d[2])), cos(deg_to_rad(d[2]))).dot((near - at).normalized()) < -0.5: d[2] = float(d[2]) + 180.0
 
-const QUILTS := ["bed", "bed_b", "bed_c", "bed_d"]
+## Things of which there's more than one make. They're dealt out in turn, so that no two in a row are the same.
+const MAKES := {"bed": ["", "_b", "_c", "_d"], "painting": ["", "_b", "_c", "_d", "_e", "_f"], "tapestry": ["", "_b", "_c"], "tombstone": ["", "_b", "_c", "_d"]}
 func _sort_decor() -> void:
 	chunks.clear()
 	_turn_chairs()
-	var beds := 0
 	for kind: String in decor:
+		var makes: Array = MAKES.get(kind, [""])
+		var dealt := 0
 		for d: Array in decor[kind]:
-			# No two beds in a row have the same quilt.
-			var model := kind
-			if kind == "bed": model = QUILTS[beds % 4]; beds += 1
+			var model: String = kind + makes[dealt % makes.size()]
+			dealt += 1
 			var key := chunk_of(Vector2i(clampi(int(d[0]), 0, W - 1), clampi(int(d[1]), 0, H - 1)))
 			if not chunks.has(key): chunks[key] = {}
 			if not chunks[key].has(model): chunks[key][model] = PackedFloat32Array()

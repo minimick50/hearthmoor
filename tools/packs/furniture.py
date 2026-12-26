@@ -702,3 +702,4 @@ def props(P, g):
         if k == 1: m.ring((.058, y-.050, Z+.055), .040, .006, "#e0b04a", 12, 4, (90, 0, 0)); m.box((.098, y-.05, Z-.03), (.004, .004, .15), "#e0b04a")
         if k == 2: [m.ball((-.10+.05*q, y-.01, Z+.205+.02*(q % 2)), .026, ["#e88ab0", "#f0c83a", "#8ab8e8"][q % 3], (1, .5, 1), 2) for q in range(5)]
     for k_ in (0, 1, 2): add(lambda m, k=k_: portrait(m, k), f"f_trophy_{k_ + 1}")
+    g["JOINERY"] = dict(locals())      # for street.py

@@ -114,11 +114,6 @@ def props(P, g):
     def tally_desk(m):
         m.box((0, 0, .45), (2.9, 1.1, .8), PAN); [m.box((x, -.56, .45), (.8, .05, .6), PAND) for x in (-.95, 0, .95)]; m.box((0, 0, .90), (3.2, 1.35, .1), PAND); m.box((0, -.05, .955), (2.4, .9, .02), dye("#2f4a3a", "cloth")); m.box((.1, -.1, 1.0), (.7, .5, .08), PAPER, (0, 0, 4)); m.box((-1.1, .1, 1.1), (.5, .36, .3), "#5a2a2a", (0, 0, 8)); m.box((-1.08, .1, 1.3), (.46, .34, .12), "#2a3a5a", (0, 0, -5)); m.cyl((.85, .15, .96), .1, .07, .14, COAL, 9, base=True); m.cyl((.87, .13, 1.08), .012, .004, .5, "#f4f0e6", 4, (12, 18, 0), base=True); m.lathe([(.12, .96), (.05, 1.02), (.04, 1.2), (.17, 1.38), (.02, 1.4)], GOLD, 9, (1.25, .1, 0)); m.ball((1.25, .1, 1.45), .07, "#ffd890", mat="glow")
     P["tally_desk"] = tally_desk
-    def clerk_desk(m): [m.box((x, y, .5), (.08, .08, 1.0), DW) for x in (-.42, .42) for y in (-.28, .28)]; m.box((0, 0, 1.04), (.98, .72, .08), WD, (12, 0, 0)); m.box((0, -.03, 1.12), (.62, .42, .05), PAPER, (12, 0, 0)); m.box((0, -.03, 1.15), (.02, .42, .03), "#8a7a5a", (12, 0, 0)); m.box((0, .33, 1.18), (.98, .06, .14), DW); m.cyl((.36, .26, 1.12), .05, .04, .1, COAL, 7, base=True)
-    P["clerk_desk"] = clerk_desk
-    def ledger_stack(m):
-        for i in range(7): m.box((m.rng.uniform(-.06, .06), m.rng.uniform(-.05, .05), .09+.155*i), (.62, .46, .14), ["#5a2a2a", "#2a3a5a", "#3a4a2a", "#4a3a26"][i % 4], (0, 0, m.rng.uniform(-14, 14))); m.box((m.rng.uniform(-.03, .03)+.02, -.02, .09+.155*i), (.60, .45, .10), PAPER, (0, 0, m.rng.uniform(-5, 5)))
-    P["ledger_stack"] = ledger_stack
     def number_post(m): m.cyl((0, 0, 0), .26, .2, .1, IR, 9, base=True); m.cyl((0, 0, .1), .05, .05, 1.0, IR, 6, base=True); m.box((0, 0, 1.25), (.5, .3, .42), dye("#7a2a26", "metal")); m.box((0, -.16, 1.2), (.26, .03, .06), COAL); m.box((.03, -.2, 1.12), (.16, .02, .2), PAPER, (18, 0, 0), lit=True); m.ball((0, 0, 1.5), .07, GOLD)
     P["number_post"] = number_post
     def long_table(m):
