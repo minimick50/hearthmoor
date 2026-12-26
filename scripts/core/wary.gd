@@ -9,7 +9,20 @@ const QUIET := 25        # ticks between one warning and the next
 static var _told := {}
 static var _last := -QUIET
 
-static func reset() -> void: _told.clear(); _last = -QUIET
+static func reset() -> void: _told.clear(); _last = -QUIET; _sore = -999
+
+## Six times in all, somebody whose fight is going badly is told what to do about it. After that they know.
+const LESSONS := 6
+static var _sore := -999
+static func sore() -> void:
+	if Game.hp <= 0 or Game.hp > Game.max_hp() * 0.4 or absi(Game.ticks - _sore) < 50 or int(Game.flags.get("sore", 0)) >= LESSONS: return
+	_sore = Game.ticks
+	Game.flags["sore"] = int(Game.flags.get("sore", 0)) + 1
+	var food := ""
+	for i: Variant in Game.inv: if i != null and DB.items[i.id].has("heal"): food = i.id; break
+	if food != "": Game.say("You're badly hurt. Click the %s in your satchel to eat it." % Count.thing(food), Color("#7f0000"))
+	else: Game.say("You're badly hurt, and there's nothing in your satchel to eat. Walk away. Nobody will say a word.", Color("#7f0000"))
+	if Game.hud: Game.hud.overlay.shout(Game.player, "Eat something!" if food != "" else "Walk away!", Color("#ffb36a"))
 
 ## Whether somebody of this level would have no chance with it, and no say in the matter.
 static func beyond(n: Npc, level: int) -> bool:

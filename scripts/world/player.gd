@@ -203,6 +203,7 @@ func hurt(n: int, from: Npc = null) -> void:
 		under_attack_by = from
 		Moods.hurt(n, from)
 		Sets.burn(n, from)
+		Wary.sore()
 		if Game.auto_retaliate and target == null and path.is_empty() and not dying and busy == 0:
 			stop_activity()
 			target = from

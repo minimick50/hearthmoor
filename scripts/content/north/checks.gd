@@ -77,6 +77,12 @@ static func _greyoak(k: Pack, t: Node) -> void:
 	t.check(Toll.days() == 5 and w.of("snib_slab").all(func(o: WorldObject) -> bool: return o.visible), "after four days there's a road")
 	Game.clock = clock_was
 	Game.remove_item("coins", Game.count("coins"))
+	for big: Npc in w.npcs:
+		if not big.id in ["goblin_brute", "goblin_shaman"] or big.spawn.x > 60 or big.spawn.y > 60: continue
+		for n: Npc in w.npcs:
+			if n.id != "goblin" or n.spawn.x > 60 or n.spawn.y > 60: continue
+			var gap := maxi(absi(n.spawn.x - big.spawn.x), absi(n.spawn.y - big.spawn.y)) - 6
+			t.check(gap >= int(k.FIERCE[big.id]), "a beginner can fight the snib at %s without the %s at %s joining in" % [n.spawn, big.id, big.spawn])
 	await t.talk("banker", {"wrong with the letters": 1, "get the mail back": 1})
 	t.check(not Quest.started("post"), "the ledger comes first")
 	Game.quests["ledger"] = 100

@@ -133,7 +133,7 @@ static func _snibtown(m: MapData, p: Plot) -> void:
 	p.npc("snib", 25, 21, 0)
 	p.put("snib_throne", 25.5, 20.3, 0, 1, 0, true)
 	p.obj("snib_totem", 27, 28, 0, {})
-	p.npc("goblin_shaman", 20, 24, 3); p.npc("goblin_shaman", 29, 15, 2)
+	p.npc("goblin_shaman", 23, 11, 2); p.npc("goblin_shaman", 30, 13, 2)
 	p.obj("goblin_stall", 21, 29, 0, {}); m.taken[m.idx(22, 29)] = 1
 	p.obj("framed_threat", 23, 20, 0, {})
 	for l: Array in [[22, 19], [27, 18], [21, 27]]: _obj(m, "letterbox", l[0], l[1])

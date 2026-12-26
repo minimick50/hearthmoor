@@ -499,8 +499,9 @@ func _goblin_camp() -> void:
 		put("tent", p[0] + 0.5, p[1] + 0.5, p[2], 1)
 		for j in range(-1, 2): for i in range(-1, 2): blocked[idx(p[0] + i, p[1] + j)] = 1
 	obj("campfire", 25, 23, 0)
-	for p: Array in [[23, 22], [27, 22], [25, 26], [22, 25], [28, 25], [25, 19]]: npc("goblin", p[0], p[1], 4)
-	npc("goblin_brute", 22, 16, 2); npc("goblin_brute", 26, 15, 2)
+	# People come here on their second quest. The ones that they can manage are in front, and the big ones are far enough behind them not to join in.
+	for p: Array in [[23, 22], [27, 22], [25, 26], [22, 25], [28, 25], [29, 28]]: npc("goblin", p[0], p[1], 4)
+	npc("goblin_brute", 21, 14, 2); npc("goblin_brute", 26, 14, 2)
 	put("banner", 28.5, 28.5, 0, 1, 0, true); put("crate", 22.5, 17.5, 0, 1, 0, true)
 
 func _mine() -> void:
