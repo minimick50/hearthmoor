@@ -153,8 +153,14 @@ def props(P, g):
     def prickly(m): [m.ball((x, y, z), r, shade("#6f9a50", k), (1, .28, 1.2), 1, rot=(0, t, a)) for x, y, z, r, t, a, k in ((0, 0, .24, .24, 0, 10, 1), (.22, .05, .55, .20, 24, 30, 1.08), (-.2, .0, .52, .19, -26, -20, .94), (.34, .1, .86, .15, 10, 50, 1.02), (-.02, -.04, .66, .17, 4, 80, 1.1), (.3, -.2, .18, .16, 20, -50, .9))]; [m.ball((x, y, z), .05, "#c8405a", (1, 1, 1.3)) for x, y, z in ((.32, .06, .76), (-.28, 0, .74), (.4, .12, 1.03), (0, -.05, .86), (.1, .02, .80))]
     @add
     def scrub(m):
-        m.ao = 0; m.smooth = 0
-        for i in range(16): nature.blade(m, m.rng.uniform(-.16, .16), m.rng.uniform(-.16, .16), m.rng.uniform(.18, .42), .020, i*2.4, m.rng.uniform(.10, .26), ("#b5a25a", "#a08f4c", "#c4b06a")[i % 3])
+        """Dry, and determined."""
+        from mathutils import Vector
+        m.ao = 0; m.smooth = 0; r = m.rng; C = ("#b5a25a", "#a08f4c", "#c4b06a", "#8f8450")
+        for i in range(24):
+            a = i*2.4; d = r.uniform(.01, .11); b = Vector((math.cos(a)*d, math.sin(a)*d, 0)); o = Vector((math.cos(a), math.sin(a), 0)); u = Vector((-o.y, o.x, 0))*r.uniform(.010, .017); h = r.uniform(.18, .42); e = r.uniform(.06, .24); p = [b, b+o*e*.22+Vector((0, 0, h*.52)), b+o*e*.62+Vector((0, 0, h*.88)), b+o*e+Vector((0, 0, h*(.98 if i % 3 else .84)))]; c = C[i % 4]
+            m._add([p[0]-u, p[0]+u, p[1]+u*.8, p[1]-u*.8], [(0, 1, 2, 3)], shade(c, .74), tex="flat"); m._add([p[1]-u*.8, p[1]+u*.8, p[2]+u*.5, p[2]-u*.5], [(0, 1, 2, 3)], c, tex="flat"); m._add([p[2]-u*.5, p[2]+u*.5, p[3]], [(0, 1, 2)], shade(c, 1.18), tex="flat")
+            if i % 5 == 0: m.lathe([(.004, -.030), (.014, -.010), (.012, .020), (.002, .042)], "#d8c078", 5, tuple(p[3]), (math.degrees(-o.y)*.4, math.degrees(o.x)*.4, 0), tex="flat")
+        m.soft()
     @add
     def thorn(m): m.ao = .3; [nature.limb(m, (0, 0, .02), (math.cos(i*1.1)*m.rng.uniform(.3, .5), math.sin(i*1.1)*m.rng.uniform(.3, .5), m.rng.uniform(.3, .62)), .030, .008, "#8a7252", .2) for i in range(9)]; nature.sprigs(m, (0, 0, .28), .40, "#9aa062", 26, .7)
     P["sands_datepalm"] = lambda m: datepalm(m)

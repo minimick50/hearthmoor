@@ -88,6 +88,12 @@ class Mesh:
             g = [o+k for k in f]; h = cols[i % len(cols)]; t = tex or _tex.get(h.lower()) or self.tex or "flat"; k = 1+self.rng.uniform(-self.jit, self.jit)
             self.f.append(g); self.c.append([min(1, x*k) for x in lin(h)]); self.m.append(self.slots.index(mat)); self.lit.append(lit); self.ghosts.append(ghost); self.t.append(LAYER_ID[t]); self.uv.append(uvs[i] if uvs else self._uv([self.v[a] for a in g], t, off))
         return self
+    def soft(self):
+        """For small plants, when they're finished: the game draws them with the grass (tuft.gdshader), so they sway and have no ink round them."""
+        i = self.slots.index("vc"); self.slots[i] = "tuft"
+        for k, f in enumerate(self.f):
+            if self.m[k] == i: self.uv[k] = [(0, self.v[a].z) for a in f]
+        return self
     @staticmethod
     def xf(pos=(0,0,0), rot=(0,0,0), scale=(1,1,1)):
         return Matrix.Translation(pos) @ Euler([math.radians(a) for a in rot]).to_matrix().to_4x4() @ Matrix.Diagonal((*scale, 1))

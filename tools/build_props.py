@@ -1,5 +1,5 @@
 """Builds every scenery model. Run: blender-python tools/build_props.py"""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, math, random; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blender_lib import *
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); OUT = os.path.join(ROOT, "assets/models")
 P = {}
@@ -227,7 +227,17 @@ def exchange_desk(m):
         for i in range(n): x=-.78+1.56*i/(n-1); w=.20+.03*((i+r)%2); h=.24+.04*((i*3+r)%3); m.box((x,.228,z-h/2),(w,.012,h),P[(i+o)%7],(0,((i*37+r*11)%9)-4,0)); m.box((x,.205,z),(.035,.045,.09),"#c8443a" if (i+r)%3==0 else "#8a5a30"); [m.box((x,.219,z-.06-.045*k),(w*.66,.004,.012),"#5a4a6a") for k in range(3)]
     m.box((-.55,-.12,.985),(.42,.32,.03),"#f4ecd4",(0,0,8)); m.cyl((.05,-.10,.97),.05,.045,.09,"#2a2436",8,base=True); m.box((.07,-.10,1.11),(.012,.012,.20),"#e8dcc0",(0,18,0)); m.lathe([(.0,.0),(.12,.0),(.13,.05),(.10,.09),(.0,.12)],["#e0b04a"]*4,10,pos=(.55,-.12,.97),tex="metal"); m.ball((.55,-.12,1.10),.022,"#6b4a2b")
 @prop
-def cobweb(m): [m.box((0,0,.6),(1.2,.02,.03),"#d8d8d8",(0,a,0)) for a in(0,45,90,135)]; m.ring((0,0,.6),.4,.015,"#d8d8d8",8,3,(90,0,0)); m.ring((0,0,.6),.2,.015,"#d8d8d8",8,3,(90,0,0))
+def cobweb(m):
+    """Somebody has gone to a lot of trouble over this, and will be back."""
+    m.ao=0; m.smooth=0; r=random.Random(5); n=11; C=Vector((.02,0,.61)); A=[math.radians(360*i/n+r.uniform(-9,9)) for i in range(n)]; R=[.60*r.uniform(.86,1.0) for _ in range(n)]; W="#dcdfe4"
+    def line(a,b,w,c):
+        d=(b-a).normalized(); s=Vector((-d.z,0,d.x))*w; m._add([a-s,b-s*.8,b+s*.8,a+s],[(0,1,2,3)],c,tex="flat"); o=Vector((0,.003,0)); m._add([a+s+o,b+s*.8+o,b-s*.8+o,a-s+o],[(0,1,2,3)],c,tex="flat")
+    E=[C+Vector((math.cos(a)*q,0,math.sin(a)*q)) for a,q in zip(A,R)]; [line(C,e,.0075,W) for e in E]
+    for k in range(5):
+        f=.17+.155*k
+        for i in range(n):
+            a,b=C.lerp(E[i],f+.012*(i%3)),C.lerp(E[(i+1)%n],f+.012*((i+1)%3)); mid=(a+b)/2; mid=mid.lerp(C,.10+.02*k); line(a,mid,.0060,shade(W,.94)); line(mid,b,.0060,shade(W,.94))
+    [m.ball(tuple(C.lerp(E[i],f)+Vector((0,-.006,-.004))),.011,"#f4f8ff",sub=1,tex="flat") for i,f in ((1,.48),(4,.79),(7,.33),(8,.64),(10,.79))]
 
 # --- timber yard and house
 PW=dict(normal="#b98d58",oak="#c99a5a",willow="#a9a266",maple="#c4703f",yew="#8f4f33",elder="#6f93ab",kingswood="#8a3f2c")

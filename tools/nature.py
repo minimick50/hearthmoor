@@ -60,11 +60,18 @@ def hazel_cut(m):
     for i in range(7): a = i*.92+.3; q = .20+.04*(i % 3); ca, sa = math.cos(a), math.sin(a); m.loft(tube([(ca*q, sa*q, .10), (ca*(q+.05), sa*(q+.05), .30), (ca*(q+.11), sa*(q+.11), .52+.05*(i % 3))], [.012, .010, .006], 4), "#8aa04a"); clump(m, (ca*(q+.11), sa*(q+.11), .53+.05*(i % 3)), .075, "#a4cc48", .8, .16, False)
 @new
 def tree_willow(m):
-    m.grad = (.78, 1.06); m.ao = .5; col = "#93a94a"; trunk(m, [(0, 0, 0), (.02, 0, .5), (.12, .04, 1.25), (.10, .05, 1.95)], [.32, .22, .17, .13], "#6d6440"); clump(m, (.1, .04, 2.42), 1.02, col, .62, .08)
-    for ring, (rad, z0, ln, n) in enumerate(((1.02, 2.42, 1.62, 11), (.66, 2.30, 1.20, 7))):
+    """It isn't sad. It just hangs like that."""
+    m.grad = (.78, 1.06); m.ao = .5; col = "#93a94a"; bark = "#6d6440"; trunk(m, [(0, 0, 0), (.02, 0, .5), (.12, .04, 1.25), (.10, .05, 1.95)], [.27, .20, .165, .13], bark, 10); r = m.rng
+    for i in range(5): a = i*1.257+.3; m.loft(tube([(math.cos(a)*.13, math.sin(a)*.13, .26), (math.cos(a)*.27, math.sin(a)*.27, .07), (math.cos(a)*.44, math.sin(a)*.44, -.04)], [.085, .060, .018], 6), shade(bark, .92), tex="bark")
+    top = Vector((.11, .045, 1.85)); K = [(.10, .04, 2.62, .62, 1.06), (.66, .10, 2.44, .52, .98), (-.42, .20, 2.46, .54, .95), (.22, -.52, 2.42, .52, 1.0), (.16, .62, 2.44, .52, .94)]
+    for x, y, z, q, k in K: limb(m, top-Vector((0, 0, .25)), (x*.8+.02, y*.8, z-.12), .075, .030, bark); clump(m, (x, y, z), q, shade(col, k), .62, .10)
+    for ring, (rad, z0, ln, n, w) in enumerate(((1.10, 2.42, 1.66, 17, .235), (.86, 2.34, 1.36, 13, .22), (.52, 2.24, .96, 8, .20))):
         for i in range(n):
-            a = 2*math.pi*(i+.5*ring)/n+m.rng.uniform(-.12, .12); ca, sa = math.cos(a), math.sin(a); w = .36; L = ln*m.rng.uniform(.82, 1.08); P = [(rad*.72, z0+.18), (rad*1.02, z0-.10), (rad*1.12, z0-L*.45), (rad*1.08, z0-L)]
-            m.loft([[Vector((.1+ca*q-sa*s*w*(1-.45*k/3), .04+sa*q+ca*s*w*(1-.45*k/3), z)) for s in (-1, 1)] for k, (q, z) in enumerate(P)], [shade(col, k*(.92+.05*(i % 4))) for k in (1.02, .92, .80)], "leaf", tex="leaves", closed=False)
+            a = 2*math.pi*(i+.5*ring)/n+r.uniform(-.13, .13); ca, sa = math.cos(a), math.sin(a); rr = rad*r.uniform(.90, 1.08); L = ln*r.uniform(.72, 1.08); sw = r.uniform(-.10, .10); P = [(rr*.60, z0+.30, .55), (rr*.92, z0+.10, .9), (rr*1.05, z0-L*.28, 1.0), (rr*1.07, z0-L*.62, .92), (rr*1.03, z0-L, .50)]; o = r.random(); cc = shade(col, r.uniform(.80, 1.16))
+            R = [[Vector((.1+ca*q-sa*g*w*f+(-sa*sw*(z0-z)), .04+sa*q+ca*g*w*f+(ca*sw*(z0-z)), z)) for g in (-1, 0, 1)] for q, z, f in P]
+            for k in range(4):
+                v0, v1 = k*.42, (k+1)*.42
+                for g in (0, 1): m._add([R[k][g], R[k][g+1], R[k+1][g+1], R[k+1][g]], [(0, 1, 2, 3)], shade(cc, (1.12, 1.02, .92, .82)[k]*(1.04 if g else .96)), "leaf", tex="leaves", uvs=[[(o+g*.17, v0), (o+g*.17+.17, v0), (o+g*.17+.17, v1), (o+g*.17, v1)]])
 def needles(m, z, r, h, col, n=9, snow=0):
     """One skirt of a pine: the edge zigzags and hangs down between the branch tips."""
     top = [Vector((math.cos(2*math.pi*i/(2*n))*r*.16, math.sin(2*math.pi*i/(2*n))*r*.16, z+h)) for i in range(2*n)]; mid = [Vector((math.cos(2*math.pi*i/(2*n))*r*(.62 if i % 2 else .56), math.sin(2*math.pi*i/(2*n))*r*(.62 if i % 2 else .56), z+h*(.34 if i % 2 else .44))) for i in range(2*n)]
@@ -113,7 +120,7 @@ def bush(m): m.ground = True; m.grad = (.66, 1.08); clump(m, (0, 0, .30), .42, "
 def blade(m, x, y, h, w, an, lean, col):
     dx, dy = math.cos(an), math.sin(an); m._add([(x-dy*w, y+dx*w, 0), (x+dy*w, y-dx*w, 0), (x+dx*lean*.4+dy*w*.7, y+dy*lean*.4-dx*w*.7, h*.55), (x+dx*lean*.4-dy*w*.7, y+dy*lean*.4+dx*w*.7, h*.55), (x+dx*lean, y+dy*lean, h)], [(0, 1, 2, 3), (3, 2, 4)], [shade(col, .74), shade(col, 1.12)])
 @new
-def grass_tuft(m): m.ao = 0; m.smooth = 0; m.grad = (.8, 1.1); [blade(m, m.rng.uniform(-.12, .12), m.rng.uniform(-.12, .12), m.rng.uniform(.18, .36), .022, i*2.4, m.rng.uniform(.05, .17), ("#6a9a3c", "#7aa844", "#5b8a34")[i % 3]) for i in range(10)]
+def grass_tuft(m): m.ao = 0; m.smooth = 0; m.grad = (.8, 1.1); [blade(m, m.rng.uniform(-.12, .12), m.rng.uniform(-.12, .12), m.rng.uniform(.18, .36), .022, i*2.4, m.rng.uniform(.05, .17), ("#6a9a3c", "#7aa844", "#5b8a34")[i % 3]) for i in range(10)]; m.soft()
 @new
 def flowers(m):
     m.ao = 0; m.smooth = 0
@@ -121,6 +128,7 @@ def flowers(m):
         h = m.rng.uniform(.16, .28); blade(m, x, y, h, .012, i*1.7, .02, "#4d8a33"); blade(m, x, y, h*.6, .020, i*2.9, .07, "#5a9a3a"); q = []
         for k in range(5): a = k*2*math.pi/5; q.append([(x, y, h), (x+math.cos(a-.5)*.052, y+math.sin(a-.5)*.052, h+.020), (x+math.cos(a)*.072, y+math.sin(a)*.072, h+.012), (x+math.cos(a+.5)*.052, y+math.sin(a+.5)*.052, h+.020)])
         [m._add(p, [(0, 1, 2, 3)], shade(c, .90+.05*(k % 3))) for k, p in enumerate(q)]; m.cyl((x, y, h+.004), .020, .012, .022, "#e8a030" if c != "#e8cc3a" else "#8a5a20", 5, base=True)
+    m.soft()
 @new
 def reeds(m):
     m.ao = 0; [blade(m, math.cos(i*2.3)*.24, math.sin(i*2.3)*.24, m.rng.uniform(.6, 1.1), .022, i*1.9, .16, ("#7f9a4a", "#6d8a45", "#93a858")[i % 3]) for i in range(11)]
@@ -140,22 +148,46 @@ def palm(m): palm_bare(m); [m.ball((.42+math.cos(a)*.16, math.sin(a)*.16, 2.32),
 def pebbles(m): m.smooth = 34; [m.ball((m.rng.uniform(-.32, .32), m.rng.uniform(-.32, .32), .02), m.rng.uniform(.03, .085), shade("#96908a", m.rng.uniform(.8, 1.1)), (1, .85, .6), 1, .2, tex="rock") for _ in range(6)]
 @new
 def fern(m):
-    m.ao = 0; m.smooth = 0
-    for i in range(8):
-        a = i*.785+m.rng.uniform(-.2, .2); L = m.rng.uniform(.30, .44); ca, sa = math.cos(a), math.sin(a); R = [[Vector((ca*L*t-sa*s*w, sa*L*t+ca*s*w, h)) for s in (-1, 1)] for t, w, h in ((.05, .012, .03), (.38, .075, .24), (.72, .055, .26), (1.05, .004, .12))]; m.loft(R, [shade("#4f7f32", k) for k in (.8, 1.0, 1.18)], closed=False, tex="fur")
+    """Nine fronds, and leaves down both sides of every one."""
+    m.ao = 0; m.smooth = 0; Z = Vector((0, 0, 1))
+    for i in range(9):
+        a = i*.698+m.rng.uniform(-.18, .18); L = m.rng.uniform(.34, .47); H = m.rng.uniform(.20, .28); d = Vector((math.cos(a), math.sin(a), 0)); u = Vector((-d.y, d.x, 0)); P = lambda t: d*L*(t*.95+.03)+Z*(.02+H*math.sin(math.pi*min(1, t*.80))**.85); c = shade(("#4f7f32", "#5a8a38", "#47752e")[i % 3], m.rng.uniform(.94, 1.06))
+        for k in range(7):
+            t = .16+k*.125; p = P(t); n = P(min(1, t+.10)); w = .105*math.sin(math.pi*(.14+t*.84))+.012
+            for q in (-1, 1): m._add([p, n, p+(n-p)*.9+u*q*w-Z*w*.32][::q], [(0, 1, 2)], shade(c, .78+.42*t+(.06 if q > 0 else 0)), tex="flat")
+        m._add([P(0)-u*.010, P(0)+u*.010, P(.5)+u*.006, P(1), P(.5)-u*.006], [(0, 1, 2, 3, 4)], shade(c, .62), tex="flat")
+    m.soft()
 @new
 def mushrooms(m): [(m.cyl((x, y, 0), .022*s, .018*s, .11*s, "#e8dfcc", 5, base=True), m.lathe([(.075*s, .085*s), (.068*s, .125*s), (.030*s, .160*s), (.004, .168*s)], c, 7, (x, y, 0))) for x, y, s, c in ((0, 0, 1.25, "#b8452f"), (.12, .07, .85, "#c25a3a"), (-.09, .10, .7, "#b8452f"), (.05, -.12, .6, "#c9a26a"))]
 @new
 def leaf_litter(m):
-    m.ao = 0; m.smooth = 0
-    for i in range(12): x, y, a, s = m.rng.uniform(-.42, .42), m.rng.uniform(-.42, .42), m.rng.uniform(0, 6.3), m.rng.uniform(.05, .09); ca, sa = math.cos(a)*s, math.sin(a)*s; m._add([(x-ca, y-sa, .015), (x+sa*.5, y-ca*.5, .03), (x+ca, y+sa, .02), (x-sa*.5, y+ca*.5, .012)], [(0, 1, 2, 3)], ("#a8743a", "#8a5a2e", "#c08a40", "#7d6a34")[i % 4])
+    """What the trees have finished with."""
+    m.ao = 0; m.smooth = 0; C = ("#a8743a", "#8a5a2e", "#c08a40", "#7d6a34", "#b5552e", "#c9a24a")
+    for i in range(15):
+        x, y, a, s = m.rng.uniform(-.44, .44), m.rng.uniform(-.44, .44), m.rng.uniform(0, 6.3), m.rng.uniform(.045, .085); ca, sa = math.cos(a)*s, math.sin(a)*s; c = shade(C[i % 6], m.rng.uniform(.88, 1.12)); up = m.rng.uniform(.012, .034); Q = lambda f, g, z: (x+ca*f-sa*g, y+sa*f+ca*g, z)
+        for g in (-1, 1): m._add([Q(-1, 0, .012), Q(-.35, g*.52, .012+up), Q(.30, g*.46, .012+up*.8), Q(1.05, 0, .020)][::g], [(0, 1, 2, 3)], shade(c, 1.10 if g > 0 else .90), tex="flat")
+        m._add([Q(-1.35, .03, .010), Q(-1.35, -.03, .010), Q(-.9, -.03, .014), Q(-.9, .03, .014)], [(0, 1, 2, 3)], shade(c, .6), tex="flat")
+    m.soft()
 @new
-def twig(m): m.loft(tube([(-.30, -.05, .03), (-.05, .03, .05), (.18, -.02, .03), (.36, .06, .05)], [.024, .022, .018, .006], 5), DBARK, tex="bark"); m.loft(tube([(.02, .02, .05), (.12, .16, .05), (.16, .26, .03)], [.014, .011, .004], 4), DBARK, tex="bark")
+def twig(m):
+    """It was a branch, before the wind."""
+    q = [(-.33, -.05, .028), (-.16, .012, .046), (-.03, .024, .050), (.10, -.006, .040), (.22, .002, .044), (.37, .062, .050)]; m.loft(tube(q, [.026, .025, .022, .019, .015, .005], 6), DBARK, tex="bark")
+    for p, r in (([(-.14, .012, .046), (-.06, .10, .062), (.02, .20, .046)], [.015, .012, .004]), ([(.08, 0, .044), (.15, -.09, .058), (.19, -.18, .034)], [.014, .010, .003]), ([(.20, 0, .044), (.27, .10, .066), (.29, .16, .058)], [.010, .008, .003])): m.loft(tube(p, r, 5), DBARK, tex="bark")
+    m.ball((-.335, -.052, .028), .025, "#c8a878", (.35, 1, 1), 1, tex="flat")
+    for x, y, a, s, c in ((.04, .235, 1.2, .055, "#a8743a"), (.205, -.215, -1.0, .050, "#8a5a2e"), (.315, .185, .8, .045, "#b5752e")):
+        ca, sa = math.cos(a)*s, math.sin(a)*s; [m._add([(x-ca, y-sa, .040), (x-ca*.2-sa*g*.5, y-sa*.2+ca*g*.5, .062), (x+ca*1.05, y+sa*1.05, .034)][::g], [(0, 1, 2)], shade(c, 1.08 if g > 0 else .9), tex="flat") for g in (-1, 1)]
 @new
 def shells(m):
+    """A scallop, a whelk, a star, and one that somebody has already had."""
     m.smooth = 0
-    for x, y, s, c in ((-.2, .1, 1, "#efdcc8"), (.18, -.12, .8, "#e0b8a4"), (.05, .24, .6, "#f2ece0")): m._add([(x, y-.05*s, .01)]+[(x+math.cos(a)*.09*s, y+math.sin(a)*.09*s, .012+.022*(k % 2)) for k, a in enumerate((.3, .8, 1.3, 1.85, 2.35, 2.85))], [(0, k, k+1) for k in range(1, 6)], [c, shade(c, .84)])
-    m._add([(.26, .16, .05)]+[(.26+math.cos(k*math.pi/5)*(.12 if k % 2 == 0 else .05), .16+math.sin(k*math.pi/5)*(.12 if k % 2 == 0 else .05), .012) for k in range(10)], [(0, k+1, (k+1) % 10+1) for k in range(10)], ["#d8743a", "#c0602c"])
+    def scallop(x, y, s, a, c):
+        n = 10; R = lambda f, z: [Vector((x+math.cos(a+math.radians(-72+144*k/n))*f*s, y+math.sin(a+math.radians(-72+144*k/n))*f*s, z*s+(.012*s if k % 2 else 0)*(f > .02))) for k in range(n+1)]; rows = [R(.012, .030), R(.052, .046), R(.090, .034), R(.110, .006)]
+        for r0, r1, k_ in zip(rows, rows[1:], (1.0, 1.10, .92)): [m._add([r0[k], r1[k], r1[k+1], r0[k+1]], [(0, 1, 2, 3)], shade(c, k_*(1.05 if k % 2 else .92)), tex="flat") for k in range(n)]
+        m._add([(x-math.cos(a)*.020*s-math.sin(a)*.032*s*g, y-math.sin(a)*.020*s+math.cos(a)*.032*s*g, .010*s) for g in (-1, 1)]+[(x+math.cos(a)*.022*s, y+math.sin(a)*.022*s, .036*s)], [(1, 0, 2)], shade(c, .84), tex="flat")
+    scallop(-.20, .10, 1.0, .5, "#efdcc8"); scallop(.16, -.15, .82, 2.4, "#e8b09c"); scallop(-.05, -.26, .55, 4.0, "#d8c0d8")
+    m.lathe([(.004, -.075), (.016, -.055), (.032, -.020), (.034, .004), (.026, .012), (.028, .026), (.018, .034), (.019, .046), (.010, .054), (.003, .078)], ["#c8a888", "#e8d4b8", "#d0a07c", "#f0e2cc", "#c08a64", "#f0e2cc", "#b87c58", "#e8d4b8", "#a86c4c"], 9, (.02, .24, .030), (84, 0, 34), tex="flat"); m.ball((.036, .222, .040), .015, "#e8988a", (.7, 1.3, .6), 1, tex="flat")
+    C = Vector((.27, .16, 0)); T = [C+Vector((math.cos(k*math.pi/5+.2)*(.135 if k % 2 == 0 else .050), math.sin(k*math.pi/5+.2)*(.135 if k % 2 == 0 else .050), .008)) for k in range(10)]; top = C+Vector((0, 0, .046))
+    for k in range(0, 10, 2): r = C.lerp(T[k], .62)+Vector((0, 0, .026)); a, b = T[k-1], T[(k+1) % 10]; [m._add(q, [(0, 1, 2)], c, tex="flat") for q, c in (((top, a, r), "#e0803e"), ((a, T[k], r), "#c8662c"), ((top, r, b), "#d8743a"), ((r, T[k], b), "#b85a26"))]; [m.ball(tuple(C.lerp(T[k], f)+Vector((0, 0, .030-.018*f))), .007, "#f4cf9c", (1, 1, .6), 1, tex="flat") for f in (.34, .60)]
 @new
 def bone_bits(m): m.cyl((-.1, .05, .04), .025, .025, .34, "#ddd6c2", 5, (90, 0, 35)); m.ball((-.2, .19, .05), .045, "#ddd6c2"); m.ball((0, -.1, .05), .045, "#ddd6c2"); m.ball((.2, .08, .08), .085, "#e2dbc8", (1, 1.15, .9), 2); [m.box((.2+x, .0, .09), (.03, .03, .03), "#2a2420") for x in (-.03, .03)]
 def install(P): P.update(N)

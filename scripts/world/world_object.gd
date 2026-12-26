@@ -130,7 +130,7 @@ func still() -> bool:
 	if id in NEVER or id.begins_with("fish_") or trap != "" or row(id).has("if") or mi.get_child_count() > 0: return false
 	for i in mi.mesh.get_surface_count():
 		var m := mi.get_active_material(i)
-		if not (m == Models.base_material() or m == Models.shaded("leaves") or m is StandardMaterial3D): return false
+		if not (m == Models.base_material() or m == Models.shaded("leaves") or m == Models.shaded("tuft") or m is StandardMaterial3D): return false
 	return true
 
 func join(places: Array) -> void:

@@ -3,14 +3,19 @@ import math
 def props(P, g):
     WO, DW = g["WOOD"], g["DWOOD"]; shade = g["shade"]; dye = g["dye"]
     def heather(cols, n):
+        """Bells all the way up every stem, on a cushion of its own leaves."""
+        from mathutils import Vector
         def f(m):
-            m.ao = 0; m.smooth = 0; m.grad = (.82, 1.10); r = m.rng
-            for k in range(3): a = k*2.094+.3; m.ball((math.cos(a)*.12, math.sin(a)*.12, .050), .150, ("#4a5434", "#565c3a", "#434c30")[k % 3], (1, 1, .75), 1, .22)
+            m.ao = 0; m.smooth = 0; m.grad = (.80, 1.12); r = m.rng
+            for k in range(3): a = k*2.094+.3; m.ball((math.cos(a)*.11, math.sin(a)*.11, .030), .135, ("#4a5434", "#565c3a", "#434c30")[k % 3], (1, 1, .62), 1, .16)
+            for k in range(34):
+                a = k*2.4+.7; d = .044*math.sqrt(k)+.01; b = Vector((math.cos(a)*d, math.sin(a)*d, .02)); o = Vector((math.cos(a), math.sin(a), 0)); u = Vector((-o.y, o.x, 0))*.013; h = r.uniform(.09, .17); m._add([b-u, b+u, b+o*(.03+d*.30)+Vector((0, 0, h))], [(0, 1, 2)], shade(("#5d6b3a", "#6d7a44", "#4f5d34")[k % 3], r.uniform(.9, 1.15)), tex="flat")
             for k in range(n):
-                a = k*2.4; d = .055*math.sqrt(k)+.01; x, y = math.cos(a)*d, math.sin(a)*d; h = r.uniform(.15, .25)*(1.15-d*1.2); c = cols[k % len(cols)]
-                m.cyl((x, y, .06), .040, 0, h, c, 3, (math.degrees(-y)*1.15, math.degrees(x)*1.15, k*31), base=True)
+                a = k*2.4; d = .050*math.sqrt(k)+.01; o = Vector((math.cos(a), math.sin(a), 0)); b = o*d+Vector((0, 0, .055)); h = r.uniform(.17, .27)*(1.12-d*1.3); t = b+o*(d*.55+r.uniform(-.01, .02))+Vector((0, 0, h)); c = cols[k % len(cols)]; w = r.uniform(.019, .027); s = Vector((math.cos(k*1.3), math.sin(k*1.3), 0)); v = Vector((-s.y, s.x, 0)); q = lambda e, z: [b.lerp(t, z)+(s*x+v*y)*e for x, y in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+                m.loft([q(w*.30, .12), q(w, .34), q(w*.72, .52), q(w*.86, .66), q(w*.10, 1.0)], [shade("#6a6a44", 1.0), shade(c, .80), c, shade(c, 1.18)], tex="flat", caps=(False, False))
+            m.soft()
         return f
-    P["heather_a"] = heather(("#a86ab0", "#9458a4", "#bb82bc", "#8a5098"), 17); P["heather_b"] = heather(("#b8789c", "#a4648c", "#c890ac", "#9a6a8a"), 14)
+    P["heather_a"] = heather(("#a86ab0", "#9458a4", "#bb82bc", "#8a5098"), 21); P["heather_b"] = heather(("#b8789c", "#a4648c", "#c890ac", "#9a6a8a"), 18)
     def gorse(m):
         """Prickles all the way through, and in flower whenever it feels like it, which is always."""
         import math; from mathutils import Vector; from nature import clump
