@@ -303,3 +303,12 @@ A robot walked the first quests from start to finish the way a new player would,
 ## 6.26: wrecks, treetops, desks
 - `tools/packs/wrecks.py`: six different ships, ribs and all, instead of one boat in six colours. `tools/packs/treetops.py`: the jungle's course, roots, lilies, the other towns' hearthstones, salt pans, steam gate. `tools/packs/trappings.py`: desk, podium, number machine, notice boards, chests, target, crane, gong, washing, hammock, gates, heaps.
 - The build packs the sounds tighter (`repack.py` in the toolbox): the same samples, each one played back and compared, 1.4 MB less in every download. The files in the project stay as they are.
+
+## 6.27: from level 30 up, and grass
+The robot went on with the quests from level 30 to the last one, this time with a character who has only what each one asks for (`least.sh` in the toolbox).
+- **What quests ask for** was too low in eleven places: you could start and then not finish. The start says now what the end needs. The last one (`settle`) asks for Renown 90 and Vows 60, and was won six times out of six with that.
+- **The way to Brother Lorn**: the wolf and the drake stood on the only road. They stand beside it.
+- **Fingers.** `Fingers.words` turns "Click the..." into "Tap the..." for whoever plays with fingers, in every message and window. `Settings.thumbs` knows a small touch screen before it's been touched: making a character has eight big buttons there, and the settings page says what fingers can do. `phone3.js` in the toolbox plays the browser version on a pretend phone.
+- **Grass has no ink on it.** It used to guess that the ground behind it was flat, so on every slope and bank, and wherever somebody had trodden, it came out in black scratches. `Ground.lie` is a small picture of how high the land is, and `land.gdshaderinc` finds the ground (or the water) behind a blade with it.
+- **Small plants** (`m.soft()` when a model is finished, `tuft.gdshader`): heather, ferns, flowers, dry leaves and scrub sway with the grass and have no ink round them either.
+- `nature.py`: ferns, dry leaves, twigs, shells and willows made again. `moor.py`: heather. `tools/packs/wayside.py`: the bazaar's tents, copper pipes, the charcoal clamp, the anglers' board, a float, bones and rubble.
