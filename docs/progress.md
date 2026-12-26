@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**working** · session 5: 6.21.0 is out and was checked. Nothing uncommitted.
+**working** · session 5: 6.22.0 is out and was checked. Nothing uncommitted.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -65,6 +65,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **Session 5, later. 6.22.0.** Barrels, crates, sacks, lamps, fences, wells, carts, desks, shelves, hangings and gravestones designed again. Six pictures, five rugs, four bookshelves and four gravestones are dealt out in turn, where there used to be one of each.
 - **Session 5, 26 December. 6.21.0.** Where a browser can't do one of the two steps that people are drawn with, everybody is invisible and the town looks fine: that's exactly what the player saw. The page tries both before it starts, goes round the first by itself, and says so if it's the second. Everything that can be built for a house was designed again, and with it the anvils, ranges, wheels, counters and benches of the world. (One walk in the browser version noted an error in the console and eight more didn't. `webwalk.js` prints what it says now.)
 - **26 December, just after midnight. 6.20.1.** The player wrote that everyone in the game was invisible. It was in the browser that's built into the Claude app; in Chrome it worked. One fault of that kind was found and put right: the engine leaves out whatever the graphics card is still getting ready, and in a browser that never says it's ready, the sky and a hundred other things never came. Now that's only allowed under the loading picture (`web/shell.html`; `badgl.js` in the toolbox imitates such browsers). It isn't known whether that was what hid the people.
 - **Session 4, later. 6.20.0.** Food that catches on the fire can be saved, and so can iron with dirt in it (seven of a new player's first eight fish used to burn). The snibs have a toll beside the north road, for fighters between level 3 and 9, who had nobody safe to fight. Small additions no longer shuffle every bush and boulder in the world (`Pack.build_last`).
