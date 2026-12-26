@@ -1,5 +1,6 @@
 """Trees, rocks and plants. build_props.py calls install(P), and these take the place of its simpler versions."""
 from blender_lib import *
+import ores
 BARK = dye("#6b4a2b", "bark"); DBARK = dye("#4a3626", "bark")
 N = {}
 def new(f): N[f.__name__] = f; return f
@@ -112,12 +113,7 @@ def stoneball(m, at, r, col, s=(1, 1, 1), cuts=5, sub=2, ore=None, share=.0, rou
             for _ in range(R.randint(2, 4)): vein += [k for k in range(len(F)) if k not in vein and k not in done and any(len(set(F[k]) & set(F[q])) == 2 for q in vein)][:1]
             vein = [k for k in vein if k not in done]; done.update(vein); left -= len(vein)
             for k in vein: a, b, c = [V[i] for i in F[k]]; n = (b-a).cross(c-a).normalized(); g = (a+b+c)/3; q = [g+(p-g)*1.02+n*.012 for p in (a, b, c)]; m._add(q+[g+n*R.uniform(.020, .045)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], [shade(ore, R.uniform(.92, 1.06)), shade(ore, .84), shade(ore, 1.14)], tex="metal")
-def orerock(m, base, ore=None):
-    m.smooth = 34; stoneball(m, (0, 0, .24), .47, base, (1, .94, .92), 6, 2, ore, .13); stoneball(m, (.33, -.20, .11), .25, shade(base, .90), (1, 1, .85), 4, 1, ore, .12); stoneball(m, (-.34, .18, .10), .22, shade(base, 1.06), (1, 1, .85), 4, 1); stoneball(m, (-.18, -.38, .05), .13, shade(base, .95), (1, 1, .8), 3, 1)
-    if ore: [m.ball((x, y, z), .055, shade(ore, k), (1, 1, .8), 1, .22, tex="metal") for x, y, z, k in ((.30, -.38, .05, 1.0), (.10, -.46, .04, .86), (-.42, -.08, .04, 1.1))]
-for k, c in dict(copper="#c4703c", tin="#c9c7c2", iron="#8a3a26", coal="#26262c", silver="#e4e8f0", gold="#f0c02c", cobalt="#8a6cc4", verdite="#3d3d60", sunsteel="#ff9d2a", gem="#c43ad0", essence="#dfe3f0").items(): N["rock_"+k] = (lambda c, k: lambda m: orerock(m, "#d2d4de" if k == "essence" else "#7d7266", c))(c, k)
-@new
-def rock_empty(m): orerock(m, "#6f665c")
+for k in ("empty", "copper", "tin", "iron", "coal", "silver", "gold", "cobalt", "verdite", "sunsteel", "gem", "essence"): N["rock_"+k] = (lambda k: lambda m: ores.make(m, k))(k)
 @new
 def boulder(m): m.smooth = 34; stoneball(m, (0, 0, .46), .84, "#8c8880", (1, .92, .84), 7); stoneball(m, (.66, .42, .20), .40, "#7e7a72", (1, 1, .85), 5, 1); stoneball(m, (-.60, -.40, .12), .24, "#96928a", (1, 1, .8), 4, 1); [m.ball((x, y, z), r, "#5c7f32", (1, 1, .30), 2, .10, tex="grass") for x, y, z, r in ((-.10, .12, 1.10, .28), (.62, .42, .53, .15))]
 @new

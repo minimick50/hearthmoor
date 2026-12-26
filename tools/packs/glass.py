@@ -154,7 +154,7 @@ def props(P, g):
     def glass_museum(m):
         m.box((0, 0, .4), (2.6, .8, .8), WOOD); m.box((0, 0, .83), (2.7, .9, .07), DWOOD); m.box((0, 0, .88), (2.5, .74, .03), "#3a4a6a", tex="cloth")
         m.lathe([(.05, 0), (.14, .12), (.08, .26), (.1, .3)], "#c8764a", 8, pos=(-1.0, .05, .9)); m.ball((-.55, 0, 1.0), .13, "#e8dcc0", (1, 1.1, 1), 1); m.ring((-.1, 0, 1.0), .13, .03, BRASS, 10, 5, (70, 0, 0)); m.box((.35, 0, .95), (.26, .34, .06), "#b0a890", (0, 0, 14)); m.cyl((.8, 0, .9), .05, .03, .4, GM, 6, base=True, tex="flat"); m.ball((1.1, .05, .98), .09, "#8ab070")
-    import nature; P["rock_starstone"] = lambda m: nature.orerock(m, "#565a76", "#9fb0ff")
+    import ores; P["rock_starstone"] = lambda m: ores.make(m, "starstone")
     @add
     def glass_meteor(m):
         m.jit = .06; m.ball((0, 0, .9), 1.7, "#3a3c50", (1.15, 1, .95), 2, .10, tex="rock"); m.ball((1.4, .6, .2), .7, "#4a4c62", (1, 1, .8), 1, .12, tex="rock"); m.ball((-1.5, -.4, .1), .6, "#4a4c62", (1, 1, .8), 1, .12, tex="rock")

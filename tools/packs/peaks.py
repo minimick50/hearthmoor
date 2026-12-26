@@ -114,7 +114,8 @@ def props(P, g):
     def minecart(m): m.box((0, 0, .55), (.70, 1.0, .56), PL, top=1.15); [m.box((0, y, .55), (.80, .06, .60), IR) for y in (-.42, .42)]; [m.cyl((x, y, .20), .16, .16, .07, IR, 9, (0, 90, 0)) for x in (-.30, .30) for y in (-.28, .28)]; [stoneball(m, (x, y, .86), .20, c, (1, 1, .8), 4, 1) for x, y, c in ((-.14, -.24, ROCK2), (.16, .02, HOAR), (-.08, .26, ROCK2))]
     @add
     def pit_prop(m): [m.box((x, 0, 1.15), (.22, .22, 2.3), DW) for x in (-1.35, 1.35)]; m.box((0, 0, 2.35), (3.1, .26, .24), DW); [m.box((x*1.05, 0, 2.05), (.12, .14, .8), WD, (0, x*45, 0)) for x in (-1, 1)]
-    P["rock_hoarstone"] = lambda m: nature.orerock(m, "#6f7684", HOAR)
+    import ores
+    P["rock_hoarstone"] = lambda m: ores.make(m, "hoarstone")
     @add
     def rockfall(m): m.smooth = 32; [stoneball(m, (x, y, z), r, c, (1, 1, .9), 6, 1) for x, y, z, r, c in ((-.9, 0, .5, .75, ROCK), (.8, .1, .55, .78, ROCK2), (0, -.2, .45, .62, ROCK2), (-.35, .15, 1.25, .60, ROCK), (.5, .1, 1.35, .55, ROCK), (0, .1, 1.9, .42, ROCK2), (-1.2, -.5, .2, .3, ROCK2), (1.2, -.5, .2, .28, ROCK))]; m.box((.2, -.45, .9), (.18, .18, 1.9), DW, (0, 48, 12))
     @add

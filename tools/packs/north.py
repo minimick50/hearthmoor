@@ -314,8 +314,8 @@ def props(P, g):
         m.box((0, 0, .62), (1.7, .8, .5), "#b0563a"); m.box((0, 0, .9), (1.8, .9, .07), WOOD); [m.ring((x, y, .34), .3, .045, DWOOD, 12, 4, (90, 0, 0)) for x in (-.55, .55) for y in (-.46, .46)]; [m.box((x, y, 1.35), (.06, .06, .9), DWOOD) for x in (-.8, .8) for y in (-.38, .38)]
         for i in range(6): m.box((-.75 + i * .3, 0, 1.84), (.3, 1.05, .05), "#efe6cf" if i % 2 else "#b0563a", (0, 0, 0)); m.poly([(-.15, 0), (.15, 0), (.0, -.16)], .03, "#efe6cf" if i % 2 else "#b0563a", pos=(-.75 + i * .3, -.52, 1.83))
         for x, y in ((-.55, -.15), (-.15, -.12), (.25, -.18), (.6, -.1), (-.35, .2), (.05, .2), (.45, .2)): m.cyl((x, y, .93), .13, .15, .07, "#8a8e95", 9, base=True); m.cyl((x, y, .99), .15, .09, .06, "#d8a050", 9, base=True)
-    def _rock(m, spots, base="#7b6f62"): g["rock"](m, base, spots)
-    P["rock_limestone"] = lambda m: _rock(m, "#ece6d2", "#c0b8a2"); P["rock_fine"] = lambda m: (_rock(m, "#eef4ff", "#8a90a4"), [m.ball((x, y, z), .06, "#ffffff", mat="glow") for x, y, z in ((.1, -.38, .5), (-.3, -.2, .4), (.32, -.05, .55))]); P["rock_amber"] = lambda m: _rock(m, "#f0a02a", "#5a5058")
+    import ores
+    P["rock_limestone"] = lambda m: ores.make(m, "limestone"); P["rock_fine"] = lambda m: ores.make(m, "fine"); P["rock_amber"] = lambda m: ores.make(m, "amber")
 
 def items(F, g):
     WD, shade = g["WD"], g["shade"]

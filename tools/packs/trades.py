@@ -51,10 +51,7 @@ def props(P, g):
             for i in range(6): a=i*1.05+.3; m.ball((math.cos(a)*.76,math.sin(a)*.76,.28),.09,"#ff7a20" if st=="lit" else "#1c1b1f",(1,1,1),1,mat="glow" if st=="lit" else None) if st=="lit" else m.ball((math.cos(a)*.76,math.sin(a)*.76,.28),.09,"#1c1b1f",(1,1,1),1)
             if st=="lit": m.ball((0,0,1.1),.12,"#ffb040",(1,1,1.6),1,mat="glow")
     P["tr_clamp"]=lambda m: clamp(m,""); P["tr_clamp_lit"]=lambda m: clamp(m,"lit"); P["tr_clamp_done"]=lambda m: clamp(m,"done")
-    def seam(m):
-        for x,y,s,c in((-.2,.1,.5,"#6a5236"),(.28,-.05,.42,"#7a6040"),(.02,-.3,.34,"#5a4630"),(.1,.3,.44,"#6a5236")): m.ball((x,y,.2),s,c,(1,1,.95),2,.16)
-        for i in range(9): a=i*1.7; m.ball((math.cos(a)*.42,math.sin(a)*.38-.05,.3+.05*(i%4)),.06,("#e8c040","#8a8f96","#4a6fc8")[i%3],(1,1,1),1)
-    P["rock_paydirt"]=seam
+    import ores; P["rock_paydirt"]=lambda m: ores.make(m, "paydirt")
     @add
     def bench(m):
         m.box((0,0,.78),(1.8,.85,.12),DWOOD); [m.box((x,y,.38),(.12,.12,.76),DWOOD) for x in(-.78,.78) for y in(-.32,.32)]; m.box((0,0,.85),(1.2,.6,.03),"#2a2630")

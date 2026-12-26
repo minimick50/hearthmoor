@@ -182,9 +182,10 @@ def props(P, g):
         for x, y in ((0, 0), (.80, .46), (.80, -.46)): m.ring((x-.4, y, .0), .46, .035, "#dfe6ea", 6, 4, (0, 0, 30), tex="snow")
     @add
     def crystals(m): m.smooth = 10; m.ao = .4; [m.cyl((x, y, -.05), r, r*.2, h, c, 5, (tx, ty, 0), base=True) for x, y, r, h, tx, ty, c in ((0, 0, .17, 1.0, 4, -6, SALT), (.24, .08, .12, .66, -8, 22, "#dfeef0"), (-.22, .10, .13, .74, 10, -20, SALT2), (.05, -.24, .11, .5, 26, 5, "#e8d8dc"), (-.1, .28, .09, .42, -26, -8, SALT))]
-    P["rock_desert_salt"] = lambda m: (nature.orerock(m, "#c9b79a", "#f4f6f4"), [m.box((x, y, z), (.16, .16, .16), SALT, (20*i, 30*i, 15), tex="snow") for i, (x, y, z) in enumerate(((.12, -.3, .42), (-.2, -.2, .50), (.3, .12, .36), (0, .1, .64)))])
-    P["rock_turquoise"] = lambda m: nature.orerock(m, RED, "#35b8ae")
-    P["rock_fine_clay"] = lambda m: (nature.orerock(m, "#b87a52", "#d8a27a"), [m.ball((x, y, z), .15, "#d09a70", (1.2, 1, .7), 1, .1, tex="plaster") for x, y, z in ((.18, -.32, .20), (-.24, -.26, .34), (.05, .0, .62))])
+    import ores
+    P["rock_desert_salt"] = lambda m: ores.make(m, "desert_salt")
+    P["rock_turquoise"] = lambda m: ores.make(m, "turquoise")
+    P["rock_fine_clay"] = lambda m: ores.make(m, "fine_clay")
     @add
     def ribs(m):
         m.smooth = 60

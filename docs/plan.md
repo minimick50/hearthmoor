@@ -274,3 +274,5 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 
 - `tools/packs/workrooms.py`: loom, sawmill, workbench, piano, armchair, wall shelf, umbrella pot, hat stand, candle stand, torch, pillar and hedge, designed again. The piano that has plants in it is `j_piano`, and only the jungle has it. Gorse (`moor.py`) is made of leaves now.
 - **The Quiet Hall** has walls of split logs (`log_wall`). It had a ring of pillars with the dark showing between them. `Plot.cave_walls` turns `log_wall` by quarters, because it's square.
+- **Ore rocks** (`tools/ores.py`, all 22): each is cut out of a block by planes and has its edges worn (`stone`), the ore runs through it as a seam that swells and pinches out (`seam`), and comes out as nuggets, crystals, cubes, shards or fossils. A rock that's been split is in two halves.
+- **No two packs may make the same model.** `build_props.py` stops and says so. A new wall was called `hall_wall`, which Number Thirteen already had, and it took that one's place. No test noticed. `placediff.py` did.
