@@ -513,7 +513,11 @@ static func _vault(k: Pack, t: Node) -> void:
 				t.check(r[2] and Quest.at("thieves", 6), "Red Nan can be beaten")
 				t.ticks(12)
 				t.check(not w.objects.any(func(o: WorldObject) -> bool: return o.id == "nan_keg") and w.CLIMATES.vaultdark[5] > 0.5, "the room is tidy afterwards")
-		else: t.check(Quest.at("thieves", 6) and k.flag("colm_free") == 0, "no fight, if you side with Nan")
+		else:
+			t.check(Quest.at("thieves", 6) and k.flag("colm_free") == 0, "no fight, if you side with Nan")
+			Game.quests["thieves"] = 5; Game.flags["colm_free"] = 1
+			await t.talk("nan", {"keep him": 1})
+			t.check(Quest.at("thieves", 6) and k.flag("colm_free") == 0, "and somebody who thinks again can still do that")
 		await t.talk("colm", {})
 		t.check(Quest.done("thieves") and t.npc("colm_free" if side == 1 else "colm").present() and not t.npc("colm" if side == 1 else "colm_free").present(), "Honour Among Thieves is finished")
 	t.check(not DB.NPCS.bandit.has("aggro"), "bandits leave you alone, even without the hat")

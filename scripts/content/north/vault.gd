@@ -397,7 +397,9 @@ static func _nan_talk(t: Talk) -> void:
 			Quest.to("thieves", 4)
 			await _side(t)
 		4: await _side(t)
-		5: await t.npc("Through the vault, in the back. I'll be along. I'm only doing my hair.")
+		5:
+			await t.npc("Through the vault, in the back. I'll be along. I'm only doing my hair.")
+			if await t.ask(["I'm on my way.", "I've thought again. You can keep him."]) == 1: await _keep(t)
 		6: await t.npc("Go and tell him, then. Tell him to wash his hands first." if flag("colm_free") == 0 else "He can go. Don't make me say it twice. It hurt the first time.")
 		_:
 			await t.npc(["We're filling it up again. Rob it if you like. It keeps the watch awake.", "If you find that polite man, don't hurt him. Bring him here. I'll hurt him.", "You fight like somebody who pays for things."].pick_random())
@@ -409,8 +411,15 @@ static func _side(t: Talk) -> void:
 	if i == 0:
 		await t.npc("Are you. Well. Nobody leaves for nothing. Back room, through the vault. We'll settle it like thieves.")
 		await t.npc("I throw kegs. Kick them back, if you can, or be somewhere else. I'm telling you because it's more fun.")
+		if Game.combat_level() < FAIR: await t.npc("What are you, a %d? I've had forties run out of here without their hats. Eat first. Or come and tell me I can keep him." % Game.combat_level())
 		Quest.to("thieves", 5)
 		return
+	await _keep(t)
+
+## About what somebody has to be to beat Nan, if they keep off the kegs.
+const FAIR := 40
+
+static func _keep(t: Talk) -> void:
 	await t.npc("Colm? Quiet Colm? He's been here for six years, and I thought he was a coat stand.")
 	await t.npc("He can't leave. He knows it's empty. But I won't hurt him. I'll make him cook. That way it hurts everyone.")
 	Game.flags["colm_free"] = 0
