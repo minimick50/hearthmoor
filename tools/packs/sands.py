@@ -148,12 +148,7 @@ def props(P, g):
         m.smooth = 28; m.jit = .05; N = 9; pts = [Vector((math.cos(math.pi*i/N)*2.6, .12*math.sin(i*2), max(-.2, math.sin(math.pi*i/N)*3.5))) for i in range(N+1)]; pts[0].z = pts[-1].z = -.3; m.loft(tube(pts, [(1.05, .95), (.90, .85), (.80, .72), (.70, .64), (.66, .66), (.68, .72), (.72, .70), (.80, .76), (.95, .90), (1.15, 1.0)], 9, side=(0, 1, 0)), lambda k, i: (RED, RED3, RED2, RED)[(k+i//4) % 4], tex="rock")
         for x in (-3.4, 3.5, 2.2): nature.stoneball(m, (x, .7, .15), .55, RED2, (1, 1, .8), 6, 1)
     @add
-    def rocks(m): m.smooth = 32; nature.stoneball(m, (0, 0, .32), .62, RED, (1, .9, .8), 7); nature.stoneball(m, (.55, .3, .14), .32, RED3, (1, 1, .8), 5, 1); nature.stoneball(m, (-.5, -.32, .1), .25, RED2, (1, 1, .8), 5, 1)
-    @add
     def pebbles(m): m.smooth = 34; [m.ball((m.rng.uniform(-.38, .38), m.rng.uniform(-.38, .38), .02), m.rng.uniform(.03, .09), shade(RED if k % 2 else SANDR, m.rng.uniform(.85, 1.1)), (1, .85, .6), 1, .2, tex="rock") for k in range(7)]
-    @add
-    def cactus(m):
-        m.smooth = 50; c = "#5f8a4a"; m.loft(tube([(0, 0, 0), (0, 0, .7), (.02, 0, 1.7), (.02, 0, 2.1), (.02, 0, 2.22)], [.17, .20, .19, .13, .02], 9), lambda k, i: shade(c, .86 if i % 2 else 1.08)); m.loft(tube([(.1, 0, .9), (.48, .04, .95), (.56, .05, 1.35), (.56, .05, 1.62), (.56, .05, 1.70)], [.10, .12, .125, .09, .015], 7), lambda k, i: shade(c, .86 if i % 2 else 1.05)); m.loft(tube([(-.1, 0, .6), (-.42, -.03, .66), (-.48, -.03, 1.0), (-.48, -.03, 1.2), (-.48, -.03, 1.27)], [.09, .105, .11, .08, .015], 7), lambda k, i: shade(c, .86 if i % 2 else 1.05)); [m.ball((x, y, z), .07, "#e05a7a", (1, 1, .7)) for x, y, z in ((.02, 0, 2.24), (.56, .05, 1.72))]
     @add
     def prickly(m): [m.ball((x, y, z), r, shade("#6f9a50", k), (1, .28, 1.2), 1, rot=(0, t, a)) for x, y, z, r, t, a, k in ((0, 0, .24, .24, 0, 10, 1), (.22, .05, .55, .20, 24, 30, 1.08), (-.2, .0, .52, .19, -26, -20, .94), (.34, .1, .86, .15, 10, 50, 1.02), (-.02, -.04, .66, .17, 4, 80, 1.1), (.3, -.2, .18, .16, 20, -50, .9))]; [m.ball((x, y, z), .05, "#c8405a", (1, 1, 1.3)) for x, y, z in ((.32, .06, .76), (-.28, 0, .74), (.4, .12, 1.03), (0, -.05, .86), (.1, .02, .80))]
     @add
@@ -230,8 +225,6 @@ def props(P, g):
     def divan(m): m.box((0, .10, .16), (1.7, .72, .30), DARK); m.box((0, .06, .37), (1.64, .70, .16), CRIMSON, tex="cloth"); m.box((0, .42, .58), (1.7, .16, .56), SAFFRON, (8, 0, 0), tex="cloth"); [m.ball((x, .22, .56), .20, c, (1, .6, .9), 2, tex="cloth") for x, c in ((-.6, INDIGO), (-.2, CREAM), (.25, TEAL), (.62, INDIGO))]
     @add
     def lowtable(m): m.cyl((0, 0, .32), .52, .52, .06, BRASS, 14, base=True); m.cyl((0, 0, .02), .26, .10, .30, DARK, 6, base=True); m.lathe([(.05, .38), (.12, .46), (.05, .58), (.06, .62)], BRASS, 8, (.05, .10, 0)); m.cyl((.16, .10, .50), .02, .012, .16, BRASS, 5, (0, 60, 0), base=True); [m.cyl((x, y, .38), .035, .045, .07, "#c8d8d0", 7, base=True) for x, y in ((-.22, -.08), (-.05, -.26), (.24, -.18))]; goods(m, -.22, .2, .41, .16, .12, 5, ("#8a4422", "#a8582a"), .035)
-    P["sands_column"] = lambda m: column(m, 3.3)
-    P["sands_column_broken"] = lambda m: column(m, 2.0, True)
     @add
     def drum(m): m.cyl((0, 0, .30), .30, .30, .62, STONE, 12, (90, 0, 20)); m.cyl((.52, .3, .28), .29, .29, .5, PALE, 12, (90, 0, -35)); nature.stoneball(m, (-.45, .3, .08), .2, STONE2, (1, 1, .8), 4, 1)
     @add

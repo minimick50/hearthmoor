@@ -1,4 +1,4 @@
-"""Models for the Far Water: shoals, flotsam, a whirlpool, loose ropes, the deck gun, an anchor, and Old Ninefingers."""
+"""Models for the Far Water: shoals, a whirlpool, loose ropes, the deck gun, and Old Ninefingers."""
 def props(P, g):
     import math
     W, D, I = g["WOOD"], g["DWOOD"], g["IRON"]
@@ -10,11 +10,6 @@ def props(P, g):
             m.poly([(-.1,0),(.1,0),(0,.16)], .02, "#5d8098", pos=(x-.02,y+.2,.12+.1*(i%3)), rot=(0,0,i*47))
         for i in range(12):
             a = i*.52; m.ball((math.cos(a)*1.5,math.sin(a)*1.5,.0), .11, "#eaf6fb", (1,1,.4), 1, .1)
-    def flotsam(m):
-        m.lathe([(.24,-.42),(.32,-.1),(.32,.1),(.24,.42)], [W,W,D], 9, pos=(0,0,.12), rot=(78,12,30))
-        for t in(-.26,.26): m.ring((t*.5,t*.85,.12+t*.1), .31, .025, I, 9, 4, rot=(78,12,30))
-        m.box((.6,-.2,.05), (1.1,.18,.07), D, (3,5,25)); m.box((-.5,.45,.04), (.8,.16,.07), W, (-4,3,-50))
-        m.box((-.35,-.5,.14), (.4,.4,.34), "#a8844e", (8,-6,20))
     def whirlpool(m):
         for k in range(5):
             r = 3.6-.66*k
@@ -29,13 +24,9 @@ def props(P, g):
         for x in(-.27,.27):
             for y in(-.22,.3): m.cyl((x,y,.1), .11, .11, .07, D, 9, (0,90,0))
         m.lathe([(.13,-.45),(.17,-.35),(.13,.2),(.12,.55),(.15,.6)], ["#3a3e44","#4a4f56","#3a3e44","#2a2d32"], 10, pos=(0,-.05,.46), rot=(97,0,0))
-    def great_anchor(m):
-        m.cyl((0,0,.9), .08, .07, 1.5, I, 6); m.ring((0,0,1.75), .17, .035, I, 10, 4, rot=(90,0,0)); m.cyl((0,0,1.45), .06, .06, .9, D, 6, (0,90,0))
-        m.ring((0,0,.75), .62, .08, I, 12, 5, rot=(90,180,0), arc=.5)
-        for s in(-1,1): m.poly([(-.14,0),(.14,0),(0,.28)], .06, I, pos=(s*.62,0,.72), rot=(0,s*-18,0))
     P["wreck_dhow"] = lambda m: g["wreck"](m,"#a87a44","#2f7a78",4.4,1.8,"#e0a83a")
     P["wreck_galleon"] = lambda m: g["wreck"](m,"#4a2f22","#d8b45a",6.4,2.8,"#2f3a5a")
-    P.update(shoal=shoal, flotsam=flotsam, whirlpool=whirlpool, loose_rope=loose_rope, deck_gun=deck_gun, great_anchor=great_anchor)
+    P.update(shoal=shoal, whirlpool=whirlpool, loose_rope=loose_rope, deck_gun=deck_gun)
 
 def items(F, g):
     def ball(m, c, d): m.ball((0,0,.2),.2,c,(1,1,1),2); m.box((.06,-.17,.3),(.05,.02,.05),"#8a9098",(0,0,20))

@@ -156,11 +156,7 @@ def bed_c(m): bed(m,2)
 @prop
 def bed_d(m): bed(m,3)
 @prop
-def ladder(m): m.box((-.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); m.box((.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); [m.box((0,.26-i*.085*1.0-.0,.2+i*.4),(.5,.06,.06),DWOOD) for i in range(6)]
-@prop
 def trapdoor(m): m.box((0,0,.04),(1,1,.08),DSTONE); m.box((0,0,.09),(.8,.8,.04),"#141014"); m.box((-.25,0,.12),(.06,.8,.05),WOOD); m.box((.25,0,.12),(.06,.8,.05),WOOD); [m.box((0,y,.12),(.5,.06,.05),WOOD) for y in(-.25,0,.25)]
-@prop
-def crypt_door(m): m.box((-.75,0,1.2),(.4,.5,2.4),DSTONE); m.box((.75,0,1.2),(.4,.5,2.4),DSTONE); m.box((0,0,2.45),(2.1,.6,.4),STONE); m.box((0,0,1.1),(1.1,.16,2.2),"#3a3540"); m.ball((0,-.1,1.4),.2,"#d8d0b8",(1,.5,1.2)); m.box((.35,-.1,1),(.08,.08,.2),"#b8a24a")
 @prop
 def fire(m):
     for a in(0,60,120): m.cyl((0,0,.08),.07,.07,.8,DWOOD,5,(90,0,a))
@@ -225,8 +221,6 @@ def scarecrow(m):
         for k in range(7): a=k*.9; m.cyl((x*.70,.0+math.cos(a)*.022,1.415+math.sin(a)*.022),.012,.002,.17,shade(st,.9+.05*(k%4)),4,(math.cos(a)*-16,x*90+math.sin(a)*16,0),base=True,tex="straw"); m.cyl((x*.115+math.cos(a)*.03,.012+math.sin(a)*.03,.20),.013,.002,.17,shade(st,.9+.05*(k%4)),4,(180+math.sin(a)*14,math.cos(a)*14,0),base=True,tex="straw")
     m.ball((0,.0,1.70),.145,"#dcc79a",(.96,.96,1.1),2,tex="cloth"); [m.cyl((s*.052,-.134,1.735),.020,.020,.012,"#2a2430",10,(90,0,0)) for s in(-1,1)]; [m.box((-.055+.0275*k,-.140+.004*abs(k-2),1.655-.014*(1-abs(k-2)/2)),(.007,.010,.028),"#5a3a28") for k in range(5)]; m.box((0,-.141,1.648),(.125,.008,.006),"#5a3a28"); m.cyl((0,-.13,1.70),.018,.003,.08,"#d8742a",7,(96,0,0),base=True)
     H="#7a5532"; m.loft([oval((0,.0,z),a,a*.96,16,tilt=(-7,4,0)) for z,a in((1.795,.27),(1.812,.275),(1.822,.165),(1.90,.140),(1.965,.105),(1.975,.05))],[shade(H,.85),H,H,H,shade(H,1.1)],tex="straw"); m.ring((0,.002,1.838),.160,.014,"#3a2a40",16,4,(-7,4,0)); [m.cyl((-.03+.03*k,.13,1.86),.010,.002,.18,st,4,(-28,-12+12*k,0),base=True,tex="straw") for k in range(3)]
-@prop
-def throne(m): m.box((0,0,.4),(1.1,.9,.8),"#4a4450"); m.box((0,.4,1.3),(1.1,.2,2.2),"#3a3540",top=.7); [m.box((x,0,.95),(.16,.9,.3),"#5a5460") for x in(-.5,.5)]; m.ball((0,.28,2.0),.16,"#7fe0d8",(1,.6,1.2))
 @prop
 def exchange_desk(m):
     """The Pegboard: a counter, and behind it a big board with notes hanging on strings, each on its own peg."""
@@ -443,8 +437,6 @@ def palm(m): palm_bare(m); [m.ball((.42+math.cos(a)*.18,math.sin(a)*.18,2.5),.12
 def snow_pine(m): tree(m,"#5b4028","#4a7a5a",1.4,1.0,"pine",.13); [m.cyl((0,0,1.15+k*.62),(1.0*(1-k*.2))*.72,.05,.5,"#eef6fa",7,base=True) for k in range(4)]
 @prop
 def iceberg(m): m.cyl((0,0,-.5),1.6,.7,2.2,"#cfe6f2",6,base=True); m.cyl((.9,.5,-.5),.9,.2,1.8,"#e4f2f9",5,base=True); m.cyl((-.8,-.6,-.5),.8,.3,1.2,"#b8d8ea",5,base=True)
-@prop
-def lighthouse(m): m.lathe([(1.0,0),(.92,1.1),(.84,2.2),(.76,3.3),(.68,4.4)],["#efe6cf","#c03028","#efe6cf","#c03028"],10); m.cyl((0,0,4.4),.85,.85,.12,DSTONE,10,base=True); m.cyl((0,0,4.5),.45,.45,.8,"#ffe9a0",8,base=True); m.ball((0,0,4.9),.3,"#ffffff",mat="glow"); m.cyl((0,0,5.3),.62,0,.6,"#8a3b2e",10,base=True); m.box((0,-.95,.6),(.5,.14,1.2),DWOOD)
 @prop
 def crane(m): m.box((0,0,1.2),(.18,.18,2.4),DWOOD); m.box((0,-.7,2.4),(.14,2.0,.14),WOOD); m.box((0,-.5,1.9),(.08,1.1,.08),WOOD,(40,0,0)); m.box((0,-1.6,1.9),(.03,.03,1.0),"#c8b484"); m.box((0,-1.6,1.2),(.5,.5,.45),"#93693c")
 @prop

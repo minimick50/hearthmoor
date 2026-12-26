@@ -82,9 +82,6 @@ def props(P, g):
         for i in range(34): a = i*2.4; r = .08+.085*i**.55; nature.blade(m, math.cos(a)*r, math.sin(a)*r, m.rng.uniform(.16, .34), .032, i*2.4, m.rng.uniform(.05, .16), ("#6fae3c", "#7fbc46", "#5f9a36")[i % 3])
     P["new_grass"] = new_grass
     P["new_tree"] = lambda m: nature.leafy(m, "#7ab440", "#6b4a2b", .95, [(.0, .0, 1.34, .46, 1.0), (.26, .10, 1.12, .32, .94), (-.24, -.12, 1.14, .32, 1.06)], .09, .05)
-    def barricade(m):
-        m.box((-.5, 0, .5), (1.1, .5, .95), g["shade"](WD, .9), (0, 0, 8)); m.box((.6, .1, .34), (.9, .7, .66), DW, (0, 0, -10)); m.box((.1, -.1, 1.05), (2.1, .12, .2), WD, (0, 12, 4)); m.box((.1, -.2, .7), (2.1, .1, .18), WD, (0, -14, 0)); m.lathe([(.22, 0), (.3, .3), (.22, .7)], WD, 9, (.62, .05, .68)); [m.cyl((x, -.45, .1), .035, 0, 1.0, DW, 5, (50, 0, a), base=True) for x, a in ((-.7, 10), (0, -4), (.7, -12))]
-    P["barricade"] = barricade
     def birthday_slice(m):
         y = .42      # so that it stands on the end of the bench, not next to it
         m.cyl((0, y, .47), .26, .22, .03, "#e8e4da", 12); m.poly([(-.14, 0), (.16, 0), (.16, .15), (-.14, .15)], .16, "#d9a85a", pos=(0, y, .49)); m.box((.01, y, .655), (.31, .17, .035), "#f6efe4"); m.box((.01, y, .565), (.305, .165, .02), "#c23b4e"); m.cyl((.03, y, .67), .012, .012, .14, "#d86a7a", 5, base=True); m.ball((.03, y, .84), .022, "#ffc860", (1, 1, 1.6), mat="glow")
