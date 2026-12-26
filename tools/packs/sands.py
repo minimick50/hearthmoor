@@ -169,8 +169,6 @@ def props(P, g):
     @add
     def lily(m): m.ao = 0; [m.cyl((x, y, .0), r, r*.98, .015, c, 9, base=True) for x, y, r, c in ((0, 0, .26, "#5a8a4a"), (.4, .2, .19, "#6a9a52"), (-.32, .28, .2, "#4f7e42"))]; [m.ball((.05+math.cos(a)*.07, math.sin(a)*.07, .07), .055, "#f0c8d8", (.6, .6, 1.4)) for a in (0, 1.26, 2.5, 3.8, 5.0)]
     @add
-    def saltheap(m): m.smooth = 34; m.ao = .4; m.cyl((0, 0, -.05), .62, .02, .75, SALT, 9, base=True, tex="snow"); nature.stoneball(m, (.5, -.3, .08), .16, SALT2, (1, 1, .8), 4, 1); nature.stoneball(m, (-.45, .35, .06), .14, SALT, (1, 1, .8), 4, 1)
-    @add
     def saltcrust(m):
         """Where the salt has dried in plates: low six-sided rims, side by side."""
         m.ao = .25; m.smooth = 40
@@ -223,8 +221,6 @@ def props(P, g):
     def divan(m): m.box((0, .10, .16), (1.7, .72, .30), DARK); m.box((0, .06, .37), (1.64, .70, .16), CRIMSON, tex="cloth"); m.box((0, .42, .58), (1.7, .16, .56), SAFFRON, (8, 0, 0), tex="cloth"); [m.ball((x, .22, .56), .20, c, (1, .6, .9), 2, tex="cloth") for x, c in ((-.6, INDIGO), (-.2, CREAM), (.25, TEAL), (.62, INDIGO))]
     @add
     def lowtable(m): m.cyl((0, 0, .32), .52, .52, .06, BRASS, 14, base=True); m.cyl((0, 0, .02), .26, .10, .30, DARK, 6, base=True); m.lathe([(.05, .38), (.12, .46), (.05, .58), (.06, .62)], BRASS, 8, (.05, .10, 0)); m.cyl((.16, .10, .50), .02, .012, .16, BRASS, 5, (0, 60, 0), base=True); [m.cyl((x, y, .38), .035, .045, .07, "#c8d8d0", 7, base=True) for x, y in ((-.22, -.08), (-.05, -.26), (.24, -.18))]; goods(m, -.22, .2, .41, .16, .12, 5, ("#8a4422", "#a8582a"), .035)
-    @add
-    def drum(m): m.cyl((0, 0, .30), .30, .30, .62, STONE, 12, (90, 0, 20)); m.cyl((.52, .3, .28), .29, .29, .5, PALE, 12, (90, 0, -35)); nature.stoneball(m, (-.45, .3, .08), .2, STONE2, (1, 1, .8), 4, 1)
     @add
     def rubble(m): m.smooth = 30; [m.box((m.rng.uniform(-.4, .4), m.rng.uniform(-.4, .4), .10+.08*(i % 3)), (m.rng.uniform(.2, .42), m.rng.uniform(.18, .32), .22), STONE if i % 2 else STONE2, (m.rng.uniform(-14, 14), m.rng.uniform(-14, 14), m.rng.uniform(0, 90))) for i in range(6)]
     @add
@@ -316,8 +312,6 @@ def props(P, g):
     def finish(m): [m.cyl((x, 0, 0), .09, .07, 3.2, DARK, 7, base=True) for x in (-2.4, 2.4)]; m.box((0, 0, 2.9), (4.9, .07, .62), CREAM, tex="cloth"); [m.box((-2.2+.4*i, -.05, 3.03 if i % 2 else 2.77), (.40, .02, .25), "#2a2420", ghost=True) for i in range(12)]; [m.box((-2.2+.4*i, .05, 3.03 if i % 2 else 2.77), (.40, .02, .25), "#2a2420", ghost=True) for i in range(12)]; [m.ball((x, 0, 3.28), .13, GOLD) for x in (-2.4, 2.4)]
     @add
     def stand(m): [m.box((0, -.6+.5*k, .22+.34*k), (3.0, .5, .12), WOOD) for k in range(3)]; [m.box((x, .4, .5), (.12, 1.1, 1.0), DARK, top=.6) for x in (-1.35, 0, 1.35)]; [m.box((-1.0+.7*i, -.6+.5*(i % 3), .31+.34*(i % 3)), (.5, .4, .06), (CRIMSON, SAFFRON, TEAL, INDIGO)[i], tex="cloth") for i in range(4)]
-    @add
-    def trough(m): m.box((0, 0, .26), (1.5, .6, .5), STONE); m.box((0, 0, .50), (1.3, .42, .04), "#4fb0c0", lit=True)
     @add
     def plaque(m): m.box((0, 0, .5), (.9, .3, 1.0), STONE, top=.9); m.box((0, -.16, .62), (.7, .04, .5), "#b89a68"); [m.box((-.24+.12*(i % 5), -.19, .76-.13*(i//5)), (.06, .02, .05), "#5a4428", ghost=True) for i in range(13)]
 

@@ -201,8 +201,6 @@ def dummy(m):
     m.ball((0,-.01,1.57),.165,"#d8c49a",(.95,.95,1.08),2,tex="cloth"); m.ring((0,0,1.415),.085,.018,"#7a5a34",12,5); [m.box((s*.055,-.155,1.60),(.050,.012,.012),"#3a2a20",(0,r,0)) for s in(-1,1) for r in(45,-45)]; m.box((0,-.160,1.515),(.11,.012,.012),"#3a2a20")
     [m.cyl((0,-.262-.004*k,1.13),r,r,.012,c,14,(90,0,0)) for k,(r,c) in enumerate(((.115,"#f0e8d8"),(.080,"#b03030"),(.038,"#f0e8d8")))]
 @prop
-def archery_target(m): m.cyl((0,0,.9),.5,.5,.16,"#e8dfc0",10,(90,0,0)); m.cyl((0,-.09,.9),.34,.34,.02,"#c03a30",10,(90,0,0)); m.cyl((0,-.105,.9),.15,.15,.02,"#f2cf3d",10,(90,0,0)); m.box((-.3,.2,.6),(.08,.08,1.3),DWOOD,(-15,0,0)); m.box((.3,.2,.6),(.08,.08,1.3),DWOOD,(-15,0,0))
-@prop
 def tent(m): m.poly([(-1,0),(1,0),(0,1.7)],2.0,"#9a7f52"); m.poly([(-.35,0),(.35,0),(0,1.1)],2.04,"#3a2c1c"); m.cyl((0,-1.02,1.6),.04,.04,.4,DWOOD,4)
 @prop
 def dock(m): [m.box((-.375+i*.25,0,0),(.235,1,.08),shade("#8a6a45",.9+.06*(i%3))) for i in range(4)]; m.box((0,-.4,-.5),(.12,.12,1),DWOOD); m.box((0,.4,-.5),(.12,.12,1),DWOOD)
@@ -237,8 +235,6 @@ PW=dict(normal="#b98d58",oak="#c99a5a",willow="#a9a266",maple="#c4703f",yew="#8f
 def lumber_pile(m):
     for r in range(3):
         for i in range(4-r): m.cyl((0,-.45+i*.3+r*.15,.15+r*.25),.145,.145,1.7,shade("#8a5f35",.9+.08*((i+r)%3)),7,(0,90,0)); m.cyl((.855,-.45+i*.3+r*.15,.15+r*.25),.115,.115,.02,"#d9b780",7,(0,90,0))
-@prop
-def plank_pile(m): [m.box((0,-.3+.3*(i%3),.05+.1*(i//3)),(1.6,.26,.08),list(PW.values())[(i//3)%4],(0,0,2*(i%2))) for i in range(12)]
 @prop
 def house_board(m):
     for i,(z,a) in enumerate(((.45,6),(1.0,-7),(1.55,4))): m.box((0,-.4,z),(1.05,.06,.26),shade("#93693c",.9+.1*i),(0,a,0))
@@ -421,8 +417,6 @@ def chart_new(m): m.lathe([(.12,0),(.15,.3),(.06,.42),(.06,.56)],"#5a9a7a",8,(0,
 @prop
 def chart_done(m): m.cyl((0,0,-.1),.22,.22,.2,"#2f5a8a",7,base=True); m.cyl((0,0,.1),.03,.03,1.0,DWOOD,4,base=True); m.poly([(0,.75),(.42,.9),(0,1.08)],.03,"#3a7ae0")
 @prop
-def port_board(m): [m.box((x,0,.8),(.1,.1,1.6),DWOOD) for x in(-.45,.45)]; m.box((0,0,1.15),(1.0,.08,.8),WOOD); m.poly([(-.6,1.6),(.6,1.6),(0,1.9)],.3,"#4a7a9a"); [m.box((x,-.06,z),(.24,.02,.28),c,(0,a,0)) for x,z,c,a in((-.28,1.3,"#efe6cf",5),(.05,1.25,"#e0d0a0",-6),(.32,1.32,"#efe6cf",4),(-.18,.95,"#d8c8a8",-4),(.2,.93,"#efe6cf",8))]
-@prop
 def mooring(m): m.cyl((0,0,-.1),.15,.13,.8,DWOOD,7,base=True); m.cyl((0,0,.7),.18,.18,.08,WOOD,7,base=True); [m.ring((0,0,.3+i*.07),.17,.035,"#c8b484",9,4) for i in range(3)]
 @prop
 def palm_bare(m):
@@ -435,8 +429,6 @@ def snow_pine(m): tree(m,"#5b4028","#4a7a5a",1.4,1.0,"pine",.13); [m.cyl((0,0,1.
 @prop
 def iceberg(m): m.cyl((0,0,-.5),1.6,.7,2.2,"#cfe6f2",6,base=True); m.cyl((.9,.5,-.5),.9,.2,1.8,"#e4f2f9",5,base=True); m.cyl((-.8,-.6,-.5),.8,.3,1.2,"#b8d8ea",5,base=True)
 @prop
-def crane(m): m.box((0,0,1.2),(.18,.18,2.4),DWOOD); m.box((0,-.7,2.4),(.14,2.0,.14),WOOD); m.box((0,-.5,1.9),(.08,1.1,.08),WOOD,(40,0,0)); m.box((0,-1.6,1.9),(.03,.03,1.0),"#c8b484"); m.box((0,-1.6,1.2),(.5,.5,.45),"#93693c")
-@prop
 def slipway(m): [m.box((x,0,.12),(.16,4.4,.2),DWOOD) for x in(-.5,.5)]; [m.box((0,y,.24),(1.5,.16,.12),WOOD) for y in(-1.6,-.5,.6,1.7)]; hull(m,3.6,1.5,.6,"#b98d58","#8a6038",(0,0,.3),gap=((2,1),(3,1),(4,-1),(5,-1)))
 
 def great_candle(m):
@@ -445,7 +437,6 @@ def great_candle(m):
     for i in range(9):
         a=i*.7+.2; h=1.4+((i*37)%50)/14; m.cyl((1.2*math.cos(a),1.2*math.sin(a),11.1-h),.13,.17,h,shade(W,1.03),6,base=True); m.ball((1.2*math.cos(a),1.2*math.sin(a),11.1-h),.2,W)
     m.cyl((0,0,11.2),.07,.05,.8,"#2f241c",5,base=True); m.ball((0,0,12.6),.42,"#ffb040",(1,1,2.1),mat="glow"); m.ball((0,0,12.4),.24,"#fff2b0",(1,1,2),mat="glow")
-def gate_bar(m): [m.box((x,0,.55),(.12,.12,1.1),DWOOD) for x in(-1.9,1.9)]; m.box((0,0,.95),(3.8,.1,.13),"#d8d2c4"); [m.box((-1.5+i*.75,0,.95),(.3,.11,.14),"#a83a30") for i in range(5)]; m.box((0,-.08,.62),(.9,.04,.4),WOOD)
 def manhole(m): m.cyl((0,0,0),.48,.46,.07,"#6a6660",12,base=True); m.cyl((0,0,.07),.36,.36,.03,"#3a3c40",12,base=True); [m.box((-.18+i*.12,0,.105),(.05,.44,.02),"#55585c") for i in range(4)]
 def stall_fruit(m): P["stall_market"](m)
 def churn(m): m.lathe([(.26,0),(.30,.06),(.24,.5),(.19,.82),(.21,.86),(.14,.86)],WOOD,10); m.ring((0,0,.2),.275,.016,IRON,10,4); m.ring((0,0,.62),.225,.016,IRON,10,4); m.cyl((0,0,.8),.022,.022,.55,DWOOD,5,base=True); m.box((0,0,1.33),(.22,.04,.04),DWOOD)
@@ -456,7 +447,7 @@ def beet_plant(m):
 def beehive(m): m.box((0,0,.16),(.7,.6,.05),DWOOD); [m.box((x,y,.08),(.07,.07,.16),DWOOD) for x in(-.28,.28) for y in(-.22,.22)]; m.lathe([(.32,.18),(.36,.34),(.35,.52),(.28,.7),(.15,.84),(.02,.9)],"#d8b060",10); [m.ring((0,0,z),r,.022,"#b88a3a",10,4) for z,r in((.3,.36),(.45,.36),(.6,.33),(.74,.24))]; m.ball((0,-.34,.3),.07,"#2a1c10")
 def stilts(m): [m.cyl((x,y,-1.2),.07,.06,1.3,DWOOD,6,base=True) for x in(-.42,.42) for y in(-.42,.42)]
 def jar_shelf(m): m.box((0,.1,.4),(1.7,.3,.06),WOOD); m.box((0,.1,.9),(1.7,.3,.06),WOOD); m.box((0,.1,1.4),(1.7,.3,.06),WOOD); [m.box((x,.1,.75),(.07,.32,1.5),DWOOD) for x in(-.85,.85)]; [m.cyl((-.5+.5*i,.08,.43+.5*j),.12,.1,.26,["#b8402f","#5a9a4a","#e8e6dc"][j],8,base=True) for i in range(3) for j in range(3)]
-for _f in (stilts,jar_shelf,beehive,churn,beet_plant,great_candle,gate_bar,manhole,stall_fruit): P[_f.__name__]=_f
+for _f in (stilts,jar_shelf,beehive,churn,beet_plant,great_candle,manhole,stall_fruit): P[_f.__name__]=_f
 import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""

@@ -56,8 +56,6 @@ def props(P, g):
             for j in range(3): x = -.69+.46*i; z = .36+.58*j; m.box((x, -.29, z), (.41, .05, .52), shade(IR, 1.15+.1*((i+j) % 2))); m.ball((x+.12, -.33, z), .035, GOLD); ticket(m, x-.05, -.325, z+.12, 0, .5, (i*5+j*3) % 9-4)
         m.box((0, 0, 1.93), (2.0, .62, .08), shade(IR, .8))
     P["lockers"] = lockers
-    def podium(m): m.box((0, 0, .15), (2.8, 1.8, .3), WD); m.box((0, -.75, .15), (2.9, .1, .34), DW); m.box((0, -.2, .8), (.8, .55, 1.0), PAN, top=.9); m.box((0, -.22, 1.34), (.95, .7, .08), DW, (14, 0, 0)); m.box((.22, -.25, 1.45), (.10, .10, .22), WD, (90, 0, 30)); m.cyl((.18, -.40, 1.40), .014, .014, .34, WD, 5, (80, 0, 30)); ticket(m, 0, -.49, .85, 0, 1.4, -4)
-    P["podium"] = podium
     def bridge_stump(m):
         m.box((0, .5, .45), (3.2, 1.2, 1.3), ST); m.poly([(-.6, 0), (.5, 0), (.2, .5), (-.6, .9)], 3.2, ST, "y", (0, .3, .9), (0, 0, 90)); [m.box((s*1.5, .5, 1.35), (.24, 1.2, .55), g["DSTONE"]) for s in (-1, 1)]; [m.ball((x, -.45, .1), .2, ST, (1, 1, .7), 1, .15) for x in (-1.1, -.3, .8)]; ticket(m, 1.0, -.12, 1.0, 0, 1.8, 6)
     P["bridge_stump"] = bridge_stump
@@ -82,10 +80,6 @@ def props(P, g):
         for i in range(34): a = i*2.4; r = .08+.085*i**.55; nature.blade(m, math.cos(a)*r, math.sin(a)*r, m.rng.uniform(.16, .34), .032, i*2.4, m.rng.uniform(.05, .16), ("#6fae3c", "#7fbc46", "#5f9a36")[i % 3])
     P["new_grass"] = new_grass
     P["new_tree"] = lambda m: nature.leafy(m, "#7ab440", "#6b4a2b", .95, [(.0, .0, 1.34, .46, 1.0), (.26, .10, 1.12, .32, .94), (-.24, -.12, 1.14, .32, 1.06)], .09, .05)
-    def birthday_slice(m):
-        y = .42      # so that it stands on the end of the bench, not next to it
-        m.cyl((0, y, .47), .26, .22, .03, "#e8e4da", 12); m.poly([(-.14, 0), (.16, 0), (.16, .15), (-.14, .15)], .16, "#d9a85a", pos=(0, y, .49)); m.box((.01, y, .655), (.31, .17, .035), "#f6efe4"); m.box((.01, y, .565), (.305, .165, .02), "#c23b4e"); m.cyl((.03, y, .67), .012, .012, .14, "#d86a7a", 5, base=True); m.ball((.03, y, .84), .022, "#ffc860", (1, 1, 1.6), mat="glow")
-    P["birthday_slice"] = birthday_slice
 
     # ------------------------------------------------------------ inside
     def hall_wall(m): m.box((0, 0, .5), (1, .16, 1.0), PAN); m.box((0, -.07, .52), (.72, .06, .66), PAND); m.box((0, 0, 1.03), (1, .22, .07), PAND); m.box((0, 0, 1.75), (1, .12, 1.4), dye("#4c5a50", "plaster")); m.box((0, 0, 2.44), (1, .22, .1), PAND); m.box((0, 0, .06), (1, .22, .12), PAND)
@@ -104,11 +98,6 @@ def props(P, g):
         m.box((0, .28, 1.1), (2.0, .5, 2.2), ASHD); m.box((0, .02, .75), (1.3, .3, 1.3), COAL, lit=True); [m.box((x, -.05, .95), (.35, .5, 1.9), ASH) for x in (-.82, .82)]; m.box((0, -.06, 1.98), (2.3, .66, .2), RIB); [m.cyl((-.5+.2*i, -.32, .1), .025, .025, .42, IR, 5, base=True) for i in range(6)]; m.box((0, -.32, .5), (1.2, .05, .05), IR); m.box((0, -.2, .1), (1.2, .3, .1), IR)
         [m.ball((x, -.17, z), r, c, (1, .5, 1.5), 1, .1, mat="glow", lit=True) for x, z, r, c in ((-.28, .42, .2, "#ff7a1e"), (.05, .52, .26, "#ff9a2a"), (.32, .4, .18, "#ff7a1e"), (.04, .42, .15, "#ffe08a"))]
     P["great_grate"] = great_grate
-    def tally_desk(m):
-        m.box((0, 0, .45), (2.9, 1.1, .8), PAN); [m.box((x, -.56, .45), (.8, .05, .6), PAND) for x in (-.95, 0, .95)]; m.box((0, 0, .90), (3.2, 1.35, .1), PAND); m.box((0, -.05, .955), (2.4, .9, .02), dye("#2f4a3a", "cloth")); m.box((.1, -.1, 1.0), (.7, .5, .08), PAPER, (0, 0, 4)); m.box((-1.1, .1, 1.1), (.5, .36, .3), "#5a2a2a", (0, 0, 8)); m.box((-1.08, .1, 1.3), (.46, .34, .12), "#2a3a5a", (0, 0, -5)); m.cyl((.85, .15, .96), .1, .07, .14, COAL, 9, base=True); m.cyl((.87, .13, 1.08), .012, .004, .5, "#f4f0e6", 4, (12, 18, 0), base=True); m.lathe([(.12, .96), (.05, 1.02), (.04, 1.2), (.17, 1.38), (.02, 1.4)], GOLD, 9, (1.25, .1, 0)); m.ball((1.25, .1, 1.45), .07, "#ffd890", mat="glow")
-    P["tally_desk"] = tally_desk
-    def number_post(m): m.cyl((0, 0, 0), .26, .2, .1, IR, 9, base=True); m.cyl((0, 0, .1), .05, .05, 1.0, IR, 6, base=True); m.box((0, 0, 1.25), (.5, .3, .42), dye("#7a2a26", "metal")); m.box((0, -.16, 1.2), (.26, .03, .06), COAL); m.box((.03, -.2, 1.12), (.16, .02, .2), PAPER, (18, 0, 0), lit=True); m.ball((0, 0, 1.5), .07, GOLD)
-    P["number_post"] = number_post
     def long_table(m):
         CL = dye("#efeadb", "cloth"); m.box((0, 0, .42), (9.6, 1.0, .74), shade(CL, .86), top=1.03); m.box((0, 0, .82), (10.0, 1.5, .06), CL)
         for i in range(7):
