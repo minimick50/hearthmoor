@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 5 ended with 6.23.0 out and checked. Nothing uncommitted. Next: the list below, from the top.
+**working** · session 6 (26 December, 06:27): 6.23.0 is out and was checked again at the start. Working down the list below. Everything done so far is committed.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
