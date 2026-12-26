@@ -299,3 +299,7 @@ A robot walked the first quests from start to finish the way a new player would,
 - Red Nan says how handy you ought to be (about 40), and you can change your mind. The first cutthroat beaten for Colm has a hood.
 - Every quest's fight was tried at the level it asks for, eight times each: Nan was the only one that couldn't be won.
 - `tools/packs/oddments.py` (28 things) and `tools/packs/glassware.py` (33: the whole Glassmoor).
+
+## 6.26: wrecks, treetops, desks
+- `tools/packs/wrecks.py`: six different ships, ribs and all, instead of one boat in six colours. `tools/packs/treetops.py`: the jungle's course, roots, lilies, the other towns' hearthstones, salt pans, steam gate. `tools/packs/trappings.py`: desk, podium, number machine, notice boards, chests, target, crane, gong, washing, hammock, gates, heaps.
+- The build packs the sounds tighter (`repack.py` in the toolbox): the same samples, each one played back and compared, 1.4 MB less in every download. The files in the project stay as they are.

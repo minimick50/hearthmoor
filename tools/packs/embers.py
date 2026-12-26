@@ -5,20 +5,6 @@ def props(P, g):
     CL = ("#b04a4a", "#574271", "#c9a23a", "#5f7a4a", "#3f6f8c"); LIT = ("#ffae34", "#ff7038", "#ffcc3e", "#ee4a44", "#9a6cff")
     def at(r, d): a = math.radians(d); return math.cos(a)*r, math.sin(a)*r
     def lantern(m, x, y, z, c, s=1.0): m.box((x, y, z+.17*s), (.02, .02, .15*s), "#2f2430"); m.lathe([(.05*s, -.16*s), (.1*s, -.1*s), (.115*s, 0), (.07*s, .08*s), (.03*s, .1*s)], c, 7, pos=(x, y, z), mat="flame")
-    def stone(m, k):
-        m.cyl((0, 0, 0), 1.0, .96, .1, DS, 12, base=True)
-        for i in range(8):
-            if k == 0 and i in (2, 5): continue
-            x, y = at(.78, i*45); m.box((x, y, .26), (.28, .56, .42), (ST, shade(ST, .92), shade(ST, 1.08))[i % 3], (0, 0, i*45), top=.93)
-            if k >= 2: m.box((x, y, .5), (.36, .6, .06), LT if k == 2 else COP, (0, 0, i*45))
-            if k: xx, yy = at(.925, i*45); m.box((xx, yy, .28), (.02, .2, .2), GOLD, (0, 0, i*45))
-        if k == 0: m.box((1.0, -.5, .14), (.5, .3, .26), ST, (12, 20, 30)); m.box((-.85, .75, .1), (.42, .3, .2), ST, (0, 14, 70))
-        m.cyl((0, 0, .1), .64, .6, .05, "#3a3034", 10, base=True)
-        for i in range(4): a = i*90+20; x, y = at(.2, a); m.cyl((x, y, .14), .06, .05, .66, "#3a2a22" if k == 0 else DW, 6, (0, 58, a), base=True)
-        if k:
-            s = (.0, .55, .75, .95)[k]; m.flame((0, 0, .18), .3*s, 1.45*s, 1)
-            for i in range(4): x, y = at(.28*s, i*90+30); m.flame((x, y, .18), .19*s, (.7+.2*(i % 2))*s, i)
-    P["em_cold"] = lambda m: stone(m, 0); P["em_1"] = lambda m: stone(m, 1); P["em_2"] = lambda m: stone(m, 2); P["em_3"] = lambda m: stone(m, 3)
     def strings(m, y0, y1):
         # Four poles round the fire. The middle of the model is the middle of the stone.
         poles = [(-4.5, y1), (4.5, y1), (4.5, y0), (-4.5, y0)]; H = 3.1; k = 0

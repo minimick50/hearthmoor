@@ -69,11 +69,6 @@ def props(P, g):
         m.ball((-2.5, .4, .05), 1.0, "#cbb67c", (1.6, 1, .35), 1, .08); m.ball((2.6, -.8, .05), .8, "#cbb67c", (1.5, 1, .4), 1, .08)
 
     # ------------------------------------------------ Coconut Key
-    def salt_pan(m, full=True):
-        for s in (-1, 1): m.box((s*.94, 0, .09), (.12, 2.0, .18), "#a89468"); m.box((0, s*.94, .09), (2.0, .12, .18), "#a89468")
-        m.box((0, 0, .03), (1.78, 1.78, .05), "#dfe8e6" if full else "#7fa8b0")
-        if full: r = R(6); [m.cyl((x, y, .04), r.uniform(.2, .28), .02, r.uniform(.2, .32), "#fafafa", 8, base=True) for x, y in ((-.45, -.4), (.4, -.35), (.05, .4), (-.5, .5))]
-    def salt_pan_wet(m): salt_pan(m, False)
     def ship_rail(m): [m.cyl((x, 0, 0), .05, .04, .8, WOOD, 6, base=True) for x in (-.35, 0, .35)]; m.box((0, 0, .84), (1.04, .14, .09), DWOOD)
     def ship_mast(m):
         m.cyl((0, 0, 0), .24, .15, 6.4, WOOD, 9, base=True); m.ring((0, 0, .5), .25, .04, IRON, 9, 4); m.ring((0, 0, 1.4), .24, .04, IRON, 9, 4); m.cyl((0, -.1, 4.4), .1, .1, 5.6, DWOOD, 7, (0, 90, 0))
@@ -169,7 +164,7 @@ def props(P, g):
         m.cyl((0, 0, 0), 1.1, 1.05, .1, "#1f1614", 14, base=True); [m.ball((math.cos(i*2.4)*.7, math.sin(i*2.4)*.7, .1), .11, HOT, (1, 1, .6), mat="glow") for i in range(7)]
         if egg: m.ball((0, 0, .5), .42, "#7a3a24", (1, 1, 1.2), 2, .02, tex="rock"); [m.ball((math.cos(i*1.9)*.35, math.sin(i*1.9)*.35, .36+.1*(i % 4)), .08, "#ff9a4a", mat="glow") for i in range(9)]
     def nest_egg(m): nest(m, True)
-    for f in (bone_gate, ossuary, open_grave, grave_filled, votive_rack, tea_stove, candle_ring, lens_lamp, lens_lamp_dark, sea_window, kelp_heap, washed_up_gone, hulk, salt_pan, salt_pan_wet, ship_rail, ship_mast, ship_wheel, rum_pile,
+    for f in (bone_gate, ossuary, open_grave, grave_filled, votive_rack, tea_stove, candle_ring, lens_lamp, lens_lamp_dark, sea_window, kelp_heap, washed_up_gone, hulk, ship_rail, ship_mast, ship_wheel, rum_pile,
               snow_house, snow_hall, frost_child, frost_child_b, frost_patch, smoke_rack, mammoth_ice, cone, egg_stool, nest, nest_egg): P[f.__name__] = f
 
 def items(F, g):

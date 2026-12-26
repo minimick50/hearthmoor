@@ -24,8 +24,6 @@ def props(P, g):
         for x in(-.27,.27):
             for y in(-.22,.3): m.cyl((x,y,.1), .11, .11, .07, D, 9, (0,90,0))
         m.lathe([(.13,-.45),(.17,-.35),(.13,.2),(.12,.55),(.15,.6)], ["#3a3e44","#4a4f56","#3a3e44","#2a2d32"], 10, pos=(0,-.05,.46), rot=(97,0,0))
-    P["wreck_dhow"] = lambda m: g["wreck"](m,"#a87a44","#2f7a78",4.4,1.8,"#e0a83a")
-    P["wreck_galleon"] = lambda m: g["wreck"](m,"#4a2f22","#d8b45a",6.4,2.8,"#2f3a5a")
     P.update(shoal=shoal, whirlpool=whirlpool, loose_rope=loose_rope, deck_gun=deck_gun)
 
 def items(F, g):

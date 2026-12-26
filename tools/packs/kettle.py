@@ -89,10 +89,7 @@ def props(P, g):
         run(m, [(-.5, 0, .55), (-.14, 0, .55)], .24, CU); run(m, [(.16, 0, .52), (.5, 0, .52)], .24, CU); flange(m, (-.46, 0, .55), .32, BR); flange(m, (.44, 0, .52), .32, BR)
         [m.box((.0+.12*s, .2*math.cos(a), .55+.2*math.sin(a)), (.2, .05, .09), DCU, (a*40, s*28, 0), top=.5) for s in (-1, 1) for a in (0, 1.2, 2.5, 3.8, 5)]
     def mended_pipe(m): run(m, [(-.5, 0, .55), (.5, 0, .55)], .24, CU); flange(m, (-.46, 0, .55), .32, BR); flange(m, (.44, 0, .55), .32, BR); m.cyl((0, 0, .55), .29, .29, .5, "#b8bcc2", 10, (0, 90, 0), tex="metal"); [m.ball((x, .28*math.cos(a), .55+.28*math.sin(a)), .04, DIR, (1, 1, 1), 1) for x in (-.18, .18) for a in [k*.785 for k in range(8)]]
-    def steam_gate(m):
-        [m.box((x, 0, .6), (.16, .16, 1.2), DWOOD) for x in (-1.4, 1.4)]; m.box((0, 0, 1.05), (2.9, .1, .16), ENAMEL); [m.box((-1.2+i*.6, 0, 1.05), (.28, .12, .17), "#a83a30") for i in range(5)]; m.box((0, -.07, .7), (1.3, .05, .44), WOOD); m.box((0, -.11, .74), (1.1, .02, .08), "#3a2a1a"); m.box((0, -.11, .62), (.8, .02, .06), "#3a2a1a")
-        run(m, [(-1.5, .45, .16), (1.5, .45, .16)], .17, DCU); [m.box((x, .45, .3), (.05, .1, .26), "#140c0a", (0, 18*a, 0)) for x, a in ((-.9, 1), (-.1, -1), (.75, 1))]
-    for f in (gauge_post, split_pipe, mended_pipe, steam_gate): P[f.__name__] = f
+    for f in (gauge_post, split_pipe, mended_pipe): P[f.__name__] = f
 
     def spring_pool(m):
         m.smooth = 34; m.cyl((0, 0, .02), 1.25, 1.25, .16, WAT, 14); m.cyl((0, 0, .11), .7, .7, .02, "#b4e4dc", 12); [m.ball((x, y, .13), r, FOAM, (1, 1, .3), 1) for x, y, r in ((.2, .3, .16), (-.3, .1, .12), (.05, -.35, .13), (.5, -.1, .08), (-.55, -.4, .09))]
