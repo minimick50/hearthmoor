@@ -128,8 +128,6 @@ def props(P, g):
     P["named_chair"] = named_chair
     def lit_window(m): m.box((0, .02, 1.62), (1.7, .06, 1.5), PAND); m.box((0, -.02, 1.62), (1.46, .03, 1.28), "#2a3354", lit=True); m.ball((.36, -.03, 1.98), .15, "#f4eed0", (1, .15, 1), 2, mat="glow", lit=True); [m.box((x, -.045, 1.62), (.05, .03, 1.28), PAN) for x in (-.36, 0, .36)]; [m.box((0, -.045, z), (1.46, .03, .05), PAN) for z in (1.42, 1.9)]; [m.box((s*.92, -.05, 1.55), (.30, .10, 1.75), dye("#6a1f2a", "cloth")) for s in (-1, 1)]; m.box((0, -.06, 2.44), (2.3, .14, .16), dye("#6a1f2a", "cloth")); m.box((0, -.10, .92), (1.8, .22, .06), PAN); m.box((-.45, -.12, 1.0), (.16, .12, .12), GOLD); m.ball((-.45, -.12, 1.16), .08, "#ffd890", (1, 1, 1.3), mat="glow")
     P["lit_window"] = lit_window
-    def hat_stand(m): m.cyl((0, 0, 0), .24, .06, .1, DW, 8, base=True); m.cyl((0, 0, .1), .03, .025, 1.7, DW, 6, base=True); [m.cyl((0, 0, 1.55), .02, .015, .32, DW, 5, (60, 0, a), base=True) for a in (0, 90, 180, 270)]; m.cyl((0, .25, 1.72), .16, .15, .26, COAL, 10, base=True); m.cyl((0, .25, 1.71), .27, .27, .025, COAL, 12, base=True); m.cyl((.26, 0, 1.70), .15, .06, .13, "#5a4a3a", 9, base=True)
-    P["hat_stand"] = hat_stand
     def big_scales(m): m.cyl((0, 0, 0), .5, .3, .2, GOLD, 10, base=True); m.cyl((0, 0, .2), .07, .05, 2.0, GOLD, 8, base=True); m.box((0, 0, 2.15), (2.0, .07, .1), GOLD, (0, 9, 0)); [(m.cyl((x, 0, z), .42, .3, .1, GOLD, 12, base=True), [m.cyl((x+.3*math.cos(a), .3*math.sin(a), z+.05), .008, .008, .85, IR, 3, base=True) for a in (0, 2.1, 4.2)]) for x, z in ((-.98, 1.42), (.98, 1.12))]; [m.box((.98, 0, 1.26+.09*i), (.3, .24, .08), "#5a2a2a", (0, 0, 20*i)) for i in range(3)]; m.ball((-.98, 0, 1.56), .05, "#f0e8d0")
     P["big_scales"] = big_scales
 

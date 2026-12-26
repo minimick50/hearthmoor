@@ -47,7 +47,7 @@ static func tables(pack: Pack) -> Dictionary:
 	"CLIMATES": {"jungle": ["#5a98a6", "#a3c4a0", 28.0, 68.0, "#a9c4a2", 0.66, "#fff3c4", 0.90], "undergrowth": ["#050806", "#0a120b", 13.0, 34.0, "#93b49c", 0.62, "#c4e2ae", 0.38]},
 	"GLOW": {"ruin_lantern": [1.4, 7.0, 1.9, "#b8f07a"], "hang_lamp": [1.5, 5.0, 0.6, "#ffd080"]},
 	"TREE_SHADE": {"tall_tree": 2.4, "lean_tree": 2.0, "drumwood": 1.5, "heartvine": 0.8, "knuckle": 0.9},
-	"PROP_SHADE": {"j_treefern": 0.9, "j_banana": 0.8, "j_fan": 0.7, "j_flower_red": 0.9, "ruin_wall": 1.0, "ruin_low": 0.9, "ruin_column": 0.6, "ruin_stump": 0.7, "ruin_head": 1.9, "big_pot": 0.7, "big_pot_broken": 0.7, "tree_hut": 2.2, "tree_hut_round": 1.8, "piano": 1.0, "bathtub": 0.8, "camp_easel": 0.5, "map_table": 0.6, "washing": 0.6},
+	"PROP_SHADE": {"j_treefern": 0.9, "j_banana": 0.8, "j_fan": 0.7, "j_flower_red": 0.9, "ruin_wall": 1.0, "ruin_low": 0.9, "ruin_column": 0.6, "ruin_stump": 0.7, "ruin_head": 1.9, "big_pot": 0.7, "big_pot_broken": 0.7, "tree_hut": 2.2, "tree_hut_round": 1.8, "piano": 1.0, "j_piano": 1.0, "bathtub": 0.8, "camp_easel": 0.5, "map_table": 0.6, "washing": 0.6},
 	"TRACKS": {"jungle": ["Nobody Told the Trees", "A jungle in the east."], "jungle_deep": ["Something Is Growing", "Under the great temple."]},
 	"VOICES": {"night_cat": ["growl", 26.0]},
 	"FIGHT": {"howler": "squeak", "night_cat": "growl", "mudskulker": "growl"},

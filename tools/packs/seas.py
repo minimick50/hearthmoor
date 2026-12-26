@@ -159,7 +159,6 @@ def props(P, g):
         r = R(11)
         for x, y, h, w in ((-2.1, .4, 4.6, 1.0), (2.1, -.3, 5.2, 1.1), (1.7, 1.9, 4.2, 1.0), (-1.5, 2.1, 5.6, 1.2), (.2, 2.7, 6.4, 1.3), (-2.0, -1.6, 2.6, .8), (2.1, -2.0, 2.2, .7), (-.6, -3.6, .9, .7), (1.0, -3.4, 1.1, .6)): m.cyl((x, y, -.2), w, w*.32, h, ICE, 6, (r.uniform(-7, 7), r.uniform(-7, 7), r.uniform(0, 60)), base=True); m.ball((x, y, .1), w*1.15, SNOW, (1, 1, .45), 1, .1)
     def icewall(m): m.ball((0, 0, .7), .8, "#7fa8c0", (1, 1, 1.5), 1, .13); m.ball((.2, .2, 1.6), .5, "#a9cfe0", (1, 1, 1.2), 1, .15); m.cyl((-.3, -.2, .4), .2, 0, 1.6, ICE, 5, (6, 5, 0), base=True)
-    def pillar(m): m.box((0, 0, .1), (.9, .9, .2), DSTONE); m.cyl((0, 0, .2), .34, .3, 2.6, WOOD, 9, base=True); [m.ring((0, 0, z), .34, .05, GOLD, 9, 4) for z in (.5, 2.4)]; m.box((0, 0, 2.85), (.8, .8, .2), DWOOD)
 
     # ------------------------------------------------ Cinder Isle
     def cone(m):
@@ -193,7 +192,7 @@ def props(P, g):
     def nest_egg(m): nest(m, True)
     def black_glass(m): r = R(2); [m.cyl((r.uniform(-.25, .25), r.uniform(-.25, .25), 0), .13, .02, r.uniform(.4, .9), ("#1a1a22", "#2f2f3f")[i % 2], 4, (r.uniform(-18, 18), r.uniform(-18, 18), 0), base=True, tex="metal") for i in range(6)]
     for f in (bone_gate, ossuary, open_grave, grave_filled, worn_stone, votive_rack, name_shelf, tea_stove, king_stairs, stone_king, candle_ring, toll_chest, lens_lamp, lens_lamp_dark, sea_window, light_door, kelp_heap, sand_heap, washed_up, washed_up_gone, hulk, salt_pan, salt_pan_wet, boot_case, ship_rail, ship_mast, ship_wheel, rum_pile, hammock,
-              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, long_table, smoke_rack, mammoth_ice, icewall, pillar, cone, egg_stool, nest, nest_egg, black_glass): P[f.__name__] = f
+              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, long_table, smoke_rack, mammoth_ice, icewall, cone, egg_stool, nest, nest_egg, black_glass): P[f.__name__] = f
 
 def items(F, g):
     shade = g["shade"]; WD = g.get("WD", "#7a5230"); LONG = g["LONG"]; top = (62, 0, 25)

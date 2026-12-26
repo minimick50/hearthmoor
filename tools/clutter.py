@@ -20,17 +20,10 @@ def trough(m): m.box((0, 0, .12), (1.30, .30, .24), ST); m.box((0, -.22, .36), (
 @new
 def basket(m): c = dye("#b08a4e", "straw"); m.lathe([(.18, 0), (.25, .14), (.27, .26), (.29, .28), (.24, .28), (.22, .20)], c, 10); [m.ball((.10*math.cos(a), .10*math.sin(a), .27), .075, k, sub=1) for a, k in ((0, "#c8402f"), (1.3, "#d06a2a"), (2.6, "#c8402f"), (3.9, "#8aa83a"), (5.1, "#c8402f"))]; m.ring((0, 0, .27), .25, .018, c, 12, 4, (90, 0, 0), .5)
 @new
-def hedge(m): m.box((0, 0, .32), (.98, .40, .62), shade("#4d7a30", .7), top=.94, tex="grass", lit=True); [clump_(m, x, y, z) for x, y, z in ((-.34, -.06, .42), (0, .05, .46), (.34, -.03, .43), (-.18, .02, .24), (.20, -.04, .22))]
-def clump_(m, x, y, z): m.ball((x, y, z), .30, shade("#5a8a34", m.rng.uniform(.88, 1.1)), (1, .92, .9), 1, .1, mat="leaf", tex="leaves")
-@new
 def bollard(m): m.lathe([(.16, 0), (.15, .10), (.115, .14), (.105, .58), (.135, .62), (.135, .70), (.06, .80), (.01, .82)], ST, 9)
 # --- inside
 @new
-def wall_shelf(m): m.box((0, .10, 1.55), (.96, .26, .05), WD); [m.poly([(-.03, 1.30), (.03, 1.30), (.03, 1.53), (-.03, 1.53)], .20, DW, pos=(x, .12, 0)) for x in (-.38, .38)]; [m.lathe([(.05, 0), (.075, .05), (.06, .12), (.035, .15), (.045, .17)], c, 8, (x, .10, 1.575)) for x, c in ((-.34, "#a8623a"), (-.17, "#4a7a8a"), (.02, "#8a7a4a"))]; [m.box((.20+.07*i, .11, 1.69+.01*(i % 2)), (.055, .18, .23+.02*(i % 2)), c) for i, c in enumerate(("#8a2f2f", "#2f5a8a", "#3f7a3a"))]
-@new
 def cauldron(m): m.lathe([(.10, .16), (.27, .24), (.33, .42), (.29, .58), (.33, .62), (.28, .62), (.27, .56)], IR, 11); m.cyl((0, 0, .55), .27, .27, .01, "#5f8a3a", 11, lit=True); [m.cyl((math.cos(a)*.24, math.sin(a)*.24, .12), .025, .030, .26, IR, 5) for a in (.5, 2.6, 4.7)]; [m.cyl((0, 0, .06), .05, .04, .62, dye("#4a3626", "bark"), 6, (90, 0, a)) for a in (20, 80, 140)]; [m.ball((x, y, .57), .035, "#8ab85a", (1, 1, .5), lit=True) for x, y in ((.08, .05), (-.1, .08), (.02, -.12))]
-@new
-def candle_stand(m): m.cyl((0, 0, 0), .15, .10, .05, IR, 8, base=True); m.cyl((0, 0, .05), .022, .018, 1.15, IR, 6, base=True); m.ring((0, 0, 1.20), .15, .014, IR, 10, 4); [(m.cyl((math.cos(a)*.15, math.sin(a)*.15, 1.21), .024, .022, .12, "#f0e8d0", 6, base=True, tex="flat"), m.ball((math.cos(a)*.15, math.sin(a)*.15, 1.365), .022, "#ffd060", (1, 1, 1.9), mat="flame", lit=True)) for a in (.5, 2.6, 4.7)]
 @new
 def tent(m):
     """Canvas over a ridge pole: it sags between the poles, flares at the foot, and has been mended. The way in is at the front (-y)."""

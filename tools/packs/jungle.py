@@ -273,7 +273,9 @@ def props(P, g):
     def tree_slide(m): m.ao = .4; m.cyl((0, .35, 0), .11, .08, 2.5, ROOT, 7, base=True); m.cyl((0, -.8, 2.06), .02, .02, 2.5, ROPE, 5, (80, 0, 0)); m.cyl((0, -.2, 2.08), .09, .09, .07, "#6d7076", 9, (0, 90, 0)); m.box((0, -.2, 1.68), (.56, .06, .06), PLANK); [m.cyl((x, -.2, 1.88), .012, .012, .4, ROPE, 4, (0, a, 0)) for x, a in ((-.12, 34), (.12, -34))]; m.box((0, .1, .05), (.9, .9, .10), PLANK2)
     # ------------------------------------------------------------ Camp Nearly and the harbour
     @prop
-    def piano(m): m.ao = .6; c = "#3a2a22"; m.poly([(-.75, 0), (.75, 0), (.75, .5), (.3, .95), (-.1, 1.25), (-.75, 1.3)], .34, c, pos=(0, -.55, .82), rot=(90, 0, 0), tex="grain"); m.box((0, -.72, .78), (1.5, .34, .12), c); m.box((0, -.76, .85), (1.36, .22, .03), "#efeadb"); [m.box((-.62+i*.1, -.70, .875), (.045, .13, .03), "#15120f") for i in range(13) if i % 7 not in (2, 6)]; [m.cyl((x, y, 0), .07, .05, .66, c, 7, base=True) for x, y in ((-.62, -.5), (.62, -.5), (-.4, .55))]; m.box((-.3, .1, 1.32), (.9, 1.1, .04), c, (0, -38, 0)); frond(m, (.3, .1, .95), .7, .6, .1, .4, .3, "#5a9a3a"); frond(m, (.3, .1, .95), 2.2, .5, .1, .4, .3, "#5a9a3a"); moss(m, (.5, -.3, 1.0), .16)
+    def j_piano(m):
+        """The same as anybody's, but something has moved in."""
+        P["piano"](m); frond(m, (.3, .1, .95), .7, .6, .1, .4, .3, "#5a9a3a"); frond(m, (.3, .1, .95), 2.2, .5, .1, .4, .3, "#5a9a3a"); moss(m, (.5, -.3, 1.0), .16)
     @prop
     def bathtub(m): m.ao = .6; m.loft([oval((0, 0, z), rx, ry, 14, 2.4) for z, rx, ry in ((.14, .55, .28), (.35, .72, .38), (.62, .80, .44), (.66, .86, .48), (.62, .74, .38))], ["#e8e4da", "#dcd8ce", "#f0ece4", "#c8c4ba"], tex="flat", caps=(True, False)); m._add([(math.cos(k*.524)*.74, math.sin(k*.524)*.38, .54) for k in range(12)], [tuple(range(12))], "#8fc0c8"); [m.ball((x, y, .10), .08, "#c9a23a") for x in (-.5, .5) for y in (-.24, .24)]; m.cyl((.72, 0, .72), .03, .03, .22, "#c9a23a", 6); [m.ball((x, y, .56), .06, "#f4f8f8") for x, y in ((-.2, .1), (-.05, -.12), (.1, .05), (.3, -.05))]
     @prop
@@ -281,8 +283,6 @@ def props(P, g):
     @prop
     def camp_easel(m): m.ao = .4; [m.box((x, y, .8), (.05, .05, 1.65), WOODY, (r1, r2, 0)) for x, y, r1, r2 in ((-.32, 0, 6, 8), (.32, 0, 6, -8), (0, .3, -16, 0))]; m.box((0, -.10, 1.05), (.95, .04, .72), "#efe6cf", (6, 0, 0)); [m.box((x, -.135, z), (w, .02, h), c, (6, r, 0)) for x, z, w, h, c, r in ((-.2, 1.1, .3, .05, "#6a4a3a", 0), (.15, 1.0, .05, .3, "#6a4a3a", 0), (.15, 1.2, .24, .05, "#a8433a", 45), (-.22, .9, .4, .03, "#4a4a5a", 0))]
     WOODY = "#8a6038"
-    @prop
-    def umbrella_stand(m): m.ao = .4; m.lathe([(.18, 0), (.24, .45), (.20, .45), (.17, .1)], TERRA, 9); [m.cyl((math.cos(a)*.08, math.sin(a)*.08, .1), .02, .05, .85, c, 6, (math.sin(a)*-8, math.cos(a)*8, 0), base=True) for a, c in ((0, "#2f3f5a"), (1.3, "#5a2f3a"), (2.6, "#2f4a3a"), (3.9, "#3a3a3a"), (5.2, "#6a5a2a"))]
     @prop
     def sluice(m):
         """The expedition's own dam gate, with the wheel that works it. Two tiles wide."""

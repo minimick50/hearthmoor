@@ -269,3 +269,8 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **No two in a row**: `MapData.MAKES` says of which things there's more than one make (beds, pictures, hangings, gravestones, bookshelves, rugs), and `_sort_decor` deals them out. Everything else still calls them by the plain name. Rugs go by the house, so that two in one room match.
 - Hangings and banners are the same on both sides (`both` in `street.py`), because some are hung with their backs to the room.
 - **`tools/squeeze.py`** packs the imported models again before every build (the release script runs it). Godot does it in pieces of 4 KB. As one piece they take a sixth less room, and they're the same to the last bit: 5 MB off every download, and off what the browser has to fetch.
+
+### 6.23: the things people work at
+
+- `tools/packs/workrooms.py`: loom, sawmill, workbench, piano, armchair, wall shelf, umbrella pot, hat stand, candle stand, torch, pillar and hedge, designed again. The piano that has plants in it is `j_piano`, and only the jungle has it. Gorse (`moor.py`) is made of leaves now.
+- **The Quiet Hall** has walls of split logs (`hall_wall`). It had a ring of pillars with the dark showing between them. `Plot.cave_walls` turns `hall_wall` by quarters, because it's square.

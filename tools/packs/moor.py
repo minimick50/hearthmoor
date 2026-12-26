@@ -12,10 +12,16 @@ def props(P, g):
         return f
     P["heather_a"] = heather(("#a86ab0", "#9458a4", "#bb82bc", "#8a5098"), 17); P["heather_b"] = heather(("#b8789c", "#a4648c", "#c890ac", "#9a6a8a"), 14)
     def gorse(m):
-        m.ao = .4; m.smooth = 0; r = m.rng
-        for x, y, z, s in ((0, 0, .26, .32), (.27, .09, .20, .23), (-.24, .13, .22, .25), (.04, -.24, .18, .22), (-.08, .26, .20, .20)): m.ball((x, y, z), s, ("#4c5c2c", "#566832")[int(s*100) % 2], (1, 1, .92), 1, .24)
-        for k in range(17):
-            a = k*2.4; q = (k+.5)/17; t = math.acos(1-q*1.15); d = .37; x, y, z = math.cos(a)*math.sin(t)*d, math.sin(a)*math.sin(t)*d, .24+math.cos(t)*.30; s = r.uniform(.045, .072); m.box((x, y, z), (s, s, s*.8), ("#f0c030", "#f8d858", "#e0a820")[k % 3], (k*37 % 60, k*23 % 50, k*41 % 90), top=.5)
+        """Prickles all the way through, and in flower whenever it feels like it, which is always."""
+        import math; from mathutils import Vector; from nature import clump
+        m.ground = True; m.grad = (.62, 1.10); C = "#5d7f34"; r = m.rng; B = (((0, 0, .32), .44, .86), ((.33, .13, .22), .30, .84), ((-.29, -.17, .20), .28, .84), ((.05, -.30, .16), .23, .82))
+        for k, (at, q, flat) in enumerate(B): clump(m, at, q, shade(C, (1.0, 1.10, .88, 1.04)[k]), flat, .15)
+        for k in range(46):     # spines, standing out all round the edge
+            at, q, flat = B[(0, 1, 0, 2, 0, 3)[k % 6]]; a = 2.4 * k; e = .15 + 1.2 * r.random(); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); c = Vector(at) + Vector((d.x, d.y, d.z * flat)) * q * .98; u = d.cross(Vector((0, 0, 1))).normalized() * .020; l = r.uniform(.07, .13)
+            m._add([c - u, c + u, c + d * l], [(0, 1, 2), (2, 1, 0)], shade(C, r.uniform(1.0, 1.3)), tex="flat")
+        for k in range(58):     # flowers, in the light
+            at, q, flat = B[(0, 0, 1, 0, 2, 3)[k % 6]]; a = 2.4 * k + .7; e = .10 + 1.35 * r.random(); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); c = Vector(at) + Vector((d.x, d.y, d.z * flat)) * q * 1.05
+            m.ball(tuple(c), r.uniform(.022, .036), r.choice(["#f4c62e", "#f8d84a", "#eab022"]), (1, 1, .85), 1 if k % 3 == 0 else 0, tex="flat") if k % 3 == 0 else m._add([c + Vector((math.cos(b + a) * .034, math.sin(b + a) * .034, 0)) if n < 3 else c + d * .038 for n, b in enumerate((0, 2.09, 4.19, 0))], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], ("#f4c62e", "#f8d84a")[k % 2], tex="flat")
     P["gorse"] = gorse
     # ------------------------------------------------ the Pit
     def stand(m):

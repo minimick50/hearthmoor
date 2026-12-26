@@ -50,7 +50,7 @@ func cave_walls(model := "cavewall", lo := 1.0, hi := 1.25) -> void:
 			if not g(x + d.x, z + d.y) in [T.VOID, T.WATER]:
 				var turn := rng.randf_range(0, 360)
 				var big := rng.randf_range(lo, hi)
-				if model != "cavewall": put(model, x + 0.5, z + 0.5, turn, big); break
+				if model != "cavewall": put(model, x + 0.5, z + 0.5, snappedf(turn, 90.0) if model == "hall_wall" else turn, big); break
 				# What people have built is square and stands in line. Rock lies as it likes.
 				var kind := _wall_for(x, z)
 				var pick := absi(hash(Vector2i(x0 + x, z0 + z)))

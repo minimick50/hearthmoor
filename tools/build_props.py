@@ -112,8 +112,6 @@ def cavewall(m): m.ball((0,0,.7),.78,"#4a464b",(1,1,1.5),1,.12); m.ball((.2,.2,1
 def tower_top(m): m.cyl((0,0,0),1.75,0,2.2,"#8a3b2e",8,base=True); m.cyl((0,0,2.1),.03,.03,.9,WOOD,4,base=True); m.box((.3,0,2.8),(.6,.03,.3),"#c9a23a")
 # --- furniture and stations
 @prop
-def loom(m): m.box((-.45,0,.7),(.1,.5,1.4),DWOOD); m.box((.45,0,.7),(.1,.5,1.4),DWOOD); m.box((0,0,1.35),(1,.12,.1),WOOD); m.box((0,0,.4),(1,.12,.1),WOOD); m.box((0,0,.88),(.7,.03,.9),"#b04a4a")
-@prop
 def tanning_rack(m):
     m.box((-.45,0,.65),(.08,.08,1.3),DWOOD); m.box((.45,0,.65),(.08,.08,1.3),DWOOD); m.box((0,0,1.26),(1,.08,.08),WOOD); m.poly([(-.3,.3),(.3,.3),(.38,.8),(.25,1.2),(-.25,1.2),(-.38,.8)],.04,"#b98a5a")
 @prop
@@ -170,8 +168,6 @@ def bed_b(m): bed(m,1)
 def bed_c(m): bed(m,2)
 @prop
 def bed_d(m): bed(m,3)
-@prop
-def torch(m): m.cyl((0,0,0),.05,.06,1.3,DWOOD,5,base=True); m.cyl((0,0,1.3),.1,.13,.15,IRON,6,base=True); m.flame((0,0,1.38),.13,.5)
 @prop
 def ladder(m): m.box((-.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); m.box((.25,0,1.2),(.08,.08,2.6),WOOD,(12,0,0)); [m.box((0,.26-i*.085*1.0-.0,.2+i*.4),(.5,.06,.06),DWOOD) for i in range(6)]
 @prop
@@ -265,9 +261,6 @@ def cobweb(m): [m.box((0,0,.6),(1.2,.02,.03),"#d8d8d8",(0,a,0)) for a in(0,45,90
 
 # --- timber yard and house
 PW=dict(normal="#b98d58",oak="#c99a5a",willow="#a9a266",maple="#c4703f",yew="#8f4f33",elder="#6f93ab",kingswood="#8a3f2c")
-@prop
-def sawmill(m):
-    m.box((0,0,.42),(1.9,.8,.1),WOOD); [m.box((x,y,.2),(.12,.12,.4),DWOOD) for x in(-.8,.8) for y in(-.3,.3)]; m.cyl((.15,0,.55),.36,.36,.03,"#c3c8cc",14,(90,0,0)); m.cyl((.15,0,.55),.07,.07,.06,IRON,6,(90,0,0)); m.cyl((-.5,0,.6),.16,.16,.9,"#8a5f35",7,(0,90,0)); m.cyl((-.955,0,.6),.13,.13,.02,"#d9b780",7,(0,90,0)); m.box((.65,.12,.5),(.7,.3,.06),PW["normal"]); m.box((.68,.1,.56),(.7,.3,.06),PW["oak"])
 @prop
 def lumber_pile(m):
     for r in range(3):

@@ -168,7 +168,7 @@ static func _camp(p: Plot) -> void:
 	p.obj("bank_chest", 21, 58, 1)
 	p.obj("society_board", 33, 63, 2)
 	p.obj("verge_can", 38, 60, 0)
-	for a: Array in [["map_table", 24.5, 57.5, 0], ["piano", 37.5, 55.5, -40], ["bathtub", 20.5, 62.0, 80], ["umbrella_stand", 31.5, 54.5, 0], ["camp_easel", 37.5, 58.5, -30], ["crate_stack", 26.5, 55.5, 10], ["bench", 28.5, 61.5, 90], ["bench", 31.5, 58.5, 0], ["barrel_group", 22.5, 64.5, 0], ["cauldron", 32.5, 61.5, 0], ["woodpile", 28.5, 64.5, 0], ["washing", 39.5, 63.5, 60], ["hang_lamp", 27.5, 58.5, 0], ["hang_lamp", 34.5, 60.5, 180], ["bookshelf", 39.4, 57.5, 90], ["chair", 36.5, 57.0, 200], ["chair", 23.4, 58.6, 30], ["trough", 20.5, 65.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
+	for a: Array in [["map_table", 24.5, 57.5, 0], ["j_piano", 37.5, 55.5, -40], ["bathtub", 20.5, 62.0, 80], ["umbrella_stand", 31.5, 54.5, 0], ["camp_easel", 37.5, 58.5, -30], ["crate_stack", 26.5, 55.5, 10], ["bench", 28.5, 61.5, 90], ["bench", 31.5, 58.5, 0], ["barrel_group", 22.5, 64.5, 0], ["cauldron", 32.5, 61.5, 0], ["woodpile", 28.5, 64.5, 0], ["washing", 39.5, 63.5, 60], ["hang_lamp", 27.5, 58.5, 0], ["hang_lamp", 34.5, 60.5, 180], ["bookshelf", 39.4, 57.5, 90], ["chair", 36.5, 57.0, 200], ["chair", 23.4, 58.6, 30], ["trough", 20.5, 65.5, 0]]: p.put(a[0], a[1], a[2], a[3], 1, 0, true)
 	p.put("banner", 27.5, 62.5, 0, 1, 0, true)
 
 # ---------------------------------------------------------------- ruins and the temple
