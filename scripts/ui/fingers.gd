@@ -2,7 +2,7 @@ class_name Fingers
 extends Node
 ## Fingers on a phone or tablet, turned into the mouse that the rest of the game knows about.
 ## Tap: a click. Press and hold: the right-click menu, and whatever a mouse would be told if it rested there. Drag on the world: turn the camera. Two fingers: zoom.
-## Drag on a window, a list or an item: the same as dragging it with the mouse.
+## Drag on a window or an item: the same as dragging it with the mouse. Drag a list: it goes with the finger, and after a flick it runs on for a while.
 
 const HOLD := 420      # thousandths of a second
 ## A hold also has to last this many frames. On a slow phone the first movement of a drag can arrive late.
@@ -33,6 +33,11 @@ var _frames := 0
 var _mode := ""
 var _gap := 0.0
 var _list: ScrollContainer
+## How fast the list is going, in dots a second, and where it has got to. The list itself only knows whole dots.
+var _speed := 0.0
+var _reel := 0.0
+var _moved := 0
+var _seen := 0
 var _tip: PanelContainer
 
 func _init(m: Node3D) -> void: main = m
@@ -53,6 +58,9 @@ func _input(ev: InputEvent) -> void:
 func _down(i: int, p: Vector2) -> void:
 	if is_instance_valid(_tip): _tip.queue_free()
 	_at[i] = p
+	# A finger on a list that's still running stops it, and presses nothing.
+	var running := absf(_speed) > 0.0
+	_speed = 0.0
 	if _at.size() == 1:
 		_start = p
 		_since = Time.get_ticks_msec()
@@ -60,7 +68,9 @@ func _down(i: int, p: Vector2) -> void:
 		_mode = "down"
 		# A tap beside an open menu puts it away, and does nothing else.
 		if Game.hud and Game.hud.menu_open() and not Game.hud.menu.get_global_rect().grow(6).has_point(p): Game.hud.menu.visible = false; _mode = "done"
-		else: _point(p)
+		else:
+			_point(p)
+			if running and is_instance_valid(_list) and _list.is_visible_in_tree() and _list.get_global_rect().has_point(p): _mode = "held"
 	elif _at.size() == 2:
 		if _mode == "drag": _button(MOUSE_BUTTON_LEFT, false, _start)
 		_mode = "pinch"
@@ -78,14 +88,15 @@ func _move(i: int, p: Vector2, by: Vector2) -> void:
 			if main.playing and not Scene.playing and not Game.hud.mouse_over_ui(_start) and not Game.hud.menu_open(): _mode = "turn"; return
 			# Up or down over a list scrolls it, wherever the finger is. Sideways picks up what is under it, to move it to a tab of the bank.
 			_list = _list_at() if absf(p.y - _start.y) > absf(p.x - _start.x) else null
-			if _list != null: _mode = "scroll"; _list.scroll_vertical -= int(p.y - _start.y); return
+			if _list != null: _begin_scroll(p.y - _start.y); return
 			_mode = "drag"
 			_button(MOUSE_BUTTON_LEFT, true, _start)
 			_point(p, p - _start, MOUSE_BUTTON_MASK_LEFT)
 		"turn":
 			main.yaw -= by.x * 0.35
 			main.pitch += by.y * 0.25
-		"scroll": if is_instance_valid(_list): _list.scroll_vertical -= roundi(by.y)
+		"held": if p.distance_to(_start) >= SLIP: _begin_scroll(p.y - _start.y)
+		"scroll": _scroll(by.y)
 		"drag": _point(p, by, MOUSE_BUTTON_MASK_LEFT)
 		"pinch":
 			if _at.size() < 2: return
@@ -101,9 +112,38 @@ func _move(i: int, p: Vector2, by: Vector2) -> void:
 			else: main.zoom = clampf(main.zoom * _gap / g, 5.0, 30.0 if Game.aboard else 24.0)
 			_gap = g
 
-## The list under the finger, if it is longer than the space it has.
+func _begin_scroll(by: float) -> void:
+	_mode = "scroll"
+	_reel = _list.scroll_vertical
+	_speed = 0.0
+	_moved = Time.get_ticks_usec()
+	_scroll(by)
+
+func _scroll(by: float) -> void:
+	if not is_instance_valid(_list): return
+	var now := Time.get_ticks_usec()
+	var t := clampf((now - _moved) / 1000000.0, 0.004, 0.1)
+	_moved = now
+	_seen = Engine.get_process_frames()
+	_speed = lerpf(_speed, -by / t, 0.45)
+	_reel = clampf(_reel - by, 0.0, _end())
+	_list.scroll_vertical = roundi(_reel)
+
+func _end() -> float: return maxf(0.0, _list.get_v_scroll_bar().max_value - _list.get_v_scroll_bar().page)
+
+## The list after a flick: it runs on, slower and slower, until it stops or comes to its end.
+func _run_on(delta: float) -> void:
+	if not is_instance_valid(_list) or not _list.is_visible_in_tree(): _speed = 0.0; return
+	_reel += _speed * delta
+	_speed *= exp(-delta * 2.4)
+	if _reel <= 0.0 or _reel >= _end() or absf(_speed) < 24.0: _speed = 0.0
+	_reel = clampf(_reel, 0.0, _end())
+	_list.scroll_vertical = roundi(_reel)
+
+## The list under the finger, if it is longer than the space it has. A finger on its scroll bar drags the bar.
 func _list_at() -> ScrollContainer:
 	var c: Node = get_viewport().gui_get_hovered_control()
+	if c is ScrollBar: return null
 	while c != null and not c is ScrollContainer: c = c.get_parent()
 	var l := c as ScrollContainer
 	return l if l != null and l.get_v_scroll_bar().max_value > l.get_v_scroll_bar().page + 1.0 else null
@@ -115,9 +155,12 @@ func _up(i: int, p: Vector2) -> void:
 			_button(MOUSE_BUTTON_LEFT, true, p)
 			_button(MOUSE_BUTTON_LEFT, false, p)
 		"drag": if _at.is_empty(): _button(MOUSE_BUTTON_LEFT, false, p)
+		# A finger that rested before it was lifted didn't flick. On a slow phone one picture can take as long as a rest.
+		"scroll": if (Time.get_ticks_usec() - _moved > 90000 and Engine.get_process_frames() - _seen > 2) or absf(_speed) < 160.0: _speed = 0.0
 	_mode = "" if _at.is_empty() else "done"
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _speed != 0.0 and _mode != "scroll": _run_on(delta)
 	if _mode != "down": return
 	_frames += 1
 	if _frames < FRAMES or Time.get_ticks_msec() - _since < HOLD: return

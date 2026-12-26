@@ -6,6 +6,8 @@ var main: Node3D
 var passed := 0
 var failed := 0
 var said: Array[String] = []
+## With HANDS=fingers the same things are done on a phone: every click is a tap, every right click a press and hold, and nothing rests anywhere.
+var fingers := OS.get_environment("HANDS") == "fingers"
 
 func _ready() -> void: run.call_deferred()
 
@@ -25,6 +27,7 @@ func until(cond: Callable, secs := 20.0) -> bool:
 	return cond.call()
 
 func move(at: Vector2) -> void:
+	if fingers: return
 	var m := InputEventMouseMotion.new()
 	m.position = at
 	m.global_position = at
@@ -33,6 +36,7 @@ func move(at: Vector2) -> void:
 	await frames(3)
 
 func press(at: Vector2, button := MOUSE_BUTTON_LEFT, down := true) -> void:
+	if fingers and button == MOUSE_BUTTON_LEFT: await finger(0, at, down); return
 	var e := InputEventMouseButton.new()
 	e.position = at
 	e.global_position = at
@@ -43,6 +47,7 @@ func press(at: Vector2, button := MOUSE_BUTTON_LEFT, down := true) -> void:
 	await frames(2)
 
 func click(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	if fingers and button == MOUSE_BUTTON_RIGHT: await hold(at); return
 	await move(at)
 	await press(at, button)
 	await press(at, button, false)
@@ -134,6 +139,10 @@ func run() -> void:
 	var i := a.find("--clicks")
 	var parts: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["walk", "items", "people", "fight", "save", "build", "hunt", "sail", "ui", "touch", "market", "talk", "still"])
 	await title()
+	if fingers:
+		Settings.write("ui_size", 125)
+		Settings.apply()
+		await frames(8)
 	for part in parts: await call(part)
 	print("TOTAL %d passed, %d failed" % [passed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
@@ -401,7 +410,7 @@ func save() -> void:
 	await press_button("New game")
 	await press_button("Play")
 	check(not main.playing, "New game asks first when there is a save")
-	await press_button("Click again to replace Wanda")
+	await press_button(Fingers.words("Click again to replace Wanda"))
 	check(main.playing and Game.xp.woodcutting == 0.0, "New game starts over")
 	# A damaged save must not crash or wipe anything.
 	main.playing = false
@@ -453,6 +462,8 @@ func build() -> void:
 	check(await until(func() -> bool: return Placing.on(), 4.0), "and it wants to know where")
 	var goes := Vector2i(71, 38)
 	await click(ground(goes))
+	# The first tap shows how it would stand there, and the second puts it down.
+	if fingers: check(Placing.on() and Placing.one.at == goes, "a tap shows where it would stand"); await click(ground(goes))
 	check(await until(func() -> bool: return not Placing.on(), 4.0) and House.place_of("chair")[0] == goes.x and House.place_of("chair")[1] == goes.y, "a click puts it down: %s" % [House.place_of("chair")])
 	if await click_entity(spot("chair"), "Sit-in", MOUSE_BUTTON_RIGHT): await menu_pick("Move")
 	check(await until(func() -> bool: return Placing.on(), 4.0), "it can be picked up again")
@@ -471,7 +482,7 @@ func build() -> void:
 func talk() -> void:
 	var p: Player = Game.player
 	var l: ChatLine = main.hud.line
-	check(l.is_visible_in_tree() and not l.busy() and l.box.placeholder_text == "Press Enter to talk", "there's somewhere to talk")
+	check(l.is_visible_in_tree() and not l.busy() and l.box.placeholder_text == ("Tap here to talk" if fingers else "Press Enter to talk"), "there's somewhere to talk")
 	await key(KEY_ENTER); check(l.busy() and main.hud.typing() and l.box.text == "", "Enter begins")
 	var yaw: float = main.yaw; await write("wad g 12")
 	check(l.box.text == "wad g 12" and main.yaw == yaw and not main.hud.windows.any_open(), "letters are only letters: '%s'" % l.box.text)
@@ -632,7 +643,7 @@ func ui() -> void:
 	Settings.apply()
 	await frames(6)
 	hud.show_tab("stats")
-	await click(mid(hud.tab_buttons["inv"]) * 1.25)
+	await click(mid(hud.tab_buttons["inv"]) * (1.0 if fingers else 1.25))
 	check(hud.tab == "inv", "tabs work at 125%")
 	await jump(Vector2i(63, 70))
 	var t := Game.player.tile + Vector2i(1, 2)
@@ -767,8 +778,32 @@ func touch() -> void:
 	await slide(0, c + Vector2(-20, 60), c + Vector2(-20, -70))
 	await finger(0, c + Vector2(-20, -70), false)
 	check(list.scroll_vertical > 60 and hud.windows.win == null, "a finger scrolls a list, by %d" % list.scroll_vertical)
+	# A flick runs on. The next touch stops it, and presses nothing. A finger that rests first doesn't flick.
+	hud.windows.open_exchange()
+	await frames(10)
+	var many: ScrollContainer = null
+	for l: ScrollContainer in hud.windows.win.find_children("*", "ScrollContainer", true, false):
+		if many == null or l.get_v_scroll_bar().max_value > many.get_v_scroll_bar().max_value: many = l
+	c = mid(many)
+	await finger(0, c + Vector2(0, 60), true)
+	await slide(0, c + Vector2(0, 60), c + Vector2(0, -60), 5)
+	await finger(0, c + Vector2(0, -60), false)
+	var gone := many.scroll_vertical
+	check(await until(func() -> bool: return many.scroll_vertical > gone + 20, 2.0), "a flick runs on, from %d to %d" % [gone, many.scroll_vertical])
+	var picked: int = hud.windows.win.get_instance_id()
+	await finger(0, c, true)
+	gone = many.scroll_vertical
+	await finger(0, c, false)
+	await frames(8)
+	check(many.scroll_vertical == gone and hud.windows.win != null and hud.windows.win.get_instance_id() == picked, "a touch stops it, at %d, and presses nothing" % gone)
+	hud.close_windows()
 
 func drag(a: Vector2, b: Vector2) -> void:
+	if fingers:
+		await finger(0, a, true)
+		await slide(0, a, b)
+		await finger(0, b, false)
+		return
 	await move(a)
 	await press(a)
 	for i in 8:
@@ -819,6 +854,8 @@ func market() -> void:
 	check(absf(main.yaw - yaw) < 0.01, "and doesn't turn the camera")
 	await click(cell.call(0))
 	check(m.offer.get("id", "") == "yew_logs", "a click picks it")
+	# Nobody wants the keyboard of a phone to jump up by itself, so there you tap the box first.
+	if fingers: await click(mid(m._parts.qty))
 	await write("250")
 	check(int(m.offer.get("qty", 0)) == 250, "how many can be typed straight away: %d" % m.offer.get("qty", 0))
 	await click(mid(m._parts.go))
@@ -831,6 +868,7 @@ func market() -> void:
 	await key(KEY_ENTER)
 	check(m.offer.get("id", "") == "shark", "Enter takes the best match, spelled badly: %s" % m.offer.get("id", "nothing"))
 	await press_button("Back to the list")
+	if fingers: await click(mid(m._box))
 	for k in 12: await key(KEY_BACKSPACE)
 	# Selling, out of the bank.
 	await press_button("Sell")
