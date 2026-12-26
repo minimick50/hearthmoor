@@ -51,10 +51,19 @@ func _tide() -> void:
 	var near := Rect2i(-20, -20, 102, 82).has_point(at)
 	_show_water(near)
 	if not near or Quest.done("low_road") or Game.aboard or not road().has(at): return
-	if _high(at): _safe = p.tile; return
 	var turn := Game.ticks % TIDE
+	if _high(at):
+		_safe = p.tile
+		if turn == 0 and Quest.started("low_road"): Game.say("The second bell rings. The road's dry, for the next %d seconds." % tide_left(), Color("#1a3a8a"))
+		return
 	if turn == DRY - 10: Game.say("The third bell rings. The water is coming back.", Color("#1a3a8a"))
 	if not tide_in() or p.dying: return
+	# With wet feet, and no further in than that, anybody turns round.
+	if _safe != Vector2i.ZERO and maxi(absi(p.tile.x - _safe.x), absi(p.tile.y - _safe.y)) <= 3:
+		if p.path.is_empty() or p.path[-1] != _safe:
+			p.walk_to(_safe)
+			Game.say("That's as far as your boots go. The road will be dry in %s." % Count.many(maxi(1, tide_left()), "second"), Color("#1a3a8a"))
+		return
 	p.teleport(_safe if _safe != Vector2i.ZERO else Map.ROAD_AT + Vector2i(14, 1))
 	p.hurt(mini(3, Game.hp - 1))
 	Sfx.play("splashspell")

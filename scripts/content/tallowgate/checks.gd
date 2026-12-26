@@ -26,6 +26,10 @@ static func run(k: Pack, t: Node) -> void:
 	p.teleport(Vector2i(26, 124))
 	t.ticks(30)
 	t.check(p.tile == Vector2i(28, 115) and Game.hp < 10, "the tide washes you back, ended at %s" % p.tile)
+	Game.hp = 10; Game.ticks = 125 * 45 + 60
+	p.walk_to(Vector2i(28, 122)); t.ticks(12)
+	t.check(p.tile == Vector2i(28, 115) or p.dist(Vector2i(28, 115)) <= 2 and Game.hp == 10, "somebody who only gets their feet wet turns round, at %s" % p.tile)
+	t.check(w.npcs.all(func(n: Npc) -> bool: return n.def.get("level", 0) < 2 or maxi(absi(n.spawn.x - 28), absi(n.spawn.y - 115)) > 4), "and nothing bites while they wait")
 	Game.ticks = 125 * 50 - 1
 	Game.energy = 100.0
 	Game.running = true

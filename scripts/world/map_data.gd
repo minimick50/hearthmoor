@@ -677,10 +677,10 @@ func _near(x: int, z: int, t: int) -> bool:
 func _crabs() -> void:
 	var p := plot("Pincer Beach", 5, 106, 38, 15)
 	p.blob(19, 8.5, 16, 4.6, T.SAND, 0.12, T.WATER); p.blob(19, 8.5, 14, 3.6, T.SAND, 0.12, T.GRASS)
-	for c: Array in [[11, 8], [17, 10], [23, 8], [29, 10]]: _ring_of("sand_crab", p.at(c[0], c[1]))
+	for c: Array in [[11, 8], [17, 10], [29, 10], [38, 10]]: _ring_of("sand_crab", p.at(c[0], c[1]))
 	p.dress(["boulder", "grass_tuft", "reeds"], 4, 3, 30, 11, 14, [T.SAND], false, 0.3, 0.7)
 	p.label("Pincer Beach", 19, 9)
-	p.area("Pincer Beach", 2, 4, 34, 11)
+	p.area("Pincer Beach", 2, 4, 39, 11)
 	for c: Array in [[114, 18], [117, 24], [143, 95], [144, 112]]: _ring_of("rock_crab", Vector2i(c[0], c[1]))
 
 func _ring_of(id: String, c: Vector2i) -> void: for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: npc(id, c.x + d.x, c.y + d.y, 0)
