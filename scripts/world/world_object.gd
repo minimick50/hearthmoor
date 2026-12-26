@@ -244,13 +244,14 @@ func refresh_patch() -> void:
 		var r: Dictionary = b.rows[i]
 		if r.is_empty(): continue
 		var k := int(Farming.along(r) * 2.0)
-		_row(["row_0", "row_1", "row_2"][k], i, null)
-		if k == 2: _row("row_fruit", i, Models.tinted(Color(DB.items[String(DB.CROPS[r.s].gives).trim_prefix("grimy_")].col)))
+		_row("row_0" if k == 0 else "crop_%s_%d" % [plant(r.s), k], i)
 
-func _row(m: String, i: int, paint: Material) -> void:
+## What a seed grows into, which is also what its picture is called. Muddy or clean, it's the same plant.
+static func plant(seed_id: String) -> String: return String(DB.CROPS[seed_id].gives).trim_prefix("grimy_")
+
+func _row(m: String, i: int) -> void:
 	var c := MeshInstance3D.new()
 	c.mesh = Models.prop(m)
-	if paint: c.material_override = paint
 	c.position = Vector3((i - 1) * 0.28, 0, 0)
 	mi.add_child(c)
 

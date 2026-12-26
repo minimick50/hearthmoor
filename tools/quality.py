@@ -63,7 +63,9 @@ if __name__ == "__main__":
     if what == "redone":
         for n in sys.argv[2:]:
             hit = [k for k in now if os.path.basename(k).rsplit(".", 1)[0] == n or k == n]
-            if not hit: sys.exit("nothing is called " + n)
+            old = [k for k in book if os.path.basename(k).rsplit(".", 1)[0] == n or k == n]
+            if not hit and not old: sys.exit("nothing is called " + n)
+            if not hit: [book.pop(k) for k in old]      # something else does its work now
             for k in hit: book[k] = now[k]
     if what == "record":
         for k, d in now.items():

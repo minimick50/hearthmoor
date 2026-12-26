@@ -164,29 +164,10 @@ def patch(m):
     B="#c9a23a"; m.box((0,0,.05),(.90,.86,.12),"#5a3d24",top=.95); [m.box((x,0,.13),(.15,.80,.07),"#4a3019",top=.6) for x in(-.28,0,.28)]; [m.box((s*.465,0,.075),(.035,.90,.09),DWOOD) for s in(-1,1)]
     for y,h in((.455,.46),(-.455,.27)): [m.cyl((x,y,0),.022,.020,h,B,5,base=True) for x in(-.465,.465)]; [m.box((x,y,h+.02),(.055,.055,.055),B,(0,0,45),top=.6) for x in(-.465,.465)]; m.box((0,y,h-.03),(.93,.026,.026),B); m.box((0,y,.15),(.93,.02,.02),B); [m.box((x,y,h/2+.06),(.016,.016,h-.18),B) for x in(-.30,-.15,0,.15,.30)]
     m.box((0,.375,.135),(.62,.13,.075),"#d8ccac",(8,0,0),top=.85); m.box((0,-.36,.118),(.92,.15,.035),"#a85a5a",tex="cloth"); [m.box((-.36+k*.18,-.36,.139),(.10,.10,.006),("#e0c890","#5a7a8a")[k%2],(0,0,45)) for k in range(5)]
-@prop
-def patch_weeds(m): patch(m); [m.cyl((math.cos(i*2.4)*.32,math.sin(i*2.4)*.32,.1),.07,0,.3+.04*(i%3),"#7d8f35",3,(10*math.sin(i),10*math.cos(i),0),base=True) for i in range(11)]
-def bedrow(m,st):
-    """One of the three rows in a garden bed: sprouts, then leaves, then more leaves."""
-    n,l,w,t=((3,.10,.014,38),(7,.19,.026,46),(11,.27,.032,56))[st]
-    for i in range(3):
-        y=-.22+i*.20
-        for k in range(n): a=k*2.4+i*.8; q=t*(.45+.55*((k*37)%10)/10); m.cyl((0,y,.15),w,.002,l*(.75+.25*((k*53)%10)/10),("#5d9a3e","#6fac48","#4f8a34","#83bd55")[k%4],4,(q*math.sin(a),q*math.cos(a),0),base=True)
-        if st: m.ball((0,y,.17),.030+.02*st,"#4f8a34",(1,1,.7),1)
 def crop_dead(m):
     patch(m)
     for i in range(6): x,y=(i%3-1)*.3,(i//3-.5)*.45; m.cyl((x,y,.12),.035,.098,.21,"#5d4a30",5,base=True); m.ball((x,y,.344),.098,shade("#5d4a30",1.12),(1,1,.8),1,.1)
 prop(crop_dead)
-@prop
-def row_0(m): bedrow(m,0)
-@prop
-def row_1(m): bedrow(m,1)
-@prop
-def row_2(m): bedrow(m,2)
-@prop
-def row_fruit(m):
-    for i in range(3):
-        for k in range(3): a=k*2.1+i*1.1; m.ball((math.cos(a)*.085,-.22+i*.20+math.sin(a)*.085,.20+.045*k),.040,"#ffffff" if k%2 else "#e8e8e8",(1,1,1.05),2)
 @prop
 def hurdle(m): m.box((-.46,0,.35),(.08,.3,.7),DWOOD); m.box((.46,0,.35),(.08,.3,.7),DWOOD); m.box((0,0,.62),(1,.08,.1),"#b5823a"); m.box((0,0,.34),(1,.06,.08),"#b5823a")
 @prop

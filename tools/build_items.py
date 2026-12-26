@@ -310,16 +310,18 @@ if __name__=="__main__":
     items={}
     for f in sorted(glob.glob(f"{ROOT}/data/items*.json")): items.update(json.load(open(f)))
     if len(sys.argv)>2 and sys.argv[2]=="new": items={i:d for i,d in items.items() if not os.path.exists(f"{ROOT}/assets/icons/{i}.png")}
+    if len(sys.argv)>2 and "," in sys.argv[2]: items={i:items[i] for i in sys.argv[2].strip(",").split(",")}      # only these
     reset(); sc=bpy.context.scene; cam=render_setup(sc)
     if n>1: sc.render.threads_mode="FIXED"; sc.render.threads=1
     for i,(id,d) in enumerate(items.items()):
         if i%n!=k: continue
-        fn,view=F[d["model"]]; m=Mesh(5); m.ground=False; m.ao=.5; m.aod=.15; m.grad=(1,1)
+        fn,view=F.get("="+id) or F[d["model"]]; m=Mesh(5)
+        if "="+id in F: m.share=True; m.jit=0      # it has a shape of its own; m.ground=False; m.ao=.5; m.aod=.15; m.grad=(1,1)
         for c in (d["col"],d["col2"]):
             if d["model"] in METALLIC: dye(c,"metal")
             elif d["model"] in WOODEN: dye(c,"grain")
-        fn(m,d["col"],d["col2"]); o=m.obj(id); export([o],f"{ROOT}/assets/items/{id}.glb")
-        if len(sys.argv)>2 and sys.argv[2]=="models": bpy.data.objects.remove(o); _tex.pop(d["col"],None); _tex.pop(d["col2"],None); continue
+        fn(m,d["col"],d["col2"]); o=m.obj(id); export([o],f"{ROOT}/assets/items/{'pet_basket' if id.startswith('pet_') else id}.glb")
+        if (len(sys.argv)>2 and sys.argv[2]=="models") or id.startswith("pet_"): bpy.data.objects.remove(o); _tex.pop(d["col"],None); _tex.pop(d["col2"],None); continue
         R=Euler([math.radians(a) for a in ((-90+0,0,0))]).to_matrix()
         # orient so the camera (looking down -Z) sees the item from its `view` elevation
         el,roll,yaw=view; R=(Euler((math.radians(-el),0,0)).to_matrix() @ Euler((0,0,math.radians(yaw))).to_matrix())

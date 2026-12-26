@@ -130,7 +130,8 @@ static func pack(a: Array) -> Array:
 	return a
 
 static func prop(id: String) -> Mesh: return mesh("res://assets/models/%s.glb" % id)
-static func item(id: String) -> Mesh: return mesh("res://assets/items/%s.glb" % id)
+## All pets are put down in the same basket.
+static func item(id: String) -> Mesh: return mesh("res://assets/items/%s.glb" % ("pet_basket" if id.begins_with("pet_") else id))
 
 static func _find(n: Node) -> MeshInstance3D:
 	if n is MeshInstance3D: return n

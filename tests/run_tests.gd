@@ -209,7 +209,7 @@ func test_rules() -> void:
 			People.ready()
 			var on: Array = People.dressed({"head": {"id": id, "qty": 1}}, Game.look)[0]
 			check(on.any(func(q: String) -> bool: return (q in People.HATS or q in People.COVERS_HAIR or q == "coif") and People.parts.has(q)), "%s shows when it is worn: %s" % [id, on])
-		check(ResourceLoader.exists("res://assets/icons/%s.png" % id) and ResourceLoader.exists("res://assets/items/%s.glb" % id), "item has icon and model: " + id)
+		check(ResourceLoader.exists("res://assets/icons/%s.png" % id) and Models.item(id) != null, "item has icon and model: " + id)
 	# Every item can be obtained somewhere.
 	var src := {"coins": 1, "burnt_food": 1, "weeds": 1, "crypt_key": 1, "hollow_crown": 1, "stolen_ledger": 1, "champion_cape": 1, "wheat": 1, "flax": 1, "wool": 1, "bucket_water": 1, "bucket_milk": 1, "leather": 1, "wolfhide": 1, "drakehide": 1}
 	for r in DB.recipes: src[r.out] = 1
@@ -810,6 +810,7 @@ func test_skills() -> void:
 	# Farming: every crop, from weeds to harvest.
 	for c: String in DB.CROPS:
 		var d: Dictionary = DB.CROPS[c]
+		for k in [1, 2]: check(ResourceLoader.exists("res://assets/models/crop_%s_%d.glb" % [WorldObject.plant(c), k]), "%s has a plant of its own, %s" % [c, ["", "half grown", "ready"][k]])
 		fresh()
 		for i in ["rake", "seed_dibber", "spade", "compost"]: Game.add_item(i)
 		Game.add_item(c, 3)

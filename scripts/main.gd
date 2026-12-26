@@ -15,7 +15,7 @@ var hover: Array = []
 var title_spin := true
 ## Where the camera looks during a scene: {at, yaw, pitch, zoom}. Empty the rest of the time.
 var scene_view: Dictionary = {}
-const TESTS := {"--test": "res://tests/run_tests.gd", "--shots": "res://tests/screenshots.gd", "--clicks": "res://tests/click_tests.gd", "--probe": "res://tests/probe.gd", "--look": "res://tests/look.gd"}
+const TESTS := {"--test": "res://tests/run_tests.gd", "--shots": "res://tests/screenshots.gd", "--clicks": "res://tests/click_tests.gd", "--probe": "res://tests/probe.gd", "--look": "res://tests/look.gd", "--portraits": "res://tests/portraits.gd"}
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
