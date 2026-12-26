@@ -1,12 +1,20 @@
 """Trees, rocks and plants. build_props.py calls install(P), and these take the place of its simpler versions."""
 from blender_lib import *
-import ores
+import ores, random
 BARK = dye("#6b4a2b", "bark"); DBARK = dye("#4a3626", "bark")
 N = {}
 def new(f): N[f.__name__] = f; return f
 
-def trunk(m, path, r, col, n=8, roots=.55, tex="bark"):
-    """A bent trunk whose foot spreads into roots."""
+def rooted(m, path, r, col, n, tex):
+    """A trunk that stands on its roots: they leave it at knee height, bend, and go under the grass."""
+    q = random.Random(int(r[0]*1000)); r0 = r[0]; A, B = Vector(path[0]), Vector(path[1]); z = min(r0*1.25, B.z*.62); at = lambda h: A.lerp(B, h/B.z)
+    R = tube([at(-.04), at(z*.30), at(z)]+list(path[1:]), [r0*1.10, r0*.93, r0*.25+r[1]*.75]+list(r[1:]), n, side=(0, 1, 0)); m.loft(R, lambda k, i: shade(col, .92+.10*((i*3+k) % 3)/2), tex=tex); K = 5 if r0 < .3 else 6
+    for i in range(K):
+        a = 2*math.pi*i/K+q.uniform(-.24, .24); b = a+q.uniform(-.42, .42); l = (r0*.80+.07)*q.uniform(.80, 1.20); d = lambda g, e, h: Vector((math.cos(g)*e, math.sin(g)*e, h)); P = [d(a, r0*.52, z*.92), d(a, r0*.98, z*.34), d((a+b)/2, r0+l*.52, r0*.16+.012), d(b, r0+l, -.03)]
+        m.loft(tube(P, [r0*.32, r0*.29, r0*.19, r0*.05], 6), shade(col, q.uniform(.84, .98)), tex=tex)
+def trunk(m, path, r, col, n=8, roots=None, tex="bark"):
+    """A bent trunk. It stands on roots of its own, unless it's said how far its foot spreads."""
+    if roots is None: rooted(m, path, r, col, max(n, 9), tex); return
     R = tube(path, r, n, side=(0, 1, 0)); c = Vector(path[0])
     for i, p in enumerate(R[0]): k = 1+roots*(.5+.5*math.cos(i*math.pi*2*4/n+.6)); q = p-c; R[0][i] = c+Vector((q.x*k, q.y*k, -.04))
     m.loft(R, lambda k, i: shade(col, .92+.10*((i*3+k) % 3)/2), tex=tex)
