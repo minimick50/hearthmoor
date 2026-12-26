@@ -40,9 +40,19 @@ void fragment() {
 	float r = ripple(vec2(w.x * 0.9, w.y * 1.35), TIME);
 	c += vec3(0.13, 0.16, 0.16) * bright * smoothstep(0.86, 0.98, r) * near * (0.45 + 0.55 * depth);
 	c -= vec3(0.03, 0.03, 0.02) * smoothstep(0.35, 0.0, r) * near;
-	// foam: a ragged band at the waterline and a thinner one behind it, breathing in and out
+	// The shallows: paler and clearer the nearer the land, with lines of foam that run up to it one after another, and fall to pieces on the way.
 	float rag = (noise(w * 2.6 + TIME * 0.15) - 0.5) * 0.22 + (noise(w * 6.0) - 0.5) * 0.10;
-	float k = s.x + rag + 0.045 * sin(TIME * 0.9 + w.x * 0.5 + w.y * 0.4);
-	float f = smoothstep(0.44, 0.50, k) * 0.80 + smoothstep(0.24, 0.28, k) * (1.0 - smoothstep(0.31, 0.36, k)) * 0.40;
-	ALBEDO = mix(c, foam, clamp(f, 0.0, 0.85)) * tone;
+	float k = s.x + rag * 0.6;
+	float f = 0.0;
+	if (k > 0.12) {
+		float in_ = smoothstep(0.22, 0.80, k);
+		c = mix(c, mix(shallow, foam, 0.46) * (1.0 + 0.10 * (r - 0.5)), in_ * 0.86);
+		float run = k * 4.2 - TIME * 0.20 + noise(w * 0.55) * 1.3;
+		float ph = fract(run);
+		float crest = smoothstep(0.0, 0.07, ph) * (1.0 - smoothstep(0.10, 0.42, ph)) * smoothstep(0.16, 0.42, k);
+		float torn = smoothstep(0.30, 0.62, noise(w * 3.4 + vec2(TIME * 0.12, -TIME * 0.09)) + 0.35 * noise(w * 9.0) - 0.45 * smoothstep(0.10, 0.42, ph));
+		float lace = smoothstep(0.80, 0.96, ripple(w * 1.7 + 5.0, TIME * 0.7)) * in_;
+		f = max(crest * torn * 0.90, lace * 0.42);
+	}
+	ALBEDO = mix(c, foam, clamp(f, 0.0, 0.88)) * tone;
 }

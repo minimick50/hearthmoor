@@ -284,3 +284,5 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **`Wary.sore`** tells somebody who is badly hurt what to click, six times in a game and never more.
 - **`Actions._article`** says what was made: some of it if it can't be counted, and without the word for what has just been done to it ("You cook a crab").
 - `tools/packs/yards.py`: boat, luggage, doors, mill, troughs, postboxes, jars, birdhouses, shrines, mine carts and ore heaps, designed again.
+- `tools/packs/rocks.py`: cave walls, boulders, basalt, sea stacks, ice, cairns and the mote doors, hewn with `ores.stone`.
+- **Shores.** `Ground._shoal` draws the tiles that the waterline runs through three times finer, with the heights curved (Catmull-Rom), so a coast is a curve. It takes no longer to build. Water in caves has a bed now (`_deep`), and the floor doesn't stop in points. In `water.gdshader` shallow water is pale and clear, with torn lines of foam that run up to the land; it was solid white wherever it was shallow. The extra work is only done near land.

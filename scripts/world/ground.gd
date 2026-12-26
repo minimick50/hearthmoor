@@ -58,7 +58,9 @@ func _paint(x: int, z: int, t: int) -> Color:
 ## Water with no land close by. The sea bed is not drawn there.
 func _deep(x: int, z: int) -> bool:
 	for j in range(-2, 3): for i in range(-2, 3):
-		if map.inside(x + i, z + j) and z + j < MapData.SURFACE_H and map.g(x + i, z + j) != T.WATER: return false
+		if not map.inside(x + i, z + j): continue
+		var t := map.g(x + i, z + j)
+		if t != T.WATER and (z + j < MapData.SURFACE_H or not (t == T.VOID or _hard[t])): return false
 	return true
 
 ## The land in a box, in coordinates that start at its corner. zone leaves out tiles that belong to another cave or floor.
@@ -174,6 +176,57 @@ class Piece:
 			var y := map.heights[(z + q.y) * g.vw + x + q.x]
 			v.append(Vector3(i + q.x, y, j + q.y)); nm.append(norm[k]); uv.append(Vector2(x + q.x, z + q.y) / wide); c.append(Color(col.r * s, col.g * s, col.b * s, a))
 		for n: int in list: ix.append(from + n)
+
+	## Whether the edge of the water runs through this tile. Those are drawn finer, so that a shore is a curve and not a row of points.
+	func _shelves(x: int, z: int) -> bool:
+		if x < 1 or z < 1 or x >= MapData.W - 1 or z >= MapData.H - 1: return false
+		var t := map.g(x, z)
+		if t == T.VOID or g._hard[t] or g.indoors[z * MapData.W + x] or (zone > 0 and map.zone_ids[z * MapData.W + x] != zone): return false
+		var n := z * g.vw + x
+		var h := map.heights
+		var a := h[n]; var b := h[n + 1]; var d := h[n + g.vw]; var e := h[n + g.vw + 1]
+		return minf(minf(a, b), minf(d, e)) < -0.12 and maxf(maxf(a, b), maxf(d, e)) > -0.50
+
+	## How much each of four heights in a row counts for a point a third of the way, or two thirds, between the middle two.
+	const THIRDS := [[0.0, 1.0, 0.0, 0.0], [-0.0740741, 0.7777778, 0.3333333, -0.0370370], [-0.0370370, 0.3333333, 0.7777778, -0.0740741], [0.0, 0.0, 1.0, 0.0]]
+	func _shoal(i: int, j: int, t: int) -> bool:
+		var x := ox + i
+		var z := oz + j
+		if not _shelves(x, z): return false
+		var vw := g.vw
+		var h := map.heights
+		var y := PackedFloat32Array(); y.resize(16)
+		var row := PackedFloat32Array(); row.resize(16)
+		for b in 4:
+			var n := (z - 1 + b) * vw + x - 1
+			for q in 4: var w: Array = THIRDS[q]; row[b * 4 + q] = h[n] * w[0] + h[n + 1] * w[1] + h[n + 2] * w[2] + h[n + 3] * w[3]
+		for b in 4:
+			var w: Array = THIRDS[b]
+			for q in 4: y[b * 4 + q] = row[q] * w[0] + row[4 + q] * w[1] + row[8 + q] * w[2] + row[12 + q] * w[3]
+		# Next to a tile that's drawn plain, the side is straight, or there would be a crack.
+		var c0 := z * vw + x
+		if not _shelves(x, z - 1): y[1] = lerpf(h[c0], h[c0 + 1], 1.0 / 3.0); y[2] = lerpf(h[c0], h[c0 + 1], 2.0 / 3.0)
+		if not _shelves(x, z + 1): y[13] = lerpf(h[c0 + vw], h[c0 + vw + 1], 1.0 / 3.0); y[14] = lerpf(h[c0 + vw], h[c0 + vw + 1], 2.0 / 3.0)
+		if not _shelves(x - 1, z): y[4] = lerpf(h[c0], h[c0 + vw], 1.0 / 3.0); y[8] = lerpf(h[c0], h[c0 + vw], 2.0 / 3.0)
+		if not _shelves(x + 1, z): y[7] = lerpf(h[c0 + 1], h[c0 + vw + 1], 1.0 / 3.0); y[11] = lerpf(h[c0 + 1], h[c0 + vw + 1], 2.0 / 3.0)
+		var p := g._look(t, x, z)
+		var a := float(p[2]) * 8.0 / 255.0
+		var wide := float(p[3])
+		var k := j * kw + i
+		var cols: Array[Color] = []
+		for m: int in [k, k + 1, k + kw, k + kw + 1]: var s := 1.0 - minf(0.55, dark[m]); cols.append(Color(soft[m].r * s, soft[m].g * s, soft[m].b * s))
+		var from := v.size()
+		for b in 4: for q in 4:
+			var u := q / 3.0
+			var o := b / 3.0
+			var col := cols[0].lerp(cols[1], u).lerp(cols[2].lerp(cols[3], u), o)
+			v.append(Vector3(i + u, y[b * 4 + q], j + o)); uv.append(Vector2(x + u, z + o) / wide); c.append(Color(col.r, col.g, col.b, a))
+			nm.append(norm[k].lerp(norm[k + 1], u).lerp(norm[k + kw].lerp(norm[k + kw + 1], u), o).normalized())
+		for b in 3: for q in 3:
+			var n := b * 4 + q
+			# Along the flatter diagonal, as with whole tiles.
+			for m: int in ([0, 1, 5, 0, 5, 4] if absf(y[n] - y[n + 5]) <= absf(y[n + 1] - y[n + 4]) else [0, 1, 4, 1, 5, 4]): ix.append(from + n + m)
+		return true
 
 	## Four corners, clockwise as seen from the side that shows. shade is how dark the first two and the last two are.
 	func _quad(at: Array, way: Vector3, col: Color, look: Array, shade := Vector2.ONE) -> void:
@@ -307,6 +360,7 @@ class Piece:
 					_tile(i, j, t, -1, cut.slice(3))
 					continue
 			if t == T.PATH and _round_off(i, j, x, z, me): continue
+			if not hard and _shoal(i, j, t): continue
 			# Split along the flatter diagonal, so slopes do not look like saw teeth.
 			var flat := absf(map.heights[z * vw + x] - map.heights[(z + 1) * vw + x + 1]) <= absf(map.heights[z * vw + x + 1] - map.heights[(z + 1) * vw + x])
 			_tile(i, j, t, me if hard else -1, [0, 1, 2, 0, 2, 3] if flat else [0, 1, 3, 1, 2, 3])

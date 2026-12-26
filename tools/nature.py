@@ -115,8 +115,6 @@ def stoneball(m, at, r, col, s=(1, 1, 1), cuts=5, sub=2, ore=None, share=.0, rou
             for k in vein: a, b, c = [V[i] for i in F[k]]; n = (b-a).cross(c-a).normalized(); g = (a+b+c)/3; q = [g+(p-g)*1.02+n*.012 for p in (a, b, c)]; m._add(q+[g+n*R.uniform(.020, .045)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)], [shade(ore, R.uniform(.92, 1.06)), shade(ore, .84), shade(ore, 1.14)], tex="metal")
 for k in ("empty", "copper", "tin", "iron", "coal", "silver", "gold", "cobalt", "verdite", "sunsteel", "gem", "essence"): N["rock_"+k] = (lambda k: lambda m: ores.make(m, k))(k)
 @new
-def boulder(m): m.smooth = 34; stoneball(m, (0, 0, .46), .84, "#8c8880", (1, .92, .84), 7); stoneball(m, (.66, .42, .20), .40, "#7e7a72", (1, 1, .85), 5, 1); stoneball(m, (-.60, -.40, .12), .24, "#96928a", (1, 1, .8), 4, 1); [m.ball((x, y, z), r, "#5c7f32", (1, 1, .30), 2, .10, tex="grass") for x, y, z, r in ((-.10, .12, 1.10, .28), (.62, .42, .53, .15))]
-@new
 def bush(m): m.ground = True; m.grad = (.66, 1.08); clump(m, (0, 0, .30), .42, "#5a8a34", .82); clump(m, (.30, .16, .20), .28, "#64983a", .8); clump(m, (-.24, -.20, .18), .24, "#4f7e30", .8)
 def blade(m, x, y, h, w, an, lean, col):
     dx, dy = math.cos(an), math.sin(an); m._add([(x-dy*w, y+dx*w, 0), (x+dy*w, y-dx*w, 0), (x+dx*lean*.4+dy*w*.7, y+dy*lean*.4-dx*w*.7, h*.55), (x+dx*lean*.4-dy*w*.7, y+dy*lean*.4+dx*w*.7, h*.55), (x+dx*lean, y+dy*lean, h)], [(0, 1, 2, 3), (3, 2, 4)], [shade(col, .74), shade(col, 1.12)])
@@ -168,11 +166,4 @@ def shells(m):
 def driftwood(m): m.loft(tube([(-.7, -.1, .08), (-.2, .05, .13), (.3, 0, .10), (.78, .16, .16)], [.10, .11, .08, .03], 6), dye("#a89a86", "bark"), tex="bark"); m.loft(tube([(.12, .02, .12), (.26, -.22, .24), (.34, -.36, .22)], [.05, .035, .010], 5), "#a89a86", tex="bark")
 @new
 def bone_bits(m): m.cyl((-.1, .05, .04), .025, .025, .34, "#ddd6c2", 5, (90, 0, 35)); m.ball((-.2, .19, .05), .045, "#ddd6c2"); m.ball((0, -.1, .05), .045, "#ddd6c2"); m.ball((.2, .08, .08), .085, "#e2dbc8", (1, 1.15, .9), 2); [m.box((.2+x, .0, .09), (.03, .03, .03), "#2a2420") for x in (-.03, .03)]
-@new
-def cavewall(m): m.smooth = 32; m.grad = (.70, 1.12); c = "#5b5660"; stoneball(m, (0, 0, .60), .84, c, (1, 1, 1.35), 9, 2, rough=.07); stoneball(m, (.26, .18, 1.45), .52, shade(c, 1.10), (1, 1, 1.15), 7, 2, rough=.07); stoneball(m, (-.42, -.34, .16), .36, shade(c, .92), (1, 1, .9), 5, 1); stoneball(m, (.46, -.38, .10), .22, shade(c, 1.05), (1, 1, .8), 4, 1)
-@new
-def stalagmite(m): m.smooth = 34; c = "#665f68"; [m.loft(tube([(x, y, -.02), (x+.02, y, h*.35), (x-.01, y+.01, h*.72), (x+.01, y, h)], [r, r*.66, r*.34, .012], 7), lambda k, i: shade(c, .86+.12*k+.05*(i % 2)), tex="rock") for x, y, h, r in ((0, 0, 1.35, .32), (.32, .15, .80, .20), (-.24, .22, .50, .16), (.10, -.28, .36, .13))]
-@new
-def boulder_snow(m):
-    boulder(m); [m.ball((x, y, z), r, "#eef5fa", (1, 1, .34), 2, .06, tex="snow", lit=True) for x, y, z, r in ((-.04, .02, 1.12, .52), (.66, .42, .54, .27), (-.60, -.40, .30, .15))]
 def install(P): P.update(N)

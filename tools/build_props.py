@@ -59,8 +59,6 @@ for k,c in dict(copper="#c4703c",tin="#c9c7c2",iron="#7d3423",coal="#1f1f24",sil
 @prop
 def rock_empty(m): rock(m, "#7b6f62")
 @prop
-def boulder(m): m.ball((0,0,.55), .85, STONE, (1,1,.85), 1, .13); m.ball((.5,.35,.3), .45, DSTONE, (1,1,.9), 1, .13)
-@prop
 def bush(m): m.ball((0,0,.3), .42, "#4d7d33", (1,1,.85), 1, .13); m.ball((.25,.15,.22), .28, "#5c913c", (1,1,.9), 1, .13)
 @prop
 def flowers(m):
@@ -80,8 +78,6 @@ def wheat_plant(m):
 @prop
 def cave_mushrooms(m):
     for x,y,s in ((0,0,1),(.25,.1,.6),(-.2,.2,.7)): m.cyl((x,y,0),.06*s,.05*s,.35*s,"#d8cfe0",6,base=True); m.cyl((x,y,.33*s),.2*s,.03,.17*s,"#8a5ac0",7,base=True)
-@prop
-def stalagmite(m): m.cyl((0,0,0),.32,0,1.4,"#4d4a50",6,base=True); m.cyl((.3,.15,0),.2,0,.8,"#5a565d",5,base=True)
 # --- building modules: wall runs along x, centred on the tile edge
 def wallbase(m): m.box((0,0,.2),(1.0,.18,.4),STONE)
 @prop
@@ -106,8 +102,6 @@ def stonewall_window(m): stone(m,1.0); m.box((-.35,0,1.4),(.3,.2,1.2),STONE); m.
 def battlement(m): m.box((-.25,0,.25),(.45,.3,.5),STONE); m.box((.25,0,.1),(.55,.3,.2),DSTONE)
 @prop
 def corner_post(m): m.box((0,0,1.22),(.24,.24,2.44),DWOOD)
-@prop
-def cavewall(m): m.ball((0,0,.7),.78,"#4a464b",(1,1,1.5),1,.12); m.ball((.2,.2,1.5),.5,"#565157",(1,1,1.2),1,.15)
 @prop
 def tower_top(m): m.cyl((0,0,0),1.75,0,2.2,"#8a3b2e",8,base=True); m.cyl((0,0,2.1),.03,.03,.9,WOOD,4,base=True); m.box((.3,0,2.8),(.6,.03,.3),"#c9a23a")
 # --- furniture and stations
@@ -454,12 +448,6 @@ def snow_pine(m): tree(m,"#5b4028","#4a7a5a",1.4,1.0,"pine",.13); [m.cyl((0,0,1.
 @prop
 def iceberg(m): m.cyl((0,0,-.5),1.6,.7,2.2,"#cfe6f2",6,base=True); m.cyl((.9,.5,-.5),.9,.2,1.8,"#e4f2f9",5,base=True); m.cyl((-.8,-.6,-.5),.8,.3,1.2,"#b8d8ea",5,base=True)
 @prop
-def ice_shard(m): m.cyl((0,0,0),.25,0,1.1,"#cfe8f4",5,(6,4,0),base=True); m.cyl((.22,.1,0),.15,0,.7,"#e2f2fa",5,(-8,14,0),base=True); m.cyl((-.18,.12,0),.13,0,.55,"#b8dcee",5,(0,-16,0),base=True)
-@prop
-def sea_stack(m): m.cyl((0,0,-.4),1.1,.7,1.6,"#7b7a74",7,base=True); m.cyl((.1,0,1.1),.7,.45,1.1,"#8c8880",6,base=True); m.ball((.1,0,2.2),.45,"#5c7f32",(1,1,.4),1,.1); m.ball((.9,.6,0),.5,"#6a6862",(1,1,.8),1,.12)
-@prop
-def basalt(m): [m.cyl((x,y,0),.2,.2,h,shade("#4a4448",.9+.1*(i%3)),6,base=True) for i,(x,y,h) in enumerate(((0,0,1.5),(.32,.05,1.0),(-.3,.12,1.15),(.12,-.3,.7),(-.18,-.28,.5),(.05,.34,.9)))]
-@prop
 def lighthouse(m): m.lathe([(1.0,0),(.92,1.1),(.84,2.2),(.76,3.3),(.68,4.4)],["#efe6cf","#c03028","#efe6cf","#c03028"],10); m.cyl((0,0,4.4),.85,.85,.12,DSTONE,10,base=True); m.cyl((0,0,4.5),.45,.45,.8,"#ffe9a0",8,base=True); m.ball((0,0,4.9),.3,"#ffffff",mat="glow"); m.cyl((0,0,5.3),.62,0,.6,"#8a3b2e",10,base=True); m.box((0,-.95,.6),(.5,.14,1.2),DWOOD)
 @prop
 def crane(m): m.box((0,0,1.2),(.18,.18,2.4),DWOOD); m.box((0,-.7,2.4),(.14,2.0,.14),WOOD); m.box((0,-.5,1.9),(.08,1.1,.08),WOOD,(40,0,0)); m.box((0,-1.6,1.9),(.03,.03,1.0),"#c8b484"); m.box((0,-1.6,1.2),(.5,.5,.45),"#93693c")
@@ -485,17 +473,12 @@ def beet_plant(m):
     for x,y in ((-.24,-.2),(.22,-.05),(-.05,.26)):
         m.ball((x,y,.05),.12,"#d8cdb4",(1,1,.8))
         for i in range(5): a=i*1.26+x*9; m.box((x+.09*math.cos(a),y+.09*math.sin(a),.24),(.09,.02,.30),"#4f8a3a",(math.degrees(math.sin(a))*.4,-math.degrees(math.cos(a))*.4,math.degrees(a)))
-def rune_door(m):
-    m.box((0,0,.06),(1.3,.6,.12),STONE); [m.box((x,0,1.1),(.2,.3,2.1),STONE) for x in(-.56,.56)]; m.box((0,0,2.2),(1.4,.34,.24),STONE); m.box((0,0,1.1),(.94,.12,2.0),"#5a4a6a"); m.ball((0,-.12,1.5),.17,"#ffffff",(1,.5,1),mat="glow")
-def rune_door_open(m):
-    m.box((0,0,.06),(1.3,.6,.12),STONE); [m.box((x,0,1.1),(.2,.3,2.1),STONE) for x in(-.56,.56)]; m.box((0,0,2.2),(1.4,.34,.24),STONE); m.box((0,.06,1.1),(.94,.03,2.0),"#ffffff",mat="glow"); m.box((-.52,-.42,1.1),(.08,.84,1.95),"#5a4a6a")
 def beehive(m): m.box((0,0,.16),(.7,.6,.05),DWOOD); [m.box((x,y,.08),(.07,.07,.16),DWOOD) for x in(-.28,.28) for y in(-.22,.22)]; m.lathe([(.32,.18),(.36,.34),(.35,.52),(.28,.7),(.15,.84),(.02,.9)],"#d8b060",10); [m.ring((0,0,z),r,.022,"#b88a3a",10,4) for z,r in((.3,.36),(.45,.36),(.6,.33),(.74,.24))]; m.ball((0,-.34,.3),.07,"#2a1c10")
 def stilts(m): [m.cyl((x,y,-1.2),.07,.06,1.3,DWOOD,6,base=True) for x in(-.42,.42) for y in(-.42,.42)]
 def handbells(m): m.box((0,0,1.25),(1.5,.1,.1),DWOOD); [m.box((x,0,.62),(.1,.1,1.25),DWOOD) for x in(-.7,.7)]; [m.lathe([(.05+r*.6,1.02-h),(.03+r*.5,1.06-h),(.02+r*.3,1.12),(.01,1.18)],"#c9a86a",8) if False else (m.cyl((x,0,1.18-h),r,r*.45,h,"#c9a86a",9,base=True),m.ball((x,0,1.18-h),r*.3,"#7a6340")) for x,r,h in((-.48,.09,.16),(-.18,.11,.2),(.14,.14,.25),(.47,.18,.32))]
 def diary(m): m.box((0,0,.42),(.6,.45,.05),DWOOD); m.cyl((0,0,0),.06,.09,.42,DWOOD,6,base=True); m.box((0,0,.47),(.36,.28,.05),"#5a2a2a"); m.box((0,-.005,.5),(.33,.25,.02),"#f0e6cc")
-def bog_oak(m): m.cyl((0,.1,.12),.26,.2,2.0,"#2f2a26",8,(80,0,14)); m.cyl((-.3,-.2,.2),.1,.05,.8,"#2f2a26",6,(50,0,60)); m.cyl((.3,.4,.2),.09,.04,.7,"#26221f",6,(40,0,-50))
 def jar_shelf(m): m.box((0,.1,.4),(1.7,.3,.06),WOOD); m.box((0,.1,.9),(1.7,.3,.06),WOOD); m.box((0,.1,1.4),(1.7,.3,.06),WOOD); [m.box((x,.1,.75),(.07,.32,1.5),DWOOD) for x in(-.85,.85)]; [m.cyl((-.5+.5*i,.08,.43+.5*j),.12,.1,.26,["#b8402f","#5a9a4a","#e8e6dc"][j],8,base=True) for i in range(3) for j in range(3)]
-for _f in (stilts,handbells,diary,bog_oak,jar_shelf,rune_door,rune_door_open,beehive,churn,beet_plant,great_candle,gate_bar,tide_bell,manhole,stall_fruit): P[_f.__name__]=_f
+for _f in (stilts,handbells,diary,jar_shelf,beehive,churn,beet_plant,great_candle,gate_bar,tide_bell,manhole,stall_fruit): P[_f.__name__]=_f
 import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""

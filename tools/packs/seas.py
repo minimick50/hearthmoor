@@ -156,7 +156,6 @@ def props(P, g):
         [m.loft(g["tube"]([(s*.45, -2.2, 2.0), (s*.8, -3.0, 1.5), (s*.85, -3.7, 1.9), (s*.5, -3.9, 2.7)], [.15, .13, .1, .02], 7), "#f0e8d2", tex="flat") for s in (-1, 1)]
         r = R(11)
         for x, y, h, w in ((-2.1, .4, 4.6, 1.0), (2.1, -.3, 5.2, 1.1), (1.7, 1.9, 4.2, 1.0), (-1.5, 2.1, 5.6, 1.2), (.2, 2.7, 6.4, 1.3), (-2.0, -1.6, 2.6, .8), (2.1, -2.0, 2.2, .7), (-.6, -3.6, .9, .7), (1.0, -3.4, 1.1, .6)): m.cyl((x, y, -.2), w, w*.32, h, ICE, 6, (r.uniform(-7, 7), r.uniform(-7, 7), r.uniform(0, 60)), base=True); m.ball((x, y, .1), w*1.15, SNOW, (1, 1, .45), 1, .1)
-    def icewall(m): m.ball((0, 0, .7), .8, "#7fa8c0", (1, 1, 1.5), 1, .13); m.ball((.2, .2, 1.6), .5, "#a9cfe0", (1, 1, 1.2), 1, .15); m.cyl((-.3, -.2, .4), .2, 0, 1.6, ICE, 5, (6, 5, 0), base=True)
 
     # ------------------------------------------------ Cinder Isle
     def cone(m):
@@ -189,7 +188,7 @@ def props(P, g):
         if egg: m.ball((0, 0, .5), .42, "#7a3a24", (1, 1, 1.2), 2, .02, tex="rock"); [m.ball((math.cos(i*1.9)*.35, math.sin(i*1.9)*.35, .36+.1*(i % 4)), .08, "#ff9a4a", mat="glow") for i in range(9)]
     def nest_egg(m): nest(m, True)
     for f in (bone_gate, ossuary, open_grave, grave_filled, worn_stone, votive_rack, name_shelf, tea_stove, king_stairs, stone_king, candle_ring, toll_chest, lens_lamp, lens_lamp_dark, sea_window, light_door, kelp_heap, sand_heap, washed_up, washed_up_gone, hulk, salt_pan, salt_pan_wet, ship_rail, ship_mast, ship_wheel, rum_pile, hammock,
-              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, smoke_rack, mammoth_ice, icewall, cone, egg_stool, nest, nest_egg): P[f.__name__] = f
+              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, smoke_rack, mammoth_ice, cone, egg_stool, nest, nest_egg): P[f.__name__] = f
 
 def items(F, g):
     shade = g["shade"]; WD = g.get("WD", "#7a5230"); LONG = g["LONG"]; top = (62, 0, 25)

@@ -68,23 +68,5 @@ def props(P, g):
                 m.loft(g["tube"](pts, [w*.7, w, w*.95, w*1.05, w*.5], 6), "#7a5a3c", tex="bark")
             if v == 2: [m.ball((.62*math.cos(q), .62*math.sin(q), 1.1+.1*k), .06, "#e8a0c8", (1, 1, .8), 1) for k, q in enumerate((.4, 2.2, 4.1))]
         return f
-    def slag(v):
-        def f(m):
-            r = random.Random(120+v); m.smooth = 24
-            for i in range(7):
-                a = i*51.4; q = .0 if i == 6 else .36; h = r.uniform(1.35, 2.3); x, y = math.cos(math.radians(a))*q, math.sin(math.radians(a))*q
-                m.cyl((x, y, 0), .25, .235, h, shade("#4a4450", r.uniform(.8, 1.15)), 6, (0, 0, r.uniform(0, 60)), base=True, tex="rock"); m.cyl((x, y, h), .235, .2, .05, "#6a6270", 6, base=True, tex="rock")
-            for i in range(3): a = i*120+v*40; x, y = math.cos(math.radians(a))*.58, math.sin(math.radians(a))*.58; m.box((x, y, .35), (.05, .1, .7), "#ff7a2a", (0, 0, a), top=.3, mat="flame")
-        return f
     for v in (1, 2, 3):
-        for n, f in dict(ashlar=ashlar, brick=brick, panel=panel, sand=sand, root=root, slag=slag).items(): P[f"cw_{n}_{v}"] = f(v)
-    def rock(v):
-        def f(m):
-            import nature
-            m.smooth = 32; m.grad = (.70, 1.12); c = "#5b5660"
-            if v == 1: nature.stoneball(m, (0, 0, .55), .82, c, (1.05, 1, 1.0), 9, 2, rough=.07); nature.stoneball(m, (-.1, .1, 1.3), .66, shade(c, 1.08), (1.15, 1, .72), 8, 2, rough=.07); nature.stoneball(m, (.2, -.1, 1.95), .4, shade(c, 1.16), (1.1, 1.1, .6), 6, 1); nature.stoneball(m, (.5, -.45, .12), .26, shade(c, .95), (1, 1, .8), 4, 1)
-            if v == 2:
-                nature.stoneball(m, (0, 0, .8), .80, c, (1, 1, 1.6), 9, 2, rough=.06); nature.stoneball(m, (.35, .25, .4), .5, shade(c, .92), (1, 1, 1), 6, 1)
-                for x, y, z, h, a, b in ((-.5, -.42, .5, .5, 28, -24), (-.36, -.6, .3, .36, 44, -8), (-.62, -.2, .8, .3, 10, -40)): m.cyl((x, y, z), .075, .06, h*.7, "#a58ad8", 5, (a, b, 0), base=True); m.lathe([(.06, h*.7), (.002, h)], "#d8c4ff", 5, pos=(x, y, z), rot=(a, b, 0))
-        return f
-    P["cavewall_2"] = rock(1); P["cavewall_3"] = rock(2)
+        for n, f in dict(ashlar=ashlar, brick=brick, panel=panel, sand=sand, root=root).items(): P[f"cw_{n}_{v}"] = f(v)
