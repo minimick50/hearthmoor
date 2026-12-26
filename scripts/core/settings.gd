@@ -40,6 +40,7 @@ static func apply() -> void:
 static func fit() -> void:
 	if DisplayServer.get_name() == "headless" or Game.hud == null: return
 	var w := Game.hud.get_window()
+	if w.size.x < 2 or w.size.y < 2: return    # a pane that is still sliding open
 	var f := size_that_fits(w, float(read("ui_size")) / 100.0)
 	if absf(w.content_scale_factor - f) > 0.001: w.content_scale_factor = f
 	# The plainer picture has no more dots than an ordinary screen, however sharp the real one is. The writing keeps them all.
