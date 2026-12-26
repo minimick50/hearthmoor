@@ -3739,6 +3739,7 @@
 "assets/tex/24_scales.png": {"height": 128, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 128},
 "assets/tex/25_straw.png": {"height": 128, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 128},
 "assets/tex/26_track.png": {"height": 128, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 128},
+"assets/tex/27_willow.png": {"height": 128, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 128},
 "assets/ui/chip_ember.png": {"height": 56, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 56},
 "assets/ui/chip_gorse.png": {"height": 56, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 56},
 "assets/ui/chip_heather.png": {"height": 56, "import": {"compress/lossy_quality": "0.7", "compress/mode": "0", "mipmaps/generate": "false", "process/size_limit": "0"}, "width": 56},

@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 
 # The order here is the order of LAYERS in make_textures.py. The number is how many tiles one repeat of the texture covers.
 LAYERS = dict(flat=1, plaster=2, planks=1, grain=1, ashlar=1, rubble=1.5, brick=1, rooftile=1.5, slate=1.5, thatch=1.5, bark=1, leaves=1.1, metal=1, cloth=.8, mail=.42, rock=1.5,
-              grass=2, dirt=2, cobble=2, sand=2, snow=2, boards=1, flags=2, fur=.8, scales=.7, straw=1, track=2)
+              grass=2, dirt=2, cobble=2, sand=2, snow=2, boards=1, flags=2, fur=.8, scales=.7, straw=1, track=2, willow=1)
 LAYER_ID = {n: i for i, n in enumerate(LAYERS)}
 GRAIN = {"planks", "grain", "boards", "metal"}      # these run along the longest edge of a face
 _tex = {}

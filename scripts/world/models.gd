@@ -4,7 +4,7 @@ extends RefCounted
 
 ## Anything see-through is drawn after the ink (see main.gd), or the ink would paint it out.
 const OVER_INK := 110
-const TEXTURES := ["flat", "plaster", "planks", "grain", "ashlar", "rubble", "brick", "rooftile", "slate", "thatch", "bark", "leaves", "metal", "cloth", "mail", "rock", "grass", "dirt", "cobble", "sand", "snow", "boards", "flags", "fur", "scales", "straw", "track"]
+const TEXTURES := ["flat", "plaster", "planks", "grain", "ashlar", "rubble", "brick", "rooftile", "slate", "thatch", "bark", "leaves", "metal", "cloth", "mail", "rock", "grass", "dirt", "cobble", "sand", "snow", "boards", "flags", "fur", "scales", "straw", "track", "willow"]
 static var _meshes: Dictionary = {}
 static var _scenes: Dictionary = {}
 static var _mats: Dictionary = {}

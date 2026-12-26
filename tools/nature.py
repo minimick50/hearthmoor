@@ -67,11 +67,11 @@ def tree_willow(m):
     for x, y, z, q, k in K: limb(m, top-Vector((0, 0, .25)), (x*.8+.02, y*.8, z-.12), .075, .030, bark); clump(m, (x, y, z), q, shade(col, k), .62, .10)
     for ring, (rad, z0, ln, n, w) in enumerate(((1.10, 2.42, 1.66, 17, .235), (.86, 2.34, 1.36, 13, .22), (.52, 2.24, .96, 8, .20))):
         for i in range(n):
-            a = 2*math.pi*(i+.5*ring)/n+r.uniform(-.13, .13); ca, sa = math.cos(a), math.sin(a); rr = rad*r.uniform(.90, 1.08); L = ln*r.uniform(.72, 1.08); sw = r.uniform(-.10, .10); P = [(rr*.60, z0+.30, .55), (rr*.92, z0+.10, .9), (rr*1.05, z0-L*.28, 1.0), (rr*1.07, z0-L*.62, .92), (rr*1.03, z0-L, .50)]; o = r.random(); cc = shade(col, r.uniform(.80, 1.16))
+            a = 2*math.pi*(i+.5*ring)/n+r.uniform(-.13, .13); ca, sa = math.cos(a), math.sin(a); rr = rad*r.uniform(.90, 1.08); L = ln*r.uniform(.72, 1.08); sw = r.uniform(-.10, .10); P = [(rr*.60, z0+.30, .55), (rr*.92, z0+.10, .9), (rr*1.05, z0-L*.28, 1.0), (rr*1.07, z0-L*.62, .92), (rr*1.03, z0-L, .50)]; o = r.randrange(3)/3; h = r.random(); cc = shade(col, r.uniform(.80, 1.16))
             R = [[Vector((.1+ca*q-sa*g*w*f+(-sa*sw*(z0-z)), .04+sa*q+ca*g*w*f+(ca*sw*(z0-z)), z)) for g in (-1, 0, 1)] for q, z, f in P]
             for k in range(4):
-                v0, v1 = k*.42, (k+1)*.42
-                for g in (0, 1): m._add([R[k][g], R[k][g+1], R[k+1][g+1], R[k+1][g]], [(0, 1, 2, 3)], shade(cc, (1.12, 1.02, .92, .82)[k]*(1.04 if g else .96)), "leaf", tex="leaves", uvs=[[(o+g*.17, v0), (o+g*.17+.17, v0), (o+g*.17+.17, v1), (o+g*.17, v1)]])
+                v0, v1 = -k*.30, -(k+1)*.30
+                for g in (0, 1): m._add([R[k][g], R[k][g+1], R[k+1][g+1], R[k+1][g]], [(0, 1, 2, 3)], shade(cc, (1.12, 1.02, .92, .82)[k]*(1.04 if g else .96)), "leaf", tex="willow", uvs=[[(o+g/6, h-v0), (o+(g+1)/6, h-v0), (o+(g+1)/6, h-v1), (o+g/6, h-v1)]])
 def needles(m, z, r, h, col, n=9, snow=0):
     """One skirt of a pine: the edge zigzags and hangs down between the branch tips."""
     top = [Vector((math.cos(2*math.pi*i/(2*n))*r*.16, math.sin(2*math.pi*i/(2*n))*r*.16, z+h)) for i in range(2*n)]; mid = [Vector((math.cos(2*math.pi*i/(2*n))*r*(.62 if i % 2 else .56), math.sin(2*math.pi*i/(2*n))*r*(.62 if i % 2 else .56), z+h*(.34 if i % 2 else .44))) for i in range(2*n)]

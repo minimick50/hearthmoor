@@ -167,6 +167,19 @@ def t_track():
     for k in range(150):
         cx, cy, s = r.uniform(0, N), r.uniform(0, N), r.uniform(.8, 2.4); dx = (X-cx+N/2) % N-N/2; dy = (Y-cy+N/2) % N-N/2; d = np.hypot(dx, dy*1.2); t = r.uniform(-.05, .10); a = np.where((d < s+1) & (dy > 0) & (d >= s), a-.08, a); a = np.where(d < s, .5+t, a)
     return warm(grey(steps(a, 22)), fbm(5, 2, 16), .05, 0, -.05)
+@tex
+def t_willow():
+    """Three hanging stems side by side, with long thin leaves down both sides. Each stem is a third of the width, so a strand of a willow is one of them."""
+    r = np.random.default_rng(33); a = np.full((N, N), .24); al = np.zeros((N, N)); L = []
+    for i in range(3):
+        for k in range(26): L.append((i, k*N/26+r.uniform(-2, 2), 1 if (k+i) % 2 else -1, r.uniform(25, 39), r.uniform(2.3, 3.4), r.uniform(.40, .74), r.random()))
+    r.shuffle(L)
+    for n, (i, cy, side, ln, w, an, q) in enumerate(L):
+        cx = (int(i)+.5)*N/3+1.6*np.sin(cy/N*2*np.pi+i*2); dx = (X-cx+N/2) % N-N/2; dy = (Y-cy+N/2) % N-N/2
+        u = (dx*side*np.sin(an)+dy*np.cos(an))/ln; v = dx*side*np.cos(an)-dy*np.sin(an)-1.6*np.sin(u*np.pi); m = (u > 0) & (u < 1) & (np.abs(v) < w*np.sin(np.pi*np.clip(u, 0, 1)**.72)); t = .45+.20*n/len(L)+(q-.5)*.10
+        a = np.where(m, t+.05*(v < 0)-.08*(np.abs(v) < .6)+.04*u, a); al = np.where(m, 1, al)
+    for i in range(3): cx = (i+.5)*N/3+1.6*np.sin(Y/N*2*np.pi+i*2); m = np.abs(X-cx) < 1.1; a = np.where(m, .40, a); al = np.where(m, 1, al)
+    img = warm(grey(steps(a, 18)), noise(3, 6, 5), .08, .0, -.10); return np.dstack([img, al])
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); sheet = Image.new("RGB", (8*(N+6), 4*(N+6)), (40, 40, 40))
