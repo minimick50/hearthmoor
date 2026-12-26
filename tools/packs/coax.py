@@ -87,22 +87,7 @@ if __name__ == "__main__":
             N = "#5f8a4a"; m.ball((.16, -.10, .42), .115, N, (1, 1.25, .75), 2); [m.ball((.16+s*.062, -.150, .495), .034, N, (1, 1, 1), 2) for s in (-1, 1)]; [m.ball((.16+s*.066, -.178, .500), .017, "#1a1418", (1, .7, 1), 1) for s in (-1, 1)]; m.box((.16, -.232, .410), (.11, .008, .010), "#2f4a24")
             m.loft(tube([(-.18, .16, .38), (-.34, .22, .46), (-.52, .27, .52), (-.62, .28, .40)], [.050, .048, .040, .012], 7), N); [m.ball((.16+.04*math.cos(k*2.1), -.06+.04*math.sin(k*2.1), .520+.012*k), .030, "#f4fbff", (1, 1, .8), 2) for k in range(4)]; m.ball((-.10, -.12, .42), .045, "#f2c83a", (1.2, .9, .9), 2); m.ball((-.13, -.12, .465), .028, "#f2c83a", (1, 1, 1), 2); m.box((-.165, -.12, .462), (.03, .02, .010), "#e8803a")
         return m
-    def portrait(k):
-        """Somebody who sat very still for it. Hangs on the wall behind, at the height of a face."""
-        m = new(); G1 = ["#9a6a3a", "#b88a3a", "#e0b04a"][k]; W, H = [(.62, .74), (.74, .84), (.86, .98)][k]; Z = 1.42; Y = .42
-        m.box((0, Y, Z), (W-.08, .04, H-.08), ["#5a6a4a", "#4a3a5a", "#2f4a6a"][k]); 
-        for s in (-1, 1): m.box((s*(W/2-.03), Y-.02, Z), (.075, .08, H), G1, tex="grain"); m.box((0, Y-.02, Z+s*(H/2-.03)), (W, .08, .075), G1, tex="grain")
-        y = Y-.045; F, U, E = [("#a8703f", "#f2e6d0", "#8a5a30"), ("#8a8a92", "#f4f0e8", "#3a3640"), ("#d8d2c4", "#f6f2ea", "#6a6458")][k]
-        m.ball((0, y+.02, Z-.20), .20, ["#c8443a", "#3a4a3a", "#7c5cb4"][k], (1.05, .18, .85), 2, tex="cloth"); m.ball((0, y, Z+.03), .155, F, (.95, .24, 1.0), 3, tex="fur"); m.ball((0, y-.022, Z-.030), .080, U, (1.1, .34, .80), 2, tex="fur"); m.ball((0, y-.050, Z-.005), .020, "#1a1418", (1.2, .6, .8), 1)
-        for s in (-1, 1):
-            m.ball((s*.058, y-.034, Z+.055), .018, "#1a1418", (1, .5, 1.15), 2); m.ball((s*.110, y+.006, Z+.150), .052, E, (.80, .30, 1.15 if k < 2 else 1.7), 2, tex="fur"); m.box((s*.045, y-.03, Z-.150), (.085, .02, .055), "#f4ecd4", (0, s*28, 0))
-            if k == 1: m.box((s*.062, y-.026, Z+.075), (.055, .012, .20), "#2a2630", (0, s*12, 0))
-            if k == 2: [m.box((s*(.11+.02*q), y-.03, Z-.02-.022*q), (.13, .004, .004), "#ffffff", (0, s*(10-14*q), 0)) for q in range(2)]
-        if k == 0: m.cyl((0, y, Z+.165), .13, .13, .018, "#2c2440", 12, base=True, scale=(1, .4, 1)); m.cyl((0, y, Z+.18), .085, .080, .12, "#2c2440", 12, base=True, scale=(1, .4, 1))
-        if k == 1: m.ring((.058, y-.050, Z+.055), .040, .006, "#e0b04a", 12, 4, (90, 0, 0)); m.box((.098, y-.05, Z-.03), (.004, .004, .15), "#e0b04a")
-        if k == 2: [m.ball((-.10+.05*q, y-.01, Z+.205+.02*(q % 2)), .026, ["#e88ab0", "#f0c83a", "#8ab8e8"][q % 3], (1, .5, 1), 2) for q in range(5)]
-        return m
-    ALL = {f"f_trophy_{k+1}": lambda k=k: portrait(k) for k in range(3)}
+    ALL = {}
     for n, f in (("trap_snare", table), ("trap_box", box)): ALL.update({n: lambda f=f: f(0), n+"_full": lambda f=f: f(1), n+"_down": lambda f=f: f(2)})
     for n, f in (("trap_log", stove), ("trap_net", bath)): ALL.update({n: lambda f=f: f(0), n+"_set": lambda f=f: f(1), n+"_full": lambda f=f: f(2)})
     for n, f in ALL.items():

@@ -114,15 +114,6 @@ def cavewall(m): m.ball((0,0,.7),.78,"#4a464b",(1,1,1.5),1,.12); m.ball((.2,.2,1
 def tower_top(m): m.cyl((0,0,0),1.75,0,2.2,"#8a3b2e",8,base=True); m.cyl((0,0,2.1),.03,.03,.9,WOOD,4,base=True); m.box((.3,0,2.8),(.6,.03,.3),"#c9a23a")
 # --- furniture and stations
 @prop
-def bank_chest(m): m.box((0,0,.28),(.85,.55,.5),WOOD); m.cyl((0,0,.53),.28,.28,.85,DWOOD,8,(0,90,0)); m.box((-.3,0,.42),(.08,.6,.78),"#c9a23a"); m.box((.3,0,.42),(.08,.6,.78),"#c9a23a"); m.box((0,-.3,.5),(.14,.06,.16),"#f2cf3d")
-@prop
-def anvil(m): m.box((0,0,.14),(.6,.45,.28),DWOOD); m.box((0,0,.38),(.3,.24,.24),IRON,top=.8); m.box((0,0,.6),(.74,.3,.22),"#6d7076"); m.cyl((-.5,0,.62),.12,0,.34,"#6d7076",6,(0,-90,0))
-@prop
-def range(m): m.box((0,0,.5),(.95,.75,1.0),IRON); m.box((0,0,1.02),(1,.8,.08),"#3d3f43"); m.box((0,-.38,.4),(.56,.06,.44),"#251c1a"); m.box((0,-.4,.32),(.42,.05,.22),"#ff7a1e"); m.cyl((.25,.2,1.05),.12,.1,1.3,"#3d3f43",6,base=True); m.cyl((-.2,-.05,1.06),.18,.2,.2,"#8d5a34",8,base=True)
-import builtins; range = builtins.range
-@prop
-def spinning_wheel(m): m.box((0,0,.35),(.9,.24,.08),WOOD,(0,-8,0)); m.box((-.35,0,.16),(.07,.3,.32),DWOOD); m.box((.35,0,.18),(.07,.3,.36),DWOOD); m.ring((.2,0,.8),.4,.04,DWOOD,12,4,(90,0,0)); m.box((.2,0,.8),(.76,.04,.04),WOOD); m.box((.2,0,.8),(.04,.04,.76),WOOD); m.box((.2,.08,.6),(.06,.05,.5),DWOOD); m.cyl((-.36,0,.6),.09,.06,.28,"#ece8df",6)
-@prop
 def loom(m): m.box((-.45,0,.7),(.1,.5,1.4),DWOOD); m.box((.45,0,.7),(.1,.5,1.4),DWOOD); m.box((0,0,1.35),(1,.12,.1),WOOD); m.box((0,0,.4),(1,.12,.1),WOOD); m.box((0,0,.88),(.7,.03,.9),"#b04a4a")
 @prop
 def tanning_rack(m):
@@ -181,8 +172,6 @@ def bed_b(m): bed(m,1)
 def bed_c(m): bed(m,2)
 @prop
 def bed_d(m): bed(m,3)
-@prop
-def counter(m): m.box((0,0,.45),(1,.5,.9),WOOD); m.box((0,0,.94),(1.02,.62,.08),DWOOD)
 @prop
 def barrel(m): m.lathe([(.24,0),(.31,.2),(.33,.4),(.31,.6),(.24,.8)],[WOOD,"#8a5f38",WOOD,"#8a5f38"],8); m.ring((0,0,.2),.32,.02,IRON,8); m.ring((0,0,.6),.32,.02,IRON,8)
 @prop
@@ -366,51 +355,6 @@ def tr_want(m):
     """What a tree says when it wants something."""
     m.box((0,0,.20),(.50,.10,.28),"#efe3cb"); m.box((0,0,.20),(.42,.10,.36),"#efe3cb"); m.box((-.10,0,.02),(.11,.09,.11),"#efe3cb",(0,45,0)); m.box((0,0,.20),(.54,.07,.32),"#8a6248"); m.box((0,0,.20),(.46,.07,.40),"#8a6248"); m.box((-.10,0,.015),(.14,.07,.14),"#8a6248",(0,45,0))
     [m.ball((x,y,.20),.042,"#5a3a2a",(1,.5,1),1) for x in(-.13,0,.13) for y in(-.05,.05)]
-def f_fire(m,c,trim):
-    m.box((-.4,.12,.55),(.18,.6,1.1),c); m.box((.4,.12,.55),(.18,.6,1.1),c); m.box((0,.36,.7),(.8,.12,1.4),shade(c,.7)); m.box((0,.08,1.17),(1.04,.72,.14),trim); m.box((0,.2,1.75),(.62,.42,1.1),shade(c,.92),top=.85); m.box((0,.05,.04),(.96,.7,.08),shade(c,.6))
-    [m.cyl((0,.08,.14),.06,.06,.5,DWOOD,5,(90,0,a)) for a in(30,100,160)]; m.flame((0,.08,.12),.18,.62); m.flame((.11,.04,.12),.09,.36,2)
-@prop
-def f_fireplace_1(m): f_fire(m,STONE,DSTONE)
-@prop
-def f_fireplace_2(m): f_fire(m,"#9a4a38","#d5d0c4"); [m.cyl((x,0,1.24),.05,.05,.2,"#f2cf3d",6,base=True) for x in(-.38,.38)]
-def f_trophy(m,c,fur,spots=0):
-    m.box((0,.36,.55),(.7,.1,1.1),shade(c,.7)); m.poly([(0,.9),(.36,1.15),(.36,1.75),(0,1.95),(-.36,1.75),(-.36,1.15)],.08,c,pos=(0,.34,0)); m.ball((0,.12,1.45),.2,fur,(1,1.1,1)); m.ball((0,-.1,1.38),.1,shade(fur,1.2)); m.ball((0,-.2,1.4),.035,"#15110f"); [m.cyl((x,.12,1.6),.06,0,.17,fur,4,base=True) for x in(-.13,.13)]; [m.ball((x,-.05,1.5),.03,"#15110f") for x in(-.09,.09)]
-    if spots==1: m.box((0,-.02,1.56),(.07,.24,.1),"#efeadb")
-    if spots==2: [m.ball((x,.0,z),.035,"#5a5046") for x,z in((-.14,1.53),(.15,1.42),(.05,1.62),(-.1,1.35))]
-@prop
-def f_trophy_1(m): f_trophy(m,PW["willow"],"#a8703f")
-@prop
-def f_trophy_2(m): f_trophy(m,PW["maple"],"#6f6f74",1)
-@prop
-def f_trophy_3(m): f_trophy(m,PW["yew"],"#d8d2c4",2)
-@prop
-def f_stove_1(m): m.box((0,0,.25),(.95,.9,.5),STONE); m.box((0,0,.52),(.6,.55,.06),"#2a2020"); m.flame((0,0,.5),.19,.52); m.flame((.12,-.05,.5),.09,.3,2); [m.box((x,0,.8),(.05,.05,.7),IRON) for x in(-.4,.4)]; m.box((0,0,1.13),(.86,.05,.05),IRON); m.cyl((0,0,.85),.15,.18,.2,IRON,8,base=True)
-@prop
-def f_stove_2(m): m.box((0,.05,.35),(.98,.85,.7),"#b5673f"); m.ball((0,.08,.72),.5,"#a8582f",(1,.9,.85),1); m.box((0,-.38,.62),(.4,.12,.4),"#241a16"); m.box((0,-.4,.5),(.3,.1,.16),"#ff7a1e"); m.cyl((.2,.25,1.0),.1,.1,.6,"#8a4a2a",6,base=True)
-@prop
-def f_stove_3(m): P["range"](m); m.box((0,-.42,.88),(.8,.05,.06),"#c3c8cc"); m.box((0,-.43,.66),(.5,.04,.05),"#f2cf3d")
-@prop
-def f_strongbox_1(m): P["bank_chest"](m); m.box((0,0,.03),(.96,.66,.06),IRON); [m.box((x,0,.3),(.06,.63,.55),"#c3c8cc") for x in(-.4,.4)]
-def f_tools(m,c,more):
-    m.box((0,.34,.95),(.96,.07,1.7),c); m.box((0,.2,.2),(.96,.4,.07),shade(c,.85)); m.box((0,.2,1.72),(.96,.3,.06),shade(c,.85)); m.box((-.3,.27,1.1),(.05,.05,.6),DWOOD); m.box((-.3,.27,1.42),(.22,.09,.1),IRON); m.poly([(-.05,.7),(.32,.7),(.32,.95),(-.05,.85)],.03,"#c3c8cc",pos=(0,.27,0)); m.box((.34,.27,1.25),(.05,.05,.7),DWOOD); m.box((.3,.27,1.5),(.2,.05,.14),"#8d8986"); m.box((-.2,.2,.32),(.32,.24,.18),"#8a3b2e")
-    if more: m.ring((.02,.27,1.45),.13,.03,"#c8b484",9,4,(90,0,0)); m.box((.25,.2,.34),(.3,.26,.2),"#5a6a7a"); m.cyl((-.05,.2,1.75),.08,.08,.2,"#a8623a",7,base=True)
-@prop
-def f_tools_1(m): f_tools(m,PW["willow"],0)
-@prop
-def f_tools_2(m): f_tools(m,PW["maple"],1)
-@prop
-def f_anvil_1(m): P["anvil"](m)
-@prop
-def f_wheel_1(m): P["spinning_wheel"](m)
-def f_portal(m,c,glow,big):
-    m.box((0,0,.06),(.98,.98,.12),STONE); h=1.9+.3*big; [m.box((x,0,h/2),(.16,.3,h),c) for x in(-.4,.4)]; m.box((0,0,h),(.98,.34,.16),c); m.box((0,0,h/2+.04),(.62,.05,h-.2),glow,mat="glow"); [m.ball((x,0,h+.18),.09,"#f2cf3d" if big else "#c3c8cc") for x in(-.4,.4)]
-    if big: m.ball((0,0,h+.25),.16,"#ffffff",mat="glow")
-@prop
-def f_portal_1(m): f_portal(m,PW["maple"],"#ffffff",0)
-@prop
-def f_portal_2(m): f_portal(m,PW["elder"],"#ffffff",1)
-@prop
-def f_globe_1(m): m.cyl((0,0,0),.26,.2,.1,DWOOD,8,base=True); m.cyl((0,0,.1),.05,.05,.5,DWOOD,6,base=True); m.ball((0,0,.95),.34,"#3b6ea5",(1,1,1),2); [m.ball((x,y,z),r,"#5c7f32",(1,1,.8)) for x,y,z,r in((-.12,-.24,1.05,.13),(.2,-.18,.9,.11),(.05,-.28,.8,.08),(-.24,.1,.95,.13),(.12,.25,1.1,.12))]; m.ring((0,0,.95),.4,.03,"#f2cf3d",14,4,(70,0,0))
 @prop
 def f_clock_1(m):
     """A long-case clock, taller than anybody, with the moon on its forehead."""
@@ -440,26 +384,6 @@ def f_telescope_1(m):
     m.cyl(ax(.30),.115,.115,.52,b,14,q); m.cyl(ax(-.12),.085,.085,.36,shade(b,.86),14,q); m.cyl(ax(-.36),.060,.060,.18,b,12,q); m.cyl(ax(-.47),.075,.055,.05,"#2a2030",12,q)
     for s,R in((.55,.128),(.06,.122),(-.29,.092)): m.cyl(ax(s),R,R,.035,g,14,q)
     m.cyl(ax(.572),.108,.108,.012,"#7fc0d8",14,q); m.cyl((.10,.02,1.24),.012,.012,.10,g,6,(0,90,0)); m.ball((.16,.02,1.24),.028,DWOOD,sub=1)
-def f_altar(m,c,cloth,gold):
-    m.box((0,0,.42),(1.6,.66,.84),c); m.box((0,0,.88),(1.8,.82,.1),shade(c,1.15)); m.box((0,0,.94),(.6,.84,.03),cloth); m.box((0,-.42,.75),(.6,.02,.4),cloth); g="#f2cf3d" if gold else "#c3c8cc"; [m.cyl((x,0,.93),.05,.05,.35,"#f3efd9",6,base=True) for x in(-.6,.6)]; [m.ball((x,0,1.36),.06,"#ffc83a",(1,1,1.6)) for x in(-.6,.6)]; m.box((0,.2,1.3),(.1,.08,.75),g); m.box((0,.2,1.42),(.4,.08,.1),g)
-    if gold: [m.box((x,-.34,.42),(.08,.05,.84),g) for x in(-.75,.75)]; m.box((0,-.41,.84),(1.8,.05,.06),g); m.ring((0,.2,1.45),.24,.03,g,10,4,(90,0,0))
-@prop
-def f_altar_1(m): f_altar(m,PW["oak"],"#2f5a8a",0)
-@prop
-def f_altar_2(m): f_altar(m,"#c9c4b8","#8a2a3a",0)
-@prop
-def f_altar_3(m): f_altar(m,"#d5d0c4","#5a2a8a",1)
-@prop
-def f_garden_1(m):
-    m.box((0,0,.1),(1.8,1.8,.2),"#5a3d24"); [m.box((x*.92,0,.13),(.1,1.94,.26),PW["normal"]) for x in(-1,1)]; [m.box((0,y*.92,.13),(1.94,.1,.26),PW["normal"]) for y in(-1,1)]
-    for i in range(16): x,y=(i%4-1.5)*.42,(i//4-1.5)*.42; m.box((x,y,.32),(.04,.04,.3),"#4d8a33"); m.ball((x,y,.5),.11,["#e0d040","#e8e8f0","#d05070","#7a6ae0"][(i*5+i//4)%4],(1,1,.7),1)
-@prop
-def f_garden_2(m):
-    m.cyl((0,0,0),.95,.95,.1,"#5c7f32",12,base=True); m.cyl((0,0,.09),.74,.74,.04,"#4f86c9",12,base=True)
-    for i in range(11): a=i*.571; m.ball((math.cos(a)*.82,math.sin(a)*.82,.12),.15,shade(STONE,.85+.06*(i%4)),(1,1,.8),1,.1)
-    [m.cyl((x,y,.14),.13,.13,.02,"#5f9a3f",7) for x,y in((.25,.2),(-.3,-.1),(.1,-.35))]; m.ball((.25,.2,.2),.07,"#f0a8c8"); [m.cyl((-.5+.07*k,.4-.05*k,.1),.02,.015,.8+.1*k,"#6d8a45",4,base=True) for k in range(3)]
-@prop
-def f_garden_3(m): m.lathe([(.96,0),(.96,.42),(.8,.42),(.8,.2)],["#c9c4b8","#ece8dc","#8c8880"],12); m.cyl((0,0,.3),.82,.82,.02,"#4f86c9",12); m.cyl((0,0,.2),.2,.14,.8,"#ece8dc",8,base=True); m.lathe([(.12,.95),(.46,1.12),(.48,1.2),(.38,1.18)],"#ece8dc",10); m.cyl((0,0,1.19),.4,.4,.02,"#6fa6e0",10); m.cyl((0,0,1.18),.04,.03,.4,"#bfe0ff",6,base=True); m.ball((0,0,1.62),.11,"#d8efff"); [m.ball((math.cos(a)*.88,math.sin(a)*.88,.48),.08,"#c3c8cc") for a in(.8,2.37,3.94,5.5)]
 # --- hunter
 def snare(m,st):
     m.box((-.3,0,.3),(.06,.06,.6),WOOD); m.box((-.3,0,.04),(.2,.2,.08),DWOOD)
@@ -602,7 +526,6 @@ def gate_bar(m): [m.box((x,0,.55),(.12,.12,1.1),DWOOD) for x in(-1.9,1.9)]; m.bo
 def tide_bell(m): [m.box((x,0,1.05),(.12,.12,2.1),DWOOD) for x in(-.4,.4)]; m.box((0,0,2.1),(1.1,.14,.13),DWOOD); m.lathe([(.03,2.0),(.12,1.95),(.17,1.7),(.27,1.5),(.25,1.47)],"#c9a23a",10); m.ball((0,0,1.5),.06,IRON)
 def manhole(m): m.cyl((0,0,0),.48,.46,.07,"#6a6660",12,base=True); m.cyl((0,0,.07),.36,.36,.03,"#3a3c40",12,base=True); [m.box((-.18+i*.12,0,.105),(.05,.44,.02),"#55585c") for i in range(4)]
 def stall_fruit(m): P["stall_market"](m)
-def drawers(m): m.box((0,0,.75),(1.7,.5,1.5),DWOOD); [(m.box((-.6+.4*i,-.26,.25+.33*j),(.36,.04,.28),WOOD),m.ball((-.6+.4*i,-.3,.25+.33*j),.035,"#c9a23a")) for i in range(4) for j in range(4)]
 def churn(m): m.lathe([(.26,0),(.30,.06),(.24,.5),(.19,.82),(.21,.86),(.14,.86)],WOOD,10); m.ring((0,0,.2),.275,.016,IRON,10,4); m.ring((0,0,.62),.225,.016,IRON,10,4); m.cyl((0,0,.8),.022,.022,.55,DWOOD,5,base=True); m.box((0,0,1.33),(.22,.04,.04),DWOOD)
 def beet_plant(m):
     for x,y in ((-.24,-.2),(.22,-.05),(-.05,.26)):
@@ -623,7 +546,7 @@ def handbells(m): m.box((0,0,1.25),(1.5,.1,.1),DWOOD); [m.box((x,0,.62),(.1,.1,1
 def diary(m): m.box((0,0,.42),(.6,.45,.05),DWOOD); m.cyl((0,0,0),.06,.09,.42,DWOOD,6,base=True); m.box((0,0,.47),(.36,.28,.05),"#5a2a2a"); m.box((0,-.005,.5),(.33,.25,.02),"#f0e6cc")
 def bog_oak(m): m.cyl((0,.1,.12),.26,.2,2.0,"#2f2a26",8,(80,0,14)); m.cyl((-.3,-.2,.2),.1,.05,.8,"#2f2a26",6,(50,0,60)); m.cyl((.3,.4,.2),.09,.04,.7,"#26221f",6,(40,0,-50))
 def jar_shelf(m): m.box((0,.1,.4),(1.7,.3,.06),WOOD); m.box((0,.1,.9),(1.7,.3,.06),WOOD); m.box((0,.1,1.4),(1.7,.3,.06),WOOD); [m.box((x,.1,.75),(.07,.32,1.5),DWOOD) for x in(-.85,.85)]; [m.cyl((-.5+.5*i,.08,.43+.5*j),.12,.1,.26,["#b8402f","#5a9a4a","#e8e6dc"][j],8,base=True) for i in range(3) for j in range(3)]
-for _f in (stilts,handbells,diary,bog_oak,jar_shelf,old_door,rune_door,rune_door_open,beehive,small_headstone,churn,beet_plant,shut_door,lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit,drawers): P[_f.__name__]=_f
+for _f in (stilts,handbells,diary,bog_oak,jar_shelf,old_door,rune_door,rune_door_open,beehive,small_headstone,churn,beet_plant,shut_door,lamp_unlit,great_candle,gate_bar,tide_bell,manhole,stall_fruit): P[_f.__name__]=_f
 import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""
@@ -644,7 +567,7 @@ def icons(names):
     print("ICONS",len(names))
 
 if __name__ == "__main__":
-    if len(sys.argv)>1 and sys.argv[1]=="icons": icons(ICONS); sys.exit()
+    if len(sys.argv)>1 and sys.argv[1]=="icons": icons(sys.argv[2].split(",") if len(sys.argv)>2 else ICONS); sys.exit()
     only = sys.argv[1].split(",") if len(sys.argv)>1 else None
     reset(); obs = []
     for i,(n,f) in enumerate(P.items()):
