@@ -338,12 +338,16 @@ func npc_act(n: Npc, opt: String) -> bool:
 	else: window()
 	return true
 
+## What Orla says to somebody that she hasn't met.
+func greet(t: Talk) -> void:
+	if Game.flags.has("dl_met"): return
+	Game.flags["dl_met"] = true
+	await t.npc("Mind the rope. There's a whole second world under this one, and I've been in the top bit of nearly all of it.")
+	await t.npc("Eighteen dungeons. I've chalked a number on each door. That's how handy you should be in a fight before you go in. They go up in fives, from fifteen to a hundred.")
+
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	if who != "dl_orla": return false
-	if not Game.flags.has("dl_met"):
-		Game.flags["dl_met"] = true
-		await t.npc("Mind the rope. There's a whole second world under this one, and I've been in the top bit of nearly all of it.")
-		await t.npc("Eighteen dungeons. I've chalked a number on each door. That's how handy you should be in a fight before you go in. They go up in fives, from fifteen to a hundred.")
+	await greet(t)
 	var d := next()
 	if d.is_empty(): await t.npc("You've done all eighteen. I've stopped chalking numbers. I just write your name.")
 	elif Game.combat_level() < int(d.lv) - 4: await t.npc("The next one for you is %s. That's a %d, and you're a %d. Toughen up a little first." % [d.name, d.lv, Game.combat_level()])

@@ -22,7 +22,7 @@ func tables() -> Dictionary: return {
 		"ropes": {"giver": "tr_bettany", "name": "One Signature Too Many", "points": 1, "region": "Hearthmoor", "level": "Easy", "length": "Short", "start": "Talk to Martha Rule in the Trades Cellar, down the steps on the west side of Hearthmoor's square.", "icon": "tr_guild_hat",
 			"stages": {1: "To join the guild I need a form signed by everybody in the Trades Cellar. I have to finish an order from the board, touch 10 lit posts on the Rungs, hit 10 things for Serjeant Pell, and mend one thing for Hob. Then I take the form to Martha.", 2: "My form has five signatures on it. There were only four to get. Martha wants to know who has been signing guild forms. I should ask Hob and the Serjeant, look at the charm bench, and then tell her."},
 			"rewards": {"xp": {"construction": 400, "agility": 400, "crafting": 400}, "items": [["tr_guild_hat", 1], ["tr_acorn", 2]], "text": ["Membership of the guild, and 20 chits"]}},
-		"tench": {"giver": "dl_orla", "name": "Down and Out", "points": 2, "region": "The Unders", "level": "Medium", "length": "Medium", "start": "Talk to Orla Tench, by Patch and Thread in Hearthmoor.", "needs": {"combat": 15}, "bring": ["trout"], "icon": "dl_lamp",
+		"tench": {"giver": "dl_orla", "name": "Down and Out", "points": 2, "region": "The Unders", "level": "Medium", "length": "Medium", "start": "Talk to Orla Tench, by Patch and Thread in Hearthmoor.", "needs": {"combat": 25}, "bring": ["trout"], "icon": "dl_lamp",
 			"stages": {1: "Orla's brother Perkin went into the Unders three weeks ago with a sandwich and a ball of string. He always leaves notes. I should look near the ropes in the Wax Cellar, the Snib Drains and the Honey Vaults.", 2: "Perkin has gone to settle an argument between three people, east of the bees. That'll be the Brothers' Barrow, in the ogre hills. I should find him there.", 3: "He's stuck behind the brothers, and they won't stop until somebody makes them. I should beat all three, and then tell Perkin it's over.", 4: "Perkin is on his way home. I should go and tell Orla."},
 			"rewards": {"xp": {"hitpoints": 2500, "slayer": 1500}, "items": [["dl_lamp", 1]], "text": ["Perkin Tench, back in Hearthmoor, with ideas"]}},
 		"stairs": {"giver": "tl_perkin", "name": "Somebody Is Moving the Stairs", "points": 2, "region": "The Unders", "level": "Hard", "length": "Medium", "start": "Talk to Perkin Tench in Hearthmoor, once he's back.", "needs": {"quests": ["tench"], "combat": 45}, "bring": ["rope", "yew_plank"], "icon": "rope",
@@ -182,7 +182,7 @@ func _clue(bit: int) -> void: Game.flags["tl_clues"] = flag("tl_clues") | bit
 func _bettany(t: Talk) -> bool:
 	match Quest.stage("ropes"):
 		0:
-			if not Game.flags.has("tr_met"): return false
+			await Packs.named("trades").greet(t)
 			if await t.ask(["Can I join the guild?", "I had a different question."]) != 0: return false
 			await t.npc("You can fill in the form. Four signatures. One from me, for finishing an order.")
 			await t.npc("One from the Rungs, for ten posts. One from the Serjeant, for hitting ten things she tells you to. And one from Hob, for mending something.")
@@ -216,7 +216,8 @@ func _bettany(t: Talk) -> bool:
 func _orla(t: Talk) -> bool:
 	match Quest.stage("tench"):
 		0:
-			if not Game.flags.has("dl_met") or Quest.missing("tench").size() > 0: return false
+			if Quest.missing("tench").size() > 0: return false
+			await Packs.named("delves").greet(t)
 			if await t.ask(["You look worried.", "I had a question about dungeons."]) != 0: return false
 			await t.npc("It's my brother. Perkin. He draws the maps. He went down three weeks ago with a sandwich and a ball of string, and I've had the string back.")
 			await Quest.offer(t, "tench", "I'll look for him.", "I'm sure he's fine.")

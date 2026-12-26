@@ -47,14 +47,21 @@ func stop_activity() -> void:
 	activity = Callable()
 	model.loop_anim = ""
 
+## Where you asked to go, or what you asked to do, while your hands were full. It's done as soon as they aren't.
+var _next: Array = []
+
 func walk_to(t: Vector2i) -> void:
-	if busy > 0 or dying: return
+	if dying: return
+	_next = [Game.ticks, t] if busy > 0 else []
+	if busy > 0: return
 	if Game.aboard: Sailing.sail_to(t); return
 	stop()
 	path = Game.world.find_path(tile, t)
 
 func interact(e: Entity, opt: String, slot := -1, spell_id := "") -> void:
-	if busy > 0 or dying: return
+	if dying: return
+	_next = [Game.ticks, e, opt, slot, spell_id, _in_slot(slot)] if busy > 0 else []
+	if busy > 0: return
 	if Game.aboard: Sailing.interact(e, opt, slot); return
 	stop()
 	target = e
@@ -63,6 +70,17 @@ func interact(e: Entity, opt: String, slot := -1, spell_id := "") -> void:
 	spell = spell_id
 	if in_reach(): path.clear()
 	else: _repath()
+
+func _in_slot(slot: int) -> String: return Game.inv[slot].id if slot >= 0 and slot < Game.inv.size() and Game.inv[slot] != null else ""
+
+## What was asked a moment ago, unless it was long ago, or a long way away by now.
+func _get_on() -> void:
+	var a := _next
+	_next = []
+	if Game.ticks - int(a[0]) > 12: return
+	if a.size() == 2:
+		if maxi(absi(tile.x - a[1].x), absi(tile.y - a[1].y)) <= 40: walk_to(a[1])
+	elif is_instance_valid(a[1]) and (a[1] as Entity).active() and a[1].dist(tile) <= 40 and _in_slot(a[3]) == a[5]: interact(a[1], a[2], a[3], a[4])
 
 func _repath() -> void: path = Game.world.path_to_entity(tile, target, int(target.def.get("far", 1)))
 
@@ -114,6 +132,7 @@ func tick() -> void:
 	if eat_cd > 0: eat_cd -= 1
 	if busy > 0: busy -= 1; return
 	if dying: return
+	if not _next.is_empty(): _get_on()
 	if stunned > 0:
 		stunned -= 1
 		if stunned == 0: model.loop_anim = ""
@@ -217,6 +236,7 @@ var kept_extra := false
 
 func die() -> void:
 	dying = true
+	_next = []
 	kept_extra = Game.active_prayers.has("protect_item")
 	stop()
 	Game.hud.close_windows()

@@ -90,7 +90,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "bags", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "bags", "givers", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -99,6 +99,46 @@ func run() -> void:
 		print("%s: %d passed, %d failed" % [s, passed - before, failed.size() - bad])
 	print("TOTAL %d passed, %d failed" % [passed, failed.size()])
 	get_tree().quit(1 if failed.size() > 0 else 0)
+
+## Somebody who goes where the journal sends them, and talks to whoever's there, is offered the quest then and there. These begin some other way.
+const ELSEWHERE := ["ate", "coals", "embers", "demand", "cupboard", "ogre", "lorn"]
+func test_givers() -> void:
+	for q: String in DB.QUESTS:
+		if not DB.QUESTS[q].has("giver") or q in ELSEWHERE: continue
+		var ok := false
+		for path: Array in [[0], [1], [2], [0, 0], [3], [1, 0], [2, 0], [0, 1], [1, 1], [0, 0, 0], [0, 1, 0], [4]]:
+			if ok: break
+			ok = await _first_words(q, path)
+		check(ok, "%s offers %s the first time that you talk" % [DB.npc_name(DB.QUESTS[q].giver) if DB.has_method("npc_name") else DB.QUESTS[q].giver, q])
+	Hours.held = -1.0
+
+## One conversation with somebody new, answering with the choices in path. True if it ended in the quest.
+func _first_words(q: String, path: Array) -> bool:
+	fresh(100)
+	_done_before(q)
+	for k in Packs.all: k.started()
+	w.refresh_conditions(); w._wake()
+	var n := npc(DB.QUESTS[q].giver)
+	if n == null: return false
+	if not n.present(): Hours.held = 0.8; ticks(1)
+	near(n)
+	var at := [0]
+	Game.hud.auto_talk = func(o: Array) -> int:
+		var c: int = 0 if "(Start quest)" in o[0] else (mini(path[at[0]], o.size() - 1) if at[0] < path.size() else o.size() - 1)
+		at[0] += 1
+		return c
+	p.interact(n, "Talk-to"); ticks(3)
+	for f in 300:
+		await get_tree().process_frame
+		if Game.hud.cur_talk == null: break
+	Game.hud.auto_talk = Callable(); Hours.held = -1.0
+	Game.hud.close_windows()
+	return Quest.started(q)
+
+func _done_before(q: String) -> void:
+	var n: Dictionary = DB.QUESTS[q].get("needs", {})
+	for r: String in n.get("quests", []) + n.get("also", []): if DB.QUESTS.has(r): Game.quests[r] = 100; _done_before(r)
+	for r: String in DB.QUESTS: if r != q and Game.quest_points() < int(n.get("points", 0)): Game.quests[r] = 100
 
 func test_rules() -> void:
 	# Somebody who played before version 3.1 keeps every level, and as much of the next one.
@@ -1203,6 +1243,27 @@ func about() -> void:
 	fresh(99)
 
 ## A word of warning before something far too strong, and none about what is no danger.
+## What's clicked while somebody is in the middle of something is done afterwards.
+func full_hands() -> void:
+	fresh(1)
+	var at := p.tile
+	var there := Vector2i.ZERO
+	for d: Vector2i in [Vector2i(4, 0), Vector2i(-4, 0), Vector2i(0, 4), Vector2i(0, -4)]: if there == Vector2i.ZERO and w.find_path(at, at + d).size() in [4, 5]: there = at + d
+	p.busy = 3; p.walk_to(there)
+	check(p.path.is_empty(), "nobody walks off in the middle of something")
+	ticks(3)
+	check(p.tile == at and p.busy == 0, "or before it's done")
+	until(func() -> bool: return p.tile == there, 12)
+	check(p.tile == there, "but then they go where they were asked to")
+	var who := w._add_npc("chicken", there + Vector2i(1, 0) if not w.is_blocked(there + Vector2i(1, 0)) else there + Vector2i(0, 1), 0); who.temp = true
+	p.busy = 2; p.walk_to(at); p.interact(who, "Attack"); ticks(3)
+	check(p.target == who and p.tile == there, "the last thing asked is the one that counts")
+	p.stop(); who.queue_free(); w.npcs.erase(who)
+	p.busy = 3; p.walk_to(at); p.place(Vector2i(at.x, at.y + 90)); ticks(5)
+	check(p.path.is_empty() and p.tile == Vector2i(at.x, at.y + 90), "and it's forgotten if it's a long way off by then")
+	p.teleport(at); p.busy = 14; p.walk_to(there); ticks(18)
+	check(p.tile == at, "or if it was a long time ago")
+
 func wary() -> void:
 	fresh(1)
 	var bad := w._add_npc("cutthroat", Vector2i(60, 62), 0); bad.temp = true; bad.awake = true
@@ -1237,6 +1298,7 @@ func test_systems() -> void:
 	rooms()
 	about()
 	wary()
+	full_hands()
 	# A game saved underground in a version with other caves.
 	fresh()
 	p.teleport(MapData.deep(10, 151))

@@ -536,14 +536,18 @@ func fish_window() -> void:
 		Ui.label(row, DB.item_name(f).replace("Raw ", "").capitalize(), Vector2(54, 7), Color.BLACK if best.has(f) else Color("#6a5a40"), 18)
 		Ui.label(row, pounds(int(best[f])) if best.has(f) else "-", Vector2(270, 7), Color("#005f00"), 18)
 
+## What Martha says to somebody who's new to the Cellar.
+func greet(t: Talk) -> void:
+	if Game.flags.has("tr_met"): return
+	Game.flags["tr_met"] = true
+	await t.npc("Welcome to the Cellar. Every trade in town meets down here, because it's the only room that none of them could agree to leave.")
+	await t.npc("The board has orders. Do what it says, anywhere you like, and you're paid on the spot in experience, coins and chits. I swap chits for things. Every fifth order pays three times.")
+
 # ---------------------------------------------------------------- people
 func talk(t: Talk, who: String, _opt: String) -> bool:
 	match who:
 		"tr_bettany":
-			if not Game.flags.has("tr_met"):
-				Game.flags["tr_met"] = true
-				await t.npc("Welcome to the Cellar. Every trade in town meets down here, because it's the only room that none of them could agree to leave.")
-				await t.npc("The board has orders. Do what it says, anywhere you like, and you're paid on the spot in experience, coins and chits. I swap chits for things. Every fifth order pays three times.")
+			await greet(t)
 			match await t.ask(["What have you got for me to do?", "What do you swap chits for?", "What should I be training?", "Who else is down here?", "Goodbye."]):
 				0: t.leave(); Orders.open()
 				1: t.leave(); Orders.shop()
