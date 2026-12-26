@@ -1235,7 +1235,12 @@ func _turn_chairs() -> void:
 			if near != Vector2.INF and Vector2(sin(deg_to_rad(d[2])), cos(deg_to_rad(d[2]))).dot((near - at).normalized()) < -0.5: d[2] = float(d[2]) + 180.0
 
 ## Things of which there's more than one make. They're dealt out in turn, so that no two in a row are the same.
-const MAKES := {"bed": ["", "_b", "_c", "_d"], "painting": ["", "_b", "_c", "_d", "_e", "_f"], "tapestry": ["", "_b", "_c"], "tombstone": ["", "_b", "_c", "_d"]}
+const MAKES := {"bed": ["", "_b", "_c", "_d"], "painting": ["", "_b", "_c", "_d", "_e", "_f"], "tapestry": ["", "_b", "_c"], "tombstone": ["", "_b", "_c", "_d"], "bookshelf": ["", "_b", "_c", "_d"], "rug": ["", "_b", "_c", "_d", "_e"]}
+## Which house something is in, as a number. Anywhere else, every place has one of its own.
+func _house_at(d: Array) -> int:
+	for i in roofs.size(): if Rect2(roofs[i].x, roofs[i].z, roofs[i].w, roofs[i].h).has_point(Vector2(d[0], d[1])): return i
+	return absi(hash(Vector2i(int(d[0]) / 12, int(d[1]) / 12)))
+
 func _sort_decor() -> void:
 	chunks.clear()
 	_turn_chairs()
@@ -1243,7 +1248,8 @@ func _sort_decor() -> void:
 		var makes: Array = MAKES.get(kind, [""])
 		var dealt := 0
 		for d: Array in decor[kind]:
-			var model: String = kind + makes[dealt % makes.size()]
+			# Rugs in one house are a pair.
+			var model: String = kind + makes[(_house_at(d) if kind == "rug" else dealt) % makes.size()]
 			dealt += 1
 			var key := chunk_of(Vector2i(clampi(int(d[0]), 0, W - 1), clampi(int(d[1]), 0, H - 1)))
 			if not chunks.has(key): chunks[key] = {}

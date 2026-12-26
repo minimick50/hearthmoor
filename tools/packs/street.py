@@ -246,3 +246,32 @@ def props(P, g):
                 elif k in (1, 4): [m.box((x + r.uniform(-.02, .02), f + .13, z + .016 + .030 * q), (.27, .28, .026), P_[(q + j) % 4] if q % 3 else ("#a84a3a", "#4a7a9a", "#6a8a4a")[(i + j) % 3], (0, 0, r.uniform(-7, 7)), tex="flat") for q in range(r.randint(4, 8))]
                 elif k == 2: m.box((x, f + .10, z + .12), (.29, .22, .24), ("#8a5a4a", "#4a6a7a", "#7a7a4a")[(i + j) % 3], tex="cloth"); m.box((x, f - .012, z + .15), (.13, .006, .070), "#f0e6cc", tex="flat"); m.box((x, f - .016, z + .15), (.09, .003, .008), "#5a4a3a", tex="flat"); m.ring((x, f - .012, z + .065), .018, .004, BRASS, 9, 4, (90, 0, 0))
                 elif (i, j) == (4, 1) or k == 5: [m.box((x - .12 + .055 * q, f + .13, z + .13), (.044, .25, .23 + .03 * (q % 3)), ("#8a3a34", "#3a5a7a", "#6a7a3a", "#a87a3a", "#5a4a6a")[q % 5], (0, 0 if q < 4 else 9, 0), tex="cloth") for q in range(5)]
+
+    # ------------------------------------------------ under foot
+    def rug(m, shape, paint, fringe):
+        """Flat enough to walk on without noticing, and each layer a hair above the last."""
+        m.ao = 0; z = [.018]
+        def on(pts, col, up=1): z[0] += .0013 * up; m._add([(x, y, z[0]) for x, y in pts], [tuple(range(len(pts)))], dye(col, "cloth"), tex="cloth")
+        edge = shape(1.0); col = paint(on, shape); m.loft([[Vector((x, y, h)) for x, y in edge] for h in (.003, .018)], dye(col, "cloth"), tex="cloth")
+        if fringe:
+            for s in (-1, 1): [m._add([(s * (1.0 + a), y + b, h) for a, b, h in ((0, -.018, .014), (.075, -.010 + w, .008), (.075, .010 + w, .008), (0, .018, .014))][::s], [(0, 1, 2, 3)], fringe, tex="flat") for i in range(17) for y, w in ((-.61 + .076 * i, .010 * (-1) ** i),)]
+    box = lambda k=1.0: [(-1.0 * k, -.65 * k), (1.0 * k, -.65 * k), (1.0 * k, .65 * k), (-1.0 * k, .65 * k)]; egg = lambda k=1.0: [(1.0 * k * cos(a), .65 * k * sin(a)) for a in range(0, 360, 12)]
+    inset = lambda e: [(-1 + e, -.65 + e), (1 - e, -.65 + e), (1 - e, .65 - e), (-1 + e, .65 - e)]; dia = lambda a, b, x=0, y=0: [(x, y - b), (x + a, y), (x, y + b), (x - a, y)]
+    def red(on, s): on(inset(0), "#8a2f3a"); on(inset(.07), "#d2b060"); on(inset(.12), "#8a2f3a"); on(dia(.62, .36), "#5f1f2a"); on(dia(.36, .20), "#d2b060"); on(dia(.16, .09), "#8a2f3a"); [on(dia(.10, .10, x, y), "#d2b060", 0) for x in (-.70, .70) for y in (-.36, .36)]; return "#8a2f3a"
+    def braid(on, s): C = ("#3f5f8a", "#d8ccb0", "#5a7fa8", "#8a4a4a", "#d8ccb0", "#3f5f8a", "#c8a860", "#5a7fa8"); [on(egg(1 - .115 * k), C[k]) for k in range(8)]; return C[0]
+    def stripes(on, s):
+        C = ("#4f7048", "#d8c890", "#4f7048", "#a8603a", "#4f7048", "#d8c890", "#6f8f5a", "#d8c890", "#4f7048", "#a8603a", "#4f7048", "#d8c890", "#4f7048"); w = 2.0 / 13; on(inset(0), "#4f7048"); [on([(-1 + w * k, -.65), (-1 + w * (k + 1), -.65), (-1 + w * (k + 1), .65), (-1 + w * k, .65)], C[k], k == 1) for k in range(13) if C[k] != "#4f7048"]
+        [on(dia(.055, .055, -1 + w * k, -.52 + .13 * i), "#f0e6c8", k == 3.5 and i == 0) for k in (3.5, 9.5) for i in range(9)]; return "#4f7048"
+    def patches(on, s):
+        C = ("#b8584a", "#d8a84a", "#5a7f8a", "#e0d0a8", "#6f8a4f", "#8a5a7a"); on(inset(0), "#5a4636")
+        for i in range(8):
+            for j in range(5): x, y, c = -.9625 + .245 * i, -.6125 + .245 * j, C[(i * 5 + j * 2 + (i * j) % 3) % 6]; on([(x, y), (x + .21, y), (x + .21, y + .21), (x, y + .21)], c, i + j == 0)
+        for i in range(8):
+            for j in range(5):
+                if (i + j) % 2: on(dia(.055, .055, -.8575 + .245 * i, -.5075 + .245 * j), C[(i * 5 + j * 2 + (i * j) % 3 + 3) % 6], i == 0 and j == 1)
+        return "#5a4636"
+    def evening(on, s):
+        on(inset(0), "#2f3558"); on(inset(.06), "#c8a860"); on(inset(.085), "#2f3558"); [on([(x + r * cos(a), y + r * sin(a)) for a in range(0, 360, 24)], c) for x, y, r, c in ((0, 0, .34, "#c8a860"), (0, 0, .30, "#2f3558"), (0, 0, .24, "#e8d8a0"), (.09, .03, .20, "#2f3558"))]
+        for x, y, r in ((-.68, .34, .09), (.68, .34, .09), (-.68, -.34, .09), (.68, -.34, .09), (-.54, 0, .055), (.54, 0, .055)): on([(x + r * (1 if k % 2 == 0 else .4) * sin(-k * 36), y + r * (1 if k % 2 == 0 else .4) * cos(-k * 36)) for k in range(10)], "#e8d8a0", 0)
+        return "#2f3558"
+    for n_, s_, p_, f_ in (("rug", box, red, "#d2b060"), ("rug_b", egg, braid, None), ("rug_c", box, stripes, "#d8c890"), ("rug_d", box, patches, None), ("rug_e", box, evening, "#c8a860")): add(lambda m, s=s_, p=p_, f=f_: rug(m, s, p, f), n_)

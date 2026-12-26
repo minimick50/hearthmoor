@@ -260,10 +260,10 @@ def props(P, g):
         m.loft([oval((0, -.12, t + h), a, b, 16) for h, a, b in ((0, .050, .045), (.05, .072, .060), (.12, .066, .056), (.16, .060, .052), (.21, .064, .054), (.25, .040, .036))], GOLD, tex="metal")
         for sx in (-1, 1): m.lathe([(.004, 0), (.024, .004), (.026, .010), (.010, .016)], "#fff6da", 12, (sx * .026, -.166, t + .195), (90, 0, 0), tex="flat"); m.ball((sx * .026, -.184, t + .195), .010, "#2a1a14", sub=1); m.poly([(0, 0), (.020 * sx, .055), (-.022 * sx, .012)][::sx], .02, GOLD, pos=(sx * .045, -.12, t + .235)); m.loft([oval((sx * .064, -.115, t + h), a, .030, 8) for h, a in ((.03, .008), (.09, .018), (.16, .008))], shade("#c99a2a", 1), tex="metal")
         m.poly([(-.012, .02), (.012, .02), (0, -.010)][::-1], .02, "#d88a2a", pos=(0, -.176, t + .175))
-    @add
-    def bookshelf(m):
+    def bookshelf(m, seed):
         """The ones in other people's houses."""
-        z = case(m, 1.0, 1.90, .36, WOOD, 3, .07, shade(DWOOD, .8)); [row(m, -.42, .42, -.01, z[k], .43, .25, 52 + k * 7, .96) for k in range(3)]; moulding(m, 1.885, 1.0, .36, DWOOD, [(.025, .012), (.030, .028)]); moulding(m, 0, 1.0, .36, DWOOD, [(.055, .018)])
+        z = case(m, 1.0, 1.90, .36, WOOD, 3, .07, shade(DWOOD, .8)); [row(m, -.42, .42, -.01, z[k], .43, .25, seed + k * 7, .96) for k in range(3)]; moulding(m, 1.885, 1.0, .36, DWOOD, [(.025, .012), (.030, .028)]); moulding(m, 0, 1.0, .36, DWOOD, [(.055, .018)])
+    for n_, q_ in (("", 52), ("_b", 113), ("_c", 151), ("_d", 206)): add(lambda m, q=q_: bookshelf(m, q), "bookshelf" + n_)
     @add
     def f_wardrobe_1(m):
         """Oak. One door never did shut, and somebody's sleeve is making the most of it."""

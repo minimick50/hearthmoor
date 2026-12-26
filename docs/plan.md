@@ -262,3 +262,9 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **Everything that people build for their own houses was designed again**, one piece at a time and to its name (`tools/packs/furniture.py`): a crude chair has a folded bit of paper under one foot, a straw bed leaks straw, a moonwood throne has a moon on it. The anvil, the range, the spinning wheel, the shop counter, the drawers, the cupboard, the bookshelf and the bench are the same ones that stand all over the world, so those changed as well. The altars have candles and the sign of the Hearth, where there used to be a cross.
 - That file has the tools for it: `slab` (a board with its edges taken off), `turned` (a leg from a lathe), `panel` (a door), `cushion`, `cover` (bedclothes), `sheet` (cloth, with a back), `book` and `row`, `stone`, `candle`, `flower`. Thin things such as streams of water become nothing but outline in the game, because everything gets one: make a sheet of them.
 - `build_props.py icons` makes the icons for the building window from the models. Do it after changing one that starts with `f_`.
+
+### 6.22: what people walk past
+
+- **Barrels, crates, sacks, lamps, fences, signposts, wells, carts, desks, shelves, hangings and gravestones** were designed again (`tools/packs/street.py`, with the tools from `furniture.py`). Gravestones have a candle where there was a cross.
+- **No two in a row**: `MapData.MAKES` says of which things there's more than one make (beds, pictures, hangings, gravestones, bookshelves, rugs), and `_sort_decor` deals them out. Everything else still calls them by the plain name. Rugs go by the house, so that two in one room match.
+- Hangings and banners are the same on both sides (`both` in `street.py`), because some are hung with their backs to the room.
