@@ -289,3 +289,13 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - `tools/packs/yonder.py`: stairs, stumps, ruins, cold camps, lamps, the snibs' stall, desert things, Grumbold's table and the card table.
 - **Dolly's roads** (`runaway/rows.gd`) go round fences. Four of the five went through some. `probe_dolly.gd` in the toolbox finds a way that's three tiles wide wherever it can be.
 - `tools/packs/zenith.py`: the lighthouse, both thrones, the stone kings (people, like the other statues), the crypt door, columns, cactus, anchor, flotsam, ladder, washing line, barricade and the cold mine cart.
+
+## 6.25: nobody gets stuck
+A robot walked the first quests from start to finish the way a new player would, and what it tripped over was put right.
+- What you click while your hands are full (netting, climbing, stealing) is remembered and done afterwards (`Player._next`). Before, it was thrown away. Forgotten after 12 ticks, or if it's more than 40 paces off by then.
+- `givers` suite: everybody whose quest is started by talking offers it in the first conversation. Orla Tench and Martha Rule didn't.
+- "Down and Out" asks for Renown 25: it ends with three level 41 brothers. It used to ask for 15.
+- The Low Road: no crabs where you wait for the tide, wet feet turn you round instead of hurting, and the bell says how long it's dry for.
+- Red Nan says how handy you ought to be (about 40), and you can change your mind. The first cutthroat beaten for Colm has a hood.
+- Every quest's fight was tried at the level it asks for, eight times each: Nan was the only one that couldn't be won.
+- `tools/packs/oddments.py` (28 things) and `tools/packs/glassware.py` (33: the whole Glassmoor).

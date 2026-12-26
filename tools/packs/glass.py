@@ -12,15 +12,6 @@ def props(P, g):
         a = math.radians(lean); b = math.radians(turn); d = h*.40-.05
         m.cyl((x+math.sin(a)*math.cos(b)*h*.40, y+math.sin(a)*math.sin(b)*h*.40, math.cos(a)*h*.40-.05), r*.74, 0, h*.62, c, n, (0, lean, turn), base=True, tex="flat")
     @add
-    def glass_spire(m):
-        m.jit = .12; spike(m, 0, .2, 8.6, .95, 5, 30, GL, 6); spike(m, 1.0, -.1, 5.4, .62, 13, 0, GM, 6); spike(m, -.95, .1, 4.4, .55, 14, 180, GL, 6); spike(m, .3, -.9, 3.0, .42, 18, 280, GM); spike(m, -.5, 1.0, 3.6, .4, 16, 120, GD)
-        for i in rng(9): a = i*2.4; m.ball((math.cos(a)*1.5, math.sin(a)*1.4, .06), .22, GM, (1, 1, .55), 1, .2, tex="flat")
-    @add
-    def glass_ripple(m): m.jit = .06; m.ball((0, 0, -.12), .8, GM, (1.3, .8, .3), 2, .03, tex="flat"); m.ball((.5, .3, -.1), .4, GL, (1.2, .9, .4), 1, .05, tex="flat")
-    @add
-    def glass_tuft(m):
-        for i in rng(8): a = i*2.4; r = .06+.02*i; m.cyl((math.cos(a)*r, math.sin(a)*r, 0), .03, 0, .34+.09*(i % 3), GL if i % 2 else GM, 3, (0, 16+i*2, math.degrees(a)), base=True, tex="flat")
-    @add
     def petrified_tree(m):
         m.jit = .07; m.cyl((0, 0, 0), .46, .28, .5, PETD, 8, base=True, tex="bark"); m.cyl((0, 0, .45), .29, .2, 1.6, PET, 8, (0, 3, 0), base=True, tex="bark"); m.cyl((.08, 0, 2.0), .19, .12, .9, PET, 7, (0, 12, 0), base=True, tex="bark"); m.cyl((.27, 0, 2.86), .12, .09, .16, GL, 7, (0, 12, 0), base=True, tex="flat")
         for a, z, l, t in ((10, 1.3, 1.1, 58), (135, 1.6, 1.0, 52), (250, 1.1, .9, 60), (75, 2.1, .7, 45), (200, 2.3, .8, 48)):
@@ -76,83 +67,12 @@ def props(P, g):
                     (x0, z0), (x1, z1) = pts[k], pts[k+1]; L = math.hypot(x1-x0, z1-z0); m.cyl(((x0+x1)/2, -2.6+i*1.05, (z0+z1)/2), .17-.03*k, .14-.03*k, L*1.08, GL if (i+k) % 2 else GM, 6, (0, math.degrees(math.atan2(x1-x0, z1-z0)), 0))
         m.ball((0, -4.0, .5), .75, GL, (1, 1.35, .8), 2, .04); m.ball((-.3, -4.62, .72), .16, GX); m.ball((.3, -4.62, .72), .16, GX)
     # ---- the camp
-    def cloth(m, c1, c2, w, d, h, sag=.18, torn=False):
-        n = 6
-        for i in rng(n):
-            if torn and i in (1, 2, 4): continue
-            x0, x1 = -w/2+w*i/n, -w/2+w*(i+1)/n; c = c1 if i % 2 == 0 else c2
-            for a, b in ((-d/2, 0), (0, d/2)):
-                za, zb = (h, h+sag+.25) if a < 0 else (h+sag+.25, h); L = math.hypot(b-a, zb-za); m.box(((x0+x1)/2, (a+b)/2, (za+zb)/2), (x1-x0-.005, L, .04), c, (math.degrees(math.atan2(zb-za, b-a)), 0, 0), tex="cloth")
-            m.poly([((x0), 0), ((x0+x1)/2, -.2), (x1, 0)][::-1], .03, c, pos=(0, -d/2, h+.02), tex="cloth"); m.poly([((x0), 0), ((x0+x1)/2, -.2), (x1, 0)][::-1], .03, c, pos=(0, d/2, h+.02), tex="cloth")
-    def poles(m, w, d, h): [m.cyl((x*(w/2-.1), y*(d/2-.1), 0), .06, .05, h+.05, DWOOD, 6, base=True) for x in (-1, 1) for y in (-1, 1)]
-    @add
-    def glass_awning(m): poles(m, 3, 3, 2.35); cloth(m, "#c8583a", CREAM, 3.1, 3.1, 2.35)
-    @add
-    def glass_awning_torn(m): poles(m, 3, 3, 2.35); cloth(m, "#a8604a", "#c8bca0", 3.1, 3.1, 2.35, .05, True); m.box((.7, .4, .06), (1.1, .5, .05), "#a8604a", (4, 3, 25), tex="cloth"); m.box((-.5, -.8, .9), (.06, .3, 1.3), "#c8bca0", (8, 4, 0), tex="cloth")
-    def tent(m, c1, c2):
-        m.jit = .04
-        for k in rng(10):
-            a0, a1 = 2*math.pi*k/10, 2*math.pi*(k+1)/10; c = c1 if k % 2 else c2
-            if k == 7: continue
-            lo = [(math.cos(a)*1.42, math.sin(a)*1.42) for a in (a0, a1)]; V = [(*lo[0], 0), (*lo[1], 0), (lo[1][0]*.98, lo[1][1]*.98, 1.25), (lo[0][0]*.98, lo[0][1]*.98, 1.25), (0, 0, 2.35)]
-            m._add(V, [(0, 1, 2, 3), (3, 2, 4)], c, tex="cloth"); m._add([(p[0]*.96, p[1]*.96, p[2]*.98) for p in V], [(3, 2, 1, 0), (4, 2, 3)], shade(c, .5), tex="cloth")
-        a0, a1 = 2*math.pi*7/10, 2*math.pi*8/10; q = [(math.cos(a)*1.4, math.sin(a)*1.4, 1.25) for a in (a0, a1)]; m._add([*q, (0, 0, 2.35)], [(0, 1, 2)], c1, tex="cloth")
-        m.cyl((0, 0, 0), .05, .05, 2.6, DWOOD, 6, base=True); m.ball((0, 0, 2.62), .09, BRASS); m.ring((0, 0, 1.25), 1.42, .035, BRASS, 20, 4); m.box((0, -.2, .05), (1.3, 1.5, .06), "#7a3a3a", tex="cloth"); m.ball((-.55, .35, .18), .24, "#3f6a7a", (1.3, 1, .6), tex="cloth"); m.ball((.5, .5, .18), .22, "#c8a040", (1.2, 1, .6), tex="cloth")
-    @add
-    def glass_tent(m): tent(m, "#3f7a86", CREAM)
-    @add
-    def glass_tent_red(m): tent(m, "#a8483a", CREAM)
-    @add
-    def glass_tent_raider(m): tent(m, "#6a4a34", "#b89868"); [m.cyl((math.cos(a)*1.5, math.sin(a)*1.5, 0), .05, .01, 1.7, "#e8dcc0", 5, (0, 8, math.degrees(a)), base=True) for a in (.4, 1.9, 3.1)]
-    @add
-    def glass_string(m):
-        for i in rng(9): t = i/8; x = -2+4*t; z = 2.6-.55*math.sin(math.pi*t); m.ball((x, 0, z), .085, (LIT, "#ff9a58", "#ffe9a0")[i % 3], (1, 1, 1.2), 1, mat="flame"); (m.cyl((x-.25, 0, z+.09-.27*(.5-t)*.6), .012, .012, .56, DWOOD, 4, (0, 90-(.5-t)*46, 0)) if i else None)
-        [m.cyl((x, 0, 0), .05, .04, 2.75, DWOOD, 6, base=True) for x in (-2.05, 2.05)]
     @add
     def glass_dry_well(m):
         m.lathe([(.66, 0), (.62, .62), (.44, .62), (.44, .1)], [SAND, "#e2cf9c", "#8a744a"], 11); m.cyl((0, 0, .12), .45, .45, .02, "#0c0c10", 11); [m.box((x, 0, 1.1), (.09, .09, 1.3), WOOD) for x in (-.56, .56)]; m.cyl((0, 0, 1.6), .06, .06, 1.15, DWOOD, 7, (0, 90, 0)); m.ring((.05, 0, 1.6), .09, .03, "#c8b484", 8, 4, (0, 90, 0))
         [m.box((x, -.36, .52), (.04, .04, 1.0), "#c8b484") for x in (-.14, .14)]; [m.box((0, -.37, .2+.24*i), (.3, .05, .05), WOOD) for i in rng(4)]
-    @add
-    def glass_kiln(m):
-        m.lathe([(.98, 0), (.98, .55), (.86, 1.0), (.58, 1.4), (.3, 1.6), (.26, 2.25), (.3, 2.3), (.2, 2.3)], ["#a8623a", "#b87048", "#a8623a", "#b87048", "#8a4a2c", "#8a4a2c", "#5a3424"], 12, tex="brick"); m.box((0, -.86, .46), (.8, .4, .74), "#8a4a2c", tex="brick"); m.box((0, -1.05, .44), (.52, .06, .5), "#ff8a2a", mat="flame"); m.box((0, -1.08, .36), (.3, .05, .28), "#ffe07a", mat="flame"); m.box((0, -1.02, .88), (.95, .2, .1), "#6a4030")
-        m.box((.82, -.72, .3), (.34, .34, .6), DSTONE); m.cyl((.82, -.72, .62), .12, .15, .1, IRON, 8, base=True); m.cyl((-.8, -.8, .45), .025, .02, 1.1, IRON, 5, (28, -12, 0)); m.ball((-.68, -.56, .98), .13, "#ffb060", (1, 1, 1.2), 1, mat="flame")
-    @add
-    def glass_goods(m):
-        m.box((0, 0, .78), (1.8, .7, .07), WOOD); [m.box((x, y, .38), (.08, .08, .76), DWOOD) for x in (-.8, .8) for y in (-.26, .26)]; m.box((0, 0, .25), (1.6, .6, .05), WOOD)
-        for i, (x, y, c) in enumerate(((-.7, .1, GL), (-.42, -.1, "#e8a0a8"), (-.12, .12, "#a8d890"), (.2, -.08, GM), (.5, .1, "#e8c060"), (.76, -.05, "#b8a0e0"))): m.lathe([(.1, .82), (.13, .9), (.12, 1.04+.03*(i % 3)), (.05, 1.1+.03*(i % 3)), (.06, 1.2+.03*(i % 3))], c, 8, pos=(x, y, 0), tex="flat")
-        [m.ball((x, 0, .38), .13, GM, tex="flat") for x in (-.5, -.1, .4)]
-    @add
-    def glass_waterbarrel(m): m.lathe([(.32, 0), (.4, .35), (.34, .78), (.29, .78), (.29, .7)], [WOOD, WOOD, DWOOD, DWOOD], 11); m.cyl((0, 0, .7), .3, .3, .02, "#4f9ac8", 11, tex="flat"); m.ring((0, 0, .2), .375, .02, IRON, 12, 4); m.ring((0, 0, .58), .375, .02, IRON, 12, 4); m.cyl((.3, -.2, .82), .07, .06, .14, "#b0764a", 7)
-    @add
-    def glass_gate(m):
-        [m.box((x, 0, .6), (.12, .12, 1.2), DWOOD) for x in (-1.4, 0, 1.4)]; m.box((0, -.05, 1.0), (3.0, .07, .16), CREAM); m.box((0, -.05, .55), (3.0, .07, .16), CREAM); [m.box((-1.2+i*.6, -.09, 1.0), (.28, .02, .17), "#c8583a", (0, 30, 0)) for i in rng(5)]
-        m.box((0, -.12, 1.42), (1.2, .05, .5), WOOD); m.box((0, -.15, 1.42), (1.05, .02, .38), CREAM); [m.ring((x, -.17, 1.43), .12, .025, INK, 10, 4, (90, 0, 0)) for x in (-.2, .2)]; m.box((0, -.17, 1.43), (.18, .02, .03), INK)
-    @add
-    def glass_door(m):
-        m.box((0, 0, .08), (1.5, .6, .16), STONE); [m.box((x, 0, 1.2), (.14, .22, 2.2), GM, tex="flat") for x in (-.56, .56)]; m.box((0, 0, 2.32), (1.3, .24, .16), GM, tex="flat"); m.box((-.24, 0, 1.2), (.03, .05, 2.06), GL, tex="flat"); m.box((.24, 0, 1.2), (.03, .05, 2.06), GL, tex="flat"); m.box((0, 0, .75), (.98, .05, .06), GL, tex="flat"); m.box((0, 0, 1.6), (.98, .05, .06), GL, tex="flat"); m.ball((.36, -.08, 1.12), .06, BRASS)
     # ---- digging
-    @add
-    def glass_dig(m):
-        m.box((0, 0, .02), (1.5, 1.5, .05), "#8a5a38", tex="dirt"); m.box((0, 0, .04), (1.05, 1.05, .04), "#5c3a24", tex="dirt"); [m.cyl((x*.72, y*.72, 0), .03, .02, .42, WOOD, 5, base=True) for x in (-1, 1) for y in (-1, 1)]; [(m.box((0, y*.72, .34), (1.44, .014, .014), "#f0e8d0"), m.box((y*.72, 0, .34), (.014, 1.44, .014), "#f0e8d0")) for y in (-1, 1)]
-        m.ball((.2, .1, .06), .12, "#b89060", (1, .7, .5), 1, .1); m.lathe([(.05, 0), (.12, .1), (.07, .2)], "#c8764a", 7, pos=(-.22, -.18, .05), rot=(60, 20, 0)); m.box((-.15, .28, .08), (.3, .05, .03), "#e8dcc0", (0, 0, 30))
-    @add
-    def glass_dig_done(m): m.box((0, 0, .02), (1.5, 1.5, .05), "#8a5a38", tex="dirt"); m.box((0, 0, .04), (1.05, 1.05, .04), "#4a3020", tex="dirt"); [m.cyl((x*.72, y*.72, 0), .03, .02, .42, WOOD, 5, base=True) for x in (-1, 1) for y in (-1, 1)]; m.ball((.35, .5, .05), .32, "#a87848", (1.3, .8, .5), 1, .12, tex="dirt")
-    @add
-    def glass_sandpile(m): m.jit = .03; m.ball((0, 0, -.05), .62, SAND, (1.15, 1, .75), 2, .03, tex="sand"); m.ball((.35, .2, -.05), .38, shade(SAND, 1.05), (1.1, 1, .7), 2, .03, tex="sand"); m.box((-.3, -.3, .42), (.05, .05, .7), WOOD, (-18, 14, 0)); m.box((-.2, -.2, .16), (.2, .04, .26), IRON, (-18, 14, 0))
-    @add
-    def glass_museum(m):
-        m.box((0, 0, .4), (2.6, .8, .8), WOOD); m.box((0, 0, .83), (2.7, .9, .07), DWOOD); m.box((0, 0, .88), (2.5, .74, .03), "#3a4a6a", tex="cloth")
-        m.lathe([(.05, 0), (.14, .12), (.08, .26), (.1, .3)], "#c8764a", 8, pos=(-1.0, .05, .9)); m.ball((-.55, 0, 1.0), .13, "#e8dcc0", (1, 1.1, 1), 1); m.ring((-.1, 0, 1.0), .13, .03, BRASS, 10, 5, (70, 0, 0)); m.box((.35, 0, .95), (.26, .34, .06), "#b0a890", (0, 0, 14)); m.cyl((.8, 0, .9), .05, .03, .4, GM, 6, base=True, tex="flat"); m.ball((1.1, .05, .98), .09, "#8ab070")
     import ores; P["rock_starstone"] = lambda m: ores.make(m, "starstone")
-    @add
-    def glass_meteor(m):
-        m.jit = .06; m.ball((0, 0, .9), 1.7, "#3a3c50", (1.15, 1, .95), 2, .10, tex="rock"); m.ball((1.4, .6, .2), .7, "#4a4c62", (1, 1, .8), 1, .12, tex="rock"); m.ball((-1.5, -.4, .1), .6, "#4a4c62", (1, 1, .8), 1, .12, tex="rock")
-        for i in rng(12): a = i*2.4; e = .15+.09*(i % 7); m.ball((math.cos(a)*math.cos(e)*1.72*1.1, math.sin(a)*math.cos(e)*1.66, .9+math.sin(e)*1.55), .2-.01*(i % 5), "#a8b4ff", (1, 1, 1), 1, .2, mat="flame")
-    @add
-    def glass_ruin_b(m):
-        m.jit = .05; C = "#c8a878"
-        for i, h in enumerate((2.3, 1.6, .7)): m.box((i-.0, 1.0, h/2), (1.02, .34, h), shade(C, .94+.04*(i % 3)), top=.97, tex="plaster"); m.box((-.35, .7-i, h/2), (.34, 1.02, h), shade(C, .92+.04*(i % 2)), top=.97, tex="plaster")
-        m.box((1.0, .1, .12), (.5, .3, .24), shade(C, .9), (0, 8, 20)); m.box((-.35, .7, 2.36), (.5, .5, .1), DWOOD, (0, 6, 0)); m.lathe([(.12, 0), (.2, .16), (.12, .36)], "#a86a48", 8, pos=(.9, .6, 0), rot=(0, 70, 0))
     # ---- the tower that goes down
     @add
     def glass_pit(m):
@@ -182,11 +102,6 @@ def props(P, g):
             top = int(h/.8)*.8; m.ball((x, y, top+.15), .95, "#6a5038", (1.1, 1.2, .55), 1, .2, tex="dirt"); [m.cyl((x+.4*math.cos(q), y+.4*math.sin(q), top+.3), .07, .015, .9+.2*(q % 2), "#4a3626", 5, (14*math.cos(q), 14*math.sin(q), 0), base=True) for q in (1, 3, 5)]
         m.box((0, R-.7, 5.6), (1.7, .5, 2.6), DWOOD); m.box((0, R-.98, 5.6), (1.3, .1, 2.2), "#a8483a", tex="planks"); m.ball((.45, R-1.08, 5.5), .09, BRASS); m.box((0, R-1.1, 7.05), (2.2, .9, .22), "#a9b1bf"); m.box((0, R-1.0, 6.88), (1.4, .7, .1), "#8a7a4a", tex="straw"); m.box((0, R-1.05, 4.05), (1.3, .08, .34), LIT, mat="flame")
         for sx in (-1, 1): m.box((sx*2.6, R-1.0, 4.3), (.9, .3, 1.2), GD, (0, 0, -sx*18), mat="flame"); m.box((sx*2.6, R-1.05, 5.0), (1.2, .35, .16), CREAM, (0, 0, -sx*18))
-    @add
-    def glass_stairs(m):
-        m.box((0, .1, .02), (1.0, 1.0, .06), INK, tex="flat"); [m.box((0, -.38+i*.2, .16-i*.05), (.94, .22, .1), shade("#a9b1bf", 1-.13*i)) for i in rng(4)]; [m.box((x, .05, .34), (.1, 1.1, .5), MAS, tex="ashlar") for x in (-.5, .5)]; m.box((0, .56, .34), (1.1, .1, .5), MAS, tex="ashlar"); [m.ball((x, -.5, .68), .1, GL, tex="flat") for x in (-.5, .5)]
-    @add
-    def glass_stairs_up(m): [m.box((0, .38-i*.2+.0, .12+(3-i)*.22), (.95, .24, .24+(3-i)*.44), shade("#a9b1bf", .82+.05*i)) for i in rng(4)][::1]; [m.cyl((x, -.3, 0), .05, .05, 1.0, BRASS, 6, base=True) for x in (-.5, .5)]; [m.ball((x, -.3, 1.05), .09, GL, tex="flat") for x in (-.5, .5)]
     def wall(m, h, win):
         m.jit = .05
         if h < 1: m.box((0, .12, h/2), (2.0, .5, h-.02), MASD, tex="ashlar"); m.box((0, .12, h+.01), (2.05, .56, .1), "#949cab")
@@ -207,43 +122,13 @@ def props(P, g):
         for i in rng(6): a = i*math.pi/3; x, y = math.cos(a)*.62, math.sin(a)*.62; m.cyl((x/2, y/2, 1.05), .025, .025, .66, BRASS, 5, (0, 80, math.degrees(a))); m.cyl((x, y, .92), .05, .05, .2, CREAM, 6); m.ball((x, y, .74), .06, LIT, (1, 1, 1.6), 1, mat="flame"); m.ball((x*.8, y*.8, 1.3), .06, GL, (1, 1, 1.8), 1, tex="flat")
         m.ring((0, 0, 1.12), .62, .025, BRASS, 14, 4)
     @add
-    def glass_mirror(m):
-        m.cyl((0, 0, 0), .34, .28, .1, BRASS, 9, base=True); m.cyl((0, 0, .1), .05, .05, .5, BRASS, 6, base=True); m.box((0, 0, 1.2), (.92, .1, 1.3), DWOOD); m.box((0, -.06, 1.2), (.78, .02, 1.14), GL, mat="flame"); m.box((.12, -.075, 1.3), (.1, .01, .8), "#ffffff", (0, 25, 0), mat="flame"); m.ball((0, 0, 1.92), .1, BRASS)
-    @add
-    def glass_star_on(m): m.cyl((0, 0, 0), .42, .38, .14, MAS, 10, base=True); m.cyl((0, 0, .14), .32, .3, .05, BRASS, 10, base=True); m.poly([(math.cos(math.radians(90+36*i))*(.3 if i % 2 == 0 else .13), math.sin(math.radians(90+36*i))*(.3 if i % 2 == 0 else .13)) for i in rng(10)], .08, "#fff0a0", pos=(0, 0, .55), mat="flame"); m.cyl((0, 0, .18), .03, .03, .16, BRASS, 5, base=True)
-    @add
-    def glass_star_off(m): m.cyl((0, 0, 0), .42, .38, .14, MASD, 10, base=True); m.cyl((0, 0, .14), .32, .3, .05, BRASS, 10, base=True); m.poly([(math.cos(math.radians(90+36*i))*(.3 if i % 2 == 0 else .13), math.sin(math.radians(90+36*i))*(.3 if i % 2 == 0 else .13)) for i in rng(10)], .08, "#3a4460", pos=(0, 0, .55)); m.cyl((0, 0, .18), .03, .03, .16, BRASS, 5, base=True)
-    @add
     def glass_chain(m): m.box((0, .1, 2.2), (.4, .2, .16), MAS); [m.ring((0, 0, 2.05-i*.13), .06, .018, BRASS, 7, 4, (90, 0, 90*(i % 2))) for i in rng(8)]; m.cyl((0, 0, .98), .11, .05, .14, "#a8483a", 7); m.cyl((0, 0, .84), .13, .02, .16, "#a8483a", 7, (180, 0, 0), base=True)
-    @add
-    def glass_tins(m):
-        m.box((0, .1, .5), (2.1, .5, 1.0), WOOD); m.box((0, .1, 1.03), (2.2, .6, .07), DWOOD)
-        for x, c in ((-.65, "#b8402f"), (0, "#3f6ab8"), (.65, "#4a9a4a")): m.cyl((x, .08, 1.06), .2, .2, .42, c, 10, base=True); m.cyl((x, .08, 1.48), .21, .19, .07, BRASS, 10, base=True); m.box((x, -.13, 1.26), (.2, .02, .16), CREAM)
-        m.cyl((-.95, -.1, .7), .015, .015, .3, BRASS, 4)
-    @add
-    def glass_tea(m):
-        m.cyl((0, 0, 0), .4, .3, .08, DWOOD, 10, base=True); m.cyl((0, 0, 0), .06, .06, .66, DWOOD, 6, base=True); m.cyl((0, 0, .66), .75, .75, .06, WOOD, 14, base=True); m.cyl((0, 0, .72), .6, .6, .015, CREAM, 14, base=True, tex="cloth")
-        m.ball((0, .1, .88), .17, "#3f6ab8", (1, 1, .85), 2); m.cyl((.2, .1, .88), .04, .025, .2, "#3f6ab8", 6, (0, 55, 0)); m.ring((-.19, .1, .9), .08, .02, "#3f6ab8", 8, 4, (90, 0, 0)); m.ball((0, .1, 1.05), .04, BRASS); [(m.cyl((x, -.25, .74), .12, .13, .02, CREAM, 9, base=True), m.cyl((x, -.25, .76), .05, .09, .1, CREAM, 9, base=True)) for x in (-.3, .3)]
-    @add
-    def glass_screen(m):
-        for i, (x, a) in enumerate(((-.9, 18), (0, -18), (.9, 18))): m.box((x, 0, 1.05), (.96, .08, 2.0), DWOOD, (0, 0, a)); m.box((x, -.03, 1.1), (.8, .07, 1.7), ("#26305a", "#2f3c70", "#26305a")[i], (0, 0, a), tex="cloth"); m.ball((x+.1, -.12+(.0), 1.5), .06, "#fff0a0", mat="flame"); m.ball((x-.2, -.1, 1.15), .045, "#fff0a0", mat="flame"); m.ball((x+.15, -.12, .8), .035, "#fff0a0", mat="flame")
     @add
     def glass_lens(m):
         """The great lens: as wide as a barn door, held in a brass eye."""
         m.box((0, .2, .25), (3.4, 1.3, .5), MAS, tex="ashlar"); m.box((0, .2, .6), (2.6, 1.0, .3), MASD, tex="ashlar"); [m.cyl((x*1.75, .2, .5), .16, .12, 2.6, BRASS, 8, base=True) for x in (-1, 1)]; [m.ball((x*1.75, .2, 3.1), .26, BRASS, sub=2) for x in (-1, 1)]
         m.ring((0, .1, 2.6), 1.6, .17, BRASS, 26, 6, (90, 0, 0)); m.ball((0, .1, 2.6), 1.5, "#a8dce8", (1, .16, 1), 3, mat="flame"); m.ball((0, -.08, 2.6), .72, "#4a8ad0", (1, .16, 1), 2, mat="flame"); m.ball((0, -.17, 2.6), .36, "#0c1020", (1, .14, 1), 2, mat="flame"); m.ball((.34, -.24, 2.92), .14, "#ffffff", (1, .3, 1), 1, mat="flame")
         for i in rng(9): a = math.radians(25+i*16.5); m.cyl((math.cos(a)*1.7, .1, 2.6+math.sin(a)*1.7), .06, .015, .55, shade(BRASS, .8), 5, (0, 90-math.degrees(a), 0), base=True)
-    @add
-    def glass_nest(m):
-        m.jit = .08; m.ball((0, 0, .45), .95, "#6a9a90", (1.1, 1, .75), 2, .12, tex="flat"); [m.ball((math.cos(i*2.4)*.75, math.sin(i*2.4)*.7, .35+.12*(i % 5)), .2, (GL, "#a8e0b0", GM)[i % 3], (1, 1, 1.2), 1, .05, tex="flat") for i in rng(12)]; [m.cyl((math.cos(i*1.9)*.8, math.sin(i*1.9)*.8, .1), .05, .01, .8, "#3a4a3a", 4, (0, 35, math.degrees(i*1.9)), base=True) for i in rng(7)]
-    @add
-    def glass_spring(m): m.lathe([(1.0, 0), (.95, .25), (.75, .28), (.7, .12)], ["#8a8478", "#a09a8c", "#6a665c"], 12, tex="rock"); m.cyl((0, 0, .15), .74, .74, .02, "#4f9ac8", 12, tex="flat"); m.cyl((0, 0, .15), .16, .05, .4, "#bfe8f4", 7, base=True, tex="flat"); m.ball((0, 0, .55), .14, "#e8f8fc", (1, 1, .6), 1, .1, tex="flat"); [m.ball((math.cos(a)*.35, math.sin(a)*.35, .2), .06, "#e8f8fc", tex="flat") for a in (1, 3, 5)]
-    @add
-    def glass_vane(m): m.cyl((0, 0, 0), .4, .32, .12, MAS, 9, base=True); m.cyl((0, 0, 0), .05, .04, 2.2, IRON, 6, base=True); [m.box((0, 0, 1.7), (1.1, .04, .05), BRASS, (0, 0, r)) for r in (0, 90)]; m.box((.1, 0, 2.15), (1.3, .05, .07), BRASS); m.poly([(0, -.2), (.4, 0), (0, .2)], .05, BRASS, pos=(.7, 0, 2.15)); m.poly([(-.3, -.1), (.0, -.02), (.0, .3), (-.3, .34), (-.45, .1)], .05, "#a8483a", pos=(-.25, 0, 2.2))
-    @add
-    def glass_hatch(m): m.box((0, 0, .05), (1.2, 1.2, .1), DWOOD); m.box((0, 0, .11), (1.0, 1.0, .06), "#6a4a34", tex="planks"); [m.box((0, y, .16), (1.04, .1, .03), IRON) for y in (-.3, .3)]; m.ring((.2, 0, .19), .1, .02, IRON, 8, 4)
-    @add
-    def glass_podium(m): m.cyl((0, 0, 0), .5, .42, .16, MAS, 10, base=True); m.cyl((0, 0, .16), .18, .16, .7, MASD, 8, base=True); m.box((0, -.05, .95), (.75, .55, .07), WOOD, (22, 0, 0)); m.box((0, -.07, 1.0), (.6, .42, .05), CREAM, (22, 0, 0)); m.box((0, -.07, 1.02), (.02, .42, .05), "#a89a78", (22, 0, 0))
 
 def items(F, g):
     LONG = g["LONG"]; WD = g["WD"]; shade = g["shade"]; math_ = math
