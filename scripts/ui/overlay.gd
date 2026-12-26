@@ -111,12 +111,15 @@ func _draw() -> void:
 	var movers: Array = [Game.player]
 	movers.append_array(Game.world.friends)
 	movers.append_array(Game.world.about())
+	var seen := get_viewport_rect().grow(400.0)
 	for e: Mover in movers:
 		var recent: bool = Game.ticks - e.last_hit_tick < 9
 		if (e.overhead == "" and not recent and not e is Friend) or not e.is_visible_in_tree(): continue
 		var top := e.position + Vector3(0, e.pick_height + 0.25 if e.kind == "npc" else (2.1 if not e is Friend or not (e as Friend).aboard() else 3.1), 0)
 		if cam.is_position_behind(top) or e.position.distance_to(Game.player.position) > 25: continue
 		var p := cam.unproject_position(top)
+		# Somebody right beside the lens is a million dots outside the picture, and nothing can be drawn there.
+		if not seen.has_point(p): continue
 		# Somebody very tall says it under the compass, and not behind it.
 		if p.y < 150.0 and cam.unproject_position(e.position).y > 150.0: p.y = maxf(p.y, 82.0 if e.overhead == "" else 98.0 + _tall(e.overhead))
 		if recent: _bar(p, 44.0 if e.size.x < 2 else 76.0, clampf(float(Game.hp) / Game.max_hp() if e == Game.player else float(e.hp) / maxi(1, e.max_hp), 0, 1))
@@ -219,6 +222,7 @@ func _draw() -> void:
 		var a := clampf(10.0 - m[2], 0.0, 1.0)
 		for k in 2: _hoop(cam, m[1], 0.35 + fposmod(m[2] * 0.7 + k * 0.5, 1.0) * 1.1, Color(Color("#6ff0c8"), a * (1.0 - fposmod(m[2] * 0.7 + k * 0.5, 1.0))), 4.0)
 		var q := cam.unproject_position(head)
+		if not seen.has_point(q): continue
 		draw_colored_polygon(PackedVector2Array([q + Vector2(-13, -16), q + Vector2(13, -16), q + Vector2(0, 6)]), Color(Color("#1a1024"), a))
 		draw_colored_polygon(PackedVector2Array([q + Vector2(-9, -13), q + Vector2(9, -13), q + Vector2(0, 2)]), Color(Color("#6ff0c8"), a))
 		_mid(self, q - Vector2(0, 22), m[0], Color(Color("#a8f0d8"), a), 17)
