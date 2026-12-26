@@ -26,6 +26,10 @@ func setup(w: World) -> void:
 	paint = ShaderMaterial.new()
 	paint.shader = load("res://scripts/world/grass.gdshader")
 	paint.set_shader_parameter("reach", REACH * SIDE - 3.0)
+	var lie := w.ground.lie()
+	for m: ShaderMaterial in [paint, Models.shaded("tuft")]:
+		m.set_shader_parameter("land", lie)
+		m.set_shader_parameter("land_size", Vector2(lie.get_size()))
 
 ## Five blades of different heights, leaning apart. One unit tall.
 static func blade() -> ArrayMesh:

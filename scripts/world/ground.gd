@@ -55,6 +55,14 @@ func _paint(x: int, z: int, t: int) -> Color:
 	var s := _small.get_noise_2d(x, z) * 0.07
 	return c.lightened(s) if s > 0.0 else c.darkened(-s)
 
+## A picture of how high every corner of the surface is, for whatever grows on it.
+func lie() -> ImageTexture:
+	var wide := MapData.W + 1
+	var deep := MapData.SURFACE_H + 1
+	var im := Image.create_from_data(wide, deep, false, Image.FORMAT_RF, map.heights.slice(0, wide * deep).to_byte_array())
+	im.convert(Image.FORMAT_RH)
+	return ImageTexture.create_from_image(im)
+
 ## Water with no land close by. The sea bed is not drawn there.
 func _deep(x: int, z: int) -> bool:
 	for j in range(-2, 3): for i in range(-2, 3):

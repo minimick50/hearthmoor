@@ -69,13 +69,10 @@ def props(P, g):
     P["steam_clock"] = steam_clock
 
     def leg(m, x, z): m.box((x, 0, z/2), (.1, .16, z), IR); m.box((x, 0, .05), (.26, .34, .1), DSTONE)
-    def copper_pipe(m): run(m, [(-.5, 0, .55), (.5, 0, .55)], .19, CU); flange(m, (-.46, 0, .55), .26, BR); leg(m, .1, .5)
-    def copper_pair(m): run(m, [(-.5, .14, .42), (.5, .14, .42)], .15, CU); run(m, [(-.5, -.14, .74), (.5, -.14, .74)], .11, VER); flange(m, (-.44, .14, .42), .21, BR); flange(m, (-.44, -.14, .74), .16, BR); leg(m, .15, .7)
     def pipe_corner(m): run(m, [(-.5, 0, .55), (0, 0, .55), (0, .5, .55)], .19, CU); m.ball((0, 0, .55), .23, BR, (1, 1, 1), 2); leg(m, 0, .5)
     def pipe_riser(m): run(m, [(0, .5, .55), (0, 0, .55), (0, 0, 2.6)], .19, CU); m.ball((0, 0, .55), .23, BR, (1, 1, 1), 2); flange(m, (0, 0, 1.6), .27, BR, (0, 0, 0)); flange(m, (0, 0, 2.6), .27, BR, (0, 0, 0)); m.cyl((0, 0, 2.6), .22, .3, .2, DCU, 10, base=True)
     def pipe_arch(m): run(m, [(-2.4, 0, 0), (-2.4, 0, 2.9), (2.4, 0, 2.9), (2.4, 0, 0)], .24, CU, 12); [m.ball((x, 0, 2.9), .32, BR, (1, 1, 1), 2) for x in (-2.4, 2.4)]; [flange(m, (x, 0, 2.9), .33, BR) for x in (-1.2, 0, 1.2)]; [m.box((x, 0, .2), (.7, .7, .4), DSTONE, top=.8) for x in (-2.4, 2.4)]; m.box((0, -.05, 2.42), (2.2, .08, .5), DWOOD); m.box((0, -.1, 2.42), (2.0, .04, .36), ENAMEL); [m.cyl((x, 0, 2.7), .02, .02, .3, DIR, 5) for x in (-.8, .8)]
-    def wall_pipes(m): run(m, [(-.5, -.12, 1.9), (.5, -.12, 1.9)], .09, CU, 8); run(m, [(-.5, -.12, 2.12), (.5, -.12, 2.12)], .06, VER, 8); m.box((.1, -.06, 2.0), (.08, .14, .42), IR); flange(m, (-.44, -.12, 1.9), .13, BR)
-    for f in (copper_pipe, copper_pair, pipe_corner, pipe_riser, pipe_arch, wall_pipes): P[f.__name__] = f
+    for f in (pipe_corner, pipe_riser, pipe_arch): P[f.__name__] = f
 
     def valve(c, rim):
         def f(m):

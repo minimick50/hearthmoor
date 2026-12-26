@@ -4,9 +4,10 @@ render_mode cull_disabled, vertex_lighting, specular_disabled, shadows_disabled;
 uniform vec3 at = vec3(0.0);
 uniform float wind = 1.0;
 uniform float reach = 21.0;
+#include "land.gdshaderinc"
 
 varying vec3 spot;
-varying float root;
+varying float near_;
 
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
@@ -24,16 +25,17 @@ void vertex() {
 	VERTEX.y -= close * up * 0.45;
 	NORMAL = normalize(transpose(mat3(MODEL_MATRIX)) * vec3(0.0, 1.0, 0.0));
 	COLOR.rgb = mix(COLOR.rgb * 0.96, mix(COLOR.rgb * 1.40, INSTANCE_CUSTOM.rgb * 1.12, INSTANCE_CUSTOM.a), up);
-	root = w.y;
 	spot = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// What is trodden down lies along the ground.
+	float hill = (lie(spot.xz, w.y) - lie(w.xz, w.y)) * close * up;
+	spot.y += hill;
+	VERTEX.y += hill / max(length(MODEL_MATRIX[1].xyz), 0.01);
+	near_ = nearness(spot, CAMERA_POSITION_WORLD, w.y);
 }
 
 void fragment() {
 	ALBEDO = COLOR.rgb;
-	// It says that it is as far away as the ground behind it. The ink then finds no edge in it, and does not scribble all over the meadow.
 	vec3 eye = CAMERA_POSITION_WORLD;
-	vec3 ray = spot - eye;
-	float t = ray.y < -0.001 ? clamp((root + 0.02 - eye.y) / ray.y, 1.0, 1.25) : 1.0;
-	vec4 p = PROJECTION_MATRIX * VIEW_MATRIX * vec4(eye + ray * t * 0.9985, 1.0);
+	vec4 p = PROJECTION_MATRIX * VIEW_MATRIX * vec4(eye + (spot - eye) * 0.995 / near_, 1.0);
 	DEPTH = p.z / p.w * 0.5 + 0.5;
 }

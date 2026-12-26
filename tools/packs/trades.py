@@ -29,16 +29,6 @@ def props(P, g):
             for i in range(15): a=i*2.4; r=.62+.1*(i%3); m.ball((math.cos(a)*r,math.sin(a)*r,1.42+.72*((i*5)%8)/8),.085,col,(1,1,1.1),1)
     P["tr_fruit_bare"]=lambda m: tree(m,None)
     for k,c in enumerate(("#c8342a","#b8c43a","#e8b830","#a01a30","#f4e040")): P["tr_fruit_%d"%k]=lambda m,c=c: tree(m,c)
-    def clamp(m,st):
-        m.cyl((0,0,0),.95,.9,.1,"#4a3a2a",14,base=True)
-        if st=="": 
-            for i in range(7): a=i*.9; m.cyl((math.cos(a)*.5,math.sin(a)*.5,.1),.07,.07,.9,BARK,6,(math.sin(a)*24,-math.cos(a)*24,0),base=True)
-            m.cyl((0,0,.1),.05,.05,1.2,DWOOD,6,base=True)
-        else:
-            c="#5a4632" if st=="lit" else "#3a3230"; m.ball((0,0,.1),.86,c,(1,1,1.15),3,.09)
-            for i in range(6): a=i*1.05+.3; m.ball((math.cos(a)*.76,math.sin(a)*.76,.28),.09,"#ff7a20" if st=="lit" else "#1c1b1f",(1,1,1),1,mat="glow" if st=="lit" else None) if st=="lit" else m.ball((math.cos(a)*.76,math.sin(a)*.76,.28),.09,"#1c1b1f",(1,1,1),1)
-            if st=="lit": m.ball((0,0,1.1),.12,"#ffb040",(1,1,1.6),1,mat="glow")
-    P["tr_clamp"]=lambda m: clamp(m,""); P["tr_clamp_lit"]=lambda m: clamp(m,"lit"); P["tr_clamp_done"]=lambda m: clamp(m,"done")
     import ores; P["rock_paydirt"]=lambda m: ores.make(m, "paydirt")
     @add
     def bench(m):
@@ -57,12 +47,6 @@ def props(P, g):
     def drill3(m): [m.cyl((x,.1,0),.05,.05,1.5,DWOOD,6,base=True) for x in(-.35,.35)]; [m.cyl((0,-.02-.012*i,.95),r,r,.04+.01*i,c,18,(90,0,0)) for i,(r,c) in enumerate(((.5,"#e8dcb8"),(.38,"#3a5a9a"),(.25,"#a83a2a"),(.11,"#e8c040")))]
     def drill4(m): m.cyl((0,0,0),.3,.22,.5,STONE,8,base=True); m.ball((0,0,.98),.26,"#6a5ad8",(.8,.8,1.5),1,.05); m.ring((0,0,.95),.34,.018,"#a0a0ff",18,4,(18,0,0),mat="glow"); m.ball((0,-.2,1.05),.05,"#c8c0ff",(1,.6,1),1,mat="glow")
     for i,f in enumerate((drill0,drill1,drill2,drill3,drill4)): P["tr_drill_%d"%i]=f
-    @add
-    def anglers(m):
-        for x in(-.5,.5): m.box((x,0,.9),(.11,.11,1.8),DWOOD)
-        m.box((0,0,1.2),(1.15,.08,.85),"#8a9aa0"); m.box((0,-.02,1.68),(1.3,.26,.09),"#2f5a7a")
-        m.ball((0,-.09,1.36),.17,"#7a98a8",(1.9,.4,.8),2); m.poly([(0,0),(.17,.13),(.17,-.13)],.03,"#7a98a8",pos=(.28,-.09,1.36),rot=(90,0,0)) if False else m.box((.36,-.09,1.36),(.12,.03,.22),"#6a8898",(0,45,0)); m.ball((-.2,-.16,1.4),.022,"#1a1a1a",(1,.6,1),1)
-        for i in range(3): m.box((-.02,-.05,1.12-.1*i),(.8-.14*i,.02,.035),"#2a2a30")
     def bench_broken(m): m.box((-.3,0,.42),(.75,.4,.08),WOOD,(0,0,0)); m.box((.42,0,.2),(.7,.4,.08),WOOD,(0,34,0)); m.box((-.55,0,.2),(.1,.36,.4),DWOOD); m.box((.3,.3,.06),(.1,.5,.1),DWOOD,(0,0,50)); m.box((-.1,-.36,.04),(.5,.08,.05),WOOD,(0,0,20))
     def cart_broken(m):
         m.box((0,0,.42),(1.3,.8,.1),WOOD,(0,16,0)); [m.box((0,y,.6),(1.3,.07,.28),DWOOD,(0,16,0)) for y in(-.38,.38)]; m.ring((-.45,-.48,.34),.32,.05,DWOOD,14,4,(90,0,0)); m.ring((.7,-.55,.06),.32,.05,DWOOD,14,4)

@@ -15,16 +15,12 @@ def props(P, g):
             r = 3.6-.66*k
             m.ring((0,0,.16-.02*k), r, .13-.015*k, "#d6ecf4" if k%2 else "#8fbccc", 26, 4, rot=(0,0,k*40), arc=.78, scale=(1,1,.3))
         m.cyl((0,0,.02), .8, .3, .1, "#12283a", 14)
-    def loose_rope(m):
-        m.lathe([(.05,-.35),(.3,-.05),(.3,.15),(.08,.5)], ["#b8402a","#e8e0cc","#b8402a"], 9, pos=(0,0,.1), rot=(12,0,0))
-        m.cyl((0,-.06,.55), .03, .03, .5, D, 5)
-        for i in range(7): m.ball((.3+.17*i, .14*math.sin(i*1.1), .02), .07, "#c8b484", (1.4,.8,.7), 1, .02)
     def deck_gun(m):
         m.box((0,.05,.16), (.42,.8,.2), W); m.box((-.2,.05,.32), (.08,.7,.16), D); m.box((.2,.05,.32), (.08,.7,.16), D)
         for x in(-.27,.27):
             for y in(-.22,.3): m.cyl((x,y,.1), .11, .11, .07, D, 9, (0,90,0))
         m.lathe([(.13,-.45),(.17,-.35),(.13,.2),(.12,.55),(.15,.6)], ["#3a3e44","#4a4f56","#3a3e44","#2a2d32"], 10, pos=(0,-.05,.46), rot=(97,0,0))
-    P.update(shoal=shoal, whirlpool=whirlpool, loose_rope=loose_rope, deck_gun=deck_gun)
+    P.update(shoal=shoal, whirlpool=whirlpool, deck_gun=deck_gun)
 
 def items(F, g):
     def ball(m, c, d): m.ball((0,0,.2),.2,c,(1,1,1),2); m.box((.06,-.17,.3),(.05,.02,.05),"#8a9098",(0,0,20))

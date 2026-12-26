@@ -53,18 +53,6 @@ def tamarisk(m):
         x, y = math.cos(a), math.sin(a); nature.trunk(m, [(x*.05, y*.05, 0), (x*l*.35, y*l*.35, .55), (x*l*.75, y*l*.75, 1.15), (x*l*1.15, y*l*1.15, 1.65)], [.15, .10, .08, .04], c, 7, .3)
     for x, y, z, r, k in ((0, 0, 2.05, .74, 1.0), (.62, .22, 1.72, .56, .94), (-.56, .30, 1.76, .55, 1.05), (.02, -.62, 1.68, .54, .98)): nature.clump(m, (x, y, z), r, shade("#a9b08a", k), .84, .16)
     for i in range(22): a = i*2.4; r = .5+.45*m.rng.random(); m.ball((math.cos(a)*r, math.sin(a)*r, 1.75+m.rng.uniform(-.1, .72)), .085, "#dc9ab0" if i % 3 else "#eab8c6", (1, 1, 1.5), 1, .2)
-def tent(m, r, h, c1, c2, n=8, wall=.95):
-    """A round pavilion with a striped roof, low walls and an open front."""
-    W = []; T = []
-    for i in range(n*2+1):
-        a = rad(-90)+2*math.pi*i/(n*2); s = 1.0 if i % 2 == 0 else .93; W.append((math.cos(a)*r*s, math.sin(a)*r*s))
-    for i in range(n*2):
-        a, b = W[i], W[i+1]
-        if not i in (0, n*2-1): m._add([(a[0], a[1], 0), (b[0], b[1], 0), (b[0], b[1], wall), (a[0], a[1], wall)], [(0, 1, 2, 3), (3, 2, 1, 0)], [c1 if (i//2) % 2 else c2], tex="cloth")
-        e = 1.10; m._add([(a[0]*e, a[1]*e, wall-.08), (b[0]*e, b[1]*e, wall-.08), (b[0]*.42, b[1]*.42, wall+(h-wall)*.50), (a[0]*.42, a[1]*.42, wall+(h-wall)*.50), (0, 0, h)], [(0, 1, 2, 3), (3, 2, 4)], [c1 if (i//2) % 2 else c2], tex="cloth")
-        m._add([(a[0]*e, a[1]*e, wall-.08), (b[0]*e, b[1]*e, wall-.08), ((a[0]+b[0])/2*e, (a[1]+b[1])/2*e, wall-.30)], [(0, 2, 1), (0, 1, 2)], [c2 if (i//2) % 2 else c1], tex="cloth")
-    m.cyl((0, 0, 0), .05, .045, h+.55, DARK, 6, base=True); m.ball((0, 0, h+.60), .09, GOLD); m._add([(0, 0, h+.50), (.55, .05, h+.40), (0, 0, h+.26)], [(0, 1, 2), (2, 1, 0)], c1, tex="cloth")
-    for i in range(n): a = 2*math.pi*(i+.5)/n; m.cyl((math.cos(a)*r*1.22, math.sin(a)*r*1.22, .0), .018, .012, .16, DARK, 4, base=True)
 def goods(m, x, y, z, w, d, n, cols, r=.09):
     for i in range(n): m.ball((x-w/2+w*((i*.618) % 1), y-d/2+d*((i*.382+.1*(i % 3)) % 1), z), r*m.rng.uniform(.85, 1.1), cols[i % len(cols)], (1, 1, .9), 1, .06)
 def stall(m, c1, c2):
@@ -194,8 +182,6 @@ def props(P, g):
         m.loft(tube([(0, -3.2, 2.2), (0, -1.5, 2.55), (0, .5, 2.65), (0, 2.6, 2.1), (0, 4.0, .9), (0, 5.0, .2)], [.16, .20, .20, .17, .11, .05], 7), BONE); [m.ball((0, -2.9+.62*i, 2.38+.12*math.sin(i*.55)), .24, BONE, (1.1, .7, .9)) for i in range(9)]
         m.ball((0, -4.1, 1.0), .85, BONE, (.95, 1.25, .8), 2, .03); m.ball((0, -4.9, .72), .55, BONE, (.9, 1.2, .6), 2, .02); [m.ball((s*.48, -4.55, 1.22), .24, "#2a2018", (.7, 1, .9), 1) for s in (-1, 1)]; [m.cyl((s*.12*k, -5.35+.04*k, .55), .06, 0, .42, "#f4eedc", 5, (180, 0, 0), base=True) for s in (-1, 1) for k in (1, 2.4, 3.6)]
     @add
-    def bones(m): m.cyl((-.1, .05, .05), .035, .035, .5, BONE, 5, (90, 0, 35)); m.ball((.25, .1, .12), .15, BONE, (1, 1.3, .85), 2); [m.ball((.25+s*.06, -.06, .15), .04, "#2a2018") for s in (-1, 1)]; [m.loft(tube([(.05+.1*i, -.25, .0), (.02+.1*i, -.30, .20), (.05+.1*i, -.42, .26)], [.018, .018, .012], 5), BONE) for i in range(4)]
-    @add
     def swirl(m):
         """Sand going round in a hole, for the fish that live in it. Built high, because the game sinks fishing spots."""
         m.ao = .3; c = D("#d2ad70", "sand"); [m.ring((0, 0, .72-.035*k), .62-.15*k, .055, shade(c, 1.08-.10*k), 14, 4) for k in range(4)]; m.cyl((0, 0, .55), .12, .5, .10, shade(c, .62), 12, base=True); m._add([(-.05, -.22, .66), (.05, -.22, .66), (0, -.02, .98)], [(0, 1, 2), (2, 1, 0)], "#c9a26a", tex="scales")
@@ -228,16 +214,11 @@ def props(P, g):
     @add
     def lowtable(m): m.cyl((0, 0, .32), .52, .52, .06, BRASS, 14, base=True); m.cyl((0, 0, .02), .26, .10, .30, DARK, 6, base=True); m.lathe([(.05, .38), (.12, .46), (.05, .58), (.06, .62)], BRASS, 8, (.05, .10, 0)); m.cyl((.16, .10, .50), .02, .012, .16, BRASS, 5, (0, 60, 0), base=True); [m.cyl((x, y, .38), .035, .045, .07, "#c8d8d0", 7, base=True) for x, y in ((-.22, -.08), (-.05, -.26), (.24, -.18))]; goods(m, -.22, .2, .41, .16, .12, 5, ("#8a4422", "#a8582a"), .035)
     @add
-    def rubble(m): m.smooth = 30; [m.box((m.rng.uniform(-.4, .4), m.rng.uniform(-.4, .4), .10+.08*(i % 3)), (m.rng.uniform(.2, .42), m.rng.uniform(.18, .32), .22), STONE if i % 2 else STONE2, (m.rng.uniform(-14, 14), m.rng.uniform(-14, 14), m.rng.uniform(0, 90))) for i in range(6)]
-    @add
     def ruinwall(m): m.box((0, 0, .35), (1.0, .36, .7), STONE2); m.box((-.24, 0, .92), (.52, .32, .46), STONE); m.box((.30, .02, .82), (.38, .30, .25), PALE, (0, 6, 0)); m.box((-.36, 0, 1.28), (.26, .30, .28), STONE, (0, 4, 8))
     @add
     def fountain(m): m.lathe([(1.35, 0), (1.40, .42), (1.28, .46), (1.22, .36), (1.22, .14), (.01, .12)], [STONE, PALE, PALE, TURQ, TURQ], 16); m.cyl((0, 0, .33), 1.21, 1.21, .02, "#4fb0c0", 16, base=True, lit=True); m.lathe([(.22, .12), (.16, .8), (.52, .98), (.54, 1.06), (.44, 1.02), (.12, .98), (.09, 1.35), (.22, 1.46), (.05, 1.44)], [PALE, STONE, GOLD, "#4fb0c0", "#4fb0c0", PALE, GOLD, GOLD], 12); [m.ring((math.cos(a)*.50, math.sin(a)*.50, .66), .34, .014, "#c8ecf0", 8, 3, (90, 0, math.degrees(a)), .5) for a in (0, 1.05, 2.1, 3.14, 4.2, 5.2)]
     @add
     def well(m): m.lathe([(.72, 0), (.74, .62), (.56, .66), (.54, .1), (.01, .08)], [STONE, PALE, STONE2, "#2a3a40"], 12); [m.cyl((x, 0, .5), .06, .05, 1.35, DARK, 6, base=True) for x in (-.62, .62)]; m.cyl((0, 0, 1.68), .10, .10, 1.36, WOOD, 8, (0, 90, 0)); m.cyl((0, 0, 1.68), .13, .13, .4, D("#c8b484", "cloth"), 9, (0, 90, 0)); m.cyl((0, 0, 1.0), .012, .012, .68, "#c8b484", 4, base=True); m.lathe([(.12, .78), (.16, 1.0), (.13, 1.0)], WOOD, 8); m._add([(-.95, -.7, 1.75), (.95, -.7, 1.75), (.95, 0, 2.2), (-.95, 0, 2.2), (.95, .7, 1.75), (-.95, .7, 1.75)], [(0, 1, 2, 3), (3, 2, 4, 5), (3, 2, 1, 0), (5, 4, 2, 3)], CRIMSON, tex="cloth"); m.box((0, -.76, .36), (.6, .06, .34), "#b89a68"); [m.box((-.2+.1*i, -.80, .40-.1*(i % 2)), (.05, .02, .05), "#5a4428", ghost=True) for i in range(5)]
-    P["sands_tent_a"] = lambda m: tent(m, 1.75, 3.0, CRIMSON, CREAM)
-    P["sands_tent_b"] = lambda m: tent(m, 1.45, 2.6, INDIGO, SAFFRON, 7)
-    P["sands_tent_c"] = lambda m: tent(m, 1.55, 2.7, TEAL, CREAM, 7)
     @add
     def leanto(m): [m.cyl((x, y, 0), .04, .035, h, DARK, 5, base=True) for x in (-1.1, 1.1) for y, h in ((-.7, 1.6), (.8, .7))]; cloth(m, (-1.2, .95, .55), (1.2, .95, .55), (1.2, -.8, 1.62), (-1.2, -.8, 1.62), ADOBE2, .12, 4, [D("#b5946a", "cloth"), D("#a88660", "cloth")]); m.box((-.5, .2, .06), (.6, 1.2, .10), INDIGO, tex="cloth"); m.box((.5, .2, .06), (.6, 1.2, .10), CRIMSON, tex="cloth"); [m.ball((x, .66, .16), .15, CREAM, (1.2, .7, .6), tex="cloth") for x in (-.5, .5)]
     @add
