@@ -520,7 +520,7 @@ func _north() -> void:
 		put("tombstone", 54.5 + i * 2.4, 11.5 + j * 3, rng.randf_range(-8, 8), 1, 0, true)
 	for p: Array in [[56, 13], [59, 16], [65, 13], [69, 16], [62, 18], [57, 19], [68, 10]]: npc("skeleton", p[0], p[1], 4)
 	obj("crypt_stairs", 62, 9, 0, {"to": [10, 151 + SURFACE_H - 128], "say": "You climb down into the dark."})
-	for p: Array in [[38, 14], [42, 11], [36, 18], [44, 17], [80, 16], [77, 12]]: npc("wolf", p[0], p[1], 6)
+	for p: Array in [[38, 14], [42, 11], [49, 13], [44, 17], [80, 16], [77, 12]]: npc("wolf", p[0], p[1], 6)
 	scatter("dead_tree", 34, 6, 48, 22, 22, 3)
 
 func _east() -> void:
@@ -705,7 +705,7 @@ func _dungeon() -> void:
 	for p: Array in [[54, 159], [60, 163], [55, 166], [62, 159]]: npc("shade", p[0], p[1] + D, 4)
 	for p: Array in [[78, 139], [84, 145]]: npc("golem", p[0], p[1] + D, 3)
 	for r: Array in [["coal", 75, 137], ["coal", 76, 148], ["cobalt", 88, 137], ["cobalt", 88, 147], ["verdite", 82, 137], ["verdite", 80, 148], ["sunsteel", 88, 149]]: obj("rock_" + r[0], r[1], r[2] + D, 0)
-	npc("drake", 79, 162 + D, 3)
+	npc("drake", 80, 156 + D, 1)
 	obj("crypt_door", 97, 142 + D, 1, {"locked": true}); wall(97, 142 + D, E); wall(97, 143 + D, E)
 	npc("hollow_king", 107, 141 + D, 2); put("throne", 113.0, 142.0 + D, -90, 1.2, 0, true)
 	for p: Array in [[101, 136], [105, 136], [101, 149], [105, 149]]: put("coffin", p[0] + 0.5, p[1] + 0.5 + D, 0, 1, 0, true)
