@@ -201,6 +201,7 @@ func _release(b: JoyButton) -> void:
 		_button(MOUSE_BUTTON_LEFT, false)
 
 func _process(delta: float) -> void:
+	if not on and Input.get_connected_joypads().is_empty(): return
 	_look = maxf(0.0, _look - delta)
 	var w := where()
 	if main.playing and not Scene.playing:
@@ -308,7 +309,7 @@ func _target() -> void:
 	var room := hud.root.get_viewport_rect().grow(-20)
 	var reach := NEAR * (2.0 if Game.aboard else 1.0)
 	for e: Entity in Game.world.close_by(p.tile, int(reach)):
-		if not _worth(e): continue
+		if not _worth(e) or (e == Game.world.boat and Game.aboard): continue
 		var o := _off(e)
 		var far := maxf(float(e.dist(p.tile)), 0.0) * 0.6 + o.length() * 0.4
 		# Rather not something that's behind a page, or off the edge of the screen.

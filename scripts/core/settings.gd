@@ -19,7 +19,7 @@ static func deck() -> bool:
 static func met_pad() -> void:
 	if read("pad_met", false): return
 	write("pad_met", true)
-	if DisplayServer.get_name() == "headless" or int(read("ui_size")) != 100 or DisplayServer.window_get_size().y > 820: return
+	if DisplayServer.get_name() == "headless" or int(read("ui_size")) != 100 or DisplayServer.screen_get_size().y > 820: return
 	write("ui_size", 125)
 	apply()
 
