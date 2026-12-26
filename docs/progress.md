@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 7 (26 December). 6.28.0 is out: the page, the downloads and `next` are the same.
+**working** · 26 December, asked for by the owner: controls for a Steam Deck (6.29.0). 6.28.0 is out and untouched. Written: `scripts/ui/pad.gd`, `pad_keys.gd`, `pad_view.gd`, the parts `pad`, `padwindows` and `padfight` of `click_tests.gd` (`padtest.sh`). `tools/engine/build.sh` keeps SDL for Windows and Linux, because without it they can't read a controller: both have to be built again before a release. Next: every window by pad, pictures, all the tests, release.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 

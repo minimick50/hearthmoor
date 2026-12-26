@@ -551,7 +551,7 @@ func _enter(before: bool) -> void:
 	# The tests press Play as well, and have no time for stories.
 	if not before and OS.get_cmdline_user_args().is_empty(): await Packs.named("hearth").call("arrive")
 	Game.say(("Welcome back, %s." if before else "Welcome to Hearthmoor, %s.") % Game.player_name)
-	if not before: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % ("Tap to act, press and hold for more options. Drag to look round." if Fingers.used else "Left-click to act, right-click for more options."), Color("#000080"))
+	if not before: Game.say("Talk to Warden Tobin, just south of you, to learn the basics. %s" % Fingers.way("Left-click to act, right-click for more options.", "Tap to act, press and hold for more options. Drag to look round.", "Walk up to things and press A to act, or X for more options."), Color("#000080"))
 	# Somebody sent them a link. Nobody is taken anywhere without being asked.
 	if Together.offered() and Together.invited() != "" and Together.one.state == "off": FriendsView._code = Together.invited(); FriendsView.open()
 
@@ -603,7 +603,7 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots", "carry": "To travel in", "wool": "Wool"}
 	var y := top + 4.0
 	# Two small arrows a row are no good for a thumb. One big button for each thing, that goes on to the next.
-	if Settings.thumbs() or Fingers.used:
+	if Settings.thumbs() or Fingers.used or Pad.on:
 		var keys: Array = LOOK_OPTIONS.keys()
 		for i in keys.size():
 			var k: String = keys[i]

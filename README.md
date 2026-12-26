@@ -6,7 +6,7 @@ It is drawn like a storybook, in ink and dusk, and its pages are stitched out of
 
 ## Play
 
-**[Play in your browser](https://minimick50.github.io/hearthmoor/)**. Nothing to download. Best on a computer with a mouse.
+**[Play in your browser](https://minimick50.github.io/hearthmoor/)**. Nothing to download. Best on a computer with a mouse or a controller.
 
 Or download one, unzip it and run it. You do not need Godot.
 
@@ -50,6 +50,32 @@ To make your own builds, open the project in Godot and choose **Project > Export
 | Close a window | Escape |
 
 On a phone or tablet, turn it sideways. Tap to walk or use something, press and hold for the menu that a right-click gives, drag to turn the camera, and pinch to zoom. Items, lists and the map can be dragged with one finger. The writing starts out bigger on a phone, and *More settings* can change that.
+
+### Steam Deck, or any controller
+
+Press a button and the game changes over to the controller. A mouse, the trackpads and the touch screen go on working at the same time.
+
+| Action | Button |
+|---|---|
+| Walk | Left stick. Press it in to run or walk |
+| Look round | Right stick. Press it in to face north |
+| Zoom | D-pad up and down |
+| Use what has the ring round it: talk, chop, fight, pick up | A |
+| Everything else you could do there | X |
+| Pick out something else | L1 and R1 |
+| Stop, or go back | B |
+| Your satchel and the other pages | Y. L1 and R1 turn the page, B comes back |
+| Your belt | Hold L2, and press the button that's drawn on the loop |
+| Flourish, if your weapon has one | R2 |
+| Answer a heavy blow: brace, step aside, strike first | X, B, A |
+| A good stroke while you work, and trimming the sails | A, as the ring closes |
+| The map | View. The stick moves it, L2 and R2 zoom |
+| What to do next | D-pad left |
+| Talk to your friends | D-pad right. Letters come up to choose from |
+| Settings | Menu |
+| In a window | The left stick or the D-pad goes from one thing to the next. A chooses, X is its menu, the right stick scrolls, Y is the search box, R1 goes over to the satchel and back |
+
+On a Steam Deck: go to Desktop Mode, download and unzip the Linux version, right-click `Hearthmoor.x86_64` and choose **Add to Steam**. Then start it from Gaming Mode. If the sticks do nothing, open its controller settings and choose the layout called **Gamepad with Mouse Trackpad**.
 
 The game saves every 30 seconds, when you quit, and when the window loses focus.
 

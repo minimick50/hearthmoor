@@ -129,7 +129,7 @@ static func details(id: String) -> Array:
 	for r in DB.recipes: if r["in"].has(id) and not r.out in makes and makes.size() < 4: makes.append(r.out)
 	if not makes.is_empty(): out.append(["Used for: " + ", ".join(makes.map(func(m: String) -> String: return Count.thing(m))), Color("#4a4030")])
 	var pays := DB.worth(id)
-	out.append(["Can't be sold" if it.get("untradeable", false) else ("Worth %s coins" % Ui.commas(pays) if pays * 5 >= int(it.value) * 4 else "Sells for about %s coins, costs %s" % [Ui.commas(pays), Ui.commas(int(it.value))]), Color("#4a4030")])
+	out.append(["Can't be sold" if it.get("untradeable", false) else ("Worth %s coin%s" % [Ui.commas(pays), "" if pays == 1 else "s"] if pays * 5 >= int(it.value) * 4 else "Sells for about %s coins, costs %s" % [Ui.commas(pays), Ui.commas(int(it.value))]), Color("#4a4030")])
 	return out
 
 func _make_custom_tooltip(_t: String) -> Object:

@@ -44,6 +44,14 @@ class Cells extends Control:
 	## A long name is written a little smaller.
 	static func size_for(t: String) -> int: return 17 if Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x <= CELL.x - 50 else 15
 
+	## For a controller: where the rows are that can be seen, and one more above and below. The rest are left empty.
+	func spots() -> Array:
+		var out: Array = []
+		out.resize(view.found.size())
+		var first := maxi(0, int(view._scroll.scroll_vertical / CELL.y) - 1) * COLS
+		for i in range(first, mini(out.size(), first + (ceili(view._scroll.size.y / CELL.y) + 3) * COLS)): out[i] = spot(i)
+		return out
+
 	func spot(i: int) -> Rect2: return Rect2(Vector2(i % COLS, i / COLS) * CELL, CELL - Vector2(3, 3))
 
 	func _draw() -> void:
@@ -223,7 +231,7 @@ func show_list() -> void:
 	_browse.visible = true
 	fill(true)
 	# On a phone the keyboard would cover the list, so it waits to be asked for.
-	if not Fingers.used: _box.grab_focus()
+	if not Fingers.used and not Pad.on: _box.grab_focus()
 
 ## Something in the bag or the bank has changed.
 func changed() -> void:
@@ -243,7 +251,7 @@ func pick(id: String, qty := 0) -> void:
 	_parts.most.text = "Max" if buying else "All"
 	_say_numbers()
 	_count()
-	if not Fingers.used: _parts.qty.grab_focus()
+	if not Fingers.used and not Pad.on: _parts.qty.grab_focus()
 
 func _make_write() -> void:
 	_write = Control.new()

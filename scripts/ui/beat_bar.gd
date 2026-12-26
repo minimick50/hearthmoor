@@ -27,12 +27,12 @@ func _process(d: float) -> void:
 	var on := n != null
 	Stroke.frame(d)
 	_work.visible = not on and Stroke.left > 0.0
-	if _work.visible: _work.text = Stroke.cue() if Fingers.used else "Space  %s" % Stroke.cue()
+	if _work.visible: _work.text = Fingers.way("Space  %s", "%s", "A  %s") % Stroke.cue()
 	for k: String in _patches:
 		var b: Button = _patches[k]
 		b.visible = on
 		if not on: continue
-		b.text = Beat.NAMES[k] if Fingers.used else "%s  %s" % [Beat.KEYS[k], Beat.NAMES[k]]
+		b.text = Fingers.way("%s  %s" % [Beat.KEYS[k], Beat.NAMES[k]], Beat.NAMES[k], "%s  %s" % [Beat.PADS[k], Beat.NAMES[k]])
 		b.disabled = n.tell.answer != ""
 	# The one that suits what is coming is the warm one.
 	var best := ("brace" if n.tell.kind == "melee" else "step") if on else ""

@@ -1,6 +1,6 @@
 extends Node
 ## Plays the game with real mouse and keyboard events, the way a person would. Needs a screen.
-## Run: godot --path . -- --clicks [part,...]   Parts: walk, items, people, fight, save, build, hunt, sail, ui, touch
+## Run: godot --path . -- --clicks [part,...]   Parts: walk, items, people, fight, save, build, hunt, sail, ui, touch, market, talk, pad, padbag, padwindows, padfight, padsea
 
 var main: Node3D
 var passed := 0
@@ -26,8 +26,12 @@ func until(cond: Callable, secs := 20.0) -> bool:
 		await get_tree().process_frame
 	return cond.call()
 
+## Where that is on the glass itself: everything is drawn bigger on a screen that's taller than 720.
+func glass(at: Vector2) -> Vector2: return get_viewport().get_screen_transform() * at
+
 func move(at: Vector2) -> void:
 	if fingers: return
+	at = glass(at)
 	var m := InputEventMouseMotion.new()
 	m.position = at
 	m.global_position = at
@@ -37,6 +41,7 @@ func move(at: Vector2) -> void:
 
 func press(at: Vector2, button := MOUSE_BUTTON_LEFT, down := true) -> void:
 	if fingers and button == MOUSE_BUTTON_LEFT: await finger(0, at, down); return
+	at = glass(at)
 	var e := InputEventMouseButton.new()
 	e.position = at
 	e.global_position = at
@@ -907,3 +912,302 @@ func market() -> void:
 	check(m.offer.get("id", "") == want, "and a tap picks one: %s, got %s" % [want, m.offer.get("id", "nothing")])
 	hud.close_windows()
 	Fingers.used = false
+
+# ---------------------------------------------------------------- a controller
+func hit(b: JoyButton, held := 2) -> void:
+	for down in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = b
+		e.pressed = down
+		Input.parse_input_event(e)
+		await frames(held if down else 3)
+
+func push(v: Vector2, right := false) -> void:
+	for k in 2:
+		var e := InputEventJoypadMotion.new()
+		e.axis = [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y][k] if right else [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y][k]
+		e.axis_value = v[k]
+		Input.parse_input_event(e)
+	await frames(1)
+
+func squeeze(v: float, right := false) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.axis = JOY_AXIS_TRIGGER_RIGHT if right else JOY_AXIS_TRIGGER_LEFT
+	e.axis_value = v
+	Input.parse_input_event(e)
+	await frames(3)
+
+## Goes from thing to thing with the cross until the frame is round one that suits, as a person would.
+func go_to(suits: Callable, most := 40, part := -1) -> bool:
+	for i in most:
+		if Pad.one.spot.has("c") and is_instance_valid(Pad.one.spot.c) and suits.call(Pad.one.spot.c) and (part < 0 or Pad.one.spot.i == part): return true
+		var from := Pad.one.frame().get_center()
+		var to := Vector2.INF
+		for q: Dictionary in Pad.spots(Pad.one._roots(Pad.one.where())): if suits.call(q.c) and (part < 0 or q.i == part) and (to == Vector2.INF or q.r.get_center().distance_to(from) < to.distance_to(from)): to = q.r.get_center()
+		if to == Vector2.INF: return false
+		var d := to - from
+		var was := Pad.one._place
+		var way := [JOY_BUTTON_DPAD_RIGHT if d.x > 0 else JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN if d.y > 0 else JOY_BUTTON_DPAD_UP]
+		if absf(d.y) > absf(d.x): way.reverse()
+		for b: JoyButton in way:
+			await hit(b)
+			if Pad.one._place != was: break
+	return false
+
+func pad() -> void:
+	var p: Player = Game.player
+	var hud: Hud = main.hud
+	var pd := Pad.one
+	hud.close_windows()
+	await jump(Vector2i(65, 68))
+	main.yaw = 0.0
+	# Walking: the stick, and letting go of it.
+	var from := p.tile
+	await push(Vector2(1, 0))
+	check(Pad.on, "a push of the stick wakes the controller")
+	check(await until(func() -> bool: return p.tile.x >= from.x + 4, 8.0), "the stick walks, from %s to %s" % [from, p.tile])
+	await push(Vector2.ZERO)
+	await frames(6)
+	var at := p.tile
+	await get_tree().create_timer(1.6).timeout
+	check(p.tile == at and p.path.is_empty(), "and letting go stops")
+	main.yaw = 90.0
+	from = p.tile
+	await push(Vector2(0, -1))
+	check(await until(func() -> bool: return p.tile.x <= from.x - 3, 8.0), "up is away from the lens, whichever way it looks: %s to %s" % [from, p.tile])
+	await push(Vector2.ZERO)
+	# Looking round, and nearer and further.
+	var yaw: float = main.yaw
+	await push(Vector2(1, 0), true)
+	await until(func() -> bool: return absf(main.yaw - yaw) > 25.0, 4.0)
+	await push(Vector2.ZERO, true)
+	check(absf(main.yaw - yaw) > 25.0, "the other stick looks round: %.0f" % (main.yaw - yaw))
+	var zoom: float = main.zoom
+	await hit(JOY_BUTTON_DPAD_UP, 12)
+	check(main.zoom < zoom, "the cross comes nearer: %.1f to %.1f" % [zoom, main.zoom])
+	main.zoom = 11.5
+	main.yaw = 0.0
+	# Whoever is in front of you is picked out, and A talks to them.
+	var tobin := closest("guide")
+	await jump(beside(tobin))
+	p.model.look_at(p.position + (p.position - tobin.position), Vector3.UP)
+	check(await until(func() -> bool: return pd.goal != null, 3.0), "something is picked out: %s" % (pd.goal.id if pd.goal else "nothing"))
+	for i in 24:
+		if pd.goal == tobin: break
+		await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	check(pd.goal == tobin, "R1 picks out somebody else, in the end Tobin")
+	await hit(JOY_BUTTON_X)
+	check(hud.menu_open() and pd.where() == "menu", "X shows everything that can be done")
+	await hit(JOY_BUTTON_B)
+	check(not hud.menu_open(), "and B puts it away")
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return hud.chat_over.visible, 8.0), "A talks to him")
+	var n := 0
+	while hud.chat_over.visible and n < 40:
+		# The last answer is always the one that ends it.
+		if hud.talk_state == "choose": await go_to(func(c: Control) -> bool: return c is Button and c.text == "Goodbye.")
+		await hit(JOY_BUTTON_A)
+		await frames(4)
+		n += 1
+	check(not hud.chat_over.visible, "and A goes through what he says, in %d" % n)
+	hud.close_windows()
+
+func padbag() -> void:
+	var hud: Hud = main.hud
+	var pd := Pad.one
+	get_tree().root.disable_3d = true
+	hud.close_windows()
+	await hit(JOY_BUTTON_B)
+	# The satchel.
+	Game.inv.fill(null)
+	Game.add_item("bread")
+	Game.add_item("bones", 2)
+	Game.hp = 2
+	Game.inv_changed.emit()
+	await hit(JOY_BUTTON_Y)
+	check(pd.where() == "pages", "Y goes to the pages")
+	hud.show_tab("inv")
+	await frames(4)
+	check(await go_to(func(c: Control) -> bool: return c is ItemSlot and c.item == "bread"), "the cross finds the bread")
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return not Game.has("bread") and Game.hp > 2, 3.0), "and A eats it")
+	check(await go_to(func(c: Control) -> bool: return c is ItemSlot and c.item == "bones"), "the cross finds the bones")
+	await hit(JOY_BUTTON_X)
+	check(hud.menu_open(), "X on something is its menu")
+	await go_to(func(c: Control) -> bool: return c == hud.menu, 8, hud.menu.list.find_custom(func(e: Dictionary) -> bool: return e.verb == "Drop"))
+	check(hud.menu.hot >= 0 and hud.menu.list[hud.menu.hot].verb == "Drop", "the cross gets to Drop, it's on %s of %s" % [hud.menu.hot, hud.menu.list.map(func(e: Dictionary) -> String: return e.verb)])
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return Game.count("bones") < 2, 3.0), "and A drops them")
+	await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	check(hud.tab == "quests", "R1 turns the page: %s" % hud.tab)
+	for t in Hud.TABS.size():
+		await frames(4)
+		check(pd.frame().size != Vector2.ZERO, "there's something to frame on the page %s" % hud.tab)
+		await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	await hit(JOY_BUTTON_B)
+	check(pd.where() == "world", "and B goes back out")
+	# The belt.
+	Game.add_item("bread")
+	hud.belt.put(1, "item:bread")
+	Game.hp = 2
+	await squeeze(1.0)
+	check(pd.belting, "L2 takes hold of the belt")
+	await hit(JOY_BUTTON_DPAD_UP)
+	check(await until(func() -> bool: return Game.hp > 2, 3.0), "and the cross uses what's on it")
+	await squeeze(0.0)
+	check(not pd.belting, "and lets go of it")
+
+func padwindows() -> void:
+	var p: Player = Game.player
+	var hud: Hud = main.hud
+	var pd := Pad.one
+	hud.close_windows()
+	# Only the windows are looked at here, so the world behind them isn't drawn at all.
+	get_tree().root.disable_3d = true
+	Game.inv.fill(null)
+	await hit(JOY_BUTTON_B)
+	# A window with a list, a box to type in, and the satchel beside it.
+	Game.bank.clear()
+	Game.bank_add("coal", 5)
+	for id: String in ["iron_ore", "copper_ore", "tin_ore", "oak_logs", "bronze_axe", "bones"]: Game.bank_add(id, 3)
+	hud.open_bank()
+	await frames(8)
+	check(pd.where() == "window" and pd.frame().size != Vector2.ZERO, "the bank has something to frame")
+	check(await go_to(func(c: Control) -> bool: return c is ItemSlot and c.item == "oak_logs" and c.bank != ""), "the cross finds the logs")
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return Game.has("oak_logs"), 3.0), "and A takes them out")
+	await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	check(hud.side.is_ancestor_of(pd.spot.c), "R1 goes over to the satchel")
+	check(await go_to(func(c: Control) -> bool: return c is ItemSlot and c.item == "oak_logs" and c.bank == ""), "where the logs are")
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return not Game.has("oak_logs"), 3.0), "and A puts them back")
+	await hit(JOY_BUTTON_Y)
+	check(pd.where() == "keys", "Y brings the letters for searching, not %s %s" % [pd.where(), pd.extra()])
+	for k in "coal":
+		check(await go_to(func(c: Control) -> bool: return c is Button and c.text.to_lower() == k), "the letter %s" % k)
+		await hit(JOY_BUTTON_A)
+	check(hud.windows.bank_search == "coal", "it searches while you type: '%s'" % hud.windows.bank_search)
+	await hit(JOY_BUTTON_X)
+	check(hud.windows.bank_search == "coa", "X rubs out")
+	await hit(JOY_BUTTON_START)
+	check(pd.where() == "window" and hud.windows.bank_grid.get_child_count() >= 1, "Menu is Done")
+	await hit(JOY_BUTTON_B)
+	check(hud.windows.win == null, "B shuts the window")
+	# The Exchange: a list that draws itself.
+	hud.open_exchange()
+	await frames(8)
+	var m: ExchangeView = hud.windows.market
+	check(await go_to(func(c: Control) -> bool: return c == m._cells), "the cross gets into the long list")
+	for i in 14: await hit(JOY_BUTTON_DPAD_DOWN)
+	check(m._scroll.scroll_vertical > 100 and m._scroll.get_global_rect().grow(4).has_point(pd.frame().get_center()), "and the list follows it, to %d" % m._scroll.scroll_vertical)
+	var want: String = m.found[pd.spot.i]
+	await hit(JOY_BUTTON_A)
+	check(m.offer.get("id", "") == want, "A picks what's framed: %s, got %s" % [want, m.offer.get("id", "nothing")])
+	await hit(JOY_BUTTON_B)
+	# The map.
+	await hit(JOY_BUTTON_BACK)
+	await frames(6)
+	check(hud.windows.win_name == "map" or hud.windows.win != null, "View opens the map")
+	check(await go_to(func(c: Control) -> bool: return c is MapView), "the map itself can be framed")
+	var mv: MapView = pd.spot.c
+	var mid0 := mv.middle
+	await push(Vector2(1, 0))
+	await until(func() -> bool: return mv.middle.distance_to(mid0) > 3.0, 3.0)
+	await push(Vector2.ZERO)
+	check(mv.middle.distance_to(mid0) > 3.0, "and the stick moves it")
+	await hit(JOY_BUTTON_B)
+
+func padfight() -> void:
+	var p: Player = Game.player
+	var pd := Pad.one
+	await hit(JOY_BUTTON_B)
+	# A real mouse takes over at once, and the controller takes it back.
+	fingers = false
+	for i in 4:
+		var e := InputEventMouseMotion.new()
+		e.position = Vector2(300 + i * 20, 300)
+		e.relative = Vector2(20, 0)
+		Input.parse_input_event(e)
+		await frames(1)
+	check(not Pad.on and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "a mouse takes over")
+	await hit(JOY_BUTTON_B)
+	check(Pad.on and Input.mouse_mode == Input.MOUSE_MODE_HIDDEN, "and a button takes it back")
+	# Somebody to fight.
+	var foe := closest("chicken") if closest("chicken") != null else closest("rat")
+	await jump(beside(foe))
+	Game.hp = Game.max_hp()
+	for i in 24:
+		if pd.goal != null and pd.goal.id == foe.id: break
+		await hit(JOY_BUTTON_LEFT_SHOULDER)
+	check(pd.goal != null and pd.goal.id == foe.id, "L1 picks out a %s" % foe.id)
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return p.fighting, 8.0), "and A goes for it")
+	await push(Vector2(0, 1))
+	check(await until(func() -> bool: return not p.fighting and p.target == null, 3.0), "walking off leaves it")
+	await push(Vector2.ZERO)
+
+## The stick at sea, with a chair, and on a sledge.
+func padsea() -> void:
+	var hud: Hud = main.hud
+	var p: Player = Game.player
+	var pd := Pad.one
+	var b: Boat = main.world.boat
+	Sailing.give_raft()
+	await jump(Vector2i(70, 115))
+	main.yaw = 0.0
+	await hit(JOY_BUTTON_LEFT_SHOULDER)
+	for i in 24:
+		if pd.goal != null and pd.goal.id == "mooring": break
+		await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return Game.aboard, 8.0), "A on the mooring boards the raft")
+	var from := b.at
+	await push(Vector2(0.6, 0.8))
+	check(await until(func() -> bool: return b.at.distance_to(from) > 5.0, 12.0) and b.at.y > from.y, "the stick sails, from %s to %s" % [from, b.at])
+	await push(Vector2.ZERO)
+	await hit(JOY_BUTTON_B)
+	check(b.way.is_empty(), "and B stops")
+	b.gust = 8
+	b.boost = 0
+	await hit(JOY_BUTTON_A)
+	check(b.boost > 0, "A trims the sails in a gust")
+	await hit(JOY_BUTTON_Y)
+	check(await go_to(func(c: Control) -> bool: return c is Button and c.text == "Chart"), "the sailing panel can be got to")
+	await hit(JOY_BUTTON_A)
+	check(hud.windows.win_name == "map", "and its chart opens")
+	await hit(JOY_BUTTON_B)
+	p.walk_to(Sailing.berth("gull"))
+	Engine.time_scale = 6.0
+	check(await until(func() -> bool: return Sailing.near_port() == "gull", 30.0), "it gets to Gull Rock")
+	Engine.time_scale = 2.0
+	await hit(JOY_BUTTON_B)
+	for i in 24:
+		if pd.goal != null and pd.goal.id == "mooring": break
+		await hit(JOY_BUTTON_RIGHT_SHOULDER)
+	await hit(JOY_BUTTON_A)
+	check(await until(func() -> bool: return not Game.aboard, 8.0), "A on the mooring goes ashore")
+	# Something to put down.
+	if not "parlour" in Game.house.rooms: Game.house.rooms.append("parlour")
+	Game.house.built["chair"] = 1
+	await jump(Vector2i(70, 37))
+	Placing.begin("chair")
+	await frames(6)
+	check(pd.where() == "place", "putting something down has its own buttons: %s" % pd.where())
+	var at := Placing.one.at
+	var rot: int = Placing.one.rot
+	await hit(JOY_BUTTON_DPAD_RIGHT)
+	check(Placing.on() and Placing.one.at != at, "the cross moves it")
+	await hit(JOY_BUTTON_X)
+	check(Placing.on() and Placing.one.rot != rot, "X turns it")
+	await hit(JOY_BUTTON_B)
+	check(not Placing.on(), "and B leaves it be")
+	# Down the mountain.
+	var sl: Control = load("res://scripts/content/peaks/slide.gd").new()
+	sl.start(func(_a: Variant = null, _b: Variant = null, _c: Variant = null) -> void: pass, 3)
+	await frames(6)
+	check(pd.where() == "steer", "a sledge is steered: %s" % pd.where())
+	await push(Vector2(1, 0))
+	await until(func() -> bool: return not is_instance_valid(sl) or sl.steer > 0.9, 3.0)
+	check(is_instance_valid(sl) and sl.steer > 0.9, "with the stick")
+	await push(Vector2.ZERO)
+	if is_instance_valid(sl): sl.queue_free()

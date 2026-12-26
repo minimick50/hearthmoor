@@ -71,6 +71,9 @@ func _lay(rows: Array) -> Array:
 	size = Vector2(_w, y + PATCH + 18.0)
 	return rows
 
+## Where each patch is, for a controller.
+func spots() -> Array: return _spots.slice(0, list.size())
+
 ## The middle of an entry's patch, on the screen.
 func spot(i: int) -> Vector2: return global_position + _spots[i].get_center()
 
@@ -81,6 +84,10 @@ func _at(m: Vector2) -> int:
 func _process(_d: float) -> void:
 	# A finger does not hover. The card stays until something on it, or beside it, is tapped.
 	if not visible or Fingers.used: return
+	if Pad.on:
+		var i := int(Pad.one.spot.get("i", -1)) if Pad.one.spot.get("c") == self else -1
+		if i != hot: hot = i; queue_redraw()
+		return
 	var m := get_local_mouse_position()
 	if not Rect2(Vector2.ZERO, size).grow(26).has_point(m): visible = false; return
 	var h := _at(m)
@@ -100,11 +107,13 @@ func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
 		accept_event()
 		if ev.button_index != MOUSE_BUTTON_LEFT: visible = false; return
-		var h := _at(ev.position)
-		if h < 0: return
-		visible = false
-		var e: Dictionary = list[h]
-		var world_action: bool = not e.get("ui", false)
-		if world_action and e.verb != "Examine": Game.hud.close_windows()
-		e.fn.call()
-		if world_action: Game.hud.clear_selection()
+		choose(_at(ev.position))
+
+func choose(h: int) -> void:
+	if h < 0 or h >= list.size(): return
+	visible = false
+	var e: Dictionary = list[h]
+	var world_action: bool = not e.get("ui", false)
+	if world_action and e.verb != "Examine": Game.hud.close_windows()
+	e.fn.call()
+	if world_action: Game.hud.clear_selection()

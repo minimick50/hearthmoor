@@ -8,6 +8,7 @@ extends RefCounted
 ## as hard as if there were no heavy blows at all, because the ones in between are lighter.
 
 const KEYS := {"brace": "Q", "step": "E", "strike": "F"}
+const PADS := {"brace": "X", "step": "B", "strike": "A"}
 const NAMES := {"brace": "Brace", "step": "Step aside", "strike": "Strike first"}
 ## Which blow is heavy, how much heavier, and how much lighter that makes the rest.
 const EVERY := 4
@@ -46,7 +47,7 @@ static func wind(n: Npc, p: Player, kind: String) -> void:
 	if Game.flags.get("shrug", false): n.tell.answer = "shrug"
 	elif int(Game.flags.get("beats", 0)) < 3:
 		Game.flags["beats"] = int(Game.flags.get("beats", 0)) + 1
-		Game.say("%s draws back for a heavy blow. %s" % [n.def.name, "Q to brace, E to step aside, F to strike first." if not Fingers.used else "Tap an answer before the ring closes."], Color("#7f0000"))
+		Game.say("%s draws back for a heavy blow. %s" % [n.def.name, Fingers.way("Q to brace, E to step aside, F to strike first.", "Tap an answer before the ring closes.", "X to brace, B to step aside, A to strike first.")], Color("#7f0000"))
 	Game.world.later(t, func() -> void: if is_instance_valid(n): lands(n, p))
 
 ## It sinks back, and then comes up on its toes.

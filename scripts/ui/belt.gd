@@ -8,6 +8,8 @@ const STEP := 50.0
 var hud: Hud
 var loops: Array[Loop] = []
 var _box: StyleBoxTexture
+## The number on every loop, or the button for it while there's a controller.
+var letters: Control
 
 class Loop extends Control:
 	var i := 0
@@ -76,10 +78,14 @@ func setup(h: Hud) -> void:
 		l.position = Vector2(15 + i * STEP, 6)
 		add_child(l)
 		loops.append(l)
-	var keys := Control.new()
-	keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	keys.draw.connect(func() -> void: for l in loops: Overlay.say(keys, l.position + Vector2(2, 12), str(l.i + 1), Color("#a894c4"), 13))
-	add_child(keys)
+	letters = Control.new()
+	letters.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	letters.draw.connect(func() -> void:
+		for l in loops:
+			if not Pad.on: Overlay.say(letters, l.position + Vector2(2, 12), str(l.i + 1), Color("#a894c4"), 13)
+			elif Pad.one.belting: PadView.glyph(letters, l.position + Vector2(12.5, -2), Pad.LOOP_NAMES[l.i])
+		if Pad.on and not Pad.one.belting: PadView.glyph(letters, Vector2(-26, 37), "L2"))
+	add_child(letters)
 	for s: Signal in [Game.inv_changed, Game.equip_changed, Game.prayers_changed, Game.stats_changed]: s.connect(refresh)
 
 func refresh() -> void: for l in loops: l.queue_redraw()

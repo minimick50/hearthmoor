@@ -87,6 +87,9 @@ func solve() -> void:
 		var b := DIR.find(way[i + 1] - c if i < way.size() - 1 else Vector2i(1, 0))
 		for k in 4: if spin(SHAPES[kind[c.y * N + c.x]], k) == (1 << a | 1 << b): turned[c.y * N + c.x] = k
 
+## Where the pieces are, for a controller.
+func spots() -> Array: return range(N * N).map(func(i: int) -> Rect2: return Rect2(AT + Vector2(i % N, i / N) * CELL, Vector2(CELL, CELL)))
+
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed:
 		var q: Vector2 = (((e as InputEventMouseButton).position - AT) / CELL).floor()

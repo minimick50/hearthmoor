@@ -33,7 +33,9 @@ func _ready() -> void:
 
 func busy() -> bool: return box.has_focus()
 
-func talk() -> void: if is_visible_in_tree(): box.grab_focus()
+func talk() -> void:
+	if Pad.on and is_visible_in_tree(): Pad.one.keys.open(box)
+	elif is_visible_in_tree(): box.grab_focus()
 
 func leave() -> void: if busy(): box.release_focus()
 
@@ -50,7 +52,7 @@ func home(at: Vector2) -> void:
 ## A phone puts its keyboard over the bottom half of the screen, so there the line goes up to the top while it is being used.
 func _place() -> void: position = Vector2((hud.root.get_viewport_rect().size.x - SIZE.x) / 2.0, 74).floor() if busy() and Fingers.used else _home
 
-func _hint() -> void: box.placeholder_text = "Say something" if busy() else ("Tap here to talk" if Fingers.used else "Press Enter to talk")
+func _hint() -> void: box.placeholder_text = "Say something" if busy() else Fingers.way("Press Enter to talk", "Tap here to talk", "D-pad right to talk")
 
 func _begin() -> void:
 	box.size.x = SIZE.x - 68

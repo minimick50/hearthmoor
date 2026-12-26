@@ -134,7 +134,7 @@ func _draw_buttons() -> void:
 
 func _process(d: float) -> void:
 	if not over.is_valid(): return
-	var k := float(_hold)
+	var k := float(_hold) if _hold != 0 else Pad.lean()
 	if Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A): k = -1.0
 	if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D): k = 1.0
 	steer = k

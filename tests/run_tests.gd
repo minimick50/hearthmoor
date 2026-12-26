@@ -90,7 +90,7 @@ func run() -> void:
 	Game.message.connect(func(t: String, _c: Color) -> void: log_lines.append(t))
 	var a := OS.get_cmdline_user_args()
 	var i := a.find("--test")
-	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "bags", "givers", "packs"])
+	var suites: PackedStringArray = a[i + 1].split(",") if a.size() > i + 1 else PackedStringArray(["rules", "reach", "skills", "make", "combat", "quests", "systems", "house", "hunter", "ui", "text", "styles", "beat", "stroke", "weather", "exchange", "clicks", "crowd", "sound", "sailing", "crabs", "fixes", "bags", "givers", "pad", "packs"])
 	for s in suites:
 		var before := passed
 		var bad := failed.size()
@@ -3267,3 +3267,99 @@ func test_stroke() -> void:
 	p.stop_activity()
 	Stroke.reset()
 	fresh()
+
+# ---------------------------------------------------------------- a controller
+## Everything in there can be got to with the cross, starting from where the frame starts. Returns what can't.
+func _out_of_reach(roots: Array, kind: String) -> Array:
+	var l := Pad.spots(roots)
+	if l.is_empty(): return []
+	var got := {}
+	var todo: Array = [Pad.one._first(l, kind)]
+	got[[todo[0].c, todo[0].i]] = true
+	while not todo.is_empty():
+		var at: Dictionary = todo.pop_back()
+		for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			var to := Pad.beyond(l, at, d)
+			if to.is_empty() or got.has([to.c, to.i]): continue
+			got[[to.c, to.i]] = true
+			todo.append(to)
+	return l.filter(func(s: Dictionary) -> bool: return not got.has([s.c, s.i])).map(func(s: Dictionary) -> String: return "%s '%s' at %s%s" % [s.c.get_class(), s.c.text if "text" in s.c else (s.c.item if s.c is ItemSlot else ""), s.r.position, "" if s.seen else " (further down)"])
+
+func _shown(n: int) -> void: for i in n: await get_tree().process_frame
+
+func test_pad() -> void:
+	var hud: Hud = Game.hud
+	var wn: Windows = hud.windows
+	fresh(60)
+	hud.show_game_ui(true)
+	hud.root.size = Vector2(1024, 640)
+	hud._layout()
+	for id: String in DB.items:
+		if Game.bank.size() < 90: Game.bank.append({"id": id, "qty": 7, "tab": Game.bank.size() % 4})
+	for id: String in ["bread", "bones", "iron_sword", "oak_logs", "coins", "potato_seed", "hammer", "iron_bar", "tinderbox"]: Game.add_item(id, 1)
+	for id: String in ["steel_helm", "steel_platebody", "steel_sword"]: Game.equip[DB.items[id].equip.slot] = {"id": id, "qty": 1}
+	Game.inv_changed.emit(); Game.equip_changed.emit()
+	# The pages.
+	for t: Array in Hud.TABS:
+		hud.show_tab(t[0])
+		await _shown(3)
+		var out := _out_of_reach([hud.side], "pages")
+		check(out.is_empty(), "the cross gets to everything on the page %s, but not to %s" % [t[0], out])
+		check(not Pad.spots([hud.side]).is_empty(), "there's something on the page %s for a controller" % t[0])
+	# And the windows.
+	var opens := {
+		"bank": wn.open_bank, "day": wn.open_day, "shop": wn.open_shop.bind("general"), "exchange": wn.open_exchange, "guide": wn.open_guide.bind("smithing"), "ways": wn.open_guide.bind("smithing", true),
+		"next": wn.open_next, "favours": wn.open_favours, "beasts": wn.open_beasts, "knacks": wn.open_knacks, "rankings": wn.open_rankings.bind("mining"), "quest": wn.open_quest.bind(DB.QUESTS.keys()[0]), "tasks": wn.open_tasks.bind(Goals.order()[0]),
+		"log": wn.open_log.bind(DB.COLLECTION.keys()[0]), "music": wn.open_music, "records": wn.open_records, "settings": wn.open_settings, "map": wn.open_map.bind("land"), "sea": wn.open_map.bind("sea"), "plans": wn.open_plans,
+		"wardrobe": wn.open_wardrobe, "shipyard": wn.open_shipyard, "port": wn.open_port.bind(Sea.PORTS.keys()[0]), "friends": FriendsView.open}
+	opens["unders"] = Packs.named("delves").window
+	for id: String in opens:
+		hud.close_windows()
+		await opens[id].call()
+		await _shown(4)
+		if wn.win == null: check(false, "the window %s opens" % id); continue
+		var out := _out_of_reach([wn.win] + ([hud.side] if hud.side.visible else []), "window")
+		check(out.is_empty(), "the cross gets to everything in the window %s, but not to %s" % [id, out.slice(0, 6)])
+	hud.close_windows()
+	# The letters.
+	Pad.on = true
+	hud.open_bank()
+	Pad.one.keys.open(wn.win.find_children("*", "LineEdit", true, false)[0])
+	await _shown(2)
+	var left := _out_of_reach([Pad.one.keys], "keys")
+	check(left.is_empty(), "the cross gets to every letter, but not to %s" % [left])
+	Pad.one.keys.type("Q")
+	Pad.one.keys.type("w")
+	Pad.one.keys.rub()
+	check(wn.bank_search == "q", "letters go into the box: %s" % wn.bank_search)
+	Pad.one.keys.done()
+	hud.close_windows()
+	# Making somebody new.
+	hud.show_title()
+	await _shown(3)
+	if hud.title != null:
+		left = _out_of_reach([hud.title], "title")
+		check(left.is_empty(), "the cross gets to everything on the title page, but not to %s" % [left])
+		for b: Button in hud.title.find_children("*", "Button", true, false): if b.text.begins_with("New"): b.pressed.emit(); break
+		await _shown(3)
+		left = _out_of_reach([hud.title], "title")
+		check(left.is_empty(), "and to everything while making somebody, but not to %s" % [left])
+		hud.title.queue_free()
+		hud.title = null
+	# What's said.
+	check(Fingers.words("Click the water, or right-click it.") == "Press A on the water, or press X on it.", "it's told in buttons: %s" % Fingers.words("Click the water, or right-click it."))
+	check(Fingers.words("Click again to stop.") == "Press A again to stop.", "again as well: %s" % Fingers.words("Click again to stop."))
+	Pad.on = false
+	# Walking goes round a tree, and stops at the edge of the world.
+	var stuck := 0
+	var spots: Array[Vector2i] = [Vector2i(63, 65), Vector2i(65, 68)]
+	for q: String in Sea.PORTS: spots.append(Sailing.land(q))
+	for at: Vector2i in spots: for a in 16:
+		var d := Vector2.from_angle(a * TAU / 16.0)
+		var l := Pad.steps(at, d, Vector2(at))
+		var t := at
+		for s in l:
+			if not w.can_step(t, s - t): stuck += 1
+			t = s
+		if not l.is_empty() and (Vector2(t) - Vector2(at)).dot(d) < 0.4: stuck += 1
+	check(stuck == 0, "every step can be taken, and leads that way: %d can't" % stuck)

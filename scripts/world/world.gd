@@ -881,6 +881,16 @@ func shrug() -> void:
 var _about: Array[Npc] = []
 var _stirred := true
 func stir() -> void: _stirred = true
+## Everybody and everything within r tiles of t, on the same floor.
+func close_by(t: Vector2i, r: int) -> Array[Entity]:
+	var out: Array[Entity] = []
+	var key := map.chunk_of(t)
+	for j in range(-1, 2): for i in range(-1, 2):
+		for o: WorldObject in _by_chunk.get(key + (j << 10) + i, []): if o.dist(t) <= r and o.active(): out.append(o)
+	for l: Array in [about(), friends, ground_items]: for e: Entity in l: if e.dist(t) <= r and e.active() and same_floor(e.tile, t): out.append(e)
+	if boat != null and boat.active() and boat.dist(t) <= r: out.append(boat)
+	return out
+
 func about() -> Array[Npc]:
 	if _stirred:
 		_stirred = false

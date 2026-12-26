@@ -423,7 +423,7 @@ func open_bed(o: WorldObject, pick := -1) -> void:
 		var next_to: Array = []
 		for k in [pick - 1, pick + 1]: if pick >= 0 and k >= 0 and k < Farming.ROWS and not b.rows[k].is_empty() and not b.rows[k].s in next_to: next_to.append(b.rows[k].s)
 		var known: Array = next_to.map(func(s: String) -> String: return "%s: %s" % [Farming.called(s), Farming.notes(s).strip_edges()])
-		Ui.label(win, "\n".join(known) if not known.is_empty() else ("Press and hold a seed to see who it gets on with." if Fingers.used else "Rest on a seed to see who it gets on with."), Vector2(20, 366), Color("#5a4a3a"), 16, 484, HORIZONTAL_ALIGNMENT_CENTER)
+		Ui.label(win, "\n".join(known) if not known.is_empty() else (Fingers.way("Rest on a seed to see who it gets on with.", "Press and hold a seed to see who it gets on with.", "Stop on a seed to see who it gets on with.")), Vector2(20, 366), Color("#5a4a3a"), 16, 484, HORIZONTAL_ALIGNMENT_CENTER)
 	var ripe: bool = b.rows.any(Farming.ripe)
 	var x := 262.0 - (156.0 if ripe and Game.has("compost") and not b.compost else 75.0)
 	if Game.has("compost") and not b.compost: Ui.patch(win, "Dig in compost", Rect2(x, 404, 150, 40), func() -> void: if Farming.compost(o): open_bed(o), "moss", 18); x += 162.0
@@ -602,7 +602,7 @@ func open_favours() -> void:
 	var l := Favours.everybody()
 	open("favours", "Who owes you a favour", Vector2(560, 480), "parchment")
 	var able := l.filter(func(k: String) -> bool: return not Favours.asked(k)).size()
-	Ui.label(win, "%s one of them, and ask. %d of %d can be asked today." % ["Press and hold" if Fingers.used else "Right-click", able, l.size()] if not l.is_empty() else "Nobody, yet. Finish somebody's quest, and they won't forget it.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
+	Ui.label(win, "%s one of them, and ask. %d of %d can be asked today." % [Fingers.way("Right-click", "Press and hold", "Press X on"), able, l.size()] if not l.is_empty() else "Nobody, yet. Finish somebody's quest, and they won't forget it.", Vector2(20, 42), Color("#5a4a30"), 16, 520, HORIZONTAL_ALIGNMENT_CENTER)
 	var v := Ui.scroll(win, Rect2(14, 66, 532, 400))
 	v.add_theme_constant_override("separation", 0)
 	for k: String in l:
@@ -871,12 +871,13 @@ func open_settings() -> void:
 	toggle.call("day_turns", "Day and night", "If off, it's always the middle of the afternoon.")
 	toggle.call("weather", "Weather", "If off, it's always fair.")
 	toggle.call("flashes", "Flashes and jolts", "Lightning, and a shake when something heavy lands.")
-	toggle.call("little_map", "Little map", "A small map under your name.%s" % ("" if Fingers.used else " The key is N."), func(on: bool) -> void: hud.little_map(on))
+	toggle.call("little_map", "Little map", "A small map under your name.%s" % Fingers.way(" The key is N.", "", ""), func(on: bool) -> void: hud.little_map(on))
 	toggle.call("hide_roofs", "Always hide roofs", "You can see into every house.")
-	toggle.call("item_cards", "Item details", "Press and hold an item to see what it does." if Fingers.used else "Rest the mouse on an item to see what it does.")
-	toggle.call("strokes", "Rings while you work", "%s as one closes, for an extra go." % ("Tap the patch" if Fingers.used else "Press Space"))
-	if not Fingers.used: toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
-	toggle.call("danger_click", "%s attacks stronger monsters" % ("A tap" if Fingers.used else "A click"), "If off, you must %s one that's above your level." % Fingers.hold())
+	toggle.call("item_cards", "Item details", Fingers.way("Rest the mouse on an item to see what it does.", "Press and hold an item to see what it does.", "Stop on an item to see what it does."))
+	toggle.call("strokes", "Rings while you work", "%s as one closes, for an extra go." % Fingers.way("Press Space", "Tap the patch", "Press A"))
+	if Pad.on: toggle.call("pad_hints", "Button hints", "What the buttons do, in the corner.")
+	elif not Fingers.used: toggle.call("shift_drop", "Shift and click to drop", "Hold Shift and click something in your satchel.")
+	toggle.call("danger_click", "%s attacks stronger monsters" % Fingers.way("A click", "A tap", "A"), "If off, you must %s one that's above your level." % Fingers.hold())
 	var y := 384.0
 	# The other adventurers: how many there are, and how much they say.
 	for q: Array in [["Other adventurers", "crowd_size", ["Off", "Few", "Normal", "Busy"]], ["What they say", "crowd_chat", ["All", "Quiet", "Off"]]]:

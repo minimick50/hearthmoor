@@ -25,6 +25,9 @@ func show_quilt(d: String, r: Rect2) -> void:
 	_off = ((r.size - Vector2(_cols, ceili(all.size() / float(_cols))) * _cell) / 2.0).floor()
 	mouse_exited.connect(func() -> void: point(-1))
 
+## Where the patches are, for a controller.
+func spots() -> Array: return range(all.size()).map(func(i: int) -> Rect2: return Rect2(_off + Vector2(i % _cols, i / _cols) * _cell, Vector2(_cell, _cell)))
+
 func _gui_input(e: InputEvent) -> void:
 	if not (e is InputEventMouse): return
 	var p: Vector2 = ((e as InputEventMouse).position - _off) / _cell

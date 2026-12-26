@@ -37,6 +37,9 @@ func _draw() -> void:
 		if k > 0.0: draw_rect(Rect2(at.position, Vector2(at.size.x * k, at.size.y)), Color("#d4563a").lerp(Color("#8fbf6a"), clampf(k * 1.4 - 0.2, 0.0, 1.0)))
 		draw_string(Ui.font, r.position + Vector2(218, 16), str(f.hp), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Ui.CREAM)
 
+## Where everybody is, for a controller.
+func spots() -> Array: return range(who().size()).map(func(i: int) -> Rect2: return Rect2(0, i * ROW, size.x, ROW - 3.0))
+
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseMotion:
 		var i := int(ev.position.y / ROW)

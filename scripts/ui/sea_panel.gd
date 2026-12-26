@@ -21,7 +21,7 @@ func setup(h: Hud) -> void:
 	Ui.button(self, "Chart", Rect2(198, 67, 58, 34), func() -> void: hud.windows.open_map("sea"))
 	dock = Ui.button(self, "Dock", Rect2(262, 67, 62, 34), func() -> void: _dock())
 	crew = Ui.button(self, "Crew", Rect2(330, 67, 60, 34), func() -> void: Packs.named("ocean").call("send_ashore"))
-	trim.tooltip_text = "Space. Works when a gust is blowing."
+	trim.tooltip_text = Fingers.way("Space. ", "", "") + "Works when a gust is blowing."
 	visible = false
 
 func _dock() -> void:

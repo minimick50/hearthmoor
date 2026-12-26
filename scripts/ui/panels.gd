@@ -220,7 +220,7 @@ func refresh_combat() -> void:
 	if w.get("magic_staff", false):
 		var ac := Ui.button(c, "Always cast: %s" % (DB.spell(Game.autocast).name if Game.autocast != "" else "choose a spell"), Rect2(10, y, 216, 30), func() -> void:
 			if Game.autocast != "": Game.autocast = ""; refresh_combat()
-			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % ("Press and hold" if Fingers.used else "Right-click")), 16)
+			else: hud.show_tab("magic"); Game.say("%s a fighting spell and choose Always cast." % (Fingers.way("Right-click", "Press and hold", "Press X on"))), 16)
 		if Game.autocast != "": ac.add_theme_stylebox_override("normal", Ui.button_box(Color("#2a3f8a")))
 		y += 33
 	var sp := Combat.special()
@@ -550,6 +550,13 @@ func _settings() -> void:
 	Ui.button(c, "More settings", Rect2(14, y + 104, 122, 30), func() -> void: hud.windows.open_settings())
 	Ui.button(c, "Music", Rect2(140, y + 104, 82, 30), func() -> void: hud.windows.open_music())
 	if Together.offered(): Ui.patch(c, "Play with friends", Rect2(14, y + 146, 208, 38), FriendsView.open, "ember", 19)
+	_how = Ui.label(c, "", Vector2(6, y + (194 if Together.offered() else 140)), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
+	tell_how()
+
+var _how: Label
+## Which keys, fingers or buttons do what, for whatever is being used.
+func tell_how() -> void:
 	var how := "Look round: arrow keys or WASD\nMap: M    Little map: N    Run: R\nPages: F1 to F8    Belt: 1 to 8\nTalk: Enter    Friends: G"
-	if Settings.thumbs(): how = "Look round: drag\nNearer and further: two fingers\nMore to choose from: press and hold\nSprint: tap the lowest bar on your card"
-	Ui.label(c, how + "\nSaves itself every 30 seconds", Vector2(6, y + (194 if Together.offered() else 140)), Color("#e0d4b8"), 16, 224, HORIZONTAL_ALIGNMENT_CENTER)
+	if Pad.on: how = "Walk and look: the sticks\nBelt: hold L2    Special move: R2\nRun: press the left stick\nMap: View    Zoom: D-pad\nWhat next: D-pad left"
+	elif Settings.thumbs() or Fingers.used: how = "Look round: drag\nNearer and further: two fingers\nMore to choose from: press and hold\nSprint: tap the lowest bar on your card"
+	_how.text = how + "\nSaves itself every 30 seconds"

@@ -29,6 +29,7 @@ func _ready() -> void:
 	hud.setup(self)
 	Together.one.changed.connect(FriendsView.refresh)
 	add_child(Fingers.new(self))
+	add_child(Pad.new(self))
 	cam = Camera3D.new()
 	cam.fov = 46
 	cam.near = 0.2
@@ -135,7 +136,7 @@ func _process(delta: float) -> void:
 
 ## Something heavy has landed.
 var _jolt := 0.0
-func jolt(how: float) -> void: if Settings.read("flashes"): _jolt = maxf(_jolt, how)
+func jolt(how: float) -> void: if Settings.read("flashes"): _jolt = maxf(_jolt, how); Pad.bump(how)
 
 func _update_camera(delta: float) -> void:
 	if not scene_view.is_empty():
@@ -211,8 +212,10 @@ func pick(mouse: Vector2) -> Dictionary:
 	for h: Array in hits: if ents.size() < 8: ents.append(h[1])
 	return {"ents": ents, "ground": g}
 
-func menu_for(mouse: Vector2) -> Array:
-	var r := pick(mouse)
+func menu_for(mouse: Vector2) -> Array: return menu_of(pick(mouse))
+
+## Everything that can be done to these things, best first. r: {ents: who and what, nearest first, ground: where the ground is, or INF}.
+func menu_of(r: Dictionary) -> Array:
 	var out: Array = []
 	var p := world.player
 	var spell := DB.spell(hud.sel_spell) if hud.sel_spell != "" else {}
@@ -276,6 +279,11 @@ func tile_at(p: Vector3) -> Vector2i:
 var _hover_at := Vector2.INF
 var _hover_in := 0
 func _hover() -> void:
+	# Somebody with a controller points with something else.
+	if Pad.on:
+		if not hover.is_empty(): hover = []; hud.set_action_text([])
+		_hover_at = Vector2.INF
+		return
 	var m := get_viewport().get_mouse_position()
 	# What is under a mouse that has not moved is only looked at again now and then.
 	_hover_in -= 1

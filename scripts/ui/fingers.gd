@@ -13,14 +13,20 @@ var main: Node3D
 ## True once somebody has touched the screen. Laptops can have a touch screen that nobody uses.
 static var used := false
 ## The word for each kind of click, for the hand that is doing it.
-static func tap() -> String: return "Tap" if used else "Left-click"
-static func hold() -> String: return "press and hold" if used else "right-click"
+static func tap() -> String: return way("Left-click", "Tap", "Press A on")
+static func hold() -> String: return way("right-click", "press and hold", "press X on")
+## One way of saying it for a mouse and keys, one for fingers and one for a controller.
+static func way(mouse: String, finger: String, pad: String) -> String: return pad if Pad.on else (finger if used else mouse)
 
 ## Whatever is said about clicking, for somebody who has nothing to click with. A lock that shuts with a click still does.
 static var _click: RegEx
 static func words(s: String) -> String:
-	if not used or not "lick" in s: return s
+	if not (used or Pad.on) or not "lick" in s: return s
 	if _click == null: _click = RegEx.create_from_string("\\b(Left-c|left-c|C|c)lick (?=(the|any|them|on|to|it|her|him|a|an|two|one|again|something|somebody|anywhere|your|that|this|and)\\b)")
+	if Pad.on:
+		s = s.replace("Right-click", "Press X on").replace("right-click", "press X on")
+		for m in _click.search_all(s): s = s.replace(m.get_string(), ("Press A " if m.get_string(1) in ["C", "Left-c"] else "press A ") + ("" if m.get_string(2) in ["on", "to", "again", "anywhere"] else "on "))
+		return s
 	s = s.replace("Right-click", "Press and hold").replace("right-click", "press and hold")
 	for m in _click.search_all(s): s = s.replace(m.get_string(), "Tap " if m.get_string(1) in ["C", "Left-c"] else "tap ")
 	return s

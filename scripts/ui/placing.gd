@@ -62,7 +62,7 @@ func _look() -> void:
 
 func _process(_d: float) -> void:
 	if House.room_at(Game.player.tile) == "" or Game.player.dying: stop(); return
-	if not Fingers.used and not Game.hud.mouse_over_ui(get_global_mouse_position()): move(Game.hud.main.tile_under(get_global_mouse_position()))
+	if not Fingers.used and not Pad.on and not Game.hud.mouse_over_ui(get_global_mouse_position()): move(Game.hud.main.tile_under(get_global_mouse_position()))
 
 func move(t: Vector2i) -> void:
 	if t.x < 0 or t == at: return

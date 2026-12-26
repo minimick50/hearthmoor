@@ -3,17 +3,32 @@ extends RefCounted
 ## Things the player sets once for every character: sound, screen and controls. Kept apart from the saved games.
 
 const PATH := "user://hearthmoor_settings.json"
-static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false, "weather": true, "strokes": true, "grass": true, "flashes": true}
+static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "pad_hints": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false, "weather": true, "strokes": true, "grass": true, "flashes": true}
 static var _loaded := false
 
 ## A small screen that's touched. Known before anybody has touched it.
 static func thumbs() -> bool: return DisplayServer.is_touchscreen_available() and DisplayServer.window_get_size().y / maxf(1.0, DisplayServer.screen_get_scale()) < 520.0
 
+## A Steam Deck. Steam says so when it starts the game, and the machine itself says what it's called.
+static func deck() -> bool:
+	if OS.get_environment("SteamDeck") == "1": return true
+	var f := FileAccess.open("/sys/devices/virtual/dmi/id/product_name", FileAccess.READ) if OS.get_name() == "Linux" else null
+	return f != null and f.get_line().strip_edges() in ["Jupiter", "Galileo"]
+
+## Somebody has picked up a controller for the first time. On a small screen the writing gets bigger, unless they have already chosen how big it is.
+static func met_pad() -> void:
+	if read("pad_met", false): return
+	write("pad_met", true)
+	if DisplayServer.get_name() == "headless" or int(read("ui_size")) != 100 or DisplayServer.window_get_size().y > 820: return
+	write("ui_size", 125)
+	apply()
+
 static func _load() -> void:
 	_loaded = true
 	if DisplayServer.get_name() == "headless": return
 	# On a phone the writing starts out bigger. Whatever the player picks later is kept.
-	if thumbs(): _all["ui_size"] = 125
+	if thumbs() or deck(): _all["ui_size"] = 125
+	if deck(): _all["fullscreen"] = true
 	if not FileAccess.file_exists(PATH): return
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if d is Dictionary: _all.merge(d, true)

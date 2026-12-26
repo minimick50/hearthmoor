@@ -54,7 +54,7 @@ static func frame(delta: float) -> void:
 	Sfx.play("click", 0.5)
 	if int(Game.flags.get("strokes", 0)) < 2:
 		Game.flags["strokes"] = int(Game.flags.get("strokes", 0)) + 1
-		Game.say("A ring closes round your work. %s just as it shuts, and you get an extra go." % ("Tap the patch" if Fingers.used else "Press Space"), Color("#7f0000"))
+		Game.say("A ring closes round your work. %s just as it shuts, and you get an extra go." % Fingers.way("Press Space", "Tap the patch", "Press A"), Color("#7f0000"))
 
 static func strike() -> bool:
 	if left <= 0.0 or not working(): return false

@@ -51,7 +51,7 @@ func say(who: String, text: String, over: Mover, look: Dictionary, me: bool, pic
 	if face: Chathead.make(bubble, Vector2(14, (high - 104) / 2.0), Vector2(94, 100), false, func(m: CharModel) -> void: m.apply_look(look))
 	var b := Ui.button(bubble, "Go on", Rect2(bubble.size.x - 88.0, high - 40.0, 70, 27), on_next, 16)
 	b.add_theme_stylebox_override("normal", Ui.button_box(Color("#b9522f")))
-	b.tooltip_text = "Space"
+	b.tooltip_text = Fingers.way("Space", "", "")
 	_place()
 
 func ask(head: String, options: Array, on_pick: Callable) -> void:
@@ -76,8 +76,7 @@ func ask(head: String, options: Array, on_pick: Callable) -> void:
 		var t: String = options[i]
 		var w := Ui.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 46.0
 		var b := Ui.patch(answers, t, Rect2(0, 0, maxf(w, 84.0), 40), func() -> void: on_pick.call(i), "heather" if i > 0 else "ember", 19)
-		b.tooltip_text = str(i + 1)
-		b.tooltip_text = "Key %d" % (i + 1)
+		b.tooltip_text = Fingers.way("Key %d" % (i + 1), "", "")
 	_place()
 
 func _process(_d: float) -> void: if visible: _place()

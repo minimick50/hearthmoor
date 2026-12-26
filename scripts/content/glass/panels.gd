@@ -120,6 +120,14 @@ func turn(i: int) -> void:
 		if is_instance_valid(self): shut()
 		cb.call()
 
+## Where the bright mirrors are, for a controller.
+func spots() -> Array:
+	var out: Array = []
+	if kind == "mirrors":
+		var r: Array = BOARDS[board].rows
+		for j in r.size(): for k in String(r[j]).length(): if r[j][k] == "m": out.append(Rect2(Vector2(30, 56) + Vector2(k, j) * CELL, Vector2(CELL, CELL)))
+	return out
+
 func _gui_input(e: InputEvent) -> void:
 	if kind != "mirrors" or not won.is_valid() or not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT): return
 	var c := Vector2i(((e.position - Vector2(30, 56)) / CELL).floor())

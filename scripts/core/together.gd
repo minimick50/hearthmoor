@@ -353,7 +353,7 @@ func speak(text: String) -> void:
 	# Nobody should think that they are being ignored, when there is nobody to hear.
 	if now - _alone < 40.0: return
 	_alone = now
-	var how := "press Play with friends in the settings" if Fingers.used else "press G"
+	var how := Fingers.way("press G", "press Play with friends in the settings", "press Play with friends in the settings")
 	if state in ["calling", "again"]: Game.say("The room can't hear you just now. It's being called again.")
 	elif state == "in": Game.say("Nobody else is in the room yet. To send somebody the code, %s." % how)
 	elif offered(): Game.say("Nobody is with you to hear that. To play with a friend, %s." % how)

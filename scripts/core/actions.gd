@@ -156,7 +156,7 @@ static func produce(r: Dictionary, qty: int, at: WorldObject = null) -> void:
 		if here and not _gone(at): Game.world.burst(at.position + Vector3(0, 1.0, 0), Color("#6a625c"), 10)
 		if int(Game.flags.get("caught", 0)) < 3:
 			Game.flags["caught"] = int(Game.flags.get("caught", 0)) + 1
-			Game.say("%s %s just as the ring shuts, and you'll save it." % ["It's starting to catch!" if r.has("burn") else "There's dirt coming up in the iron.", "Tap the patch" if Fingers.used else "Press Space"], Color("#7f0000"))
+			Game.say("%s %s just as the ring shuts, and you'll save it." % ["It's starting to catch!" if r.has("burn") else "There's dirt coming up in the iron.", Fingers.way("Press Space", "Tap the patch", "Press A")], Color("#7f0000"))
 	var next := func() -> void:
 		turn.n += 1
 		turn.state = GOES_WRONG if _goes_wrong(r, at) else WELL

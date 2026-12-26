@@ -239,6 +239,7 @@ func _draw() -> void:
 		draw_texture_rect(Game.hud.skill_icon(d[0]), Rect2(30, y - 16, 21, 21), false, Color(1, 1, 1, a))
 		say(self, Vector2(56, y), "+" + ("%.1f" % d[1]).trim_suffix(".0"), Color(Color("#ffe39a"), a), 18)
 	var top: Array = action_ui if not action_ui.is_empty() else action
+	if Pad.on and Pad.one.where() == "world": Pad.one.view.aim(self); return
 	if top.is_empty() or Fingers.used or Game.hud.menu_open(): return
 	var a: Dictionary = top[0]
 	var name := Phrases.named(a)
