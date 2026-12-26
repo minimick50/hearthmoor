@@ -322,3 +322,4 @@ A potato, an onion, a cabbage, a strawberry and an apple were one shape in five 
 - `tools/packs/yard_fires.py`: charcoal kilns of real turf, the potters' kiln, mushrooms.
 - **Fingers**: a flick on a list runs on, and a finger can drag a scroll bar. `HANDS=fingers` makes `click_tests.gd` do everything with fingers on a screen the shape of a phone's (`hands.sh` in the toolbox), and it's part of the full run.
 - The downloads are zipped with 7-Zip, which makes ordinary zips that are 0.7 MB smaller.
+- **Faces in the same place.** 244 models had two faces lying in exactly the same place, which shimmer as the camera moves. `Mesh._apart` in `blender_lib.py` moves the smaller one out by 1.5 mm when a model is made, and keeps the order of layers that already lie over each other. `flicker.py assets/models` in the toolbox lists what's left: a dozen small ones, and the creatures, which are made with bones and haven't been done.

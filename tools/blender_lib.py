@@ -197,6 +197,42 @@ class Mesh:
             if all(len(e.link_faces) == 2 for g in isle for e in g.edges): shut += isle
         if shut: bmesh.ops.recalc_face_normals(bm, faces=shut); bm.to_mesh(me)
         bm.free()
+    @staticmethod
+    def _apart(me, half=0, card=.0015):
+        """Two faces in the same place flicker through each other. The smaller of them (or of two alike, the later) comes out by the thickness of a card. Layers that already lie one over the other keep their order and their distance."""
+        me.calc_loop_triangles(); near = {}; tri = {}
+        for p in me.polygons:
+            if p.area > 1e-6: n = p.normal; near.setdefault((round(n.x, 2), round(n.y, 2), round(n.z, 2), round(n.dot(p.center)*500+half)), []).append(p.index)
+        near = {k: l for k, l in near.items() if len(l) > 1}; mine = {i for l in near.values() for i in l}
+        for t in me.loop_triangles:
+            if t.polygon_index in mine: tri.setdefault(t.polygon_index, []).append([me.vertices[v].co for v in t.vertices])
+        def over(A, B):
+            side = lambda a, b, p: (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]); out = A; B = B if side(*B) > 0 else B[::-1]
+            for i in range(3):
+                a, b = B[i], B[(i+1) % 3]; new = []
+                for k in range(len(out)):
+                    p, q = out[k], out[(k+1) % len(out)]; x, y = side(a, b, p), side(a, b, q)
+                    if x >= 0: new.append(p)
+                    if x*y < 0: new.append((p[0]+(q[0]-p[0])*x/(x-y), p[1]+(q[1]-p[1])*x/(x-y)))
+                out = new
+                if len(out) < 3: return 0
+            return abs(sum(out[i][0]*out[(i+1) % len(out)][1]-out[(i+1) % len(out)][0]*out[i][1] for i in range(len(out))))/2
+        shift = {}
+        for l in near.values():
+            n = me.polygons[l[0]].normal; u = n.orthogonal().normalized(); v = n.cross(u); F = {i: [[(c.dot(u), c.dot(v)) for c in t] for t in tri[i]] for i in l}
+            box = {i: (min(p[0] for t in f for p in t), min(p[1] for t in f for p in t), max(p[0] for t in f for p in t), max(p[1] for t in f for p in t)) for i, f in F.items()}; high = {}
+            D = {i: n.dot(me.polygons[i].center) for i in l}
+            for i in sorted(l, key=lambda i: (round(D[i]*2500), -math.floor(math.log(me.polygons[i].area)/math.log(1.5)), i)):
+                high[i] = D[i]
+                for j in list(high)[:-1]:
+                    gap = max(D[i]-D[j], card)
+                    if high[i] >= high[j]+gap-1e-6 or box[i][0] >= box[j][2]-1e-4 or box[j][0] >= box[i][2]-1e-4 or box[i][1] >= box[j][3]-1e-4 or box[j][1] >= box[i][3]-1e-4: continue
+                    if sum(over(s, t) for s in F[i] for t in F[j]) > 2e-5: high[i] = high[j]+gap
+            for i, h in high.items():
+                if h > D[i]+1e-6:
+                    for k in me.polygons[i].vertices: shift.setdefault(k, {})[tuple(round(x, 2) for x in n)] = n*min(h-D[i], .02)
+        for k, d in shift.items(): me.vertices[k].co += sum(d.values(), Vector())
+        return len(shift)
     def obj(self, name, parent=None, loc=(0,0,0), coll=None, rig=None):
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in self.v], [], self.f)
         for s in self.slots: me.materials.append(material(s))
@@ -205,6 +241,7 @@ class Mesh:
             p.material_index = m; p.use_smooth = self.smooth > 0
             for li, q in zip(p.loop_indices, uv): at.data[li].color = (*c, 1); u1.data[li].uv = q; u2.data[li].uv = ((t+.5)/32, .5)
         self._outward(me)
+        if rig is None: self._apart(me); self._apart(me, .5)
         if self.cut:
             bm = bmesh.new(); bm.from_mesh(me)
             for _ in range(4):
