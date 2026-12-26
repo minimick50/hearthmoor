@@ -16,6 +16,15 @@ static var used := false
 static func tap() -> String: return "Tap" if used else "Left-click"
 static func hold() -> String: return "press and hold" if used else "right-click"
 
+## Whatever is said about clicking, for somebody who has nothing to click with. A lock that shuts with a click still does.
+static var _click: RegEx
+static func words(s: String) -> String:
+	if not used or not "lick" in s: return s
+	if _click == null: _click = RegEx.create_from_string("\\b(Left-c|left-c|C|c)lick (?=(the|any|them|on|to|it|her|him|a|an|two|one|again|something|somebody|anywhere|your|that|this|and)\\b)")
+	s = s.replace("Right-click", "Press and hold").replace("right-click", "press and hold")
+	for m in _click.search_all(s): s = s.replace(m.get_string(), "Tap " if m.get_string(1) in ["C", "Left-c"] else "tap ")
+	return s
+
 var _at: Dictionary = {}
 var _start := Vector2.ZERO
 var _since := 0

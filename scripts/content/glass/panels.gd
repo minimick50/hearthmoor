@@ -77,7 +77,7 @@ func mirrors(n: int, done: Callable) -> void:
 	var r: Array = BOARDS[n].rows
 	_begin("mirrors", String(r[0]).length() * CELL + 60, r.size() * CELL + 150, "Bring the light to the lock", done)
 	for c: String in "".join(r): if c == "m": turns.append(false)
-	_text.text = "Click a bright mirror to turn it."
+	_text.text = Fingers.words("Click a bright mirror to turn it.")
 	queue_redraw()
 
 static func _lean(b: int, t: Array, x: int, z: int) -> int:

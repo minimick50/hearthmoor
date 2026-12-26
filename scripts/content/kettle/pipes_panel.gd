@@ -98,7 +98,7 @@ func step(d: float) -> void:
 	if not done.is_valid(): return
 	if wait_for > 0.0:
 		wait_for -= d
-		_head.text = "Click a piece to turn it. Water in %d." % ceili(maxf(0.0, wait_for))
+		_head.text = Fingers.words("Click a piece to turn it. Water in %d." % ceili(maxf(0.0, wait_for)))
 		return
 	_head.text = "Here it comes."
 	next_in -= d

@@ -301,6 +301,7 @@ func begin_talk(c: Talk) -> void:
 ## Somebody speaks. face: the row in DB.NPCS of whoever is speaking, if it is not the person the talk is with.
 func show_talk(who: String, text: String, me := false, picture := "", face := "") -> void:
 	if cur_talk == null: return
+	text = Fingers.words(text)
 	talk_state = "say"
 	var n: Npc = cur_talk.who
 	var over: Mover = null
@@ -536,7 +537,7 @@ func _title_maker(at: Rect2) -> void:
 	b[0] = Ui.patch(box, "Play", Rect2(24, 308, 404, 52), func() -> void:
 		if asked[0]: go.call(); return
 		asked[0] = true
-		b[0].text = "Click again to replace %s" % old, "ember", 24)
+		b[0].text = Fingers.words("Click again to replace %s" % old), "ember", 24)
 	Ui.button(box, "Back to %s" % old, Rect2(116, 370, 220, 30), func() -> void: _title_home(at), 18)
 
 func _enter(before: bool) -> void:

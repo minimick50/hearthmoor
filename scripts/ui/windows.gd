@@ -160,7 +160,7 @@ func _fill_bank() -> void:
 		bank_grid.add_child(s)
 	if bank_grid.get_child_count() > 0: return
 	var l := Label.new()
-	l.text = "Nothing in here is called that." if bank_search != "" else "Nothing yet. Click on something in your satchel, and it'll be looked after for as long as you like. You can ask for it at any Left Luggage, in any town."
+	l.text = "Nothing in here is called that." if bank_search != "" else Fingers.words("Nothing yet. Click on something in your satchel, and it'll be looked after for as long as you like. You can ask for it at any Left Luggage, in any town.")
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = 440
 	l.add_theme_font_size_override("font_size", 18)

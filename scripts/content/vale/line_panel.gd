@@ -40,7 +40,7 @@ func step(d: float) -> void:
 	if tight >= LOW and tight <= HIGH: held += d; slack = maxf(0.0, slack - d * 0.5)
 	else: slack += d
 	_head.text = "He's swimming at you!" if towards else "He's turned!"
-	_btn.text = "Pulling (click to let go)" if pulling else "Letting go (click to pull)"
+	_btn.text = Fingers.words("Pulling (click to let go)" if pulling else "Letting go (click to pull)")
 	queue_redraw()
 	if held >= NEED: _end(true)
 	elif slack >= 6.0: _end(false)

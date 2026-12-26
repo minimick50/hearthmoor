@@ -215,7 +215,7 @@ func fill(keep := false) -> void:
 	var n := found.size()
 	if n == 0: _foot.text = ("You have nothing to sell." if not buying and query == "" and kind == "All" else "Nothing here matches that.%s" % (" Try All." if kind != "All" else ""))
 	elif r.meant != "": _foot.text = "Nothing is called that. Showing \"%s\" instead: %d found." % [r.meant, n]
-	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", "Click one to buy it." if buying else "From your satchel and Left Luggage. Sales are taxed at 2%."]
+	else: _foot.text = "%s %s. %s" % [Ui.commas(n), "item" if n == 1 else "items", Fingers.words("Click one to buy it.") if buying else "From your satchel and Left Luggage. Sales are taxed at 2%."]
 
 func show_list() -> void:
 	offer = {}

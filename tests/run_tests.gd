@@ -1243,6 +1243,19 @@ func about() -> void:
 	fresh(99)
 
 ## A word of warning before something far too strong, and none about what is no danger.
+## Nobody with a phone is told to click.
+func by_hand() -> void:
+	var had := Fingers.used
+	Fingers.used = false
+	check(Fingers.words("Click the water. It shuts with a click.") == "Click the water. It shuts with a click.", "a mouse clicks")
+	Fingers.used = true
+	check(Fingers.words("Click the water. It shuts with a click.") == "Tap the water. It shuts with a click.", "a finger taps, and a lock still clicks")
+	check(Fingers.words("Right-click her, or click any punt.") == "Press and hold her, or tap any punt.", "and holds")
+	check(Fingers.words("Click. You're in.") == "Click. You're in.", "whatever goes click goes click")
+	log_lines.clear(); Game.say("You climb aboard. Click the water to set a course.")
+	check(log_lines[-1] == "You climb aboard. Tap the water to set a course.", "wherever it's said")
+	Fingers.used = had
+
 ## What's clicked while somebody is in the middle of something is done afterwards.
 func full_hands() -> void:
 	fresh(1)
@@ -1299,6 +1312,7 @@ func test_systems() -> void:
 	about()
 	wary()
 	full_hands()
+	by_hand()
 	# A game saved underground in a version with other caves.
 	fresh()
 	p.teleport(MapData.deep(10, 151))

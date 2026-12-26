@@ -144,7 +144,7 @@ func new_game() -> void:
 	equip["shield"] = {"id": "bronze_shield", "qty": 1}
 
 # ---------------------------------------------------------------- messages
-func say(text: String, color := Color.BLACK) -> void: message.emit(text, color)
+func say(text: String, color := Color.BLACK) -> void: message.emit(Fingers.words(text), color)
 
 # ---------------------------------------------------------------- skills
 func lvl(skill: String) -> int: return DB.level_for(xp[skill])

@@ -143,7 +143,7 @@ static func label(parent: Node, text: String, pos: Vector2, col := ORANGE, sz :=
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = w
 		l.horizontal_alignment = align
-	l.text = text
+	l.text = Fingers.words(text)
 	l.position = pos
 	col = ink(col)
 	l.add_theme_color_override("font_color", col)

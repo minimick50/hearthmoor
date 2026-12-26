@@ -24,7 +24,7 @@ func _process(_d: float) -> void:
 	if int(n.wait) > 0: _head.text = "Ready... %d" % int(n.wait)
 	elif int(n.sit) > 0: _head.text = "She's sat down. She'll tell you when."
 	else: _head.text = "Lap %d of 2.  %s" % [mini(2, 1 + int(float(n.at[0]) / 100.0)), "Corner! Let her breathe." if turn else ("Corner coming..." if soon else "Straight! Urge her on.")]
-	_urge.text = "Urging (click to ease off)" if n.urge else "Easy (click to urge)"
+	_urge.text = Fingers.words("Urging (click to ease off)" if n.urge else "Easy (click to urge)")
 	_treat.disabled = n.treat
 	queue_redraw()
 
