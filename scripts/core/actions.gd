@@ -102,7 +102,7 @@ static func pick(o: WorldObject) -> void:
 	Game.player.model.play("bend" if id != "coconut" else "climb", 0.6)
 	Sfx.play("pickup", 0.6)
 	Game.add_item(id)
-	Game.say("You pick some %s." % id if id != "coconut" else "You shake down a coconut.")
+	Game.say({"coconut": "You shake down a coconut.", "beet": "You pull up a beet. It isn't pretty."}.get(id, "You pick some %s." % id))
 	o.deplete(25 if id != "coconut" else 90)
 
 # ---------------------------------------------------------------- making things
@@ -203,9 +203,13 @@ static func _goes_wrong(r: Dictionary, at: WorldObject) -> bool:
 	if r.has("burn"): return randf() < burn_chance(r) * _care(at) * Knacks.less("cooking") / luck
 	return r.has("fail") and randf() < float(r.fail) / luck and not Charms.use("tr_ring_forge")
 
+## What the hands have just done is left out of the name: you cook a crab, not a cooked crab.
+const DONE := {"cook": ["cooked ", "boiled "], "bake": ["baked "], "grill": ["grilled "], "cure": ["cured "], "rivet": ["riveted "], "melt": ["melted "]}
 static func _article(r: Dictionary) -> String:
 	var n := Count.thing(r.out)
-	if r.qty > 1: return "%d %ss" % [r.qty, n.trim_suffix("s")]
+	for d: String in DONE.get(r.get("verb", ""), []): n = n.replace(d, "")
+	if r.qty > 1: return Count.many(r.qty, n)
+	if Count.mass(n): return "some " + n
 	if n.ends_with("s") or n.begins_with("some"): return "the " + n
 	return ("an " if n[0] in ["a", "e", "i", "o", "u"] else "a ") + n
 

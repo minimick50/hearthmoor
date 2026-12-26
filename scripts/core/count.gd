@@ -9,7 +9,7 @@ const SAME := ["trout", "herring", "pike", "carp", "perch", "copperside", "sturg
 	"tallow", "fat", "beeswax", "mortar", "duskweave", "wolfhide", "drakehide", "skinkhide", "cardamom", "cheese", "thistledown", "food", "dough", "needlenose"]
 ## Animals can be counted. What is on a plate cannot.
 const MEAT := ["raw", "cooked", "roast", "wild"]
-const ODD := {"wolf": "wolves", "leaf": "leaves", "loaf": "loaves", "knife": "knives", "staff": "staves", "tooth": "teeth", "mouse": "mice", "man": "men", "foot": "feet", "child": "children", "goose": "geese", "lich": "liches", "lynx": "lynxes", "potato": "potatoes", "scarf": "scarves", "half": "halves", "thief": "thieves", "matriarch": "matriarchs"}
+const ODD := {"lens": "lenses", "wolf": "wolves", "leaf": "leaves", "loaf": "loaves", "knife": "knives", "staff": "staves", "tooth": "teeth", "mouse": "mice", "man": "men", "foot": "feet", "child": "children", "goose": "geese", "lich": "liches", "lynx": "lynxes", "potato": "potatoes", "scarf": "scarves", "half": "halves", "thief": "thieves", "matriarch": "matriarchs"}
 ## A name that begins with one of these is somebody's, and keeps its capital letter.
 const PEOPLE := ["Pim", "Marla", "Garrick", "Tilda", "Winifred", "Edmund", "Grizelda", "Rhea", "Fenn", "Nan", "Gran", "Mr.", "Ma", "Dame", "Jack", "Ninefingers", "Pike", "Little", "Old", "Miss", "Grandfather", "Grandmother", "Captain", "Jarl", "Auntie", "Big", "Red", "One-Boot", "Sergeant", "Oriel", "His"]
 ## What comes before one of these is what there are many of: pots of honey, letters with a black seal.
@@ -26,7 +26,7 @@ static func plural(name: String) -> String:
 	var low := w.to_lower()
 	var out := w + "s"
 	if name.get_slice(" ", 0).to_lower() in MEAT and low in ["boar", "hare", "chicken", "beef"]: out = w
-	elif low in SAME or low.ends_with("fish") or low.ends_with("fin") or (low.ends_with("s") and not low.ends_with("ss")): out = w
+	elif low in SAME or low.ends_with("fish") or low.ends_with("fin") or (low.ends_with("s") and not low.ends_with("ss") and not ODD.has(low)): out = w
 	elif ODD.has(low): out = String(ODD[low]) if w == low else String(ODD[low]).capitalize()
 	elif low.ends_with("man"): out = w.left(-2) + "en"
 	elif low.ends_with("ss") or low.ends_with("x") or low.ends_with("ch") or low.ends_with("sh"): out = w + "es"

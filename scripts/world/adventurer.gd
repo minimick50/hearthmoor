@@ -421,16 +421,22 @@ func fight_xp(dmg: int) -> void:
 	Crowd.gain(self, Crowd.style(me), dmg * 4.0)
 	Crowd.gain(self, "hitpoints", dmg * 1.33)
 
-## The nearest free monster. When the player is there too, one is always left alone.
+## The nearest free monster. When the player is there too, half of them are always left alone, and so is whatever the player is going for.
 func _prey(s: Dictionary) -> Npc:
 	var c := Crowd.at(site)
 	var best: Npc = null
 	var free := 0
+	var all := 0
 	for n: Npc in Game.world.npcs:
-		if n.id != s.what or n.dead or n.target != null or n.foe != null or n.dist(c) > int(s.r) + 3: continue
+		if n.id != s.what or n.dead or n.dist(c) > int(s.r) + 3: continue
+		all += 1
+		if n.target != null or n.foe != null or _wanted(n): continue
 		free += 1
 		if best == null or n.dist(tile) < best.dist(tile): best = n
-	return null if free <= 1 and Game.player.tile.distance_to(c) < 16.0 else best
+	return null if free <= ceili(all / 2.0) and Game.player.tile.distance_to(c) < 20.0 else best
+
+## True if the player has picked this one, even from the other end of the camp.
+func _wanted(n: Npc) -> bool: return Game.player.target == n and Game.player.option in ["Attack", "Cast"]
 
 func _hunt() -> void:
 	var n := aim as Npc
@@ -445,6 +451,13 @@ func _hunt() -> void:
 		n.foe = self
 		aim = n
 		path.clear()
+	if _wanted(n):
+		_let_go()
+		aim = null
+		face_target = Game.player
+		cool = 4
+		if randf() < 0.5: Crowd.speak(self, "after_you")
+		return
 	if not _close_in(n): return
 	if cool <= 0: _swing(n)
 
@@ -487,7 +500,7 @@ func _swing(n: Npc) -> void:
 	Crowd.later(1, self, func() -> void: if is_instance_valid(n): _land(n, dmg))
 
 func _land(n: Npc, dmg: int) -> void:
-	if n.dead: return
+	if n.dead or (phase != "team" and n.foe != self): return
 	dmg = mini(dmg, n.hp)
 	fight_xp(dmg)
 	n.hp -= dmg

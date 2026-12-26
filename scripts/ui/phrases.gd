@@ -21,7 +21,7 @@ const THINGS := {
 	"Read-note": "Read the note on %s", "Read-scratches": "Read the scratches on %s", "Rest": "Rest on %s", "Saw": "Saw logs at %s", "Scrape-boots": "Scrape your boots on %s", "Shape": "Shape wood on %s", "Sit": "Sit on %s", "Sit-down": "Sit down on %s",
 	"Slide": "Slide down %s", "Smelt": "Smelt at %s", "Smith": "Work metal at %s", "Smoke-fish": "Smoke fish on %s", "Spear": "Spear something in %s", "Spend-seals": "Spend seals at %s", "Spend-stamps": "Spend stamps at %s", "Spin": "Spin at %s",
 	"Start-race": "Start the race at %s", "Step-up": "Step up to %s", "Swap": "Swap something on %s", "Swap-candles": "Swap candles in %s", "Take-a-number": "Take a number from %s", "Take-cutting": "Take a cutting from %s",
-	"Take-honey": "Take honey from %s", "Take-wax": "Take wax from %s", "Tan": "Tan hides on %s", "Throw-clay": "Throw a pot on %s", "Tie-a-flag": "Tie a flag to %s", "Tie-a-ribbon": "Tie a ribbon to %s", "Track": "Follow %s",
+	"Take-egg": "Take an egg from %s", "Take-honey": "Take honey from %s", "Take-wax": "Take wax from %s", "Tan": "Tan hides on %s", "Throw-clay": "Throw a pot on %s", "Tie-a-flag": "Tie a flag to %s", "Tie-a-ribbon": "Tie a ribbon to %s", "Track": "Follow %s",
 	"Trade": "Buy something at %s", "Trap-eels": "Set a trap for eels in %s", "Travel": "Travel by %s", "Troll": "Trail a line through %s", "Try-door": "Try the door in %s", "Turn-dials": "Turn the dials of %s", "Turn-pipes": "Turn the pipes on %s",
 	"Turn-wheel": "Turn the wheel of %s", "Use-mirrors": "Use the mirrors of %s", "Wait": "Wait by %s", "Warm-hands": "Warm your hands at %s", "Wash": "Wash something in %s", "Weave": "Weave at %s", "Weigh": "Weigh something on %s"}
 ## The ones that need words of their own.

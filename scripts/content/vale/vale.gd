@@ -52,6 +52,9 @@ func build(m: MapData) -> void:
 
 func build_late(m: MapData) -> void: Rows.build_late(m)
 
+## Where eggs come from, for anybody who would sooner not ask the hens.
+func build_last(m: MapData) -> void: m.obj("hen_house", 57, 86)
+
 func item_options(item: String) -> Array:
 	match item:
 		"recipe_card", "scrap_easy", "scrap_medium", "scrap_hard", "scrap_elite": return ["Read"]
@@ -86,6 +89,7 @@ func act(o: WorldObject, opt: String) -> bool:
 		"rune_door": Doors.rune_door(o)
 		"old_door": Doors.knock(o)
 		"beehive": _hive(o)
+		"hen_house": _nest(o)
 		"weights_board": Fishing.board()
 		_: return false
 	return true
@@ -191,6 +195,18 @@ func _lead() -> void:
 		Game.world.later(5, func() -> void: n.place(n.spawn))
 		Quest.finish("goose")
 
+## Three eggs, and then half a minute's peace.
+func _nest(o: WorldObject) -> void:
+	if not Game.can_hold("egg"): Game.no_room(); return
+	var n := int(o.data.get("eggs", 3))
+	Game.player.model.play("bend", 0.6)
+	Sfx.play("pickup", 0.6)
+	Game.add_item("egg")
+	Game.add_xp("farming", 3.0)
+	Game.say(["You reach for the third box. Not Yours looks at your hand, and then at you. You take one of Maud's.", "You take an egg from Maud. She makes a note of your face.", "You take an egg from Doris. She pretends that she hasn't noticed."][n - 1])
+	o.data["eggs"] = n - 1 if n > 1 else 3
+	if n <= 1: o.deplete(50)
+
 func _hive(o: WorldObject) -> void:
 	if not Quest.done("goose"): Game.say("There's a goose between you and the honey."); return
 	if not Actions.need("farming", 20, "take honey"): return
@@ -238,7 +254,7 @@ func talk(t: Talk, who: String, opt: String) -> bool:
 			await t.item("recipe_card", "Marla gives you her family's recipe card. It's soft at the corners.")
 			await t.npc("My gran used it, and hers. Butter, sugar, two eggs, patience. Flour I've got. It's a bakery.")
 			await t.npc("Butter comes out of the churn, by the sheep pen. It wants a bucket of milk from the dairy cow. Odile sells buckets.")
-			await t.npc("Sugar comes out of beets. There's a patch east of the farm. Boil two of them down on a range or a fire. Eggs come out of hens.")
+			await t.npc("Sugar comes out of beets. There's a patch east of the farm. Boil two of them down on a range or a fire. Eggs come out of hens. The nest boxes are in the pen, south of the square. Not the third one.")
 		1:
 			if not await t.take([["butter", 1], ["sugar", 1], ["egg", 2]]):
 				var miss: Array = []
@@ -286,10 +302,18 @@ func _test_cake(t: Node) -> void:
 	Actions.produce(DB.recipes_for_station("fire").filter(func(r: Dictionary) -> bool: return r.out == "sugar")[0], 1)
 	t.ticks(6)
 	t.check(Game.has("sugar"), "beets boil down to sugar")
-	Game.give("egg")
+	var nest: WorldObject = t.obj("hen_house")
+	t.near(nest)
+	p.interact(nest, "Take-egg")
+	t.ticks(4)
+	t.check(Game.count("egg") == 1, "there's an egg in the nest boxes")
 	await t.talk("baker", {})
 	t.check(Quest.at("cake", 1) and Game.has("butter"), "one egg isn't enough, and nothing is taken")
-	Game.give("egg")
+	t.near(nest)
+	for i in 2: p.interact(nest, "Take-egg"); t.ticks(4)
+	t.check(Game.count("egg") == 3 and nest.depleted and nest.options().is_empty(), "three eggs, and then the hens are left in peace: %d" % Game.count("egg"))
+	t.ticks(52)
+	t.check(not nest.depleted and nest.options() == ["Take-egg"], "and then there are more")
 	await t.talk("baker", {})
 	t.check(Quest.at("cake", 2) and Game.has("reeve_cake") and not Game.has("butter"), "Marla bakes the cake")
 	Game.remove_item("reeve_cake")

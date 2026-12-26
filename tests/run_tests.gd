@@ -2183,6 +2183,31 @@ func _crowd_life() -> void:
 	for id: String in Crowd.SITES: if Crowd.SITES[id].has("cap"): worst = maxi(worst, Crowd.users(id) - int(Crowd.SITES[id].cap))
 	check(worst <= 2, "no place is badly overfull (%d over)" % worst)
 
+## Whatever the player is walking up to is the player's, and half of the snibs are always left for them.
+func _crowd_manners() -> void:
+	fresh(3); Game.crowd_size = "Busy"; Game.crowd_chat = "All"; Crowd.start()
+	var a: Adventurer = null
+	for b in Crowd.out: if b.me.kind == "fighter" or a == null: a = b
+	var c := Crowd.at("goblins") if Crowd.SITES.has("goblins") else Vector2i(27, 24)
+	var camp := func() -> Array: return w.npcs.filter(func(n: Npc) -> bool: return n.id == "goblin" and not n.dead and n.dist(c) < 14)
+	p.teleport(w.free_near(c) if w.has_method("free_near") else c); ticks(3)
+	var one: Npc = camp.call()[0]
+	a.phase = "work"; a.site = Crowd.SITES.keys().filter(func(k: String) -> bool: return Crowd.SITES[k].get("what", "") == "goblin")[0]; a.aim = one; one.foe = a; one.target = null
+	p.target = one; p.option = "Attack"
+	a._hunt()
+	check(a.aim == null and one.foe == null, "%s lets the player have the snib they've picked" % a.me.name)
+	check(a._prey(Crowd.SITES[a.site]) != one, "and doesn't pick it again")
+	p.stop()
+	var took := 0
+	for q in 20:
+		var n := a._prey(Crowd.SITES[a.site])
+		if n == null: break
+		n.foe = a; took += 1
+	var all: int = camp.call().size()
+	check(took <= all / 2 and all - took >= 2, "half the camp is left for the player: they'd take %d of %d" % [took, all])
+	for n: Npc in camp.call(): if n.foe == a: n.foe = null
+	crowd()
+
 func _crowd_player() -> void:
 	# Gathering next to them works as before.
 	crowd()
@@ -2198,6 +2223,7 @@ func _crowd_player() -> void:
 				if o != null: near(o); p.interact(o, t[2])
 			return Game.count(t[3]) >= 5, 700)
 		check(ok, "the player can still gather %s with 40 people about" % t[3])
+	_crowd_manners()
 	# Gaining level after level does not set off a wall of congratulations.
 	p.teleport(Vector2i(63, 65))
 	ticks(60)

@@ -206,3 +206,31 @@ def props(P, g):
             x = -.45 + .90 * k / 21; e = (0, -1, 0, 1)[k % 4]; o = r.random(); w = r.uniform(.055, .085); l = r.uniform(.10, .16); c = Vector((x, e * .20, r.uniform(.26, .54))) if e else Vector((x, r.uniform(-.09, .09), .655)); u = Vector((cos(q := r.uniform(-35, 35)), sin(q), 0)); d = Vector((0, e * .55, .85)) if e else Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), 1)); d.normalize()
             m._add([c - u * w - d * l * .4, c + u * w - d * l * .4, c + u * w * .8 + d * l, c - u * w * .8 + d * l], [(0, 1, 2, 3)], shade(C, r.uniform(.90, 1.18)), "leaf", tex="leaves", uvs=[[(o, .0), (o + .17, .0), (o + .16, .26), (o + .01, .26)]])
         for k in range(9): x = r.uniform(-.46, .46); s = (-1, 1, 0)[k % 3]; m.ball((x, s * .235, r.uniform(.20, .56)) if s else (x, r.uniform(-.10, .10), .700), .020, r.choice(["#f6f0e4", "#f0c8d0", "#f6f0e4"]), (1, 1, .8), 1, tex="flat")
+    def hen_house(m, eggs):
+        """A coop, with three nest boxes along the front and three names on them: Doris, Maud, and Not Yours."""
+        m.ao = .42; r = random.Random(12); c = WOOD; d = DWOOD; STR = dye("#d8bd5c", "straw"); Y = -.17
+        for x in (-.82, .82):
+            for y in (-.38, .42): slab(m, (x, y, .13), (.085, .085, .26), d, .010)
+        slab(m, (0, .02, .275), (1.80, .96, .045), c)
+        for k in range(6): slab(m, (0, .105, .355 + .118 * k), (1.74, .032, .112), shade(c, r.uniform(.84, 1.04)), .006); slab(m, (0, .475, .355 + .118 * k), (1.74, .032, .112), shade(c, r.uniform(.84, 1.04)), .006); [slab(m, (sx * .870, .29, .355 + .118 * k), (.030, .40, .112), shade(c, r.uniform(.86, 1.08)), .006) for sx in (-1, 1)]
+        for x in (-.86, .86): [slab(m, (x, y, .66), (.060, .060, .76), d, .008) for y in (.095, .480)]
+        for x in (-.875, -.292, .292, .875): m.loft([[Vector((x + e, y, z)) for y, z in ((-.445, .29), (.09, .29), (.09, .66), (-.445, .50))] for e in (-.020, .020)], shade(c, 1.05), tex="grain")
+        slab(m, (0, -.445, .400), (1.80, .036, .205), shade(c, 1.08), .008); slab(m, (0, -.452, .512), (1.84, .050, .034), d, .008)
+        for i, x in enumerate((-.583, 0, .583)):
+            m.loft([[Vector((x + p.x, Y + p.y, z)) for p in oval((0, 0, 0), a, a * .92, 18, 3)] for a, z in ((.262, .300), (.268, .420), (.245, .470), (.185, .450), (.110, .405), (.020, .395))], lambda k, q: shade(STR, (.84, .98, 1.10, .92)[(k + q * 3) % 4]), tex="straw")
+            for k in range(13): t = 27 * k + r.uniform(-9, 9); m.cyl((x + cos(t) * .215, Y + sin(t) * .200, .462), .0075, .004, r.uniform(.07, .13), ("#e8cf70", "#c9a848")[k % 2], 4, (r.uniform(55, 95), 0, t + r.uniform(50, 130)), base=True, tex="flat")
+            m.box((x, -.4655, .405), (.330, .008, .100), "#f2ead6", (0, r.uniform(-2, 2), 0), tex="flat"); [m.box((x + u, -.4705, .405 + v), (w, .004, .014), "#4a3a30", tex="flat") for u, v, w in (((-.05, .020, .15), (.02, -.018, .22)) if i == 2 else ((0, .004, .19),))]
+            if eggs and i < 2: [m.ball((x + ex, Y + ey, .462), .062, k, (1, 1.05, 1.26), 2, 0, (rx, ry, 0), tex="flat") for ex, ey, k, rx, ry in (((-.065, -.03, "#f4e4cc", 60, 20), (.065, .015, "#d8a070", 75, -25)) if i == 0 else ((.005, -.02, "#f4ead8", 68, 8),))]
+        # Whoever is in the third one isn't getting up.
+        K = ("#c8483c", "#f0e6cc", "#c8483c", "#3f6a8a", "#f0e6cc", "#c8483c"); x = .583; m.loft([[Vector((x + p.x, y, .565 + p.y)) for p in oval((0, 0, 0), a, a * .90, 16)] for y, a in ((.050, .045), (.030, .110), (-.030, .165), (-.130, .190), (-.220, .172), (-.285, .125), (-.315, .070))], lambda k, i: dye(K[k % 6], "cloth"), tex="cloth")
+        m.loft([[Vector((x + p.x, .02 + e * .10, .66 + p.y + e * .12)) for p in oval((0, 0, 0), a, a * .5, 8)] for e, a in ((0, .06), (.6, .085), (1.2, .05))], "#8a4a2a", tex="fur")
+        F = "#c98a4a"; m.loft(tube([(x, -.270, .640), (x, -.330, .730), (x, -.345, .790)], [.075, .057, .054], 10), F, tex="flat"); m.ball((x, -.352, .800), .062, F, sub=2, tex="flat"); m.cyl((x, -.425, .792), .020, .002, .055, "#e8a030", 6, (90, 0, 0), tex="flat"); [m.ball((x + e * .040, -.396, .816), .0105, "#1c1716", sub=1, tex="flat") for e in (-1, 1)]; [m.ball((x, -.362 + .034 * k, .862 - .009 * k * k), .023, "#c83a34", (.6, 1, 1.2), 1, tex="flat") for k in range(3)]; m.ball((x, -.402, .762), .017, "#c83a34", (.8, .7, 1.5), 1, tex="flat")
+        # A roof of shingles, and a cockerel that points at the wind when it feels like it.
+        for s_ in (-1, 1):
+            for j in range(3):
+                n = 10 + j % 2
+                for i in range(n): w = 2.00 / n; M = m.xf((-1.00 + w * (i + .5), .29 + s_ * (.285 - .110 * j), 1.075 + .076 * j), (s_ * -34, 0, 0)); m._add([M @ Vector((a * w * .475, b * .084 * s_, h_)) for a, b, h_ in ((-1, -1, -.012), (1, -1, -.012), (1, 1, -.008), (-1, 1, -.008), (-1, -1, .006), (1, -1, .006), (1, 1, .018), (-1, 1, .018))], [q if s_ > 0 else tuple(reversed(q)) for q in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], shade(("#8a5340", "#7a4838", "#98604a")[(i * 2 + j) % 3], r.uniform(.92, 1.08)), tex="grain")
+        slab(m, (0, .29, 1.318), (2.02, .095, .042), d, .012)
+        for sx in (-1, 1): m.loft([[Vector((sx * (.862 + e), y, z)) for y, z in ((.09, 1.02), (.49, 1.02), (.29, 1.27))] for e in (-.014, .014)], shade(c, .94), tex="grain")
+        m.cyl((-.60, .29, 1.33), .011, .011, .20, IRON, 6, base=True); m.poly([(-.12, .0), (-.024, -.036), (.06, -.024), (.09, .06), (.12, .066), (.102, .102), (.06, .12), (.036, .066), (-.036, .048), (-.108, .12), (-.144, .072)], .016, GOLD, pos=(-.60, .29, 1.53)); m.box((-.60, .29, 1.475), (.24, .011, .011), IRON)
+    add(lambda m: hen_house(m, True), "hen_house"); add(lambda m: hen_house(m, False), "hen_house_empty")

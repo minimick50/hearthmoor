@@ -521,6 +521,14 @@
 		"On me! No, not on me!",
 		"That hurt it!"
 	],
+	"after_you": [
+		"After you.",
+		"That one's yours. I'll have the next.",
+		"Sorry! Didn't see you coming.",
+		"Go on, {you}. I've had plenty.",
+		"All yours. It bites on the left.",
+		"No, no. You saw it first."
+	],
 	"team_win": [
 		"We did it!",
 		"Did you see that? Tell me you saw that.",

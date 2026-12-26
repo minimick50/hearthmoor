@@ -36,6 +36,7 @@ static func tables(_pack: Pack) -> Dictionary: return {
 		"beet": {"name": "Sugar beet", "model": "beet_plant", "opt": ["Pick"], "ex": "Ugly, but sweet underneath.", "h": 0.6, "free": true},
 		"reeve_door": {"name": "The Reeve's door", "model": "shut_door", "opt": ["Knock"], "ex": "The paint is new. The hinges haven't moved for a long time.", "h": 2.0},
 		"beehive": {"name": "Beehive", "model": "beehive", "opt": ["Take-honey"], "ex": "It hums at you.", "h": 1.0},
+		"hen_house": {"name": "Nest boxes", "model": "hen_house", "opt": ["Take-egg"], "ex": "Three boxes, with a name on each: Doris, Maud, and Not Yours.", "h": 1.3, "size": [2, 1], "stump": "hen_house_empty"},
 		"weights_board": {"name": "Weights board", "model": "notice_board", "opt": ["Read"], "ex": "Every line of it is in the same handwriting.", "size": [2, 1], "h": 2.0},
 		"old_door": {"name": "A door in a field", "icon": "door", "model": "old_door", "opt": ["Knock"], "ex": "No house. No wall. Very good hinges, once.", "h": 2.3},
 		"small_headstone": {"name": "Small headstone", "model": "small_headstone", "opt": ["Read"], "ex": "The smallest one here. It has the most to say.", "h": 0.7},
