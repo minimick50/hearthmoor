@@ -109,7 +109,7 @@ func test_givers() -> void:
 		for path: Array in [[0], [1], [2], [0, 0], [3], [1, 0], [2, 0], [0, 1], [1, 1], [0, 0, 0], [0, 1, 0], [4]]:
 			if ok: break
 			ok = await _first_words(q, path)
-		check(ok, "%s offers %s the first time that you talk" % [DB.npc_name(DB.QUESTS[q].giver) if DB.has_method("npc_name") else DB.QUESTS[q].giver, q])
+		check(ok, "%s offers %s the first time you talk" % [DB.npc_name(DB.QUESTS[q].giver) if DB.has_method("npc_name") else DB.QUESTS[q].giver, q])
 	Hours.held = -1.0
 
 ## One conversation with somebody new, answering with the choices in path. True if it ended in the quest.

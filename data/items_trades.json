@@ -1208,7 +1208,7 @@
  },
  "tr_hurdle": {
   "name": "Hazel hurdle",
-  "examine": "A fence that you can carry. Sheep have been known to look at one and give up.",
+  "examine": "A fence you can carry. Sheep have been known to look at one and give up.",
   "value": 240,
   "model": "tr_hurdle",
   "col": "#8a6c4c",
