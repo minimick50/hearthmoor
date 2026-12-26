@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 4: 6.20.0 is out and was checked. Nothing uncommitted. Next: the open items under "What needs it most".
+**finished** · 6.20.1 is out and was checked. Nothing uncommitted. Next: "People invisible in some browsers", then the other open items under "What needs it most".
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
@@ -52,6 +52,7 @@ Worst first. Tick things off, and add what turns up.
 - [x] **The quest list.** A favour is something that a person really owes. Session 1.
 - [x] **Look at every town and land again**, by day and by night. Session 1, with `lands.sh`, `ats.sh` and `ups.sh` in the toolbox: Stiltwick, the waterfall, coloured water, four floors by hand and thirty houses by `homes.gd`. The big halls (`Homes.BIG`) came after, in 6.14.
 - [x] **Middle levels.** Measured in session 1: there's always a quest ready from 12 to 80, and nothing goes more than a few levels without something new, except Woodcraft from 12 to 27 (hazel, at 18, fills that) and Footwork from 60 to 75. Building had nothing after 80, and does now.
+- [ ] **People invisible in some browsers.** Seen by the player in the Claude app's built-in browser, with 6.20.0, while Chrome was fine. Only people, so look at what is different about them: bones. `fewer_calls.patch` writes only a part of the bone texture (`glTexSubImage2D` in `mesh_storage.cpp`), where Godot writes all of it. Try the game in another browser engine than Chrome's (WebKitGTK from the Ubuntu packages has WebGL 2), and if in doubt put Godot's own way back: a little slower, and sure to work.
 - [ ] **The furniture next to the new beds.** `f_chair_1`, the cupboard, the wardrobe and the other house furniture are plainer than the bed, table and chair that were made again in 6.19 (`tools/build_props.py`).
 - [ ] **The rest of a new player's first two hours.** Session 4 played the first quarter of an hour (`new.sh` in the toolbox) and looked at what there is to fight up to level 9. Go on from there: levels 9 to 20, the first quests in order, the first dungeon.
 - [ ] **The Windows download** is 96.3 MB, and GitHub takes no single file over 100. Before it gets there, put it up another way (two parts, or without what the game never loads). Never by making anything look worse.
@@ -64,6 +65,7 @@ Worst first. Tick things off, and add what turns up.
 
 Newest first: the session, what was done, what was published.
 
+- **26 December, just after midnight. 6.20.1.** The player wrote that everyone in the game was invisible. It was in the browser that's built into the Claude app; in Chrome it worked. One fault of that kind was found and put right: the engine leaves out whatever the graphics card is still getting ready, and in a browser that never says it's ready, the sky and a hundred other things never came. Now that's only allowed under the loading picture (`web/shell.html`; `badgl.js` in the toolbox imitates such browsers). It isn't known whether that was what hid the people.
 - **Session 4, later. 6.20.0.** Food that catches on the fire can be saved, and so can iron with dirt in it (seven of a new player's first eight fish used to burn). The snibs have a toll beside the north road, for fighters between level 3 and 9, who had nobody safe to fight. Small additions no longer shuffle every bush and boulder in the world (`Pack.build_last`).
 - **Session 4, 25 December. 6.19.0.** The upper floors of inns and houses are furnished, and eight rugs that had been under the floor since they were laid can be seen. Beds have quilts, chairs and tables were made again, and 25 chairs that had their backs to the table were turned round. The goose, the parade ant, the glass beetle and the glass viper were made again. The start in the browser is a quarter of a second shorter; two bigger ideas for it were tried and left (`docs/plan.md`, 6.19).
 - **Session 3, 25 December. 6.18.0.** All 1,063 things and 541 people and animals were looked at. The statues were the weakest: they're made of the game's own people now, and so are the glass travellers, the two children in the ice and the scarecrow (`tools/statues.py`). The training dummies were made again.
