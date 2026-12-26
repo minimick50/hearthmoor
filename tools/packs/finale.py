@@ -50,8 +50,6 @@ def props(P, g):
     P["boundary_stone"] = boundary_stone
     def refuge_stone(m): m.cyl((0, 0, 0), .8, .74, .14, ST, 12, base=True); m.cyl((0, 0, .14), .34, .22, 1.7, ST, 6, base=True); m.ring((0, 0, 1.35), .33, .05, "#bfe8c8", 12, 4, mat="glow"); m.cyl((0, 0, 1.84), .24, 0, .3, ST, 6, base=True)
     P["refuge_stone"] = refuge_stone
-    def lot_sign(m): m.cyl((0, 0, 0), .035, .03, 1.1, DW, 5, base=True); m.box((0, -.04, .98), (.72, .04, .46), PAPER, (0, 3, 0), lit=True); m.box((0, -.065, 1.10), (.50, .01, .07), RED, (0, 3, 0), lit=True); [m.box((0, -.065, 1.0-.07*i), (.54-.1*i, .01, .025), "#4a4038", (0, 3, 0), lit=True) for i in range(3)]; m.box((0, -.03, 1.23), (.78, .07, .05), DW, (0, 3, 0))
-    P["lot_sign"] = lot_sign
     def lockers(m):
         m.box((0, 0, .95), (1.9, .55, 1.9), IR)
         for i in range(4):

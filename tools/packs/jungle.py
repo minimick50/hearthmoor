@@ -179,8 +179,6 @@ def props(P, g):
     @prop
     def ruin_floor(m): m.ao = .3; m.aod = .2; [block(m, (-.75+i*.5+.03*(j % 2), -.75+j*.5, .02+m.rng.uniform(-.02, .02)), (.47, .47, .08)) for i in range(4) for j in range(4) if (i*5+j*3) % 7]
     @prop
-    def big_pot(m): m.ao = .7; m.lathe([(.42, 0), (.62, .85), (.74, .85), (.76, 1.12), (.60, 1.12), (.58, .95)], [TERRA, TERRA2, shade(TERRA, 1.1), TERRA, TERRA2], 14); m.cyl((0, 0, .96), .58, .58, .04, SOIL, 12)
-    @prop
     def big_pot_broken(m): m.ao = .7; m.lathe([(.42, 0), (.55, .5), (.50, .48), (.40, .10)], [TERRA, shade(TERRA, .8), TERRA2], 14); m.cyl((0, 0, .3), .44, .46, .1, SOIL, 10); [m.box((x, y, .07), (.35, .3, .06), TERRA, (12, 6, a)) for x, y, a in ((.7, -.2, 30), (.55, .45, 80), (-.7, .3, 10))]; [frond(m, (0, 0, .35), i*1.2, .6, .1, .4, .3, "#5a9a3a", 5) for i in range(5)]
     # The great temple: three steps, wider at the top than at the bottom, and something enormous growing out of it.
     def temple_base(m, low):

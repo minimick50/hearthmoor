@@ -29,18 +29,6 @@ def props(P, g):
             for i in range(15): a=i*2.4; r=.62+.1*(i%3); m.ball((math.cos(a)*r,math.sin(a)*r,1.42+.72*((i*5)%8)/8),.085,col,(1,1,1.1),1)
     P["tr_fruit_bare"]=lambda m: tree(m,None)
     for k,c in enumerate(("#c8342a","#b8c43a","#e8b830","#a01a30","#f4e040")): P["tr_fruit_%d"%k]=lambda m,c=c: tree(m,c)
-    def post(m): m.cyl((0,0,0),.09,.07,2.0,DWOOD,7,base=True); m.box((.22,0,1.94),(.5,.07,.07),DWOOD); m.cyl((.4,0,1.72),.012,.012,.2,IRON,4,base=True)
-    P["tr_perch"]=post
-    def house(m,full):
-        post(m); m.box((.4,0,1.42),(.36,.34,.4),"#a87848"); m.box((.29,0,1.7),(.34,.44,.05),"#7a3a2a",(0,-38,0)); m.box((.51,0,1.7),(.34,.44,.05),"#7a3a2a",(0,38,0)); m.cyl((.4,-.18,1.46),.07,.07,.02,"#140e0a",9,(90,0,0)); m.cyl((.4,-.24,1.34),.015,.015,.14,DWOOD,5,(90,0,0))
-        if full: m.ball((.4,-.3,1.42),.075,"#4a7ab8",(1,1.3,1),2); m.ball((.4,-.38,1.5),.05,"#4a7ab8",(1,1,1),1); m.box((.4,-.43,1.5),(.02,.05,.02),"#e8a030")
-    P["tr_perch_house"]=lambda m: house(m,False); P["tr_perch_full"]=lambda m: house(m,True)
-    def shrine(m,lit):
-        m.box((0,0,.12),(.95,.7,.24),STONE); m.box((0,.06,.7),(.62,.42,.95),"#a09a8c"); m.box((0,-.13,.78),(.36,.06,.56),"#2a2622"); m.box((-.2,.04,1.3),(.56,.6,.08),"#6a4038",(0,-32,0)); m.box((.2,.04,1.3),(.56,.6,.08),"#6a4038",(0,32,0))
-        m.cyl((0,-.2,.5),.06,.05,.2,"#efe2bc",8,base=True)
-        for x in(-.36,.36): m.ball((x,-.28,.28),.1,"#d8a0c0" if lit else "#7a6a5a",(1,1,.8),1,.2)
-        if lit: m.ball((0,-.2,.78),.06,"#ffb030",(1,1,1.9),2,mat="glow")
-    P["tr_shrine"]=lambda m: shrine(m,False); P["tr_shrine_lit"]=lambda m: shrine(m,True)
     def clamp(m,st):
         m.cyl((0,0,0),.95,.9,.1,"#4a3a2a",14,base=True)
         if st=="": 

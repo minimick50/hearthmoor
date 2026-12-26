@@ -112,9 +112,6 @@ def cavewall(m): m.ball((0,0,.7),.78,"#4a464b",(1,1,1.5),1,.12); m.ball((.2,.2,1
 def tower_top(m): m.cyl((0,0,0),1.75,0,2.2,"#8a3b2e",8,base=True); m.cyl((0,0,2.1),.03,.03,.9,WOOD,4,base=True); m.box((.3,0,2.8),(.6,.03,.3),"#c9a23a")
 # --- furniture and stations
 @prop
-def tanning_rack(m):
-    m.box((-.45,0,.65),(.08,.08,1.3),DWOOD); m.box((.45,0,.65),(.08,.08,1.3),DWOOD); m.box((0,0,1.26),(1,.08,.08),WOOD); m.poly([(-.3,.3),(.3,.3),(.38,.8),(.25,1.2),(-.25,1.2),(-.38,.8)],.04,"#b98a5a")
-@prop
 def table(m):
     """Five boards on turned legs, and somebody's mug."""
     m.jit=.03
@@ -208,8 +205,6 @@ def row_fruit(m):
     for i in range(3):
         for k in range(3): a=k*2.1+i*1.1; m.ball((math.cos(a)*.085,-.22+i*.20+math.sin(a)*.085,.20+.045*k),.040,"#ffffff" if k%2 else "#e8e8e8",(1,1,1.05),2)
 @prop
-def compost_bin(m): m.box((0,0,.4),(.9,.8,.8),DWOOD); m.box((0,0,.8),(.76,.66,.06),"#3b2a1a")
-@prop
 def hurdle(m): m.box((-.46,0,.35),(.08,.3,.7),DWOOD); m.box((.46,0,.35),(.08,.3,.7),DWOOD); m.box((0,0,.62),(1,.08,.1),"#b5823a"); m.box((0,0,.34),(1,.06,.08),"#b5823a")
 @prop
 def stepping_stone(m): m.cyl((0,0,-.25),.4,.34,.42,STONE,8,base=True)
@@ -229,8 +224,6 @@ def tent(m): m.poly([(-1,0),(1,0),(0,1.7)],2.0,"#9a7f52"); m.poly([(-.35,0),(.35
 @prop
 def dock(m): [m.box((-.375+i*.25,0,0),(.235,1,.08),shade("#8a6a45",.9+.06*(i%3))) for i in range(4)]; m.box((0,-.4,-.5),(.12,.12,1),DWOOD); m.box((0,.4,-.5),(.12,.12,1),DWOOD)
 @prop
-def boat(m): m.poly([(-1.3,.55),(-1,0),(1,0),(1.4,.6),(.95,.42),(-.95,.42)],.95,"#7a4f2c"); m.box((0,0,.44),(1.7,.7,.04),"#4a2f1a"); m.box((-.4,0,.5),(.2,.8,.06),WOOD); m.box((.4,0,.5),(.2,.8,.06),WOOD)
-@prop
 def scarecrow(m):
     """Somebody's old clothes, a sack and a good hat. The birds bring it things."""
     import statues as S
@@ -244,8 +237,6 @@ def scarecrow(m):
     H="#7a5532"; m.loft([oval((0,.0,z),a,a*.96,16,tilt=(-7,4,0)) for z,a in((1.795,.27),(1.812,.275),(1.822,.165),(1.90,.140),(1.965,.105),(1.975,.05))],[shade(H,.85),H,H,H,shade(H,1.1)],tex="straw"); m.ring((0,.002,1.838),.160,.014,"#3a2a40",16,4,(-7,4,0)); [m.cyl((-.03+.03*k,.13,1.86),.010,.002,.18,st,4,(-28,-12+12*k,0),base=True,tex="straw") for k in range(3)]
 @prop
 def throne(m): m.box((0,0,.4),(1.1,.9,.8),"#4a4450"); m.box((0,.4,1.3),(1.1,.2,2.2),"#3a3540",top=.7); [m.box((x,0,.95),(.16,.9,.3),"#5a5460") for x in(-.5,.5)]; m.ball((0,.28,2.0),.16,"#7fe0d8",(1,.6,1.2))
-@prop
-def millstone(m): m.cyl((0,0,0),.6,.6,.35,STONE,10,base=True); m.cyl((0,0,.36),.5,.5,.25,"#a5a199",10,base=True); m.box((.3,0,.7),(.08,.08,.3),DWOOD); m.cyl((0,0,.6),.12,.2,.25,WOOD,6,base=True)
 @prop
 def exchange_desk(m):
     """The Pegboard: a counter, and behind it a big board with notes hanging on strings, each on its own peg."""
@@ -467,8 +458,6 @@ def ice_shard(m): m.cyl((0,0,0),.25,0,1.1,"#cfe8f4",5,(6,4,0),base=True); m.cyl(
 @prop
 def sea_stack(m): m.cyl((0,0,-.4),1.1,.7,1.6,"#7b7a74",7,base=True); m.cyl((.1,0,1.1),.7,.45,1.1,"#8c8880",6,base=True); m.ball((.1,0,2.2),.45,"#5c7f32",(1,1,.4),1,.1); m.ball((.9,.6,0),.5,"#6a6862",(1,1,.8),1,.12)
 @prop
-def lava_pool(m): m.cyl((0,0,0),.95,.9,.1,"#2a2020",9,base=True); m.cyl((0,0,.09),.76,.76,.03,"#ff6a14",9,base=True); m.cyl((.15,.1,.12),.4,.4,.02,"#ffb02a",7,base=True)
-@prop
 def basalt(m): [m.cyl((x,y,0),.2,.2,h,shade("#4a4448",.9+.1*(i%3)),6,base=True) for i,(x,y,h) in enumerate(((0,0,1.5),(.32,.05,1.0),(-.3,.12,1.15),(.12,-.3,.7),(-.18,-.28,.5),(.05,.34,.9)))]
 @prop
 def lighthouse(m): m.lathe([(1.0,0),(.92,1.1),(.84,2.2),(.76,3.3),(.68,4.4)],["#efe6cf","#c03028","#efe6cf","#c03028"],10); m.cyl((0,0,4.4),.85,.85,.12,DSTONE,10,base=True); m.cyl((0,0,4.5),.45,.45,.8,"#ffe9a0",8,base=True); m.ball((0,0,4.9),.3,"#ffffff",mat="glow"); m.cyl((0,0,5.3),.62,0,.6,"#8a3b2e",10,base=True); m.box((0,-.95,.6),(.5,.14,1.2),DWOOD)
@@ -496,10 +485,6 @@ def beet_plant(m):
     for x,y in ((-.24,-.2),(.22,-.05),(-.05,.26)):
         m.ball((x,y,.05),.12,"#d8cdb4",(1,1,.8))
         for i in range(5): a=i*1.26+x*9; m.box((x+.09*math.cos(a),y+.09*math.sin(a),.24),(.09,.02,.30),"#4f8a3a",(math.degrees(math.sin(a))*.4,-math.degrees(math.cos(a))*.4,math.degrees(a)))
-def shut_door(m): m.box((0,.42,.08),(1.1,.5,.16),STONE); m.box((0,.46,1.0),(.86,.08,1.85),"#33334a"); [m.box((x,.44,1.05),(.12,.12,2.0),DWOOD) for x in(-.5,.5)]; m.box((0,.44,2.05),(1.14,.12,.14),DWOOD); m.ball((.28,.40,1.0),.05,"#c9a23a"); [m.box((0,.41,z),(.8,.03,.06),IRON) for z in(.5,1.5)]
-def old_door(m,leaf="#3f6a5a"):
-    m.box((0,0,.06),(1.3,.7,.12),STONE); [m.box((x,0,1.15),(.18,.24,2.2),DWOOD) for x in(-.56,.56)]; m.box((0,0,2.3),(1.42,.3,.2),DWOOD)
-    m.box((0,.02,1.15),(.95,.09,2.05),leaf); [m.box((0,-.05,z),(.7,.03,.72),shade(leaf,.82)) for z in(.62,1.62)]; m.ball((.36,-.08,1.12),.055,"#d8b040"); m.ring((0,-.07,1.45),.1,.018,"#d8b040",8,4,(90,0,0))
 def rune_door(m):
     m.box((0,0,.06),(1.3,.6,.12),STONE); [m.box((x,0,1.1),(.2,.3,2.1),STONE) for x in(-.56,.56)]; m.box((0,0,2.2),(1.4,.34,.24),STONE); m.box((0,0,1.1),(.94,.12,2.0),"#5a4a6a"); m.ball((0,-.12,1.5),.17,"#ffffff",(1,.5,1),mat="glow")
 def rune_door_open(m):
@@ -510,7 +495,7 @@ def handbells(m): m.box((0,0,1.25),(1.5,.1,.1),DWOOD); [m.box((x,0,.62),(.1,.1,1
 def diary(m): m.box((0,0,.42),(.6,.45,.05),DWOOD); m.cyl((0,0,0),.06,.09,.42,DWOOD,6,base=True); m.box((0,0,.47),(.36,.28,.05),"#5a2a2a"); m.box((0,-.005,.5),(.33,.25,.02),"#f0e6cc")
 def bog_oak(m): m.cyl((0,.1,.12),.26,.2,2.0,"#2f2a26",8,(80,0,14)); m.cyl((-.3,-.2,.2),.1,.05,.8,"#2f2a26",6,(50,0,60)); m.cyl((.3,.4,.2),.09,.04,.7,"#26221f",6,(40,0,-50))
 def jar_shelf(m): m.box((0,.1,.4),(1.7,.3,.06),WOOD); m.box((0,.1,.9),(1.7,.3,.06),WOOD); m.box((0,.1,1.4),(1.7,.3,.06),WOOD); [m.box((x,.1,.75),(.07,.32,1.5),DWOOD) for x in(-.85,.85)]; [m.cyl((-.5+.5*i,.08,.43+.5*j),.12,.1,.26,["#b8402f","#5a9a4a","#e8e6dc"][j],8,base=True) for i in range(3) for j in range(3)]
-for _f in (stilts,handbells,diary,bog_oak,jar_shelf,old_door,rune_door,rune_door_open,beehive,churn,beet_plant,shut_door,great_candle,gate_bar,tide_bell,manhole,stall_fruit): P[_f.__name__]=_f
+for _f in (stilts,handbells,diary,bog_oak,jar_shelf,rune_door,rune_door_open,beehive,churn,beet_plant,great_candle,gate_bar,tide_bell,manhole,stall_fruit): P[_f.__name__]=_f
 import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""

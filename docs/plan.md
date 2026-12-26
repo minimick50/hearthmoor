@@ -276,3 +276,11 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - **The Quiet Hall** has walls of split logs (`log_wall`). It had a ring of pillars with the dark showing between them. `Plot.cave_walls` turns `log_wall` by quarters, because it's square.
 - **Ore rocks** (`tools/ores.py`, all 22): each is cut out of a block by planes and has its edges worn (`stone`), the ore runs through it as a seam that swells and pinches out (`seam`), and comes out as nuggets, crystals, cubes, shards or fossils. A rock that's been split is in two halves.
 - **No two packs may make the same model.** `build_props.py` stops and says so. A new wall was called `hall_wall`, which Number Thirteen already had, and it took that one's place. No test noticed. `placediff.py` did.
+
+### 6.24: the first two hours, and things that stand about
+
+- **Nest boxes** (`hen_house`, `vale.gd` `_nest`): three eggs, and then half a minute's peace. Hens still drop an egg one time in four.
+- **Adventurers' manners** (`adventurer.gd`): `_wanted` is whatever the player has set out for. They let go of it, and leave half of a camp when the player is about.
+- **`Wary.sore`** tells somebody who is badly hurt what to click, six times in a game and never more.
+- **`Actions._article`** says what was made: some of it if it can't be counted, and without the word for what has just been done to it ("You cook a crab").
+- `tools/packs/yards.py`: boat, luggage, doors, mill, troughs, postboxes, jars, birdhouses, shrines, mine carts and ore heaps, designed again.

@@ -41,13 +41,11 @@ def props(P, g):
     @add
     def bigdoor(m):
         [m.box((x,0,1.5),(.28,.4,3.0),STONE) for x in(-1.0,1.0)]; m.box((0,0,3.1),(2.4,.44,.34),STONE); m.box((0,0,1.46),(1.74,.16,2.92),"#6a2f2a"); [m.box((0,-.09,z),(1.74,.04,.12),IRON) for z in(.5,1.5,2.5)]; m.ring((.5,-.14,1.4),.13,.03,"#c8a040",12,5,(90,0,0)); m.box((-.3,-.11,2.05),(.6,.03,.2),"#c8a040"); m.box((0,-.3,.03),(1.3,.5,.05),"#8a6a4a")
-    def plinth(m): m.box((0,0,.1),(.96,.96,.2),STONE); m.box((0,0,.45),(.74,.74,.6),MARBLE); m.box((0,0,.8),(.88,.88,.12),STONE); m.box((0,-.38,.46),(.44,.03,.18),"#c8a040")
-    P["la_plinth"]=plinth
     # The six on the plinths are made of the same parts as everybody else: see statues.py.
     import statues as S
     from blender_lib import oval, tube, Vector
     DK="#8f8a7c"; TOP=.86; K=.82
-    def up(m,wear,pose,**k): m.jit=.02; plinth(m); m.tex="flat"; return S.figure(m,wear,pose,MARBLE,(k.pop("x",0),k.pop("y",0),k.pop("z",TOP)),k.pop("turn",0),K,dark=DK,**k)
+    def up(m,wear,pose,**k): m.jit=.02; P["la_plinth"](m); m.tex="flat"; return S.figure(m,wear,pose,MARBLE,(k.pop("x",0),k.pop("y",0),k.pop("z",TOP)),k.pop("turn",0),K,dark=DK,**k)
     def s0(m):
         """Sir Roderick, killing something. The sculptor was not told what."""
         def arms(q,x):
@@ -78,13 +76,13 @@ def props(P, g):
         """Bosun Crabtree, going the other way."""
         def oar(q,x):
             if x<0: q.cyl((-.256,-.55,.885),.018,.018,1.15,DK,7,(-90,0,0),base=True); q.box((-.256,-.74,.885),(.035,.42,.15),STONE)
-        plinth(m); m.tex="flat"; h=[(-.70,.05,.36,.0),(-.50,.24,.26,.0),(-.10,.33,.22,.0),(.30,.30,.24,.0),(.52,.20,.28,.0)]
+        P["la_plinth"](m); m.tex="flat"; h=[(-.70,.05,.36,.0),(-.50,.24,.26,.0),(-.10,.33,.22,.0),(.30,.30,.24,.0),(.52,.20,.28,.0)]
         m.loft([[Vector((-w,y,TOP+t)),Vector((-w*.72,y,TOP+.02)),Vector((w*.72,y,TOP+.02)),Vector((w,y,TOP+t)),Vector((w*.86,y,TOP+t)),Vector((w*.60,y,TOP+.07)),Vector((-w*.60,y,TOP+.07)),Vector((-w*.86,y,TOP+t))] for y,w,t,_ in h],STONE,tex="planks")
         S.figure(m,"face beard neck bicorne shirt sleeves vest hands trousers boots",dict(armL=(-92,-26,0),foreL=(-6,0,0),armR=(-22,16,0),foreR=(-52,-18,0),handR=(-20,0,0),legL=(-26,-8,0),shinL=(24,0,0),legR=(16,8,0),shinR=(8,0,0),chest=(6,0,8),head=(-4,0,14)),MARBLE,(0,.06,TOP+.07),180,K*.94,hold=oar,dark=DK)
     def s5(m):
         """Grizelda, reading. She has asked for quiet."""
         import menagerie as MG
-        m.jit=.02; plinth(m); m.tex="flat"; S.animal(m,lambda: MG.drake(True),"#c8ccc0",(0,.14,TOP-.01),0,.42,pose=dict(head=(24,0,0)),dark="#83877c")
+        m.jit=.02; P["la_plinth"](m); m.tex="flat"; S.animal(m,lambda: MG.drake(True),"#c8ccc0",(0,.14,TOP-.01),0,.42,pose=dict(head=(24,0,0)),dark="#83877c")
         m.box((0,-.56,TOP+.17),(.46,.022,.32),"#e8e0c8",(-24,0,0)); m.box((0,-.574,TOP+.172),(.012,.024,.32),STONE,(-24,0,0)); [m.box((x*.115,-.580,TOP+.10+.045*k),(.17,.006,.012),DK,(-24,0,0)) for x in (-1,1) for k in range(4)]
     for i,f in enumerate((s0,s1,s2,s3,s4,s5)): P["la_statue_%d"%i]=f
 

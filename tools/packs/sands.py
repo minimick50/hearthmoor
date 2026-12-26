@@ -222,8 +222,6 @@ def props(P, g):
     @add
     def pots(m): urn(m, 0, .05, 1.15, CLAY, TURQ); urn(m, .42, -.12, .75, CLAY2); urn(m, -.36, -.22, .62, "#d8c0a0", CRIMSON); urn(m, -.30, .34, .85, CLAY2, SAFFRON)
     @add
-    def jar(m): urn(m, 0, 0, 1.35, CLAY, CLAY2); m.cyl((0, 0, .92), .20, .20, .06, DARK, 9, base=True)
-    @add
     def rugs(m): [m.cyl((x, 0, z), .13, .13, 1.3, c, 9, (90, 0, 0), tex="cloth") for x, z, c in ((-.27, .13, CRIMSON), (0, .13, INDIGO), (.27, .13, SAFFRON), (-.13, .36, TEAL), (.13, .36, PLUM), (0, .58, CRIMSON))]
     P["sands_rug_a"] = lambda m: rug(m, 1.7, 2.6, CRIMSON, INDIGO, SAFFRON)
     P["sands_rug_b"] = lambda m: rug(m, 1.5, 2.2, INDIGO, CREAM, CRIMSON)
@@ -234,8 +232,6 @@ def props(P, g):
     def lowtable(m): m.cyl((0, 0, .32), .52, .52, .06, BRASS, 14, base=True); m.cyl((0, 0, .02), .26, .10, .30, DARK, 6, base=True); m.lathe([(.05, .38), (.12, .46), (.05, .58), (.06, .62)], BRASS, 8, (.05, .10, 0)); m.cyl((.16, .10, .50), .02, .012, .16, BRASS, 5, (0, 60, 0), base=True); [m.cyl((x, y, .38), .035, .045, .07, "#c8d8d0", 7, base=True) for x, y in ((-.22, -.08), (-.05, -.26), (.24, -.18))]; goods(m, -.22, .2, .41, .16, .12, 5, ("#8a4422", "#a8582a"), .035)
     @add
     def screen(m): [(m.box((-.55+.55*i, (.10 if i % 2 else -.02), .85), (.56, .05, 1.7), DARK, (0, 0, 20 if i % 2 else -20)), m.box((-.55+.55*i, (.10 if i % 2 else -.02), .95), (.44, .06, 1.25), (TEAL, CREAM, CRIMSON)[i], (0, 0, 20 if i % 2 else -20), tex="cloth")) for i in range(3)]
-    @add
-    def lantern(m): m.box((0, 0, .06), (.42, .42, .12), STONE2); m.cyl((0, 0, .1), .05, .04, 2.05, DARK, 6, base=True); m.box((.18, 0, 2.08), (.42, .05, .05), DARK); m.cyl((.34, 0, 1.92), .008, .008, .16, IRON, 4, base=True); m.lathe([(.04, 1.52), (.13, 1.62), (.13, 1.80), (.03, 1.93)], [BRASS, "#ffd070", BRASS], 8, (.34, 0, 0))
     @add
     def brazier(m): [m.cyl((math.cos(a)*.24, math.sin(a)*.24, 0), .025, .025, .74, IRON, 5, (12*math.sin(a), -12*math.cos(a), 0), base=True) for a in (.5, 2.6, 4.7)]; m.lathe([(.10, .58), (.34, .72), (.36, .80), (.30, .79)], BRASS, 11); [m.ball((math.cos(a)*.15, math.sin(a)*.15, .80), .09, "#3a2a24", (1, 1, .7)) for a in (0, 1.5, 3, 4.5)]; m.ball((0, 0, .84), .13, "#ff8a2a", (1, 1, .8), lit=True); [m.cyl((x, y, .84), .07, 0, h, c, 5, base=True, lit=True) for x, y, h, c in ((0, 0, .42, "#ffc83a"), (.09, .05, .26, "#ff8a2a"), (-.08, .03, .30, "#ff8a2a"))]
     P["sands_column"] = lambda m: column(m, 3.3)
