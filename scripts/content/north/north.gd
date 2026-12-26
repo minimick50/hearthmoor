@@ -241,6 +241,10 @@ func _ate(what: String) -> void:
 func killed(n: Npc) -> void:
 	Brood.killed(n)
 	Vault.killed(n)
+	# "The cutthroats all have one." So the first that's beaten for Colm does.
+	if n.id == "cutthroat" and Quest.at("thieves", 1) and not Game.owns("bandit_coif") and not Game.world.ground_items.any(func(g: GroundItem) -> bool: return g.id == "bandit_coif"):
+		Game.world.drop_item("bandit_coif", 1, n.center_tile())
+		Game.say("The cutthroat takes off the hood, and holds it out.", Color("#7f0000"))
 
 func rescued() -> bool: return Vault.rescued()
 
