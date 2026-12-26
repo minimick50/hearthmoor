@@ -1221,7 +1221,7 @@ func wary() -> void:
 	check(not log_lines.any(func(l: String) -> bool: return "a cutthroat over there" in l), "somebody who can look after themselves isn't")
 	w.remove_npc(bad)
 	# Somebody whose fight is going badly is told what to do, a few times.
-	fresh(1); Wary.reset(); Game.flags.erase("sore"); Game.inv.fill(null); Game.add_item("bread"); log_lines.clear()
+	fresh(1); Game.xp["hitpoints"] = float(DB.xp_for(10)); Wary.reset(); Game.flags.erase("sore"); Game.inv.fill(null); Game.add_item("bread"); log_lines.clear()
 	var bird := npc("chicken"); Game.hp = 9; p.hurt(1, bird); check(not log_lines.any(func(t: String) -> bool: return "badly hurt" in t), "eight out of ten is nothing to worry about")
 	Game.hp = 5; p.hurt(1, bird); check("Click the bread in your satchel" in log_lines[-1], "badly hurt, with bread: %s" % log_lines[-1])
 	log_lines.clear(); Game.hp = 4; p.hurt(1, bird); check(log_lines.is_empty(), "and it isn't said again straight away")
