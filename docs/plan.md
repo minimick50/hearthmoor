@@ -286,3 +286,5 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 - `tools/packs/yards.py`: boat, luggage, doors, mill, troughs, postboxes, jars, birdhouses, shrines, mine carts and ore heaps, designed again.
 - `tools/packs/rocks.py`: cave walls, boulders, basalt, sea stacks, ice, cairns and the mote doors, hewn with `ores.stone`.
 - **Shores.** `Ground._shoal` draws the tiles that the waterline runs through three times finer, with the heights curved (Catmull-Rom), so a coast is a curve. It takes no longer to build. Water in caves has a bed now (`_deep`), and the floor doesn't stop in points. In `water.gdshader` shallow water is pale and clear, with torn lines of foam that run up to the land; it was solid white wherever it was shallow. The extra work is only done near land.
+- `tools/packs/yonder.py`: stairs, stumps, ruins, cold camps, lamps, the snibs' stall, desert things, Grumbold's table and the card table.
+- **Dolly's roads** (`runaway/rows.gd`) go round fences. Four of the five went through some. `probe_dolly.gd` in the toolbox finds a way that's three tiles wide wherever it can be.

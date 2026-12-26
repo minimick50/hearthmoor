@@ -203,7 +203,7 @@ func _nest(o: WorldObject) -> void:
 	Sfx.play("pickup", 0.6)
 	Game.add_item("egg")
 	Game.add_xp("farming", 3.0)
-	Game.say(["You reach for the third box. Not Yours looks at your hand, and then at you. You take one of Maud's.", "You take an egg from Maud. She makes a note of your face.", "You take an egg from Doris. She pretends that she hasn't noticed."][n - 1])
+	Game.say(["You reach for the third box. Not Yours looks at your hand, and then at you. You take one of Maud's.", "You take an egg from Maud. She makes a note of your face.", "You take an egg from Doris. She pretends she hasn't noticed."][n - 1])
 	o.data["eggs"] = n - 1 if n > 1 else 3
 	if n <= 1: o.deplete(50)
 

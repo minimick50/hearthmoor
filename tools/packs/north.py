@@ -113,17 +113,6 @@ def props(P, g):
     def kiln(m): kiln_(m, False)
     @add
     def kiln_lit(m): kiln_(m, True)
-    def camp_(m, on):
-        for i in range(8): a = i * 45; m.ball((cos(a) * .42, sin(a) * .42, .07), .11, shade(STONE, .85 + .05 * (i % 3)), (1, 1, .8), 1, .1)
-        for a in (20, 80, 140): m.cyl((-cos(a) * .3, -sin(a) * .3, .12), .055, .05, .62, "#8d8a88", 6, (0, 90, a), base=True)
-        m.cyl((0, 0, .01), .34, .3, .04, "#b9bcc4", 9, base=True)
-        if on:
-            for i, (x, y, z, s) in enumerate(((0, 0, .35, .2), (.09, .03, .7, .24), (-.06, .05, 1.12, .28), (.12, 0, 1.6, .3), (-.03, .04, 2.12, .27), (.14, .02, 2.6, .2), (.02, 0, 2.98, .12))): m.ball((x, y, z), s, ["#4f86d8", "#6fa4ea", "#8fc0f4"][i % 3], (1, 1, 1.15), 1, .1)
-            m.ball((0, 0, .3), .16, "#dff4ff", (1, 1, 1.4), mat="glow")
-    @add
-    def cold_camp(m): camp_(m, False)
-    @add
-    def cold_camp_blue(m): camp_(m, True)
     @add
     def turf_pile(m): [m.box(((i % 3 - 1) * .3 + .06 * (i // 3), .05 * (i % 2), .08 + .15 * (i // 3)), (.29, .42, .14), shade(TURF, .85 + .07 * (i % 4)), (0, 0, 4 * (i % 3))) for i in range(9)]
     # ------------------------------------------------ Snibtown
@@ -179,13 +168,6 @@ def props(P, g):
         m.ball((0, 0, 5.35), .36, "#6f9a3c", (1, .9, 1), 1, .04); [m.ball((s * .13, -.3, 5.42), .06, "#f4e8a0") for s in (-1, 1)]; m.box((0, -.32, 5.2), (.26, .04, .05), "#2a1a14")
         m.cyl((0, 0, 5.6), .34, .4, .5, SACK, 9, base=True); m.ring((0, 0, 5.64), .36, .035, "#6a4a2a", 9, 4); m.box((.45, 0, 5.85), (.5, .02, .3), RED)
     @add
-    def goblin_stall(m):
-        [m.cyl((x, y, 0), .06, .05, 1.9 + .12 * (x > 0), DWOOD, 5, (0, 3 * x, 0), base=True) for x in (-.9, .9) for y in (-.35, .4)]
-        m.box((0, -.1, .72), (1.8, .8, .08), WOOD, (0, 2, 0)); m.box((0, -.46, .4), (1.7, .05, .6), shade(SACK, .9), (0, 2, 0))
-        for i in range(6): m.box((-.8 + i * .32, 0, 1.95 + .02 * i), (.32, 1.15, .05), RED if i % 2 else "#d8c890", (9, 3, 0))
-        for x, c, s in ((-.62, "#6f9a3c", .12), (-.36, "#d8b040", .1), (.62, "#a8642c", .13)): m.ball((x, -.15, .86), s, c, (1, 1, .9), 1, .06)
-        m.box((-.02, -.12, .84), (.32, .24, .16), "#93693c", (0, 0, 12)); m.cyl((.3, -.1, .76), .1, .12, .2, "#8d5a34", 8, base=True); m.box((-.1, -.5, .52), (.5, .02, .22), "#efe6cf", (0, -4, 0))
-    @add
     def framed_threat(m): m.box((0, 0, .8), (.1, .1, 1.6), DWOOD); m.box((0, -.08, 1.45), (.92, .06, .7), "#c9a23a"); m.box((0, -.115, 1.45), (.76, .02, .55), "#efe6cf"); [m.box((-.02 * i, -.13, 1.6 - i * .1), (.5 - .08 * (i % 2), .01, .03), "#3a2a20") for i in range(4)]
     # ------------------------------------------------ Ironback
     @add
@@ -225,11 +207,6 @@ def props(P, g):
     def tunnel_mouth(m):
         mine_prop_ = P["mine_prop"]; mine_prop_(m); m.box((1.1, -.16, 1.62), (.03, .03, .4), IRON); m.box((1.1, -.16, 1.38), (.2, .2, .26), "#ffd87a", mat="glow"); m.box((-.05, -.17, 2.4), (.8, .04, .3), "#efe6cf")
     @add
-    def card_table(m):
-        m.cyl((0, 0, 0), .3, .1, .62, DWOOD, 7, base=True); m.cyl((0, 0, .6), .75, .75, .08, WOOD, 12, base=True)
-        for i, (x, y, a) in enumerate(((-.35, -.2, 20), (-.2, .3, -30), (.35, .25, 60), (.3, -.3, 10), (.05, 0, -15), (.0, .05, 40))): m.box((x, y, .69 + .004 * i), (.13, .19, .01), "#f4ecd8" if i % 2 else "#b8453a", (0, 0, a))
-        m.cyl((.5, .02, .68), .05, .05, .16, "#efe2bc", 6, base=True); m.ball((.5, .02, .89), .04, "#ffc040", (1, 1, 1.7), mat="glow"); [m.cyl((x, y, .68), .06, .06, .11, "#9c8a6a", 7, base=True) for x, y in ((-.5, .1), (.1, .5), (.1, -.52))]
-    @add
     def canary_post(m):
         m.cyl((0, 0, 0), .05, .05, 1.5, DWOOD, 5, base=True); m.box((.18, 0, 1.5), (.45, .05, .05), DWOOD); m.box((.36, 0, 1.38), (.02, .02, .2), IRON)
         m.cyl((.36, 0, .92), .17, .17, .04, WOOD, 9, base=True); [m.box((.36 + cos(a) * .16, sin(a) * .16, 1.11), (.015, .015, .36), "#d8b84a") for a in range(0, 360, 40)]; m.ring((.36, 0, 1.28), .15, .015, "#d8b84a", 9, 3); m.ball((.36, 0, 1.05), .08, "#ffd830", (1, 1.3, 1)); m.ball((.36, -.08, 1.12), .05, "#ffd830"); m.cyl((.36, -.13, 1.12), .015, 0, .05, "#e8802a", 4, (90, 0, 0))
@@ -243,18 +220,6 @@ def props(P, g):
         m.ball((0, .12, .62), .72, STONE, (1, .55, 1.15), 1, .07); m.ball((-.5, .3, .2), .32, DSTONE, (1, 1, .8), 1, .1); m.box((0, -.27, .82), (.82, .04, .62), shade(STONE, 1.18), (-5, 0, 0))
         for i in range(4): m.box((-.06 * (i % 2), -.3, 1.02 - i * .13), (.56 - .1 * (i % 3), .02, .045), "#4a453e", (-5, 0, 2 * (-1) ** i))
         m.poly([(sin(k * 36) * (.1 if k % 2 == 0 else .045), cos(k * 36) * (.1 if k % 2 == 0 else .045)) for k in range(10)][::-1], .02, "#d8b040", pos=(-.2, -.3, .52))
-    def table_(m, laid):
-        for x in (-1.0, 1.0): m.ball((x, 0, .35), .42, DSTONE, (.8, 1, .9), 1, .1)
-        m.ball((0, 0, .82), 1.0, STONE, (1.5, .82, .13), 1, .03)
-        if laid:
-            m.box((0, 0, .945), (1.5, 1.2, .03), "#efe6cf"); [m.box((0, s * .6, .8), (1.5, .03, .28), "#efe6cf") for s in (-1, 1)]
-            m.cyl((0, 0, .95), .07, .06, .42, "#f0e2bc", 8, base=True); m.ball((0, 0, 1.46), .06, "#ffc040", (1, 1, 1.8), mat="glow")
-            for x, c in ((-.5, "#8a5a30"), (.5, "#c0402a")): m.cyl((x, -.1, .96), .24, .28, .04, "#d8d2c0", 10, base=True); m.ball((x, -.1, 1.04), .15, c, (1.2, 1, .7), 1, .06)
-            m.cyl((.0, -.38, .96), .2, .2, .16, "#f0d8a0", 10, base=True); m.cyl((0, -.38, 1.12), .02, .02, .1, "#ff9a9a", 5, base=True)
-    @add
-    def ogre_table(m): table_(m, False)
-    @add
-    def ogre_table_laid(m): table_(m, True)
     @add
     def ogre_pot(m):
         for i in range(9): a = i * 40; m.ball((cos(a) * .86, sin(a) * .86, .13), .2, shade(DSTONE, .9 + .06 * (i % 3)), (1, 1, .8), 1, .1)

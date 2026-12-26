@@ -144,7 +144,6 @@ def props(P, g):
         [m.box((x, .3, .5), (.14, .5, 1.0), IR) for x in (-.8, .8)]
     def fire_door(m): m.box((0, .15, 1.3), (2.3, .5, 2.6), DBK); m.cyl((0, -.1, 1.25), 1.0, 1.0, .16, DIR, 20, (90, 0, 0)); m.ring((0, -.12, 1.25), 1.0, .1, BR, 20, 6, (90, 0, 0)); m.ring((0, -.2, 1.25), .4, .06, IR, 14, 6, (90, 0, 0)); [m.box((0, -.2, 1.25), (.78, .06, .08), IR, (0, a, 0)) for a in (0, 60, 120)]; [m.cyl((.74*math.cos(a), -.2, 1.25+.74*math.sin(a)), .1, .1, .08, HOT, 8, (90, 0, 0), **F) for a in [k*1.047+.5 for k in range(6)]]
     def cold_tap(m): m.box((0, -.05, .24), (.86, .62, .48), STONE); m.box((0, -.05, .46), (.66, .42, .06), "#5a9ad0"); run(m, [(0, .38, 0), (0, .38, 1.15), (0, .05, 1.15), (0, .05, .98)], .09, VER, 8); m.ring((0, .32, 1.38), .16, .035, "#3a62b0", 12, 5, (90, 0, 0)); m.cyl((0, .36, 1.28), .03, .03, .24, BR, 6); m.cyl((0, .05, .5), .035, .05, .46, "#b8dcf0", 6, base=True)
-    def coal_hopper(m): m.poly([(-.9, 1.25), (-.6, .4), (.6, .4), (.9, 1.25)], .84, RUST); m.box((0, 0, 1.27), (1.9, .92, .08), DIR); [m.box((x, 0, .2), (.12, .7, .42), IR) for x in (-.5, .5)]; [m.ball((x, y, 1.3), r, "#26262b", (1, 1, .7), 1, .16, tex="rock") for x, y, r in ((-.5, .1, .3), (0, -.1, .36), (.45, .1, .3), (.1, .25, .26))]; m.cyl((.95, -.3, .7), .03, .03, 1.3, WOOD, 6, (12, -10, 0)); m.box((1.08, -.44, .14), (.3, .06, .34), IR, (12, -10, 0))
     def lift(cable):
         def f(m):
             m.box((0, 0, .1), (1.8, 1.8, .2), WOOD, (0, 0 if cable else 7, 0)); [m.box((x, y, 1.3), (.12, .12, 2.6), DWOOD) for x in (-.8, .8) for y in (-.8, .8)]; [m.box((0, y, 2.6), (1.9, .14, .14), DWOOD) for y in (-.8, .8)]; m.box((0, 0, 2.7), (.16, 1.9, .16), DWOOD); m.ring((0, 0, 3.05), .42, .07, IR, 16, 6, (90, 0, 0)); [m.box((0, 0, 3.05), (.8, .05, .06), IR, (0, a, 0)) for a in (0, 60, 120)]; m.box((0, 0, 2.86), (.1, .3, .4), BR); [m.box((0, y, .75), (1.7, .06, .08), WOOD) for y in (.8,)]
@@ -159,7 +158,7 @@ def props(P, g):
         m.lathe([(.4, 0), (.34, .12), (.14, .24), (.14, .4), (.42, .62), (.5, .78), (.4, .78), (.3, .66)], [DIR, DIR, CU, CU, CU, BR, DIR], 14); [m.ball((.2*math.cos(a), .2*math.sin(a), .74), .13, "#26262b", (1, 1, .7), 1, .16, tex="rock") for a in (0, 1.3, 2.6, 3.9, 5.2)]
         m.cyl((0, 0, .72), .32, .0, .95, HOT, 9, base=True, **F); m.ball((0, 0, .92), .3, HOT, (1, 1, .9), 2, **F); m.ball((0, -.08, .9), .24, HOT2, (1, 1, .95), 2, **F); [m.ball((x, -.3, .98), .04, "#3a1408", (1, .6, 1.4), 1, **F) for x in (-.09, .09)]; m.box((0, -.31, .86), (.1, .02, .025), "#3a1408", **F); [m.cyl((x, .02, .95), .1, 0, h, HOT, 6, (0, a, 0), base=True, **F) for x, h, a in ((-.2, .42, -16), (.2, .5, 14))]
     def plaque(m): m.box((0, 0, .5), (.12, .12, 1.0), IR); m.box((0, -.06, 1.05), (.9, .08, .6), BR, (-18, 0, 0)); [m.box((0, -.13, 1.2-.13*i), (.66-.1*(i % 2), .02, .05), DIR, (-18, 0, 0)) for i in range(3)]
-    for f in (conveyor, conveyor_load, cold_spring, pipe_board, fire_door, cold_tap, coal_hopper, coffee_pot, towels, towel_cart, ember_hearth, plaque): P[f.__name__] = f
+    for f in (conveyor, conveyor_load, cold_spring, pipe_board, fire_door, cold_tap, coffee_pot, towels, towel_cart, ember_hearth, plaque): P[f.__name__] = f
 
 def items(F, g):
     LONG = g["LONG"]; shade = g["shade"]

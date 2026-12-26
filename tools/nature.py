@@ -85,12 +85,6 @@ def tree_dead(m):
         if k:
             for t in (-1, 1): fork(b, (d.x+t*d.y*.6, d.y-t*d.x*.6, d.z+.25), l*.62, r*.34, k-1)
     for z, an, up in ((1.0, .3, .5), (1.28, 2.5, .6), (1.50, 4.4, .7)): fork((0, 0, z), (math.cos(an), math.sin(an), up), .52, .06, 1)
-def stump_(m, r):
-    trunk(m, [(0, 0, 0), (0, 0, .14), (.01, 0, .30)], [r*1.25, r*1.02, r*.96], BARK, 9, .5); top = dye("#c9a36b", "grain"); m.lathe([(r*.95, .295), (r*.93, .325), (r*.62, .330), (r*.60, .322), (r*.30, .328), (.01, .326)], [BARK, top, shade(top, .80), top, shade(top, .85)], 9); m._add([(r*.2, -r*.3, .326), (r*.75, -r*.55, .326), (r*.55, -r*.2, .44)], [(0, 1, 2)], shade(top, .9))
-@new
-def stump_small(m): stump_(m, .19)
-@new
-def stump_big(m): stump_(m, .36)
 
 def stoneball(m, at, r, col, s=(1, 1, 1), cuts=5, sub=2, ore=None, share=.0, rough=.06, tex="rock"):
     """A boulder: a ball with flat sides knocked off it. Some of its faces can be painted as ore."""
@@ -162,8 +156,6 @@ def shells(m):
     m.smooth = 0
     for x, y, s, c in ((-.2, .1, 1, "#efdcc8"), (.18, -.12, .8, "#e0b8a4"), (.05, .24, .6, "#f2ece0")): m._add([(x, y-.05*s, .01)]+[(x+math.cos(a)*.09*s, y+math.sin(a)*.09*s, .012+.022*(k % 2)) for k, a in enumerate((.3, .8, 1.3, 1.85, 2.35, 2.85))], [(0, k, k+1) for k in range(1, 6)], [c, shade(c, .84)])
     m._add([(.26, .16, .05)]+[(.26+math.cos(k*math.pi/5)*(.12 if k % 2 == 0 else .05), .16+math.sin(k*math.pi/5)*(.12 if k % 2 == 0 else .05), .012) for k in range(10)], [(0, k+1, (k+1) % 10+1) for k in range(10)], ["#d8743a", "#c0602c"])
-@new
-def driftwood(m): m.loft(tube([(-.7, -.1, .08), (-.2, .05, .13), (.3, 0, .10), (.78, .16, .16)], [.10, .11, .08, .03], 6), dye("#a89a86", "bark"), tex="bark"); m.loft(tube([(.12, .02, .12), (.26, -.22, .24), (.34, -.36, .22)], [.05, .035, .010], 5), "#a89a86", tex="bark")
 @new
 def bone_bits(m): m.cyl((-.1, .05, .04), .025, .025, .34, "#ddd6c2", 5, (90, 0, 35)); m.ball((-.2, .19, .05), .045, "#ddd6c2"); m.ball((0, -.1, .05), .045, "#ddd6c2"); m.ball((.2, .08, .08), .085, "#e2dbc8", (1, 1.15, .9), 2); [m.box((.2+x, .0, .09), (.03, .03, .03), "#2a2420") for x in (-.03, .03)]
 def install(P): P.update(N)

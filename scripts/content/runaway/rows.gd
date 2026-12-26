@@ -5,11 +5,11 @@ const DIRS := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 const FROM := Vector2i(63, 73)
 ## Where she goes: what it is called, the way as one direction for each step, what is in the road, and what she thinks of it.
 const WAYS := [
-	{"to": "Saltwhistle Docks", "way": "444444455544444444444444533333323244334", "why": "She's heard there's a boat."},
-	{"to": "Pincer Beach", "way": "444444455545555555555555555555666666555555545555", "why": "She'd like to put her wheels in the sea."},
-	{"to": "Greyoak Forest", "way": "6655566667770001700777666666676766666667666666670", "why": "Somebody told her about birds."},
-	{"to": "the Ashfields", "way": "00020100011110000007007100007667070077001010077770017100011000", "why": "It's warm there. She's asked."},
-	{"to": "Ironback Mine", "way": "000201001112322221222223122122222110000001001111122111221110017700707000000", "why": "It's full of coal, and she can smell it."}]
+	{"to": "Saltwhistle Docks", "way": "44444444444444444444444444543342322443244", "why": "She's heard there's a boat."},
+	{"to": "Pincer Beach", "way": "444444455666666666666766766666444444555544434454444455655554555545", "why": "She'd like to put her wheels in the sea."},
+	{"to": "Greyoak Forest", "way": "00101000666666667766666666666666666666677667665456600070", "why": "Somebody told her about birds."},
+	{"to": "the Ashfields", "way": "00101001000011100001100007777666700000070000077000000110000000", "why": "It's warm there. She's asked."},
+	{"to": "Ironback Mine", "way": "00101001022222222222222221122222221000000001111001122211122200100006600070000000", "why": "It's full of coal, and she can smell it."}]
 const JOBS := {"Stoke": "firemaking", "Mend": "smithing", "Push": "strength", "Break-up": "mining", "Chop-up": "woodcutting", "Fill-in": "construction"}
 const BLOCKS := {"ra_rock": ["Break-up", "mine", "A boulder has got into the road ahead."], "ra_log": ["Chop-up", "chop", "There's a tree across the road ahead."], "ra_mud": ["Fill-in", "smith", "The road ahead has gone soft."]}
 const CUPS := ["ra_cup_daisy", "ra_cup_soot", "ra_cup_rose", "ra_cup_moor", "ra_cup_sea", "ra_cup_sun", "ra_cup_crack", "ra_cup_gold"]

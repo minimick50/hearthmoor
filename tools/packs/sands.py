@@ -230,10 +230,6 @@ def props(P, g):
     def divan(m): m.box((0, .10, .16), (1.7, .72, .30), DARK); m.box((0, .06, .37), (1.64, .70, .16), CRIMSON, tex="cloth"); m.box((0, .42, .58), (1.7, .16, .56), SAFFRON, (8, 0, 0), tex="cloth"); [m.ball((x, .22, .56), .20, c, (1, .6, .9), 2, tex="cloth") for x, c in ((-.6, INDIGO), (-.2, CREAM), (.25, TEAL), (.62, INDIGO))]
     @add
     def lowtable(m): m.cyl((0, 0, .32), .52, .52, .06, BRASS, 14, base=True); m.cyl((0, 0, .02), .26, .10, .30, DARK, 6, base=True); m.lathe([(.05, .38), (.12, .46), (.05, .58), (.06, .62)], BRASS, 8, (.05, .10, 0)); m.cyl((.16, .10, .50), .02, .012, .16, BRASS, 5, (0, 60, 0), base=True); [m.cyl((x, y, .38), .035, .045, .07, "#c8d8d0", 7, base=True) for x, y in ((-.22, -.08), (-.05, -.26), (.24, -.18))]; goods(m, -.22, .2, .41, .16, .12, 5, ("#8a4422", "#a8582a"), .035)
-    @add
-    def screen(m): [(m.box((-.55+.55*i, (.10 if i % 2 else -.02), .85), (.56, .05, 1.7), DARK, (0, 0, 20 if i % 2 else -20)), m.box((-.55+.55*i, (.10 if i % 2 else -.02), .95), (.44, .06, 1.25), (TEAL, CREAM, CRIMSON)[i], (0, 0, 20 if i % 2 else -20), tex="cloth")) for i in range(3)]
-    @add
-    def brazier(m): [m.cyl((math.cos(a)*.24, math.sin(a)*.24, 0), .025, .025, .74, IRON, 5, (12*math.sin(a), -12*math.cos(a), 0), base=True) for a in (.5, 2.6, 4.7)]; m.lathe([(.10, .58), (.34, .72), (.36, .80), (.30, .79)], BRASS, 11); [m.ball((math.cos(a)*.15, math.sin(a)*.15, .80), .09, "#3a2a24", (1, 1, .7)) for a in (0, 1.5, 3, 4.5)]; m.ball((0, 0, .84), .13, "#ff8a2a", (1, 1, .8), lit=True); [m.cyl((x, y, .84), .07, 0, h, c, 5, base=True, lit=True) for x, y, h, c in ((0, 0, .42, "#ffc83a"), (.09, .05, .26, "#ff8a2a"), (-.08, .03, .30, "#ff8a2a"))]
     P["sands_column"] = lambda m: column(m, 3.3)
     P["sands_column_broken"] = lambda m: column(m, 2.0, True)
     @add
@@ -252,8 +248,6 @@ def props(P, g):
     @add
     def leanto(m): [m.cyl((x, y, 0), .04, .035, h, DARK, 5, base=True) for x in (-1.1, 1.1) for y, h in ((-.7, 1.6), (.8, .7))]; cloth(m, (-1.2, .95, .55), (1.2, .95, .55), (1.2, -.8, 1.62), (-1.2, -.8, 1.62), ADOBE2, .12, 4, [D("#b5946a", "cloth"), D("#a88660", "cloth")]); m.box((-.5, .2, .06), (.6, 1.2, .10), INDIGO, tex="cloth"); m.box((.5, .2, .06), (.6, 1.2, .10), CRIMSON, tex="cloth"); [m.ball((x, .66, .16), .15, CREAM, (1.2, .7, .6), tex="cloth") for x in (-.5, .5)]
     @add
-    def packs(m): m.box((0, 0, .26), (.8, .52, .52), D("#a87a4a", "cloth"), top=.88); [m.box((x, 0, .27), (.06, .56, .55), DARK, top=.88) for x in (-.24, .24)]; m.cyl((0, 0, .62), .16, .16, .9, CRIMSON, 9, (0, 90, 0), tex="cloth"); m.ball((.62, .2, .22), .26, D("#c8a870", "cloth"), (1, .9, 1), 1, .06); m.ball((.60, .2, .47), .08, D("#c8a870", "cloth")); m.lathe([(.08, 0), (.13, .10), (.12, .26), (.04, .34)], "#7a4a2a", 8, (-.62, .12, 0))
-    @add
     def cairn(m): m.smooth = 34; [nature.stoneball(m, (.05*math.sin(i*2), .05*math.cos(i*3), .16+i*.27), .40-.055*i, RED3 if i % 2 else SANDR, (1.1, 1, .5), 5, 1) for i in range(5)]; m.cyl((.05, 0, 1.2), .025, .02, 1.0, DARK, 5, base=True); m._add([(.05, 0, 2.2), (.6, .06, 2.05), (.05, 0, 1.86)], [(0, 1, 2), (2, 1, 0)], CRIMSON, tex="cloth")
     @add
     def flag(m): m.cyl((0, 0, 0), .04, .03, 3.0, DARK, 6, base=True); [m._add([(0, 0, 2.95-.42*i), (.62-.1*i, .06, 2.80-.42*i), (0, 0, 2.62-.42*i)], [(0, 1, 2), (2, 1, 0)], c, tex="cloth") for i, c in enumerate((SAFFRON, CRIMSON, TEAL))]; m.ball((0, 0, 3.04), .06, GOLD)
@@ -261,8 +255,6 @@ def props(P, g):
     def queuepost(m): m.cyl((0, 0, 0), .20, .16, .07, BRASS, 10, base=True); m.cyl((0, 0, .06), .035, .03, .86, BRASS, 7, base=True); m.ball((0, 0, .96), .075, GOLD)
     @add
     def queuerope(m): [m.cyl((x, 0, 0), .16, .13, .06, BRASS, 9, base=True) for x in (-.5, .5)]; [m.cyl((x, 0, .05), .032, .028, .84, BRASS, 7, base=True) for x in (-.5, .5)]; [m.ball((x, 0, .92), .065, GOLD) for x in (-.5, .5)]; m.loft(tube([(-.5, 0, .84), (-.25, 0, .66), (0, 0, .60), (.25, 0, .66), (.5, 0, .84)], [.035]*5, 6), CRIMSON, tex="cloth")
-    @add
-    def sarcophagus(m): m.box((0, 0, .32), (1.0, 2.1, .64), STONE); m.box((0, 0, .70), (1.08, 2.18, .14), PALE); m.loft([oval((0, .92, .80), .22, .14, 10), oval((0, .62, .82), .34, .18, 10)], GOLD); m.ball((0, .74, .86), .24, GOLD, (.9, 1, .7), 2); m.box((0, -.15, .84), (.62, 1.4, .18), GOLD, top=.8); [m.box((0, -.7+.28*i, .94), (.52, .06, .02), TURQ if i % 2 else INDIGO, ghost=True) for i in range(5)]; m.ball((0, .55, .96), .07, TURQ)
     @add
     def kingstatue(m):
         m.box((0, .1, .30), (1.3, 1.3, .60), STONE2); m.box((0, .38, 1.5), (1.05, .5, 2.2), STONE); m.box((0, -.02, .98), (.92, .8, .5), STONE); [m.box((s*.24, -.40, .84), (.30, .30, .76), PALE) for s in (-1, 1)]; m.loft([oval((0, .16, 1.2), .40, .26, 10, 2.6), oval((0, .14, 1.9), .46, .26, 10, 2.6), oval((0, .14, 2.08), .2, .18, 10)], PALE); m.ball((0, .06, 2.36), .27, PALE, (.92, 1, 1.1), 2); m.cyl((0, .06, 2.52), .34, .34, .08, GOLD, 12, base=True); m._add([(-.03, -.2, 2.6), (.03, -.2, 2.6), (.03, .3, 2.6), (-.03, .3, 2.6), (-.03, .3, 2.95), (.03, .3, 2.95)], [(0, 1, 2, 3), (0, 3, 4), (1, 5, 2), (0, 4, 5, 1), (3, 2, 5, 4)], GOLD); [m.loft(tube([(s*.46, .12, 1.85), (s*.52, -.05, 1.45), (s*.38, -.42, 1.30)], [.13, .12, .10], 8), PALE) for s in (-1, 1)]; [m.box((s*.09, -.20, 2.38), (.08, .04, .03), "#5a4428") for s in (-1, 1)]

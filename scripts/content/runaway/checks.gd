@@ -7,6 +7,7 @@ static func run(t: Node, k: Pack) -> void:
 	for i in R.WAYS.size():
 		var a: Array[Vector2i] = R.tiles(i)
 		t.check(a.all(func(q: Vector2i) -> bool: return not t.w.is_blocked(q)), "the road to %s is clear" % R.WAYS[i].to)
+		t.check(range(a.size() - 1).all(func(q: int) -> bool: return t.w.can_step(a[q], a[q + 1] - a[q])), "and it goes round fences, and not through them")
 		t.check(a.size() > 35 and a.size() < 90, "the road to %s is a good length (%d)" % [R.WAYS[i].to, a.size()])
 	for level: int in [10, 30, 70, 110]:
 		await _alone(t, k, level)
