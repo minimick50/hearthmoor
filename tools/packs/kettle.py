@@ -152,13 +152,12 @@ def props(P, g):
         return f
     P["lift"] = lift(True); P["lift_broken"] = lift(False)
     def coffee_pot(m): m.box((0, 0, .36), (.8, .6, .72), DWOOD, top=.95); m.box((0, 0, .75), (.9, .7, .06), WOOD); m.lathe([(.16, .78), (.18, .9), (.12, 1.16), (.13, 1.2)], DIR, 10, (-.1, .05, 0)); m.cyl((.1, .05, 1.06), .03, .02, .22, DIR, 6, (0, 50, 0)); m.ring((-.28, .05, 1.0), .09, .02, DIR, 8, 4, (90, 0, 0)); [(m.cyl((x, y, .78), .07, .07, .13, ENAMEL, 8, base=True), m.cyl((x, y, .9), .055, .055, .02, "#1a100a", 8)) for x, y in ((.26, .1), (.2, -.16), (-.25, -.18))]
-    def towels(m): m.box((0, 0, .05), (.9, .6, .1), DWOOD); [m.box((x, 0, .16+.11*k), (.38, .5, .1), c, (0, 0, a), top=.96, tex="cloth") for x in (-.21, .21) for k, (c, a) in enumerate((("#efeae0", 2), ("#d8e4e8", -3), ("#efeae0", 4), ("#e8d0c0", -2), ("#efeae0", 1)))]
     def towel_cart(m): P["cart"](m); [m.box((-.62+.31*i, -.22+.22*(j % 3), .76+.12*k), (.3, .26, .11), ("#efeae0", "#d8e4e8", "#e8d0c0")[(i+j+k) % 3], (0, 0, (i*7+j*5) % 9-4), tex="cloth") for i in range(5) for j in range(3) for k in range(4 if i in (1, 2, 3) else 2)]
     def ember_hearth(m):
         m.lathe([(.4, 0), (.34, .12), (.14, .24), (.14, .4), (.42, .62), (.5, .78), (.4, .78), (.3, .66)], [DIR, DIR, CU, CU, CU, BR, DIR], 14); [m.ball((.2*math.cos(a), .2*math.sin(a), .74), .13, "#26262b", (1, 1, .7), 1, .16, tex="rock") for a in (0, 1.3, 2.6, 3.9, 5.2)]
         m.cyl((0, 0, .72), .32, .0, .95, HOT, 9, base=True, **F); m.ball((0, 0, .92), .3, HOT, (1, 1, .9), 2, **F); m.ball((0, -.08, .9), .24, HOT2, (1, 1, .95), 2, **F); [m.ball((x, -.3, .98), .04, "#3a1408", (1, .6, 1.4), 1, **F) for x in (-.09, .09)]; m.box((0, -.31, .86), (.1, .02, .025), "#3a1408", **F); [m.cyl((x, .02, .95), .1, 0, h, HOT, 6, (0, a, 0), base=True, **F) for x, h, a in ((-.2, .42, -16), (.2, .5, 14))]
     def plaque(m): m.box((0, 0, .5), (.12, .12, 1.0), IR); m.box((0, -.06, 1.05), (.9, .08, .6), BR, (-18, 0, 0)); [m.box((0, -.13, 1.2-.13*i), (.66-.1*(i % 2), .02, .05), DIR, (-18, 0, 0)) for i in range(3)]
-    for f in (conveyor, conveyor_load, cold_spring, pipe_board, fire_door, cold_tap, coffee_pot, towels, towel_cart, ember_hearth, plaque): P[f.__name__] = f
+    for f in (conveyor, conveyor_load, cold_spring, pipe_board, fire_door, cold_tap, coffee_pot, towel_cart, ember_hearth, plaque): P[f.__name__] = f
 
 def items(F, g):
     LONG = g["LONG"]; shade = g["shade"]

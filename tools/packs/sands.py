@@ -216,8 +216,6 @@ def props(P, g):
         cloth(m, (-1.98, 1.48, 2.7), (1.98, 1.48, 2.7), (1.98, -1.48, 2.55), (-1.98, -1.48, 2.55), CRIMSON, .30, 6, [CRIMSON, SAFFRON, CREAM])
     @add
     def pots(m): urn(m, 0, .05, 1.15, CLAY, TURQ); urn(m, .42, -.12, .75, CLAY2); urn(m, -.36, -.22, .62, "#d8c0a0", CRIMSON); urn(m, -.30, .34, .85, CLAY2, SAFFRON)
-    @add
-    def rugs(m): [m.cyl((x, 0, z), .13, .13, 1.3, c, 9, (90, 0, 0), tex="cloth") for x, z, c in ((-.27, .13, CRIMSON), (0, .13, INDIGO), (.27, .13, SAFFRON), (-.13, .36, TEAL), (.13, .36, PLUM), (0, .58, CRIMSON))]
     P["sands_rug_a"] = lambda m: rug(m, 1.7, 2.6, CRIMSON, INDIGO, SAFFRON)
     P["sands_rug_b"] = lambda m: rug(m, 1.5, 2.2, INDIGO, CREAM, CRIMSON)
     P["sands_rug_c"] = lambda m: rug(m, 1.2, 1.9, TEAL, SAFFRON, CREAM)
@@ -242,8 +240,6 @@ def props(P, g):
     def leanto(m): [m.cyl((x, y, 0), .04, .035, h, DARK, 5, base=True) for x in (-1.1, 1.1) for y, h in ((-.7, 1.6), (.8, .7))]; cloth(m, (-1.2, .95, .55), (1.2, .95, .55), (1.2, -.8, 1.62), (-1.2, -.8, 1.62), ADOBE2, .12, 4, [D("#b5946a", "cloth"), D("#a88660", "cloth")]); m.box((-.5, .2, .06), (.6, 1.2, .10), INDIGO, tex="cloth"); m.box((.5, .2, .06), (.6, 1.2, .10), CRIMSON, tex="cloth"); [m.ball((x, .66, .16), .15, CREAM, (1.2, .7, .6), tex="cloth") for x in (-.5, .5)]
     @add
     def cairn(m): m.smooth = 34; [nature.stoneball(m, (.05*math.sin(i*2), .05*math.cos(i*3), .16+i*.27), .40-.055*i, RED3 if i % 2 else SANDR, (1.1, 1, .5), 5, 1) for i in range(5)]; m.cyl((.05, 0, 1.2), .025, .02, 1.0, DARK, 5, base=True); m._add([(.05, 0, 2.2), (.6, .06, 2.05), (.05, 0, 1.86)], [(0, 1, 2), (2, 1, 0)], CRIMSON, tex="cloth")
-    @add
-    def flag(m): m.cyl((0, 0, 0), .04, .03, 3.0, DARK, 6, base=True); [m._add([(0, 0, 2.95-.42*i), (.62-.1*i, .06, 2.80-.42*i), (0, 0, 2.62-.42*i)], [(0, 1, 2), (2, 1, 0)], c, tex="cloth") for i, c in enumerate((SAFFRON, CRIMSON, TEAL))]; m.ball((0, 0, 3.04), .06, GOLD)
     @add
     def queuepost(m): m.cyl((0, 0, 0), .20, .16, .07, BRASS, 10, base=True); m.cyl((0, 0, .06), .035, .03, .86, BRASS, 7, base=True); m.ball((0, 0, .96), .075, GOLD)
     @add
@@ -322,8 +318,6 @@ def props(P, g):
     def stand(m): [m.box((0, -.6+.5*k, .22+.34*k), (3.0, .5, .12), WOOD) for k in range(3)]; [m.box((x, .4, .5), (.12, 1.1, 1.0), DARK, top=.6) for x in (-1.35, 0, 1.35)]; [m.box((-1.0+.7*i, -.6+.5*(i % 3), .31+.34*(i % 3)), (.5, .4, .06), (CRIMSON, SAFFRON, TEAL, INDIGO)[i], tex="cloth") for i in range(4)]
     @add
     def trough(m): m.box((0, 0, .26), (1.5, .6, .5), STONE); m.box((0, 0, .50), (1.3, .42, .04), "#4fb0c0", lit=True)
-    @add
-    def haystack(m): m.ball((0, 0, .35), .62, D("#cdb060", "straw"), (1, 1, .8), 2, .07)
     @add
     def plaque(m): m.box((0, 0, .5), (.9, .3, 1.0), STONE, top=.9); m.box((0, -.16, .62), (.7, .04, .5), "#b89a68"); [m.box((-.24+.12*(i % 5), -.19, .76-.13*(i//5)), (.06, .02, .05), "#5a4428", ghost=True) for i in range(13)]
 

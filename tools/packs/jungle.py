@@ -202,8 +202,6 @@ def props(P, g):
     def j_temple_cut(m): temple_base(m, True); m.box((0, 0, 3.02), (13.0, 13.0, .1), shade(RUIN, .7), tex="flags")
     @prop
     def temple_door(m): m.ao = .7; m.box((0, .1, 1.5), (3.0, .4, 3.0), "#171310"); [m.box((x, 0, 1.5), (.5, .7, 3.0), RUIN, tex="ashlar") for x in (-1.45, 1.45)]; m.box((0, 0, 3.2), (3.6, .8, .5), shade(RUIN, 1.08), tex="ashlar"); m.box((0, -.12, 1.4), (2.3, .3, 2.7), RUIN2); [m.box((x, -.29, 1.9), (.5, .06, .5), shade(RUIN, 1.15), (0, r, 0)) for x, r in ((-.7, 0), (0, 45), (.7, 0))]; m.box((0, -.30, .9), (1.9, .05, .10), shade(RUIN, .7)); moss(m, (.9, 0, 3.45), .4)
-    @prop
-    def boot_scraper(m): m.ao = .6; m.box((0, 0, .05), (1.9, .9, .10), RUIN2); m.box((0, 0, .34), (1.5, .08, .16), "#6a6e70"); [m.box((x, 0, .2), (.12, .3, .4), RUIN) for x in (-.8, .8)]; m.ball((.2, -.1, .12), .16, SOIL, (1.3, 1, .4)); m.ball((-.4, .15, .11), .12, SOIL, (1.3, 1, .4))
     # ------------------------------------------------------------ rope bridges and the village
     @prop
     def rope_bridge(m):
@@ -252,8 +250,6 @@ def props(P, g):
     # ------------------------------------------------------------ the treetop course
     @prop
     def tree_rope(m): m.ao = .4; m.cyl((0, .34, 0), .09, .07, 1.7, ROOT, 7, base=True); [m.ring((0, .34, z), .09, .03, ROPE, 8, 4) for z in (1.4, 1.5)]; m.cyl((0, -.9, 1.35), .02, .02, 2.5, ROPE, 5, (97, 0, 0)); m.cyl((0, -.7, .12), .035, .035, 2.2, ROPE, 6, (92, 0, 0)); m.box((0, .2, .05), (.6, .6, .10), PLANK2)
-    @prop
-    def tree_swing(m): m.ao = .4; m.cyl((-.42, 0, 0), .10, .08, 3.0, ROOT, 7, base=True); m.box((-.05, -.3, 2.9), (.12, 1.6, .12), ROOT, (0, 0, -30)); m.cyl((.22, -.55, 1.7), .03, .03, 2.3, VINE, 5, (6, 0, 0)); m.ring((.22, -.68, .52), .13, .035, ROPE, 9, 4, (90, 0, 0)); m.ball((.22, -.6, 1.1), .05, ROPE)
     @prop
     def tree_branch(m): m.ao = .5; m.loft(tube([(0, .4, .10), (.04, -.6, .16), (-.04, -1.6, .13), (.03, -2.6, .10)], [.26, .19, .15, .08], 8), JB, tex="bark"); [(limb(m, (0, y, .15), (s*.7, y-.4, .45), .05, .02, JB), clump(m, (s*.75, y-.42, .5), .2, "#5a9436")) for y, s in ((-.8, 1), (-1.5, -1), (-2.2, 1))]
     @prop

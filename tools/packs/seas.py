@@ -62,8 +62,6 @@ def props(P, g):
     def lens_lamp_dark(m): lens_lamp(m, False)
     def sea_window(m): [m.box((x, 0, 1.0), (.1, .1, 2.0), DWOOD) for x in (-.48, .48)]; m.box((0, 0, .9), (1, .09, .08), DWOOD); m.box((0, 0, 1.96), (1, .12, .1), DWOOD); m.box((0, 0, .45), (.94, .07, .85), "#dfe4de")
     def kelp_heap(m): r = R(5); m.ball((0, 0, .08), .4, "#33452f", (1.2, 1, .45), 1, .16); [m.box((r.uniform(-.4, .4), r.uniform(-.35, .35), .16), (.1, .6, .03), ("#3f5a35", "#5a6a38", "#2f4a34")[i % 3], (r.uniform(-14, 14), r.uniform(-14, 14), r.uniform(0, 180))) for i in range(12)]; [m.ball((r.uniform(-.3, .3), r.uniform(-.3, .3), .22), .05, "#7a8a48") for i in range(6)]
-    def sand_heap(m): m.ball((0, 0, .0), .55, "#d8c48a", (1.1, 1, .7), 2, .05); m.cyl((.25, -.1, .2), .025, .025, .9, WOOD, 5, (0, 14, 0), base=True); m.box((.45, -.1, 1.1), (.22, .05, .05), WOOD)
-    def washed_up(m): m.box((-.1, .05, .15), (.62, .42, .36), WOOD, (6, 10, 20)); m.box((-.1, .05, .35), (.66, .1, .04), DWOOD, (6, 10, 20)); m.cyl((.35, -.2, .07), .06, .06, .3, "#4f8a6a", 7, (90, 0, 40)); m.box((.2, .3, .04), (.8, .13, .06), DWOOD, (0, 0, -25)); m.ball((-.3, -.3, .06), .1, "#c8322a")
     def washed_up_gone(m): m.box((.2, .3, .03), (.8, .13, .05), DWOOD, (0, 0, -25)); m.ball((-.2, -.1, .0), .24, "#c4b27a", (1.3, 1, .25), 1, .1)
     def hulk(m):
         """The ribs of a ship, bow to the east, half sunk in the sand."""
@@ -125,8 +123,6 @@ def props(P, g):
         """This one stands two tiles in front, and leaves the door clear. The path to it has been dug, daily, by somebody who sighs."""
         for s_ in (-1, 1): snowbank(m, [[s_*1.45, -.35, s_, -.4, .12], [s_*1.50, .55, s_*.8, -.7, .34], [s_*1.75, 1.35, s_*.15, -1, .72], [s_*2.9, 1.40, 0, -1, 1.0], [s_*4.3, 1.40, s_*.1, -1, 1.12], [s_*4.65, 1.8, s_, -.6, 1.15], [s_*4.65, 4.0, s_, 0, .9], [s_*4.65, 6.4, s_, 0, 1.08], [s_*4.5, 8.6, s_*.7, .7, 1.0], [s_*2.2, 8.7, 0, 1, .85], [0, 8.7, 0, 1, .98]][::s_], 5 if s_ > 0 else 8, 2.7, 2.1)
         [m.cyl((s_*x, 1.13, 2.08), 0, .06, .34+.12*(i % 3), ICE, 5) for s_ in (-1, 1) for i, x in enumerate((1.35, 1.75, 2.2, 2.6, 3.0, 3.5, 3.9))]
-    def hall_door(m): m.box((0, .36, 1.25), (1.7, .16, 2.5), "#3a4a5a"); [m.box((s*.95, .34, 1.35), (.24, .34, 2.7), DWOOD) for s in (-1, 1)]; m.box((0, .34, 2.75), (2.3, .4, .26), DWOOD); [m.box((0, .26, z), (1.5, .04, .1), IRON) for z in (.6, 1.9)]; m.ring((.25, .24, 1.2), .12, .025, GOLD, 9, 4, (90, 0, 0)); m.poly([(-.5, 2.9), (0, 3.3), (.5, 2.9)][::-1], .12, WOOD, pos=(0, .3, 0))
-    def hall_chimney(m): m.ball((0, .5, 0), 1, SNOW, (1.0, 1.2, 1.3), 2, .04, tex="snow"); [m.box((-.0, -.42+i*.24, .22+i*.26), (.8, .3, .1), DWOOD) for i in range(5)]
     def frost_child(m, girl=True):
         """Two children who were pointing at each other when the ice came down. They still are."""
         import statues as SS
@@ -181,8 +177,8 @@ def props(P, g):
         m.cyl((0, 0, 0), 1.1, 1.05, .1, "#1f1614", 14, base=True); [m.ball((math.cos(i*2.4)*.7, math.sin(i*2.4)*.7, .1), .11, HOT, (1, 1, .6), mat="glow") for i in range(7)]
         if egg: m.ball((0, 0, .5), .42, "#7a3a24", (1, 1, 1.2), 2, .02, tex="rock"); [m.ball((math.cos(i*1.9)*.35, math.sin(i*1.9)*.35, .36+.1*(i % 4)), .08, "#ff9a4a", mat="glow") for i in range(9)]
     def nest_egg(m): nest(m, True)
-    for f in (bone_gate, ossuary, open_grave, grave_filled, worn_stone, votive_rack, name_shelf, tea_stove, candle_ring, toll_chest, lens_lamp, lens_lamp_dark, sea_window, kelp_heap, sand_heap, washed_up, washed_up_gone, hulk, salt_pan, salt_pan_wet, ship_rail, ship_mast, ship_wheel, rum_pile, hammock,
-              snow_house, snow_hall, hall_door, hall_chimney, frost_child, frost_child_b, hall_gong, frost_patch, smoke_rack, mammoth_ice, cone, egg_stool, nest, nest_egg): P[f.__name__] = f
+    for f in (bone_gate, ossuary, open_grave, grave_filled, worn_stone, votive_rack, name_shelf, tea_stove, candle_ring, toll_chest, lens_lamp, lens_lamp_dark, sea_window, kelp_heap, washed_up_gone, hulk, salt_pan, salt_pan_wet, ship_rail, ship_mast, ship_wheel, rum_pile, hammock,
+              snow_house, snow_hall, frost_child, frost_child_b, hall_gong, frost_patch, smoke_rack, mammoth_ice, cone, egg_stool, nest, nest_egg): P[f.__name__] = f
 
 def items(F, g):
     shade = g["shade"]; WD = g.get("WD", "#7a5230"); LONG = g["LONG"]; top = (62, 0, 25)

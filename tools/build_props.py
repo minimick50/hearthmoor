@@ -71,9 +71,6 @@ def flax_plant(m):
 @prop
 def wheat_plant(m):
     for i in range(9): x,y=(i%3-1)*.27,(i//3-1)*.27; m.box((x,y,.35),(.035,.035,.7),"#c9a63d"); m.box((x,y,.74),(.08,.08,.2),"#e0bd52",top=.4)
-@prop
-def cave_mushrooms(m):
-    for x,y,s in ((0,0,1),(.25,.1,.6),(-.2,.2,.7)): m.cyl((x,y,0),.06*s,.05*s,.35*s,"#d8cfe0",6,base=True); m.cyl((x,y,.33*s),.2*s,.03,.17*s,"#8a5ac0",7,base=True)
 # --- building modules: wall runs along x, centred on the tile edge
 def wallbase(m): m.box((0,0,.2),(1.0,.18,.4),STONE)
 @prop
@@ -458,10 +455,8 @@ def beet_plant(m):
         for i in range(5): a=i*1.26+x*9; m.box((x+.09*math.cos(a),y+.09*math.sin(a),.24),(.09,.02,.30),"#4f8a3a",(math.degrees(math.sin(a))*.4,-math.degrees(math.cos(a))*.4,math.degrees(a)))
 def beehive(m): m.box((0,0,.16),(.7,.6,.05),DWOOD); [m.box((x,y,.08),(.07,.07,.16),DWOOD) for x in(-.28,.28) for y in(-.22,.22)]; m.lathe([(.32,.18),(.36,.34),(.35,.52),(.28,.7),(.15,.84),(.02,.9)],"#d8b060",10); [m.ring((0,0,z),r,.022,"#b88a3a",10,4) for z,r in((.3,.36),(.45,.36),(.6,.33),(.74,.24))]; m.ball((0,-.34,.3),.07,"#2a1c10")
 def stilts(m): [m.cyl((x,y,-1.2),.07,.06,1.3,DWOOD,6,base=True) for x in(-.42,.42) for y in(-.42,.42)]
-def handbells(m): m.box((0,0,1.25),(1.5,.1,.1),DWOOD); [m.box((x,0,.62),(.1,.1,1.25),DWOOD) for x in(-.7,.7)]; [m.lathe([(.05+r*.6,1.02-h),(.03+r*.5,1.06-h),(.02+r*.3,1.12),(.01,1.18)],"#c9a86a",8) if False else (m.cyl((x,0,1.18-h),r,r*.45,h,"#c9a86a",9,base=True),m.ball((x,0,1.18-h),r*.3,"#7a6340")) for x,r,h in((-.48,.09,.16),(-.18,.11,.2),(.14,.14,.25),(.47,.18,.32))]
-def diary(m): m.box((0,0,.42),(.6,.45,.05),DWOOD); m.cyl((0,0,0),.06,.09,.42,DWOOD,6,base=True); m.box((0,0,.47),(.36,.28,.05),"#5a2a2a"); m.box((0,-.005,.5),(.33,.25,.02),"#f0e6cc")
 def jar_shelf(m): m.box((0,.1,.4),(1.7,.3,.06),WOOD); m.box((0,.1,.9),(1.7,.3,.06),WOOD); m.box((0,.1,1.4),(1.7,.3,.06),WOOD); [m.box((x,.1,.75),(.07,.32,1.5),DWOOD) for x in(-.85,.85)]; [m.cyl((-.5+.5*i,.08,.43+.5*j),.12,.1,.26,["#b8402f","#5a9a4a","#e8e6dc"][j],8,base=True) for i in range(3) for j in range(3)]
-for _f in (stilts,handbells,diary,jar_shelf,beehive,churn,beet_plant,great_candle,gate_bar,manhole,stall_fruit): P[_f.__name__]=_f
+for _f in (stilts,jar_shelf,beehive,churn,beet_plant,great_candle,gate_bar,manhole,stall_fruit): P[_f.__name__]=_f
 import glob, importlib.util
 def packs(kind):
     """Things made by content packs: tools/packs/<id>.py may have props(P, g), items(F, g) and chars(C, g). g holds everything in this file."""

@@ -163,8 +163,6 @@ def props(P, g):
         for s in (-1, 1): m.poly([(0, 0), (s * .8, .35), (s * .1, .34)][::s], .07, "#6f9a3c", pos=(s * .1, 0, 5.15))
         m.ball((0, 0, 5.35), .36, "#6f9a3c", (1, .9, 1), 1, .04); [m.ball((s * .13, -.3, 5.42), .06, "#f4e8a0") for s in (-1, 1)]; m.box((0, -.32, 5.2), (.26, .04, .05), "#2a1a14")
         m.cyl((0, 0, 5.6), .34, .4, .5, SACK, 9, base=True); m.ring((0, 0, 5.64), .36, .035, "#6a4a2a", 9, 4); m.box((.45, 0, 5.85), (.5, .02, .3), RED)
-    @add
-    def framed_threat(m): m.box((0, 0, .8), (.1, .1, 1.6), DWOOD); m.box((0, -.08, 1.45), (.92, .06, .7), "#c9a23a"); m.box((0, -.115, 1.45), (.76, .02, .55), "#efe6cf"); [m.box((-.02 * i, -.13, 1.6 - i * .1), (.5 - .08 * (i % 2), .01, .03), "#3a2a20") for i in range(4)]
     # ------------------------------------------------ Ironback
     @add
     def pithead_lift(m):
@@ -199,9 +197,6 @@ def props(P, g):
     def mine_prop(m):
         for x in (-1.45, 1.45): m.box((x, 0, 1.15), (.2, .22, 2.4), WOOD, (0, -4 if x > 0 else 4, 0)); m.box((x * .74, 0, 2.0), (.12, .14, .9), DWOOD, (0, 48 if x < 0 else -48, 0))
         m.box((0, 0, 2.4), (3.2, .26, .24), WOOD)
-    @add
-    def tunnel_mouth(m):
-        mine_prop_ = P["mine_prop"]; mine_prop_(m); m.box((1.1, -.16, 1.62), (.03, .03, .4), IRON); m.box((1.1, -.16, 1.38), (.2, .2, .26), "#ffd87a", mat="glow"); m.box((-.05, -.17, 2.4), (.8, .04, .3), "#efe6cf")
     @add
     def canary_post(m):
         m.cyl((0, 0, 0), .05, .05, 1.5, DWOOD, 5, base=True); m.box((.18, 0, 1.5), (.45, .05, .05), DWOOD); m.box((.36, 0, 1.38), (.02, .02, .2), IRON)

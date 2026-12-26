@@ -94,8 +94,6 @@ def props(P, g):
     P["hall_wall_low"] = hall_wall_low
     def hall_post(m): m.box((0, 0, 1.25), (.3, .3, 2.5), PAND); m.box((0, 0, 2.54), (.4, .4, .1), PAN); m.box((0, 0, .1), (.4, .4, .2), PAN)
     P["hall_post"] = hall_post
-    def hall_gate(m): [m.box((x, 0, 1.2), (.94, .10, 2.3), BLK) for x in (-.48, .48)]; [m.box((x, -.06, z), (.66, .03, .78), shade(BLK, 1.5)) for x in (-.48, .48) for z in (.7, 1.75)]; [m.ball((x, -.1, 1.2), .06, GOLD) for x in (-.12, .12)]; m.box((0, 0, 2.42), (2.1, .2, .18), PAND); ticket(m, .48, -.09, 1.75, 0, 1.2, 4)
-    P["hall_gate"] = hall_gate
     def tally_rack(m):
         m.box((0, .12, 1.1), (1.9, .12, 2.2), PAND); [m.box((x, 0, 1.1), (.08, .42, 2.2), PAN) for x in (-.93, .93)]; [m.box((0, 0, z), (1.9, .42, .06), PAN) for z in (.06, .60, 1.14, 1.68, 2.2)]
         r = m.rng
