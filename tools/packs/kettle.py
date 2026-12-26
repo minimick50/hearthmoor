@@ -133,8 +133,7 @@ def props(P, g):
         for x, y, z, r, s, k in ((0, 0, .8, 2.3, (1.1, 1, .7), .92), (.2, .1, 2.7, 1.8, (1.15, 1, .62), 1.0), (-.25, 0, 4.2, 1.5, (1.05, 1, .6), .96), (.15, -.1, 5.5, 1.35, (1.2, 1, .5), 1.05), (-.1, 0, 6.6, .95, (1.1, 1, .6), .98), (2.3, .7, .4, 1.1, (1, 1, .9), .88), (-2.2, .8, .4, 1.2, (1, 1, .8), .94), (1.5, -1.7, .2, .8, (1, 1, .8), 1.02)): m.ball((x, y, z), r, shade(A, k), s, 3, .07)
         [m.ball((x, y, z), r, "#6f8a4a", (1, 1, .25), 2, .1, tex="grass") for x, y, z, r in ((.3, -.2, 3.75, .9), (-.3, .1, 6.05, .6), (0, 0, 7.12, .6), (2.3, .6, 1.3, .6))]
     def limestone_block(m): m.box((0, 0, .32), (.95, .8, .64), "#cfc9b8", (0, 0, 6), top=.97, tex="rock"); m.box((.1, .05, .86), (.7, .6, .44), "#dcd6c6", (0, 0, -12), top=.96, tex="rock"); m.box((-.52, -.5, .14), (.34, .3, .28), "#c4bda8", (0, 0, 30), tex="rock")
-    def rock_limestone(m): m.smooth = 30; [m.box((x, y, z), s, c, (r1, r2, a), top=t, tex="rock") for x, y, z, s, c, r1, r2, a, t in ((0, .05, .3, (.8, .7, .62), "#cfc9b8", 4, 5, 10, .82), (.34, -.2, .17, (.46, .42, .36), "#dcd6c6", 0, 8, -20, .8), (-.32, -.16, .2, (.44, .4, .42), "#bfb8a4", 6, 0, 32, .8), (.02, .1, .66, (.42, .4, .24), "#e4dfd0", 0, 6, 40, .78))]
-    for f in (gas_lamp, rail, ore_cart, slag_heap, junk_heap, big_gears, chimney_stack, tor_stack, limestone_block, rock_limestone): P[f.__name__] = f
+    for f in (gas_lamp, rail, ore_cart, slag_heap, junk_heap, big_gears, chimney_stack, tor_stack, limestone_block): P[f.__name__] = f
 
     def conveyor(m): [m.box((0, y, .5), (1.0, .09, .24), IR) for y in (-.42, .42)]; m.box((0, 0, .6), (1.0, .74, .06), "#26221f", tex="cloth"); [m.cyl((x, 0, .52), .07, .07, .76, RUST, 8, (90, 0, 0)) for x in (-.38, -.13, .12, .37)]; [m.box((.3, y, .2), (.1, .1, .42), IR) for y in (-.38, .38)]
     def conveyor_load(m): conveyor(m); m.box((-.1, 0, .74), (.6, .32, .18), "#8a8e94", (0, 0, 14), top=.8, tex="metal"); gear(m, (.3, -.1, .68), .16, BR, (90, 0, 0), .05)

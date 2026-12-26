@@ -145,7 +145,6 @@ def props(P, g):
     def frost_child_b(m): frost_child(m, False)
     def hall_gong(m): [m.box((x, 0, .85), (.12, .12, 1.7), DWOOD) for x in (-.62, .62)]; m.box((0, 0, 1.72), (1.6, .14, .14), DWOOD); m.cyl((0, 0, 1.0), .5, .5, .06, GOLD, 16, (90, 0, 0)); m.ball((0, -.05, 1.0), .14, GOLD, (1, .5, 1)); [m.cyl((x, 0, 1.45), .012, .012, .3, ROPE, 4, base=True) for x in (-.2, .2)]
     def frost_patch(m): m.box((0, 0, .012), (.96, .96, .024), "#dcf0fa", tex="snow"); r = R(8); [m.box((r.uniform(-.3, .3), r.uniform(-.3, .3), .03), (.34, .03, .012), "#ffffff", (0, 0, r.uniform(0, 180))) for i in range(6)]
-    def long_table(m): m.box((0, 0, .72), (3.6, 1.0, .1), WOOD); [m.box((x, 0, .36), (.14, .8, .7), DWOOD) for x in (-1.5, 1.5)]; [m.cyl((x, y, .77), .15, .17, .03, "#c3c8cc", 9, base=True) for x, y in ((-1.2, -.25), (-.4, .25), (.5, -.25), (1.3, .2))]; [m.cyl((x, y, .77), .06, .07, .2, WOOD, 7, base=True) for x, y in ((-.9, .1), (.1, -.1), (.9, .3))]; m.ball((.05, .05, .86), .2, "#8a5a34", (1.4, 1, .7), 1, .08)
     def smoke_rack(m):
         [m.box((x, y, .8), (.08, .08, 1.6), DWOOD) for x in (-.8, .8) for y in (-.35, .35)]; [m.box((0, y, z), (1.75, .05, .05), WOOD) for y, z in ((-.35, 1.55), (.35, 1.55), (0, 1.15))]
         for y, z in ((-.35, 1.5), (.35, 1.5), (0, 1.1)): [m.ball((-.6+i*.3, y, z-.22), .09, ("#9a5a2f", "#7a4a2a")[i % 2], (.55, .8, 2.2)) for i in range(5)]
@@ -192,7 +191,7 @@ def props(P, g):
     def nest_egg(m): nest(m, True)
     def black_glass(m): r = R(2); [m.cyl((r.uniform(-.25, .25), r.uniform(-.25, .25), 0), .13, .02, r.uniform(.4, .9), ("#1a1a22", "#2f2f3f")[i % 2], 4, (r.uniform(-18, 18), r.uniform(-18, 18), 0), base=True, tex="metal") for i in range(6)]
     for f in (bone_gate, ossuary, open_grave, grave_filled, worn_stone, votive_rack, name_shelf, tea_stove, king_stairs, stone_king, candle_ring, toll_chest, lens_lamp, lens_lamp_dark, sea_window, light_door, kelp_heap, sand_heap, washed_up, washed_up_gone, hulk, salt_pan, salt_pan_wet, boot_case, ship_rail, ship_mast, ship_wheel, rum_pile, hammock,
-              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, long_table, smoke_rack, mammoth_ice, icewall, cone, egg_stool, nest, nest_egg, black_glass): P[f.__name__] = f
+              snow_house, snow_hall, hall_door, hall_chimney, jarl_throne, frost_child, frost_child_b, hall_gong, frost_patch, smoke_rack, mammoth_ice, icewall, cone, egg_stool, nest, nest_egg, black_glass): P[f.__name__] = f
 
 def items(F, g):
     shade = g["shade"]; WD = g.get("WD", "#7a5230"); LONG = g["LONG"]; top = (62, 0, 25)

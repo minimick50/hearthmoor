@@ -180,7 +180,7 @@ def props(P, g):
         m.lathe([(.310, 2.47), (.330, 2.52), (.420, 2.68), (.440, 2.73)], shade(DWOOD, 1.1), 16); slab(m, (0, 0, 2.775), (.80, .80, .09), DWOOD, .016); slab(m, (0, 0, 2.885), (.92, .92, .13), shade(WOOD, .9), .022)
         for a in (0, 90, 180, 270): M = m.xf((0, 0, 0), (0, 0, a)); m.loft([[Vector((x, y, z)) for y, z in ((-.30, 2.40), (-.355, 2.46), (-.375, 2.58), (-.43, 2.70), (-.43, 2.74), (-.30, 2.74))] for x in (-.075, .075)], WOOD, M=M, tex="grain"); m.ball(tuple(M @ Vector((0, -.385, 2.545))), .042, GOLD, (1, .6, 1), 1)
     @add
-    def hall_wall(m):
+    def log_wall(m):
         """A tile of a wall made of split logs on a stone foot, the same on all four sides, with a rope carved along the top."""
         m.ao = .50; m.box((0, 0, 1.12), (.80, .80, 2.0), "#2e2018")
         for a in (0, 90, 180, 270):

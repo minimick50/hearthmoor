@@ -273,4 +273,4 @@ The room service has to be the version of 6.0 for this (`service/`): it passes r
 ### 6.23: the things people work at
 
 - `tools/packs/workrooms.py`: loom, sawmill, workbench, piano, armchair, wall shelf, umbrella pot, hat stand, candle stand, torch, pillar and hedge, designed again. The piano that has plants in it is `j_piano`, and only the jungle has it. Gorse (`moor.py`) is made of leaves now.
-- **The Quiet Hall** has walls of split logs (`hall_wall`). It had a ring of pillars with the dark showing between them. `Plot.cave_walls` turns `hall_wall` by quarters, because it's square.
+- **The Quiet Hall** has walls of split logs (`log_wall`). It had a ring of pillars with the dark showing between them. `Plot.cave_walls` turns `log_wall` by quarters, because it's square.

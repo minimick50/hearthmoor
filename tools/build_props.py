@@ -518,7 +518,13 @@ def packs(kind):
         if os.path.basename(f).startswith("items_"): continue      # those write a table when they are read, with the names from before tools/words.py
         sp=importlib.util.spec_from_file_location("pack_"+os.path.basename(f)[:-3],f); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
         if hasattr(m,kind): yield getattr(m,kind)
-for f_ in packs("props"): f_(P,globals())
+made={}      # which pack each model comes from. Two of them making the same one is a mistake: the later one would take the other's place without a word.
+for f_ in packs("props"):
+    old=dict(P); f_(P,globals())
+    for k in P:
+        if P[k] is not old.get(k):
+            if k in made: sys.exit(f"{k} is in two packs, {made[k]} and {f_.__module__}. Give one of them another name.")
+            made[k]=f_.__module__
 import nature, clutter; nature.install(P); clutter.install(P)
 ICONS=[n for n in P if n.startswith("f_") or n in("boat_raft","boat_skiff","boat_cutter","boat_brig","boat_hook")]
 def icons(names):

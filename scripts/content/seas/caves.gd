@@ -102,7 +102,7 @@ static func _hall(p: Plot) -> void:
 	p.obj("frost_child", 9, 19, 2); p.obj("frost_child_b", 15, 19, 2)
 	_solid(p, [["pillar", 6.5, 5.5], ["pillar", 18.5, 5.5], ["brazier", 8.5, 3.5], ["brazier", 15.5, 3.5], ["sea_window", 3.5, 3.4], ["sea_window", 20.5, 3.4], ["candle_stand", 3.5, 17.5], ["candle_stand", 21.5, 17.5]])
 	for x in range(3, 22): if x % 4 == 1: p.put("tapestry", x + 0.5, 3.1, 180)
-	p.cave_walls("hall_wall", 1.0, 1.0)
+	p.cave_walls("log_wall", 1.0, 1.0)
 
 static func _ice(p: Plot) -> void:
 	p.blob(7, 10, 5, 4.4, T.ICE, 0.05)
