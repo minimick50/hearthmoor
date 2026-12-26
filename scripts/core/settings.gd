@@ -6,11 +6,14 @@ const PATH := "user://hearthmoor_settings.json"
 static var _all := {"music": 0.35, "sounds": 0.7, "fullscreen": false, "shift_drop": true, "danger_click": false, "hide_roofs": false, "item_cards": true, "far_view": true, "ui_size": 100, "ink": true, "ink_asked": false, "day_turns": true, "little_map": false, "weather": true, "strokes": true, "grass": true, "flashes": true}
 static var _loaded := false
 
+## A small screen that's touched. Known before anybody has touched it.
+static func thumbs() -> bool: return DisplayServer.is_touchscreen_available() and DisplayServer.window_get_size().y / maxf(1.0, DisplayServer.screen_get_scale()) < 520.0
+
 static func _load() -> void:
 	_loaded = true
 	if DisplayServer.get_name() == "headless": return
 	# On a phone the writing starts out bigger. Whatever the player picks later is kept.
-	if DisplayServer.is_touchscreen_available() and DisplayServer.window_get_size().y / maxf(1.0, DisplayServer.screen_get_scale()) < 520.0: _all["ui_size"] = 125
+	if thumbs(): _all["ui_size"] = 125
 	if not FileAccess.file_exists(PATH): return
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if d is Dictionary: _all.merge(d, true)

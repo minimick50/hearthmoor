@@ -602,6 +602,14 @@ func look_editor(box: Panel, top: float, current: bool) -> void:
 		cm.wear({}, l)
 	var names := {"skin": "Skin", "style": "Hair style", "hair": "Hair colour", "shirt": "Top", "legs": "Legs", "feet": "Boots", "carry": "To travel in", "wool": "Wool"}
 	var y := top + 4.0
+	# Two small arrows a row are no good for a thumb. One big button for each thing, that goes on to the next.
+	if Settings.thumbs() or Fingers.used:
+		var keys: Array = LOOK_OPTIONS.keys()
+		for i in keys.size():
+			var k: String = keys[i]
+			Ui.button(box, names[k], Rect2(24 + 128 * (i % 2), y + 58 * (i / 2), 122, 52), func() -> void: look[k] = (look[k] + 1) % LOOK_OPTIONS[k].size(); apply.call(), 17)
+		apply.call()
+		return
 	for k: String in LOOK_OPTIONS:
 		Ui.label(box, names[k], Vector2(28, y + 1), Ui.CREAM)
 		Ui.button(box, "<", Rect2(150, y, 40, 25), func() -> void: look[k] = posmod(look[k] - 1, LOOK_OPTIONS[k].size()); apply.call())
