@@ -4,7 +4,7 @@ What is being worked on, so that a session that stops half way can be picked up 
 
 ## State
 
-**finished** · session 6 (26 December, 06:27 to 09:25): 6.24.0, 6.25.0 and 6.26.0 are out and were checked. Nothing uncommitted. Next: more quests played by the robot from start to finish, from level 30 up (`probe_new.gd` has the first dozen), then what's left of the plain things.
+**working** · session 7 (26 December, 11:27): quests from level 30 up, played by the robot from start to finish. 6.26.0 is out and fine.
 
 (While something is being worked on, this says **working**, what on, what is already committed, and the next step.)
 
